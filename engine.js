@@ -2090,6 +2090,63 @@ for (const id of ['jawi', 'pegj', 'pegs']) {
   SCRIPTGROUPS.find((g) => g.name === 'Arabische Schrift').ids.push(id);
   SCRIPT_OF[id] = 'Arabische Schrift';
 }
+/* ---------- Wolofal (Wolof in arabischer Schrift) ---------- */
+const WO_CONS = { b: "ب", c: "ݖ", d: "د", f: "ف", g: "گ", h: "ه", j: "ج", k: "ک", l: "ل", m: "م", n: "ن", "ñ": "ݧ", "ŋ": "ݝ", p: "ݒ", q: "ق", r: "ر", s: "س", t: "ت", w: "و", x: "خ", y: "ي" };
+const WO_VOW = { a: "\u064E", "à": "\u08F5", e: "\u08F9", "é": "\u08FA", "ë": "\u08F4", i: "\u0650", o: "\u08F7", "ó": "\u08F8", u: "\u064F" };
+const WO_LONG = { a: "ا", "à": "ا", e: "ي", "é": "ي", "ë": "ع", i: "ي", o: "و", "ó": "و", u: "و" };
+const WO_NASAL = new Set(["m", "n", "ñ", "ŋ"]);
+const WO_STOP = new Set(["b", "d", "g", "j", "p", "c", "k", "q"]);
+const WO_PUNCT = { ",": "،", ";": "؛", "?": "؟" };
+const WO_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const WO_SHADDA = "\u0651", WO_SUKUN = "\u0652";
+
+function woLongTail(k) { return k === "ë" ? "ع" + WO_VOW[k] : WO_LONG[k]; }
+
+function woWord(w) {
+  const U = [], ch = Array.from(w);
+  for (let i = 0; i < ch.length; i++) {
+    const c = ch[i];
+    if (c === "\\") { U.push({ t: "s" }); continue; }
+    if (WO_VOW[c]) { const long = ch[i + 1] === c; if (long) i++; U.push({ t: "v", k: c, long }); continue; }
+    if (WO_CONS[c]) { const gem = ch[i + 1] === c; if (gem) i++; U.push({ t: "c", k: c, gem }); continue; }
+    U.push({ t: "x", k: c });
+  }
+  let out = "";
+  U.forEach((u, i) => {
+    const prev = U[i - 1], next = U[i + 1];
+    if (u.t === "x") { out += u.k; return; }
+    if (u.t === "v") {
+      if (prev && prev.t === "c") out += WO_VOW[u.k] + (u.long ? woLongTail(u.k) : "");
+      else if (u.long && u.k === "a") out += "آ";
+      else out += "ا" + WO_VOW[u.k] + (u.long ? woLongTail(u.k) : "");
+      return;
+    }
+    if (u.t !== "c") return;
+    out += WO_CONS[u.k] + (u.gem ? WO_SHADDA : "");
+    if (next && next.t === "v") return;
+    if (u.gem) return;
+    if (WO_NASAL.has(u.k) && next && next.t === "c" && WO_STOP.has(next.k)) return;
+    out += WO_SUKUN;
+  });
+  return out;
+}
+
+function convertWolofal(text) {
+  const s = String(text).normalize("NFC").toLowerCase().normalize("NFC");
+  const L = (c) => !!c && /[\p{L}\p{M}\\]/u.test(c);
+  let out = "", i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (L(c)) { let j = i; while (j < s.length && L(s[j])) j++; out += woWord(s.slice(i, j)); i = j; continue; }
+    out += /[0-9]/.test(c) ? WO_DIGITS[+c] : (WO_PUNCT[c] || c); i++;
+  }
+  return out;
+}
+
+SCHEMES.wol = { group: "Afrika", label: "Wolofal (Wolof)", type: "wolofal", rtl: true, noCase: true, map: Object.assign({}, WO_CONS, WO_VOW) };
+REGIONS.find((r) => r.name === "Afrika").ids.push("wol");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("wol");
+SCRIPT_OF.wol = "Arabische Schrift";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -2828,6 +2885,17 @@ Object.assign(NOTES, {
   "rej": "Rejang: Schrift der Rejang auf Sumatra, Eingabe in lateinischer Schreibung, von links nach rechts. Konsonanten (mit inhärentem a): k, g, ng, t, d, n, p, b, m, c, j, ny, s, r, l, y, w, h; mit Nasal davor: mb, ngg, nd, nj · Vokale: a ist inhärent, am Wortanfang steht ꥆ; i ꥇ, u ꥈ, e ꥉ, o ꥋ, ai ꥊ, au ꥌ, ea ꥎ, eu ꥍ; andere Anfangsvokale bekommen ꥆ davor · Endkonsonanten: n ꥐ, ng ꥏ, r ꥑ, h ꥒ (auch für den Stimmritzenverschluss); alle anderen Konsonanten am Silbenende bekommen das Virama ꥓ · Ziffern und Satzzeichen bleiben lateinisch · Backslash trennt Kombinationen (ke\\ng) · Quelle: r12a, Rejang orthography notes (Entwurf) · Nicht von Muttersprachlern geprüft",
   "bug": "Lontara (Bugis): Schrift der Bugis und Makassar auf Sulawesi, hier nach der Bugis-Schreibung, Eingabe in lateinischer Schreibung, von links nach rechts. Konsonanten (mit inhärentem a): k, g, ng, p, b, m, t, d, n, c, j, ny, y, r, l, w, s, h; mit Nasal davor: mp ᨇ, nc ᨏ, ngk ᨃ, nr ᨋ · Vokale: a ist inhärent; i ᨗ, u ᨘ, é ᨙ, o ᨚ, e (Schwa) ᨛ; Anfangsvokale bekommen ᨕ davor · Endkonsonanten und Verdopplungen schreibt die Schrift nicht: Sie werden weggelassen (lappa und lapa ergeben beide ᨒᨄ), ebenso ein einzelner Konsonant ohne Vokal · Komma und Punkt ᨞, Ziffern bleiben lateinisch · Offen: eine eigene Variante für Makassar ohne die Nasalbuchstaben · Backslash trennt Kombinationen · Quelle: r12a, Buginese orthography notes · Nicht von Muttersprachlern geprüft"
 });
+/* ---------- Beispiele und Hinweise für Wolofal ---------- */
+Object.assign(EXAMPLES, {
+  "wol": [
+    "wolof, bët, kepp, dugub, caabi, ceh",
+    "jàmm, waaw, ndox, buur, xale, ñaan, ŋaam",
+    "a à e é ë i o ó u aa ii uu ëë, b c d f g h j k l m n ñ ŋ p q r s t w x y"
+  ]
+});
+Object.assign(NOTES, {
+  "wol": "Wolofal: Wolof in arabischer Schrift (Ajami), Eingabe in der lateinischen Wolof-Schreibung, von rechts nach links. Konsonanten: b ب, c ݖ, d د, f ف, g گ, h ه, j ج, k ک, l ل, m م, n ن, ñ ݧ, ŋ ݝ, p ݒ, q ق, r ر, s س, t ت, w و, x خ, y ي · Vokale stehen als Zeichen am Konsonanten: a ◌َ, à ◌ࣵ, e ◌ࣹ, é ◌ࣺ, ë ◌ࣴ, i ◌ِ, o ◌ࣷ, ó ◌ࣸ, u ◌ُ · Lange Vokale (Doppelbuchstabe) bekommen einen Stützbuchstaben: aa ا, ii ي, uu و, ëë ع (mit dem Zeichen davor und danach); am Wortanfang steht ا als Träger und für langes a آ · Ein Konsonant ohne Vokal am Silbenende bekommt Sukun (◌ْ), außer ein Nasal vor einem Verschlusslaut (mb, nd, nj, ng …); ein doppelter Konsonant bekommt Shadda (◌ّ) · Ziffern arabisch-indisch (Annahme), Satzzeichen ، ؛ ؟ · Backslash trennt Kombinationen · Offen: lange Vokale mit Akzent (ée, óo) und Buchstaben für arabische Fremdwörter · Quelle: r12a, Wolof orthography notes (Entwurf), und Wikipedia, Wolofal alphabet · Nicht von Muttersprachlern geprüft"
+});
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -3130,6 +3198,8 @@ CONVERTERS.tsakonian = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).repl
 
 /* ---------- Jawi und Pegon: Konverter anmelden ---------- */
 CONVERTERS.jawipegon = (t, id, sc) => convertJawiPegon(t, id);
+/* ---------- Wolofal: Konverter anmelden ---------- */
+CONVERTERS.wolofal = (t, id, sc) => convertWolofal(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
