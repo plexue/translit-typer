@@ -2380,6 +2380,98 @@ SCHEMES.mni = { group: "Südasien", label: "Meetei Mayek (Manipuri)", type: "mee
 REGIONS.find((r) => r.name === "Südasien").ids.push("mni");
 SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("mni");
 SCRIPT_OF.mni = "Indische Schriften (Brahmi)";
+/* ---------- Shavian (Shaw-Alphabet für Englisch) ---------- */
+/* Eingabe nach Lautwert in Latein (wie bei Deseret), 48 Buchstaben U+10450 bis U+1047F; keine Groß- und Kleinschreibung.
+   Die Tabelle steht mit Unicode-Escapes, damit kein Zeichen beim Kopieren verloren geht. */
+SCHEMES.shaw = { group: "Historisches Europa", label: "Shavian (Shaw-Alphabet, Englisch)", noCase: true, map: {
+  "p": "\ud801\udc50", "t": "\ud801\udc51", "k": "\ud801\udc52", "c": "\ud801\udc52", "f": "\ud801\udc53",
+  "th": "\ud801\udc54", "s": "\ud801\udc55", "sh": "\ud801\udc56", "ch": "\ud801\udc57", "y": "\ud801\udc58",
+  "ng": "\ud801\udc59", "b": "\ud801\udc5a", "d": "\ud801\udc5b", "g": "\ud801\udc5c", "v": "\ud801\udc5d",
+  "dh": "\ud801\udc5e", "z": "\ud801\udc5f", "zh": "\ud801\udc60", "j": "\ud801\udc61", "w": "\ud801\udc62",
+  "h": "\ud801\udc63", "l": "\ud801\udc64", "m": "\ud801\udc65", "r": "\ud801\udc6e", "n": "\ud801\udc6f",
+  "i": "\ud801\udc66", "e": "\ud801\udc67", "a": "\ud801\udc68", "\u0259": "\ud801\udc69",
+  "ax": "\ud801\udc69", "o": "\ud801\udc6a", "\u00fc": "\ud801\udc6b", "ow": "\ud801\udc6c",
+  "ah": "\ud801\udc6d", "ee": "\ud801\udc70", "ei": "\ud801\udc71", "ai": "\ud801\udc72", "u": "\ud801\udc73",
+  "oh": "\ud801\udc74", "oo": "\ud801\udc75", "oi": "\ud801\udc76", "aw": "\ud801\udc77", "ar": "\ud801\udc78",
+  "or": "\ud801\udc79", "air": "\ud801\udc7a", "er": "\ud801\udc7b", "\u0259r": "\ud801\udc7c",
+  "axr": "\ud801\udc7c", "ear": "\ud801\udc7d", "ia": "\ud801\udc7e", "ew": "\ud801\udc7f"
+} };
+REGIONS.find((r) => r.name === "Historisches Europa").ids.push("shaw");
+SCRIPTGROUPS.find((g) => g.name === "Weitere Schriften").ids.push("shaw");
+SCRIPT_OF.shaw = "Weitere Schriften";
+/* ---------- Altungarisch (Rovás, Szekler-ungarische Runen) ---------- */
+/* Eingabe in ungarischer Schreibung, Ausgabe von rechts nach links. Ö und Ü: Nikolsburger Formen, Ű: Rudimenta-Form
+   (Unicode-Tabelle Old Hungarian). Die Ligaturen (AMB, ENC, AND, EMP, ENT, AK, UNK, US, ECH) und die Zahlzeichen fehlen.
+   Die Tabellen stehen mit Unicode-Escapes, damit kein Zeichen beim Kopieren verloren geht. */
+SCHEMES.hung = { group: "Historisches Europa", label: "Altungarisch (Rovás)", rtl: true, noCase: true,
+  upper: {
+    "a": "\ud803\udc80", "\u00e1": "\ud803\udc81", "aa": "\ud803\udc81", "b": "\ud803\udc82",
+    "c": "\ud803\udc84", "cs": "\ud803\udc86", "d": "\ud803\udc87", "e": "\ud803\udc89",
+    "\u00e9": "\ud803\udc8b", "ee": "\ud803\udc8b", "\u00eb": "\ud803\udc8a", "f": "\ud803\udc8c",
+    "g": "\ud803\udc8d", "gy": "\ud803\udc8e", "h": "\ud803\udc8f", "i": "\ud803\udc90",
+    "\u00ed": "\ud803\udc91", "ii": "\ud803\udc91", "j": "\ud803\udc92", "k": "\ud803\udc93",
+    "l": "\ud803\udc96", "ly": "\ud803\udc97", "m": "\ud803\udc98", "n": "\ud803\udc99", "ny": "\ud803\udc9a",
+    "o": "\ud803\udc9b", "\u00f3": "\ud803\udc9c", "oo": "\ud803\udc9c", "\u00f6": "\ud803\udc9d",
+    "oe": "\ud803\udc9d", "\u0151": "\ud803\udc9f", "p": "\ud803\udca0", "r": "\ud803\udca2",
+    "s": "\ud803\udca4", "sz": "\ud803\udca5", "t": "\ud803\udca6", "ty": "\ud803\udca8", "u": "\ud803\udcaa",
+    "\u00fa": "\ud803\udcab", "uu": "\ud803\udcab", "\u00fc": "\ud803\udcac", "ue": "\ud803\udcac",
+    "\u0171": "\ud803\udcad", "v": "\ud803\udcae", "z": "\ud803\udcaf", "zs": "\ud803\udcb0"
+},
+  map: {
+    "a": "\ud803\udcc0", "\u00e1": "\ud803\udcc1", "aa": "\ud803\udcc1", "b": "\ud803\udcc2",
+    "c": "\ud803\udcc4", "cs": "\ud803\udcc6", "d": "\ud803\udcc7", "e": "\ud803\udcc9",
+    "\u00e9": "\ud803\udccb", "ee": "\ud803\udccb", "\u00eb": "\ud803\udcca", "f": "\ud803\udccc",
+    "g": "\ud803\udccd", "gy": "\ud803\udcce", "h": "\ud803\udccf", "i": "\ud803\udcd0",
+    "\u00ed": "\ud803\udcd1", "ii": "\ud803\udcd1", "j": "\ud803\udcd2", "k": "\ud803\udcd3",
+    "l": "\ud803\udcd6", "ly": "\ud803\udcd7", "m": "\ud803\udcd8", "n": "\ud803\udcd9", "ny": "\ud803\udcda",
+    "o": "\ud803\udcdb", "\u00f3": "\ud803\udcdc", "oo": "\ud803\udcdc", "\u00f6": "\ud803\udcdd",
+    "oe": "\ud803\udcdd", "\u0151": "\ud803\udcdf", "p": "\ud803\udce0", "r": "\ud803\udce2",
+    "s": "\ud803\udce4", "sz": "\ud803\udce5", "t": "\ud803\udce6", "ty": "\ud803\udce8", "u": "\ud803\udcea",
+    "\u00fa": "\ud803\udceb", "uu": "\ud803\udceb", "\u00fc": "\ud803\udcec", "ue": "\ud803\udcec",
+    "\u0171": "\ud803\udced", "v": "\ud803\udcee", "z": "\ud803\udcef", "zs": "\ud803\udcf0"
+} };
+REGIONS.find((r) => r.name === "Historisches Europa").ids.push("hung");
+SCRIPTGROUPS.find((g) => g.name === "Runen und Ogham").ids.push("hung");
+SCRIPT_OF.hung = "Runen und Ogham";
+/* ---------- Osage ---------- */
+/* Eingabe in der lateinischen Osage-Schreibung. Die Schlüssel stehen in der Zerlegung (NFD): Das Nasalzeichen (Ogonek,
+   U+0328) wird zum Nasalpunkt U+0358, Längen- und Tonzeichen bleiben als Kombinationszeichen stehen. Die Tabellen
+   stehen mit Unicode-Escapes, weil die Schlüssel Kombinationszeichen enthalten. */
+SCHEMES.osge = { group: "Nordamerika", label: "Osage", type: "osage", noCase: true,
+  upper: {
+    "a": "\ud801\udcb0", "ai": "\ud801\udcb1", "ai\u0328": "\ud801\udcb2", "\u0259": "\ud801\udcb3",
+    "e": "\ud801\udcb7", "ei\u0328": "\ud801\udcb8", "i": "\ud801\udcbb", "o": "\ud801\udcc2",
+    "oi\u0328": "\ud801\udcc3", "u": "\ud801\udcce", "br": "\ud801\udcb4", "c\u030c": "\ud801\udcb5",
+    "hc\u030c": "\ud801\udcb6", "h": "\ud801\udcb9", "hy": "\ud801\udcba", "k": "\ud801\udcbc",
+    "hk": "\ud801\udcbd", "ky": "\ud801\udcbe", "l": "\ud801\udcbf", "m": "\ud801\udcc0", "n": "\ud801\udcc1",
+    "p": "\ud801\udcc4", "hp": "\ud801\udcc5", "s": "\ud801\udcc6", "s\u030c": "\ud801\udcc7",
+    "sh": "\ud801\udcc7", "t": "\ud801\udcc8", "ht": "\ud801\udcc9", "c": "\ud801\udcca", "hc": "\ud801\udccb",
+    "ch": "\ud801\udccc", "\u00f0": "\ud801\udccd", "dh": "\ud801\udccd", "w": "\ud801\udccf",
+    "x": "\ud801\udcd0", "\u0263": "\ud801\udcd1", "gh": "\ud801\udcd1", "z": "\ud801\udcd2",
+    "z\u030c": "\ud801\udcd3", "zh": "\ud801\udcd3", "a\u0328": "\ud801\udcb0\u0358",
+    "\u0259\u0328": "\ud801\udcb3\u0358", "i\u0328": "\ud801\udcbb\u0358", "o\u0328": "\ud801\udcc2\u0358"
+},
+  map: {
+    "a": "\ud801\udcd8", "ai": "\ud801\udcd9", "ai\u0328": "\ud801\udcda", "\u0259": "\ud801\udcdb",
+    "e": "\ud801\udcdf", "ei\u0328": "\ud801\udce0", "i": "\ud801\udce3", "o": "\ud801\udcea",
+    "oi\u0328": "\ud801\udceb", "u": "\ud801\udcf6", "br": "\ud801\udcdc", "c\u030c": "\ud801\udcdd",
+    "hc\u030c": "\ud801\udcde", "h": "\ud801\udce1", "hy": "\ud801\udce2", "k": "\ud801\udce4",
+    "hk": "\ud801\udce5", "ky": "\ud801\udce6", "l": "\ud801\udce7", "m": "\ud801\udce8", "n": "\ud801\udce9",
+    "p": "\ud801\udcec", "hp": "\ud801\udced", "s": "\ud801\udcee", "s\u030c": "\ud801\udcef",
+    "sh": "\ud801\udcef", "t": "\ud801\udcf0", "ht": "\ud801\udcf1", "c": "\ud801\udcf2", "hc": "\ud801\udcf3",
+    "ch": "\ud801\udcf4", "\u00f0": "\ud801\udcf5", "dh": "\ud801\udcf5", "w": "\ud801\udcf7",
+    "x": "\ud801\udcf8", "\u0263": "\ud801\udcf9", "gh": "\ud801\udcf9", "z": "\ud801\udcfa",
+    "z\u030c": "\ud801\udcfb", "zh": "\ud801\udcfb", "a\u0328": "\ud801\udcd8\u0358",
+    "\u0259\u0328": "\ud801\udcdb\u0358", "i\u0328": "\ud801\udce3\u0358", "o\u0328": "\ud801\udcea\u0358"
+} };
+REGIONS.find((r) => r.name === "Nordamerika").ids.push("osge");
+SCRIPTGROUPS.find((g) => g.name === "Weitere Schriften").ids.push("osge");
+SCRIPT_OF.osge = "Weitere Schriften";
+
+function convertOsage(text, id) {
+  const out = convertGeneric(String(text).normalize("NFD"), id);
+  return out.replace(/([\u{104B0}-\u{104FB}]\u0358?)'/gu, "$1\u02BC").normalize("NFC");
+}
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -3151,6 +3243,39 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   "mni": "Meetei Mayek: Schrift des Manipuri (Meitei), Eingabe in lateinischer Umschrift, von links nach rechts. Buchstaben: k ꯀ, s ꯁ, l ꯂ, m ꯃ, p ꯄ, n ꯅ, c (auch ch) ꯆ, t ꯇ, kh ꯈ, ng ꯉ, th ꯊ, w ꯋ, y ꯌ, h ꯍ, ph ꯐ, g ꯒ, jh ꯓ, r ꯔ, b ꯕ, j ꯖ, d ꯗ, gh ꯘ, dh ꯙ, bh ꯚ · Vokale: a ist inhärent; am Wortanfang a ꯑ, i ꯏ, u ꯎ, e ꯑꯦ, o ꯑꯣ; nach einem Konsonanten aa ꯥ, i ꯤ, u ꯨ, e ꯦ, o ꯣ, ou ꯧ, ei ꯩ; ai und au ergeben ꯥ plus ꯏ bzw. ꯎ (so schreibt man lai ꯂꯥꯏ), ṅ ergibt das Zeichen Nung ꯪ · Das Wort yang schreibt man ꯌꯥꯡ, also mit aa: yaang · Am Silbenende stehen Endbuchstaben (Lonsum): k ꯛ, l ꯜ, m ꯝ, p ꯞ, n ꯟ, t ꯠ, ng ꯡ; andere Konsonanten ohne Vokal bekommen den Vokalkiller Apun Iyek ꯭ · Erweiterungsblock (Unicode Meetei Mayek Extensions): ç ꫢ, ñ ꫣ, ṭ ꫤ, ṭh ꫥ, ḍ ꫦ, ḍh ꫧ, ṇ ꫨ, ś ꫩ, ṣ ꫪ; mit vorangestelltem + die Vokale +e ꫠ, +o ꫡ und die Zeichen +ii ꫫ, +uu ꫬ, +aai ꫭ, +au ꫮ, +aau ꫯ · Ziffern ꯰ bis ꯹, ein Punkt am Satzende ergibt ꯫ · Backslash trennt Kombinationen · Offen: Endbuchstabe ꯢ, Satzzeichen des Erweiterungsblocks, Schreibung der Anfangsvokale e und o (hier die moderne Form mit ꯑ) · Quellen: Wikipedia, Meitei script; Omniglot; Unicode-Tabellen Meetei Mayek und Meetei Mayek Extensions · Nicht von Muttersprachlern geprüft"
 });
+/* ---------- Beispiele und Hinweise für Shavian ---------- */
+Object.assign(EXAMPLES, {
+  "shaw": [
+    "həloh werld",
+    "dhə kwik brown foks jumps ohvər dhə leizee dog",
+    "p t k f th s sh ch y ng b d g v dh z zh j w h l m r n, i e a ə o ü ow ah ee ei ai u oh oo oi aw ar or air er ər ear ia ew"
+  ]
+});
+Object.assign(NOTES, {
+  "shaw": "Shavian (Shaw-Alphabet) für Englisch: Eingabe nach Lautwert in Latein, nicht nach der englischen Schreibung (brown, kwik, dhə) · Konsonanten wie im Deseret: th dh sh zh ch ng; Vokale ee ei ai ah aw oh oo oi ow ew u ü · Laute mit r sind eigene Buchstaben: ar or air er ər (oder axr) ear; ia ergibt den Buchstaben Ian · ə (oder ax) ergibt Ado · Mit \\ trennst du, wenn zwei Buchstaben einzeln bleiben sollen (a\\r statt ar) · Es gibt keine Groß- und Kleinschreibung; Eigennamen beginnen mit dem Namenpunkt (U+00B7, direkt eintippen) · Die Wörter the, of, and, to, for schreibt man mit den Einzelbuchstaben dh, v, n, t, f · Quellen: Wikipedia, Shavian alphabet; Unicode-Tabelle Shavian · Nicht von Muttersprachlern geprüft, die Eingabe ist eine pragmatische Lautschrift"
+});
+/* ---------- Beispiele und Hinweise für Altungarisch ---------- */
+Object.assign(EXAMPLES, {
+  "hung": [
+    "magyar nyelv, székely rovásírás",
+    "Szeged, Győr, Pécs, Debrecen, Budapest, Miskolc, Nyíregyháza",
+    "a á b c cs d e é ë f g gy h i í j k l ly m n ny o ó ö ő p r s sz t ty u ú ü ű v z zs"
+  ]
+});
+Object.assign(NOTES, {
+  "hung": "Altungarisch (Rovás): Eingabe in ungarischer Schreibung, die Ausgabe läuft von rechts nach links wie in Unicode vorgesehen · cs gy ly ny sz ty zs haben eigene Zeichen, dz und dzs entstehen aus d + z bzw. zs · Lange Vokale mit Akzent (á é í ó ő ú ű) oder doppelt (aa ee ii oo uu), ö und ü auch als oe und ue; ë ergibt das geschlossene e · ö und ü schreibt die Nikolsburger Form, ű die Rudimenta-Form; Unicode kennt je zwei Varianten und die Zuordnung hängt von der Rechtschreibung ab (Forrai) · Großbuchstaben ergeben die Großformen, eine moderne Neuerung · Ligaturen (AMB, ENC, AND, EMP, ENT, AK, UNK, US, ECH), Zahlzeichen und die Buchstaben q w x y fehlen · Mit \\ trennst du Kombinationen · Quellen: Unicode-Tabelle Old Hungarian; Wikipedia, Old Hungarian script · Nicht von Muttersprachlern geprüft"
+});
+/* ---------- Beispiele und Hinweise für Osage ---------- */
+Object.assign(EXAMPLES, {
+  "osge": [
+    "Wažaže ie",
+    "Pawhuska, Oklahoma, Wažaže Nation",
+    "a ai aį ə e eį i o oį u, br č hč h hy k hk ky l m n p hp s š t ht c hc ch ð w x ɣ z ž"
+  ]
+});
+Object.assign(NOTES, {
+  "osge": "Osage: Eingabe in der lateinischen Osage-Schreibung · Nasalvokale mit Ogonek (ą ǫ į) ergeben Vokal plus Nasalpunkt, aį eį oį eigene Buchstaben; ə steht für Ə · Längenzeichen (Makron), Hochton (Akut) und Doppelakut bleiben als Kombinationszeichen stehen · č ist CHA, ch die aspirierte Verbindung TSHA, c steht für ts; hč hk hp ht hc sind die voraspirierten Buchstaben, k' p' c' die Ejektive · kx kš px pš tx sind Folgen aus zwei Buchstaben · sh zh dh gh ersetzen š ž ð ɣ · Großbuchstaben ergeben die Großformen, Ziffern und Satzzeichen bleiben lateinisch · Quellen: Wikipedia, Osage script; Unicode-Tabelle Osage · Nicht von Muttersprachlern geprüft"
+});
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -3463,6 +3588,8 @@ CONVERTERS.meetei = (t, id, sc) => convertMeetei(t);
 /* Madda und Hamza-Träger (nicht Sorani) gelten immer; Vokalzeichen, Schadda, Sukun und Tanwin nur mit der Option. */
 CONVERTERS.perso = (t, id, sc, opts) => sc.vocalize ? convertPersoVowels(t, id, !!(opts && opts.vowels)) : convertPerso(t, id);
 for (const id of ["fa", "ur", "ps", "ckb"]) SCHEMES[id].vocalize = true;
+/* ---------- Osage: Konverter anmelden ---------- */
+CONVERTERS.osage = (t, id, sc) => convertOsage(t, id);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
