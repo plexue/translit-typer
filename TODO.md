@@ -1,10 +1,19 @@
 # Offene Punkte / To do
 
-Stand: Version 1.4.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.5.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+
+## Offen aus Version 1.5.0
+
+- [ ] Altungarisch: Ligaturen (AMB, ENC, AND, EMP, ENT, AK, UNK, US, ECH) und Zahlzeichen ergänzen; klären, was mit q, w, x und y geschehen soll (bleiben derzeit lateinisch).
+- [ ] Altungarisch: Die Varianten von ö, ü und ű (Nikolsburg, Rudimenta, Forrai-Rechtschreibung) von Kennern prüfen lassen und gegebenenfalls eine Auswahl anbieten. Derzeit: ö und ü Nikolsburg, ű Rudimenta.
+- [ ] Shavian: Eingabe nach Buchstabennamen oder nach englischer Rechtschreibung (Wörterbuch) als Alternative zur Lautschrift; Namenpunkt und die Abkürzungen (the, of, and, to, for) eventuell automatisch setzen.
+- [ ] Shavian steht bei „Historisches Europa“ als Behelf, weil keine Region passt. Prüfen, ob eine eigene Region oder eine andere Zuordnung besser ist.
+- [ ] Osage: Längen- und Tonzeichen werden nur durchgereicht. Regeln für Betonung und Dehnung und die Reihenfolge der Kombinationszeichen prüfen.
+- [ ] Muttersprachliche Prüfung von Shavian, Altungarisch und Osage.
 
 ## Offen aus Version 1.4.0
 
-- [ ] Verzeichnis `previous-versions/` entfernen und die beiden Zeilen dazu in `README.md` streichen (Projektstruktur, deutsch und englisch). Danach prüfen, ob die einmaligen Skripte `tools/flatten-merge.js` und `tools/split-engine.js` bleiben sollen.
+- [ ] Prüfen, ob die einmaligen Skripte `tools/flatten-merge.js` und `tools/split-engine.js` bleiben sollen (das Verzeichnis `previous-versions/` ist seit 1.5.0 entfernt).
 - [ ] Hamza- und Tanwin-Regeln von Muttersprachlern prüfen lassen (Träger nach dem stärkeren Vokal, Fathatan auf dem Buchstaben vor dem Alif).
 - [ ] Hamza-Träger bei Persisch, Urdu und Paschto: entscheiden, ob lange Vokale (zum Beispiel `u` in Persisch) als Vorvokal zählen sollen. Derzeit zählen nur kurze Vokale.
 - [ ] Hinweistexte der übrigen Schriften nach dem Muster von 1.4.0 kürzen: nur Besonderheiten, der Rest steht in der Schemaübersicht.
@@ -31,6 +40,7 @@ Stand: Version 1.4.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 
 ## Erledigt
 
+- [x] Version 1.5.0: Shavian (48 Buchstaben), Altungarisch (Rovás, rechts nach links, 39 Buchstaben) und Osage (36 Buchstaben mit Nasalpunkt), 196 Schriften, Schriftarten Noto Sans Shavian, Old Hungarian und Osage eingetragen, 143 Tests (PR #12). Das Verzeichnis `previous-versions/` ist entfernt, `.gitignore` bereinigt, `patch-release-names.js` gelöscht.
 - [x] Version 1.4.0: Tanwin (`+an`, `+in`, `+un`), Madda und Hamza-Träger für Persisch, Urdu und Paschto (auch ohne den Schalter), Hinweistexte für Persisch, Urdu, Paschto und Sorani auf die Besonderheiten gekürzt, 119 Tests (PR #11). Die Meta-Beschreibung in `index.html` nennt bereits „über 190 Schriften“.
 - [x] Version 1.3.0: Vokalisierungs-Schalter (Option `vowels`, Standard aus) für Persisch, Urdu, Paschto und Sorani mit Fatha, Kasra, Damma, Sukun und Schadda; Schriftarten für Rejang, Buginese und Meetei Mayek eingetragen, 109 Tests (PR #10).
 - [x] Version 1.2.0: Hausa Ajami, Wolofal, Meetei Mayek (mit Erweiterungsblock), Lontara (Bugis) und Rejang, 193 Schriften, 101 Tests (PR #9).
@@ -56,7 +66,6 @@ Stand: Version 1.4.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 - [ ] Muttersprachliche Prüfung der Beispiele und Zuordnungen, besonders bei den neueren Schriften (Westarmenisch, Ottomanisch, Tsakonisch, Sindhi, Shahmukhi, Arebica, Kitab, Jawi, Pegon).
 - [ ] Release-Prüfliste in `README.md` abarbeiten, bevor ein Tag gesetzt wird.
 - [ ] Release-Prüfliste in `README.md` ergänzen: Zweige nicht wie den Tag benennen (sonst scheitert das Pushen des Tags) und vor `git add -A` die Dateiliste mit `git status --short` prüfen.
-- [ ] Die Dateien `.gitignore` und `patch-release-names.js` sind versehentlich mit Version 1.1.0 auf `main` gelandet: prüfen, ob sie bleiben sollen, sonst entfernen.
 - [ ] `tests/ui-smoke.test.js` arbeitet mit festen Wartezeiten und scheiterte auf langsameren Rechnern zufällig. Langfristig auf Ereignisse statt feste Wartezeiten umstellen.
 - [ ] Browser-Cache nach Updates: Der Service Worker liefert zuerst den Cache und lädt neu im Hintergrund; Nutzer sehen eine neue Version erst nach dem zweiten Laden. Optional einen Hinweis „Neue Version verfügbar“ mit Neuladen-Knopf ergänzen.
 
@@ -83,13 +92,12 @@ Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und
 ### Europa, Naher Osten, Zentralasien
 
 - [ ] Todhri (historisches Albanisch; neu in Unicode 16).
-- [ ] Altungarische Runen (Rovás) und Shavian.
 - [ ] Jiddisch (YIVO-Orthographie, hebräische Schrift) und Ladino.
-- [ ] Altturkisch (Orchon-Schrift).
+- [ ] Alttürkisch (Orchon-Schrift).
 
 ### Amerika
 
-- [ ] Osage, Blackfoot und Carrier (Kanadische Silbenschrift); ergänzen Cherokee, Cree, Ojibwe und Inuktitut.
+- [ ] Blackfoot und Carrier (Kanadische Silbenschrift); ergänzen Cherokee, Cree, Ojibwe und Inuktitut (Osage ist seit 1.5.0 dabei).
 
 ### Eher nicht (Begründung)
 
