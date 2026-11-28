@@ -235,7 +235,7 @@ function onLangChange() {
   outp.classList.toggle("vertical", !!SCHEMES[lang.value].vertical);
   mdOut.dir = SCHEMES[lang.value].rtl ? "rtl" : "ltr";
   /* lang-Attribut schaltet die OpenType-locl-Formen (bg, sr, mk) der Schriftart ein */
-  const tag = LANG_TAG[lang.value] || ""; outp.lang = tag; mdOut.lang = tag;
+  const tag = LANG_TAG[lang.value] || ""; outp.lang = tag; mdOut.lang = tag; $("rules").dataset.lang = tag;
   $("vowelOpt").hidden = !SCHEMES[lang.value].vocalize;
   buildKeys(); renderRules(); update();
   bus.emit("langchange");
