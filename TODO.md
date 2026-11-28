@@ -1,11 +1,18 @@
 # Offene Punkte / To do
 
-Stand: Version 1.2.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.3.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+
+## Offen aus Version 1.3.0
+
+- [ ] GitHub-Release v1.3.0: Der Titel enthält einen Tippfehler („Vokalezeichen-Schalter“); in „Vokalzeichen-Schalter“ ändern.
+- [ ] Hinweistext für Persisch, Urdu, Paschto und Sorani: Er sagt noch, kurze Vokale würden nicht geschrieben; den Schalter „Vokalzeichen setzen“ ergänzen (Text liegt in `src/`, danach Engine neu bauen und testen).
+- [ ] Vokalzeichen: Tanwin, Madda und Hamza-Träger ergänzen.
+- [ ] Schalter für weitere arabisch basierte Schriften (siehe Ideen).
 
 ## Offen aus Version 1.2.0
 
 - [ ] GitHub-Release v1.2.0: Titel und Beschreibung sind noch leer; nachtragen (Text aus `CHANGES.md`).
-- [ ] Schriftarten prüfen: Werden Hausa Ajami und Wolofal ohne Kästchen dargestellt, oder braucht es Scheherazade New? Noto Sans Rejang, Noto Sans Buginese und Noto Sans Meetei Mayek prüfen und eintragen, falls noch nicht geschehen.
+- [ ] Schriftarten prüfen: Werden Hausa Ajami und Wolofal ohne Kästchen dargestellt, oder braucht es Scheherazade New? (Noto Sans Rejang, Noto Sans Buginese und Noto Sans Meetei Mayek sind seit 1.3.0 eingetragen.)
 - [ ] Meetei Mayek: offen sind das Lonsum ꯢ, die Satzzeichen des Erweiterungsblocks und die Schreibung der Anfangsvokale e und o (derzeit die moderne Form mit ꯑ).
 - [ ] Muttersprachliche Prüfung von Hausa Ajami, Wolofal, Meetei Mayek, Lontara und Rejang.
 
@@ -19,6 +26,7 @@ Stand: Version 1.2.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 
 ## Erledigt
 
+- [x] Version 1.3.0: Vokalisierungs-Schalter (Option `vowels`, Standard aus) für Persisch, Urdu, Paschto und Sorani mit Fatha, Kasra, Damma, Sukun und Schadda; Schriftarten für Rejang, Buginese und Meetei Mayek eingetragen, 109 Tests (PR #10).
 - [x] Version 1.2.0: Hausa Ajami, Wolofal, Meetei Mayek (mit Erweiterungsblock), Lontara (Bugis) und Rejang, 193 Schriften, 101 Tests (PR #9).
 - [x] Version 1.1.1: Jawi-Hamza, Pegon Anfangsformen und Vokalfolgen, UI-Test mit längeren Wartezeiten (PR #8).
 - [x] Version 1.1.0: Jawi, Pegon Javanisch und Pegon Sundanesisch, 188 Schriften (PR #7).
@@ -26,7 +34,7 @@ Stand: Version 1.2.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 
 ## Ideen und Wünsche
 
-- [ ] Vokalisierungs-Schalter für alle arabisch basierten Schriften: Ausgabe mit und ohne Vokalzeichen, die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Betrifft Arabisch, Persisch, Urdu, Paschto, Sorani, Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon, Hausa Ajami und Wolofal. Das Pegon mit Kasra, Damma und Sukun hängt daran.
+- [ ] Vokalisierungs-Schalter für die übrigen arabisch basierten Schriften (Persisch, Urdu, Paschto und Sorani sind seit 1.3.0 dabei): Arabisch, Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon, Hausa Ajami und Wolofal. Die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Das Pegon mit Kasra, Damma und Sukun hängt daran. Sindhi und Shahmukhi nutzen den Konverter von Persisch und brauchen eigene Regeln.
 - [ ] Beispieltexte erweitern. Für jede Schrift mehr und längere Texte, mit Quelle und Lizenz in `CHANGES.md` und `NOTICE.md`. Nur gemeinfreie oder frei lizenzierte Texte oder eigene Sätze verwenden.
 - [ ] Sonderformen für Serbisch und Bulgarisch in Kyrillisch (für eine spätere Version zurückgestellt).
 - [ ] Englische Oberfläche (Interface, Hinweise und Beispiele zweisprachig; Umfang noch offen).
@@ -45,6 +53,7 @@ Stand: Version 1.2.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 - [ ] Release-Prüfliste in `README.md` ergänzen: Zweige nicht wie den Tag benennen (sonst scheitert das Pushen des Tags) und vor `git add -A` die Dateiliste mit `git status --short` prüfen.
 - [ ] Die Dateien `.gitignore` und `patch-release-names.js` sind versehentlich mit Version 1.1.0 auf `main` gelandet: prüfen, ob sie bleiben sollen, sonst entfernen.
 - [ ] `tests/ui-smoke.test.js` arbeitet mit festen Wartezeiten und scheiterte auf langsameren Rechnern zufällig. Langfristig auf Ereignisse statt feste Wartezeiten umstellen.
+- [ ] Browser-Cache nach Updates: Der Service Worker liefert zuerst den Cache und lädt neu im Hintergrund; Nutzer sehen eine neue Version erst nach dem zweiten Laden. Optional einen Hinweis „Neue Version verfügbar“ mit Neuladen-Knopf ergänzen.
 
 ## Neue Schriften (Vorschläge von Perplexity)
 
