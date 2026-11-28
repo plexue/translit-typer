@@ -1,6 +1,15 @@
 # Offene Punkte / To do
 
-Stand: Version 1.5.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.5.1 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+
+## Offen aus Version 1.5.1
+
+- [ ] Die alten, langen Hinweistexte in `src/37-notes-a.js`, `src/39-notes-b.js` und den `39…`-Dateien entfernen: Seit 1.5.1 überschreibt `src/39p-notes-short.js` sie, sie sind toter Text. Entweder die gekürzten Texte an die Ursprungsorte zurückführen und `39p` löschen, oder `39p` behalten und die alten Einträge streichen.
+- [ ] 20 Hinweise liegen noch zwischen 450 und 658 Zeichen (jawi, bug, fa, pegj, wol, bo, ur, hau, hung, osge, mni, mnt, rej, ota, bopo, bear, otm, shaw, xs, tod). Weiter straffen oder die Schemaübersicht um die fehlenden Angaben erweitern (Vokal- und Anfangsformen bei Jawi und Pegon, Lonsum, Erweiterungszeichen und Ziffern bei Meetei Mayek, Konsonanten- und Vokallisten bei Rejang, Lontara und Birmanisch). Danach die Obergrenze in `tests/notes-short.test.js` von 700 absenken.
+- [ ] Die übrigen Hinweise (bis 450 Zeichen) auf Wiederholungen aus der Schemaübersicht prüfen.
+- [ ] Arabisch B für Version 1.6.0: natürliches Umschriftschema für Arabisch (Entscheidung: nur B, kein Anzeigefilter A).
+- [ ] Installierbarkeit außerhalb von Chrome und Edge prüfen (Firefox, Safari auf iOS, Chrome auf Android).
+- [ ] Das Skript zur Verlustprüfung der Hinweise (alte gegen neue `engine.js`) liegt nur im Temp-Verzeichnis. Bei Bedarf als Werkzeug nach `tools/` übernehmen.
 
 ## Offen aus Version 1.5.0
 
@@ -16,7 +25,6 @@ Stand: Version 1.5.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 - [ ] Prüfen, ob die einmaligen Skripte `tools/flatten-merge.js` und `tools/split-engine.js` bleiben sollen (das Verzeichnis `previous-versions/` ist seit 1.5.0 entfernt).
 - [ ] Hamza- und Tanwin-Regeln von Muttersprachlern prüfen lassen (Träger nach dem stärkeren Vokal, Fathatan auf dem Buchstaben vor dem Alif).
 - [ ] Hamza-Träger bei Persisch, Urdu und Paschto: entscheiden, ob lange Vokale (zum Beispiel `u` in Persisch) als Vorvokal zählen sollen. Derzeit zählen nur kurze Vokale.
-- [ ] Hinweistexte der übrigen Schriften nach dem Muster von 1.4.0 kürzen: nur Besonderheiten, der Rest steht in der Schemaübersicht.
 
 ## Offen aus Version 1.3.0
 
@@ -40,6 +48,7 @@ Stand: Version 1.5.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 
 ## Erledigt
 
+- [x] Version 1.5.1: Installieren-Fix (PNG-Icons in Manifest, `index.html` und `sw.js`, der Installieren-Button erscheint) und 41 Hinweise über 450 Zeichen auf die Besonderheiten gekürzt (`src/39p-notes-short.js`), 146 Tests (PR #13).
 - [x] Version 1.5.0: Shavian (48 Buchstaben), Altungarisch (Rovás, rechts nach links, 39 Buchstaben) und Osage (36 Buchstaben mit Nasalpunkt), 196 Schriften, Schriftarten Noto Sans Shavian, Old Hungarian und Osage eingetragen, 143 Tests (PR #12). Das Verzeichnis `previous-versions/` ist entfernt, `.gitignore` bereinigt, `patch-release-names.js` gelöscht.
 - [x] Version 1.4.0: Tanwin (`+an`, `+in`, `+un`), Madda und Hamza-Träger für Persisch, Urdu und Paschto (auch ohne den Schalter), Hinweistexte für Persisch, Urdu, Paschto und Sorani auf die Besonderheiten gekürzt, 119 Tests (PR #11). Die Meta-Beschreibung in `index.html` nennt bereits „über 190 Schriften“.
 - [x] Version 1.3.0: Vokalisierungs-Schalter (Option `vowels`, Standard aus) für Persisch, Urdu, Paschto und Sorani mit Fatha, Kasra, Damma, Sukun und Schadda; Schriftarten für Rejang, Buginese und Meetei Mayek eingetragen, 109 Tests (PR #10).
@@ -68,6 +77,7 @@ Stand: Version 1.5.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 - [ ] Release-Prüfliste in `README.md` ergänzen: Zweige nicht wie den Tag benennen (sonst scheitert das Pushen des Tags) und vor `git add -A` die Dateiliste mit `git status --short` prüfen.
 - [ ] `tests/ui-smoke.test.js` arbeitet mit festen Wartezeiten und scheiterte auf langsameren Rechnern zufällig. Langfristig auf Ereignisse statt feste Wartezeiten umstellen.
 - [ ] Browser-Cache nach Updates: Der Service Worker liefert zuerst den Cache und lädt neu im Hintergrund; Nutzer sehen eine neue Version erst nach dem zweiten Laden. Optional einen Hinweis „Neue Version verfügbar“ mit Neuladen-Knopf ergänzen.
+- [ ] Release-Prüfliste in `README.md` ergänzen: Vor dem Anlegen neuer Dateien prüfen, ob der Name schon existiert (in 1.5.1 wurde `tests/notes.test.js` versehentlich überschrieben und aus `main` wiederhergestellt).
 
 ## Neue Schriften (Vorschläge von Perplexity)
 
