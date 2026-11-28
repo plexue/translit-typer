@@ -1,12 +1,17 @@
 # Offene Punkte / To do
 
-Stand: Version 1.3.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.4.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+
+## Offen aus Version 1.4.0
+
+- [ ] Verzeichnis `previous-versions/` entfernen und die beiden Zeilen dazu in `README.md` streichen (Projektstruktur, deutsch und englisch). Danach prüfen, ob die einmaligen Skripte `tools/flatten-merge.js` und `tools/split-engine.js` bleiben sollen.
+- [ ] Hamza- und Tanwin-Regeln von Muttersprachlern prüfen lassen (Träger nach dem stärkeren Vokal, Fathatan auf dem Buchstaben vor dem Alif).
+- [ ] Hamza-Träger bei Persisch, Urdu und Paschto: entscheiden, ob lange Vokale (zum Beispiel `u` in Persisch) als Vorvokal zählen sollen. Derzeit zählen nur kurze Vokale.
+- [ ] Hinweistexte der übrigen Schriften nach dem Muster von 1.4.0 kürzen: nur Besonderheiten, der Rest steht in der Schemaübersicht.
 
 ## Offen aus Version 1.3.0
 
 - [ ] GitHub-Release v1.3.0: Der Titel enthält einen Tippfehler („Vokalezeichen-Schalter“); in „Vokalzeichen-Schalter“ ändern.
-- [ ] Hinweistext für Persisch, Urdu, Paschto und Sorani: Er sagt noch, kurze Vokale würden nicht geschrieben; den Schalter „Vokalzeichen setzen“ ergänzen (Text liegt in `src/`, danach Engine neu bauen und testen).
-- [ ] Vokalzeichen: Tanwin, Madda und Hamza-Träger ergänzen.
 - [ ] Schalter für weitere arabisch basierte Schriften (siehe Ideen).
 
 ## Offen aus Version 1.2.0
@@ -26,6 +31,7 @@ Stand: Version 1.3.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 
 ## Erledigt
 
+- [x] Version 1.4.0: Tanwin (`+an`, `+in`, `+un`), Madda und Hamza-Träger für Persisch, Urdu und Paschto (auch ohne den Schalter), Hinweistexte für Persisch, Urdu, Paschto und Sorani auf die Besonderheiten gekürzt, 119 Tests (PR #11). Die Meta-Beschreibung in `index.html` nennt bereits „über 190 Schriften“.
 - [x] Version 1.3.0: Vokalisierungs-Schalter (Option `vowels`, Standard aus) für Persisch, Urdu, Paschto und Sorani mit Fatha, Kasra, Damma, Sukun und Schadda; Schriftarten für Rejang, Buginese und Meetei Mayek eingetragen, 109 Tests (PR #10).
 - [x] Version 1.2.0: Hausa Ajami, Wolofal, Meetei Mayek (mit Erweiterungsblock), Lontara (Bugis) und Rejang, 193 Schriften, 101 Tests (PR #9).
 - [x] Version 1.1.1: Jawi-Hamza, Pegon Anfangsformen und Vokalfolgen, UI-Test mit längeren Wartezeiten (PR #8).
@@ -47,7 +53,6 @@ Stand: Version 1.3.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 ## Vorschläge von Perplexity
 
 - [ ] Google-Fonts-Schriften selbst hosten (WOFF2 im Repository, `@font-face` in `style.css`, OFL-Text und Copyright-Hinweis beilegen). Dann entfällt die Übertragung der IP-Adresse an Google. Siehe `NOTICE.md`.
-- [ ] Beschreibung in `index.html` (`meta name="description"`) nennt noch „über 110 Schriften“; auf die aktuelle Zahl bringen.
 - [ ] Muttersprachliche Prüfung der Beispiele und Zuordnungen, besonders bei den neueren Schriften (Westarmenisch, Ottomanisch, Tsakonisch, Sindhi, Shahmukhi, Arebica, Kitab, Jawi, Pegon).
 - [ ] Release-Prüfliste in `README.md` abarbeiten, bevor ein Tag gesetzt wird.
 - [ ] Release-Prüfliste in `README.md` ergänzen: Zweige nicht wie den Tag benennen (sonst scheitert das Pushen des Tags) und vor `git add -A` die Dateiliste mit `git status --short` prüfen.
