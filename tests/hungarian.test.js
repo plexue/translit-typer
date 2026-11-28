@@ -28,16 +28,16 @@ test("Altungarisch: Großbuchstaben ergeben Großformen, auch bei Digraphen", ()
   assert.equal(h("Győr"), "\u{10C8E}\u{10CDF}\u{10CE2}");
 });
 
-test("Altungarisch: Nicht vorhandene Buchstaben bleiben, Ziffern und Satzzeichen auch", () => {
-  assert.equal(h("q w x y"), "q w x y");
+test("Altungarisch: Ziffern und Satzzeichen bleiben", () => {
   assert.equal(h("12, ."), "12, .");
   assert.equal(h(""), "");
 });
 
-test("Altungarisch: 39 Buchstaben in Klein- und Großform, alle im Unicode-Block", () => {
-  const small = new Set(Object.values(SCHEMES.hung.map)), cap = new Set(Object.values(SCHEMES.hung.upper));
-  assert.equal(small.size, 39);
-  assert.equal(cap.size, 39);
+test("Altungarisch: 48 Zeichen (39 Buchstaben, 9 Ligaturen) in Klein- und Großform, alle im Unicode-Block", () => {
+  const one = (v) => [...v].length === 1;
+  const small = new Set(Object.values(SCHEMES.hung.map).filter(one)), cap = new Set(Object.values(SCHEMES.hung.upper).filter(one));
+  assert.equal(small.size, 48);
+  assert.equal(cap.size, 48);
   for (const c of small) assert.ok(c.codePointAt(0) >= 0x10CC0 && c.codePointAt(0) <= 0x10CF2, c);
   for (const c of cap) assert.ok(c.codePointAt(0) >= 0x10C80 && c.codePointAt(0) <= 0x10CB2, c);
 });

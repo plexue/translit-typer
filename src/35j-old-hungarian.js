@@ -1,6 +1,6 @@
 /* ---------- Altungarisch (Rovás, Szekler-ungarische Runen) ---------- */
 /* Eingabe in ungarischer Schreibung, Ausgabe von rechts nach links. Ö und Ü: Nikolsburger Formen, Ű: Rudimenta-Form
-   (Unicode-Tabelle Old Hungarian). Die Ligaturen (AMB, ENC, AND, EMP, ENT, AK, UNK, US, ECH) und die Zahlzeichen fehlen.
+   (Unicode-Tabelle Old Hungarian). Ligaturen, q w x y und Zahlzeichen: siehe 35l-hungarian-extra.js.
    Die Tabellen stehen mit Unicode-Escapes, damit kein Zeichen beim Kopieren verloren geht. */
 SCHEMES.hung = { group: "Historisches Europa", label: "Altungarisch (Rovás)", rtl: true, noCase: true,
   upper: {
