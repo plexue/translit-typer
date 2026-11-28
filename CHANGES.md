@@ -1,3 +1,11 @@
+# 1.2.0 (Basis 1.1.1; fünf neue Schriften)
+- Neu: Hausa Ajami (hau, rtl, Region Afrika, Schriftgruppe Arabische Schrift), Wolofal (wol, rtl, Afrika, Arabische Schrift), Meetei Mayek (mni, Südasien, Indische Schriften), Lontara für Bugis (bug) und Rejang (rej), beide Südostasien. 193 Schriften.
+- Hausa Ajami: h ergibt ح (nach Warsh und der Tabelle von r12a), alle Anfangsvokale stehen auf Alif. ASCII-Ersatz für die Sonderbuchstaben: b', d', k', 'y.
+- Wolofal: eigener Konverter mit Beispielen, Hinweisen und Tests.
+- Meetei Mayek: eigener Konverter mit inhärentem a, Endbuchstaben (Lonsum), Apun Iyek, Vokalzeichen und dem Unicode-Erweiterungsblock (Eingabe mit vorangestelltem +). Das Lonsum ꯢ steht nur bei ausdrücklicher Eingabe; ein i am Wortende nach Vokal ergibt ꯏ.
+- Lontara und Rejang: Endkonsonanten und Verdopplungen entfallen bei Lontara, wie in der Schrift üblich. Für Rejang und Lontara sind die Schriftarten Noto Sans Rejang und Noto Sans Buginese vorgesehen.
+- Neue Dateien: src/39l-meetei-texts.js, src/47g-meetei-register.js, tests/rejang_lontara.test.js, tests/meetei.test.js sowie die Konverter, Registrierungen und Tests für Hausa Ajami und Wolofal; src/22-nusantara.js ist für Rejang und Lontara erweitert. Beispiele sind eigene Wörter; Buchstabentabellen sind Sachinformationen aus Wikipedia, Omniglot, r12a und den Unicode-Tabellen. Nicht von Muttersprachlern geprüft.
+- tests/golden.json neu erzeugt, die bisherigen 188 Schriften unverändert.
 # 1.1.1 (Basis 1.1.0; Jawi und Pegon verbessert)
 - Jawi: Hamza bei Vokalfolgen (laut لاءوت, main ماءين, buih بوءيه, permintaan ڤرمينتاءن) und nach ke- und se- vor Vokalanfang (keenam کئنم, seindah سئنده, seorang سئورڠ). Das Hamza steht als eigener Buchstabe ء wie in der malaysischen Schreibung; die Beispiele der Library of Congress setzen es teils auf einen Träger. Quellen: Library of Congress Jawi-Pegon-Tabelle (Regel 8), Grammatikseite zu Hamzah im Jawi.
 - Pegon: Anfangsformen der Vokale nach der Tabelle der indonesischen Wikipedia („Abjad Pegon“) korrigiert (u أو, é إي, o او, è أي) und die Vokalfolgen ai, au, aé, ao, aê, aè, éi, oi ergänzt (zum Beispiel kai كاي, kaè كاٰي, kéi كَيِ). Ein Hamza gibt es in diesen Vokalfolgen nicht. Noch offen: weitere Vokalfolgen, vokalisierte Form, Sundanesisch eu.
