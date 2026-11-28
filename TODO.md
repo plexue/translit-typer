@@ -1,16 +1,13 @@
 # Offene Punkte / To do
 
-Stand: Version 1.1.1 (veröffentlicht), Arbeit an 1.2.0 (fünf neue Schriften). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.2.0 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
-## In Arbeit (Version 1.2.0)
+## Offen aus Version 1.2.0
 
-Fünf neue Schriften. Vor dem Bauen werden die Quellen gelesen (Seiten von r12a, Omniglot, Unicode) und die Eingabetabellen als Entwurf vorgelegt. Jede Schrift braucht eine passende Schriftart: vorher prüfen, ob es eine Noto-Familie gibt.
-
-- [ ] Hausa Ajami (arabische Schrift, Afrika): Zusatzbuchstaben für ɓ, ɗ, ƙ und ƴ, Vokale mit Hilfszeichen; die genauen Zeichen vorher an der Quelle prüfen.
-- [ ] Wolofal (Wolof in arabischer Schrift, Afrika): alle Vokale mit Hilfszeichen, Zusatzbuchstaben für c, g, ñ, ŋ und p, ع für Vokalfolgen.
-- [ ] Meetei Mayek (Manipuri, Südasien): Hauptblock und Erweiterungsblock (e, o, ii, uu, aai, au, aau) kommen beide hinein (entschieden), dazu Endbuchstaben (Lonsum), Vokalzeichen und Ziffern.
-- [ ] Lontara (Bugis und Makassar, Südostasien): Endkonsonanten fallen weg (entschieden), weil die Schrift keine Zeichen dafür hat; die Hinweise erklären das.
-- [ ] Rejang (Südostasien): Buchstaben, Vokalzeichen, Endkonsonantenzeichen und Virama.
+- [ ] GitHub-Release v1.2.0: Titel und Beschreibung sind noch leer; nachtragen (Text aus `CHANGES.md`).
+- [ ] Schriftarten prüfen: Werden Hausa Ajami und Wolofal ohne Kästchen dargestellt, oder braucht es Scheherazade New? Noto Sans Rejang, Noto Sans Buginese und Noto Sans Meetei Mayek prüfen und eintragen, falls noch nicht geschehen.
+- [ ] Meetei Mayek: offen sind das Lonsum ꯢ, die Satzzeichen des Erweiterungsblocks und die Schreibung der Anfangsvokale e und o (derzeit die moderne Form mit ꯑ).
+- [ ] Muttersprachliche Prüfung von Hausa Ajami, Wolofal, Meetei Mayek, Lontara und Rejang.
 
 ## Offen aus Version 1.1.1
 
@@ -22,13 +19,14 @@ Fünf neue Schriften. Vor dem Bauen werden die Quellen gelesen (Seiten von r12a,
 
 ## Erledigt
 
+- [x] Version 1.2.0: Hausa Ajami, Wolofal, Meetei Mayek (mit Erweiterungsblock), Lontara (Bugis) und Rejang, 193 Schriften, 101 Tests (PR #9).
 - [x] Version 1.1.1: Jawi-Hamza, Pegon Anfangsformen und Vokalfolgen, UI-Test mit längeren Wartezeiten (PR #8).
 - [x] Version 1.1.0: Jawi, Pegon Javanisch und Pegon Sundanesisch, 188 Schriften (PR #7).
 - [x] Version 1.0.0 (PR #6) auf Basis von v70 (PR #5): Westarmenisch, Ottomanisch, Tsakonisch.
 
 ## Ideen und Wünsche
 
-- [ ] Vokalisierungs-Schalter für alle arabisch basierten Schriften: Ausgabe mit und ohne Vokalzeichen, die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Betrifft Arabisch, Persisch, Urdu, Paschto, Sorani, Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon und später Ajami. Das Pegon mit Kasra, Damma und Sukun hängt daran.
+- [ ] Vokalisierungs-Schalter für alle arabisch basierten Schriften: Ausgabe mit und ohne Vokalzeichen, die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Betrifft Arabisch, Persisch, Urdu, Paschto, Sorani, Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon, Hausa Ajami und Wolofal. Das Pegon mit Kasra, Damma und Sukun hängt daran.
 - [ ] Beispieltexte erweitern. Für jede Schrift mehr und längere Texte, mit Quelle und Lizenz in `CHANGES.md` und `NOTICE.md`. Nur gemeinfreie oder frei lizenzierte Texte oder eigene Sätze verwenden.
 - [ ] Sonderformen für Serbisch und Bulgarisch in Kyrillisch (für eine spätere Version zurückgestellt).
 - [ ] Englische Oberfläche (Interface, Hinweise und Beispiele zweisprachig; Umfang noch offen).
@@ -60,12 +58,12 @@ Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und
 
 ### Südostasien
 
-- [ ] Indonesische Abugidas: Batak, Lampung, Sasak, Cham (Lontara und Rejang sind in Arbeit).
+- [ ] Indonesische Abugidas: Batak, Lampung, Sasak, Cham (Lontara und Rejang sind seit 1.2.0 dabei).
 - [ ] Tai Viet, Shan, Mon und Tai Yo (neu in Unicode 17).
 
 ### Südasien
 
-- [ ] Newa, Lepcha, Limbu, Chakma, Saurashtra (Meetei Mayek ist in Arbeit).
+- [ ] Newa, Lepcha, Limbu, Chakma, Saurashtra (Meetei Mayek ist seit 1.2.0 dabei).
 - [ ] Neue Schriften aus Unicode 16 und 17: Ol Onal, Sunuwar, Gurung Khema, Kirat Rai, Tolong Siki, Tulu-Tigalari (wenige Quellen).
 
 ### Europa, Naher Osten, Zentralasien
