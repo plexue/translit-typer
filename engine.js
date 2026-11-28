@@ -837,10 +837,13 @@ function convertPhil(text, id) {
   return out;
 }
 
-/* ---------- Javanisch, Balinesisch, Sundanesisch ---------- */
+/* ---------- Javanisch, Balinesisch, Sundanesisch, Rejang, Lontara ---------- */
 const NU_DATA = {"jv": {"cons": {"k": "ꦏ", "g": "ꦒ", "ng": "ꦔ", "c": "ꦕ", "j": "ꦗ", "ny": "ꦚ", "t": "ꦠ", "d": "ꦢ", "n": "ꦤ", "p": "ꦥ", "b": "ꦧ", "m": "ꦩ", "y": "ꦪ", "r": "ꦫ", "l": "ꦭ", "w": "ꦮ", "s": "ꦱ", "h": "ꦲ", "dh": "ꦝ", "th": "ꦛ"}, "murda": {"k": "ꦑ", "g": "ꦓ", "c": "ꦖ", "ny": "ꦘ", "t": "ꦡ", "n": "ꦟ", "p": "ꦦ", "b": "ꦨ", "s": "ꦯ"}, "ind": {"a": "ꦄ", "i": "ꦆ", "u": "ꦈ", "é": "ꦌ", "o": "ꦎ", "ai": "ꦍ", "ii": "ꦇ"}, "sign": {"i": "ꦶ", "ii": "ꦷ", "u": "ꦸ", "uu": "ꦹ", "é": "ꦺ", "o": "ꦺꦴ", "e": "ꦼ", "aa": "ꦴ", "ai": "ꦻ"}, "fin": {"ng": "ꦁ", "r": "ꦂ", "h": "ꦃ"}, "vir": "꧀", "med": {"y": "ꦾ", "r": "ꦿ"}, "dig": 43472, "punct": {",": "꧈", ".": "꧉"}, "indE": ["ꦄ", "ꦼ"]}, "ban": {"cons": {"k": "ᬓ", "g": "ᬕ", "ng": "ᬗ", "c": "ᬘ", "j": "ᬚ", "ny": "ᬜ", "t": "ᬢ", "d": "ᬤ", "n": "ᬦ", "p": "ᬧ", "b": "ᬩ", "m": "ᬫ", "y": "ᬬ", "r": "ᬭ", "l": "ᬮ", "w": "ᬯ", "s": "ᬲ", "h": "ᬳ", "kh": "ᬔ", "gh": "ᬖ", "ch": "ᬙ", "jh": "ᬛ", "th": "ᬣ", "dh": "ᬥ", "ph": "ᬨ", "bh": "ᬪ", "ś": "ᬰ", "ṣ": "ᬱ", "ṭ": "ᬝ", "ḍ": "ᬟ", "ṇ": "ᬡ"}, "murda": {}, "ind": {"a": "ᬅ", "aa": "ᬆ", "i": "ᬇ", "ii": "ᬈ", "u": "ᬉ", "uu": "ᬊ", "é": "ᬏ", "ai": "ᬐ", "o": "ᬑ"}, "sign": {"aa": "ᬵ", "i": "ᬶ", "ii": "ᬷ", "u": "ᬸ", "uu": "ᬹ", "é": "ᬾ", "ai": "ᬿ", "o": "ᭀ", "e": "ᭂ"}, "fin": {"ng": "ᬂ", "r": "ᬃ", "h": "ᬄ"}, "vir": "᭄", "med": {}, "dig": 6992, "punct": {",": "᭞", ".": "᭟"}, "indE": ["ᬅ", "ᭂ"]}, "sun": {"cons": {"k": "ᮊ", "g": "ᮌ", "ng": "ᮍ", "c": "ᮎ", "j": "ᮏ", "ny": "ᮑ", "t": "ᮒ", "d": "ᮓ", "n": "ᮔ", "p": "ᮕ", "b": "ᮘ", "m": "ᮙ", "y": "ᮚ", "r": "ᮛ", "l": "ᮜ", "w": "ᮝ", "s": "ᮞ", "h": "ᮠ", "q": "ᮋ", "f": "ᮖ", "v": "ᮗ", "z": "ᮐ", "x": "ᮟ", "kh": "ᮮ", "sy": "ᮯ"}, "murda": {}, "ind": {"a": "ᮃ", "i": "ᮄ", "u": "ᮅ", "é": "ᮆ", "o": "ᮇ", "e": "ᮈ", "eu": "ᮉ"}, "sign": {"i": "ᮤ", "u": "ᮥ", "é": "ᮦ", "o": "ᮧ", "e": "ᮨ", "eu": "ᮩ"}, "fin": {"ng": "ᮀ", "r": "ᮁ", "h": "ᮂ"}, "vir": "᮪", "med": {"y": "ᮡ", "r": "ᮢ", "l": "ᮣ"}, "dig": 7088, "punct": {}}};
-const NU_LABEL = { jv:"Javanisch (Hanacaraka)", ban:"Balinesisch", sun:"Sundanesisch" };
-const NU_ALL = ["eu","ai","aa","ii","uu","ā","ī","ū","a","i","u","é","è","ê","e","o"];
+const nuPoints = (start, keys) => { const o = {}; keys.forEach((k, i) => { if (k) o[k] = String.fromCodePoint(start + i); }); return o; };
+NU_DATA.rej = { cons: nuPoints(0xA930, ["k", "g", "ng", "t", "d", "n", "p", "b", "m", "c", "j", "ny", "s", "r", "l", "y", "w", "h", "mb", "ngg", "nd", "nj"]), murda: {}, ind: { a: "\uA946" }, sign: { i: "\uA947", u: "\uA948", e: "\uA949", "é": "\uA949", o: "\uA94B", ai: "\uA94A", au: "\uA94C", eu: "\uA94D", ea: "\uA94E" }, fin: { ng: "\uA94F", n: "\uA950", r: "\uA951", h: "\uA952" }, vir: "\uA953", med: {}, dig: null, punct: {} };
+NU_DATA.bug = { cons: nuPoints(0x1A00, ["k", "g", "ng", "ngk", "p", "b", "m", "mp", "t", "d", "n", "nr", "c", "j", "ny", "nc", "y", "r", "l", "w", "s", null, "h"]), murda: {}, ind: { a: "\u1A15" }, sign: { i: "\u1A17", u: "\u1A18", "é": "\u1A19", o: "\u1A1A", e: "\u1A1B" }, fin: {}, vir: "", dropCoda: true, med: {}, dig: null, punct: { ",": "\u1A1E", ".": "\u1A1E" } };
+const NU_LABEL = { jv:"Javanisch (Hanacaraka)", ban:"Balinesisch", sun:"Sundanesisch", rej:"Rejang", bug:"Lontara (Bugis)" };
+const NU_ALL = ["au","ea","eu","ai","aa","ii","uu","ā","ī","ū","a","i","u","é","è","ê","e","o"];
 const NU_NORM = { "ā":"aa", "ī":"ii", "ū":"uu", "è":"é", "ê":"e" };
 for (const id in NU_DATA) {
   const d = NU_DATA[id];
@@ -884,11 +887,12 @@ function convertNusa(text, id) {
       if (medAt(j)) { med = d.med[t[j]]; j++; }
       const w = vowelAt(j);
       if (w) { out += letter + med + vsign(w); i = j + w.length; prevSyl = true; }
+      else if (d.dropCoda) { i = j; prevSyl = false; }
       else { out += letter + d.vir; i = j; prevSyl = false; }
       continue;
     }
     prevSyl = false;
-    if (/[0-9]/.test(c)) { out += String.fromCodePoint(d.dig + Number(c)); i++; continue; }
+    if (d.dig != null && /[0-9]/.test(c)) { out += String.fromCodePoint(d.dig + Number(c)); i++; continue; }
     if (d.punct[c] && (c === "," || !t[i + 1] || /\s/.test(t[i + 1]))) { out += d.punct[c]; i++; continue; }
     out += src[i]; i++;
   }
@@ -1763,7 +1767,7 @@ const REGIONS = [
   { name:"Zentralasien",           ids:["uz","kk","ky","tg","tk","kaa","ug","dng","mn","wbl"] },
   { name:"Ostasien",               ids:["ko","hira","kata","bopo","mnt","mnc","sib","tod","phags","lisu","ii"] },
   { name:"Südasien",               ids:["hi","bn","pa","gu","or","ta","te","kn","ml","si","bo","olck","mr","ne","sa","mai","doi","hne","anp","as","sd","pnb"] },
-  { name:"Südostasien",            ids:["th","lo","my","km","tth","ntl","vi","jv","ban","sun","bay","hnn","buh","tbw"] },
+  { name:"Südostasien",            ids:["th","lo","my","km","tth","ntl","vi","jv","ban","sun","rej","bug","bay","hnn","buh","tbw"] },
   { name:"Afrika",                 ids:["tfng","gez","cop","egy","mrc","mrh","nko","adlm","vai","bam","osm","bass","gara","mnd","med"] },
   { name:"Nordamerika",            ids:["chr","cr","oj","iu","dsrt"] }
 ];
@@ -1779,7 +1783,7 @@ const SCRIPTGROUPS = [
   { name:"Altorientalische Schriften", ids:["phn", "uga", "peo"] },
   { name:"Indische Schriften (Brahmi)", ids:["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "si", "bo", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as"] },
   { name:"Festlandsüdostasien", ids:["th", "lo", "my", "km", "tth", "ntl"] },
-  { name:"Indonesische Schriften", ids:["jv", "ban", "sun"] },
+  { name:"Indonesische Schriften", ids:["jv", "ban", "sun", "rej", "bug"] },
   { name:"Philippinische Schriften", ids:["bay", "hnn", "buh", "tbw"] },
   { name:"Koreanisch und Japanisch", ids:["ko", "hira", "kata"] },
   { name:"Mongolisch und Phags-pa", ids:["mnt", "mnc", "sib", "tod", "phags"] },
@@ -2806,6 +2810,23 @@ Object.assign(NOTES, {
   "jawi": "Jawi: Malaiisch in arabischer Schrift, Eingabe in Rumi (lateinische Schreibung), von rechts nach links. Konsonanten: b ب, p ڤ, t ت, c چ, j ج, d د, r ر, z ز, s س, f ف, k ک, g ݢ, l ل, m م, n ن, w و, h ه, y ي, v ۏ, ng ڠ, ny ڽ, sy ش, kh خ, gh غ, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale nach den üblichen Regeln der Schreibung: a steht am Wortanfang als ا, mitten im Wort in offener Silbe als ا und in geschlossener gar nicht (makan ماکن), am Wortende als ا (bei zweisilbigen Wörtern wie mata مات entfällt es nach b t p s g n ny c k j m y); e (Pepet) steht am Wortanfang als ا, mitten im Wort nicht und am Ende als ى; é (Taling) ergibt ي (am Anfang اي); i ergibt ي, o und u ergeben و · Hamza: ai, au und oi mitten im Wort in geschlossener Silbe stehen mit ء (laut لاءوت, main ماءين), in offener Silbe ohne; ui ergibt وءي (buih بوءيه); aa ergibt ء nach dem ersten a (permintaan ڤرمينتاءن); nach ke- und se- vor einem Wort mit Vokal am Anfang ersetzt ئ das Alif (keenam کئنم, seindah سئنده, seorang سئورڠ) · k ergibt immer ک; am Silbenende einheimischer Wörter schreibt man ق, dafür q tippen (éloq ايلوق) · Ausnahmen wie ada اد, dia دي, kita کيت, tiga تيݢ und suka سوک sind als Wortliste eingebaut (nur ohne Affixe) · Wiederholung: anak2 ergibt انک٢ · Ziffern bleiben westlich; Satzzeichen ⹁ ⁏ ؟ · Backslash trennt Kombinationen (n\\g) · Das ist eine Näherung: Die Schreibung hat viele Ausnahmen, und Wörter mit Affixen werden als ein Wort behandelt. Das Hamza steht hier als eigener Buchstabe ء wie in der malaysischen Schreibung; die Beispiele der Library of Congress setzen es teils auf einen Träger. Nicht von Muttersprachlern geprüft",
   "pegj": "Pegon (Javanisch): Javanisch in arabischer Schrift, kahle Form (keine Vokalzeichen außer Pepet und Fatha bei é und o), Eingabe in lateinischer Schreibung, von rechts nach links. Konsonanten: b ب, c چ, d د, dh ڎ, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ڤ, r ر, s س, t ت, th ڟ, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale nach einem Konsonanten: a ا, i ي, u و, é und è َي (mit Fatha), o َو (mit Fatha), e (Pepet) ۤ · Am Wortanfang: a أ, i إ, u أو, é إي, è أي, o او, e اۤ · Vokalfolgen nach einem Konsonanten: ai كاي, au كاو, aé كاَي, ao كاَو, aê كاۤ, aè كاٰي, éi كَيِ, oi كَوِ · ia ergibt ييا und ua ووا (Annahme) · Am Wortanfang bekommen Nasal plus Verschlusslaut ein vorangestelltes اَ (mbah اَمباه), andere Konsonantenfolgen Pepet nach dem ersten Konsonanten (kraton كۤراتَون) · Wiederholung: anggota2 ergibt ٢; Ziffern in arabisch-indischer Form · Quelle der Vokalfolgen und Anfangsformen: indonesische Wikipedia „Abjad Pegon“ · Noch nicht umgesetzt: weitere Vokalfolgen (zum Beispiel aa, ae, ea) und die vokalisierte Form mit Kasra, Damma und Sukun · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft",
   "pegs": "Pegon (Sundanesisch): Sundanesisch in arabischer Schrift, kahle Form wie beim Javanischen, Eingabe in lateinischer Schreibung, von rechts nach links. Unterschiede zum Javanischen: p und f ergeben beide ف, es gibt kein dh und th. Konsonanten: b ب, c چ, d د, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ف, r ر, s س, t ت, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale, Vokalfolgen, Wortanfang, Cluster und Wiederholung wie beim Javanischen; e und eu ergeben ۤ · Offen: die genaue Schreibung von eu und weitere Vokalfolgen sowie die vokalisierte Form · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft"
+});
+/* ---------- Beispiele und Hinweise für Rejang und Lontara ---------- */
+Object.assign(EXAMPLES, {
+  "rej": [
+    "rejang, bangsa, kandang, tangga, kan, kar, kah, pak",
+    "ka kai kau kea keu ke ki ku ko",
+    "a i u e o ai au ea eu ng ny mb ngg nd nj k g t d n p b m c j s r l y w h"
+  ],
+  "bug": [
+    "ugi, bugis, lapa, lappa, pale, palé, jajiangngi",
+    "mpa ngka nca nra ka ga nga pa ba ma ta da na ca ja nya ya ra la wa sa ha",
+    "a i u é e o, ka ki ku ké ke ko."
+  ]
+});
+Object.assign(NOTES, {
+  "rej": "Rejang: Schrift der Rejang auf Sumatra, Eingabe in lateinischer Schreibung, von links nach rechts. Konsonanten (mit inhärentem a): k, g, ng, t, d, n, p, b, m, c, j, ny, s, r, l, y, w, h; mit Nasal davor: mb, ngg, nd, nj · Vokale: a ist inhärent, am Wortanfang steht ꥆ; i ꥇ, u ꥈ, e ꥉ, o ꥋ, ai ꥊ, au ꥌ, ea ꥎ, eu ꥍ; andere Anfangsvokale bekommen ꥆ davor · Endkonsonanten: n ꥐ, ng ꥏ, r ꥑ, h ꥒ (auch für den Stimmritzenverschluss); alle anderen Konsonanten am Silbenende bekommen das Virama ꥓ · Ziffern und Satzzeichen bleiben lateinisch · Backslash trennt Kombinationen (ke\\ng) · Quelle: r12a, Rejang orthography notes (Entwurf) · Nicht von Muttersprachlern geprüft",
+  "bug": "Lontara (Bugis): Schrift der Bugis und Makassar auf Sulawesi, hier nach der Bugis-Schreibung, Eingabe in lateinischer Schreibung, von links nach rechts. Konsonanten (mit inhärentem a): k, g, ng, p, b, m, t, d, n, c, j, ny, y, r, l, w, s, h; mit Nasal davor: mp ᨇ, nc ᨏ, ngk ᨃ, nr ᨋ · Vokale: a ist inhärent; i ᨗ, u ᨘ, é ᨙ, o ᨚ, e (Schwa) ᨛ; Anfangsvokale bekommen ᨕ davor · Endkonsonanten und Verdopplungen schreibt die Schrift nicht: Sie werden weggelassen (lappa und lapa ergeben beide ᨒᨄ), ebenso ein einzelner Konsonant ohne Vokal · Komma und Punkt ᨞, Ziffern bleiben lateinisch · Offen: eine eigene Variante für Makassar ohne die Nasalbuchstaben · Backslash trennt Kombinationen · Quelle: r12a, Buginese orthography notes · Nicht von Muttersprachlern geprüft"
 });
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
