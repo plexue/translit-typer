@@ -11,21 +11,21 @@
   "theme_color": "#faf7f2",
   "icons": [
     {
-      "src": "icons/icon-192_v67.png",
+      "src": "icons/icon-192_v67.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512_v67.png",
+      "src": "icons/icon-512_v67.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-512_v67.png",
+      "src": "icons/icon-maskable-512_v67.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "maskable"
     }
   ]
