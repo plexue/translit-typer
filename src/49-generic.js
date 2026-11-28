@@ -61,9 +61,9 @@ function registerSchemes() {
 }
 registerSchemes();
 
-function convert(text, id) {
+function convert(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
-  return sc.convert(text);
+  return sc.convert(text, opts);
 }
 

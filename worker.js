@@ -4,7 +4,7 @@ importScripts("engine.js");
 self.onmessage = (ev) => {
   const d = ev.data || {};
   try {
-    if (d.type === "convert") self.postMessage({ seq: d.seq, out: convert(d.text, d.id) });
+    if (d.type === "convert") self.postMessage({ seq: d.seq, out: convert(d.text, d.id, d.opts) });
     else if (d.type === "missing") self.postMessage({ seq: d.seq, list: findMissingWords(d.words, d.id) });
     else self.postMessage({ seq: d.seq, error: "Unbekannter Typ: " + d.type });
   } catch (e) {

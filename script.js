@@ -17,6 +17,9 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 const ASYNC_MIN = 400;
 const convClient = createWorkerClient("worker.js", typeof Worker !== "undefined" ? Worker : null);
 let convSeq = 0;
+const VOWEL_KEY = "translit.vowels";
+let vowelsOn = store.get(VOWEL_KEY, "0") === "1";
+const convOpts = () => (SCHEMES[lang.value].vocalize && vowelsOn) ? { vowels: true } : {};
 
 function isDark() {
   const t = root.dataset.theme;
@@ -203,8 +206,8 @@ function applyOutput(job, out) {
 }
 const convQueue = createLatestQueue(async (job) => {
   let out;
-  try { out = (await convClient.call("convert", { id: job.id, text: job.text })).out; }
-  catch (e) { out = convert(job.text, job.id); }
+  try { out = (await convClient.call("convert", { id: job.id, text: job.text, opts: job.opts })).out; }
+  catch (e) { out = convert(job.text, job.id, job.opts); }
   applyOutput(job, out);
 });
 
@@ -212,14 +215,14 @@ function update() {
   const seq = ++convSeq;
   saver.schedule();
   if (mdOn) { renderMd(); bus.emit("render"); return; }
-  const job = { seq, id: lang.value, text: inp.value };
+  const job = { seq, id: lang.value, text: inp.value, opts: convOpts() };
   if (job.text.length > ASYNC_MIN && convClient.available) {
     $("inInfo").textContent = `${job.text.length} Zeichen`;
     $("outInfo").textContent = `${SCHEMES[job.id].label} · wird berechnet …`;
     convQueue.push(job);
     return;
   }
-  applyOutput(job, convert(job.text, job.id));
+  applyOutput(job, convert(job.text, job.id, job.opts));
 }
 
 const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddd": "ddd", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "bs": "bs", "sd": "sd", "pnb": "pa-Arab", "bsar": "bs-Arab", "bear": "be-Arab"};
@@ -233,6 +236,7 @@ function onLangChange() {
   mdOut.dir = SCHEMES[lang.value].rtl ? "rtl" : "ltr";
   /* lang-Attribut schaltet die OpenType-locl-Formen (bg, sr, mk) der Schriftart ein */
   const tag = LANG_TAG[lang.value] || ""; outp.lang = tag; mdOut.lang = tag;
+  $("vowelOpt").hidden = !SCHEMES[lang.value].vocalize;
   buildKeys(); renderRules(); update();
   bus.emit("langchange");
 }
@@ -329,7 +333,7 @@ function mdBlocks(lines) {
   return out;
 }
 const mdParse = (src) => mdBlocks(src.replace(/\r\n?/g, "\n").split("\n"));
-const mdConv = (v, kind) => { const id = lang.value; if (!mdOpts.text) return v; if (kind === "code" && !mdOpts.code) return v; if (kind === "link" && !mdOpts.links) return v; return convert(v, id); };
+const mdConv = (v, kind) => { const id = lang.value; if (!mdOpts.text) return v; if (kind === "code" && !mdOpts.code) return v; if (kind === "link" && !mdOpts.links) return v; return convert(v, id, convOpts()); };
 function mdRenderInline(nodes, parent, kind) {
   for (const n of nodes) {
     let el;
@@ -449,6 +453,8 @@ $("clear").addEventListener("click", () => { inp.value = ""; update(); inp.focus
 $("example").addEventListener("click", () => { inp.value = mdOn ? mdSample(lang.value) : nextExample(lang.value); update(); inp.focus(); });
 inp.addEventListener("input", update);
 lang.addEventListener("change", onLangChange);
+$("vowelToggle").checked = vowelsOn;
+$("vowelToggle").addEventListener("change", () => { vowelsOn = $("vowelToggle").checked; store.set(VOWEL_KEY, vowelsOn ? "1" : "0"); update(); });
 
 buildSelect();
 buildExamples();
