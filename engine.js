@@ -2147,6 +2147,129 @@ SCHEMES.wol = { group: "Afrika", label: "Wolofal (Wolof)", type: "wolofal", rtl:
 REGIONS.find((r) => r.name === "Afrika").ids.push("wol");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("wol");
 SCRIPT_OF.wol = "Arabische Schrift";
+/* ---------- Hausa Ajami (Warsh, Kano-Stil) ---------- */
+const HA_CONS = { b: "ب", "ɓ": "ݑ", t: "ت", d: "د", "ɗ": "ط", c: "ث", j: "ج", k: "ک", "ƙ": "ࢼ", g: "غ", "ʼ": "ع", f: "ࢻ", s: "س", z: "ز", h: "ح", m: "م", n: "ࢽ", w: "و", r: "ر", l: "ل", y: "ی", "ƴ": "ۑ", sh: "ش", ts: "ڟ", kw: "ݣ", gw: "ࣃ", "ƙw": "ࣄ" };
+const HA_KEYS = Object.keys(HA_CONS).sort((a, b) => b.length - a.length);
+const HA_VOW = { a: "\u064E", e: "\u065C", i: "\u0650", o: "\u064F", u: "\u064F" };
+const HA_LONG = { a: "ا", e: "ی", i: "ی", o: "و", u: "و" };
+const HA_PUNCT = { ",": "،", ";": "؛", "?": "؟" };
+const HA_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const HA_SHADDA = "\u0651", HA_SUKUN = "\u0652";
+
+function haWord(w) {
+  const U = [], ch = Array.from(w);
+  for (let i = 0; i < ch.length;) {
+    const c = ch[i];
+    if (c === "\\") { U.push({ t: "s" }); i++; continue; }
+    if (HA_VOW[c]) {
+      if (c === "a" && (ch[i + 1] === "i" || ch[i + 1] === "u") && ch[i + 2] !== ch[i + 1]) { U.push({ t: "d", k: ch[i + 1] === "i" ? "ی" : "و" }); i += 2; continue; }
+      const long = ch[i + 1] === c; U.push({ t: "v", k: c, long }); i += long ? 2 : 1; continue;
+    }
+    const key = HA_KEYS.find((k) => k.split("").every((x, n) => ch[i + n] === x));
+    if (key) {
+      i += key.length;
+      const gem = key.split("").every((x, n) => ch[i + n] === x);
+      if (gem) i += key.length;
+      U.push({ t: "c", k: key, gem }); continue;
+    }
+    U.push({ t: "x", k: c }); i++;
+  }
+  let out = "";
+  U.forEach((u, i) => {
+    const prev = U[i - 1], next = U[i + 1], after = prev && prev.t === "c";
+    if (u.t === "x") { out += u.k; return; }
+    if (u.t === "d") { out += (after ? "" : "ا") + HA_VOW.a + u.k + HA_SUKUN; return; }
+    if (u.t === "v") { out += (after ? "" : "ا") + HA_VOW[u.k] + (u.long ? HA_LONG[u.k] : ""); return; }
+    if (u.t !== "c") return;
+    out += HA_CONS[u.k] + (u.gem ? HA_SHADDA : "");
+    if (next && (next.t === "v" || next.t === "d")) return;
+    if (!u.gem) out += HA_SUKUN;
+  });
+  return out;
+}
+
+function convertHausa(text) {
+  const s = String(text).normalize("NFC").toLowerCase()
+    .replace(/([bdk])['ʼ’]/g, (m, c) => ({ b: "ɓ", d: "ɗ", k: "ƙ" })[c])
+    .replace(/['ʼ’]y/g, "ƴ").replace(/['ʼ’]/g, "ʼ").normalize("NFC");
+  const L = (c) => !!c && /[\p{L}\p{M}\\ʼ]/u.test(c);
+  let out = "", i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (L(c)) { let j = i; while (j < s.length && L(s[j])) j++; out += haWord(s.slice(i, j)); i = j; continue; }
+    out += /[0-9]/.test(c) ? HA_DIGITS[+c] : (HA_PUNCT[c] || c); i++;
+  }
+  return out;
+}
+
+SCHEMES.hau = { group: "Afrika", label: "Hausa Ajami", type: "hausa", rtl: true, noCase: true, map: Object.assign({}, HA_CONS, HA_VOW) };
+REGIONS.find((r) => r.name === "Afrika").ids.push("hau");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("hau");
+SCRIPT_OF.hau = "Arabische Schrift";
+/* ---------- Meetei Mayek (Manipuri) ---------- */
+const mtPoints = (start, keys) => { const o = {}; keys.forEach((k, i) => { if (k) o[k] = String.fromCodePoint(start + i); }); return o; };
+const MT_CONS = Object.assign(
+  mtPoints(0xABC0, ["k", "s", "l", "m", "p", "n", "c", "t", "kh", "ng", "th", "w", "y", "h", null, null, "ph", null, "g", "jh", "r", "b", "j", "d", "gh", "dh", "bh"]),
+  { ch: "\uABC6" },
+  mtPoints(0xAAE2, ["ç", "ñ", "ṭ", "ṭh", "ḍ", "ḍh", "ṇ", "ś", "ṣ"]));
+const MT_LONSUM = { k: "\uABDB", l: "\uABDC", m: "\uABDD", p: "\uABDE", n: "\uABDF", t: "\uABE0", ng: "\uABE1" };
+const MT_SIGN = { aa: "\uABE5", i: "\uABE4", u: "\uABE8", e: "\uABE6", o: "\uABE3", ou: "\uABE7", ei: "\uABE9",
+  ai: "\uABE5\uABCF", aai: "\uABE5\uABCF", au: "\uABE5\uABCE", aau: "\uABE5\uABCE",
+  "+ii": "\uAAEB", "+uu": "\uAAEC", "+aai": "\uAAED", "+au": "\uAAEE", "+aau": "\uAAEF", "ṅ": "\uABEA" };
+const MT_LETTER = { "+e": "\uAAE0", "+o": "\uAAE1" };
+const MT_INDEP = { a: "\uABD1", i: "\uABCF", u: "\uABCE" };
+const MT_VKEYS = ["+aau", "+aai", "+au", "+ii", "+uu", "+e", "+o", "aau", "aai", "aa", "ai", "au", "ou", "ei", "ṅ", "a", "i", "u", "e", "o"];
+const MT_CKEYS = Object.keys(MT_CONS).sort((a, b) => b.length - a.length);
+const MT_KILLER = "\uABED", MT_STOP = "\uABEB";
+
+function mtWord(w) {
+  const t = w.normalize("NFC"), U = []; let i = 0;
+  while (i < t.length) {
+    if (t[i] === "\\") { U.push({ t: "s" }); i++; continue; }
+    const v = MT_VKEYS.find((k) => t.startsWith(k, i));
+    if (v) { U.push({ t: "v", k: v }); i += v.length; continue; }
+    const c = MT_CKEYS.find((k) => t.startsWith(k, i));
+    if (c) { U.push({ t: "c", k: c }); i += c.length; continue; }
+    U.push({ t: "x", k: t[i] }); i++;
+  }
+  let out = "";
+  U.forEach((u, n) => {
+    const prev = U[n - 1], next = U[n + 1];
+    if (u.t === "x") { out += u.k; return; }
+    if (u.t === "c") {
+      if (next && next.t === "v") { out += MT_CONS[u.k]; return; }
+      out += MT_LONSUM[u.k] || (MT_CONS[u.k] + MT_KILLER); return;
+    }
+    if (u.t !== "v") return;
+    if (MT_LETTER[u.k]) { out += MT_LETTER[u.k]; return; }
+    if (u.k === "ṅ") { out += (prev && prev.t !== "s" ? "" : MT_INDEP.a) + MT_SIGN["ṅ"]; return; }
+    const after = prev && prev.t === "c";
+    if (u.k === "a") { out += after ? "" : MT_INDEP.a; return; }
+    if (after) { out += MT_SIGN[u.k] || ""; return; }
+    out += MT_INDEP[u.k] || (MT_INDEP.a + MT_SIGN[u.k]);
+  });
+  return out;
+}
+
+function convertMeetei(text) {
+  const s = String(text).normalize("NFC").toLowerCase().normalize("NFC");
+  const L = (c) => !!c && /[\p{L}\p{M}\\+]/u.test(c);
+  let out = "", i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (L(c)) { let j = i; while (j < s.length && L(s[j])) j++; out += mtWord(s.slice(i, j)); i = j; continue; }
+    if (/[0-9]/.test(c)) out += String.fromCodePoint(0xABF0 + +c);
+    else if (c === "." && (!s[i + 1] || /\s/.test(s[i + 1]))) out += MT_STOP;
+    else out += c;
+    i++;
+  }
+  return out;
+}
+
+SCHEMES.mni = { group: "Südasien", label: "Meetei Mayek (Manipuri)", type: "meetei", rtl: false, noCase: true, map: Object.assign({}, MT_CONS, { a: MT_INDEP.a, i: MT_INDEP.i, u: MT_INDEP.u }, MT_LETTER) };
+REGIONS.find((r) => r.name === "Südasien").ids.push("mni");
+SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("mni");
+SCRIPT_OF.mni = "Indische Schriften (Brahmi)";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -2896,6 +3019,28 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   "wol": "Wolofal: Wolof in arabischer Schrift (Ajami), Eingabe in der lateinischen Wolof-Schreibung, von rechts nach links. Konsonanten: b ب, c ݖ, d د, f ف, g گ, h ه, j ج, k ک, l ل, m م, n ن, ñ ݧ, ŋ ݝ, p ݒ, q ق, r ر, s س, t ت, w و, x خ, y ي · Vokale stehen als Zeichen am Konsonanten: a ◌َ, à ◌ࣵ, e ◌ࣹ, é ◌ࣺ, ë ◌ࣴ, i ◌ِ, o ◌ࣷ, ó ◌ࣸ, u ◌ُ · Lange Vokale (Doppelbuchstabe) bekommen einen Stützbuchstaben: aa ا, ii ي, uu و, ëë ع (mit dem Zeichen davor und danach); am Wortanfang steht ا als Träger und für langes a آ · Ein Konsonant ohne Vokal am Silbenende bekommt Sukun (◌ْ), außer ein Nasal vor einem Verschlusslaut (mb, nd, nj, ng …); ein doppelter Konsonant bekommt Shadda (◌ّ) · Ziffern arabisch-indisch (Annahme), Satzzeichen ، ؛ ؟ · Backslash trennt Kombinationen · Offen: lange Vokale mit Akzent (ée, óo) und Buchstaben für arabische Fremdwörter · Quelle: r12a, Wolof orthography notes (Entwurf), und Wikipedia, Wolofal alphabet · Nicht von Muttersprachlern geprüft"
 });
+/* ---------- Beispiele und Hinweise für Hausa Ajami ---------- */
+Object.assign(EXAMPLES, {
+  "hau": [
+    "hausa, harshen hausa, ɗaki, ƙasa, ƴa, kai, gida",
+    "b'aure, d'aki, k'asa, 'ya, shiga, tsada, kasuwa",
+    "a e i o u aa ee ii oo uu ai au, b ɓ t d ɗ c j k ƙ g f s z h m n w r l y ƴ sh ts kw gw ƙw"
+  ]
+});
+Object.assign(NOTES, {
+  "hau": "Hausa Ajami: Hausa in arabischer Schrift (Warsh-Schreibung im Kano-Stil), Eingabe in der lateinischen Boko-Schreibung, von rechts nach links. Konsonanten: b ب, ɓ ݑ, t ت, d د, ɗ ط, c ث, j ج, k ک, ƙ ࢼ, g غ, ʼ ع, f ࢻ, s س, z ز, h ح, m م, n ࢽ, w و, r ر, l ل, y ی, ƴ ۑ, sh ش, ts ڟ, kw ݣ, gw ࣃ, ƙw ࣄ · Eingabehilfen: b' d' k' 'y ergeben ɓ ɗ ƙ ƴ, ein einzelnes ' ergibt ʼ · Vokale: a ◌َ, e ◌ٜ, i ◌ِ, o und u ◌ُ; lange Vokale als Doppelbuchstabe mit Stützbuchstaben (aa ا, ii ی, ee ی, uu و, oo و); ai und au ergeben das Zeichen a plus ی bzw. و mit Sukun · Am Wortanfang steht ا als Träger (Annahme) · Doppelte Konsonanten bekommen Shadda (◌ّ), ein Konsonant ohne Vokal Sukun (◌ْ) · Ziffern arabisch-indisch, Satzzeichen ، ؛ ؟ (Annahme) · Backslash trennt Kombinationen (s\\h) · Offen: Hamza-Formen und die genaue Schreibung der Anfangsvokale; h steht als ح (r12a), manche Quellen schreiben ه · Quellen: r12a, Hausa (ajami) orthography notes; Wikipedia, Hausa Ajami; Unicode-Vorschlag N4959 · Nicht von Muttersprachlern geprüft"
+});
+/* ---------- Beispiele und Hinweise für Meetei Mayek ---------- */
+Object.assign(EXAMPLES, {
+  "mni": [
+    "meitei mayek, mitei mayek, kok sam lai",
+    "mit, huk, chil, yaang, ngou, khou, thou, til, wai",
+    "a e i o u aa ei ou, k s l m p n c t kh ng th w y h ph g jh r b j d gh dh bh, +e +o +ii +uu"
+  ]
+});
+Object.assign(NOTES, {
+  "mni": "Meetei Mayek: Schrift des Manipuri (Meitei), Eingabe in lateinischer Umschrift, von links nach rechts. Buchstaben: k ꯀ, s ꯁ, l ꯂ, m ꯃ, p ꯄ, n ꯅ, c (auch ch) ꯆ, t ꯇ, kh ꯈ, ng ꯉ, th ꯊ, w ꯋ, y ꯌ, h ꯍ, ph ꯐ, g ꯒ, jh ꯓ, r ꯔ, b ꯕ, j ꯖ, d ꯗ, gh ꯘ, dh ꯙ, bh ꯚ · Vokale: a ist inhärent; am Wortanfang a ꯑ, i ꯏ, u ꯎ, e ꯑꯦ, o ꯑꯣ; nach einem Konsonanten aa ꯥ, i ꯤ, u ꯨ, e ꯦ, o ꯣ, ou ꯧ, ei ꯩ; ai und au ergeben ꯥ plus ꯏ bzw. ꯎ (so schreibt man lai ꯂꯥꯏ), ṅ ergibt das Zeichen Nung ꯪ · Das Wort yang schreibt man ꯌꯥꯡ, also mit aa: yaang · Am Silbenende stehen Endbuchstaben (Lonsum): k ꯛ, l ꯜ, m ꯝ, p ꯞ, n ꯟ, t ꯠ, ng ꯡ; andere Konsonanten ohne Vokal bekommen den Vokalkiller Apun Iyek ꯭ · Erweiterungsblock (Unicode Meetei Mayek Extensions): ç ꫢ, ñ ꫣ, ṭ ꫤ, ṭh ꫥ, ḍ ꫦ, ḍh ꫧ, ṇ ꫨ, ś ꫩ, ṣ ꫪ; mit vorangestelltem + die Vokale +e ꫠ, +o ꫡ und die Zeichen +ii ꫫ, +uu ꫬ, +aai ꫭ, +au ꫮ, +aau ꫯ · Ziffern ꯰ bis ꯹, ein Punkt am Satzende ergibt ꯫ · Backslash trennt Kombinationen · Offen: Endbuchstabe ꯢ, Satzzeichen des Erweiterungsblocks, Schreibung der Anfangsvokale e und o (hier die moderne Form mit ꯑ) · Quellen: Wikipedia, Meitei script; Omniglot; Unicode-Tabellen Meetei Mayek und Meetei Mayek Extensions · Nicht von Muttersprachlern geprüft"
+});
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -3200,6 +3345,10 @@ CONVERTERS.tsakonian = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).repl
 CONVERTERS.jawipegon = (t, id, sc) => convertJawiPegon(t, id);
 /* ---------- Wolofal: Konverter anmelden ---------- */
 CONVERTERS.wolofal = (t, id, sc) => convertWolofal(t);
+/* ---------- Hausa Ajami: Konverter anmelden ---------- */
+CONVERTERS.hausa = (t, id, sc) => convertHausa(t);
+/* ---------- Meetei Mayek: Konverter anmelden ---------- */
+CONVERTERS.meetei = (t, id, sc) => convertMeetei(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
