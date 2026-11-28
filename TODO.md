@@ -6,6 +6,7 @@ Stand: Version 1.0.0, Arbeit an 1.1.0 (Jawi und Pegon). Diese Datei wird bei jed
 
 - [ ] Jawi (`jawi`, Malaiisch in arabischer Schrift, Eingabe in Rumi). Entschieden: Vokale regelbasiert nach den Tendenzen der Rechtschreibung (Näherung mit Ausnahmen), `k` ergibt ک und `q` ergibt ق, Zahlen westlich, Wiederholung mit `anak2`. Beispiele aus Wikipedia und eigene Wörter, Quelle in `NOTICE.md`.
 - [ ] Pegon Javanisch (`pegj`) und Pegon Sundanesisch (`pegs`): kahle Form mit e-pepet (ۤ) und Fatha bei é und o, Cluster am Wortanfang (Nasal plus Verschlusslaut: vorangestelltes اَ; sonst Pepet). Vokalisierte Variante über den Vokalisierungs-Schalter (siehe unten). Madurisch und Gorontalo später.
+- [ ] Pegon: Vokalfolgen mit Hamza-Sonderformen (zum Beispiel aa, ai, au, ae, ao) nach der Tabelle der Wikipedia-Seite zu Pegon. Bisher werden die Vokale nur hintereinander geschrieben (außer ia und ua). Vorher die Tabelle vollständig lesen: im Auszug fehlen Teile (zum Beispiel o am Wortanfang, derzeit اَو angenommen).
 - Region Südostasien, Schriftgruppe Arabische Schrift, eigener Konverter wie bei Ottomanisch; Persisch und Sindhi bleiben unberührt.
 
 ## Ideen und Wünsche
