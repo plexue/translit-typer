@@ -1,0 +1,7 @@
+DirectoryIndex index_v43.html
+<FilesMatch "^(sw\.js|index_.*\.html)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "_v[0-9]+\.(css|js|png)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
