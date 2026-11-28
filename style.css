@@ -457,3 +457,6 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
   .panel.left textarea { min-height: clamp(5rem, 14vh, 9rem); font-size: 1.15rem; }
   .panel.right textarea, .panel.right .md-out { min-height: clamp(9rem, 32vh, 22rem); }
 }
+.vowel-opt { padding: 4px 12px; font-size: 0.9rem; }
+.vowel-opt[hidden] { display: none; }
+.vowel-opt label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
