@@ -1,0 +1,13 @@
+{
+  "name": "translit-typer",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-engine.js",
+    "check": "node tools/build-engine.js --check",
+    "test": "node --test tests/",
+    "golden": "node tools/make-golden.js"
+  },
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Live transliteration from Latin into more than 180 scripts"
+}
