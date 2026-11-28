@@ -460,3 +460,7 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 .vowel-opt { padding: 4px 12px; font-size: 0.9rem; }
 .vowel-opt[hidden] { display: none; }
 .vowel-opt label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* Swanisch: Noto Serif Georgian hat die Kombinationszeichen (U+0302, U+0304, U+0308) nicht in der cmap
+   (notofonts/georgian #7), im Browser erscheinen Kästchen. Segoe UI zeichnet sie (Windows). */
+textarea:lang(sva), .md-out:lang(sva), #rules[data-lang="sva"] .rt-out { font-family: "Segoe UI", var(--serif); }
