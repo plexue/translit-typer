@@ -9,7 +9,7 @@ const REGIONS = [
   { name:"Sibirien",               ids:["sah","bua","tyv","alt","kjh","cjs","evn","ckt","yrk","kca","mns","sel","eve","gld","itl","dlg","kpy","alr","niv","neg","ude","tof","ess"] },
   { name:"Zentralasien",           ids:["uz","kk","ky","tg","tk","kaa","ug","dng","mn","wbl"] },
   { name:"Ostasien",               ids:["ko","hira","kata","bopo","mnt","mnc","sib","tod","phags","lisu","ii"] },
-  { name:"Südasien",               ids:["hi","bn","pa","gu","or","ta","te","kn","ml","si","bo","olck","mr","ne","sa","mai","doi","hne","anp","as"] },
+  { name:"Südasien",               ids:["hi","bn","pa","gu","or","ta","te","kn","ml","si","bo","olck","mr","ne","sa","mai","doi","hne","anp","as","sd","pnb"] },
   { name:"Südostasien",            ids:["th","lo","my","km","tth","ntl","vi","jv","ban","sun","bay","hnn","buh","tbw"] },
   { name:"Afrika",                 ids:["tfng","gez","cop","egy","mrc","mrh","nko","adlm","vai","bam","osm","bass","gara","mnd","med"] },
   { name:"Nordamerika",            ids:["chr","cr","oj","iu","dsrt"] }

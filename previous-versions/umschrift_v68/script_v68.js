@@ -222,7 +222,7 @@ function update() {
   applyOutput(job, convert(job.text, job.id));
 }
 
-const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddd": "ddd", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "bs": "bs"};
+const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddd": "ddd", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "bs": "bs", "sd": "sd", "pnb": "pa-Arab"};
 function onLangChange() {
   inp.placeholder = (EXAMPLES[lang.value] || [""])[0];
   syncExamples();
@@ -526,6 +526,9 @@ onLangChange();
   addAlias("ar fa ur ps ckb", "arabische schrift perso-arabisch naskh rechts links");
   addAlias("fa", "persisch farsi persian iran afghanistan dari tadschikistan");
   addAlias("ur", "urdu pakistan indien hindustani nastaliq");
+  addAlias("sd pnb", "arabische schrift perso-arabisch naskh rechts links");
+  addAlias("sd", "sindhi sindh pakistan indien karachi");
+  addAlias("pnb", "shahmukhi punjabi panjabi pandschabi lahore pakistan");
   addAlias("ps", "paschto pashto pashtu afghanistan pakistan paschtunisch");
   addAlias("ckb", "kurdisch kurdish sorani zentralkurdisch irak iran kurdistan");
   addAlias("run run2 fuh ogam got ital glag linb", "historisch historical europa alt antik");

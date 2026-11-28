@@ -1363,6 +1363,65 @@ function convertPerso(text, id) {
     : p.replace(/[0-9]/g, d => D.dig[+d]).replace(/[,;?]/g, c => PUNCT[c])).join("");
 }
 
+/* ---------- Sindhi und Shahmukhi (Panjabi): weitere Arabisch-Varianten, gleiche Technik wie fa/ur/ps/ckb ---------- */
+Object.assign(PERSO, {
+  sd: { cons: {
+      'b': 'ب', 'b\u0324': 'ٻ', 'bb': 'ٻ', 'bh': 'ڀ', 'p': 'پ', 'ph': 'ڦ',
+      't': 'ت', 'th': 'ٿ', 'ṭ': 'ٽ', 'tt': 'ٽ', 'ṭh': 'ٺ', 'thh': 'ٺ',
+      'ṯ': 'ث', 'j': 'ج', 'jh': 'جھ', 'j\u0308': 'ڄ', 'jj': 'ڄ', 'ñ': 'ڃ',
+      'njn': 'ڃ', 'c': 'چ', 'ch': 'چ', 'č': 'چ', 'chh': 'ڇ', 'ḥ': 'ح',
+      'x': 'خ', 'ḵ': 'خ', 'd': 'د', 'dh': 'ڌ', 'd\u0324': 'ڏ', 'dd': 'ڏ',
+      'ḍ': 'ڊ', "d'": 'ڊ', 'ḍh': 'ڍ', 'dhh': 'ڍ', 'ẕ': 'ذ', 'r': 'ر',
+      'ṛ': 'ڙ', 'rr': 'ڙ', 'z': 'ز', 's': 'س', 'sh': 'ش', 'š': 'ش',
+      'ṣ': 'ص', 'ẓ': 'ض', 'z\u0324': 'ظ', 't\u0324': 'ط', 'ʿ': 'ع', '`': 'ع',
+      'ġ': 'غ', "g'": 'غ', 'ghh': 'غ', 'f': 'ف', 'q': 'ق', 'k': 'ڪ',
+      'kh': 'ک', 'khh': 'ک', 'kk': 'ک', 'g': 'گ', 'gh': 'گھ', 'gg': 'ڳ',
+      'g\u0308': 'ڳ', 'ṅ': 'ڱ', 'ngn': 'ڱ', 'l': 'ل', 'lh': 'لھ', 'm': 'م',
+      'mh': 'مھ', 'n': 'ن', 'nh': 'نھ', 'ṇ': 'ڻ', 'nn': 'ڻ', 'v': 'و',
+      'w': 'و', 'h': 'ه', 'ʰ': 'ھ', 'y': 'ي', "'": 'ء', 'ʼ': 'ء'
+    },
+    upper: { s: 'ص', t: 'ط', d: 'ض', z: 'ظ', h: 'ح' },
+    vow: {
+      'â': ['آ', 'ا', 'ا'], 'ā': ['آ', 'ا', 'ا'], 'aa': ['آ', 'ا', 'ا'], 'a': ['ا', '', 'ا'],
+      'i': ['ا', '', 'ي'], 'u': ['ا', '', 'و'], 'ī': ['اي', 'ي', 'ي'], 'î': ['اي', 'ي', 'ي'],
+      'ii': ['اي', 'ي', 'ي'], 'ee': ['اي', 'ي', 'ي'], 'ū': ['او', 'و', 'و'], 'û': ['او', 'و', 'و'],
+      'uu': ['او', 'و', 'و'], 'oo': ['او', 'و', 'و'], 'e': ['اي', 'ي', 'ي'], 'ai': ['اي', 'ي', 'ي'],
+      'o': ['او', 'و', 'و'], 'au': ['او', 'و', 'و']
+    },
+    dig: '۰۱۲۳۴۵۶۷۸۹' },
+  pnb: { cons: {
+      'b': 'ب', 'bh': 'بھ', 'p': 'پ', 'ph': 'پھ', 't': 'ت', 'th': 'تھ',
+      'ṭ': 'ٹ', 'ṭh': 'ٹھ', 'ṯ': 'ث', 'j': 'ج', 'jh': 'جھ', 'c': 'چ',
+      'ch': 'چ', 'č': 'چ', 'chh': 'چھ', 'ḥ': 'ح', 'x': 'خ', 'ḫ': 'خ',
+      'kh': 'کھ', 'd': 'د', 'dh': 'دھ', 'ḍ': 'ڈ', 'ḍh': 'ڈھ', 'ẕ': 'ذ',
+      'r': 'ر', 'ṛ': 'ڑ', 'ṛh': 'ڑھ', 'z': 'ز', 'zh': 'ژ', 'ž': 'ژ',
+      's': 'س', 'sh': 'ش', 'š': 'ش', 'ṣ': 'ص', 'ẓ': 'ض', 't\u0324': 'ط',
+      'z\u0324': 'ظ', 'ʿ': 'ع', '`': 'ع', 'ġ': 'غ', 'gh': 'گھ', 'f': 'ف',
+      'q': 'ق', 'k': 'ک', 'g': 'گ', 'l': 'ل', 'lh': 'لھ', 'ḷ': 'ࣇ',
+      'm': 'م', 'mh': 'مھ', 'n': 'ن', 'nh': 'نھ', 'ṇ': 'ݨ', 'ñ': 'ں',
+      'ʰ': 'ھ', 'v': 'و', 'w': 'و', 'h': 'ہ', 'y': 'ی', "'": 'ء',
+      'ʼ': 'ء'
+    },
+    upper: { s: 'ص', t: 'ط', d: 'ض', z: 'ظ', h: 'ح' },
+    vow: {
+      'â': ['آ', 'ا', 'ا'], 'ā': ['آ', 'ا', 'ا'], 'aa': ['آ', 'ا', 'ا'], 'a': ['ا', '', 'ا'],
+      'i': ['ا', '', 'ی'], 'u': ['ا', '', 'و'], 'ī': ['ای', 'ی', 'ی'], 'î': ['ای', 'ی', 'ی'],
+      'ii': ['ای', 'ی', 'ی'], 'ee': ['ای', 'ی', 'ی'], 'ū': ['او', 'و', 'و'], 'û': ['او', 'و', 'و'],
+      'uu': ['او', 'و', 'و'], 'oo': ['او', 'و', 'و'], 'e': ['اے', 'ی', 'ے'], 'ai': ['اے', 'ی', 'ے'],
+      'o': ['او', 'و', 'و'], 'au': ['او', 'و', 'و']
+    },
+    dig: '۰۱۲۳۴۵۶۷۸۹' }
+});
+Object.assign(PERSO_LABEL, { sd: 'Sindhi (Arabische Schrift)', pnb: 'Shahmukhi (Punjabi)' });
+for (const id of ['sd', 'pnb']) {
+  const D = PERSO[id];
+  D.keys = Object.keys(Object.assign({}, D.cons, D.vow)).sort(byLen);
+  const map = Object.assign({}, D.cons);
+  for (const k in D.upper) map[k.toUpperCase()] = D.upper[k];
+  for (const k in D.vow) { const f = D.vow[k]; map[k] = [...new Set([f[0], f[1] || '\u2205', f[2]])].join(' \u00B7 '); }
+  SCHEMES[id] = { group: '', label: PERSO_LABEL[id], type: 'perso', rtl: true, noCase: true, map };
+}
+
 /* ---------- Historisches Europa ---------- */
 SCHEMES.run  = { group:"", label:"Runen (Älteres Futhark)", noCase:true, map: {"f": "ᚠ", "u": "ᚢ", "th": "ᚦ", "þ": "ᚦ", "a": "ᚨ", "r": "ᚱ", "k": "ᚲ", "c": "ᚲ", "q": "ᚲ", "g": "ᚷ", "w": "ᚹ", "v": "ᚹ", "h": "ᚺ", "n": "ᚾ", "i": "ᛁ", "j": "ᛃ", "y": "ᛃ", "ï": "ᛇ", "p": "ᛈ", "z": "ᛉ", "s": "ᛊ", "t": "ᛏ", "b": "ᛒ", "e": "ᛖ", "m": "ᛗ", "l": "ᛚ", "ng": "ᛜ", "d": "ᛞ", "o": "ᛟ", ".": "᛫", ":": "᛬", "x": "ᚲᛊ"} };
 SCHEMES.run2 = { group:"", label:"Runen (Jüngeres Futhark)", noCase:true, map: {"f": "ᚠ", "u": "ᚢ", "v": "ᚢ", "w": "ᚢ", "y": "ᚢ", "th": "ᚦ", "þ": "ᚦ", "ð": "ᚦ", "o": "ᚬ", "ǫ": "ᚬ", "ą": "ᚬ", "r": "ᚱ", "ʀ": "ᛦ", "ŕ": "ᛦ", "k": "ᚴ", "g": "ᚴ", "c": "ᚴ", "q": "ᚴ", "h": "ᚼ", "n": "ᚾ", "i": "ᛁ", "e": "ᛁ", "j": "ᛁ", "a": "ᛅ", "æ": "ᛅ", "ä": "ᛅ", "s": "ᛋ", "z": "ᛋ", "t": "ᛏ", "d": "ᛏ", "b": "ᛒ", "p": "ᛒ", "m": "ᛘ", "l": "ᛚ", ".": "᛫", ":": "᛬", "x": "ᚴᛋ", "ng": "ᚾᚴ"} };
@@ -1631,7 +1690,7 @@ const REGIONS = [
   { name:"Sibirien",               ids:["sah","bua","tyv","alt","kjh","cjs","evn","ckt","yrk","kca","mns","sel","eve","gld","itl","dlg","kpy","alr","niv","neg","ude","tof","ess"] },
   { name:"Zentralasien",           ids:["uz","kk","ky","tg","tk","kaa","ug","dng","mn","wbl"] },
   { name:"Ostasien",               ids:["ko","hira","kata","bopo","mnt","mnc","sib","tod","phags","lisu","ii"] },
-  { name:"Südasien",               ids:["hi","bn","pa","gu","or","ta","te","kn","ml","si","bo","olck","mr","ne","sa","mai","doi","hne","anp","as"] },
+  { name:"Südasien",               ids:["hi","bn","pa","gu","or","ta","te","kn","ml","si","bo","olck","mr","ne","sa","mai","doi","hne","anp","as","sd","pnb"] },
   { name:"Südostasien",            ids:["th","lo","my","km","tth","ntl","vi","jv","ban","sun","bay","hnn","buh","tbw"] },
   { name:"Afrika",                 ids:["tfng","gez","cop","egy","mrc","mrh","nko","adlm","vai","bam","osm","bass","gara","mnd","med"] },
   { name:"Nordamerika",            ids:["chr","cr","oj","iu","dsrt"] }
@@ -1643,7 +1702,7 @@ const SCRIPTGROUPS = [
   { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddd", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl", "bs"] },
   { name:"Griechisch", ids:["el"] },
   { name:"Georgisch und Armenisch", ids:["ka", "xmf", "sva", "hy"] },
-  { name:"Arabische Schrift", ids:["ar", "fa", "ur", "ps", "ckb"] },
+  { name:"Arabische Schrift", ids:["ar", "fa", "ur", "ps", "ckb", "sd", "pnb"] },
   { name:"Hebräisch, Syrisch und Verwandte", ids:["he", "syr", "sam", "man"] },
   { name:"Altorientalische Schriften", ids:["phn", "uga", "peo"] },
   { name:"Indische Schriften (Brahmi)", ids:["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "si", "bo", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as"] },
@@ -2282,6 +2341,20 @@ Object.assign(NOTES, {
   ckb: `Kurdisch (Sorani) in Hawar-Umschrift: Konsonanten: b ب · p پ · t ت · c ج · ç/ch چ · ḥ/H ح · x/kh خ · d د · r ر · ř/rr ڕ · z ز · j/zh ژ · s س · ş/sh ش · ṣ/S ص · ḍ/D ض · ṭ/T ط · ẓ/Z ظ · \`/ʿ ع · ẍ/gh غ · f ف · v ڤ · q ق · k ک · g گ · l ل · ł/ll ڵ · m م · n ن · h ه · w و · y ی · '/ʼ ئ · c → ج, ç → چ, j → ژ, ş → ش, x → خ, ẍ → غ, ř → ڕ, ł → ڵ, v → ڤ · Vokale sind im Sorani immer Buchstaben: a → ا, e → ە, ê → ێ, î → ی, o → ۆ, u → و, û → وو, kurzes i wird mitten im Wort nicht geschrieben · am Wortanfang steht ئ davor · a ئا/ا/ا · â ئا/ا/ا · e ئە/ە/ە · ê ئێ/ێ/ێ · i ئ/∅/ی · î ئی/ی/ی · ii ئی/ی/ی · o ئۆ/ۆ/ۆ · u ئو/و/و · û ئوو/وو/وو · uu ئوو/وو/وو · Vokale: Anfang/Mitte/Ende-Form, ∅ = wird nicht geschrieben · ' → ء/ئ, \` → ع, \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Buchstabenformen erzeugt der Browser · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
   bopo: `Eingabe ist Hanyu Pinyin, Ausgabe Bopomofo (Zhuyin): Töne mit Ziffern (ni3 hao3; 1 = ohne Zeichen, 2 ˊ, 3 ˇ, 4 ˋ, 5 = leichter Ton ˙ vor der Silbe) oder mit Tonzeichen (nǐ hǎo) · ü als ü, v oder u: (nü, nv, lüe, lve) · ' trennt Silben (xi'an) · Mehrere Silben ohne Trennzeichen werden vom Konverter zerlegt (zhongguo), das ist bei mehrdeutigen Folgen nicht immer richtig · zhi chi shi ri zi ci si → ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ ohne Vokal · ju qu xu → ㄐㄩ ㄑㄩ ㄒㄩ · , . ? ! ; am Wortende → ， 。 ？ ！ ； · Das ist eine Umschrift von Pinyin, keine Aussprachekontrolle`,
   lisu: `Lisu (Fraser-Alphabet), Umschrift nach den Unicode-Namen der Buchstaben: b ꓐ · p ꓑ · ph ꓒ · d ꓓ · t ꓔ · th ꓕ · g ꓖ · k ꓗ · kh ꓘ · j ꓙ · c ꓚ · ch ꓛ · dz ꓜ · ts ꓝ · tsh ꓞ · m ꓟ · n ꓠ · l ꓡ · s ꓢ · zh ꓣ · z ꓤ · ng ꓥ · h ꓦ · x ꓧ · hh ꓨ · f ꓩ · w ꓪ · sh ꓫ · y ꓬ · gh ꓭ · a ꓮ · ae ꓯ · e ꓰ · eu ꓱ · i ꓲ · o ꓳ · u ꓴ · ue ꓵ · uh ꓶ · oe ꓷ · Töne: ^1 bis ^6 → ꓸ ꓹ ꓺ ꓻ ꓼ ꓽ · , . → ꓾ ꓿ · Jeder Laut ist ein eigener Buchstabe (ba = ꓐ + ꓮ), die Lisu-Rechtschreibung habe ich nicht geprüft`
+});
+
+/* ---------- Beispiele und Hinweise für Sindhi und Shahmukhi (v68) ---------- */
+Object.assign(EXAMPLES, {
+  sd: ['salām! shukriyo. sindhī, pākistān.',
+       'karāchī, lāṛkāṇo, ṭhaṭo, sindh.',
+       'b b\u0324 bb bh p ph t th ṭ ṭh ṯ j jh j\u0308 jj ñ c chh ḥ x d dh d\u0324 dd ḍ ḍh ẕ r ṛ z s sh ṣ ẓ z\u0324 ʿ ġ f q k kh g gh gg ṅ l m n ṇ v h y'],
+  pnb: ['salām! shukriyah. panjābī zabān.',
+       'lāhor, panjāb, pākistān, amritsar, dost.',
+       'b bh p ph t th ṭ ṭh ṯ j jh c chh ḥ x kh d dh ḍ ḍh ẕ r ṛ ṛh z zh s sh ṣ ẓ t\u0324 z\u0324 ʿ gh ġ f q k g l ḷ m n ṇ ñ v h ʰ y']
+});
+Object.assign(NOTES, {
+  sd: `Sindhi (arabische Schrift), Umschrift nach Library of Congress mit ASCII-Alternativen des Indus-Roman-Sindhi: Konsonanten (Groß-/Kleinschreibung zählt bei s t d z h): b ب · b\u0324/bb ٻ · bh ڀ · p پ · ph ڦ · t ت · th ٿ · ṭ/tt ٽ · ṭh/thh ٺ · ṯ ث · j ج · jh جھ · j\u0308/jj ڄ · ñ/njn ڃ · c/ch/č چ · chh ڇ · ḥ/H ح · x/ḵ خ · d د · dh ڌ · d\u0324/dd ڏ · ḍ/d' ڊ · ḍh/dhh ڍ · ẕ ذ · r ر · ṛ/rr ڙ · z ز · s س · sh/š ش · ṣ/S ص · ẓ/D ض · t\u0324/T ط · z\u0324/Z ظ · \`/ʿ ع · ġ/g'/ghh غ · f ف · q ق · k ڪ · kh/khh/kk ک · g گ · gh گھ · gg/g\u0308 ڳ · ṅ/ngn ڱ · l ل · m م · n ن · ṇ/nn ڻ · v/w و · h ه · y ي · '/ʼ ء · ʰ ھ · lh لھ · mh مھ · nh نھ · kh steht hier für das behauchte ک (wie in der LoC-Tabelle), خ schreibt man x; der Indus-Roman-Sindhi verwendet kh dagegen für خ · Vokale: ā/aa آ/ا/ا · a ا/∅/ا · i ا/∅/ي · ī/ii/ee اي/ي/ي · u ا/∅/و · ū/uu/oo او/و/و · e/ai اي/ي/ي · o/au او/و/و · kurzes a i u wird mitten im Wort nicht geschrieben, langes ā ī ū schon · Ziffern ۰–۹ wie bei Urdu · Backslash trennt Buchstabenpaare (d\\h)`,
+  pnb: `Shahmukhi (Punjabi in arabischer Schrift), Umschrift mit ā wie bei Urdu; einen amtlichen Umschriftstandard gibt es nicht: Konsonanten (Groß-/Kleinschreibung zählt bei s t d z h): b ب · p پ · t ت · ṭ ٹ · ṯ ث · j ج · c/ch/č چ · ḥ/H ح · x/ḫ خ · d د · ḍ ڈ · ẕ ذ · r ر · ṛ ڑ · z ز · zh/ž ژ · s س · sh/š ش · ṣ/S ص · ẓ/D ض · t\u0324/T ط · z\u0324/Z ظ · \`/ʿ ع · ġ غ · f ف · q ق · k ک · g گ · l ل · ḷ ࣇ · m م · n ن · ṇ ݨ · ñ ں · v/w و · h ہ · y ی · '/ʼ ء · Aspiration: bh ph th ṭh jh chh dh ḍh ṛh lh mh nh oder ʰ hinter jedem Konsonanten · kh کھ und gh گھ sind hier behaucht (im Urdu-Schema steht kh für خ, hier schreibt man x) · Vokale: ā/aa آ/ا/ا · a ا/∅/ا · i ا/∅/ی · ī/ii/ee ای/ی/ی · u ا/∅/و · ū/uu/oo او/و/و · e/ai اے/ی/ے · o/au او/و/و · kurzes a i u wird mitten im Wort nicht geschrieben, langes ā ī ū schon · Ziffern ۰–۹ · Backslash trennt Buchstabenpaare (d\\h)`
 });
 
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
