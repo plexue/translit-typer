@@ -8,7 +8,7 @@ const SCRIPTGROUPS = [
   { name:"Altorientalische Schriften", ids:["phn", "uga", "peo"] },
   { name:"Indische Schriften (Brahmi)", ids:["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "si", "bo", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as"] },
   { name:"Festlandsüdostasien", ids:["th", "lo", "my", "km", "tth", "ntl"] },
-  { name:"Indonesische Schriften", ids:["jv", "ban", "sun"] },
+  { name:"Indonesische Schriften", ids:["jv", "ban", "sun", "rej", "bug"] },
   { name:"Philippinische Schriften", ids:["bay", "hnn", "buh", "tbw"] },
   { name:"Koreanisch und Japanisch", ids:["ko", "hira", "kata"] },
   { name:"Mongolisch und Phags-pa", ids:["mnt", "mnc", "sib", "tod", "phags"] },
