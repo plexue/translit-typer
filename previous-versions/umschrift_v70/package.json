@@ -1,0 +1,8 @@
+{
+  "name": "umschrift",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "golden": "node tools/make-golden.js"
+  }
+}
