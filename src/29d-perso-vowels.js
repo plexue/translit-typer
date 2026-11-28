@@ -1,8 +1,9 @@
 /* ---------- Vokalzeichen (Harakat) für Persisch, Urdu, Paschto und Sorani ----------
-   Nur aktiv mit der Option vowels. Setzt Fatha, Kasra und Damma für kurze Vokale, Schadda bei
+   Mit marks (Option vowels) setzt der Konverter Fatha, Kasra und Damma für kurze Vokale, Schadda bei
    doppeltem Konsonanten und Sukun bei Konsonant vor Konsonant (nicht am Wortanfang).
-   Ab 1.4.0: Tanwin mit Markierung (+an, +in, +un am Wortende), Madda (Apostroph vor â/ā/aa)
-   und Hamza-Träger (أ ؤ ئ إ) für den Apostroph in Persisch, Urdu und Paschto (nicht Sorani). */
+   Ab 1.4.0: Tanwin mit Markierung (+an, +in, +un am Wortende, nur mit marks). Madda (Apostroph vor
+   â/ā/aa) und Hamza-Träger (أ ؤ ئ إ) für den Apostroph in Persisch, Urdu und Paschto (nicht Sorani)
+   gelten auch ohne marks; dann entfallen alle Vokalzeichen, Schadda, Sukun und Tanwin. */
 const convertPersoVowels = (() => {
   const FATHA = "\u064E", KASRA = "\u0650", DAMMA = "\u064F", SHADDA = "\u0651", SUKUN = "\u0652";
   const TANWIN = { an: "\u064B", in: "\u064D", un: "\u064C" };
@@ -15,7 +16,8 @@ const convertPersoVowels = (() => {
   const NO_SUKUN = new Set(["\u0621", "\u0626"]);
   const APOS = new Set(["'", "\u02BC"]);
   const MADDA = new Set(["â", "ā", "aa"]);
-  const WORD = /([\p{L}\p{M}'`\\]+(?:\+(?:an|in|un)(?![\p{L}\p{M}'`\\]))?)/iu;
+  const WORD_MARKS = /([\p{L}\p{M}'`\\]+(?:\+(?:an|in|un)(?![\p{L}\p{M}'`\\]))?)/iu;
+  const WORD_PLAIN = /([\p{L}\p{M}'`\\]+)/u;
   const kind = (k) => /^[ieîīê]/.test(k) ? "i" : /^[uoûū]/.test(k) ? "u" : "a";
   const CARRIER = { a: "\u0623", u: "\u0624", i: "\u0626" };
 
@@ -28,9 +30,9 @@ const convertPersoVowels = (() => {
     return s + TANWIN[t];
   }
 
-  function word(w, D, id) {
+  function word(w, D, id, marks) {
     let tan = null;
-    const m = /\+(an|in|un)$/i.exec(w);
+    const m = marks ? /\+(an|in|un)$/i.exec(w) : null;
     if (m && m.index > 0) { tan = m[1].toLowerCase(); w = w.slice(0, m.index); }
     const hamza = id !== "ckb";
     const toks = [];
@@ -52,7 +54,7 @@ const convertPersoVowels = (() => {
       if (v) {
         let s = first ? v[0] : last ? v[2] : v[1];
         prevShort = null;
-        if (short[t.k] && (first || !last)) { s += short[t.k]; prevShort = t.k; }
+        if (short[t.k] && (first || !last)) { if (marks) s += short[t.k]; prevShort = t.k; }
         pieces.push({ kind: "v", text: s });
         continue;
       }
@@ -72,7 +74,7 @@ const convertPersoVowels = (() => {
     const out = [];
     for (let i = 0; i < pieces.length; i++) {
       const p = pieces[i], nx = pieces[i + 1];
-      if (p.kind !== "c") { out.push(p.text); continue; }
+      if (p.kind !== "c" || !marks) { out.push(p.text); continue; }
       let s = p.text;
       if (nx && nx.kind === "c" && nx.k === p.k) { s += SHADDA; i++; }
       else if (i > 0 && nx && (nx.kind === "c" || nx.kind === "h") && !NO_SUKUN.has(p.text)) s += SUKUN;
@@ -82,13 +84,16 @@ const convertPersoVowels = (() => {
     return tan ? addTanwin(res, tan) : res;
   }
 
-  return function (text, id) {
+  return function (text, id, marks = true) {
     const D = PERSO[id];
     let src = text.normalize("NFC");
-    if (id === "fa") src = src.replace(/-e(?![\p{L}'`\\])/gu, "\uE000").replace(/-ye(?![\p{L}'`\\])/gu, "\uE001");
-    const parts = src.split(WORD);
+    if (id === "fa") {
+      src = marks ? src.replace(/-e(?![\p{L}'`\\])/gu, "\uE000").replace(/-ye(?![\p{L}'`\\])/gu, "\uE001")
+        : src.replace(/-e(?![\p{L}'`\\])/gu, "").replace(/-ye(?![\p{L}'`\\])/gu, "\u06CC");
+    }
+    const parts = src.split(marks ? WORD_MARKS : WORD_PLAIN);
     const PUNCT = { ",": "\u060C", ";": "\u061B", "?": "\u061F" };
-    return parts.map((p, n) => n % 2 ? word(p, D, id)
+    return parts.map((p, n) => n % 2 ? word(p, D, id, marks)
       : p.replace(/[0-9]/g, (d) => D.dig[+d]).replace(/[,;?]/g, (c) => PUNCT[c])).join("")
       .replace(/\uE000/g, KASRA).replace(/\uE001/g, "\u06CC" + KASRA);
   };

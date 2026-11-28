@@ -88,9 +88,32 @@ test("Hamza-Träger: Apostroph im Wort bekommt Träger passend zum Vokal", () =>
   assert.equal(on("ur", "mas'ul"), "\u0645\u064E\u0633\u0652\u0624\u064F\u0644");
   assert.equal(on("fa", "sa'"), "\u0633\u064E\u0623");
   assert.equal(on("fa", "m\u00E2'"), "\u0645\u0627\u0621");
-  assert.ok(!/[\u0622-\u0625]/.test(off("fa", "sa'al")));
 });
 
-test("Hamza-Träger: Sorani bekommt keine neuen Regeln", () => {
+test("Madda und Hamza-Träger gelten auch ohne Vokalzeichen", () => {
+  assert.equal(off("fa", "qor'\u00E2n"), "\u0642\u0631\u0622\u0646");
+  assert.equal(off("fa", "'\u00E2n"), "\u0622\u0646");
+  assert.equal(off("fa", "sa'al"), "\u0633\u0623\u0644");
+  assert.equal(off("fa", "mas'ol"), "\u0645\u0633\u0624\u0644");
+  assert.equal(off("fa", "'ab"), "\u0623\u0628");
+  assert.equal(off("fa", "'esm"), "\u0625\u0633\u0645");
+  assert.equal(off("fa", "sa'"), "\u0633\u0623");
+  assert.equal(off("fa", "m\u00E2'"), "\u0645\u0627\u0621");
+  assert.equal(off("ur", "mas'ul"), "\u0645\u0633\u0624\u0644");
+  assert.equal(off("fa", "moddat"), "\u0645\u062F\u062F\u062A");
+});
+
+test("Hamza-Träger: Alleinstehender Apostroph und Wörter ohne Apostroph bleiben wie bisher", () => {
+  assert.equal(off("fa", "'"), "\u0621");
+  assert.equal(on("fa", "'"), "\u0621");
+  assert.equal(off("fa", "ketab+an"), "\u06A9\u062A\u0628+\u0627\u0646");
+});
+
+test("Hamza-Träger: Sorani, Sindhi und Shahmukhi bekommen keine neuen Regeln", () => {
   assert.ok(!/[\u0622-\u0625]/.test(on("ckb", "sa'al")));
+  assert.ok(!/[\u0622-\u0625]/.test(off("ckb", "sa'al")));
+  for (const id of ["sd", "pnb"]) {
+    assert.ok(!/[\u0623-\u0625]/.test(off(id, "sa'al")), id);
+    assert.ok(!/[\u0623-\u0625]/.test(off(id, "mas'ol")), id);
+  }
 });

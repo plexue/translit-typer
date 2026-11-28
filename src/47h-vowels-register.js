@@ -1,3 +1,4 @@
 /* ---------- Option vowels: Vokalzeichen ein oder aus ---------- */
-CONVERTERS.perso = (t, id, sc, opts) => (opts && opts.vowels && sc.vocalize) ? convertPersoVowels(t, id) : convertPerso(t, id);
+/* Madda und Hamza-Träger (nicht Sorani) gelten immer; Vokalzeichen, Schadda, Sukun und Tanwin nur mit der Option. */
+CONVERTERS.perso = (t, id, sc, opts) => sc.vocalize ? convertPersoVowels(t, id, !!(opts && opts.vowels)) : convertPerso(t, id);
 for (const id of ["fa", "ur", "ps", "ckb"]) SCHEMES[id].vocalize = true;
