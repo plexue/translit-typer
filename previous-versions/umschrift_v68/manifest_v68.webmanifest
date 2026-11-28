@@ -1,0 +1,32 @@
+{
+  "name": "Transliteration Converter",
+  "short_name": "Umschrift",
+  "description": "Lateinische Umschrift live in über 110 Schriften umwandeln, mit Markdown-Modus.",
+  "lang": "de",
+  "start_url": "./",
+  "id": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#faf7f2",
+  "icons": [
+    {
+      "src": "icons/icon-192_v68.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512_v68.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512_v68.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}
