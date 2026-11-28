@@ -1,9 +1,16 @@
 # Offene Punkte / To do
 
-Stand: Version 1.0.0. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.0.0, Arbeit an 1.1.0 (Jawi und Pegon). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+
+## In Arbeit (Version 1.1.0)
+
+- [ ] Jawi (`jawi`, Malaiisch in arabischer Schrift, Eingabe in Rumi). Entschieden: Vokale regelbasiert nach den Tendenzen der Rechtschreibung (Näherung mit Ausnahmen), `k` ergibt ک und `q` ergibt ق, Zahlen westlich, Wiederholung mit `anak2`. Beispiele aus Wikipedia und eigene Wörter, Quelle in `NOTICE.md`.
+- [ ] Pegon Javanisch (`pegj`) und Pegon Sundanesisch (`pegs`): kahle Form mit e-pepet (ۤ) und Fatha bei é und o, Cluster am Wortanfang (Nasal plus Verschlusslaut: vorangestelltes اَ; sonst Pepet). Vokalisierte Variante über den Vokalisierungs-Schalter (siehe unten). Madurisch und Gorontalo später.
+- Region Südostasien, Schriftgruppe Arabische Schrift, eigener Konverter wie bei Ottomanisch; Persisch und Sindhi bleiben unberührt.
 
 ## Ideen und Wünsche
 
+- [ ] Vokalisierungs-Schalter für alle arabisch basierten Schriften: Ausgabe mit und ohne Vokalzeichen, die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Betrifft Arabisch, Persisch, Urdu, Paschto, Sorani, Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon und später Ajami. Das Pegon mit Kasra, Damma und Sukun hängt daran.
 - [ ] Beispieltexte erweitern. Für jede Schrift mehr und längere Texte, mit Quelle und Lizenz in `CHANGES.md` und `NOTICE.md`. Nur gemeinfreie oder frei lizenzierte Texte oder eigene Sätze verwenden.
 - [ ] Sonderformen für Serbisch und Bulgarisch in Kyrillisch (für eine spätere Version zurückgestellt).
 - [ ] Englische Oberfläche (Interface, Hinweise und Beispiele zweisprachig; Umfang noch offen).
@@ -32,7 +39,7 @@ Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und
 
 ### Südostasien
 
-- [ ] Jawi (Malaiisch in arabischer Schrift) und Pegon (Javanisch und Sundanesisch in arabischer Schrift).
+- [ ] Madurisch (Pèghu) und Gorontalo in Pegon (nach Jawi und Pegon Javanisch und Sundanesisch).
 - [ ] Indonesische Abugidas: Batak, Lontara (Makasar und Bugis), Rejang, Lampung, Sasak, Cham.
 - [ ] Tai Viet, Shan, Mon und Tai Yo (neu in Unicode 17).
 
