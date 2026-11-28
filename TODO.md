@@ -19,3 +19,41 @@ Stand: Version 1.0.0. Die Reihenfolge stellt keine Gewichtung dar.
 - [ ] Beschreibung in `index.html` (`meta name="description"`) nennt noch „über 110 Schriften“; auf die aktuelle Zahl bringen.
 - [ ] Muttersprachliche Prüfung der Beispiele und Zuordnungen, besonders bei den neueren Schriften (Westarmenisch, Ottomanisch, Tsakonisch, Sindhi, Shahmukhi, Arebica, Kitab).
 - [ ] Release-Prüfliste in `README.md` abarbeiten, bevor ein Tag gesetzt wird.
+
+## Neue Schriften (Vorschläge von Perplexity)
+
+Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und 17 und der Liste der noch nicht kodierten Schriften. Regionen mit wenigen Einträgen (Südostasien, Afrika, Südasien, Amerika) stehen vorn. Vor dem Bauen wird jede Zuordnung an Quellen geprüft; die Aufwandsangaben sind Schätzungen. Neue Unicode-Schriften brauchen eine Schriftart, die sie darstellt: vorher prüfen, ob es eine passende Noto-Familie gibt.
+
+### Afrika
+
+- [ ] Ajami (Arabisch für afrikanische Sprachen): Hausa, Wolofal (Wolof), Fula, Swahili und weitere. Aufwand gering bis mittel, wie Sindhi.
+- [ ] Beria Erfe (Zaghawa, Tschad und Sudan; neu in Unicode 17).
+- [ ] Amharisch und Tigrinya mit eigenen Eingabekonventionen (zuerst prüfen, wie `gez` aufgebaut ist).
+
+### Südostasien
+
+- [ ] Jawi (Malaiisch in arabischer Schrift) und Pegon (Javanisch und Sundanesisch in arabischer Schrift).
+- [ ] Indonesische Abugidas: Batak, Lontara (Makasar und Bugis), Rejang, Lampung, Sasak, Cham.
+- [ ] Tai Viet, Shan, Mon und Tai Yo (neu in Unicode 17).
+
+### Südasien
+
+- [ ] Meetei Mayek (Manipuri), Newa, Lepcha, Limbu, Chakma, Saurashtra.
+- [ ] Neue Schriften aus Unicode 16 und 17: Ol Onal, Sunuwar, Gurung Khema, Kirat Rai, Tolong Siki, Tulu-Tigalari (wenige Quellen).
+
+### Europa, Naher Osten, Zentralasien
+
+- [ ] Todhri (historisches Albanisch; neu in Unicode 16).
+- [ ] Altungarische Runen (Rovás) und Shavian.
+- [ ] Jiddisch (YIVO-Orthographie, hebräische Schrift) und Ladino.
+- [ ] Altturkisch (Orchon-Schrift).
+
+### Amerika
+
+- [ ] Osage, Blackfoot und Carrier (Kanadische Silbenschrift); ergänzen Cherokee, Cree, Ojibwe und Inuktitut.
+
+### Eher nicht (Begründung)
+
+- Ozeanien und Südamerika: Rongorongo, Woleai und die Maya-Hieroglyphen sind in Unicode nicht kodiert, es gibt keine Zeichen zum Ausgeben. Beobachten, ob sich das ändert.
+- Keilschrift (Sumerisch, Akkadisch): Zeichen haben mehrere Lesungen, die Eingabe über Silbenwerte wäre mehrdeutig.
+- Chinesisch (Hanzi) aus Pinyin: Jede Silbe hat sehr viele mögliche Zeichen. Bopomofo deckt den lautlichen Teil ab.
