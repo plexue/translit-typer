@@ -57,3 +57,40 @@ test("Vokalzeichen: Die Option ändert keine andere Schrift (Vergleich über all
     }
   }
 });
+
+test("Tanwin: +an, +in, +un am Wortende", () => {
+  assert.equal(on("fa", "ketab+an"), "\u06A9\u0650\u062A\u064E\u0628\u064B\u0627");
+  assert.equal(on("fa", "ketab+in"), "\u06A9\u0650\u062A\u064E\u0628\u064D");
+  assert.equal(on("fa", "ketab+un"), "\u06A9\u0650\u062A\u064E\u0628\u064C");
+  assert.equal(on("fa", "ketab+AN"), on("fa", "ketab+an"));
+  assert.equal(on("fa", "ket\u00E2b+an"), "\u06A9\u0650\u062A\u0627\u0628\u064B\u0627");
+  assert.equal(on("ur", "kitab+an"), "\u06A9\u0650\u062A\u064E\u0628\u064B\u0627");
+  assert.equal(on("ckb", "dil+in"), "\u062F\u0650\u0644\u064D");
+});
+
+test("Tanwin: Nur mit Markierung am Wortende und nur mit Option", () => {
+  assert.equal(on("fa", "ketab+ant"), on("fa", "ketab") + "+" + on("fa", "ant"));
+  assert.equal(on("fa", "+an"), "+" + on("fa", "an"));
+  assert.ok(!/[\u064B-\u064D]/.test(off("fa", "ketab+an")));
+});
+
+test("Madda: Apostroph vor \u00E2 mitten im Wort ergibt \u0622", () => {
+  assert.equal(on("fa", "qor'\u00E2n"), "\u0642\u064F\u0631\u0652\u0622\u0646");
+  assert.equal(on("fa", "'\u00E2n"), "\u0622\u0646");
+  assert.equal(on("fa", "qor'\u00E2n+un"), "\u0642\u064F\u0631\u0652\u0622\u0646\u064C");
+});
+
+test("Hamza-Träger: Apostroph im Wort bekommt Träger passend zum Vokal", () => {
+  assert.equal(on("fa", "sa'al"), "\u0633\u064E\u0623\u064E\u0644");
+  assert.equal(on("fa", "mas'ol"), "\u0645\u064E\u0633\u0652\u0624\u064F\u0644");
+  assert.equal(on("fa", "'ab"), "\u0623\u064E\u0628");
+  assert.equal(on("fa", "'esm"), "\u0625\u0650\u0633\u0652\u0645");
+  assert.equal(on("ur", "mas'ul"), "\u0645\u064E\u0633\u0652\u0624\u064F\u0644");
+  assert.equal(on("fa", "sa'"), "\u0633\u064E\u0623");
+  assert.equal(on("fa", "m\u00E2'"), "\u0645\u0627\u0621");
+  assert.ok(!/[\u0622-\u0625]/.test(off("fa", "sa'al")));
+});
+
+test("Hamza-Träger: Sorani bekommt keine neuen Regeln", () => {
+  assert.ok(!/[\u0622-\u0625]/.test(on("ckb", "sa'al")));
+});
