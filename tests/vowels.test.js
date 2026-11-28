@@ -44,9 +44,9 @@ test("Vokalzeichen: Lange Vokale, Ziffern und Satzzeichen bleiben unverändert",
   assert.equal(on("fa", ""), "");
 });
 
-test("Vokalzeichen: Nur Persisch, Urdu, Paschto und Sorani sind vokalisierbar", () => {
+test("Vokalzeichen: Nur Persisch, Urdu, Paschto, Sorani und Arabisch (Umschrift) sind vokalisierbar", () => {
   const ids = Object.keys(SCHEMES).filter((id) => SCHEMES[id].vocalize);
-  assert.deepEqual(ids.sort(), ["ckb", "fa", "ps", "ur"]);
+    assert.deepEqual(ids.sort(), ["arn", "ckb", "fa", "ps", "ur"]);
 });
 
 test("Vokalzeichen: Die Option ändert keine andere Schrift (Vergleich über alle Beispiele)", () => {
