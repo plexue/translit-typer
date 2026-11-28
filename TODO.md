@@ -11,6 +11,11 @@ Stand: Version 1.7.0 (gemergt als PR #16; GitHub-Releases sind bis 2.0.0 ausgese
 - [ ] Vor dem Bauen: Zeichentabellen und Eingabeentwurf je Schrift an den Quellen prüfen (Omniglot, Wikipedia, Unicode, r12a, Library of Congress) und als nicht muttersprachlich geprüft kennzeichnen. Stand der Entwürfe: Xiao'erjing (Pinyin als Eingabe, Moschee-System; offen sind der Schalter für q und j und die Markierung für arabische und persische Wörter), Todhri (52 Buchstaben, Vorgenasalte automatisch, seltene Ligaturen mit `+`), Berber (Tashelhit, ݣ und ڞ), Kabyle (kein Standard; Schalter für g: ڨ oder ݣ; offen sind č, ǧ, c und j), Uigurisch (lateinische ULY-Schreibung als Eingabe, Hamza-Regel prüfen), Kasachisch (offen: Х als ح oder خ, Eingabe für й und и, Hamza automatisch), Swahili Ajami (Varianten bei Vorgenasalen, ng', e und o), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle).
 - [ ] Beim Release: Schriftenzahl und Hinweistexte in `README.md`, `index.html` und `src/` anpassen; `tests/golden.json` mit `npm run golden` neu erzeugen und nur die Änderungen durch die neuen Schriften und das Beispiel prüfen (`git diff --numstat`); `tests/vowels.test.js` bei neuen vokalisierbaren Schemata mitpflegen.
 
+## Ausblick Versionen 2.0.0 bis 2.3.0
+
+- [ ] Themefarben: Ab Version 2.0.0 besprechen, bis Version 2.3.0 umsetzen. Nutzer wählen die Themefarben über ein Schaltelement, ähnlich wie beim Dunkelmodus (die Auswahl wird im Browser gespeichert und wirkt zusammen mit hell und dunkel). Offen: Zahl und Art der Paletten, Kontrast und Lesbarkeit prüfen, Auswirkungen auf `style.css` und die Vorschau.
+- [ ] Schriftart-Auswahl: Sans-Serif wählbar machen (ab 2.0.0 besprechen, bis 2.3.0 umsetzen). Offen: Gilt die Auswahl für die Oberfläche, die Ausgabe oder beides, wird auch Serif angeboten, und was passiert bei Schriften ohne passende Familie? Hängt mit dem Font-Picker (siehe Ideen) und den Schriftarten der Zielschriften zusammen.
+
 ## Offen aus Version 1.7.0
 
 - [ ] Altungarisch: Prüfen lassen (Kenner, Muttersprachler), ob die Zahlzeichen mit dem Faktor vor Hunderter und Tausender (`#200`, `#25000`) und die automatischen Ligaturen so gewünscht sind. Offen: eine Schaltermöglichkeit für Ligaturen aus, `#0` und Zahlen ab 1000000.
@@ -89,7 +94,7 @@ Stand: Version 1.7.0 (gemergt als PR #16; GitHub-Releases sind bis 2.0.0 ausgese
 
 ## Ideen und Wünsche
 
-- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (15 Schriften und ein Beispiel für alle), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Qualität (muttersprachliche Prüfung, Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Nach 1.8.0 anlegen und offene Punkte zuordnen.
+- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (15 Schriften und ein Beispiel für alle), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (muttersprachliche Prüfung, Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Nach 1.8.0 anlegen und offene Punkte zuordnen.
 - [ ] Klassisches Latein als Ausgabe (Beispiel: Latium → LATIVM). Grundregel: Großbuchstaben, U und V ergeben V, J ergibt I. Offen: Worttrenner (Interpunkt), W als VV und die claudischen Buchstaben.
 - [ ] Vokalzeichen-Schalter für Sindhi und Shahmukhi (Urdu hat ihn bereits). Klären, ob sie die Urdu-Regeln übernehmen oder eigene Regeln brauchen (siehe nächster Punkt).
 - [ ] Tests für alle Schriften: Umfang klären (zum Beispiel Rundlauf- oder Beispieltest je Schrift, Prüfung der Zeichentabellen gegen die Schemaübersicht).
@@ -100,7 +105,7 @@ Stand: Version 1.7.0 (gemergt als PR #16; GitHub-Releases sind bis 2.0.0 ausgese
 - [ ] Favicon pro Alphabet? (Idee, noch zu prüfen)
 - [ ] Export? (Idee, Formate und Umfang offen)
 - [ ] Markdown und Rich Text? (Idee, Umfang offen; der Markdown-Modus mit Vorschau und „HTML kopieren“ besteht bereits)
-- [ ] Font-Picker? (Idee: Schriftart pro Zielschrift wählbar)
+- [ ] Font-Picker? (Idee: Schriftart pro Zielschrift wählbar; siehe Ausblick 2.0.0 bis 2.3.0)
 - [ ] Umschriften des Chinesischen ineinander umwandeln: Pinyin, Gwoyeu Romatzyh, Yale und Wade-Giles (in beide Richtungen).
 
 ## Vorschläge von Perplexity
