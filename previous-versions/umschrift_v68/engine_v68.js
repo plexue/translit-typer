@@ -1422,6 +1422,78 @@ for (const id of ['sd', 'pnb']) {
   SCHEMES[id] = { group: '', label: PERSO_LABEL[id], type: 'perso', rtl: true, noCase: true, map };
 }
 
+/* ---------- Bosnisch in Arebica (Čauševićs Matufovica, historisch) ---------- */
+Object.assign(PERSO, {
+  bsar: { cons: {
+      'b': 'ب', 'c': 'ڄ', 'č': 'چ', 'ch': 'چ', 'ć': 'ڃ', 'd': 'د', 'dž': 'ج',
+      'dzh': 'ج', 'đ': 'ݗ', 'dj': 'ݗ', 'f': 'ف', 'g': 'غ', 'h': 'ح', 'j': 'ي',
+      'k': 'ق', 'l': 'ل', 'lj': 'ڵ', 'm': 'م', 'n': 'ن', 'nj': 'ݩ', 'p': 'پ',
+      'r': 'ر', 's': 'س', 'š': 'ش', 'sh': 'ش', 't': 'ت', 'v': 'و', 'z': 'ز',
+      'ž': 'ژ', 'zh': 'ژ'
+    },
+    upper: {},
+    vow: {
+      'a': ['آ', 'ا', 'ا'], 'e': ['ە', 'ە', 'ە'],
+      'i': ['ا\u0656ى', 'ا\u0656ى', 'ا\u0656ى'], 'o': ['ۉ', 'ۉ', 'ۉ'],
+      'u': ['ۆ', 'ۆ', 'ۆ']
+    },
+    dig: '٠١٢٣٤٥٦٧٨٩' }
+});
+Object.assign(PERSO_LABEL, { bsar: 'Bosnisch-Arabisch (Arebica)' });
+for (const id of ['bsar']) {
+  const D = PERSO[id];
+  D.keys = Object.keys(Object.assign({}, D.cons, D.vow)).sort(byLen);
+  const map = Object.assign({}, D.cons);
+  for (const k in D.upper) map[k.toUpperCase()] = D.upper[k];
+  for (const k in D.vow) { const f = D.vow[k]; map[k] = [...new Set([f[0], f[1] || '\u2205', f[2]])].join(' \u00B7 '); }
+  SCHEMES[id] = { group: '', label: PERSO_LABEL[id], type: 'perso', rtl: true, noCase: true, map };
+}
+
+/* ---------- Belarussisch in arabischer Schrift (Kitab, Arabica): Eingabe in der Łacinka ---------- */
+const KT_PLAIN = { b: 'ب', p: 'پ', f: 'ف', m: 'م', l: 'ل', 'ł': 'ل', n: 'ن', 'ń': 'ن', r: 'ر', h: 'ه', g: 'غ', ch: 'ح',
+  'č': 'چ', 'š': 'ش', 'ž': 'ژ', 'dž': 'ج', d: 'د', dz: 'ࢮ', 'dź': 'ࢮ', v: 'و', w: 'و', 'ŭ': 'و',
+  'ś': 'ث', 'ź': 'ز', 'ć': 'س', tj: 'ت', kj: 'ك', j: 'ی', y: 'ی', o: 'و', u: 'و', "'": 'ع', '\u2019': 'ع' };
+const KT_PAIR = { z: ['ض', 'ز'], s: ['ص', 'ث'], t: ['ط', 'ت'], c: ['ࢯ', 'س'], k: ['ق', 'ك'] };
+const KT_DIGRAPHS = ['dž', 'dź', 'dz', 'ch', 'tj', 'kj'];
+const KT_VOWELS = 'aeiouy';
+function ktUnits(w) {
+  const us = []; let sep = false;
+  for (let i = 0; i < w.length;) {
+    if (w[i] === '\\') { sep = true; i++; continue; }
+    const two = w.substr(i, 2);
+    const u = KT_DIGRAPHS.includes(two) ? two : w[i];
+    us.push({ u, sep }); sep = false; i += u.length;
+  }
+  return us;
+}
+function ktWord(w) {
+  const us = ktUnits(w);
+  let out = '';
+  us.forEach((x, k) => {
+    const u = x.u, prev = us[k - 1], next = us[k + 1];
+    const nextU = next && !next.sep ? next.u : '';
+    if (u === 'a' || u === 'e') { out += (k === 0 || x.sep) ? 'ا' : ''; return; }
+    if (u === 'i') {
+      const soft = prev && !x.sep && !KT_VOWELS.includes(prev.u) && prev.u !== 'j' && prev.u !== "'" && nextU !== '' && 'aeou'.includes(nextU);
+      out += soft ? '' : 'ی'; return;
+    }
+    if (Object.prototype.hasOwnProperty.call(KT_PAIR, u)) { out += KT_PAIR[u][nextU === 'i' ? 1 : 0]; return; }
+    out += Object.prototype.hasOwnProperty.call(KT_PLAIN, u) ? KT_PLAIN[u] : u;
+  });
+  return out;
+}
+function convertKitab(text) {
+  const DIG = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  const PUNCT = { ',': '\u060C', ';': '\u061B', '?': '\u061F' };
+  const parts = text.normalize('NFC').split(/([\p{L}\p{M}'\u2019`\\]+)/u);
+  return parts.map((p, n) => n % 2 ? ktWord(p.toLowerCase())
+    : p.replace(/[0-9]/g, d => DIG[+d]).replace(/[,;?]/g, c => PUNCT[c])).join('');
+}
+const KT_KEYS = ['b', 'p', 'v', 'f', 'm', 'l', 'ł', 'n', 'ń', 'r', 'h', 'g', 'ch', 'č', 'š', 'ž', 'dž', 'd', 'dz', 'dź',
+  'z', 'ź', 's', 'ś', 't', 'tj', 'c', 'ć', 'k', 'kj', 'j', 'ŭ', "'", 'a', 'e', 'i', 'o', 'u', 'y', 'ja', 'je', 'ju', 'jo'];
+SCHEMES.bear = { group: '', label: 'Belarussisch-Arabisch (Kitab)', type: 'kitab', rtl: true, noCase: true,
+  map: Object.fromEntries(KT_KEYS.map(k => [k, ktWord(k)])) };
+
 /* ---------- Historisches Europa ---------- */
 SCHEMES.run  = { group:"", label:"Runen (Älteres Futhark)", noCase:true, map: {"f": "ᚠ", "u": "ᚢ", "th": "ᚦ", "þ": "ᚦ", "a": "ᚨ", "r": "ᚱ", "k": "ᚲ", "c": "ᚲ", "q": "ᚲ", "g": "ᚷ", "w": "ᚹ", "v": "ᚹ", "h": "ᚺ", "n": "ᚾ", "i": "ᛁ", "j": "ᛃ", "y": "ᛃ", "ï": "ᛇ", "p": "ᛈ", "z": "ᛉ", "s": "ᛊ", "t": "ᛏ", "b": "ᛒ", "e": "ᛖ", "m": "ᛗ", "l": "ᛚ", "ng": "ᛜ", "d": "ᛞ", "o": "ᛟ", ".": "᛫", ":": "᛬", "x": "ᚲᛊ"} };
 SCHEMES.run2 = { group:"", label:"Runen (Jüngeres Futhark)", noCase:true, map: {"f": "ᚠ", "u": "ᚢ", "v": "ᚢ", "w": "ᚢ", "y": "ᚢ", "th": "ᚦ", "þ": "ᚦ", "ð": "ᚦ", "o": "ᚬ", "ǫ": "ᚬ", "ą": "ᚬ", "r": "ᚱ", "ʀ": "ᛦ", "ŕ": "ᛦ", "k": "ᚴ", "g": "ᚴ", "c": "ᚴ", "q": "ᚴ", "h": "ᚼ", "n": "ᚾ", "i": "ᛁ", "e": "ᛁ", "j": "ᛁ", "a": "ᛅ", "æ": "ᛅ", "ä": "ᛅ", "s": "ᛋ", "z": "ᛋ", "t": "ᛏ", "d": "ᛏ", "b": "ᛒ", "p": "ᛒ", "m": "ᛘ", "l": "ᛚ", ".": "᛫", ":": "᛬", "x": "ᚴᛋ", "ng": "ᚾᚴ"} };
@@ -1684,7 +1756,7 @@ const REGIONS = [
   { name:"Osteuropa",              ids:["ru","be","uk","rue","rsk","mol","crh","krl","sjd","gag"] },
   { name:"Wolga und Ural",         ids:["tt","ba","cv","xal","kv","udm","mhr","mrj","myv","mdf"] },
   { name:"Balkan und Südeuropa",   ids:["bg","sr","cnr","mk","el","bs"] },
-  { name:"Historisches Europa",    ids:["run","run2","fuh","ogam","got","ital","glag","cu","linb"] },
+  { name:"Historisches Europa",    ids:["run","run2","fuh","ogam","got","ital","glag","cu","linb","bsar","bear"] },
   { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddd","kjj","ani","udi","ttt"] },
   { name:"Naher Osten",            ids:["ar","fa","ur","ps","ckb","he","syr","thaa","sam","man","phn","uga","peo"] },
   { name:"Sibirien",               ids:["sah","bua","tyv","alt","kjh","cjs","evn","ckt","yrk","kca","mns","sel","eve","gld","itl","dlg","kpy","alr","niv","neg","ude","tof","ess"] },
@@ -1702,7 +1774,7 @@ const SCRIPTGROUPS = [
   { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddd", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl", "bs"] },
   { name:"Griechisch", ids:["el"] },
   { name:"Georgisch und Armenisch", ids:["ka", "xmf", "sva", "hy"] },
-  { name:"Arabische Schrift", ids:["ar", "fa", "ur", "ps", "ckb", "sd", "pnb"] },
+  { name:"Arabische Schrift", ids:["ar", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "bear"] },
   { name:"Hebräisch, Syrisch und Verwandte", ids:["he", "syr", "sam", "man"] },
   { name:"Altorientalische Schriften", ids:["phn", "uga", "peo"] },
   { name:"Indische Schriften (Brahmi)", ids:["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "si", "bo", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as"] },
@@ -2357,6 +2429,26 @@ Object.assign(NOTES, {
   pnb: `Shahmukhi (Punjabi in arabischer Schrift), Umschrift mit ā wie bei Urdu; einen amtlichen Umschriftstandard gibt es nicht: Konsonanten (Groß-/Kleinschreibung zählt bei s t d z h): b ب · p پ · t ت · ṭ ٹ · ṯ ث · j ج · c/ch/č چ · ḥ/H ح · x/ḫ خ · d د · ḍ ڈ · ẕ ذ · r ر · ṛ ڑ · z ز · zh/ž ژ · s س · sh/š ش · ṣ/S ص · ẓ/D ض · t\u0324/T ط · z\u0324/Z ظ · \`/ʿ ع · ġ غ · f ف · q ق · k ک · g گ · l ل · ḷ ࣇ · m م · n ن · ṇ ݨ · ñ ں · v/w و · h ہ · y ی · '/ʼ ء · Aspiration: bh ph th ṭh jh chh dh ḍh ṛh lh mh nh oder ʰ hinter jedem Konsonanten · kh کھ und gh گھ sind hier behaucht (im Urdu-Schema steht kh für خ, hier schreibt man x) · Vokale: ā/aa آ/ا/ا · a ا/∅/ا · i ا/∅/ی · ī/ii/ee ای/ی/ی · u ا/∅/و · ū/uu/oo او/و/و · e/ai اے/ی/ے · o/au او/و/و · kurzes a i u wird mitten im Wort nicht geschrieben, langes ā ī ū schon · Ziffern ۰–۹ · Backslash trennt Buchstabenpaare (d\\h)`
 });
 
+/* ---------- Beispiele und Hinweise für Bosnisch-Arabisch (Arebica) ---------- */
+Object.assign(EXAMPLES, {
+  bsar: ['Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Ona su obdarena razumom i sviješću i treba da jedno prema drugome postupaju u duhu bratstva',
+         'Teheran je glavni i najveći grad Irana, sjedište Teheranske pokrajine i jedan od najvećih gradova svijeta',
+         'a e i o u b c č ć d dž đ f g h j k l lj m n nj p r s š t v z ž']
+});
+Object.assign(NOTES, {
+  bsar: `Bosnisch in Arebica, der arabischen Schrift für das Bosnische (Čauševićs Matufovica; heute historisch): Eingabe in der bosnischen Latinica · b ب · c ڄ · č/ch چ · ć ڃ · d د · dž/dzh ج · đ/dj ݗ · f ف · g غ · h ح · j ي · k ق · l ل · lj ڵ · m م · n ن · nj ݩ · p پ · r ر · s س · š/sh ش · t ت · v و · z ز · ž/zh ژ · Alle Vokale werden geschrieben: a آ am Wortanfang, sonst ا · e ە · i اٖى (Alif, darunter das Zeichen \u0656, dann ى; auch das Wort „i“ = und) · o ۉ · u ۆ · Die Buchstabentabelle und die Beispieltexte folgen der bosnischen Wikipedia-Seite zur Arebica; eine andere Schreibweise dort (مۉلٖىمۉ) setzt das Zeichen \u0656 direkt unter den vorigen Konsonanten · Ziffern ٠–٩ · Backslash trennt Buchstabenpaare (d\\ž ergibt د ژ statt ج)`
+});
+
+/* ---------- Beispiele und Hinweise für Belarussisch-Arabisch (Kitab) ---------- */
+Object.assign(EXAMPLES, {
+  bear: ['Jak majem bydła svajo hadavać: hod ad hodu ŭ čysty čaćvier u les pajdźi j vyrubaj lipavaje dreva i źdźiary łyka.',
+         'I tuju holuju lipu ŭłažy ŭ dupło, tolki kab nie zamokła. A z tym łykam pajdźi dadomu i schavaj na vidu.',
+         "b p v f m l ł n ń r h g ch č š ž dž dz dź d z ź s ś t tj c ć k kj j ŭ ' a e i o u y"]
+});
+Object.assign(NOTES, {
+  bear: `Belarussisch in arabischer Schrift (Kitab, „Arabica“ der Lipka-Tataren), Eingabe in der Łacinka. Die Schrift war nie genormt; dies ist eine Näherung. Buchstaben nach den Tabellen der Wikipedia: b ب · p پ · v/ŭ/w و · f ف · m م · l/ł ل · n/ń ن · r ر · h ه · g غ · ch ح · č چ · š ش · ž ژ · dž ج · dz/dź ࢮ · d د · c ࢯ · ć س · j/y/i ی · ' ع · Weich/hart: z ض / ź ز · s ص / ś ث · t ط / tj ت · k ق / kj ك · als weich gilt auch z s t c k vor i (ia, ie, iu, io, i) · Vokale: o u ← و · i y j ← ی · a e werden nicht geschrieben, am Wortanfang steht ا als Träger · Vokalzeichen (Fatha, Damma, Kasra) und Sukun werden nicht gesetzt · Die Weichheitsregel vor i, die Behandlung von a e und die Ziffern ٠–٩ sind Annahmen, die Buchstabentabelle selbst ist belegt · Backslash trennt Buchstabenpaare (d\\z)`
+});
+
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -2643,6 +2735,7 @@ const CONVERTERS = {
   bopomofo: (t, id, sc) => convertBopomofo(t),
   phags: (t, id, sc) => convertPhags(t),
   perso: (t, id, sc) => convertPerso(t, id),
+  kitab: (t, id, sc) => convertKitab(t),
   moldova: (t, id, sc) => convertMoldovan(t)
 };
 const POSTPROCESS = { ml: mlChillu };

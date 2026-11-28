@@ -34,6 +34,7 @@ const CONVERTERS = {
   bopomofo: (t, id, sc) => convertBopomofo(t),
   phags: (t, id, sc) => convertPhags(t),
   perso: (t, id, sc) => convertPerso(t, id),
+  kitab: (t, id, sc) => convertKitab(t),
   moldova: (t, id, sc) => convertMoldovan(t)
 };
 const POSTPROCESS = { ml: mlChillu };

@@ -443,3 +443,17 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 #in { font-size: var(--in-fs); line-height: 1.5; }
 .sl-input { font-size: var(--in-fs); }
 .rt-filter { font-size: var(--in-fs-small); }
+
+/* v68: Ausgabe groesser, Eingabe kleiner */
+@media (min-width: 761px) {
+  .panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .panel.left { align-self: start; }
+  .panel.left textarea { flex: 0 0 auto; height: clamp(7rem, 22vh, 14rem); min-height: 0; }
+}
+.panel.left textarea { font-size: 1.25rem; }
+.panel.right textarea, .panel.right .md-out { min-height: clamp(15rem, 56vh, 44rem); }
+.panel .md-out { max-height: 80vh; }
+@media (max-width: 760px) {
+  .panel.left textarea { min-height: clamp(5rem, 14vh, 9rem); font-size: 1.15rem; }
+  .panel.right textarea, .panel.right .md-out { min-height: clamp(9rem, 32vh, 22rem); }
+}
