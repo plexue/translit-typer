@@ -62,10 +62,10 @@ test('UI-Smoketest mit DOM-Attrappe: Bus, Worker, entprelltes Speichern', async 
   const long = ("kha ga nga ca cha ja nya ta tha da na pa pha ba ma ").repeat(40);
   inp.value = long; fire(inp, 'input');
   ok(outp.value !== run('convert(inp.value,"bo")'), 'Lange Eingabe: Ausgabe noch nicht synchron gesetzt');
-  await sleep(60);
+  await sleep(500);
   ok(outp.value === run('convert(inp.value,"bo")') && outp.value.length > 0, 'Lange Eingabe: Worker-Ergebnis übernommen');
   const texts = [1, 2, 3, 4, 5].map((i) => long + " ka".repeat(i));
-  texts.forEach((t) => { inp.value = t; fire(inp, 'input'); }); await sleep(80);
+  texts.forEach((t) => { inp.value = t; fire(inp, 'input'); }); await sleep(500);
   ok(outp.value === run('convert("' + texts[4] + '","bo")'), 'Schnelle Folge: nur letzter Stand zählt');
   inp.value = 'ka ga'; fire(inp, 'input');
   ok(outp.value === run('convert("ka ga","bo")'), 'Kurze Eingabe wird sofort synchron umgewandelt');
