@@ -4,7 +4,7 @@ const VERSION = "1.5.0";
 const APP_CACHE = "translit-app-" + VERSION;
 const FONT_CACHE = "translit-fonts-1";
 const APP_FILES = ["index.html", "style.css", "engine.js", "core.js", "worker.js", "script.js",
-  "manifest.webmanifest", "icons/icon-192.jpg", "icons/icon-512.jpg", "icons/icon-maskable-512.jpg"];
+  "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(APP_CACHE).then(async (c) => {
