@@ -4,7 +4,7 @@ const VERSION = "v67";
 const APP_CACHE = "translit-app-" + VERSION;
 const FONT_CACHE = "translit-fonts-1";
 const APP_FILES = ["index_v67.html", "style_v67.css", "engine_v67.js", "core_v67.js", "worker_v67.js", "script_v67.js",
-  "manifest_v67.webmanifest", "icons/icon-192_v67.png", "icons/icon-512_v67.png", "icons/icon-maskable-512_v67.png"];
+  "manifest_v67.webmanifest", "icons/icon-192_v67.jpg", "icons/icon-512_v67.jpg", "icons/icon-maskable-512_v67.jpg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(APP_CACHE).then(async (c) => {
