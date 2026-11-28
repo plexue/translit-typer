@@ -1938,6 +1938,147 @@ SCHEMES.tsa.group = 'Balkan und Südeuropa'; SCHEMES.tsc.group = 'Balkan und Sü
 SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('tsa', 'tsc');
 SCRIPT_OF.tsa = 'Griechisch'; SCRIPT_OF.tsc = 'Griechisch';
 
+/* ---------- Jawi (Malaiisch) und Pegon (Javanisch, Sundanesisch) ---------- */
+const JP_ARAB = { 's_': 'ث', 'ṡ': 'ث', 'ẕ': 'ذ', 'z_': 'ذ', 'ḥ': 'ح', 'h.': 'ح', 'kh': 'خ', 'ṣ': 'ص', 's.': 'ص',
+  'ḍ': 'ض', 'd.': 'ض', 'ṭ': 'ط', 't.': 'ط', 'ẓ': 'ظ', 'z.': 'ظ', 'ʿ': 'ع', '`': 'ع', 'gh': 'غ', 'ġ': 'غ',
+  'q': 'ق', "'": 'ء', 'ʾ': 'ء', 'sy': 'ش', 'š': 'ش' };
+const JP_DEF = {
+  jawi: {
+    cons: Object.assign({ b: 'ب', p: 'ڤ', t: 'ت', c: 'چ', j: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', k: 'ک', g: 'ݢ',
+      l: 'ل', m: 'م', n: 'ن', w: 'و', h: 'ه', y: 'ي', v: 'ۏ', ng: 'ڠ', ny: 'ڽ' }, JP_ARAB),
+    digits: '0123456789', punct: { ',': '⹁', ';': '⁏', '?': '؟' }
+  },
+  pegj: {
+    cons: Object.assign({ b: 'ب', p: 'ڤ', t: 'ت', c: 'چ', j: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', k: 'ك', g: 'ڮ',
+      l: 'ل', m: 'م', n: 'ن', w: 'و', h: 'ه', y: 'ي', v: 'ۏ', ng: 'ڠ', ny: 'ۑ', dh: 'ڎ', th: 'ڟ' }, JP_ARAB),
+    digits: '٠١٢٣٤٥٦٧٨٩', punct: { ',': '،', ';': '؛', '?': '؟' }
+  },
+  pegs: {
+    cons: Object.assign({ b: 'ب', p: 'ف', t: 'ت', c: 'چ', j: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', k: 'ك', g: 'ڮ',
+      l: 'ل', m: 'م', n: 'ن', w: 'و', h: 'ه', y: 'ي', v: 'ۏ', ng: 'ڠ', ny: 'ۑ' }, JP_ARAB),
+    digits: '٠١٢٣٤٥٦٧٨٩', punct: { ',': '،', ';': '؛', '?': '؟' }
+  }
+};
+const JP_VOWELS = ['ai', 'au', 'oi', 'eu', 'é', 'è', 'ê', 'a', 'e', 'i', 'o', 'u'];
+const JP_KEYS = {};
+for (const id in JP_DEF) JP_KEYS[id] = Object.keys(JP_DEF[id].cons).concat(JP_VOWELS).sort((a, b) => b.length - a.length);
+const JW_EXC = { ada: 'اد', di: 'د', dia: 'دي', dan: 'دان', ia: 'اي', jika: 'جک', juga: 'جوݢ', lima: 'ليم', ke: 'ک',
+  kita: 'کيت', mereka: 'مريک', ini: 'اين', itu: 'ايت', pada: 'ڤد', suka: 'سوک', tiga: 'تيݢ' };
+const JW_LAST_A = new Set(['b', 't', 'p', 's', 'g', 'n', 'ny', 'c', 'k', 'j', 'm', 'y']);
+
+function jpUnits(w, id) {
+  const D = JP_DEF[id], keys = JP_KEYS[id], units = []; let sep = false;
+  for (let i = 0; i < w.length;) {
+    if (w[i] === '\\') { sep = true; i++; continue; }
+    const k = sep ? null : keys.find((x) => w.startsWith(x, i));
+    const u = k || w[i];
+    units.push({ u, v: JP_VOWELS.includes(u), c: Object.prototype.hasOwnProperty.call(D.cons, u) });
+    i += u.length; sep = false;
+  }
+  return units;
+}
+
+function jawiWord(w) {
+  if (Object.prototype.hasOwnProperty.call(JW_EXC, w)) return JW_EXC[w];
+  const D = JP_DEF.jawi, U = jpUnits(w, 'jawi'), n = U.length;
+  const nv = U.filter((x) => x.v).length;
+  const open = (i) => !U[i + 1] ? false : U[i + 1].v ? true : (U[i + 1].c && !!U[i + 2] && U[i + 2].v);
+  let out = '';
+  U.forEach((x, i) => {
+    const first = i === 0, last = i === n - 1;
+    if (!x.v) { out += x.c ? D.cons[x.u] : x.u; return; }
+    switch (x.u) {
+      case 'a': {
+        if (first) { out += 'ا'; break; }
+        if (last) {
+          const two = nv === 2 && n === 4 && U[0].c && U[1].u === 'a' && U[2].c;
+          out += two && JW_LAST_A.has(U[2].u) ? '' : 'ا'; break;
+        }
+        const keep = open(i) ||
+          (U[0].u === 'w' && nv === 1) ||
+          (i >= 3 && U[i - 1].u === 'w' && ['e', 'é', 'è', 'ê'].includes(U[i - 2].u) && nv === 2);
+        out += keep ? 'ا' : ''; break;
+      }
+      case 'e': out += first ? 'ا' : last ? 'ى' : ''; break;
+      case 'é': case 'è': out += first ? 'اي' : 'ي'; break;
+      case 'ê': case 'eu': out += first ? 'ا' : last ? 'ى' : ''; break;
+      case 'i': out += first ? 'اي' : 'ي'; break;
+      case 'o': case 'u': out += first ? 'او' : 'و'; break;
+      case 'ai': out += first ? 'اءي' : last ? 'اي' : open(i) ? 'اي' : 'اءي'; break;
+      case 'au': out += first ? 'اءو' : last ? 'او' : open(i) ? 'او' : 'اءو'; break;
+      case 'oi': out += first ? 'اوي' : last ? 'وي' : open(i) ? 'وي' : 'وءي'; break;
+    }
+  });
+  return out;
+}
+
+function pegonWord(w, id) {
+  const D = JP_DEF[id], U = jpUnits(w, id), n = U.length;
+  const nasal = new Set(['m', 'n', 'ng', 'ny']);
+  const stop = new Set(['b', 'd', 'g', 'j', 'p', 't', 'k', 'c', 'dh', 'th']);
+  let out = '', skipPepet = -1;
+  if (n > 1 && U[0].c && U[1].c) {
+    if (nasal.has(U[0].u) && stop.has(U[1].u)) out += 'اَ';
+    else skipPepet = 0;
+  }
+  U.forEach((x, i) => {
+    const first = i === 0;
+    if (x.c) { out += D.cons[x.u]; if (i === skipPepet) out += 'ۤ'; return; }
+    if (!x.v) { out += x.u; return; }
+    const afterC = i > 0 && U[i - 1].c;
+    switch (x.u) {
+      case 'a': out += first ? 'أ' : (i > 0 && U[i - 1].u === 'i' ? 'يا' : i > 0 && U[i - 1].u === 'u' ? 'وا' : 'ا'); break;
+      case 'i': out += first ? 'إ' : 'ي'; break;
+      case 'u': out += first ? 'او' : 'و'; break;
+      case 'é': case 'è': out += first ? 'اَي' : afterC ? 'َي' : 'ي'; break;
+      case 'o': out += first ? 'اَو' : afterC ? 'َو' : 'و'; break;
+      case 'e': case 'ê': case 'eu': out += first ? 'اۤ' : 'ۤ'; break;
+      case 'ai': out += first ? 'أي' : 'اي'; break;
+      case 'au': out += first ? 'أو' : 'او'; break;
+      case 'oi': out += first ? 'اَوي' : (afterC ? 'َوي' : 'وي'); break;
+    }
+  });
+  return out;
+}
+
+function convertJawiPegon(text, id) {
+  const D = JP_DEF[id];
+  const s = String(text).normalize('NFC').replace(/[ʻ‘]/g, 'ʿ').replace(/[ʼ’]/g, "'").toLowerCase().normalize('NFC');
+  const L = (c) => !!c && /[\p{L}\p{M}]/u.test(c);
+  const wordFn = id === 'jawi' ? jawiWord : (w) => pegonWord(w, id);
+  let out = '', i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (L(c) || ("`'ʿʾ".includes(c) && L(s[i + 1]))) {
+      let j = i;
+      while (j < s.length) {
+        const d = s[j];
+        if (L(d) || d === '\\') { j++; continue; }
+        if ("`'ʿʾ".includes(d) && L(s[j + 1])) { j++; continue; }
+        if (d === '_' && j > i && L(s[j - 1])) { j++; continue; }
+        if (d === '.' && j > i && L(s[j - 1]) && L(s[j + 1])) { j++; continue; }
+        break;
+      }
+      out += wordFn(s.slice(i, j)); i = j; continue;
+    }
+    if (c === '2' && i > 0 && L(s[i - 1])) { out += '٢'; i++; continue; }
+    out += /[0-9]/.test(c) ? D.digits[+c] : (D.punct[c] || c); i++;
+  }
+  return out;
+}
+
+const JP_MAP = {
+  jawi: Object.assign({}, JP_DEF.jawi.cons, { a: 'ا', e: 'ا', 'é': 'ي', i: 'ي', o: 'و', u: 'و' }),
+  pegj: Object.assign({}, JP_DEF.pegj.cons, { a: 'ا', e: 'ۤ', 'é': 'َي', i: 'ي', o: 'َو', u: 'و' }),
+  pegs: Object.assign({}, JP_DEF.pegs.cons, { a: 'ا', e: 'ۤ', 'é': 'َي', i: 'ي', o: 'َو', u: 'و' })
+};
+const JP_LABEL = { jawi: 'Jawi (Malaiisch)', pegj: 'Pegon (Javanisch)', pegs: 'Pegon (Sundanesisch)' };
+for (const id of ['jawi', 'pegj', 'pegs']) {
+  SCHEMES[id] = { group: 'Südostasien', label: JP_LABEL[id], type: 'jawipegon', rtl: true, noCase: true, map: Object.assign({}, JP_MAP[id]) };
+  REGIONS.find((r) => r.name === 'Südostasien').ids.push(id);
+  SCRIPTGROUPS.find((g) => g.name === 'Arabische Schrift').ids.push(id);
+  SCRIPT_OF[id] = 'Arabische Schrift';
+}
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -2636,6 +2777,29 @@ Object.assign(NOTES, {
   tsc: `Tsakonisch in griechischer Schrift, Zeichen nach der Rechtschreibung von Thanasis Costakis (Kombinationszeichen auf griechischen Buchstaben). Normale Buchstaben wie bei Neugriechisch. Kurztasten: sh σ̌ (ʃ), tsh σ̓ (tʃ), t' τ̔, k' κ̔, p' π̔ (behauchte Verschlusslaute), tz' τζ̌, nn ν̇ (n), ll λ̣ (l), rz ρζ · nn und ll werden immer so umgesetzt; für zwei einzelne ν oder λ trenne mit Backslash (n\\n) · Die Quellen weichen bei ν und λ untereinander ab; hier gilt die Tabelle der englischen Wikipedia (ν̇ = n, λ̣ = l) · Nicht von Muttersprachlern geprüft`
 });
 
+/* ---------- Beispiele und Hinweise für Jawi und Pegon ---------- */
+Object.assign(EXAMPLES, {
+  "jawi": [
+    "api, padi, ikan, ubat, enam, éloq, méja.",
+    "bahasa Melayu, kita, tiga, mata, juga, suka",
+    "wang, kembang, emaq, léwah, anak2, 12 3"
+  ],
+  "pegj": [
+    "kaki, omah, tembung, kraton, mbah.",
+    "nyuwun, dhuwur, indhonésia, anggota2",
+    "a i u é o e ng ny dh th b c d f g h j k l m n p r s t w y"
+  ],
+  "pegs": [
+    "imah, cai, kaki, pamajikan, urang sunda.",
+    "basa sunda, hiji, dua, tilu",
+    "a i u é o e eu ng ny b c d f g h j k l m n p r s t w y"
+  ]
+});
+Object.assign(NOTES, {
+  "jawi": "Jawi: Malaiisch in arabischer Schrift, Eingabe in Rumi (lateinische Schreibung), von rechts nach links. Konsonanten: b ب, p ڤ, t ت, c چ, j ج, d د, r ر, z ز, s س, f ف, k ک, g ݢ, l ل, m م, n ن, w و, h ه, y ي, v ۏ, ng ڠ, ny ڽ, sy ش, kh خ, gh غ, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale nach den üblichen Regeln der Schreibung: a steht am Wortanfang als ا, mitten im Wort in offener Silbe als ا und in geschlossener gar nicht (makan ماکن), am Wortende als ا (bei zweisilbigen Wörtern wie mata مات entfällt es nach b t p s g n ny c k j m y); e (Pepet) steht am Wortanfang als ا, mitten im Wort nicht und am Ende als ى; é (Taling) ergibt ي (am Anfang اي); i ergibt ي, o und u ergeben و; ai, au und oi sind Diphthonge · k ergibt immer ک; am Silbenende einheimischer Wörter schreibt man ق, dafür q tippen (éloq ايلوق) · Ausnahmen wie ada اد, dia دي, kita کيت, tiga تيݢ und suka سوک sind als Wortliste eingebaut (nur ohne Affixe) · Wiederholung: anak2 ergibt انک٢ · Ziffern bleiben westlich; Satzzeichen ⹁ ⁏ ؟ · Backslash trennt Kombinationen (n\\g) · Das ist eine Näherung: Die Schreibung hat viele Ausnahmen, und Wörter mit Affixen werden als ein Wort behandelt. Nicht von Muttersprachlern geprüft",
+  "pegj": "Pegon (Javanisch): Javanisch in arabischer Schrift, kahle Form (keine Vokalzeichen außer Pepet und Fatha bei é und o), Eingabe in lateinischer Schreibung, von rechts nach links. Konsonanten: b ب, c چ, d د, dh ڎ, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ڤ, r ر, s س, t ت, th ڟ, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع · Vokale: nach einem Konsonanten a ا, i ي, u و, é َي (mit Fatha), o َو (mit Fatha), e (Pepet) ۤ; am Wortanfang a أ, i إ, u او, é اَي, o اَو, e اۤ; ia ergibt ييا, ua ووا · Am Wortanfang bekommen Nasal plus Verschlusslaut ein vorangestelltes اَ (mbah اَمباه), andere Konsonantenfolgen Pepet nach dem ersten Konsonanten (kraton كۤراتَون) · Wiederholung: anggota2 ergibt ٢; Ziffern in arabisch-indischer Form · Noch nicht umgesetzt: die Sonderformen mit Hamza bei Vokalfolgen (aa, ai, au und andere) und die vokalisierte Form mit Kasra, Damma und Sukun; o am Wortanfang ist eine Annahme · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft",
+  "pegs": "Pegon (Sundanesisch): Sundanesisch in arabischer Schrift, kahle Form wie beim Javanischen, Eingabe in lateinischer Schreibung, von rechts nach links. Unterschiede zum Javanischen: p und f ergeben beide ف, es gibt kein dh und th. Konsonanten: b ب, c چ, d د, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ف, r ر, s س, t ت, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع · Vokale: nach einem Konsonanten a ا, i ي, u و, é َي, o َو, e und eu ۤ; am Wortanfang a أ, i إ, u او, é اَي, o اَو, e und eu اۤ · Cluster und Wiederholung wie beim Javanischen · Offen: Sonderformen mit Hamza bei Vokalfolgen, die genaue Schreibung von eu und die vokalisierte Form · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft"
+});
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -2936,6 +3100,8 @@ CONVERTERS.ottoman = (t, id, sc) => convertOttoman(t, id);
 /* ---------- Tsakonisch: Konverter anmelden (Schluss-Sigma auch nach Zeichen mit Akzent) ---------- */
 CONVERTERS.tsakonian = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).replace(/(?<=[\p{L}\p{M}])σ(?![\p{L}\p{M}])/gu, 'ς');
 
+/* ---------- Jawi und Pegon: Konverter anmelden ---------- */
+CONVERTERS.jawipegon = (t, id, sc) => convertJawiPegon(t, id);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
