@@ -1499,10 +1499,17 @@ SCHEMES.bear = { group: '', label: 'Belarussisch-Arabisch (Kitab)', type: 'kitab
   map: Object.fromEntries(KT_KEYS.map(k => [k, ktWord(k)])) };
 
 /* ---------- Vokalzeichen (Harakat) für Persisch, Urdu, Paschto und Sorani ----------
-   Nur aktiv mit der Option vowels. Setzt Fatha, Kasra und Damma für kurze Vokale, Schadda bei
-   doppeltem Konsonanten und Sukun bei Konsonant vor Konsonant (nicht am Wortanfang). */
+   Mit marks (Option vowels) setzt der Konverter Fatha, Kasra und Damma für kurze Vokale, Schadda bei
+   doppeltem Konsonanten und Sukun bei Konsonant vor Konsonant (nicht am Wortanfang).
+   Ab 1.4.0 gelten auch ohne marks: Tanwin mit Markierung (+an, +in, +un am Wortende), Madda und
+   Hamza-Träger (أ إ ؤ ئ) für den Apostroph in Persisch, Urdu und Paschto (nicht Sorani). Ohne marks
+   entfallen Fatha, Kasra, Damma, Schadda, Sukun und das Sukun auf dem Hamza-Träger.
+   Hamza am Wortanfang: أ bei a und u, إ bei i. In der Wortmitte und am Wortende gilt der stärkere
+   Vokal von Hamza und vorangehendem Vokal (Kasra vor Damma vor Fatha): ئ, ؤ, أ; ohne Vokal steht ء.
+   Madda آ steht, wenn auf den Apostroph langes â/ā/aa folgt und kein Kasra oder Damma davorsteht. */
 const convertPersoVowels = (() => {
   const FATHA = "\u064E", KASRA = "\u0650", DAMMA = "\u064F", SHADDA = "\u0651", SUKUN = "\u0652";
+  const TANWIN = { an: "\u064B", in: "\u064D", un: "\u064C" };
   const SHORT = {
     fa: { a: FATHA, e: KASRA, o: DAMMA },
     ur: { a: FATHA, i: KASRA, u: DAMMA },
@@ -1510,8 +1517,28 @@ const convertPersoVowels = (() => {
     ckb: { i: KASRA }
   };
   const NO_SUKUN = new Set(["\u0621", "\u0626"]);
+  const APOS = new Set(["'", "\u02BC"]);
+  const MADDA = new Set(["â", "ā", "aa"]);
+  const WORD = /([\p{L}\p{M}'`\\]+(?:\+(?:an|in|un)(?![\p{L}\p{M}'`\\]))?)/iu;
+  const kind = (k) => /^[ieîīê]/.test(k) ? "i" : /^[uoûū]/.test(k) ? "u" : "a";
+  const RANK = { a: 1, u: 2, i: 3 };
+  const rank = (k) => (k ? RANK[k] : 0);
+  const CARRIER = { a: "\u0623", u: "\u0624", i: "\u0626" };
 
-  function word(w, D, id) {
+  function addTanwin(s, t) {
+    if (t === "an") {
+      const last = s[s.length - 1];
+      if (last === "\u0627" || last === "\u0629" || last === "\u0621") return s + TANWIN.an;
+      return s + TANWIN.an + "\u0627";
+    }
+    return s + TANWIN[t];
+  }
+
+  function word(w, D, id, marks) {
+    let tan = null;
+    const m = /\+(an|in|un)$/i.exec(w);
+    if (m && m.index > 0) { tan = m[1].toLowerCase(); w = w.slice(0, m.index); }
+    const hamza = id !== "ckb";
     const toks = [];
     for (let i = 0; i < w.length;) {
       if (w[i] === "\\") { toks.push({ sep: true }); i++; continue; }
@@ -1523,39 +1550,60 @@ const convertPersoVowels = (() => {
     }
     const real = toks.filter((t) => !t.sep), short = SHORT[id] || {};
     const pieces = [];
-    let idx = 0;
-    for (const t of real) {
-      const first = idx === 0, last = idx === real.length - 1;
-      idx++;
-      if (t.lit !== undefined) { pieces.push({ kind: "lit", text: t.lit }); continue; }
+    let prevShort = null;
+    for (let j = 0; j < real.length; j++) {
+      const t = real[j], first = j === 0, last = j === real.length - 1;
+      if (t.lit !== undefined) { pieces.push({ kind: "lit", text: t.lit }); prevShort = null; continue; }
       const v = D.vow[t.k];
       if (v) {
         let s = first ? v[0] : last ? v[2] : v[1];
-        if (short[t.k] && (first || !last)) s += short[t.k];
+        prevShort = null;
+        if (short[t.k] && (first || !last)) { if (marks) s += short[t.k]; prevShort = t.k; }
         pieces.push({ kind: "v", text: s });
         continue;
       }
+      if (hamza && APOS.has(t.k)) {
+        const nx = real[j + 1], nv = nx && nx.k && D.vow[nx.k] ? nx.k : null;
+        const pk = prevShort ? kind(prevShort) : null, nk = nv ? kind(nv) : null;
+        if (nv && MADDA.has(nv) && (!pk || pk === "a")) { pieces.push({ kind: "h", text: "\u0622" }); j++; prevShort = null; continue; }
+        let text = "\u0621", sukun = false;
+        if (first) { if (nv) text = nk === "i" ? "\u0625" : "\u0623"; }
+        else {
+          const best = rank(pk) >= rank(nk) ? pk : nk;
+          if (best) text = CARRIER[best];
+          sukun = !nv && !!nx && nx.k !== undefined;
+        }
+        pieces.push({ kind: "h", text, sukun });
+        prevShort = null;
+        continue;
+      }
+      prevShort = null;
       pieces.push({ kind: "c", k: t.k, text: (t.up && D.upper[t.k]) || D.cons[t.k] });
     }
     const out = [];
     for (let i = 0; i < pieces.length; i++) {
       const p = pieces[i], nx = pieces[i + 1];
-      if (p.kind !== "c") { out.push(p.text); continue; }
+      if (p.kind === "h" && p.sukun && marks && p.text !== "\u0621") { out.push(p.text + SUKUN); continue; }
+      if (p.kind !== "c" || !marks) { out.push(p.text); continue; }
       let s = p.text;
       if (nx && nx.kind === "c" && nx.k === p.k) { s += SHADDA; i++; }
-      else if (i > 0 && nx && nx.kind === "c" && !NO_SUKUN.has(p.text)) s += SUKUN;
+      else if (i > 0 && nx && (nx.kind === "c" || nx.kind === "h") && !NO_SUKUN.has(p.text)) s += SUKUN;
       out.push(s);
     }
-    return out.join("");
+    const res = out.join("");
+    return tan ? addTanwin(res, tan) : res;
   }
 
-  return function (text, id) {
+  return function (text, id, marks = true) {
     const D = PERSO[id];
     let src = text.normalize("NFC");
-    if (id === "fa") src = src.replace(/-e(?![\p{L}'`\\])/gu, "\uE000").replace(/-ye(?![\p{L}'`\\])/gu, "\uE001");
-    const parts = src.split(/([\p{L}\p{M}'`\\]+)/u);
+    if (id === "fa") {
+      src = marks ? src.replace(/-e(?![\p{L}'`\\])/gu, "\uE000").replace(/-ye(?![\p{L}'`\\])/gu, "\uE001")
+        : src.replace(/-e(?![\p{L}'`\\])/gu, "").replace(/-ye(?![\p{L}'`\\])/gu, "\u06CC");
+    }
+    const parts = src.split(WORD);
     const PUNCT = { ",": "\u060C", ";": "\u061B", "?": "\u061F" };
-    return parts.map((p, n) => n % 2 ? word(p, D, id)
+    return parts.map((p, n) => n % 2 ? word(p, D, id, marks)
       : p.replace(/[0-9]/g, (d) => D.dig[+d]).replace(/[,;?]/g, (c) => PUNCT[c])).join("")
       .replace(/\uE000/g, KASRA).replace(/\uE001/g, "\u06CC" + KASRA);
   };
@@ -2944,10 +2992,10 @@ Object.assign(NOTES, {
   phags: `Phags-pa in tibetischer Umschrift: k ꡀ · kh ꡁ · g ꡂ · ng ꡃ · c ꡄ · ch ꡅ · j ꡆ · ny ꡇ · t ꡈ · th ꡉ · d ꡊ · n ꡋ · p ꡌ · ph ꡍ · b ꡎ · m ꡏ · ts ꡐ · tsh ꡑ · dz ꡒ · w ꡓ · zh ꡔ · z ꡕ · ' ꡖ · y ꡗ · r ꡘ · l ꡙ · sh ꡚ · s ꡛ · h ꡜ · a ꡝ · i ꡞ · u ꡟ · e ꡠ · o ꡡ · q ꡢ · x ꡣ · f ꡤ · gg ꡥ · ee ꡦ · tt ꡩ · tth ꡪ · dd ꡫ · nn ꡬ · | ꡶ · || ꡷ · Der Vokal a ist nach einem Konsonanten eingeschlossen (ka → ꡀ) und wird nur am Silbenanfang oder nach \\ als Buchstabe ꡝ geschrieben · | und || → Shad ꡶ ꡷ · Phags-pa wurde traditionell senkrecht geschrieben, hier läuft die Ausgabe waagerecht · Die Zuordnung ist vereinfacht und nicht von Fachleuten geprüft, die Mongolisch- und Chinesisch-Verwendung ist nicht abgebildet`,
   olck: `Ol Chiki (Santali): a ᱚ · t ᱛ · g ᱜ · ng/ŋ ᱝ · l ᱞ · aa/ā ᱟ · k ᱠ · j ᱡ · m ᱢ · w ᱣ · i ᱤ · s ᱥ · h ᱦ · ny/ñ ᱧ · r ᱨ · u ᱩ · c ᱪ · d ᱫ · nn/ṇ ᱬ · y ᱭ · e ᱮ · p ᱯ · dd/ḍ ᱰ · n ᱱ · rr/ṛ ᱲ · o ᱳ · tt/ṭ ᱴ · b ᱵ · v ᱶ · x ᱷ · | ᱾ · || ᱿ · Ziffern 0–9 → ᱐᱑᱒᱓᱔᱕᱖᱗᱘᱙ · x steht für das Aspirationszeichen ᱷ, ṭ ḍ ṇ ṛ lassen sich auch als tt dd nn rr tippen (\\ trennt, wenn der Buchstabe wirklich doppelt vorkommt) · Die Zuordnung ist eine pragmatische Umschrift, die Santali-Rechtschreibung habe ich nicht geprüft`,
   dsrt: `Deseret (Phonetik des Englischen, keine feste Norm): ee 𐐨 · ei 𐐩 · ah 𐐪 · aw 𐐫 · oh 𐐬 · oo 𐐭 · i 𐐮 · e 𐐯 · a 𐐰 · o 𐐱 · u 𐐲 · ü 𐐳 · ai 𐐴 · ow 𐐵 · w 𐐶 · y 𐐷 · h 𐐸 · p 𐐹 · b 𐐺 · t 𐐻 · d 𐐼 · ch 𐐽 · j 𐐾 · k/c 𐐿 · g 𐑀 · f 𐑁 · v 𐑂 · th 𐑃 · dh 𐑄 · s 𐑅 · z 𐑆 · sh 𐑇 · zh 𐑈 · r 𐑉 · l 𐑊 · m 𐑋 · n 𐑌 · ng 𐑍 · oi 𐑎 · ew 𐑏 · Großgeschriebene Buchstaben ergeben die große Form · Die Zuordnung ist pragmatisch, ich habe sie nicht anhand historischer Quellen geprüft`,
-  fa: `Persisch (Umschrift mit â): Konsonanten (Groß-/Kleinschreibung zählt bei s t d z h): b ب · p پ · t ت · ṯ/th ث · ḥ/H ح · kh/x/ḫ خ · d د · ẕ/dh ذ · r ر · z ز · zh/ž ژ · s س · sh/š ش · ṣ/S ص · ḍ/D ض · ṭ/T ط · ẓ/Z ظ · \`/ʿ ع · gh/ġ غ · f ف · q ق · k ک · g گ · l ل · m م · n ن · v/w و · h ه · y ی · '/ʼ ء · ch/č چ · j ج · Ezafe: -e am Wortende wird nicht geschrieben (Hâl-e shomâ → حال شما), -ye → ی · Vokale: â/aa lang → ا (am Wortanfang آ), i und u gelten als lang (ی, و), kurzes a e o wird mitten im Wort nicht geschrieben (ketâb → کتاب), am Wortanfang steht ا, am Wortende a e → ه und o → و · â آ/ا/ا · ā آ/ا/ا · aa آ/ا/ا · a ا/∅/ه · e ا/∅/ه · o ا/∅/و · i ای/ی/ی · ī ای/ی/ی · î ای/ی/ی · ii ای/ی/ی · ee ای/ی/ی · u او/و/و · ū او/و/و · û او/و/و · uu او/و/و · oo او/و/و · Vokale: Anfang/Mitte/Ende-Form, ∅ = wird nicht geschrieben · ' → ء/ئ, \` → ع, \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Buchstabenformen erzeugt der Browser · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
-  ur: `Urdu (Umschrift mit ā): Konsonanten (Groß-/Kleinschreibung zählt bei s t d z h): b ب · p پ · t ت · ṯ ث · ḥ/H ح · kh/x/ḫ خ · d د · ẕ ذ · r ر · z ز · zh/ž ژ · s س · sh/š ش · ṣ/S ص · ḍ ڈ · ṭ ٹ · ẓ/Z ظ · \`/ʿ ع · gh/ġ غ · f ف · q ق · k ک · g گ · l ل · m م · n ن · v/w و · h ہ · y ی · '/ʼ ء · ch/č چ · j ج · ṛ ڑ · ñ ں · ʰ ھ · bh بھ · ph پھ · th تھ · ṭh ٹھ · jh جھ · chh چھ · dh دھ · ḍh ڈھ · ṛh ڑھ · lh لھ · mh مھ · nh نھ · T ط · D ض · Aspiration: bh ph th ṭh jh chh dh ḍh ṛh lh mh nh oder ʰ hinter jedem Konsonanten (kʰ → کھ, weil kh für خ steht) · ñ → ں · kurzes a i u wird mitten im Wort nicht geschrieben, langes ā ī ū (oder aa ii/ee uu/oo) schon, e/ai am Wortende → ے · Urdu wird in der Praxis in Nastaliq geschrieben, die Anzeige hier nutzt eine Naskh-Schrift · â آ/ا/ا · ā آ/ا/ا · aa آ/ا/ا · a ا/∅/ا · i ا/∅/ی · u ا/∅/و · ī ای/ی/ی · î ای/ی/ی · ii ای/ی/ی · ee ای/ی/ی · ū او/و/و · û او/و/و · uu او/و/و · oo او/و/و · e ای/ی/ے · ai ای/ی/ے · o او/و/و · au او/و/و · Vokale: Anfang/Mitte/Ende-Form, ∅ = wird nicht geschrieben · ' → ء/ئ, \` → ع, \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Buchstabenformen erzeugt der Browser · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
-  ps: `Paschto (Umschrift mit ā): Konsonanten (Groß-/Kleinschreibung zählt bei s t d z h): b ب · p پ · t ت · ṯ ث · ḥ/H ح · kh/ḫ خ · x ښ · d د · ẕ ذ · r ر · z ز · zh/ž ژ · s س · sh/š ش · ṣ/S ص · ḍ/dd ډ · ṭ/tt ټ · ẓ/Z ظ · \`/ʿ ع · gh/ġ غ · f ف · q ق · k ک · g ګ · l ل · m م · n ن · v/w و · h ه · y ی · '/ʼ ء · ch/č چ · j ج · ṛ/rr ړ · ṇ/nn ڼ · ts څ · dz ځ · ǵ ږ · T ط · D ض · ts → څ, dz → ځ, x → ښ, ǵ → ږ, g → ګ; ṭ ḍ ṛ ṇ oder tt dd rr nn für die Ringbuchstaben ټ ډ ړ ڼ · e → ې (immer geschrieben), ey → ۍ · â آ/ا/ا · ā آ/ا/ا · aa آ/ا/ا · a ا/∅/ه · ə ا/∅/ه · e اې/ې/ې · ey ۍ/ۍ/ۍ · i ا/∅/ی · ī ای/ی/ی · î ای/ی/ی · ii ای/ی/ی · ee ای/ی/ی · u ا/∅/و · ū او/و/و · û او/و/و · uu او/و/و · oo او/و/و · o او/و/و · Vokale: Anfang/Mitte/Ende-Form, ∅ = wird nicht geschrieben · ' → ء/ئ, \` → ع, \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Buchstabenformen erzeugt der Browser · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
-  ckb: `Kurdisch (Sorani) in Hawar-Umschrift: Konsonanten: b ب · p پ · t ت · c ج · ç/ch چ · ḥ/H ح · x/kh خ · d د · r ر · ř/rr ڕ · z ز · j/zh ژ · s س · ş/sh ش · ṣ/S ص · ḍ/D ض · ṭ/T ط · ẓ/Z ظ · \`/ʿ ع · ẍ/gh غ · f ف · v ڤ · q ق · k ک · g گ · l ل · ł/ll ڵ · m م · n ن · h ه · w و · y ی · '/ʼ ئ · c → ج, ç → چ, j → ژ, ş → ش, x → خ, ẍ → غ, ř → ڕ, ł → ڵ, v → ڤ · Vokale sind im Sorani immer Buchstaben: a → ا, e → ە, ê → ێ, î → ی, o → ۆ, u → و, û → وو, kurzes i wird mitten im Wort nicht geschrieben · am Wortanfang steht ئ davor · a ئا/ا/ا · â ئا/ا/ا · e ئە/ە/ە · ê ئێ/ێ/ێ · i ئ/∅/ی · î ئی/ی/ی · ii ئی/ی/ی · o ئۆ/ۆ/ۆ · u ئو/و/و · û ئوو/وو/وو · uu ئوو/وو/وو · Vokale: Anfang/Mitte/Ende-Form, ∅ = wird nicht geschrieben · ' → ء/ئ, \` → ع, \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Buchstabenformen erzeugt der Browser · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
+    fa: `Persisch (Umschrift mit â): Groß-/Kleinschreibung zählt bei s t d z h (S ص, T ط, D ض, Z ظ, H ح) · Ezafe: -e am Wortende wird nicht geschrieben (Hâl-e shomâ → حال شما), -ye → ی · Kurzes a e o steht mitten im Wort nicht (ketâb → کتاب), am Wortanfang steht ا, am Wortende a e → ه und o → و · â/aa ist lang (ا, am Wortanfang آ), i und u gelten als lang (ی, و) · Ein Apostroph im Wort ergibt Madda oder Hamza-Träger (qor'ân → قرآن, sa'al → سأل, mas'ol → مسؤل, 'esm → إسم) · Tanwin: +an, +in, +un am Wortende (ketab+an → کتبًا) · Mit dem Schalter „Vokalzeichen setzen“ kommen Fatha, Kasra, Damma, Sukun und Schadda dazu (ketab → کِتَب, ketab-e → کِتَبِ) · \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
+  ur: `Urdu (Umschrift mit ā): Groß-/Kleinschreibung zählt bei s t d z h (S ص, T ط, D ض, Z ظ, H ح) · Aspiration: bh ph th ṭh jh chh dh ḍh ṛh lh mh nh oder ʰ hinter jedem Konsonanten (kʰ → کھ, weil kh für خ steht) · ñ → ں · Kurzes a i u steht mitten im Wort nicht, langes ā ī ū (oder aa ii/ee uu/oo) schon · e/ai am Wortende → ے · Ein Apostroph im Wort ergibt Madda oder Hamza-Träger (mas'ul → مسؤل) · Tanwin: +an, +in, +un am Wortende (kitab+an → کتبًا) · Mit dem Schalter „Vokalzeichen setzen“ kommen Fatha, Kasra, Damma, Sukun und Schadda dazu (kitab → کِتَب) · Urdu wird in der Praxis in Nastaliq geschrieben, die Anzeige hier nutzt eine Naskh-Schrift · \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
+  ps: `Paschto (Umschrift mit ā): Groß-/Kleinschreibung zählt bei s t d z h (S ص, T ط, D ض, Z ظ, H ح) · Besondere Buchstaben: x → ښ, ts → څ, dz → ځ, ǵ → ږ, g → ګ · Die Ringbuchstaben ټ ډ ړ ڼ entstehen mit ṭ ḍ ṛ ṇ oder tt dd rr nn · e → ې (wird immer geschrieben), ey → ۍ · Kurzes a i u steht mitten im Wort nicht, langes ā ī ū schon · Ein Apostroph im Wort ergibt Madda oder Hamza-Träger · Tanwin: +an, +in, +un am Wortende · Mit dem Schalter „Vokalzeichen setzen“ kommen Fatha, Kasra, Damma, Sukun und Schadda für kurzes a i u dazu · \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
+  ckb: `Kurdisch (Sorani) in Hawar-Umschrift: Groß-/Kleinschreibung zählt bei s t d z h (S ص, T ط, D ض, Z ظ, H ح) · Vokale sind im Sorani immer Buchstaben (a → ا, e → ە, ê → ێ, î → ی, o → ۆ, u → و, û → وو), nur kurzes i steht mitten im Wort nicht · Am Wortanfang steht ئ vor dem Vokal, ' → ء/ئ · Tanwin: +an, +in, +un am Wortende (dil+in → دلٍ) · Mit dem Schalter „Vokalzeichen setzen“ kommen Kasra, Sukun und Schadda dazu (dil → دِل) · Madda und Hamza-Träger gibt es für Sorani nicht · \\ trennt Zeichen · Zahlen und , ; ? werden mitgewandelt · Die Zuordnung ist eine pragmatische Umschrift, nicht von Muttersprachlern geprüft`,
   bopo: `Eingabe ist Hanyu Pinyin, Ausgabe Bopomofo (Zhuyin): Töne mit Ziffern (ni3 hao3; 1 = ohne Zeichen, 2 ˊ, 3 ˇ, 4 ˋ, 5 = leichter Ton ˙ vor der Silbe) oder mit Tonzeichen (nǐ hǎo) · ü als ü, v oder u: (nü, nv, lüe, lve) · ' trennt Silben (xi'an) · Mehrere Silben ohne Trennzeichen werden vom Konverter zerlegt (zhongguo), das ist bei mehrdeutigen Folgen nicht immer richtig · zhi chi shi ri zi ci si → ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ ohne Vokal · ju qu xu → ㄐㄩ ㄑㄩ ㄒㄩ · , . ? ! ; am Wortende → ， 。 ？ ！ ； · Das ist eine Umschrift von Pinyin, keine Aussprachekontrolle`,
   lisu: `Lisu (Fraser-Alphabet), Umschrift nach den Unicode-Namen der Buchstaben: b ꓐ · p ꓑ · ph ꓒ · d ꓓ · t ꓔ · th ꓕ · g ꓖ · k ꓗ · kh ꓘ · j ꓙ · c ꓚ · ch ꓛ · dz ꓜ · ts ꓝ · tsh ꓞ · m ꓟ · n ꓠ · l ꓡ · s ꓢ · zh ꓣ · z ꓤ · ng ꓥ · h ꓦ · x ꓧ · hh ꓨ · f ꓩ · w ꓪ · sh ꓫ · y ꓬ · gh ꓭ · a ꓮ · ae ꓯ · e ꓰ · eu ꓱ · i ꓲ · o ꓳ · u ꓴ · ue ꓵ · uh ꓶ · oe ꓷ · Töne: ^1 bis ^6 → ꓸ ꓹ ꓺ ꓻ ꓼ ꓽ · , . → ꓾ ꓿ · Jeder Laut ist ein eigener Buchstabe (ba = ꓐ + ꓮ), die Lisu-Rechtschreibung habe ich nicht geprüft`
 });
@@ -3412,7 +3460,8 @@ CONVERTERS.hausa = (t, id, sc) => convertHausa(t);
 /* ---------- Meetei Mayek: Konverter anmelden ---------- */
 CONVERTERS.meetei = (t, id, sc) => convertMeetei(t);
 /* ---------- Option vowels: Vokalzeichen ein oder aus ---------- */
-CONVERTERS.perso = (t, id, sc, opts) => (opts && opts.vowels && sc.vocalize) ? convertPersoVowels(t, id) : convertPerso(t, id);
+/* Madda und Hamza-Träger (nicht Sorani) gelten immer; Vokalzeichen, Schadda, Sukun und Tanwin nur mit der Option. */
+CONVERTERS.perso = (t, id, sc, opts) => sc.vocalize ? convertPersoVowels(t, id, !!(opts && opts.vowels)) : convertPerso(t, id);
 for (const id of ["fa", "ur", "ps", "ckb"]) SCHEMES[id].vocalize = true;
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
