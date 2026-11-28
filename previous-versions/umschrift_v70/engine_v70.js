@@ -1928,6 +1928,16 @@ SCHEMES.ota.group = 'Naher Osten'; SCHEMES.otm.group = 'Naher Osten';
 SCRIPTGROUPS.find((g) => g.name === 'Arabische Schrift').ids.push('ota', 'otm');
 SCRIPT_OF.ota = 'Arabische Schrift'; SCRIPT_OF.otm = 'Arabische Schrift';
 
+/* ---------- Tsakonisch: Digraphen (tsa) und Costakis (tsc), Eingabe wie Neugriechisch ---------- */
+const TSA_DIGRAPH = { sh: 'σχ', tsh: 'τσχ', "t'": 'τθ', "k'": 'κχ', "p'": 'πφ', "tz'": 'τζ' };
+const TSA_COSTAKIS = { sh: 'σ\u030C', tsh: 'σ\u0313', "t'": 'τ\u0314', "k'": 'κ\u0314', "p'": 'π\u0314', "tz'": 'τζ\u030C', nn: 'ν\u0307', ll: 'λ\u0323' };
+SCHEMES.tsa = { group: '', label: 'Tsakonisch (Digraphen)', type: 'tsakonian', map: Object.assign({}, SCHEMES.el.map, TSA_DIGRAPH) };
+SCHEMES.tsc = { group: '', label: 'Tsakonisch (Costakis)', type: 'tsakonian', map: Object.assign({}, SCHEMES.el.map, TSA_COSTAKIS) };
+REGIONS.find((r) => r.name === 'Balkan und Südeuropa').ids.push('tsa', 'tsc');
+SCHEMES.tsa.group = 'Balkan und Südeuropa'; SCHEMES.tsc.group = 'Balkan und Südeuropa';
+SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('tsa', 'tsc');
+SCRIPT_OF.tsa = 'Griechisch'; SCRIPT_OF.tsc = 'Griechisch';
+
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -2616,6 +2626,16 @@ Object.assign(NOTES, {
   otm: `Ottomanisch in arabischer Schrift, Eingabe in modernem Türkisch (ş ç ğ ı ö ü, â î û), von rechts nach links. Das ist eine Näherung: Die osmanische Schreibung ist nicht aus der heutigen Aussprache ableitbar. Regeln: Konsonanten wie in der Umschrift (b p t c ç d r z j s ş f k g l m n v h y ğ); Vokale a e ı i werden mitten im Wort nicht geschrieben, am Wortanfang steht ا, am Wortende ergeben a und e ه, ı und i ي; o ö u ü ergeben و (am Wortanfang او); â ergibt ا, î ي, û و · Die Wahl zwischen den arabischen Konsonanten nimmt der Konverter nicht ab: Mit Punkt tippst du ص (s.), ض (d.), ط (t.), ظ (z.), ح (h.), ق (k.), mit Unterstrich ث (s_) und ذ (z_), dazu x خ, \` ع (z. B. \`a), ' ء, ñ oder n~ ڭ · Der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt; am Wortende nimm ṣ ḍ ṭ ẓ ḥ ḳ · Backslash trennt Kombinationen · Beispiele wie kitâb (كتاب) und merḥabâ (مرحبا) zeigen, dass lange Vokale und arabische Buchstaben von Hand gesetzt werden müssen · Nicht von Muttersprachlern geprüft`
 });
 
+/* ---------- Beispiele und Hinweise für Tsakonisch ---------- */
+Object.assign(EXAMPLES, {
+  tsa: ["Grou'sa na'mou e'nni ta Tsakw'nika.", "sh tsh t' k' p' tz' rz", "Tsakwnia', Lewni'dio, Pra'stos, Kosma's"],
+  tsc: ["Grou'sa na'mou e'nni ta Tsakw'nika.", "sh tsh t' k' p' tz' rz nn ll", "Tsakwnia', Lewni'dio, Pra'stos, Kosma's"]
+});
+Object.assign(NOTES, {
+  tsa: `Tsakonisch in griechischer Schrift, Laienschreibung mit Digraphen für Laute, die das Neugriechische nicht hat. Normale Buchstaben wie bei Neugriechisch (Akzent mit ' nach dem Vokal, w ω, h η, y υ). Kurztasten: sh σχ (ʃ), tsh τσχ (tʃ), t' τθ, k' κχ, p' πφ (behauchte Verschlusslaute), tz' τζ, rz ρζ (ergibt sich aus r und z). sh ersetzt s+h(η); willst du σ und η einzeln, trenne mit Backslash (s\\h) · Es gibt keine amtliche Norm; die Schreibung folgt der Beschreibung bei Wikipedia und bei Nicholas · Nicht von Muttersprachlern geprüft`,
+  tsc: `Tsakonisch in griechischer Schrift, Zeichen nach der Rechtschreibung von Thanasis Costakis (Kombinationszeichen auf griechischen Buchstaben). Normale Buchstaben wie bei Neugriechisch. Kurztasten: sh σ̌ (ʃ), tsh σ̓ (tʃ), t' τ̔, k' κ̔, p' π̔ (behauchte Verschlusslaute), tz' τζ̌, nn ν̇ (n), ll λ̣ (l), rz ρζ · nn und ll werden immer so umgesetzt; für zwei einzelne ν oder λ trenne mit Backslash (n\\n) · Die Quellen weichen bei ν und λ untereinander ab; hier gilt die Tabelle der englischen Wikipedia (ν̇ = n, λ̣ = l) · Nicht von Muttersprachlern geprüft`
+});
+
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -2912,6 +2932,9 @@ CONVERTERS.xsampa = (t, id, sc) => convertXsampa(t);
 
 /* ---------- Ottomanisch: Konverter anmelden ---------- */
 CONVERTERS.ottoman = (t, id, sc) => convertOttoman(t, id);
+
+/* ---------- Tsakonisch: Konverter anmelden (Schluss-Sigma auch nach Zeichen mit Akzent) ---------- */
+CONVERTERS.tsakonian = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).replace(/(?<=[\p{L}\p{M}])σ(?![\p{L}\p{M}])/gu, 'ς');
 
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
