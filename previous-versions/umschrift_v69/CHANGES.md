@@ -1,3 +1,12 @@
+# v69 (Basis v68, neu: IPA mit Eingabe in X-SAMPA)
+- Neu: IPA (xs), Eingabe in X-SAMPA nach J. C. Wells, Ausgabe in IPA-Zeichen. Region Phonetik, Schriftgruppe Weitere Schriften. 180 Schriften.
+- Umfang: alle Symbole der X-SAMPA-Tabelle der englischen Wikipedia, auch mit Backslash und Gravis (r\ h\ d` und so weiter), alle Zusatzzeichen (_h _0 _~ _j _w und weitere), Längen- und Betonungszeichen, Klicks und Implosive.
+- Töne: als Zusatzzeichen (_T _H _M _L _B _R _F) und als Konturen (_H_T _B_L _R_F, mit den Kombizeichen U+1DC4, U+1DC5, U+1DC8); als Tonlinien in spitzen Klammern (<T> <H> <M> <L> <B>, Folgen wie <BT> oder <HTH> Buchstabe für Buchstabe, <R> und <F> für Gesamtanstieg und -abfall).
+- Entscheidung: <HT> ergibt ˦˥ (Buchstabe für Buchstabe). Die Tabelle der Quelle nennt ˧˥; die Abweichung steht in den Hinweisen.
+- Affrikaten: tS ergibt t und ʃ nebeneinander, t_S ergibt t͡ʃ mit Bindebogen. Der Bindestrich trennt Symbole. Der Backslash gehört zum Symbol und ist bei IPA kein Trenner.
+- Nicht umgewandelt: < und > allein, _1 bis _6, Zeichen ohne X-SAMPA-Bedeutung. Der Live-Hinweis für nicht umgewandelte Wörter ist bei IPA aus (findMissingWords in src/50-helpers.js, Schlüssel latinOut).
+- Neue Dateien: src/35a-xsampa.js, src/39d-xsampa-texts.js, src/47a-xsampa-register.js, tests/xsampa.test.js. Geändert: src/50-helpers.js.
+- 50 Tests (9 neu). tests/golden.json neu erzeugt, die bisherigen 179 Schriften unverändert.
 # v68 (Basis v67, Engine in Quelldateien aufgeteilt, plus Sindhi, Shahmukhi, Arebica, Kitab und neues Layout)
 - Die Engine liegt jetzt in src/ (59 Dateien nach Schriftsystem und Aufgabe). engine_v68.js wird daraus mit tools/build-engine.js gebaut; tools/build-engine.js --check prüft, dass sie mit src/ übereinstimmt. Änderungen an der Engine erfolgen künftig in src/.
 - Die Daten (Schemata, Regionen, Schriftgruppen, Beispiele) sind gegenüber v67 unverändert. Der Merge-Block aus v67 ist aufgelöst: Die 26 Schriften aus v65 stehen jetzt regulär in src/33a-cyrillic-v65.js und src/40a-examples-v65.js, die Engine ist 9,8 KB kleiner. tools/flatten-merge.js hat das einmalig erledigt und vor und nach dem Umbau alle Daten verglichen. 37 Tests grün.

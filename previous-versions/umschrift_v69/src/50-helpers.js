@@ -2,6 +2,7 @@
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
   const list = [];
+  if (SCHEMES[id] && SCHEMES[id].latinOut) return list;
   for (const w of words) {
     let out;
     try { out = convert(w, id); } catch (e) { continue; }
