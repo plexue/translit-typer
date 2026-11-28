@@ -1,3 +1,9 @@
+# 1.3.0 (Basis 1.2.0; Vokalzeichen-Schalter für arabische Schriften)
+- Neu: Option „Vokalzeichen setzen“ (Schlüssel vowels, Standard aus). Sie schreibt Fatha, Kasra, Damma, Sukun und Schadda und wirkt nur bei Persisch, Urdu, Paschto und Sorani sowie allen Schriften mit vocalize = true. Sindhi und Shahmukhi nutzen denselben Konverter und bleiben unverändert. Tanwin, Madda und Hamza-Träger folgen später.
+- Beispiel Persisch: ketab-e daftar ergibt mit der Option کِتَبِ دَفْتَر, ohne sie کتب دفتر.
+- Oberfläche: Schalter nur bei den vier Schriften sichtbar, die Einstellung bleibt nach dem Neuladen erhalten. Die Google-Fonts-Links für Noto Sans Rejang und Noto Sans Buginese sind repariert, Noto Sans Meetei Mayek ist ergänzt.
+- Geändert: convert(text, id, opts) und worker.js reichen die Optionen durch, dazu Konverter in src/, engine.js neu gebaut, index.html, style.css, script.js, sw.js, package.json.
+- 109 Tests. tests/golden.json unverändert.
 # 1.2.0 (Basis 1.1.1; fünf neue Schriften)
 - Neu: Hausa Ajami (hau, rtl, Region Afrika, Schriftgruppe Arabische Schrift), Wolofal (wol, rtl, Afrika, Arabische Schrift), Meetei Mayek (mni, Südasien, Indische Schriften), Lontara für Bugis (bug) und Rejang (rej), beide Südostasien. 193 Schriften.
 - Hausa Ajami: h ergibt ح (nach Warsh und der Tabelle von r12a), alle Anfangsvokale stehen auf Alif. ASCII-Ersatz für die Sonderbuchstaben: b', d', k', 'y.
