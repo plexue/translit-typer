@@ -1,13 +1,30 @@
 # Offene Punkte / To do
 
-Stand: Version 1.0.0, Arbeit an 1.1.0 (Jawi und Pegon). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.1.1 (veröffentlicht), Arbeit an 1.2.0 (fünf neue Schriften). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
-## In Arbeit (Version 1.1.0)
+## In Arbeit (Version 1.2.0)
 
-- [ ] Jawi (`jawi`, Malaiisch in arabischer Schrift, Eingabe in Rumi). Entschieden: Vokale regelbasiert nach den Tendenzen der Rechtschreibung (Näherung mit Ausnahmen), `k` ergibt ک und `q` ergibt ق, Zahlen westlich, Wiederholung mit `anak2`. Beispiele aus Wikipedia und eigene Wörter, Quelle in `NOTICE.md`.
-- [ ] Pegon Javanisch (`pegj`) und Pegon Sundanesisch (`pegs`): kahle Form mit e-pepet (ۤ) und Fatha bei é und o, Cluster am Wortanfang (Nasal plus Verschlusslaut: vorangestelltes اَ; sonst Pepet). Vokalisierte Variante über den Vokalisierungs-Schalter (siehe unten). Madurisch und Gorontalo später.
-- [ ] Pegon: Vokalfolgen mit Hamza-Sonderformen (zum Beispiel aa, ai, au, ae, ao) nach der Tabelle der Wikipedia-Seite zu Pegon. Bisher werden die Vokale nur hintereinander geschrieben (außer ia und ua). Vorher die Tabelle vollständig lesen: im Auszug fehlen Teile (zum Beispiel o am Wortanfang, derzeit اَو angenommen).
-- Region Südostasien, Schriftgruppe Arabische Schrift, eigener Konverter wie bei Ottomanisch; Persisch und Sindhi bleiben unberührt.
+Fünf neue Schriften. Vor dem Bauen werden die Quellen gelesen (Seiten von r12a, Omniglot, Unicode) und die Eingabetabellen als Entwurf vorgelegt. Jede Schrift braucht eine passende Schriftart: vorher prüfen, ob es eine Noto-Familie gibt.
+
+- [ ] Hausa Ajami (arabische Schrift, Afrika): Zusatzbuchstaben für ɓ, ɗ, ƙ und ƴ, Vokale mit Hilfszeichen; die genauen Zeichen vorher an der Quelle prüfen.
+- [ ] Wolofal (Wolof in arabischer Schrift, Afrika): alle Vokale mit Hilfszeichen, Zusatzbuchstaben für c, g, ñ, ŋ und p, ع für Vokalfolgen.
+- [ ] Meetei Mayek (Manipuri, Südasien): Hauptblock und Erweiterungsblock (e, o, ii, uu, aai, au, aau) kommen beide hinein (entschieden), dazu Endbuchstaben (Lonsum), Vokalzeichen und Ziffern.
+- [ ] Lontara (Bugis und Makassar, Südostasien): Endkonsonanten fallen weg (entschieden), weil die Schrift keine Zeichen dafür hat; die Hinweise erklären das.
+- [ ] Rejang (Südostasien): Buchstaben, Vokalzeichen, Endkonsonantenzeichen und Virama.
+
+## Offen aus Version 1.1.1
+
+- [ ] Pegon: weitere Vokalfolgen (zum Beispiel aa, ae, ea) und die genaue Schreibung von ia und ua prüfen (derzeit Annahme).
+- [ ] Pegon Sundanesisch: genaue Schreibung von eu klären (derzeit wie Pepet).
+- [ ] Jawi: Das Hamza steht als eigener Buchstabe ء; die Beispiele der Library of Congress setzen es teils auf einen Träger (zum Beispiel ؤ). Prüfen, welche Form gelten soll.
+- [ ] Pegon mit Kasra, Damma und Sukun (vokalisierte Form); hängt am Vokalisierungs-Schalter.
+- [ ] Madurisch (Pèghu) und Gorontalo in Pegon.
+
+## Erledigt
+
+- [x] Version 1.1.1: Jawi-Hamza, Pegon Anfangsformen und Vokalfolgen, UI-Test mit längeren Wartezeiten (PR #8).
+- [x] Version 1.1.0: Jawi, Pegon Javanisch und Pegon Sundanesisch, 188 Schriften (PR #7).
+- [x] Version 1.0.0 (PR #6) auf Basis von v70 (PR #5): Westarmenisch, Ottomanisch, Tsakonisch.
 
 ## Ideen und Wünsche
 
@@ -25,8 +42,11 @@ Stand: Version 1.0.0, Arbeit an 1.1.0 (Jawi und Pegon). Diese Datei wird bei jed
 
 - [ ] Google-Fonts-Schriften selbst hosten (WOFF2 im Repository, `@font-face` in `style.css`, OFL-Text und Copyright-Hinweis beilegen). Dann entfällt die Übertragung der IP-Adresse an Google. Siehe `NOTICE.md`.
 - [ ] Beschreibung in `index.html` (`meta name="description"`) nennt noch „über 110 Schriften“; auf die aktuelle Zahl bringen.
-- [ ] Muttersprachliche Prüfung der Beispiele und Zuordnungen, besonders bei den neueren Schriften (Westarmenisch, Ottomanisch, Tsakonisch, Sindhi, Shahmukhi, Arebica, Kitab).
+- [ ] Muttersprachliche Prüfung der Beispiele und Zuordnungen, besonders bei den neueren Schriften (Westarmenisch, Ottomanisch, Tsakonisch, Sindhi, Shahmukhi, Arebica, Kitab, Jawi, Pegon).
 - [ ] Release-Prüfliste in `README.md` abarbeiten, bevor ein Tag gesetzt wird.
+- [ ] Release-Prüfliste in `README.md` ergänzen: Zweige nicht wie den Tag benennen (sonst scheitert das Pushen des Tags) und vor `git add -A` die Dateiliste mit `git status --short` prüfen.
+- [ ] Die Dateien `.gitignore` und `patch-release-names.js` sind versehentlich mit Version 1.1.0 auf `main` gelandet: prüfen, ob sie bleiben sollen, sonst entfernen.
+- [ ] `tests/ui-smoke.test.js` arbeitet mit festen Wartezeiten und scheiterte auf langsameren Rechnern zufällig. Langfristig auf Ereignisse statt feste Wartezeiten umstellen.
 
 ## Neue Schriften (Vorschläge von Perplexity)
 
@@ -34,19 +54,18 @@ Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und
 
 ### Afrika
 
-- [ ] Ajami (Arabisch für afrikanische Sprachen): Hausa, Wolofal (Wolof), Fula, Swahili und weitere. Aufwand gering bis mittel, wie Sindhi.
+- [ ] Ajami für weitere Sprachen: Fula, Swahili und weitere (nach Hausa und Wolofal).
 - [ ] Beria Erfe (Zaghawa, Tschad und Sudan; neu in Unicode 17).
 - [ ] Amharisch und Tigrinya mit eigenen Eingabekonventionen (zuerst prüfen, wie `gez` aufgebaut ist).
 
 ### Südostasien
 
-- [ ] Madurisch (Pèghu) und Gorontalo in Pegon (nach Jawi und Pegon Javanisch und Sundanesisch).
-- [ ] Indonesische Abugidas: Batak, Lontara (Makasar und Bugis), Rejang, Lampung, Sasak, Cham.
+- [ ] Indonesische Abugidas: Batak, Lampung, Sasak, Cham (Lontara und Rejang sind in Arbeit).
 - [ ] Tai Viet, Shan, Mon und Tai Yo (neu in Unicode 17).
 
 ### Südasien
 
-- [ ] Meetei Mayek (Manipuri), Newa, Lepcha, Limbu, Chakma, Saurashtra.
+- [ ] Newa, Lepcha, Limbu, Chakma, Saurashtra (Meetei Mayek ist in Arbeit).
 - [ ] Neue Schriften aus Unicode 16 und 17: Ol Onal, Sunuwar, Gurung Khema, Kirat Rai, Tolong Siki, Tulu-Tigalari (wenige Quellen).
 
 ### Europa, Naher Osten, Zentralasien
