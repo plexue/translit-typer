@@ -68,10 +68,21 @@ test("Tanwin: +an, +in, +un am Wortende", () => {
   assert.equal(on("ckb", "dil+in"), "\u062F\u0650\u0644\u064D");
 });
 
-test("Tanwin: Nur mit Markierung am Wortende und nur mit Option", () => {
+test("Tanwin: Nur mit Markierung am Wortende", () => {
   assert.equal(on("fa", "ketab+ant"), on("fa", "ketab") + "+" + on("fa", "ant"));
   assert.equal(on("fa", "+an"), "+" + on("fa", "an"));
-  assert.ok(!/[\u064B-\u064D]/.test(off("fa", "ketab+an")));
+  assert.equal(off("fa", "ketab+ant"), "\u06A9\u062A\u0628+\u0627\u0646\u062A");
+  assert.equal(off("fa", "+an"), "+\u0627\u0646");
+});
+
+test("Tanwin: Gilt auch ohne Vokalzeichen", () => {
+  assert.equal(off("fa", "ketab+an"), "\u06A9\u062A\u0628\u064B\u0627");
+  assert.equal(off("fa", "ketab+in"), "\u06A9\u062A\u0628\u064D");
+  assert.equal(off("fa", "ketab+un"), "\u06A9\u062A\u0628\u064C");
+  assert.equal(off("fa", "ket\u00E2b+an"), "\u06A9\u062A\u0627\u0628\u064B\u0627");
+  assert.equal(off("fa", "qor'\u00E2n+un"), "\u0642\u0631\u0622\u0646\u064C");
+  assert.equal(off("ur", "kitab+an"), "\u06A9\u062A\u0628\u064B\u0627");
+  assert.equal(off("ckb", "dil+in"), "\u062F\u0644\u064D");
 });
 
 test("Madda: Apostroph vor \u00E2 mitten im Wort ergibt \u0622", () => {
@@ -103,10 +114,9 @@ test("Madda und Hamza-Träger gelten auch ohne Vokalzeichen", () => {
   assert.equal(off("fa", "moddat"), "\u0645\u062F\u062F\u062A");
 });
 
-test("Hamza-Träger: Alleinstehender Apostroph und Wörter ohne Apostroph bleiben wie bisher", () => {
+test("Hamza-Träger: Alleinstehender Apostroph bleibt wie bisher", () => {
   assert.equal(off("fa", "'"), "\u0621");
   assert.equal(on("fa", "'"), "\u0621");
-  assert.equal(off("fa", "ketab+an"), "\u06A9\u062A\u0628+\u0627\u0646");
 });
 
 test("Hamza-Träger: Sorani, Sindhi und Shahmukhi bekommen keine neuen Regeln", () => {

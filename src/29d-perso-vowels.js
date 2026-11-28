@@ -1,9 +1,9 @@
 /* ---------- Vokalzeichen (Harakat) für Persisch, Urdu, Paschto und Sorani ----------
    Mit marks (Option vowels) setzt der Konverter Fatha, Kasra und Damma für kurze Vokale, Schadda bei
    doppeltem Konsonanten und Sukun bei Konsonant vor Konsonant (nicht am Wortanfang).
-   Ab 1.4.0: Tanwin mit Markierung (+an, +in, +un am Wortende, nur mit marks). Madda (Apostroph vor
-   â/ā/aa) und Hamza-Träger (أ ؤ ئ إ) für den Apostroph in Persisch, Urdu und Paschto (nicht Sorani)
-   gelten auch ohne marks; dann entfallen alle Vokalzeichen, Schadda, Sukun und Tanwin. */
+   Ab 1.4.0 gelten auch ohne marks: Tanwin mit Markierung (+an, +in, +un am Wortende), Madda (Apostroph
+   vor â/ā/aa) und Hamza-Träger (أ ؤ ئ إ) für den Apostroph (Hamza-Träger und Madda nur für Persisch,
+   Urdu und Paschto, nicht für Sorani). Ohne marks entfallen Fatha, Kasra, Damma, Schadda und Sukun. */
 const convertPersoVowels = (() => {
   const FATHA = "\u064E", KASRA = "\u0650", DAMMA = "\u064F", SHADDA = "\u0651", SUKUN = "\u0652";
   const TANWIN = { an: "\u064B", in: "\u064D", un: "\u064C" };
@@ -16,8 +16,7 @@ const convertPersoVowels = (() => {
   const NO_SUKUN = new Set(["\u0621", "\u0626"]);
   const APOS = new Set(["'", "\u02BC"]);
   const MADDA = new Set(["â", "ā", "aa"]);
-  const WORD_MARKS = /([\p{L}\p{M}'`\\]+(?:\+(?:an|in|un)(?![\p{L}\p{M}'`\\]))?)/iu;
-  const WORD_PLAIN = /([\p{L}\p{M}'`\\]+)/u;
+  const WORD = /([\p{L}\p{M}'`\\]+(?:\+(?:an|in|un)(?![\p{L}\p{M}'`\\]))?)/iu;
   const kind = (k) => /^[ieîīê]/.test(k) ? "i" : /^[uoûū]/.test(k) ? "u" : "a";
   const CARRIER = { a: "\u0623", u: "\u0624", i: "\u0626" };
 
@@ -32,7 +31,7 @@ const convertPersoVowels = (() => {
 
   function word(w, D, id, marks) {
     let tan = null;
-    const m = marks ? /\+(an|in|un)$/i.exec(w) : null;
+    const m = /\+(an|in|un)$/i.exec(w);
     if (m && m.index > 0) { tan = m[1].toLowerCase(); w = w.slice(0, m.index); }
     const hamza = id !== "ckb";
     const toks = [];
@@ -91,7 +90,7 @@ const convertPersoVowels = (() => {
       src = marks ? src.replace(/-e(?![\p{L}'`\\])/gu, "\uE000").replace(/-ye(?![\p{L}'`\\])/gu, "\uE001")
         : src.replace(/-e(?![\p{L}'`\\])/gu, "").replace(/-ye(?![\p{L}'`\\])/gu, "\u06CC");
     }
-    const parts = src.split(marks ? WORD_MARKS : WORD_PLAIN);
+    const parts = src.split(WORD);
     const PUNCT = { ",": "\u060C", ";": "\u061B", "?": "\u061F" };
     return parts.map((p, n) => n % 2 ? word(p, D, id, marks)
       : p.replace(/[0-9]/g, (d) => D.dig[+d]).replace(/[,;?]/g, (c) => PUNCT[c])).join("")
