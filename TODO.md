@@ -1,6 +1,12 @@
 # Offene Punkte / To do
 
-Stand: Version 1.6.0 (gemergt als PR #15; GitHub-Releases sind bis 2.0.0 ausgesetzt). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.7.0 (gemergt als PR #16; GitHub-Releases sind bis 2.0.0 ausgesetzt). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+
+## Offen aus Version 1.7.0
+
+- [ ] Altungarisch: Prüfen lassen (Kenner, Muttersprachler), ob die Zahlzeichen mit dem Faktor vor Hunderter und Tausender (`#200`, `#25000`) und die automatischen Ligaturen so gewünscht sind. Offen: eine Schaltermöglichkeit für Ligaturen aus, `#0` und Zahlen ab 1000000.
+- [ ] Altungarisch: q, w und y stehen als Zuordnung auf k, v und i. oldhungarian.eu führt sie auch als eigene Doppelformen; entscheiden, ob eine Auswahl angeboten wird.
+- [ ] Tag `v1.7.0`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt.
 
 ## Offen aus Version 1.6.0
 
@@ -26,7 +32,6 @@ Stand: Version 1.6.0 (gemergt als PR #15; GitHub-Releases sind bis 2.0.0 ausgese
 
 ## Offen aus Version 1.5.0
 
-- [ ] Altungarisch: Ligaturen (AMB, ENC, AND, EMP, ENT, AK, UNK, US, ECH) und Zahlzeichen ergänzen; klären, was mit q, w, x und y geschehen soll (bleiben derzeit lateinisch).
 - [ ] Altungarisch: Die Varianten von ö, ü und ű (Nikolsburg, Rudimenta, Forrai-Rechtschreibung) von Kennern prüfen lassen und gegebenenfalls eine Auswahl anbieten. Derzeit: ö und ü Nikolsburg, ű Rudimenta.
 - [ ] Shavian: Eingabe nach Buchstabennamen oder nach englischer Rechtschreibung (Wörterbuch) als Alternative zur Lautschrift; Namenpunkt und die Abkürzungen (the, of, and, to, for) eventuell automatisch setzen.
 - [ ] Shavian steht bei „Historisches Europa“ als Behelf, weil keine Region passt. Prüfen, ob eine eigene Region oder eine andere Zuordnung besser ist.
@@ -61,6 +66,7 @@ Stand: Version 1.6.0 (gemergt als PR #15; GitHub-Releases sind bis 2.0.0 ausgese
 
 ## Erledigt
 
+- [x] Version 1.7.0: Altungarisch mit den neun Ligaturen (automatisch, `\` verhindert sie), q = k, w = v, x = k + sz, y = i und Zahlzeichen mit `#` (additiv, Hunderter und Tausender mit vorangestelltem Faktor), 160 Tests (PR #16). `tests/golden.json` nur in zwei Altungarisch-Zeilen geändert. Kein GitHub-Release.
 - [x] Version 1.6.0: Arabisch, Umschrift (DIN 31635) und Arabizi (Schema `arn`, Naher Osten) mit Vokalzeichen-Schalter, Hamza-Trägern, Artikel, Tanwin und den Wortende-Alternativen für ى und ة; `tests/golden.json` nur um `arn` ergänzt, 154 Tests (PR #15). Kein GitHub-Release.
 - [x] Version 1.5.2: Swanisch mit Segoe UI für Ausgabe, Vorschau und Schema-Tabelle (Kästchen bei den Kombinationszeichen unter Windows), 148 Tests (PR #14). Tag und Release v1.5.2 bestehen.
 - [x] Version 1.5.1: Installieren-Fix (PNG-Icons in Manifest, `index.html` und `sw.js`, der Installieren-Button erscheint) und 41 Hinweise über 450 Zeichen auf die Besonderheiten gekürzt (`src/39p-notes-short.js`), 146 Tests (PR #13).
