@@ -85,10 +85,15 @@ test("Tanwin: Gilt auch ohne Vokalzeichen", () => {
   assert.equal(off("ckb", "dil+in"), "\u062F\u0644\u064D");
 });
 
+test("Tanwin: Fathatan ohne zus\u00E4tzliches Alif nach Hamza hinter Alif", () => {
+  assert.equal(off("fa", "sam\u00E2'+an"), "\u0633\u0645\u0627\u0621\u064B");
+});
+
 test("Madda: Apostroph vor \u00E2 mitten im Wort ergibt \u0622", () => {
   assert.equal(on("fa", "qor'\u00E2n"), "\u0642\u064F\u0631\u0652\u0622\u0646");
   assert.equal(on("fa", "'\u00E2n"), "\u0622\u0646");
   assert.equal(on("fa", "qor'\u00E2n+un"), "\u0642\u064F\u0631\u0652\u0622\u0646\u064C");
+  assert.equal(off("fa", "ta'\u00E2luf"), "\u062A\u0622\u0644\u0648\u0641");
 });
 
 test("Hamza-Träger: Apostroph im Wort bekommt Träger passend zum Vokal", () => {
@@ -99,6 +104,18 @@ test("Hamza-Träger: Apostroph im Wort bekommt Träger passend zum Vokal", () =>
   assert.equal(on("ur", "mas'ul"), "\u0645\u064E\u0633\u0652\u0624\u064F\u0644");
   assert.equal(on("fa", "sa'"), "\u0633\u064E\u0623");
   assert.equal(on("fa", "m\u00E2'"), "\u0645\u0627\u0621");
+});
+
+test("Hamza-Träger: Der stärkere Vokal von Hamza und Vorvokal bestimmt den Träger (Kasra, Damma, Fatha)", () => {
+  assert.equal(off("fa", "so'al"), "\u0633\u0624\u0644");
+  assert.equal(on("fa", "so'al"), "\u0633\u064F\u0624\u064E\u0644");
+  assert.equal(off("fa", "mo'men"), "\u0645\u0624\u0645\u0646");
+  assert.equal(on("fa", "mo'men"), "\u0645\u064F\u0624\u0652\u0645\u0650\u0646");
+  assert.equal(off("fa", "be'r"), "\u0628\u0626\u0631");
+  assert.equal(on("fa", "be'r"), "\u0628\u0650\u0626\u0652\u0631");
+  assert.equal(off("fa", "ra'is"), "\u0631\u0626\u06CC\u0633");
+  assert.equal(off("fa", "so'\u00E2l"), "\u0633\u0624\u0627\u0644");
+  assert.equal(on("fa", "so'\u00E2l"), "\u0633\u064F\u0624\u0627\u0644");
 });
 
 test("Madda und Hamza-Träger gelten auch ohne Vokalzeichen", () => {

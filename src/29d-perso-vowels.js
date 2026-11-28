@@ -1,9 +1,12 @@
 /* ---------- Vokalzeichen (Harakat) für Persisch, Urdu, Paschto und Sorani ----------
    Mit marks (Option vowels) setzt der Konverter Fatha, Kasra und Damma für kurze Vokale, Schadda bei
    doppeltem Konsonanten und Sukun bei Konsonant vor Konsonant (nicht am Wortanfang).
-   Ab 1.4.0 gelten auch ohne marks: Tanwin mit Markierung (+an, +in, +un am Wortende), Madda (Apostroph
-   vor â/ā/aa) und Hamza-Träger (أ ؤ ئ إ) für den Apostroph (Hamza-Träger und Madda nur für Persisch,
-   Urdu und Paschto, nicht für Sorani). Ohne marks entfallen Fatha, Kasra, Damma, Schadda und Sukun. */
+   Ab 1.4.0 gelten auch ohne marks: Tanwin mit Markierung (+an, +in, +un am Wortende), Madda und
+   Hamza-Träger (أ إ ؤ ئ) für den Apostroph in Persisch, Urdu und Paschto (nicht Sorani). Ohne marks
+   entfallen Fatha, Kasra, Damma, Schadda, Sukun und das Sukun auf dem Hamza-Träger.
+   Hamza am Wortanfang: أ bei a und u, إ bei i. In der Wortmitte und am Wortende gilt der stärkere
+   Vokal von Hamza und vorangehendem Vokal (Kasra vor Damma vor Fatha): ئ, ؤ, أ; ohne Vokal steht ء.
+   Madda آ steht, wenn auf den Apostroph langes â/ā/aa folgt und kein Kasra oder Damma davorsteht. */
 const convertPersoVowels = (() => {
   const FATHA = "\u064E", KASRA = "\u0650", DAMMA = "\u064F", SHADDA = "\u0651", SUKUN = "\u0652";
   const TANWIN = { an: "\u064B", in: "\u064D", un: "\u064C" };
@@ -18,6 +21,8 @@ const convertPersoVowels = (() => {
   const MADDA = new Set(["â", "ā", "aa"]);
   const WORD = /([\p{L}\p{M}'`\\]+(?:\+(?:an|in|un)(?![\p{L}\p{M}'`\\]))?)/iu;
   const kind = (k) => /^[ieîīê]/.test(k) ? "i" : /^[uoûū]/.test(k) ? "u" : "a";
+  const RANK = { a: 1, u: 2, i: 3 };
+  const rank = (k) => (k ? RANK[k] : 0);
   const CARRIER = { a: "\u0623", u: "\u0624", i: "\u0626" };
 
   function addTanwin(s, t) {
@@ -59,11 +64,16 @@ const convertPersoVowels = (() => {
       }
       if (hamza && APOS.has(t.k)) {
         const nx = real[j + 1], nv = nx && nx.k && D.vow[nx.k] ? nx.k : null;
-        if (nv && MADDA.has(nv)) { pieces.push({ kind: "h", text: "\u0622" }); j++; prevShort = null; continue; }
-        let text = "\u0621";
-        if (nv) text = first ? (kind(nv) === "i" ? "\u0625" : "\u0623") : CARRIER[kind(nv)];
-        else if (!first && prevShort) text = CARRIER[kind(prevShort)];
-        pieces.push({ kind: "h", text });
+        const pk = prevShort ? kind(prevShort) : null, nk = nv ? kind(nv) : null;
+        if (nv && MADDA.has(nv) && (!pk || pk === "a")) { pieces.push({ kind: "h", text: "\u0622" }); j++; prevShort = null; continue; }
+        let text = "\u0621", sukun = false;
+        if (first) { if (nv) text = nk === "i" ? "\u0625" : "\u0623"; }
+        else {
+          const best = rank(pk) >= rank(nk) ? pk : nk;
+          if (best) text = CARRIER[best];
+          sukun = !nv && !!nx && nx.k !== undefined;
+        }
+        pieces.push({ kind: "h", text, sukun });
         prevShort = null;
         continue;
       }
@@ -73,6 +83,7 @@ const convertPersoVowels = (() => {
     const out = [];
     for (let i = 0; i < pieces.length; i++) {
       const p = pieces[i], nx = pieces[i + 1];
+      if (p.kind === "h" && p.sukun && marks && p.text !== "\u0621") { out.push(p.text + SUKUN); continue; }
       if (p.kind !== "c" || !marks) { out.push(p.text); continue; }
       let s = p.text;
       if (nx && nx.kind === "c" && nx.k === p.k) { s += SHADDA; i++; }
