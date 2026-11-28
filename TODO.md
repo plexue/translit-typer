@@ -1,13 +1,26 @@
 # Offene Punkte / To do
 
-Stand: Version 1.5.1 (veröffentlicht). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.6.0 (gemergt als PR #15; GitHub-Releases sind bis 2.0.0 ausgesetzt). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+
+## Offen aus Version 1.6.0
+
+- [ ] Arabisch, Umschrift: Hamzat al-waṣl (ابن, اسم) lässt sich nicht eingeben, ein Vokal am Wortanfang ergibt immer einen Hamza-Träger (أ إ). Eine Eingabe-Markierung klären.
+- [ ] Arabisch, Umschrift: Sonderfälle dokumentieren oder entschärfen: `ah` am Wortende ergibt immer ة (`shah` → `\` zum Trennen), und die Großbuchstaben S T D Z H gelten als emphatisch (`Salām` → صلام, Namen am Satzanfang).
+- [ ] Arabizi: Die Ziffernbelegung folgt der üblichen Chat-Belegung (8 ق, 9 ص). Regional gibt es Abweichungen (zum Beispiel 2 oder 9 für ق); optional wählbar machen.
+- [ ] Arabisch, Umschrift: In der Suche der Sprachauswahl (Alias in `script.js`) die Begriffe „Arabizi“, „DIN 31635“ und „Chat-Alphabet“ ergänzen.
+- [ ] Muttersprachliche Prüfung von Arabisch, Umschrift (Hamza-Träger, Artikel mit Sonnenbuchstaben, Tanwin, ى und ة).
+- [ ] Tag `v1.6.0`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt (Tag und Release v1.5.2 bestehen).
+- [ ] `CHANGES.md`, Eintrag 1.1.0: Dort steht „NaN Tests“; die Testzahl nachtragen.
+
+## Offen aus Version 1.5.2
+
+- [ ] Swanisch: Segoe UI zeigt die Kombinationszeichen nur unter Windows und mit nach rechts verschobenen Akzenten. Auf anderen Systemen bleiben vermutlich Kästchen (Noto Serif Georgian hat die Zeichen nicht in der cmap, siehe Projekt notofonts/georgian, Eintrag 7). Bessere Lösung suchen (selbst gehostete Schrift mit richtig sitzenden Kombinationszeichen oder Fix in Noto abwarten) und den Swanisch-Hinweis um eine Warnung ergänzen, falls keine Lösung kommt. Auf macOS, Linux und Android prüfen.
 
 ## Offen aus Version 1.5.1
 
 - [ ] Die alten, langen Hinweistexte in `src/37-notes-a.js`, `src/39-notes-b.js` und den `39…`-Dateien entfernen: Seit 1.5.1 überschreibt `src/39p-notes-short.js` sie, sie sind toter Text. Entweder die gekürzten Texte an die Ursprungsorte zurückführen und `39p` löschen, oder `39p` behalten und die alten Einträge streichen.
 - [ ] 20 Hinweise liegen noch zwischen 450 und 658 Zeichen (jawi, bug, fa, pegj, wol, bo, ur, hau, hung, osge, mni, mnt, rej, ota, bopo, bear, otm, shaw, xs, tod). Weiter straffen oder die Schemaübersicht um die fehlenden Angaben erweitern (Vokal- und Anfangsformen bei Jawi und Pegon, Lonsum, Erweiterungszeichen und Ziffern bei Meetei Mayek, Konsonanten- und Vokallisten bei Rejang, Lontara und Birmanisch). Danach die Obergrenze in `tests/notes-short.test.js` von 700 absenken.
 - [ ] Die übrigen Hinweise (bis 450 Zeichen) auf Wiederholungen aus der Schemaübersicht prüfen.
-- [ ] Arabisch B für Version 1.6.0: natürliches Umschriftschema für Arabisch (Entscheidung: nur B, kein Anzeigefilter A).
 - [ ] Installierbarkeit außerhalb von Chrome und Edge prüfen (Firefox, Safari auf iOS, Chrome auf Android).
 - [ ] Das Skript zur Verlustprüfung der Hinweise (alte gegen neue `engine.js`) liegt nur im Temp-Verzeichnis. Bei Bedarf als Werkzeug nach `tools/` übernehmen.
 
@@ -48,6 +61,8 @@ Stand: Version 1.5.1 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 
 ## Erledigt
 
+- [x] Version 1.6.0: Arabisch, Umschrift (DIN 31635) und Arabizi (Schema `arn`, Naher Osten) mit Vokalzeichen-Schalter, Hamza-Trägern, Artikel, Tanwin und den Wortende-Alternativen für ى und ة; `tests/golden.json` nur um `arn` ergänzt, 154 Tests (PR #15). Kein GitHub-Release.
+- [x] Version 1.5.2: Swanisch mit Segoe UI für Ausgabe, Vorschau und Schema-Tabelle (Kästchen bei den Kombinationszeichen unter Windows), 148 Tests (PR #14). Tag und Release v1.5.2 bestehen.
 - [x] Version 1.5.1: Installieren-Fix (PNG-Icons in Manifest, `index.html` und `sw.js`, der Installieren-Button erscheint) und 41 Hinweise über 450 Zeichen auf die Besonderheiten gekürzt (`src/39p-notes-short.js`), 146 Tests (PR #13).
 - [x] Version 1.5.0: Shavian (48 Buchstaben), Altungarisch (Rovás, rechts nach links, 39 Buchstaben) und Osage (36 Buchstaben mit Nasalpunkt), 196 Schriften, Schriftarten Noto Sans Shavian, Old Hungarian und Osage eingetragen, 143 Tests (PR #12). Das Verzeichnis `previous-versions/` ist entfernt, `.gitignore` bereinigt, `patch-release-names.js` gelöscht.
 - [x] Version 1.4.0: Tanwin (`+an`, `+in`, `+un`), Madda und Hamza-Träger für Persisch, Urdu und Paschto (auch ohne den Schalter), Hinweistexte für Persisch, Urdu, Paschto und Sorani auf die Besonderheiten gekürzt, 119 Tests (PR #11). Die Meta-Beschreibung in `index.html` nennt bereits „über 190 Schriften“.
@@ -59,7 +74,10 @@ Stand: Version 1.5.1 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 
 ## Ideen und Wünsche
 
-- [ ] Vokalisierungs-Schalter für die übrigen arabisch basierten Schriften (Persisch, Urdu, Paschto und Sorani sind seit 1.3.0 dabei): Arabisch, Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon, Hausa Ajami und Wolofal. Die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Das Pegon mit Kasra, Damma und Sukun hängt daran. Sindhi und Shahmukhi nutzen den Konverter von Persisch und brauchen eigene Regeln.
+- [ ] Klassisches Latein als Ausgabe (Beispiel: Latium → LATIVM). Grundregel: Großbuchstaben, U und V ergeben V, J ergibt I. Offen: Worttrenner (Interpunkt), W als VV und die claudischen Buchstaben.
+- [ ] Vokalzeichen-Schalter für Sindhi und Shahmukhi (Urdu hat ihn bereits). Klären, ob sie die Urdu-Regeln übernehmen oder eigene Regeln brauchen (siehe nächster Punkt).
+- [ ] Tests für alle Schriften: Umfang klären (zum Beispiel Rundlauf- oder Beispieltest je Schrift, Prüfung der Zeichentabellen gegen die Schemaübersicht).
+- [ ] Vokalisierungs-Schalter für die übrigen arabisch basierten Schriften (Persisch, Urdu, Paschto und Sorani sind seit 1.3.0 dabei, Arabisch in der Umschrift seit 1.6.0): Arabisch (Buckwalter), Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon, Hausa Ajami und Wolofal. Die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Das Pegon mit Kasra, Damma und Sukun hängt daran. Sindhi und Shahmukhi nutzen den Konverter von Persisch und brauchen eigene Regeln.
 - [ ] Beispieltexte erweitern. Für jede Schrift mehr und längere Texte, mit Quelle und Lizenz in `CHANGES.md` und `NOTICE.md`. Nur gemeinfreie oder frei lizenzierte Texte oder eigene Sätze verwenden.
 - [ ] Sonderformen für Serbisch und Bulgarisch in Kyrillisch (für eine spätere Version zurückgestellt).
 - [ ] Englische Oberfläche (Interface, Hinweise und Beispiele zweisprachig; Umfang noch offen).
@@ -78,6 +96,7 @@ Stand: Version 1.5.1 (veröffentlicht). Diese Datei wird bei jeder Änderung gep
 - [ ] `tests/ui-smoke.test.js` arbeitet mit festen Wartezeiten und scheiterte auf langsameren Rechnern zufällig. Langfristig auf Ereignisse statt feste Wartezeiten umstellen.
 - [ ] Browser-Cache nach Updates: Der Service Worker liefert zuerst den Cache und lädt neu im Hintergrund; Nutzer sehen eine neue Version erst nach dem zweiten Laden. Optional einen Hinweis „Neue Version verfügbar“ mit Neuladen-Knopf ergänzen.
 - [ ] Release-Prüfliste in `README.md` ergänzen: Vor dem Anlegen neuer Dateien prüfen, ob der Name schon existiert (in 1.5.1 wurde `tests/notes.test.js` versehentlich überschrieben und aus `main` wiederhergestellt).
+- [ ] Release-Prüfliste in `README.md` ergänzen: Bei einer neuen Schrift oder einem neuen Schema `tests/golden.json` (`npm run golden`, danach `git diff --numstat` prüfen: keine gelöschten Zeilen) und `tests/vowels.test.js` (Liste der vokalisierbaren Schemata) mitpflegen; sonst scheitern zwei Tests (so in 1.6.0).
 
 ## Neue Schriften (Vorschläge von Perplexity)
 
