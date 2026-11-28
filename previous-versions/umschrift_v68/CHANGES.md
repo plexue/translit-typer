@@ -1,6 +1,6 @@
 # v68 (Basis v67, Engine in Quelldateien aufgeteilt)
 - Die Engine liegt jetzt in src/ (52 Dateien nach Schriftsystem und Aufgabe). engine_v68.js wird daraus mit tools/build-engine.js gebaut; tools/build-engine.js --check prüft, dass sie mit src/ übereinstimmt. Änderungen an der Engine erfolgen künftig in src/.
-- Die gebaute engine_v68.js ist Byte für Byte identisch mit v67. 37 Tests grün, Browsertest ohne Fehler.
+- Die Daten (Schemata, Regionen, Schriftgruppen, Beispiele) sind gegenüber v67 unverändert. Der Merge-Block aus v67 ist aufgelöst: Die 26 Schriften aus v65 stehen jetzt regulär in src/33a-cyrillic-v65.js und src/40a-examples-v65.js, die Engine ist 9,8 KB kleiner. tools/flatten-merge.js hat das einmalig erledigt und vor und nach dem Umbau alle Daten verglichen. 37 Tests grün.
 - tools/split-engine.js hat die Aufteilung einmalig erzeugt.
 # v67 (Zusammenführung: v66 plus Schriften aus v63 bis v65)
 - Basis ist v66 (Zweig auf Basis von v59 plus Korrekturen aus v62). Übernommen sind alle Schriften, die nur in v63 bis v65 existierten (26): tkr ddd kjj ani yrk kca mns sel eve gld itl dlg sjd gag bs wbl kpy alr niv neg ude krl udi ttt tof ess.

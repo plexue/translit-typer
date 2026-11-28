@@ -1,6 +1,6 @@
 /* Zweite Ansicht der Sprachauswahl: Gruppierung nach Schriftsystem */
 const SCRIPTGROUPS = [
-  { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol"] },
+  { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddd", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl", "bs"] },
   { name:"Griechisch", ids:["el"] },
   { name:"Georgisch und Armenisch", ids:["ka", "xmf", "sva", "hy"] },
   { name:"Arabische Schrift", ids:["ar", "fa", "ur", "ps", "ckb"] },

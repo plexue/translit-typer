@@ -1,9 +1,9 @@
-﻿"use strict";
+"use strict";
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const engineFile = path.join(root, "engine_v68.js");
 const srcDir = path.join(root, "src");
-const files = fs.readdirSync(srcDir).filter((f) => /^\d+-.*\.js$/.test(f)).sort();
+const files = fs.readdirSync(srcDir).filter((f) => /^\d+[a-z]?-.*\.js$/.test(f)).sort();
 const out = files.map((f) => fs.readFileSync(path.join(srcDir, f), "utf8")).join("");
 if (process.argv.includes("--check")) {
   const same = fs.readFileSync(engineFile, "utf8") === out;
