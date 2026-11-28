@@ -1,3 +1,9 @@
+# 1.1.0 (Basis 1.0.0; Jawi und Pegon)
+- Neu: Jawi (jawi, Malaiisch in arabischer Schrift, Eingabe in Rumi), Pegon Javanisch (pegj) und Pegon Sundanesisch (pegs). Alle drei rtl, Region Südostasien, Schriftgruppe Arabische Schrift. 188 Schriften, NaN Tests.
+- Jawi: Vokale regelbasiert (Alif je nach offener oder geschlossener Silbe, Pepet, Taling, Diphthonge, zweisilbige Wörter ohne Schluss-Alif), Ausnahmewörter als Liste (ada, dia, kita, tiga und weitere), k ergibt ک und q ergibt ق, Wiederholung mit Ziffer 2 (anak2). Quellen: englische Wikipedia (Jawi script), Library of Congress Jawi-Pegon Romanization Table (2012).
+- Pegon: kahle Form mit Pepet und Fatha bei é und o, vorangestelltes Alif bei Nasal plus Verschlusslaut und Pepet bei anderen Konsonantenfolgen am Wortanfang. Noch offen: Hamza-Sonderformen bei Vokalfolgen, vokalisierte Form, genaue Schreibung von eu im Sundanesischen. Quellen: englische Wikipedia (Pegon script), Library of Congress.
+- Neue Dateien: src/35e-jawi-pegon.js, src/39h-jawipegon-texts.js, src/47d-jawipegon-register.js, tests/jawipegon.test.js. Beispiele sind eigene Wörter; Buchstaben- und Regeltabellen sind Sachinformationen aus den genannten Quellen. Nicht von Muttersprachlern geprüft.
+- tests/golden.json neu erzeugt, die bisherigen 185 Schriften unverändert.
 # 1.0.0 (Basis v70; Dateien ohne Versionsnummer im Repo-Stamm)
 - Erste Version im Stamm des Repositorys. Inhalt wie v70 (185 Schriften, 66 Tests), die Dateien heißen ohne Versionsnummer (index.html, engine.js und so weiter). Die Version steht in package.json, in VERSION in sw.js und als Git-Tag v1.0.0. previous-versions/ bleibt als Archiv.
 - Cache: Die Dateinamen erzwingen kein Neuladen mehr. .htaccess setzt no-cache für HTML, JS, CSS und Manifest; sw.js holt die App-Dateien beim Installieren mit cache: reload, VERSION in sw.js wird bei jedem Release erhöht.
