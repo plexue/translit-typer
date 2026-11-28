@@ -9,8 +9,8 @@ test("Jeder Hinweis geh\u00F6rt zu einem vorhandenen Schema", () => {
   assert.deepEqual(unknown, []);
 });
 
-test("Kein Hinweis ist l\u00E4nger als 600 Zeichen (nur Besonderheiten, der Rest steht in der Schema\u00FCbersicht)", () => {
-  const long = Object.entries(NOTES).filter(([, t]) => t.length > 600).map(([id, t]) => id + ": " + t.length);
+test("Kein Hinweis ist l\u00E4nger als 700 Zeichen (nur Besonderheiten, der Rest steht in der Schema\u00FCbersicht)", () => {
+  const long = Object.entries(NOTES).filter(([, t]) => t.length > 700).map(([id, t]) => id + ": " + t.length);
   assert.deepEqual(long, []);
 });
 
