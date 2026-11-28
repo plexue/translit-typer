@@ -1980,6 +1980,11 @@ function jpUnits(w, id) {
 
 function jawiWord(w) {
   if (Object.prototype.hasOwnProperty.call(JW_EXC, w)) return JW_EXC[w];
+  if (/^[ks]e[aeiouéè]/.test(w)) {
+    const r = jawiWord(w.slice(2)), c = w[0] === 'k' ? 'ک' : 'س';
+    if (r.startsWith('اي')) return c + 'ئ' + r.slice(2);
+    if (r[0] === 'ا' && r[1] !== 'ء') return c + 'ئ' + r.slice(1);
+  }
   const D = JP_DEF.jawi, U = jpUnits(w, 'jawi'), n = U.length;
   const nv = U.filter((x) => x.v).length;
   const open = (i) => !U[i + 1] ? false : U[i + 1].v ? true : (U[i + 1].c && !!U[i + 2] && U[i + 2].v);
@@ -1990,6 +1995,7 @@ function jawiWord(w) {
     switch (x.u) {
       case 'a': {
         if (first) { out += 'ا'; break; }
+        if (U[i - 1].u === 'a') { out += 'ء' + (!last && open(i) ? 'ا' : ''); break; }
         if (last) {
           const two = nv === 2 && n === 4 && U[0].c && U[1].u === 'a' && U[2].c;
           out += two && JW_LAST_A.has(U[2].u) ? '' : 'ا'; break;
@@ -2002,7 +2008,7 @@ function jawiWord(w) {
       case 'e': out += first ? 'ا' : last ? 'ى' : ''; break;
       case 'é': case 'è': out += first ? 'اي' : 'ي'; break;
       case 'ê': case 'eu': out += first ? 'ا' : last ? 'ى' : ''; break;
-      case 'i': out += first ? 'اي' : 'ي'; break;
+      case 'i': out += first ? 'اي' : (i > 0 && U[i - 1].u === 'u' ? 'ءي' : 'ي'); break;
       case 'o': case 'u': out += first ? 'او' : 'و'; break;
       case 'ai': out += first ? 'اءي' : last ? 'اي' : open(i) ? 'اي' : 'اءي'; break;
       case 'au': out += first ? 'اءو' : last ? 'او' : open(i) ? 'او' : 'اءو'; break;
@@ -2025,17 +2031,18 @@ function pegonWord(w, id) {
     const first = i === 0;
     if (x.c) { out += D.cons[x.u]; if (i === skipPepet) out += 'ۤ'; return; }
     if (!x.v) { out += x.u; return; }
-    const afterC = i > 0 && U[i - 1].c;
+    const prev = i > 0 ? U[i - 1].u : '';
     switch (x.u) {
-      case 'a': out += first ? 'أ' : (i > 0 && U[i - 1].u === 'i' ? 'يا' : i > 0 && U[i - 1].u === 'u' ? 'وا' : 'ا'); break;
-      case 'i': out += first ? 'إ' : 'ي'; break;
-      case 'u': out += first ? 'او' : 'و'; break;
-      case 'é': case 'è': out += first ? 'اَي' : afterC ? 'َي' : 'ي'; break;
-      case 'o': out += first ? 'اَو' : afterC ? 'َو' : 'و'; break;
+      case 'a': out += first ? 'أ' : (prev === 'i' ? 'يا' : prev === 'u' ? 'وا' : 'ا'); break;
+      case 'i': out += first ? 'إ' : (prev === 'é' || prev === 'è' || prev === 'o' ? 'ِ' : 'ي'); break;
+      case 'u': out += first ? 'أو' : 'و'; break;
+      case 'é': out += first ? 'إي' : 'َي'; break;
+      case 'è': out += first ? 'أي' : prev === 'a' ? 'ٰي' : 'َي'; break;
+      case 'o': out += first ? 'او' : 'َو'; break;
       case 'e': case 'ê': case 'eu': out += first ? 'اۤ' : 'ۤ'; break;
       case 'ai': out += first ? 'أي' : 'اي'; break;
       case 'au': out += first ? 'أو' : 'او'; break;
-      case 'oi': out += first ? 'اَوي' : (afterC ? 'َوي' : 'وي'); break;
+      case 'oi': out += first ? 'اوِ' : 'َوِ'; break;
     }
   });
   return out;
@@ -2781,24 +2788,24 @@ Object.assign(NOTES, {
 Object.assign(EXAMPLES, {
   "jawi": [
     "api, padi, ikan, ubat, enam, éloq, méja.",
-    "bahasa Melayu, kita, tiga, mata, juga, suka",
+    "bahasa Melayu, kita, tiga, laut, main, buih, keenam, seorang",
     "wang, kembang, emaq, léwah, anak2, 12 3"
   ],
   "pegj": [
     "kaki, omah, tembung, kraton, mbah.",
-    "nyuwun, dhuwur, indhonésia, anggota2",
-    "a i u é o e ng ny dh th b c d f g h j k l m n p r s t w y"
+    "nyuwun, dhuwur, indhonésia, anggota2, kai kau kaé kao kaê kaè kéi koi",
+    "a i u é è o e ng ny dh th b c d f g h j k l m n p r s t w y"
   ],
   "pegs": [
     "imah, cai, kaki, pamajikan, urang sunda.",
     "basa sunda, hiji, dua, tilu",
-    "a i u é o e eu ng ny b c d f g h j k l m n p r s t w y"
+    "a i u é è o e eu ng ny b c d f g h j k l m n p r s t w y"
   ]
 });
 Object.assign(NOTES, {
-  "jawi": "Jawi: Malaiisch in arabischer Schrift, Eingabe in Rumi (lateinische Schreibung), von rechts nach links. Konsonanten: b ب, p ڤ, t ت, c چ, j ج, d د, r ر, z ز, s س, f ف, k ک, g ݢ, l ل, m م, n ن, w و, h ه, y ي, v ۏ, ng ڠ, ny ڽ, sy ش, kh خ, gh غ, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale nach den üblichen Regeln der Schreibung: a steht am Wortanfang als ا, mitten im Wort in offener Silbe als ا und in geschlossener gar nicht (makan ماکن), am Wortende als ا (bei zweisilbigen Wörtern wie mata مات entfällt es nach b t p s g n ny c k j m y); e (Pepet) steht am Wortanfang als ا, mitten im Wort nicht und am Ende als ى; é (Taling) ergibt ي (am Anfang اي); i ergibt ي, o und u ergeben و; ai, au und oi sind Diphthonge · k ergibt immer ک; am Silbenende einheimischer Wörter schreibt man ق, dafür q tippen (éloq ايلوق) · Ausnahmen wie ada اد, dia دي, kita کيت, tiga تيݢ und suka سوک sind als Wortliste eingebaut (nur ohne Affixe) · Wiederholung: anak2 ergibt انک٢ · Ziffern bleiben westlich; Satzzeichen ⹁ ⁏ ؟ · Backslash trennt Kombinationen (n\\g) · Das ist eine Näherung: Die Schreibung hat viele Ausnahmen, und Wörter mit Affixen werden als ein Wort behandelt. Nicht von Muttersprachlern geprüft",
-  "pegj": "Pegon (Javanisch): Javanisch in arabischer Schrift, kahle Form (keine Vokalzeichen außer Pepet und Fatha bei é und o), Eingabe in lateinischer Schreibung, von rechts nach links. Konsonanten: b ب, c چ, d د, dh ڎ, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ڤ, r ر, s س, t ت, th ڟ, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع · Vokale: nach einem Konsonanten a ا, i ي, u و, é َي (mit Fatha), o َو (mit Fatha), e (Pepet) ۤ; am Wortanfang a أ, i إ, u او, é اَي, o اَو, e اۤ; ia ergibt ييا, ua ووا · Am Wortanfang bekommen Nasal plus Verschlusslaut ein vorangestelltes اَ (mbah اَمباه), andere Konsonantenfolgen Pepet nach dem ersten Konsonanten (kraton كۤراتَون) · Wiederholung: anggota2 ergibt ٢; Ziffern in arabisch-indischer Form · Noch nicht umgesetzt: die Sonderformen mit Hamza bei Vokalfolgen (aa, ai, au und andere) und die vokalisierte Form mit Kasra, Damma und Sukun; o am Wortanfang ist eine Annahme · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft",
-  "pegs": "Pegon (Sundanesisch): Sundanesisch in arabischer Schrift, kahle Form wie beim Javanischen, Eingabe in lateinischer Schreibung, von rechts nach links. Unterschiede zum Javanischen: p und f ergeben beide ف, es gibt kein dh und th. Konsonanten: b ب, c چ, d د, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ف, r ر, s س, t ت, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع · Vokale: nach einem Konsonanten a ا, i ي, u و, é َي, o َو, e und eu ۤ; am Wortanfang a أ, i إ, u او, é اَي, o اَو, e und eu اۤ · Cluster und Wiederholung wie beim Javanischen · Offen: Sonderformen mit Hamza bei Vokalfolgen, die genaue Schreibung von eu und die vokalisierte Form · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft"
+  "jawi": "Jawi: Malaiisch in arabischer Schrift, Eingabe in Rumi (lateinische Schreibung), von rechts nach links. Konsonanten: b ب, p ڤ, t ت, c چ, j ج, d د, r ر, z ز, s س, f ف, k ک, g ݢ, l ل, m م, n ن, w و, h ه, y ي, v ۏ, ng ڠ, ny ڽ, sy ش, kh خ, gh غ, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale nach den üblichen Regeln der Schreibung: a steht am Wortanfang als ا, mitten im Wort in offener Silbe als ا und in geschlossener gar nicht (makan ماکن), am Wortende als ا (bei zweisilbigen Wörtern wie mata مات entfällt es nach b t p s g n ny c k j m y); e (Pepet) steht am Wortanfang als ا, mitten im Wort nicht und am Ende als ى; é (Taling) ergibt ي (am Anfang اي); i ergibt ي, o und u ergeben و · Hamza: ai, au und oi mitten im Wort in geschlossener Silbe stehen mit ء (laut لاءوت, main ماءين), in offener Silbe ohne; ui ergibt وءي (buih بوءيه); aa ergibt ء nach dem ersten a (permintaan ڤرمينتاءن); nach ke- und se- vor einem Wort mit Vokal am Anfang ersetzt ئ das Alif (keenam کئنم, seindah سئنده, seorang سئورڠ) · k ergibt immer ک; am Silbenende einheimischer Wörter schreibt man ق, dafür q tippen (éloq ايلوق) · Ausnahmen wie ada اد, dia دي, kita کيت, tiga تيݢ und suka سوک sind als Wortliste eingebaut (nur ohne Affixe) · Wiederholung: anak2 ergibt انک٢ · Ziffern bleiben westlich; Satzzeichen ⹁ ⁏ ؟ · Backslash trennt Kombinationen (n\\g) · Das ist eine Näherung: Die Schreibung hat viele Ausnahmen, und Wörter mit Affixen werden als ein Wort behandelt. Das Hamza steht hier als eigener Buchstabe ء wie in der malaysischen Schreibung; die Beispiele der Library of Congress setzen es teils auf einen Träger. Nicht von Muttersprachlern geprüft",
+  "pegj": "Pegon (Javanisch): Javanisch in arabischer Schrift, kahle Form (keine Vokalzeichen außer Pepet und Fatha bei é und o), Eingabe in lateinischer Schreibung, von rechts nach links. Konsonanten: b ب, c چ, d د, dh ڎ, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ڤ, r ر, s س, t ت, th ڟ, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale nach einem Konsonanten: a ا, i ي, u و, é und è َي (mit Fatha), o َو (mit Fatha), e (Pepet) ۤ · Am Wortanfang: a أ, i إ, u أو, é إي, è أي, o او, e اۤ · Vokalfolgen nach einem Konsonanten: ai كاي, au كاو, aé كاَي, ao كاَو, aê كاۤ, aè كاٰي, éi كَيِ, oi كَوِ · ia ergibt ييا und ua ووا (Annahme) · Am Wortanfang bekommen Nasal plus Verschlusslaut ein vorangestelltes اَ (mbah اَمباه), andere Konsonantenfolgen Pepet nach dem ersten Konsonanten (kraton كۤراتَون) · Wiederholung: anggota2 ergibt ٢; Ziffern in arabisch-indischer Form · Quelle der Vokalfolgen und Anfangsformen: indonesische Wikipedia „Abjad Pegon“ · Noch nicht umgesetzt: weitere Vokalfolgen (zum Beispiel aa, ae, ea) und die vokalisierte Form mit Kasra, Damma und Sukun · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft",
+  "pegs": "Pegon (Sundanesisch): Sundanesisch in arabischer Schrift, kahle Form wie beim Javanischen, Eingabe in lateinischer Schreibung, von rechts nach links. Unterschiede zum Javanischen: p und f ergeben beide ف, es gibt kein dh und th. Konsonanten: b ب, c چ, d د, f ف, g ڮ, h ه, j ج, k ك, l ل, m م, n ن, ng ڠ, ny ۑ, p ف, r ر, s س, t ت, v ۏ, w و, y ي, z ز, kh خ, gh غ, sy ش, q ق, ' ء · Arabische Buchstaben mit ASCII-Ersatz: s_ ث, z_ ذ, h. ح, s. ص, d. ض, t. ط, z. ظ, ` ع (der Punkt gehört nur dann zum Buchstaben, wenn ein Buchstabe folgt) · Vokale, Vokalfolgen, Wortanfang, Cluster und Wiederholung wie beim Javanischen; e und eu ergeben ۤ · Offen: die genaue Schreibung von eu und weitere Vokalfolgen sowie die vokalisierte Form · Backslash trennt Kombinationen · Nicht von Muttersprachlern geprüft"
 });
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {

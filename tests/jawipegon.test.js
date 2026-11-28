@@ -17,6 +17,18 @@ test("Jawi: Ausnahmewörter der Wikipedia-Liste", () => {
   for (const [k, v] of Object.entries(W)) assert.equal(j(k), v, k);
 });
 
+test("Jawi: Hamza bei Vokalfolgen (laut, main, buih) und nach ke- und se- (keenam, seindah, seorang)", () => {
+  assert.equal(j("laut"), "لاءوت");
+  assert.equal(j("main"), "ماءين");
+  assert.equal(j("buih"), "بوءيه");
+  assert.equal(j("keenam"), "کئنم");
+  assert.equal(j("seindah"), "سئنده");
+  assert.equal(j("seorang"), "سئورڠ");
+  assert.equal(j("permintaan"), "ڤرمينتاءن");
+  assert.equal(j("kebun"), "کبون");
+  assert.equal(j("sekali"), "سکالي");
+});
+
 test("Jawi: k ergibt ک, q ergibt ق, Ziffern bleiben, Wiederholung, Satzzeichen", () => {
   assert.equal(j("k"), "ک");
   assert.equal(j("q"), "ق");
@@ -28,13 +40,22 @@ test("Jawi: k ergibt ک, q ergibt ق, Ziffern bleiben, Wiederholung, Satzzeichen
   assert.equal(j(""), "");
 });
 
-test("Pegon Javanisch: Buchstaben und Vokale in der kahlen Form", () => {
+test("Pegon: Buchstaben und Vokale in der kahlen Form", () => {
   assert.equal(pj("kaki"), "كاكي");
   assert.equal(pj("ng ny dh th"), "ڠ ۑ ڎ ڟ");
   assert.equal(pj("g p"), "ڮ ڤ");
   assert.equal(pj("ka ki ku"), "كا كي كو");
   assert.equal(pj("ké ko ke"), "كَي كَو كۤ");
-  assert.equal(pj("a i u é o e"), "أ إ او اَي اَو اۤ");
+});
+
+test("Pegon: Anfangsformen der Vokale (indonesische Wikipedia)", () => {
+  assert.equal(pj("a i u é o e è"), "أ إ أو إي او اۤ أي");
+});
+
+test("Pegon: Vokalfolgen nach einem Konsonanten (Tabelle der indonesischen Wikipedia)", () => {
+  const T = { kai: "كاي", kau: "كاو", "kaé": "كاَي", kao: "كاَو", "kaê": "كاۤ", "kaè": "كاٰي", "kéi": "كَيِ", koi: "كَوِ" };
+  for (const [k, v] of Object.entries(T)) assert.equal(pj(k), v, k);
+  assert.equal(ps("kai"), "كاي");
 });
 
 test("Pegon: Cluster am Wortanfang, ia und ua, Wiederholung, Ziffern, Satzzeichen", () => {

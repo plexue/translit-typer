@@ -40,6 +40,11 @@ function jpUnits(w, id) {
 
 function jawiWord(w) {
   if (Object.prototype.hasOwnProperty.call(JW_EXC, w)) return JW_EXC[w];
+  if (/^[ks]e[aeiouéè]/.test(w)) {
+    const r = jawiWord(w.slice(2)), c = w[0] === 'k' ? 'ک' : 'س';
+    if (r.startsWith('اي')) return c + 'ئ' + r.slice(2);
+    if (r[0] === 'ا' && r[1] !== 'ء') return c + 'ئ' + r.slice(1);
+  }
   const D = JP_DEF.jawi, U = jpUnits(w, 'jawi'), n = U.length;
   const nv = U.filter((x) => x.v).length;
   const open = (i) => !U[i + 1] ? false : U[i + 1].v ? true : (U[i + 1].c && !!U[i + 2] && U[i + 2].v);
@@ -50,6 +55,7 @@ function jawiWord(w) {
     switch (x.u) {
       case 'a': {
         if (first) { out += 'ا'; break; }
+        if (U[i - 1].u === 'a') { out += 'ء' + (!last && open(i) ? 'ا' : ''); break; }
         if (last) {
           const two = nv === 2 && n === 4 && U[0].c && U[1].u === 'a' && U[2].c;
           out += two && JW_LAST_A.has(U[2].u) ? '' : 'ا'; break;
@@ -62,7 +68,7 @@ function jawiWord(w) {
       case 'e': out += first ? 'ا' : last ? 'ى' : ''; break;
       case 'é': case 'è': out += first ? 'اي' : 'ي'; break;
       case 'ê': case 'eu': out += first ? 'ا' : last ? 'ى' : ''; break;
-      case 'i': out += first ? 'اي' : 'ي'; break;
+      case 'i': out += first ? 'اي' : (i > 0 && U[i - 1].u === 'u' ? 'ءي' : 'ي'); break;
       case 'o': case 'u': out += first ? 'او' : 'و'; break;
       case 'ai': out += first ? 'اءي' : last ? 'اي' : open(i) ? 'اي' : 'اءي'; break;
       case 'au': out += first ? 'اءو' : last ? 'او' : open(i) ? 'او' : 'اءو'; break;
@@ -85,17 +91,18 @@ function pegonWord(w, id) {
     const first = i === 0;
     if (x.c) { out += D.cons[x.u]; if (i === skipPepet) out += 'ۤ'; return; }
     if (!x.v) { out += x.u; return; }
-    const afterC = i > 0 && U[i - 1].c;
+    const prev = i > 0 ? U[i - 1].u : '';
     switch (x.u) {
-      case 'a': out += first ? 'أ' : (i > 0 && U[i - 1].u === 'i' ? 'يا' : i > 0 && U[i - 1].u === 'u' ? 'وا' : 'ا'); break;
-      case 'i': out += first ? 'إ' : 'ي'; break;
-      case 'u': out += first ? 'او' : 'و'; break;
-      case 'é': case 'è': out += first ? 'اَي' : afterC ? 'َي' : 'ي'; break;
-      case 'o': out += first ? 'اَو' : afterC ? 'َو' : 'و'; break;
+      case 'a': out += first ? 'أ' : (prev === 'i' ? 'يا' : prev === 'u' ? 'وا' : 'ا'); break;
+      case 'i': out += first ? 'إ' : (prev === 'é' || prev === 'è' || prev === 'o' ? 'ِ' : 'ي'); break;
+      case 'u': out += first ? 'أو' : 'و'; break;
+      case 'é': out += first ? 'إي' : 'َي'; break;
+      case 'è': out += first ? 'أي' : prev === 'a' ? 'ٰي' : 'َي'; break;
+      case 'o': out += first ? 'او' : 'َو'; break;
       case 'e': case 'ê': case 'eu': out += first ? 'اۤ' : 'ۤ'; break;
       case 'ai': out += first ? 'أي' : 'اي'; break;
       case 'au': out += first ? 'أو' : 'او'; break;
-      case 'oi': out += first ? 'اَوي' : (afterC ? 'َوي' : 'وي'); break;
+      case 'oi': out += first ? 'اوِ' : 'َوِ'; break;
     }
   });
   return out;

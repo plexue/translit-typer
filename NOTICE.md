@@ -19,3 +19,6 @@ The MIT License in `LICENSE` covers this project's code and data (input tables, 
 
 - **Deutsch:** Die Buchstaben- und Regeltabellen für Jawi und Pegon stammen aus der englischen Wikipedia (Artikel „Jawi script“ und „Pegon script“) und der Romanisierungstabelle „Jawi-Pegon“ der Library of Congress (2012). Es sind Sachinformationen; Texte daraus werden nicht übernommen. Die Beispiele sind eigene Wörter.
 - **English:** The letter and rule tables for Jawi and Pegon come from the English Wikipedia (articles "Jawi script" and "Pegon script") and the Library of Congress "Jawi-Pegon" romanization table (2012). They are factual information; no text is copied from them. The examples are words written for this project.
+
+- **Deutsch:** Die Anfangsformen und Vokalfolgen des Pegon stammen aus der Tabelle der indonesischen Wikipedia (Artikel „Abjad Pegon“), die Hamza-Regeln des Jawi aus der Library-of-Congress-Tabelle (Regel 8) und aus Grammatikseiten. Sachinformationen, kein übernommener Text.
+- **English:** The initial forms and vowel sequences of Pegon come from the table in the Indonesian Wikipedia (article "Abjad Pegon"); the Jawi hamza rules come from the Library of Congress table (rule 8) and grammar pages. Factual information, no text copied.
