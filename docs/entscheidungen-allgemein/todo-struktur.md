@@ -9,7 +9,7 @@ Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `
 | Nr. | Frage | Antwort | Status | Datum |
 |-----|-------|---------|--------|-------|
 | T1 | Wohin kommt die Erledigt-Liste? | In `DONE.md` (Dateiname so bestätigt), neueste Version oben, Text unverändert | bestätigt | 2026-11-29 |
-| T2 | Wo stehen offene Punkte einer Version? | Nur in `TODO-x.x.x.md`; `TODO.md` zeigt nur den Verweis (gilt ab sofort, Projektanweisungen sind vom Nutzer anzupassen, Annahme) | bestätigt | 2026-11-29 |
+| T2 | Wo stehen offene Punkte einer Version? | Nur in `TODO-x.x.x.md`; `TODO.md` zeigt nur den Verweis (gilt ab sofort) | bestätigt | 2026-11-29 |
 | T3 | Wohin kommen die Abschnitte „Offen aus Version 1.1.1 bis 1.8.0“? | In `TODO-1.8.5.md` (Antwort des Nutzers; Empfehlung war `TODO-1.8.2.md`) | bestätigt | 2026-11-29 |
 | T4 | Release-Verwaltung (Tags v1.x, Titel und Beschreibung von GitHub-Releases) | Eigener Abschnitt „Verwaltung (Tags und Releases)“ in `TODO-2.0.0.md` | bestätigt | 2026-11-29 |
 | T5 | Ausblick 2.0.0 bis 2.3.0 (Themefarben, Schriftart-Auswahl) | Wandert nach `TODO-2.0.0.md` (folgt aus T2); Ort bestätigt, Inhalt der Punkte bleibt offen | bestätigt | 2026-11-29 |
