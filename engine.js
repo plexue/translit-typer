@@ -2929,6 +2929,93 @@ SCHEMES.shi = {
 REGIONS.find((r) => r.name === "Afrika").ids.push("shi");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("shi");
 SCRIPT_OF.shi = "Arabische Schrift";
+/* ---------- Kaschmiri in arabischer Schrift (Eingabe nach den Entscheidungen 1.8.0) ---------- */
+/* Quellen: Library of Congress (Kashmiri romanization table), r12a (Kashmiri Arabic orthography notes), Wikipedia. Tabelle: docs/entscheidungen-1.8.0/kaschmiri.md */
+const KS_CONS = {
+  p: "\u067E", b: "\u0628", t: "\u062A", d: "\u062F", k: "\u06A9", g: "\u06AF", j: "\u062C", s: "\u0633", z: "\u0632", sh: "\u0634",
+  h: "\u0647", m: "\u0645", n: "\u0646", w: "\u0648", r: "\u0631", l: "\u0644",
+  tt: "\u0679", dd: "\u0688", rr: "\u0691", ts: "\u0698", ch: "\u0686",
+  ph: "\u067E\u06BE", th: "\u062A\u06BE", tth: "\u0679\u06BE", kh: "\u06A9\u06BE", tsh: "\u0698\u06BE", chh: "\u0686\u06BE",
+  q: "\u0642", x: "\u062E", f: "\u0641", gh: "\u063A", "`": "\u0639",
+  S: "\u0635", T: "\u0637", D: "\u0636", Z: "\u0638", H: "\u062D", "s~": "\u062B", "z~": "\u0630"
+};
+const KS_VOW = {
+  a: ["\u0627\u064E", "\u064E", "\u064E"], aa: ["\u0622", "\u0627", "\u0627"],
+  i: ["\u0627\u0650", "\u0650", "\u0650"], ii: ["\u0627\u06CC\u0656", "\u06CC\u0656", "\u06CC"],
+  y: ["\u0625", "\u0655", "\u0655"], yy: ["\u0627\u065F", "\u065F", "\u065F"],
+  u: ["\u0627\u064F", "\u064F", "\u064F"], uu: ["\u0627\u0648\u0657", "\u0648\u0657", "\u0648\u0657"],
+  e: ["\u0627\u06CC\u065A", "\u06CC\u065A", "\u06D2\u065A"], ee: ["\u0627\u06CC", "\u06CC", "\u06D2"],
+  o: ["\u0627\u0648\u065A", "\u0648\u065A", "\u0648\u065A"], oo: ["\u0627\u0648", "\u0648", "\u0648"],
+  ae: ["\u0623", "\u0654", "\u0654"], aae: ["\u0672", "\u0672", "\u0672"],
+  oe: ["\u0627\u06C4", "\u06C4", "\u06C4"], ooe: ["\u0627\u06C4\u0627", "\u06C4\u0627", "\u06C4\u0627"]
+};
+const KS_PAL = "\u0620", KS_SEMI = "\u06CC", KS_NASAL_MID = "\u0646\u0652", KS_NASAL_END = "\u06BA";
+const KS_CAPS = new Set(["S", "T", "D", "Z", "H"]), KS_LOW = new Set(["s", "t", "d", "z", "h"]);
+const KS_KEYS = [...Object.keys(KS_CONS), ...Object.keys(KS_VOW)].sort((a, b) => b.length - a.length);
+
+function ksMatch(w, i) {
+  for (const k of KS_KEYS) {
+    const s = w.substr(i, k.length);
+    if (s.length !== k.length) continue;
+    if (KS_CAPS.has(k) || KS_LOW.has(k) || k === "s~" || k === "z~") { if (s === k) return k; continue; }
+    if (s.toLowerCase() === k) return k;
+  }
+  return null;
+}
+
+function ksWord(w) {
+  const toks = [];
+  let i = 0;
+  const prev = () => toks[toks.length - 1];
+  while (i < w.length) {
+    const c = w[i];
+    if (c === "\\") { toks.push({ sep: true }); i++; continue; }
+    if (c === "'") {
+      const p = prev();
+      if (p && p.k && !KS_VOW[p.k]) toks.push({ pal: true });
+      i++; continue;
+    }
+    if (c === "~") {
+      const p = prev();
+      if (p && p.k && KS_VOW[p.k]) toks.push({ nasal: true }); else toks.push({ lit: c });
+      i++; continue;
+    }
+    const k = ksMatch(w, i);
+    if (!k) { toks.push({ lit: c }); i++; continue; }
+    toks.push({ k });
+    i += k.length;
+  }
+  toks.forEach((t, n) => {
+    const nx = toks[n + 1];
+    if (t.k === "y" && nx && nx.k && KS_VOW[nx.k]) t.semi = true;
+  });
+  const real = toks.filter((t) => !t.sep);
+  return real.map((t, n) => {
+    if (t.lit !== undefined) return t.lit;
+    if (t.pal) return KS_PAL;
+    if (t.nasal) return n === real.length - 1 ? KS_NASAL_END : KS_NASAL_MID;
+    if (t.semi) return KS_SEMI;
+    const v = KS_VOW[t.k];
+    if (v) return n === 0 ? v[0] : n === real.length - 1 ? v[2] : v[1];
+    return KS_CONS[t.k];
+  }).join("");
+}
+
+function convertKashmiri(text) {
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}`'\\~]+/gu, ksWord);
+}
+
+const KS_SHOW = (f) => (/^[\u064B-\u065F\u0670]+$/.test(f) ? "\u25CC" + f : f);
+SCHEMES.ks = {
+  group: "S\u00FCdasien", label: "Kaschmiri (arabisch)", type: "ks", rtl: true, noCase: true,
+  map: Object.assign({}, KS_CONS, {
+    "'": KS_PAL, "~": KS_NASAL_MID + " \u00B7 " + KS_NASAL_END
+  }, Object.fromEntries(Object.entries(KS_VOW).map(([k, f]) => [k, [...new Set(f.map(KS_SHOW))].join(" \u00B7 ")])))
+};
+REGIONS.find((r) => r.name === "S\u00FCdasien").ids.push("ks");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ks");
+SCRIPT_OF.ks = "Arabische Schrift";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -3837,13 +3924,15 @@ Object.assign(EXAMPLES, {
   xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
   ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"],
   kkar: ["qazaq tili", "Ile, Altay, Tarbaghatay, Qaramay, Kuytun", "a ae b v g gh d e zh z iy k q l m n ng o oe p r s t w u ue f x h H ch sh y i iyw iya"],
-  shi: ["tashlHit", "Agadir, Tiznit, Tarudant, Tafrawt, Warzazat", "a i u b t j H x d r z Z s sh S D T gh ` f q k g l m n h w y"]
+  shi: ["tashlHit", "Agadir, Tiznit, Tarudant, Tafrawt, Warzazat", "a i u b t j H x d r z Z s sh S D T gh ` f q k g l m n h w y"],
+  ks: ["kaaeshur", "srinagar, anantnag, baramula, sopor, pahalgam, gulmarg", "a aa i ii y yy u uu e ee o oo ae aae oe ooe, p b t d tt dd k g ph th tth kh ts tsh ch chh j s z sh h m n w r rr l q x f gh S T D Z H"]
 });
 Object.assign(NOTES, {
   xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft.",
   ugar: "Eingabe in der uigurischen Lateinschrift (ULY): ch gh ng sh zh und q x j y h w; die Vokale a e é i o ö u ü schreibst du immer aus. ASCII-Ersatz: ee für é, oe für ö, ue für ü. Das Hamza ئ steht automatisch am Wortanfang und nach einem Vokal; \\ davor unterdrückt es. ' oder \\ trennt Buchstaben (n'g statt ڭ), ' wird sonst weggelassen. Nicht von Muttersprachlern geprüft.",
   kkar: "ASCII-Eingabe mit Digraphen (gh ng zh ch sh), H = ح, x = خ, h = ھ; zusätzlich werden ä ö ü ğ ñ ş ç akzeptiert. Die Wortmarke ٴ für weiche Wörter setzt das Programm selbst, wenn nur vordere Vokale (ae oe ue i) vorkommen und weder a o u y noch q gh noch e k g; \\ am Wortanfang unterdrückt sie, ~ erzwingt sie. \\ trennt auch Digraphe (n\\g), ' wird weggelassen. Х schreiben die Quellen teils mit ح, teils mit خ. ц (ts), ё (iyo) und э (e) sind abgeleitet, nicht belegt. Nicht von Muttersprachlern geprüft.",
-  shi: "Backtick ` ergibt ع, \\ trennt. g ergibt ݣ, Z und ẓ ergeben ڞ, Z~ das gewöhnliche ظ. Die Großbuchstaben S T D H sind emphatisch (ص ط ض ح), auch am Wortanfang: Namen klein schreiben; ebenso ṣ ṭ ḍ ḥ. Angenommen werden ɣ γ (غ), ɛ ε (ع), c š (ش), ž (ژ), ṛ (ر). a steht nur am Wortanfang und -ende (ا), i und u sind Buchstaben (ي و), am Anfang mit ا; aa ergibt immer ا. ' wird weggelassen. Nicht von Muttersprachlern geprüft."
+  shi: "Backtick ` ergibt ع, \\ trennt. g ergibt ݣ, Z und ẓ ergeben ڞ, Z~ das gewöhnliche ظ. Die Großbuchstaben S T D H sind emphatisch (ص ط ض ح), auch am Wortanfang: Namen klein schreiben; ebenso ṣ ṭ ḍ ḥ. Angenommen werden ɣ γ (غ), ɛ ε (ع), c š (ش), ž (ژ), ṛ (ر). a steht nur am Wortanfang und -ende (ا), i und u sind Buchstaben (ي و), am Anfang mit ا; aa ergibt immer ا. ' wird weggelassen. Nicht von Muttersprachlern geprüft.",
+  ks: "Vokalzeichen stehen immer (Teil der Rechtschreibung): a aa i ii u uu e ee o oo, y yy für ɨ, ae aae oe ooe. y vor einem Vokal ist der Halbvokal ی; \\ trennt (y\\a). tt dd rr ergeben ٹ ڈ ڑ, ts ژ, ch چ; aspiriert ph th tth kh tsh chh. Lehnlaute: q x f gh, ` für ع, S T D Z H, s~ ث, z~ ذ. ' nach einem Konsonanten ergibt ؠ, ~ nach einem Vokal die Nasalierung. Nicht umgesetzt: Jazm über -r/-j, feine Zeichenreihenfolge. Nicht von Muttersprachlern geprüft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
@@ -4148,6 +4237,7 @@ CONVERTERS.xej = (t, id, sc, opts) => convertXej(t, opts);
 CONVERTERS.ugar = (t, id, sc) => convertUyghur(t);
 CONVERTERS.kkar = (t, id, sc) => convertKazakhChina(t);
 CONVERTERS.shi = (t, id, sc) => convertBerber(t);
+CONVERTERS.ks = (t, id, sc) => convertKashmiri(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
