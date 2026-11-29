@@ -18,8 +18,8 @@ Quellen: r12a (Batak orthography notes v32, Stand 27. April 2026), Wikipedia (Ba
 | 7 | `ng` und `h` am Silbenende | ᯰ und ᯱ (Plan); alle anderen Konsonanten ohne Vokal bekommen Pangolat ᯲ | bestätigt (TODO-1.8.0.md) | 2026-11-29 |
 | 8 | `t` | ᯖ (SOUTHERN TA), nach r12a und Kongress | Annahme aus r12a, nicht beantwortet | 2026-11-29 |
 | 9 | Ziffern und Satzzeichen | unverändert; es gibt keine Batak-Ziffern, Wörter stehen mit Leerzeichen | bestätigt (TODO-1.8.0.md) | 2026-11-29 |
-| 10 | Tabellen 1 bis 3 | wie unten | Entwurf, bis Tests und Browsertest gemeldet sind | 2026-11-29 |
-| 11 | Beispiele und Hinweis | wie unten, eigene Wörter und Ortsnamen | Entwurf | 2026-11-29 |
+| 10 | Tabellen 1 bis 3 | wie unten | bestätigt (227/227 Tests, Browsertest ok) | 2026-11-29 |
+| 11 | Beispiele und Hinweis | wie unten, eigene Wörter und Ortsnamen | bestätigt (227/227 Tests, Browsertest ok) | 2026-11-29 |
 
 ## Quellenlage und Abweichungen vom Plan
 
@@ -97,11 +97,12 @@ Batak (Toba), Eingabe in lateinischer Schreibung. a ist inhärent; i und u am An
 
 ## Technik
 
-- `src/22a-batak.js` legt `NU_DATA.bbc` an und wiederholt die Aufbereitung (Schlüssel, Vokaltoken, Eingabetabelle) aus `src/22-nusantara.js`, weil die Schleife dort vor der neuen Datei läuft. Die Schriftgruppe und Region trägt die Datei selbst ein.
+- `src/22a-batak.js` legt `NU_DATA.bbc` und das Schema `bbc` an und wiederholt die Aufbereitung (Schlüssel, Vokaltoken, Eingabetabelle) aus `src/22-nusantara.js`, weil die Schleife dort vor der neuen Datei läuft.
+- Region und Schriftgruppe trägt `src/40f-texts-batak.js` ein: `REGIONS` und `SCRIPTGROUPS` entstehen erst in `34-regions.js` und `35-scriptgroups.js`. Der erste Versuch mit den Einträgen in `22a` ergab einen ReferenceError (35 von 42 Testdateien scheiterten beim Laden); behoben in Commit `146fc9a`.
 - 45 Einträge in der Eingabetabelle.
 - Alle Zeichen liegen im Basisbereich (U+1BC0 bis U+1BFF).
 - Schrift: Noto Sans Batak (Google Fonts, SIL OFL). Link in `index.html`, Eintrag in `style.css`; Vermerk in `NOTICE.md` kommt im letzten PR.
-- Ein Prototyp in Node (ohne das Repository) lieferte die erwarteten Ausgaben der Tests; `npm test` und Browsertest stehen aus.
+- Test: `npm test` meldete 227 von 227 Tests bestanden, Browsertest ok (Meldung 2026-11-29). `tests/golden.json`: 10 Zeilen hinzugefügt, 0 gelöscht. Commits `b091187`, `146fc9a`, `aa9371a`.
 
 ## Quellen
 
@@ -112,8 +113,8 @@ Batak (Toba), Eingabe in lateinischer Schreibung. a ist inhärent; i und u am An
 
 ## Offene Punkte (auch in TODO.md eintragen)
 
+- Quellen vollständig gegenlesen (r12a, Wikipedia), besonders Toba-Vokalzeichen, `nd` und `mb` und den Kongress 2022.
 - Kongressform für `ka` (ᯄ᯦) und `ha` (ᯄ) später.
 - Karo-, Pakpak-, Simalungun- und Mandailing-Formen (Vokalzeichen, Pangolat ᯳, Karo-Buchstaben) später.
 - `x` ohne Eintrag.
 - Vokalfolgen wie `au` und `ai` werden als zwei Silben gesetzt.
-- Browsertest und `npm test` ausstehen.

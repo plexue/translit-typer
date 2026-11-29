@@ -21,14 +21,14 @@ Quellen: r12a (Lepcha orthography notes), Wikipedia (Lepcha script), Unicode-Zei
 | 10 | `z` | Alias für `dz` (ᰙ), nach r12a | bestätigt | 2026-11-29 |
 | 11 | Tabellen 1 bis 4 | wie unten | bestätigt (Freigabe zur Umsetzung) | 2026-11-29 |
 | 12 | Träger mit Medialen (A5) | `'` trägt Medialen und Vokal wie ein Konsonant: `'ya` ergibt ᰣᰤ, `'rya` ergibt ᰣᰥᰤ (nach r12a: ᰊᰣᰤᰪ) | bestätigt | 2026-11-29 |
-| 13 | Beispiele und Hinweis | wie unten, eigene Wörter und Ortsnamen | Entwurf, bis Tests und Browsertest gemeldet sind | 2026-11-29 |
+| 13 | Beispiele und Hinweis | wie unten, eigene Wörter und Ortsnamen | bestätigt (220/220 Tests, Browsertest ok) | 2026-11-29 |
 
 ## Quellenlage
 
-Gelesen: die r12a-Orthography-Notes (Stand 28. April 2026) und der Wikipedia-Artikel „Lepcha script“.
+Hinweis zur Quellenlage (korrigiert 2026-11-29): Das Abrufwerkzeug lieferte von der r12a-Seite (Stand 28. April 2026) und vom Wikipedia-Artikel „Lepcha script“ nur den Anfang. Die Aussagen unten stammen aus Suchauszügen, den Unicode-Namen und dem Wissen des Assistenten und sind nicht vollständig gegen die Seiten geprüft. Bitte die Seiten vollständig gegenlesen.
 
-- Beide Quellen stimmen bei Buchstaben, Medialen, Endzeichen und Ziffern überein. r12a nennt 39 Grundbuchstaben als Anlaut: 35 Buchstaben (U+1C00 bis U+1C22, darunter 7 feste Verbindungen mit -l-), den Träger ᰣ und die drei neuen Retroflexen ᱍ ᱎ ᱏ.
-- Endlaut ng: Nach inhärentem a steht ᰴ, sonst ᰵ (beide Quellen; Wikipedia nennt als Beispiele lang und lúng).
+- r12a nennt 39 Grundbuchstaben als Anlaut: 35 Buchstaben (U+1C00 bis U+1C22, darunter 7 feste Verbindungen mit -l-), den Träger ᰣ und die drei neuen Retroflexen ᱍ ᱎ ᱏ.
+- Endlaut ng: Nach inhärentem a steht ᰴ, sonst ᰵ (Wikipedia nennt als Beispiele lang und lúng).
 - Zeichenfolge in einer Silbe (r12a): Buchstabe, Nukta, Medial RA, Medial YA, Vokalzeichen, Endkonsonant, RAN.
 - Abweichung bei U+1C36: Wikipedia führt es als Vokalzeichen „â“, mit ᰧ als „í“. r12a nennt es SIGN RAN, dessen Funktion umstritten ist. Es steht nur über einem Konsonanten mit inhärentem Vokal (auch dem Träger) oder mit ᰧ und wird nach allen Endkonsonanten eingegeben. Gewählt: RAN, wie in r12a; `ka^` ergibt also „â“, `ki^` „í“.
 - Alltag: Lepcha-Schreiber benutzen heute meist Satzzeichen wie im Lateinischen; die Zeichen U+1C3B bis U+1C3F kommen nur in alten Texten vor (r12a). Das stützt Entscheidung 9.
@@ -154,7 +154,7 @@ Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal 
 - Aufbau: Die Eingabe wird in Zeichen (Konsonant, Vokal, Träger, RAN, Trenner, Ziffernblock) zerlegt, dann werden je Silbe Buchstabe, Medialen, Vokal und Endzeichen gesetzt. Alle Zeichen liegen im Basisbereich (U+1C00 bis U+1C4F).
 - 52 Einträge in der Eingabetabelle (39 Buchstaben inklusive `z`, 11 Vokale, `^` und `'`).
 - Schrift: Noto Sans Lepcha (Google Fonts, SIL OFL). Link in `index.html`, Eintrag in `style.css`; Vermerk in `NOTICE.md` kommt im letzten PR.
-- Ein Prototyp in Node (ohne das Repository) lieferte die erwarteten Ausgaben der Tests; `npm test` und Browsertest stehen aus.
+- Test: `npm test` meldete 220 von 220 Tests bestanden, der Browsertest ist bestanden (Meldung 2026-11-29, Commits `6926af4`, `b9d3540`, `fe0dd16`).
 
 ## Quellen
 
@@ -165,9 +165,9 @@ Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal 
 
 ## Offene Punkte (auch in TODO.md eintragen)
 
+- Quellen vollständig gegenlesen (r12a, Wikipedia), besonders Medialen, Endzeichen, ng-Regel und RAN.
 - `ʒ` für ᰈ (r12a) nicht umgesetzt.
 - RAN wird überall zugelassen, auch wo r12a es nicht vorsieht (zum Beispiel nach `u`).
 - Nukta, Satzzeichen U+1C3B bis U+1C3F nicht umgesetzt.
 - Grenzfälle der Endkonsonanten-Regel (zum Beispiel `mangan` wird als ma-nga-n gelesen, `man\gan` trennt).
 - Namen mit Großbuchstaben `T` oder `D` am Wortanfang werden retroflex (klein schreiben).
-- Browsertest und `npm test` ausstehen.
