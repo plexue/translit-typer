@@ -3113,6 +3113,88 @@ SCHEMES.new = buildIndic({ group:"Südasien", label:"Newa (Nepal Bhasa)", native
 REGIONS.find((r) => r.name === "Südasien").ids.push("new");
 SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("new");
 SCRIPT_OF.new = "Indische Schriften (Brahmi)";
+/* ---------- Lepcha (Róng): eigener Konverter mit Endzeichen, Medialen und Verbindungen ---------- */
+/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/lepcha.md. Block U+1C00 bis U+1C4F. */
+const LEP_CONS = {
+  k:"ᰀ", kl:"ᰁ", kh:"ᰂ", g:"ᰃ", gl:"ᰄ", ng:"ᰅ", c:"ᰆ", ch:"ᰇ", j:"ᰈ", ny:"ᰉ", t:"ᰊ",
+  th:"ᰋ", d:"ᰌ", n:"ᰍ", p:"ᰎ", pl:"ᰏ", ph:"ᰐ", f:"ᰑ", fl:"ᰒ", b:"ᰓ", bl:"ᰔ", m:"ᰕ", ml:"ᰖ",
+  ts:"ᰗ", tsh:"ᰘ", dz:"ᰙ", z:"ᰙ", y:"ᰚ", r:"ᰛ", l:"ᰜ", h:"ᰝ", hl:"ᰞ", v:"ᰟ", s:"ᰠ", sh:"ᰡ",
+  w:"ᰢ", T:"ᱍ", Th:"ᱎ", D:"ᱏ"
+};
+const LEP_VOW = { a:"", aa:"ᰦ", "á":"ᰦ", i:"ᰧ", o:"ᰨ", oo:"ᰩ", "ó":"ᰩ", u:"ᰪ", uu:"ᰫ", "ú":"ᰫ", e:"ᰬ" };
+const LEP_FINAL = { k:"ᰭ", m:"ᰮ", l:"ᰯ", n:"ᰰ", p:"ᰱ", r:"ᰲ", t:"ᰳ" };
+const LEP_CLUSTER = new Set(["kl", "gl", "pl", "fl", "bl", "ml", "hl"]);
+const LEP_CARRIER = "ᰣ", LEP_MED_Y = "ᰤ", LEP_MED_R = "ᰥ", LEP_NYIN = "ᰴ", LEP_KANG = "ᰵ", LEP_RAN = "ᰶ";
+const LEP_CAPS = ["Th", "T", "D"];
+const LEP_KEYS = [...Object.keys(LEP_CONS).filter((k) => !LEP_CAPS.includes(k)).map((k) => ["c", k]), ...Object.keys(LEP_VOW).map((k) => ["v", k])]
+  .sort((a, b) => b[1].length - a[1].length);
+
+function lepTokens(s) {
+  const T = []; let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === "\\") { T.push({ t: "sep" }); i++; continue; }
+    if (ch === "^") { T.push({ t: "ran" }); i++; continue; }
+    if (ch === "'") { T.push({ t: "q" }); i++; continue; }
+    if (ch === "#" && /[0-9]/.test(s[i + 1] || "")) {
+      let j = i + 1, o = "";
+      while (j < s.length && /[0-9]/.test(s[j])) { o += String.fromCharCode(0x1C40 + +s[j]); j++; }
+      T.push({ t: "raw", s: o }); i = j; continue;
+    }
+    let hit = null;
+    for (const k of LEP_CAPS) if (s.startsWith(k, i)) { hit = { t: "c", k }; break; }
+    if (!hit) for (const [t, k] of LEP_KEYS) if (s.substr(i, k.length).toLowerCase() === k) { hit = { t, k }; break; }
+    if (hit) { T.push(hit); i += hit.k.length; continue; }
+    const cp = String.fromCodePoint(s.codePointAt(i));
+    T.push({ t: "raw", s: cp }); i += cp.length;
+  }
+  return T;
+}
+
+function convertLepcha(text) {
+  const T = lepTokens(String(text).normalize("NFC"));
+  let out = "", prev = null, i = 0;
+  const isV = (x) => !!x && x.t === "v";
+  const isC = (x, k) => !!x && x.t === "c" && x.k === k;
+  while (i < T.length) {
+    const x = T[i];
+    if (x.t === "raw") { out += x.s; prev = null; i++; continue; }
+    if (x.t === "sep") { i++; continue; }
+    if (x.t === "ran") { out += LEP_RAN; i++; continue; }
+    if (x.t === "v") { out += LEP_CARRIER + LEP_VOW[x.k]; prev = { inherent: LEP_VOW[x.k] === "", fin: false }; i++; continue; }
+    if (x.t === "q") {
+      let j = i + 1, med = "";
+      if (isC(T[j], "r")) { med += LEP_MED_R; j++; }
+      if (isC(T[j], "y")) { med += LEP_MED_Y; j++; }
+      if (isV(T[j])) {
+        const v = LEP_VOW[T[j].k];
+        out += LEP_CARRIER + med + v; prev = { inherent: v === "", fin: false }; i = j + 1; continue;
+      }
+      out += LEP_CARRIER; prev = { inherent: true, fin: false }; i++; continue;
+    }
+    let j = i + 1, med = "";
+    if (isC(T[j], "r")) { med += LEP_MED_R; j++; }
+    if (isC(T[j], "y")) { med += LEP_MED_Y; j++; }
+    if (isV(T[j])) {
+      const v = LEP_VOW[T[j].k];
+      out += LEP_CONS[x.k] + med + v; prev = { inherent: v === "", fin: false }; i = j + 1; continue;
+    }
+    if (LEP_CLUSTER.has(x.k)) { T.splice(i, 1, { t: "c", k: x.k[0] }, { t: "c", k: x.k[1] }); continue; }
+    if (prev && !prev.fin && (LEP_FINAL[x.k] || x.k === "ng")) {
+      out += x.k === "ng" ? (prev.inherent ? LEP_NYIN : LEP_KANG) : LEP_FINAL[x.k];
+      prev.fin = true; i++; continue;
+    }
+    out += LEP_CONS[x.k]; prev = { inherent: true, fin: false }; i++;
+  }
+  return out;
+}
+
+const LEP_MAP = Object.assign({}, LEP_CONS, { "^": LEP_RAN, "'": LEP_CARRIER });
+Object.keys(LEP_VOW).forEach((k) => { LEP_MAP[k] = LEP_CARRIER + LEP_VOW[k]; });
+SCHEMES.lep = { group: "Südasien", label: "Lepcha (Róng)", type: "lepcha", rtl: false, map: LEP_MAP };
+REGIONS.find((r) => r.name === "Südasien").ids.push("lep");
+SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("lep");
+SCRIPT_OF.lep = "Indische Schriften (Brahmi)";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -4041,6 +4123,14 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   "new": "Newa (Prachalit) für Nepal Bhasa, Eingabe nach Hindi-Konvention (kh, Th, N, sh, Sh). Murmellaute: ~Nh ~nh nh mh rh lh; \\ trennt (n\\h), ^ setzt das Virama. Vokalisches R und L: Ri RRi Li LLi. x und GY sind Konjunkte, q K G z f .D .Dh bilden Nukta-Formen (für Newar nicht belegt). Ziffern bleiben unverändert. Nicht von Muttersprachlern geprüft."
 });
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Lepcha) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/lepcha.md */
+Object.assign(EXAMPLES, {
+  lep: ["roong ring, mayel lyang, kalimpong, sikkim", "gangtok, namchi, pelling, tashiding, yuksom", "ka kla kha ga gla nga ca cha ja nya ta tha da na pa pla pha fa fla ba bla ma mla tsa tsha dza za ya ra la ha hla va sa sha wa Ta Tha Da ka kaa ki ko koo ku kuu ke kra kya krya kak kam kal kan kap kar kat kang king ka^ ki^ 'a 'i 'ya #0123456789"]
+});
+Object.assign(NOTES, {
+  lep: "Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; z = dz; ^ = RAN, ' = Träger ᰣ (auch mit y/r: 'ya). T Th D: ṭ ṭh ḍ (nur groß). #12 ergibt Lepcha-Ziffern. \\ trennt. Nicht von Muttersprachlern geprüft."
+});
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
 const ruYe = (atStart, afterVowel, prev) =>
@@ -4346,6 +4436,8 @@ CONVERTERS.kkar = (t, id, sc) => convertKazakhChina(t);
 CONVERTERS.shi = (t, id, sc) => convertBerber(t);
 CONVERTERS.ks = (t, id, sc) => convertKashmiri(t);
 CONVERTERS.sw = (t, id, sc, opts) => convertSwahili(t, opts);
+/* ---------- Konverter der Brahmi-Schriften (Version 1.8.0) anmelden ---------- */
+CONVERTERS.lepcha = (t, id, sc) => convertLepcha(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
