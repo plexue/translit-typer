@@ -3080,6 +3080,39 @@ SCHEMES.sw = {
 REGIONS.find((r) => r.name === "Afrika").ids.push("sw");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("sw");
 SCRIPT_OF.sw = "Arabische Schrift";
+/* ---------- Newa (Prachalit), Nepal Bhasa: Hindi-Konvention, eigene Zeichentabelle ---------- */
+/* Entscheidungen: docs/entscheidungen-1.8.0/newa.md. Block U+11400 bis U+1147F. */
+const NEWA_NUKTA = "𑑆";
+const nw = (ch) => ch + NEWA_NUKTA;
+const NEWA_CONS = {
+  k:"𑐎", kh:"𑐏", g:"𑐐", gh:"𑐑", "~N":"𑐒",
+  "~Nh":"𑐓", ch:"𑐔", c:"𑐔", chh:"𑐕", Ch:"𑐕",
+  j:"𑐖", jh:"𑐗", "~n":"𑐘", "~nh":"𑐙", T:"𑐚",
+  Th:"𑐛", D:"𑐜", Dh:"𑐝", N:"𑐞", t:"𑐟",
+  th:"𑐠", d:"𑐡", dh:"𑐢", n:"𑐣", nh:"𑐤",
+  p:"𑐥", ph:"𑐦", b:"𑐧", bh:"𑐨", m:"𑐩",
+  mh:"𑐪", y:"𑐫", r:"𑐬", rh:"𑐭", l:"𑐮",
+  lh:"𑐯", v:"𑐰", w:"𑐰", sh:"𑐱", Sh:"𑐲",
+  s:"𑐳", h:"𑐴",
+  q:nw("𑐎"), K:nw("𑐏"), G:nw("𑐐"), z:nw("𑐖"), f:nw("𑐦"), ".D":nw("𑐜"), ".Dh":nw("𑐝"),
+  x:"𑐎𑑂𑐲", GY:"𑐖𑑂𑐘"
+};
+const NEWA_VOW = {
+  a:["𑐀",""], aa:["𑐁","𑐵"], A:["𑐁","𑐵"], i:["𑐂","𑐶"],
+  ii:["𑐃","𑐷"], I:["𑐃","𑐷"], ee:["𑐃","𑐷"], u:["𑐄","𑐸"],
+  uu:["𑐅","𑐹"], U:["𑐅","𑐹"], oo:["𑐅","𑐹"], Ri:["𑐆","𑐺"],
+  RRi:["𑐇","𑐻"], Li:["𑐈","𑐼"], LLi:["𑐉","𑐽"], e:["𑐊","𑐾"],
+  ai:["𑐋","𑐿"], o:["𑐌","𑑀"], au:["𑐍","𑑁"]
+};
+
+SCHEMES.new = buildIndic({ group:"Südasien", label:"Newa (Nepal Bhasa)", native:true,
+  baseCons:NEWA_CONS, vow:NEWA_VOW,
+  signs:{ ".N":"𑑃", ".n":"𑑄", M:"𑑄", H:"𑑅" },
+  startAlt:{}, punct:{ "|":"𑑋", "||":"𑑌" },
+  virama:"𑑂", lo:0x11400 });
+REGIONS.find((r) => r.name === "Südasien").ids.push("new");
+SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("new");
+SCRIPT_OF.new = "Indische Schriften (Brahmi)";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -3999,6 +4032,14 @@ Object.assign(NOTES, {
   shi: "Backtick ` ergibt ع, \\ trennt. g ergibt ݣ, Z und ẓ ergeben ڞ, Z~ das gewöhnliche ظ. Die Großbuchstaben S T D H sind emphatisch (ص ط ض ح), auch am Wortanfang: Namen klein schreiben; ebenso ṣ ṭ ḍ ḥ. Angenommen werden ɣ γ (غ), ɛ ε (ع), c š (ش), ž (ژ), ṛ (ر). a steht nur am Wortanfang und -ende (ا), i und u sind Buchstaben (ي و), am Anfang mit ا; aa ergibt immer ا. ' wird weggelassen. Nicht von Muttersprachlern geprüft.",
   ks: "Vokalzeichen stehen immer (Teil der Rechtschreibung): a aa i ii u uu e ee o oo, y yy für ɨ, ae aae oe ooe. y vor einem Vokal ist der Halbvokal ی; \\ trennt (y\\a). tt dd rr ergeben ٹ ڈ ڑ, ts ژ, ch چ; aspiriert ph th tth kh tsh chh. Lehnlaute: q x f gh, ` für ع, S T D Z H, s~ ث, z~ ذ. ' nach einem Konsonanten ergibt ؠ, ~ nach einem Vokal die Nasalierung. Nicht umgesetzt: Jazm über -r/-j, feine Zeichenreihenfolge. Nicht von Muttersprachlern geprüft.",
   sw: "Die Vokalzeichen (Schalter, Standard an) sind a e i o u als ◌َ ◌ٖ ◌ِ ◌ٗ ◌ُ; Betonungsträger gibt es nicht. Hamza am Wortanfang und nach Vokalen setzt das Programm selbst. t~ d~ ergeben ٹ ڈ, T D S Z H ط ض ص ظ ح, Backtick ع. ' macht aspiriert (p' t' k' ch'). mb nd ng nj sind Vorgenasale, m\\b ein silbisches m, ng' ergibt نݝ. \\ trennt (t\\h). Keine einheitliche Norm. Nicht von Muttersprachlern geprüft."
+});
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Brahmi-Schriften) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/ */
+Object.assign(EXAMPLES, {
+  "new": ["nepaal, kaaThamaaNDau, lalitapur, bhak^tapur, kiir^tipur, thimi", "paTan, banepaa, dhulikhel, nagarkoT, panauti", "ka kha ga gha ~Na ~Nha ca cha ja jha ~na ~nha Ta Tha Da Dha Na ta tha da dha na nha pa pha ba bha ma mha ya ra rha la lha wa sha Sha sa ha qa za fa x GY kRi kRRi kLi kLLi kaM kaH ka.N k^ |"]
+});
+Object.assign(NOTES, {
+  "new": "Newa (Prachalit) für Nepal Bhasa, Eingabe nach Hindi-Konvention (kh, Th, N, sh, Sh). Murmellaute: ~Nh ~nh nh mh rh lh; \\ trennt (n\\h), ^ setzt das Virama. Vokalisches R und L: Ri RRi Li LLi. x und GY sind Konjunkte, q K G z f .D .Dh bilden Nukta-Formen (für Newar nicht belegt). Ziffern bleiben unverändert. Nicht von Muttersprachlern geprüft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
