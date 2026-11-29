@@ -1,13 +1,13 @@
 # Akzente im Altkirchenslavischen (`cu`), Fragen Version 1.8.2
 
-Stand: 2026-11-29. Aufgeteilt am 2026-11-29 aus `docs/entscheidungen-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen. Die Entscheidungen E1 bis E10 stehen in `akzente-cu-e01-e10.md`, die Entscheidungen ab E11 (bisher bis E23) in `akzente-cu.md`, die Zeichenliste in `akzente-cu-zeichenliste.md`.
+Stand: 2026-11-29. Aufgeteilt am 2026-11-29 aus `docs/entscheidungen-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen. Die Entscheidungen E1 bis E10 stehen in `akzente-cu-e01-e10.md`, die Entscheidungen ab E11 (bisher bis E24) in `akzente-cu.md`, die Zeichenliste in `akzente-cu-zeichenliste.md`.
 
 ## Fragen (vor dem Bauen vorlegen)
 
 | Nr. | Frage | Vorschlag (nicht belegt) | Status |
 |-----|-------|--------------------------|--------|
 | A1 | Welche Zeichen gehören zu „Akzente“ (Betonungszeichen, Spiritus-Zeichen, Titlo und ähnliche Kombinationszeichen)? | Nach den Quellen entscheiden; erst eine belegte Tabelle in diese Datei, dann abstimmen | im Umfang beantwortet (E3, E6, E7), Zeichenliste Annahme |
-| A2 | Eingabe: Wie werden die Akzente getippt? | Eine Kombinationszeichen-Eingabe hinter dem Vokal; die Tasten dürfen keine vorhandenen Einträge der Tabelle von `cu` ersetzen. Belegt sind laut Tabelle unter anderem `'` (ergibt `ь`) und `"` (ergibt `ъ`); die übrigen Tasten sind nicht vollständig geprüft. Mit E7 sind es rund 50 Zeichen, die erreichbar sein müssen | Prinzip (E8), Schemata (E9), Einzelsymbole (E10), Präfix (E11), Buchstaben (E12), Sprachen der Namen (E13), Namen der Gruppe 4 (E14), der Gruppe 3 (E15), das Zirkumflex (E16), unbekannte Namen (E17) und Namenstabelle der Gruppe 2 (E23) beantwortet; Namenstabelle für die Gruppen 1, 3 und 4 offen |
+| A2 | Eingabe: Wie werden die Akzente getippt? | Eine Kombinationszeichen-Eingabe hinter dem Vokal; die Tasten dürfen keine vorhandenen Einträge der Tabelle von `cu` ersetzen. Belegt sind laut Tabelle unter anderem `'` (ergibt `ь`) und `"` (ergibt `ъ`); die übrigen Tasten sind nicht vollständig geprüft. Mit E7 sind es rund 50 Zeichen, die erreichbar sein müssen | Prinzip (E8), Schemata (E9), Einzelsymbole (E10), Präfix (E11), Buchstaben (E12), Sprachen der Namen (E13), Namen der Gruppe 4 (E14), der Gruppe 3 (E15), das Zirkumflex (E16), unbekannte Namen (E17), Namenstabelle der Gruppe 2 (E23) und der Gruppe 3 (E24) beantwortet; Namenstabelle für die Gruppen 1 und 4 offen |
 | A3 | Setzung: automatisch oder nur auf ausdrücklichen Wunsch? | Annahme: nur auf ausdrücklichen Wunsch, weil die Betonung aus dem Wort nicht ableitbar ist | beantwortet: nur auf ausdrückliche Eingabe (E18) |
 | A4 | Schalter oder immer möglich? | Annahme: immer möglich, kein Schalter; Klarheit nach A1 und A2 | beantwortet: immer möglich, kein Schalter (E19) |
 | A5 | Reihenfolge und Normalisierung der Kombinationszeichen | Nach den Quellen und nach dem Verhalten der Schriftart entscheiden | beantwortet: NFC, feste Reihenfolge Psili vor Akzent (E20); Umsetzung offen |
