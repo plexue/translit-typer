@@ -12,7 +12,7 @@ Stand: 29.11.2026. Status: Entwurf, Fragen B1 bis B7 offen. Bestätigt am 29.11.
 
 ## Priorität hoch: Akzente im Altkirchenslavischen (`cu`)
 
-Auftrag des Nutzers am 29.11.2026: Akzente beim Altkirchenslavischen in Version 1.8.2, hohe Priorität. Bestätigt ist die Aufnahme in 1.8.2 und die hohe Priorität. Die Reihenfolge innerhalb der Runde 1 (Annahme: diese Aufgabe steht vor der Prüfung der übrigen Schriften) und alle Einzelheiten sind offen. Detailfassung (Entwurf): Entscheidungen E1 bis E9 in `docs/entscheidungen-1.8.2/akzente-cu.md`, Zeichenliste in `docs/entscheidungen-1.8.2/akzente-cu-zeichenliste.md`, Fragen A1 bis A7 in `docs/entscheidungen-1.8.2/akzente-cu-fragen.md`.
+Auftrag des Nutzers am 29.11.2026: Akzente beim Altkirchenslavischen in Version 1.8.2, hohe Priorität. Bestätigt ist die Aufnahme in 1.8.2 und die hohe Priorität. Die Reihenfolge innerhalb der Runde 1 (Annahme: diese Aufgabe steht vor der Prüfung der übrigen Schriften) und alle Einzelheiten sind offen. Detailfassung (Entwurf): Entscheidungen E1 bis E10 in `docs/entscheidungen-1.8.2/akzente-cu-e01-e10.md`, Entscheidungen ab E11 in `docs/entscheidungen-1.8.2/akzente-cu.md`, Zeichenliste in `docs/entscheidungen-1.8.2/akzente-cu-zeichenliste.md`, Fragen A1 bis A7 in `docs/entscheidungen-1.8.2/akzente-cu-fragen.md`.
 
 Sprachstand (E4, bestätigt am 29.11.2026): `cu` wird zum Kirchenslawischen im engeren Sinn (liturgische Form, Synodal-Fassung) erweitert, nicht nur um Akzente. Folgen (E5, Annahme, nicht bestätigt): Der bestehende frühkyrillische Bestand bleibt unverändert, die Erweiterung kommt hinzu; Buchstabenmenge und Version der Erweiterung sind offen.
 
@@ -57,6 +57,6 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 - Fragen B1 bis B7 beantworten.
 - Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen beantworten (hohe Priorität); Quellen dazu lesen.
 - [ ] Zeichenliste der Akzente (Gruppe 1 und 2, E3 und E6) gegen UTN #41 Abschnitt 2.4 prüfen und mit Python `unicodedata` die Codepoints und Namen kontrollieren.
-- [ ] Erweiterung von `cu` zum Kirchenslawischen (E4, E5 in `docs/entscheidungen-1.8.2/akzente-cu.md`): Buchstabenmenge des Synodal-Alphabets aus einer Quelle festlegen, entscheiden, ob die Erweiterung in 1.8.2 oder in einer eigenen Version erscheint, und E5 bestätigen. Der Umfang von 1.8.2 wächst dadurch (offen, in welchem Maß).
+- [ ] Erweiterung von `cu` zum Kirchenslawischen (E4, E5 in `docs/entscheidungen-1.8.2/akzente-cu-e01-e10.md`): Buchstabenmenge des Synodal-Alphabets aus einer Quelle festlegen, entscheiden, ob die Erweiterung in 1.8.2 oder in einer eigenen Version erscheint, und E5 bestätigen. Der Umfang von 1.8.2 wächst dadurch (offen, in welchem Maß).
 - Verweis auf diese Datei in `TODO.md` (Abschnitt „Plan Version 1.8.2“) steht noch aus; diese Datei ist bis dahin die einzige Quelle.
 - [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
