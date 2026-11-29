@@ -12,7 +12,7 @@ Umfang: zwei neue, einfache Schriften (Auswahl des Assistenten). Detailfassung, 
 
 ## Zurückgestellt (kein Termin)
 
-- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ڭ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt, siehe unten).
+- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ݣ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt, siehe unten).
 
 ## Offen aus Version 1.8.0
 
@@ -81,7 +81,7 @@ Details je Schrift in `TODO-1.8.1.md`.
 
 - [ ] GitHub-Release v1.2.0: Titel und Beschreibung sind noch leer; nachtragen (Text aus `CHANGES.md`).
 - [ ] Schriftarten prüfen: Werden Hausa Ajami und Wolofal ohne Kästchen dargestellt, oder braucht es Scheherazade New? (Noto Sans Rejang, Noto Sans Buginese und Noto Sans Meetei Mayek sind seit 1.3.0 eingetragen.)
-- [ ] Meetei Mayek: offen sind das Lonsum ꛢ, die Satzzeichen des Erweiterungsblocks und die Schreibung der Anfangsvokale e und o (derzeit die moderne Form mit ꯑ).
+- [ ] Meetei Mayek: offen sind das Lonsum ꯢ, die Satzzeichen des Erweiterungsblocks und die Schreibung der Anfangsvokale e und o (derzeit die moderne Form mit ꯑ).
 
 ## Offen aus Version 1.1.1
 
