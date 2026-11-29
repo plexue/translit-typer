@@ -2,7 +2,7 @@
 
 Diese Datei ist die Detailfassung des Plans für Version 2.0.0 und die Versionen bis 2.3.0. `TODO.md` verweist nur auf sie.
 
-Stand: 29.11.2026. Status: Entwurf, nichts entschieden. Angelegt bei der Aufteilung von `TODO.md` (Entscheidung T2, T4 und T5 in `docs/entscheidungen-allgemein/todo-struktur.md`; T5 ist eine Annahme).
+Stand: 29.11.2026. Status: Entwurf, nichts entschieden. Angelegt bei der Aufteilung von `TODO.md` (Entscheidung T2, T4 und T5 in `docs/entscheidungen-allgemein/todo-struktur.md`; T5 am 29.11.2026 bestätigt, der Inhalt der Punkte ist offen).
 
 ## Ziel
 
@@ -26,4 +26,3 @@ Diese Punkte stammen aus den früheren Abschnitten „Offen aus Version …“ i
 ## Offene Punkte
 
 - Umfang von 2.0.0 festlegen („Altlasten aufräumen“ ist nur ein Stichwort).
-- Entscheidung T5 bestätigen (Ausblick gehört in diese Datei).

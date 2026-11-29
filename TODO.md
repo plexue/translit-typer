@@ -9,6 +9,7 @@ Stand: Version 1.8.1 (gemergt als PR #21, Merge-Commit 060585d; kein Tag, kein G
 | 1.8.1 | umgesetzt (PR #21); offene Punkte: Kypros-Hinweis, Quellen gegenlesen, Zahl- und Abschnittszeichen bei Imperial Aramaic, Tastenleiste, `vowels.test.js` | `TODO-1.8.1.md` |
 | 1.8.2 | Entwurf: Prüfung der Bestandssysteme; Priorität hoch: Akzente im Altkirchenslavischen (`cu`); Fragen B1 bis B7 und A1 bis A7 offen | `TODO-1.8.2.md` |
 | 1.8.5 | Entwurf, Entscheidungen D1 bis D11 bestätigt: Varianten-Schalter für Bestandsschriften; sammelt die offenen Punkte der Versionen 1.1.1 bis 1.8.0 | `TODO-1.8.5.md` |
+| 1.9.0 | Entwurf: Umfang offen; Abgleich der arabischen Zeichen in `TODO-1.8.5.md` | `TODO-1.9.0.md` |
 | 2.0.0 bis 2.3.0 | Entwurf: Ende der Release-Pause, Themefarben, Schriftart-Auswahl, Tags und Releases | `TODO-2.0.0.md` |
 | 1.0.0 bis 1.8.1 | erledigt | `DONE.md` |
 

@@ -1,6 +1,6 @@
 # Aufteilung von TODO.md, Entscheidungen
 
-Stand: 2026-11-29. Status: bestätigt (Nr. T1 bis T4, T6 und T7, vom Nutzer am 2026-11-29); die Zeile zu `TODO-2.0.0.md` (Ausblick, T5) ist eine Annahme und nicht einzeln bestätigt. Bei T7 ist das Ziel `CHANGES.md` eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
+Stand: 2026-11-29. Status: bestätigt (Nr. T1 bis T7, vom Nutzer am 2026-11-29). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
 Auftrag des Nutzers (2026-11-29): Die erledigten Versionen gehören nicht in `TODO.md`, sondern in `DONE.md`. Offene Punkte einer Version werden nur in `TODO-x.x.x.md` gepflegt; `TODO.md` verweist nur darauf.
 Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `TODO-1.8.1.md`, `TODO-1.8.2.md`. Suche nach „TODO“ in `README.md`, `NOTICE.md`, `CHANGES.md`, `package.json`, `index.html`, `script.js`, `sw.js`, `tools/`, `tests/`, `src/` (Ausgabe des Nutzers, 2026-11-29).
 
@@ -9,10 +9,10 @@ Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `
 | Nr. | Frage | Antwort | Status | Datum |
 |-----|-------|---------|--------|-------|
 | T1 | Wohin kommt die Erledigt-Liste? | In `DONE.md` (Dateiname so bestätigt), neueste Version oben, Text unverändert | bestätigt | 2026-11-29 |
-| T2 | Wo stehen offene Punkte einer Version? | Nur in `TODO-x.x.x.md`; `TODO.md` zeigt nur den Verweis (gilt ab sofort, Projektanweisungen sind vom Nutzer anzupassen, Annahme) | bestätigt | 2026-11-29 |
+| T2 | Wo stehen offene Punkte einer Version? | Nur in `TODO-x.x.x.md`; `TODO.md` zeigt nur den Verweis (gilt ab sofort) | bestätigt | 2026-11-29 |
 | T3 | Wohin kommen die Abschnitte „Offen aus Version 1.1.1 bis 1.8.0“? | In `TODO-1.8.5.md` (Antwort des Nutzers; Empfehlung war `TODO-1.8.2.md`) | bestätigt | 2026-11-29 |
 | T4 | Release-Verwaltung (Tags v1.x, Titel und Beschreibung von GitHub-Releases) | Eigener Abschnitt „Verwaltung (Tags und Releases)“ in `TODO-2.0.0.md` | bestätigt | 2026-11-29 |
-| T5 | Ausblick 2.0.0 bis 2.3.0 (Themefarben, Schriftart-Auswahl) | Wandert nach `TODO-2.0.0.md` (folgt aus T2) | Annahme, nicht einzeln bestätigt | 2026-11-29 |
+| T5 | Ausblick 2.0.0 bis 2.3.0 (Themefarben, Schriftart-Auswahl) | Wandert nach `TODO-2.0.0.md` (folgt aus T2); Ort bestätigt, Inhalt der Punkte bleibt offen | bestätigt | 2026-11-29 |
 | T6 | Offene Punkte aus 1.8.0: Kurz- oder Langfassung? | Die ausführliche Fassung aus `TODO-1.8.1.md` wandert in `TODO-1.8.5.md` und ersetzt dort die Kurzfassung aus `TODO.md`; `TODO-1.8.1.md` verweist darauf | bestätigt | 2026-11-29 |
 | T7 | Was passiert mit DONE.md nach dem Release? | `DONE.md` wird nach dem Release geleert und neu begonnen; die Details der Version stehen in `CHANGES.md` (Annahme: `CHANGES.md` enthält sie vollständig, nicht geprüft). T1 gilt bis zur ersten Leerung | Leerung bestätigt, Ziel `CHANGES.md` Annahme | 2026-11-29 |
 
@@ -61,7 +61,4 @@ Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Auße
 
 ## Offene Punkte
 
-- Projektanweisungen auf die neue Regel umstellen (Nutzer): „TODO.md bleibt die Gesamtliste“ und „Offene Punkte stehen immer in TODO.md und in der Plan-Datei“ gelten nicht mehr.
-- Arabische Zeichen in `TODO-1.8.5.md` (aus `TODO-1.8.1.md` übernommen) nicht Zeichen für Zeichen gegen `main` verglichen; vor dem nächsten Release abgleichen oder bewusst überspringen (Annahme: unverändert).
 - Branch `docs/todo-aufteilung` lokal und auf GitHub löschen (Nutzer), sofern nicht schon geschehen (nicht geprüft).
-- Entscheidung T5 einzeln bestätigen (Ausblick gehört nach `TODO-2.0.0.md`).
