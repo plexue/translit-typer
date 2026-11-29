@@ -2,55 +2,57 @@
 
 Diese Datei ist die Detailfassung des Plans für Version 1.8.1. Sie wird nach jeder Runde beantworteter Fragen aktualisiert und vor dem Build mit `TODO.md` abgeglichen; `TODO.md` bleibt die Gesamtliste.
 
-Stand: 29.11.2026. Version 1.8.0 ist gemergt (PR #20); es gibt keinen Tag `v1.8.0` und kein GitHub-Release (Entscheidung des Nutzers). Diese Datei ersetzt `TODO-1.9.0.md`; die offenen Punkte aus 1.8.0 stehen unten.
+Stand: 29.11.2026. Version 1.8.0 ist gemergt (PR #20); es gibt keinen Tag `v1.8.0` und kein GitHub-Release (Entscheidung des Nutzers). Diese Datei ersetzt `TODO-1.9.0.md`; die offenen Punkte aus 1.8.0 stehen unten. Die Entscheidungen zu Imperial Aramaic und zur Kyprischen Silbenschrift sind am 29.11.2026 bestätigt (alle Vorschläge angenommen); sie stehen in `docs/entscheidungen-1.8.1/armi.md` und `cprt.md`. Die Umsetzung im Code steht aus. Danach folgen 1.8.2 (Prüfung der Bestandssysteme, `TODO-1.8.2.md`) und 1.8.5 (Varianten-Schalter, siehe `TODO.md`).
 
 ## Umfang
 
-- Zwei neue, einfache Schriften (Auswahl des Assistenten am 29.11.2026, Nutzer hat die Wahl dem Assistenten überlassen): Imperial Aramaic und Kyprische Silbenschrift. Beide haben eine feste Zeichenliste im Unicode-Standard, eine Noto-Schriftart und, soweit bisher bekannt, eine einfache Zuordnung ohne Kontextregeln. Bereits vorhanden und deshalb nicht gewählt: Lisu (`lisu`), Ol Chiki (`olck`), Adlam (`adlm`).
+- Zwei neue, einfache Schriften (Auswahl des Assistenten am 29.11.2026, Nutzer hat die Wahl dem Assistenten überlassen): Imperial Aramaic und Kyprische Silbenschrift. Beide haben eine feste Zeichenliste im Unicode-Standard, eine Noto-Schriftart und eine einfache Zuordnung ohne Kontextregeln. Bereits vorhanden und deshalb nicht gewählt: Lisu (`lisu`), Ol Chiki (`olck`), Adlam (`adlm`).
 - Die zurückgestellten Schriften (Kabyle, Fula Ajami, Tai Viet, Blackfoot, Kirgisisch in arabischer Schrift) bleiben in `TODO.md` zurückgestellt.
-- Ein Branch und ein Pull Request (Titel „Version 1.8.1: …“), Branch-Name nicht wie ein Tag. Der Pull Request erhöht die Version in `package.json` und `sw.js`, schreibt den Eintrag in `CHANGES.md` und passt `README.md`, `index.html`, `NOTICE.md` und die Texte in `src/` an.
+- Ein Branch (`feature/aramaeisch-zypern-1-8-1`) und ein Pull Request (Titel „Version 1.8.1: …“). Der Pull Request erhöht die Version in `package.json` und `sw.js`, schreibt den Eintrag in `CHANGES.md` und passt `README.md`, `index.html`, `NOTICE.md` und die Texte in `src/` an.
 
 ## Imperial Aramaic
 
-Vorschlag: Kennung `armi` (ISO 15924), Region Naher Osten, Schriftgruppe wie die Schwesterschriften (Phönizisch, Samaritanisch), von rechts nach links. Noto Sans Imperial Aramaic.
+Entscheidung (bestätigt): Kennung `armi`, Region Naher Osten, Schriftgruppe „Hebräisch, Syrisch und Verwandte“, von rechts nach links, Typ `cmap`. Noto Sans Imperial Aramaic.
 
 Stand der Quellen (Unicode-Standard Kapitel 10.4, Wikipedia „Imperial Aramaic (Unicode block)“ und „Aramaic alphabet“):
 
-- Block U+10840 bis U+1085F, 31 vergebene Zeichen (seit Unicode 5.2): 22 Konsonantenbuchstaben U+10840 bis U+10855, dazu Zahlzeichen und ein Abschnittszeichen im Bereich U+10857 bis U+1085F. Namen und Zuordnung der Zahlzeichen sind noch zu lesen.
+- Block U+10840 bis U+1085F, 31 vergebene Zeichen (seit Unicode 5.2): 22 Konsonantenbuchstaben U+10840 bis U+10855, dazu Zahlzeichen und ein Abschnittszeichen im Bereich U+10857 bis U+1085F.
 - Es gibt keine Vokalzeichen; die Schrift ist ein reiner Konsonantenbuchstabe (Abjad).
 
-Fragen für die Entscheidungsdatei (vor dem Bauen vorlegen):
+Fragen (alle am 29.11.2026 bestätigt, Details in `docs/entscheidungen-1.8.1/armi.md`):
 
-- [ ] Eingabe: lateinische Umschrift der Konsonanten (a/ʾ, b, g, d, h, w, z, ḥ, ṭ, y, k, l, m, n, s, ʿ, p, ṣ, q, r, š, t) mit ASCII-Ersatz (zum Beispiel `H T S` für ḥ ṭ ṣ, Backtick für ʿ, `sh` für š).
-- [ ] Vokale: ob `a e i o u` ausgelassen werden (Normalfall der Schrift) oder als Mater lectionis (`w`, `y`, `h`, `a`) geschrieben werden.
-- [ ] Zahlen: ob Ziffern in Aramaic-Zahlzeichen umgewandelt werden (Zahlzeichen im Block vorhanden) oder unverändert bleiben.
-- [ ] Endformen gibt es nicht; Leerzeichen als Worttrenner.
-- [ ] Beispiele (eigene Wörter oder Ortsnamen), Hinweis höchstens 450 Zeichen.
+- [x] A1 Eingabe wie Phönizisch (`' b g d h w z H T y k l m n s \` p C q r sh t`).
+- [x] A2 Vokale `a e i o u` bleiben unverändert.
+- [x] A3 Zahlzeichen nicht umgesetzt, Ziffern bleiben. A4 Abschnittszeichen nicht umgesetzt.
+- [x] A5 Schriftgruppe „Hebräisch, Syrisch und Verwandte“.
+- [x] A6 Beispiele (eigene Wörter und Ortsnamen) und Hinweis (höchstens 450 Zeichen).
 
 ## Kyprische Silbenschrift
 
-Vorschlag: Kennung `cprt` (ISO 15924), Region Historisches Europa, Schriftgruppe wie Linear B (`linb`). Noto Sans Cypriot.
+Entscheidung (bestätigt): Kennung `cprt`, Region Historisches Europa, Schriftgruppe „Antike und frühe Alphabete“, von rechts nach links (Wikipedia: Right-to-left script), eigener Konverter nach dem Muster von `convertLinB`. Noto Sans Cypriot.
 
-Stand der Quellen (Wikipedia „Cypriot syllabary“ und „Cypriot Syllabary (Unicode block)“, Wiktionary Appendix:Unicode/Cypriot Syllabary):
+Stand der Quellen (Wikipedia „Cypriot syllabary“ und „Cypriot Syllabary (Unicode block)“, Unicode-Zeichendatenbank):
 
-- Block U+10800 bis U+1083F, 55 vergebene Zeichen (seit Unicode 4.0): U+10800 bis U+10805, U+10808, U+1080A bis U+10835, U+10837 bis U+10838, U+1083C und U+1083F.
-- Offene Silbenschrift: Jedes Zeichen steht für einen Vokal oder eine Konsonant-Vokal-Silbe (ka ke ki ko ku und so weiter). Der Aufbau ähnelt Linear B.
-- Die Schreibrichtung (Unicode behandelt die Schrift als rechts nach links) ist vor dem Bauen zu prüfen.
+- Block U+10800 bis U+1083F, 55 vergebene Zeichen (seit Unicode 4.0): U+10800 bis U+10805, U+10808, U+1080A bis U+10835, U+10837 bis U+10838, U+1083C und U+1083F. Fehlende Einträge: U+10806, U+10807, U+10809, U+10836, U+10839 bis U+1083B, U+1083D und U+1083E.
+- Offene Silbenschrift: Jedes Zeichen steht für einen Vokal oder eine Konsonant-Vokal-Silbe. Der Aufbau ähnelt Linear B.
 
-Fragen für die Entscheidungsdatei (vor dem Bauen vorlegen):
+Fragen (alle am 29.11.2026 bestätigt, Details in `docs/entscheidungen-1.8.1/cprt.md`):
 
-- [ ] Eingabe: lateinische Silben (`a e i o u`, `ka ke ki ko ku`, …) wie bei Linear B; ob der Konverter von `linb` wiederverwendet werden kann (Annahme, noch nicht gelesen).
-- [ ] Silben ohne Zeichen und Konsonantenhäufungen: wie bei Linear B, geschlossene Silben und Häufungen mit stummem Vokal (zum Beispiel am Wortende) oder unverändert lassen.
-- [ ] Welche Silbenzeichen im Block fehlen (zum Beispiel Zeichen zwischen U+10805 und U+10808, U+10809, U+10836, U+10839 bis U+1083B) und wie die Eingabe sie behandelt.
-- [ ] Beispiele (eigene Wörter oder Ortsnamen, zum Beispiel aus dem Zypern-Namensbestand), Hinweis höchstens 450 Zeichen.
+- [x] C1 Eingabe silbenweise mit Bindestrich wie bei Linear B.
+- [x] C2 Keine Aliase für g, b, d, kh, ph, th.
+- [x] C3 Silben ohne Zeichen und Konsonantenhäufungen bleiben unverändert (lateinisch).
+- [x] C4 Kein Worttrenner.
+- [x] C5 Schriftgruppe „Antike und frühe Alphabete“.
+- [x] C6 Beispiele und Hinweis (höchstens 450 Zeichen).
 
 ## Vor dem Bauen im Code prüfen
 
-- [ ] Kennungen `armi` und `cprt` gegen alle Einträge in `SCHEMES` prüfen.
-- [ ] Region und Schriftgruppe der Schwesterschriften in `src/34-regions.js` und `src/35-scriptgroups.js` nachlesen.
+- [x] Kennungen `armi` und `cprt` sind frei (vom Nutzer lokal bestätigt am 29.11.2026, ebenso die Dateinamen `35w`, `35x` und `47p`).
+- [x] Region und Schriftgruppe der Schwesterschriften in `src/34-regions.js` und `src/35-scriptgroups.js` gelesen.
+- [x] Konverter-Typen: `armi` nutzt `cmap` (`CONVERTERS.cmap` in `src/47-interface.js`), `cprt` bekommt einen eigenen Typ `cprt` mit `CONVERTERS.cprt` in `src/47p-register-v181.js`.
 - [ ] Schriftarten Noto Sans Imperial Aramaic und Noto Sans Cypriot in `index.html` (Google-Fonts-Link), `style.css` und `NOTICE.md` eintragen.
-- [ ] Konverter-Typen: ob ein bestehender Typ (`linb`, `phn`) passt.
-- [ ] Tests: je Schrift 5 bis 10 feste Eingabe-Ausgabe-Fälle; `tests/golden.json` nur mit `npm run golden` neu erzeugen, danach `git diff --numstat` (keine gelöschten Zeilen).
+- [ ] Dateiname `src/40h-texts-v181.js` auf Existenz prüfen (in der Dateiliste des Branches nicht vorhanden).
+- [ ] Tests: je Schrift 5 bis 10 feste Eingabe-Ausgabe-Fälle; `tests/golden.json` nur mit `npm run golden` neu erzeugen, danach `git diff --numstat` (keine gelöschten Zeilen); `tests/vowels.test.js` mitpflegen.
 
 ## Offene Punkte aus Version 1.8.0
 
