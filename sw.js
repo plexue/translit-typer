@@ -1,6 +1,6 @@
 /* Service Worker: App-Dateien offline, Google-Schriften nach dem ersten Laden zwischengespeichert.
    sw.js bleibt bewusst unversioniert (stabile Registrierungs-URL); die Version steckt in VERSION. */
-const VERSION = "1.8.0";
+const VERSION = "1.8.1";
 const APP_CACHE = "translit-app-" + VERSION;
 const FONT_CACHE = "translit-fonts-1";
 const APP_FILES = ["index.html", "style.css", "engine.js", "core.js", "worker.js", "script.js",

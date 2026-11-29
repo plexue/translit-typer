@@ -1,14 +1,43 @@
 # Offene Punkte / To do
 
-Stand: Version 1.8.0 (gemergt als PR #20; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.1, Detailfassung in `TODO-1.8.1.md`. Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.8.0 (gemergt als PR #20; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.1 (Entscheidungen am 29.11.2026 bestätigt, Umsetzung folgt; Detailfassung in `TODO-1.8.1.md`). Danach 1.8.2 (Prüfung der Bestandssysteme, Detailfassung in `TODO-1.8.2.md`) und 1.8.5 (Varianten-Schalter für Bestandsschriften). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
-## Plan Version 1.8.1 (in Vorbereitung)
+## Plan Version 1.8.1 (Entscheidungen bestätigt, Umsetzung offen)
 
-Umfang: zwei neue, einfache Schriften (Auswahl des Assistenten). Detailfassung, Quellenlage und Fragen vor dem Bauen: `TODO-1.8.1.md`.
+Umfang: zwei neue, einfache Schriften (Auswahl des Assistenten). Detailfassung: `TODO-1.8.1.md`; Entscheidungen: `docs/entscheidungen-1.8.1/armi.md` und `cprt.md` (alle Vorschläge am 29.11.2026 angenommen).
 
-- [ ] Imperial Aramaic (Vorschlag `armi`, Naher Osten, von rechts nach links, 22 Konsonantenbuchstaben, Noto Sans Imperial Aramaic).
-- [ ] Kyprische Silbenschrift (Vorschlag `cprt`, Historisches Europa, 55 Silbenzeichen, Noto Sans Cypriot).
-- [ ] Schriftarten eintragen (`index.html`, `style.css`, `NOTICE.md`), Version erhöhen, `CHANGES.md` (neuer Eintrag ganz oben), `README.md`, `index.html`, `src/`; `tests/golden.json` mit `npm run golden` neu erzeugen und nur die neuen Zeilen prüfen.
+- [ ] Imperial Aramaic (`armi`, Naher Osten, Gruppe „Hebräisch, Syrisch und Verwandte“, von rechts nach links, 22 Konsonantenbuchstaben, Eingabe wie Phönizisch, Vokale bleiben unverändert, Zahlzeichen und Abschnittszeichen nicht umgesetzt, Noto Sans Imperial Aramaic). Neue Dateien: `src/35w-imperial-aramaic.js`.
+- [ ] Kyprische Silbenschrift (`cprt`, Historisches Europa, Gruppe „Antike und frühe Alphabete“, von rechts nach links, 55 Silbenzeichen, Eingabe silbenweise wie Linear B, ohne Aliase, Noto Sans Cypriot). Neue Dateien: `src/35x-cypriot.js`, `src/47p-register-v181.js`.
+- [ ] Beispiele und Hinweise beider Schriften in `src/40h-texts-v181.js` (neu).
+- [ ] Schriftarten eintragen (`index.html`, `style.css`, `NOTICE.md`), Version erhöhen, `CHANGES.md` (neuer Eintrag ganz oben), `README.md`, `index.html`, `src/`; `tests/golden.json` mit `npm run golden` neu erzeugen und nur die neuen Zeilen prüfen; `tests/vowels.test.js` mitpflegen.
+- [ ] Wikipedia-Artikel „Cypriot syllabary“ vollständig gegenlesen (Silbenstruktur, Doppelwerte, geschlossene Silben); der Abruf war gekürzt.
+
+## Plan Version 1.8.2 (Entwurf): Bestandssysteme prüfen und verbessern
+
+Ab Version 1.8.2 werden die vorhandenen Schriften und Eingabesysteme gegen belegte Quellen geprüft und verbessert (Wunsch des Nutzers vom 29.11.2026). Detailfassung, Prüfkriterien und offene Fragen B1 bis B7: `TODO-1.8.2.md`.
+
+- [ ] Priorität hoch (bestätigt am 29.11.2026): Akzente im Altkirchenslavischen (`cu`). Alle Einzelheiten offen, Fragen A1 bis A7 und Quellen in `docs/entscheidungen-1.8.2/akzente-cu.md`; Annahme: erste Aufgabe der Runde 1.
+- [ ] Fragen B1 bis B7 beantworten (Umfang je Runde, Reihenfolge, Prüfbericht je Schrift, Fehler und Verbesserungen, Tests, Muttersprachler, Verhältnis zu 2.0.0).
+- [ ] Runde 1 festlegen und prüfen; Annahme: weitere Runden folgen als Patch-Versionen (1.8.3, 1.8.4); noch nicht bestätigt.
+- [ ] Die „Offen aus Version …“-Abschnitte weiter unten sind die Ausgangsliste der Prüfung.
+
+## Plan Version 1.8.5 (Entwurf): Varianten-Schalter für Bestandsschriften
+
+Fälle wie Tsakonisch sollen als Varianten mit Variantenumschalter angelegt werden (Wunsch des Nutzers vom 29.11.2026, Version 1.8.5).
+
+Ausgangslage (am Quelltext gelesen, 29.11.2026):
+
+- Tsakonisch besteht aus zwei getrennten Schemata: `tsa` (Digraphen) und `tsc` (Costakis), beide mit `type:'tsakonian'`, beide auf der Karte von Neugriechisch (`SCHEMES.el.map`) plus Zusatzzeichen (`src/35d-tsakonian.js`, Konverter in `src/47c-tsakonian-register.js`). Beide stehen in der Region „Balkan und Südeuropa“ und in der Schriftgruppe „Griechisch“.
+- Der Mechanismus für Varianten besteht seit 1.8.0 (`src/47l-variants.js`): Ein Schema nennt `variantTitle` und `variants [{ key, label }, ...]`, der erste Eintrag ist der Standard, der Konverter erhält `opts.variant`. Erster Nutzer ist Xiao'erjing.
+
+Offene Fragen (vor dem Bauen vorlegen):
+
+- [ ] D1 Zielstruktur für Tsakonisch: ein Schema (zum Beispiel `tsa`) mit den Varianten Digraphen und Costakis; Annahme: Digraphen ist der Standard (erster Eintrag), `tsc` entfällt als eigenes Schema.
+- [ ] D2 Verhalten bisheriger Auswahl: Prüfen, ob die Kennung `tsc` irgendwo gespeichert oder verlinkt wird (zum Beispiel im Browser oder in der Adresse); nicht geprüft.
+- [ ] D3 Tests: Die Zeilen von `tsc` in `tests/golden.json` ändern sich absichtlich; vorher klären, wie sie erhalten bleiben (zum Beispiel als Variante im selben Schema), und in `CHANGES.md` vermerken.
+- [ ] D4 Weitere Fälle: Prüfen, welche Schemata zusammengehören. Kandidaten (Annahme, nicht gelesen): `run`, `run2` und `fuh` (drei Runenreihen, historisch eigene Systeme, vermutlich besser getrennt lassen), `ota` und `otm`, `pegj` und das sundanesische Pegon, `bsar` und `bear`. Regel vorschlagen: Variante, wenn dieselbe Schrift und Sprache unterschiedlich geschrieben wird; eigenes Schema, wenn Schriftsystem oder Sprache verschieden sind.
+- [ ] D5 Hinweistexte: je Schema ein Hinweis (höchstens 450 Zeichen) mit den Varianten; Kennzeichnung „Nicht von Muttersprachlern geprüft.“ wo zutreffend.
+- [ ] D6 Zusammenhang mit Version 1.8.2: Die Prüfrunden können Kandidaten für D4 liefern.
 
 ## Zurückgestellt (kein Termin)
 
@@ -112,13 +141,13 @@ Details je Schrift in `TODO-1.8.1.md`.
 - [ ] WX-Eingabe für indische Schriften: Eingabe in der WX-Notation (ASCII-Schema aus der Computerlinguistik, entstanden am IIT Kanpur, in der indischen NLP-Forschung verbreitet) als Alternative zur Hindi-Konvention. Merkmale laut Wikipedia: jeder Konsonant und jeder Vokal hat genau ein Zeichen; Kleinbuchstaben für unbehauchte Konsonanten und kurze Vokale, Großbuchstaben für behauchte Konsonanten und lange Vokale; die retroflexen Laute stehen auf `t T d D`, die dentalen auf `w W x X`; Anunasika `z`; die Operatoren `Y`, `V` und `Z` für Zeichen außerhalb von Devanagari und das Nukta. Quellen: Wikipedia (WX notation), Akshar Bharati, Chaitanya und Sangal 1996 (Anhang B). Offen: Schalter oder eigene Schemata, für welche Schriften (`hi bn pa gu or ta te kn ml mr ne sa mai doi hne anp as`, später Newa), Umgang mit den Operatoren, und der Widerspruch zur vorhandenen Eingabe, in der Großbuchstaben die Retroflexe bezeichnen (`T D N`), während `T` in WX ṭh ist. Die Tabelle vor dem Bauen an den Quellen prüfen.
 - [ ] Alttürkisch: historische Schreibung mit ausgelassenen mittleren Vokalen als Schalter oder Automatik prüfen.
 - [ ] Lepcha: Nukta (U+1C37) ergänzen (das Ran-Zeichen U+1C36 ist seit 1.8.0 umgesetzt).
-- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (erledigt: 11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (zwei neue Schriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Anlegen und offene Punkte zuordnen; Zeitpunkt offen.
+- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (erledigt: 11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (zwei neue Schriften), 1.8.2 (Prüfung der Bestandssysteme), 1.8.5 (Varianten-Schalter für Bestandsschriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Anlegen und offene Punkte zuordnen; Zeitpunkt offen.
 - [ ] Klassisches Latein als Ausgabe (Beispiel: Latium → LATIVM). Grundregel: Großbuchstaben, U und V ergeben V, J ergibt I. Offen: Worttrenner (Interpunkt), W als VV und die claudischen Buchstaben.
 - [ ] Vokalzeichen-Schalter für Sindhi und Shahmukhi (Urdu hat ihn bereits). Klären, ob sie die Urdu-Regeln übernehmen oder eigene Regeln brauchen (siehe nächster Punkt).
 - [ ] Tests für alle Schriften: Umfang klären (zum Beispiel Rundlauf- oder Beispieltest je Schrift, Prüfung der Zeichentabellen gegen die Schemaübersicht).
 - [ ] Vokalisierungs-Schalter für die übrigen arabisch basierten Schriften (Persisch, Urdu, Paschto und Sorani sind seit 1.3.0 dabei, Arabisch in der Umschrift seit 1.6.0): Arabisch (Buckwalter), Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon, Hausa Ajami und Wolofal. Die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Das Pegon mit Kasra, Damma und Sukun hängt daran. Sindhi und Shahmukhi nutzen den Konverter von Persisch und brauchen eigene Regeln.
 - [ ] Richtigen gemeinsamen Beispieltext pro Schrift schreiben (ersetzt „Beispieltexte erweitern“): ein Text, der in allen Schriften umwandelbar ist, eigene Sätze oder frei lizenziert, Quelle in `CHANGES.md` und `NOTICE.md`. Bis dahin gilt die Übergangslösung aus Version 1.8.0 (drei Beispiele zusammengefügt).
-- [ ] Weitere Varianten-Schalter: Der Mechanismus besteht seit 1.8.0 (Xiao'erjing). Später Kabyle (g), Fula Ajami (Dialekte), weitere nach Bedarf.
+- [ ] Weitere Varianten-Schalter: Der Mechanismus besteht seit 1.8.0 (Xiao'erjing). Tsakonisch und ähnliche Fälle sind für 1.8.5 geplant (siehe oben). Später Kabyle (g), Fula Ajami (Dialekte), weitere nach Bedarf.
 - [ ] Xiao'erjing: Alltags-System. Beschlossen, aber ohne belegte Zeichentabelle; warten, bis eine Quelle vorliegt.
 - [ ] Batak: weitere Dialekte (Karo, Simalungun, Mandailing, Pakpak), wenn belegte Tabellen vorliegen (Toba ist seit 1.8.0 dabei).
 - [ ] Arabische Schriften: Zeichenabdeckung von Noto Sans Arabic prüfen (zum Beispiel ڭ, ݣ, ٴ und die Kaschmiri-Zeichen); bei Lücken eine zweite Familie ergänzen (zum Beispiel Noto Naskh Arabic).
