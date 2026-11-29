@@ -1,8 +1,10 @@
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 2: arabische Schriften) ---------- */
 /* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/beispiele.md */
 Object.assign(EXAMPLES, {
-  xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"]
+  xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
+  ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"]
 });
 Object.assign(NOTES, {
-  xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft."
+  xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft.",
+  ugar: "Eingabe in der uigurischen Lateinschrift (ULY): ch gh ng sh zh und q x j y h w; die Vokale a e é i o ö u ü schreibst du immer aus. ASCII-Ersatz: ee für é, oe für ö, ue für ü. Das Hamza ئ steht automatisch am Wortanfang und nach einem Vokal; \\ davor unterdrückt es. ' oder \\ trennt Buchstaben (n'g statt ڭ), ' wird sonst weggelassen. Nicht von Muttersprachlern geprüft."
 });
