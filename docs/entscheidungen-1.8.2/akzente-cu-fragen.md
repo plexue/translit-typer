@@ -1,13 +1,13 @@
 # Akzente im Altkirchenslavischen (`cu`), Fragen Version 1.8.2
 
-Stand: 2026-11-29. Aufgeteilt am 2026-11-29 aus `docs/entscheidungen-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen. Die Entscheidungen E1 bis E14 stehen in `akzente-cu.md`, die Zeichenliste in `akzente-cu-zeichenliste.md`.
+Stand: 2026-11-29. Aufgeteilt am 2026-11-29 aus `docs/entscheidungen-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen. Die Entscheidungen E1 bis E15 stehen in `akzente-cu.md`, die Zeichenliste in `akzente-cu-zeichenliste.md`.
 
 ## Fragen (vor dem Bauen vorlegen)
 
 | Nr. | Frage | Vorschlag (nicht belegt) | Status |
 |-----|-------|--------------------------|--------|
 | A1 | Welche Zeichen gehören zu „Akzente“ (Betonungszeichen, Spiritus-Zeichen, Titlo und ähnliche Kombinationszeichen)? | Nach den Quellen entscheiden; erst eine belegte Tabelle in diese Datei, dann abstimmen | im Umfang beantwortet (E3, E6, E7), Zeichenliste Annahme |
-| A2 | Eingabe: Wie werden die Akzente getippt? | Eine Kombinationszeichen-Eingabe hinter dem Vokal; die Tasten dürfen keine vorhandenen Einträge der Tabelle von `cu` ersetzen. Belegt sind laut Tabelle unter anderem `'` (ergibt `ь`) und `"` (ergibt `ъ`); die übrigen Tasten sind nicht vollständig geprüft. Mit E7 sind es rund 50 Zeichen, die erreichbar sein müssen | Prinzip (E8), Schemata (E9), Einzelsymbole (E10), Präfix (E11), Buchstaben (E12), Sprachen der Namen (E13) und Namen der Gruppe 4 (E14) beantwortet; Namenstabelle für die Gruppen 2 und 3 offen |
+| A2 | Eingabe: Wie werden die Akzente getippt? | Eine Kombinationszeichen-Eingabe hinter dem Vokal; die Tasten dürfen keine vorhandenen Einträge der Tabelle von `cu` ersetzen. Belegt sind laut Tabelle unter anderem `'` (ergibt `ь`) und `"` (ergibt `ъ`); die übrigen Tasten sind nicht vollständig geprüft. Mit E7 sind es rund 50 Zeichen, die erreichbar sein müssen | Prinzip (E8), Schemata (E9), Einzelsymbole (E10), Präfix (E11), Buchstaben (E12), Sprachen der Namen (E13), Namen der Gruppe 4 (E14) und der Gruppe 3 (E15) beantwortet; Frage 9 (`^` auf der deutschen Tastatur) unbeantwortet; Namenstabelle für Gruppe 2 offen |
 | A3 | Setzung: automatisch oder nur auf ausdrücklichen Wunsch? | Annahme: nur auf ausdrücklichen Wunsch, weil die Betonung aus dem Wort nicht ableitbar ist | offen |
 | A4 | Schalter oder immer möglich? | Annahme: immer möglich, kein Schalter; Klarheit nach A1 und A2 | offen |
 | A5 | Reihenfolge und Normalisierung der Kombinationszeichen | Nach den Quellen und nach dem Verhalten der Schriftart entscheiden | offen |
