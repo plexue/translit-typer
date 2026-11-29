@@ -2695,6 +2695,391 @@ const hungExtra = (() => {
   }
   return { prepare, number };
 })();
+/* ---------- Xiao'erjing: Pinyin in arabischer Schrift (Moschee-System, Linxia) ---------- */
+/* Quelle: Wikipedia (Xiao'erjing, Pinyin-Silbentabelle nach Sobieroj 2019). Tabelle und Regeln: docs/entscheidungen-1.8.0/xiaoerjing.md */
+const XEJ_TABLE = `a اَ · ai اَیْ · an اً · ang اَنْ · ao اَوْ · e عَ · er عَر · o عِو · ou عِوْ
+ba بَا · bai بَیْ · ban بًا · bang بَانْ · bao بَوْ · bei بُوِ · ben بٌ · beng بٍْ · bi بِ · bian بِیًا · biao بِیَوْ · bie بِیَ · bin بٍ · bing بِیٍٔ · bo بُوَ · bu بُ
+ca ڞَا · cai ڞَیْ · can ڞًا · cang ڞَانْ · cao ڞَوْ · ce ڞَ · cen ڞٍ · ceng ڞٍْ · ci ڞِ · cong ڞْو · cou ڞِوْ · cu ڞُ · cuan ڞُوًا · cui ڞُوِ · cun ڞٌ · cuo ڞُوَ
+cha چَا · chai چَیْ · chan چًا · chang چَانْ · chao چَوْ · che چَ · chen چٍ · cheng چٍْ · chi چِ · chong چْو · chou چِوْ · chu چُ · chuai چُوَیْ · chuan چُوًا · chuang چُوَانْ · chui چُوِ · chun چٌ · chuo چُوَ
+da دَا · dai دَیْ · dan دًا · dang دَانْ · dao دَوْ · de دْ · dei دِْ · deng دٍْ · di دِ · dia دِیَا · dian دِیًا · diao دِیَوْ · die دِیَ · ding دٍ · diu دِیُوْ · dong دْو · dou دِوْ · du دُو · duan دُوًا · dui دُوِ · dun دٌ · duo دُوَ
+fa فَا · fan فًا · fang فَانْ · fei فِ · fen فٌ · feng فٍْ · fo فُوَ · fou فِوْ · fu فُ
+ga قَا · gai قَیْ · gan قًا · gang قَانْ · gao قَوْ · ge قْ · gei قِ · gen قٍ · geng قٍْ · gong قْو · gou قِوْ · gu قُ · gua قُوَا · guai قُوَیْ · guan قُوًا · guang قُوَانْ · gui قُوِ · gun قٌ · guo قُوَ
+ha خَا · hai خَیْ · han خًا · hang خَانْ · hao خَوْ · he حَ · hei حِ · hen حٍ · heng حٍْ · hong خْو · hou خِوْ · hu خُ · hua خُوَا · huai خُوَیْ · huan خُوًا · huang خُوَانْ · hui خُوِ · hun خٌ · huo خُوَ
+ji ݣِ · jia ݣِیَا · jian ݣِیًا · jiang ݣِیَانْ · jiao ݣِیَوْ · jie ݣِیَ · jin ݣٍ · jing ݣٍْ · jiong ݣِیٌ · jiu ݣِیُوْ · ju ݣِیُوِ · juan ݣِیُوًا · jue ݣِیُوَ · jun ݣٌ
+ka کَا · kai کَیْ · kan کًا · kang کَانْ · kao کَوْ · ke کْ · ken کٍ · keng کٍْ · kong کْو · kou کِوْ · ku کُ · kua کُوَا · kuai کُوَیْ · kuan کُوًا · kuang کُوَانْ · kui کُوِ · kun کٌ · kuo کُوَ
+la لَا · lai لَیْ · lan لًا · lang لَانْ · lao لَوْ · le لَ · lei لُوِ · leng لٍْ · li لِ · lia لِیَا · lian لِیًا · liang لِیَانْ · liao لِیَوْ · lie لِیَ · lin لٍ · ling لِیٍٔ · liu لِیُوْ · long لْو · lou لِوْ · lu لُ · lü لِیُوِ · luan لُوًا · lüe لِیُوَ · lun لٌ · luo لُوَ
+ma مَا · mai مَیْ · man مًا · mang مَانْ · mao مَوْ · me مَ · mei مُوِ · men مٌ · meng مٍْ · mi مِ · mian مِیًا · miao مِیَوْ · mie مِیَ · min مٍ · ming مِیٍٔ · miu مِیُوْ · mo مُوَ · mou مِوْ · mu مُ
+na نَا · nai نَیْ · nan نًا · nang نَانْ · nao نَوْ · ne نَ · nei نُوِ · nen نٌ · neng نٍْ · ni نِ · nian نِیًا · niang نِیَانْ · niao نِیَوْ · nie نِیَ · nin نٍ · ning نِیٍٔ · niu نِیُوْ · nong نْو · nu نُ · nü نِیُوِ · nuan نُوًا · nüe نِیُوَ · nuo نُوَ
+pa پَا · pai پَیْ · pan پًا · pang پَانْ · pao پَوْ · pei پُوِ · pen پٌ · peng پٍْ · pi پِ · pian پِیًا · piao پِیَوْ · pie پِیَ · pin پٍ · ping پِیٍٔ · po پُوَ · pou پِوْ · pu پُ
+qi کِ (ٿِ) · qia کِیَا (ٿِیَا) · qian کِیًا (ٿِیًا) · qiang کِیَانْ (ٿِیَانْ) · qiao کِیَوْ (ٿِیَوْ) · qie کِیَ (ٿِیَ) · qin کٍ (ٿٍ) · qing کٍْ (ٿٍْ) · qiong کِیٌ (ٿِیٌ) · qiu کِیُوْ (ٿِیُوْ) · qu کِیُوِ (ٿِیُوِ) · quan کِیُوًا (ٿِیُوًا) · que کِیُوَ (ٿِیُوَ) · qun کٌ (ٿٌ)
+ran ژًا · rang ژَانْ · rao ژَوْ · re ژَ · ren ژٍ · reng رٍ · ri ژِ · rong ژٌ · rou ژِوْ · ru ژُو · ruan ژُوًا · rui ژُوِ · run رٌ · ruo رُوَ
+sa سَا · sai سَیْ · san سًا · sang سَانْ · sao سَوْ · se سَ · sen سٍ · seng سٍْ · si سِْ · song سٌ · sou سِوْ · su سُ · suan صُوًا · sui صُوِ · sun صٌ · suo صُوَ
+sha شَا · shai شَیْ · shan شًا · shang شَانْ · shao شَوْ · she شَ · shei شُوِ · shen شٍ · sheng شٍْ · shi شِ · shou شِوْ · shu شُ · shua شُوَا · shuai شُوَیْ · shuan شُوًا · shuang شُوَانْ · shui شُوِ · shun شٌ · shuo شُوَ
+ta تَا · tai تَیْ · tan تًا · tang تَانْ · tao تَوْ · te تْ · teng تٍْ · ti تِ · tian تِیًا · tiao تِیَوْ · tie تِیَ · ting تٍ · tong طْو · tou تِوْ · tu تُ · tuan طُوًا · tui طُوِ · tun طٌ · tuo طُوَ
+wa وَا · wai وَیْ · wan وًا · wang وَانْ · wei وِ · wen وٌ · weng وٍْ · wo وَ · wu وُ
+xi ثِ · xia ثِیَا · xian ثِیًا · xiang ثِیَانْ · xiao ثِیَوْ · xie ثِیَ · xin ثٍ · xing ثٍْ · xiong ثِیٌ · xiu ثِیُوْ · xu ثِیُوِ · xuan ثِیُوًا · xue ثِیُوَ · xun ثٌ
+ya یَا · yan یًا · yang یَانْ · yao یَوْ · ye یَ · yi ءِ · yin ءٍ · ying یٍ · yong یٌ · you یُوْ · yu یُوِ · yuan یُوًا · yue یُوَ · yun ءٌ
+za زَا · zai زَیْ · zan زًا · zang زَانْ · zao زَوْ · ze زَ · zei زِْ · zen زٍ · zeng زٍْ · zi زِ · zong ظْو · zou زِوْ · zu زُو · zuan زُوًا · zui ظُوِ · zun ظٌ · zuo ظُوَ
+zha جَا · zhai جَیْ · zhan جًا · zhang جَانْ · zhao جَوْ · zhe جَ · zhei جُوِ · zhen جٍ · zheng جٍْ · zhi جِ · zhong جْو · zhou جِوْ · zhu جُ · zhua جُوَا · zhuai جُوَیْ · zhuan جُوًا · zhuang جُوَانْ · zhui جُوِ · zhun جٌ · zhuo جُوَ`;
+const XEJ = new Map(), XEJ_LINXIA = new Map();
+for (const row of XEJ_TABLE.trim().split("\n")) for (const e of row.split(" \u00B7 ")) {
+  const m = /^(\S+) (\S+)(?: \((\S+)\))?$/.exec(e.trim());
+  if (!m) continue;
+  XEJ.set(m[1], m[2]);
+  XEJ_LINXIA.set(m[1], m[3] || (m[1][0] === "j" ? "\u062F" + m[2].slice(1) : m[2]));
+}
+const XEJ_MAP = {};
+for (const [k, v] of XEJ) XEJ_MAP[k] = v;
+
+function xejSegment(s, tbl) {
+  const fail = new Set();
+  const go = (i) => {
+    if (i === s.length) return [];
+    if (fail.has(i)) return null;
+    for (let n = Math.min(6, s.length - i); n > 0; n--) {
+      const k = s.substr(i, n);
+      if (!tbl.has(k)) continue;
+      const rest = go(i + n);
+      if (rest) return [k, ...rest];
+    }
+    fail.add(i);
+    return null;
+  };
+  return go(0);
+}
+
+function xejWord(w, tbl) {
+  const out = [];
+  for (const part of w.split(/['\-]+/)) {
+    if (!part) continue;
+    const low = part.normalize("NFD").replace(/[\u0300\u0301\u0304\u030C]/g, "").normalize("NFC")
+      .replace(/[1-5]/g, "").toLowerCase().replace(/v/g, "\u00FC");
+    const syl = xejSegment(low, tbl);
+    out.push(syl ? syl.map((k) => tbl.get(k)).join("\u200C") : part);
+  }
+  return out.join("\u200C");
+}
+
+function convertXej(text, opts) {
+  const tbl = opts && opts.variant === "linxia" ? XEJ_LINXIA : XEJ;
+  return String(text).replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/\[([^\]]*)\]|@(\S+)|([\p{L}\p{M}][\p{L}\p{M}'\-1-5]*)/gu, (m, br, at, word) => {
+      if (br !== undefined) return convert(br, "ar");
+      if (at !== undefined) { const t = /^(.*?)([.,;:!?)]*)$/.exec(at); return convert(t[1], "ar") + t[2]; }
+      return xejWord(word, tbl);
+    });
+}
+
+SCHEMES.xej = {
+  group: "Ostasien", label: "Xiao'erjing (Pinyin)", type: "xej", rtl: true, noCase: true,
+  variantTitle: "Schreibung von q und j",
+  variants: [{ key: "moschee", label: "Moschee-System (Standard)" }, { key: "linxia", label: "Linxia" }],
+  map: XEJ_MAP
+};
+REGIONS.find((r) => r.name === "Ostasien").ids.push("xej");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("xej");
+SCRIPT_OF.xej = "Arabische Schrift";
+/* ---------- Uigurisch in arabischer Schrift (Eingabe in ULY) ---------- */
+/* Quellen: r12a (Uighur orthography notes), Wikipedia (Uyghur Latin alphabet). Regeln: TODO-1.8.0.md */
+const UG_CONS = { b: "\u0628", p: "\u067E", t: "\u062A", j: "\u062C", ch: "\u0686", x: "\u062E", d: "\u062F", r: "\u0631", z: "\u0632", zh: "\u0698", s: "\u0633", sh: "\u0634", gh: "\u063A", f: "\u0641", q: "\u0642", k: "\u0643", g: "\u06AF", ng: "\u06AD", l: "\u0644", m: "\u0645", n: "\u0646", h: "\u06BE", w: "\u06CB", y: "\u064A" };
+const UG_VOW = { a: "\u0627", e: "\u06D5", "\u00E9": "\u06D0", "\u00EB": "\u06D0", ee: "\u06D0", i: "\u0649", o: "\u0648", "\u00F6": "\u06C6", oe: "\u06C6", u: "\u06C7", "\u00FC": "\u06C8", ue: "\u06C8" };
+const UG_KEYS = Object.keys(Object.assign({}, UG_CONS, UG_VOW)).sort((a, b) => b.length - a.length);
+const UG_HAMZA = "\u0626";
+
+function ugWord(w) {
+  let out = "", i = 0, started = false, prevVowel = false, plain = false;
+  while (i < w.length) {
+    const c = w[i];
+    if (c === "\\") { plain = true; i++; continue; }
+    if (c === "'") { i++; continue; }
+    const hit = UG_KEYS.find((k) => w.substr(i, k.length).toLowerCase() === k);
+    if (!hit) { out += c; started = true; prevVowel = false; plain = false; i++; continue; }
+    if (UG_VOW[hit]) {
+      out += ((!started || prevVowel) && !plain ? UG_HAMZA : "") + UG_VOW[hit];
+      prevVowel = true;
+    } else {
+      out += UG_CONS[hit];
+      prevVowel = false;
+    }
+    started = true; plain = false; i += hit.length;
+  }
+  return out;
+}
+
+function convertUyghur(text) {
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}'\\]+/gu, ugWord);
+}
+
+SCHEMES.ugar = {
+  group: "Zentralasien", label: "Uigurisch (arabisch)", type: "ugar", rtl: true, noCase: true,
+  map: Object.assign({}, UG_CONS, UG_VOW)
+};
+REGIONS.find((r) => r.name === "Zentralasien").ids.push("ugar");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ugar");
+SCRIPT_OF.ugar = "Arabische Schrift";
+/* ---------- Kasachisch (China) in arabischer Schrift (ASCII-Eingabe mit Digraphen) ---------- */
+/* Quellen: Library of Congress (Kazakh in Arabic Script, 2012), Wikipedia (Kazakh alphabets). Regeln: TODO-1.8.0.md */
+const KZ_LET = {
+  a: "\u0627", ae: "\u0627", b: "\u0628", v: "\u06C6", g: "\u06AF", gh: "\u0639", d: "\u062F", e: "\u06D5", zh: "\u062C", z: "\u0632",
+  iy: "\u064A", k: "\u0643", q: "\u0642", l: "\u0644", m: "\u0645", n: "\u0646", ng: "\u06AD", p: "\u067E",
+  r: "\u0631", s: "\u0633", t: "\u062A", w: "\u06CB", u: "\u06C7", ue: "\u06C7", f: "\u0641", x: "\u062E", h: "\u06BE", H: "\u062D",
+  ch: "\u0686", sh: "\u0634", y: "\u0649", i: "\u0649", iyw: "\u064A\u06CB", iya: "\u064A\u0627", o: "\u0648", oe: "\u0648"
+};
+const KZ_ACCENT = { "\u00E4": "ae", "\u00F6": "oe", "\u00FC": "ue", "\u011F": "gh", "\u00F1": "ng", "\u015F": "sh", "\u00E7": "ch" };
+const KZ_KEYS = Object.keys(Object.assign({}, KZ_LET, KZ_ACCENT)).sort((a, b) => b.length - a.length);
+const KZ_FRONT = new Set(["ae", "oe", "ue", "i"]), KZ_BACKV = new Set(["a", "o", "u", "y"]);
+const KZ_BACKC = new Set(["q", "gh"]), KZ_SOFT = new Set(["e", "k", "g"]);
+const KZ_MARK = "\u0674";
+
+function kzMatch(w, i) {
+  for (const k of KZ_KEYS) {
+    const s = w.substr(i, k.length);
+    if (s.length !== k.length) continue;
+    if (k === "H") { if (s === "H") return k; continue; }
+    if (k === "h") { if (s === "h") return k; continue; }
+    if (s.toLowerCase() === k) return k;
+  }
+  return null;
+}
+
+function kzWord(w) {
+  const toks = [];
+  let force = false, suppress = false, i = 0;
+  while (i < w.length) {
+    const c = w[i];
+    if (c === "~") { force = true; i++; continue; }
+    if (c === "\\") { if (!toks.length) suppress = true; i++; continue; }
+    if (c === "'") { i++; continue; }
+    const hit = kzMatch(w, i);
+    if (!hit) { toks.push({ lit: c }); i++; continue; }
+    toks.push({ k: KZ_ACCENT[hit] || hit });
+    i += hit.length;
+  }
+  const keys = toks.filter((t) => t.k).map((t) => t.k);
+  const auto = keys.some((k) => KZ_FRONT.has(k)) && !keys.some((k) => KZ_BACKV.has(k) || KZ_BACKC.has(k) || KZ_SOFT.has(k));
+  const mark = force || (auto && !suppress);
+  return (mark ? KZ_MARK : "") + toks.map((t) => (t.lit !== undefined ? t.lit : KZ_LET[t.k])).join("");
+}
+
+function convertKazakhChina(text) {
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}'\\~]+/gu, kzWord);
+}
+
+SCHEMES.kkar = {
+  group: "Zentralasien", label: "Kasachisch, China (arabisch)", type: "kkar", rtl: true, noCase: true,
+  map: Object.assign({}, KZ_LET, Object.fromEntries(Object.entries(KZ_ACCENT).map(([k, v]) => [k, KZ_LET[v]])))
+};
+REGIONS.find((r) => r.name === "Zentralasien").ids.push("kkar");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("kkar");
+SCRIPT_OF.kkar = "Arabische Schrift";
+/* ---------- Berber (Tashelhit) in arabischer Schrift ---------- */
+/* Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Regeln: TODO-1.8.0.md */
+const BW_CONS = {
+  b: "\u0628", t: "\u062A", j: "\u062C", x: "\u062E", d: "\u062F", r: "\u0631", z: "\u0632", s: "\u0633", sh: "\u0634",
+  gh: "\u063A", f: "\u0641", q: "\u0642", k: "\u0643", g: "\u0763", l: "\u0644", m: "\u0645", n: "\u0646", h: "\u0647",
+  w: "\u0648", y: "\u064A", c: "\u0634", "\u0161": "\u0634", "\u017E": "\u0698", "\u1E5B": "\u0631",
+  "\u0263": "\u063A", "\u03B3": "\u063A", "\u025B": "\u0639", "\u03B5": "\u0639", "`": "\u0639",
+  "\u1E63": "\u0635", "\u1E6D": "\u0637", "\u1E0D": "\u0636", "\u1E25": "\u062D", "\u1E93": "\u069E"
+};
+const BW_UP = { S: "\u0635", T: "\u0637", D: "\u0636", H: "\u062D", Z: "\u069E", "Z~": "\u0638" };
+const BW_VOW = { a: ["\u0627", "", "\u0627"], aa: ["\u0627", "\u0627", "\u0627"], i: ["\u0627\u064A", "\u064A", "\u064A"], u: ["\u0627\u0648", "\u0648", "\u0648"] };
+const BW_EXACT = new Set(["s", "t", "d", "h", "z"]);
+const BW_KEYS = [...Object.keys(BW_UP), ...Object.keys(BW_CONS), ...Object.keys(BW_VOW)].sort((a, b) => b.length - a.length);
+
+function bwMatch(w, i) {
+  for (const k of BW_KEYS) {
+    const s = w.substr(i, k.length);
+    if (s.length !== k.length) continue;
+    if (k in BW_UP || BW_EXACT.has(k)) { if (s === k) return k; continue; }
+    if (s.toLowerCase() === k) return k;
+  }
+  return null;
+}
+
+function bwWord(w) {
+  const toks = [];
+  let i = 0;
+  while (i < w.length) {
+    const c = w[i];
+    if (c === "\\" || c === "'") { i++; continue; }
+    const k = bwMatch(w, i);
+    if (!k) { toks.push({ lit: c }); i++; continue; }
+    toks.push({ k });
+    i += k.length;
+  }
+  return toks.map((t, n) => {
+    if (t.lit !== undefined) return t.lit;
+    const v = BW_VOW[t.k];
+    if (v) return n === 0 ? v[0] : n === toks.length - 1 ? v[2] : v[1];
+    return BW_UP[t.k] || BW_CONS[t.k];
+  }).join("");
+}
+
+function convertBerber(text) {
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}`'\\~]+/gu, bwWord);
+}
+
+SCHEMES.shi = {
+  group: "Afrika", label: "Berber, Tashelhit (arabisch)", type: "shi", rtl: true, noCase: true,
+  map: Object.assign({}, BW_CONS, BW_UP, Object.fromEntries(Object.entries(BW_VOW).map(([k, f]) => [k, [...new Set([f[0], f[1] || "\u2205", f[2]])].join(" \u00B7 ")])))
+};
+REGIONS.find((r) => r.name === "Afrika").ids.push("shi");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("shi");
+SCRIPT_OF.shi = "Arabische Schrift";
+/* ---------- Kaschmiri in arabischer Schrift (Eingabe nach den Entscheidungen 1.8.0) ---------- */
+/* Quellen: Library of Congress (Kashmiri romanization table), r12a (Kashmiri Arabic orthography notes), Wikipedia. Tabelle: docs/entscheidungen-1.8.0/kaschmiri.md */
+const KS_CONS = {
+  p: "\u067E", b: "\u0628", t: "\u062A", d: "\u062F", k: "\u06A9", g: "\u06AF", j: "\u062C", s: "\u0633", z: "\u0632", sh: "\u0634",
+  h: "\u0647", m: "\u0645", n: "\u0646", w: "\u0648", r: "\u0631", l: "\u0644",
+  tt: "\u0679", dd: "\u0688", rr: "\u0691", ts: "\u0698", ch: "\u0686",
+  ph: "\u067E\u06BE", th: "\u062A\u06BE", tth: "\u0679\u06BE", kh: "\u06A9\u06BE", tsh: "\u0698\u06BE", chh: "\u0686\u06BE",
+  q: "\u0642", x: "\u062E", f: "\u0641", gh: "\u063A", "`": "\u0639",
+  S: "\u0635", T: "\u0637", D: "\u0636", Z: "\u0638", H: "\u062D", "s~": "\u062B", "z~": "\u0630"
+};
+const KS_VOW = {
+  a: ["\u0627\u064E", "\u064E", "\u064E"], aa: ["\u0622", "\u0627", "\u0627"],
+  i: ["\u0627\u0650", "\u0650", "\u0650"], ii: ["\u0627\u06CC\u0656", "\u06CC\u0656", "\u06CC"],
+  y: ["\u0625", "\u0655", "\u0655"], yy: ["\u0627\u065F", "\u065F", "\u065F"],
+  u: ["\u0627\u064F", "\u064F", "\u064F"], uu: ["\u0627\u0648\u0657", "\u0648\u0657", "\u0648\u0657"],
+  e: ["\u0627\u06CC\u065A", "\u06CC\u065A", "\u06D2\u065A"], ee: ["\u0627\u06CC", "\u06CC", "\u06D2"],
+  o: ["\u0627\u0648\u065A", "\u0648\u065A", "\u0648\u065A"], oo: ["\u0627\u0648", "\u0648", "\u0648"],
+  ae: ["\u0623", "\u0654", "\u0654"], aae: ["\u0672", "\u0672", "\u0672"],
+  oe: ["\u0627\u06C4", "\u06C4", "\u06C4"], ooe: ["\u0627\u06C4\u0627", "\u06C4\u0627", "\u06C4\u0627"]
+};
+const KS_PAL = "\u0620", KS_SEMI = "\u06CC", KS_NASAL_MID = "\u0646\u0652", KS_NASAL_END = "\u06BA";
+const KS_CAPS = new Set(["S", "T", "D", "Z", "H"]), KS_LOW = new Set(["s", "t", "d", "z", "h"]);
+const KS_KEYS = [...Object.keys(KS_CONS), ...Object.keys(KS_VOW)].sort((a, b) => b.length - a.length);
+
+function ksMatch(w, i) {
+  for (const k of KS_KEYS) {
+    const s = w.substr(i, k.length);
+    if (s.length !== k.length) continue;
+    if (KS_CAPS.has(k) || KS_LOW.has(k) || k === "s~" || k === "z~") { if (s === k) return k; continue; }
+    if (s.toLowerCase() === k) return k;
+  }
+  return null;
+}
+
+function ksWord(w) {
+  const toks = [];
+  let i = 0;
+  const prev = () => toks[toks.length - 1];
+  while (i < w.length) {
+    const c = w[i];
+    if (c === "\\") { toks.push({ sep: true }); i++; continue; }
+    if (c === "'") {
+      const p = prev();
+      if (p && p.k && !KS_VOW[p.k]) toks.push({ pal: true });
+      i++; continue;
+    }
+    if (c === "~") {
+      const p = prev();
+      if (p && p.k && KS_VOW[p.k]) toks.push({ nasal: true }); else toks.push({ lit: c });
+      i++; continue;
+    }
+    const k = ksMatch(w, i);
+    if (!k) { toks.push({ lit: c }); i++; continue; }
+    toks.push({ k });
+    i += k.length;
+  }
+  toks.forEach((t, n) => {
+    const nx = toks[n + 1];
+    if (t.k === "y" && nx && nx.k && KS_VOW[nx.k]) t.semi = true;
+  });
+  const real = toks.filter((t) => !t.sep);
+  return real.map((t, n) => {
+    if (t.lit !== undefined) return t.lit;
+    if (t.pal) return KS_PAL;
+    if (t.nasal) return n === real.length - 1 ? KS_NASAL_END : KS_NASAL_MID;
+    if (t.semi) return KS_SEMI;
+    const v = KS_VOW[t.k];
+    if (v) return n === 0 ? v[0] : n === real.length - 1 ? v[2] : v[1];
+    return KS_CONS[t.k];
+  }).join("");
+}
+
+function convertKashmiri(text) {
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}`'\\~]+/gu, ksWord);
+}
+
+const KS_SHOW = (f) => (/^[\u064B-\u065F\u0670]+$/.test(f) ? "\u25CC" + f : f);
+SCHEMES.ks = {
+  group: "S\u00FCdasien", label: "Kaschmiri (arabisch)", type: "ks", rtl: true, noCase: true,
+  map: Object.assign({}, KS_CONS, {
+    "'": KS_PAL, "~": KS_NASAL_MID + " \u00B7 " + KS_NASAL_END
+  }, Object.fromEntries(Object.entries(KS_VOW).map(([k, f]) => [k, [...new Set(f.map(KS_SHOW))].join(" \u00B7 ")])))
+};
+REGIONS.find((r) => r.name === "S\u00FCdasien").ids.push("ks");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ks");
+SCRIPT_OF.ks = "Arabische Schrift";
+/* ---------- Swahili Ajami (arabische Schrift, Variante B) ---------- */
+/* Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 1997). Regeln: docs/entscheidungen-1.8.0/swahili.md */
+const SW_CONS = {
+  b: "\u0628", p: "\u067E", t: "\u062A", "t~": "\u0679", T: "\u0637", th: "\u062B", j: "\u062C", ch: "\u0686", kh: "\u062E",
+  d: "\u062F", "d~": "\u0688", D: "\u0636", dh: "\u0630", r: "\u0631", z: "\u0632", Z: "\u0638", zh: "\u0698", "`": "\u0639",
+  s: "\u0633", S: "\u0635", sh: "\u0634", gh: "\u063A", f: "\u0641", v: "\u06A4", k: "\u0643", g: "\u06A0", q: "\u0642",
+  l: "\u0644", m: "\u0645", n: "\u0646", "ng'": "\u0646\u075D", ny: "\u0646\u0652\u064A", w: "\u0648", h: "\u0647", H: "\u062D", y: "\u064A",
+  "p'": "\u067E\u0652\u06BE", "t'": "\u062A\u0652\u06BE", "t~'": "\u0679\u06BE", "k'": "\u0643\u06BE", "ch'": "\u0686\u06BE",
+  mb: "\u0646\u0652\u0628", nd: "\u0646\u0652\u062F", "nd~": "\u0646\u0652\u0688", ng: "\u0646\u0652\u06A0", nj: "\u0646\u0652\u062C", "m\\b": "\u0645\u0652\u0628"
+};
+const SW_VOW = { a: "\u064E", e: "\u0656", i: "\u0650", o: "\u0657", u: "\u064F" };
+const SW_INIT = { a: "\u0623", e: "\u0625", i: "\u0625", o: "\u0623", u: "\u0623" };
+const SW_CARRIER = { a: "\u0623", e: "\u0626", i: "\u0626", o: "\u0624", u: "\u0624" };
+const SW_CAPS = new Set(["T", "D", "S", "Z", "H"]), SW_LOW = new Set(["t", "d", "s", "z", "h"]);
+const SW_KEYS = [...Object.keys(SW_CONS), ...Object.keys(SW_VOW)].sort((a, b) => b.length - a.length);
+
+function swMatch(w, i) {
+  for (const k of SW_KEYS) {
+    const s = w.substr(i, k.length);
+    if (s.length !== k.length) continue;
+    if (SW_CAPS.has(k) || SW_LOW.has(k)) { if (s === k) return k; continue; }
+    if (s.toLowerCase() === k) return k;
+  }
+  return null;
+}
+
+function swWord(w, marks) {
+  const toks = [];
+  let i = 0;
+  while (i < w.length) {
+    const k = swMatch(w, i);
+    if (k) { toks.push({ k }); i += k.length; continue; }
+    const c = w[i];
+    if (c !== "\\" && c !== "'") toks.push({ lit: c });
+    i++;
+  }
+  let out = "", prev = null;
+  toks.forEach((t, n) => {
+    if (t.lit !== undefined) { out += t.lit; prev = null; return; }
+    const v = SW_VOW[t.k];
+    if (!v) { out += SW_CONS[t.k]; prev = null; return; }
+    const m = marks ? v : "";
+    if (n === 0) out += SW_INIT[t.k] + m;
+    else if (prev) out += SW_CARRIER[t.k === "a" ? prev : t.k] + m;
+    else out += m;
+    prev = t.k;
+  });
+  return out;
+}
+
+function convertSwahili(text, opts) {
+  const marks = !!(opts && opts.vowels);
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}`'\\~]+/gu, (w) => swWord(w, marks));
+}
+
+const SW_SHOW = (k) => SW_INIT[k] + SW_VOW[k] + " \u00B7 \u25CC" + SW_VOW[k];
+SCHEMES.sw = {
+  group: "Afrika", label: "Swahili Ajami (arabisch)", type: "sw", rtl: true, noCase: true, vocalize: true, vowelsDefault: true,
+  map: Object.assign({}, SW_CONS, Object.fromEntries(Object.keys(SW_VOW).map((k) => [k, SW_SHOW(k)])))
+};
+REGIONS.find((r) => r.name === "Afrika").ids.push("sw");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("sw");
+SCRIPT_OF.sw = "Arabische Schrift";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -3597,6 +3982,24 @@ Object.assign(EXAMPLES, {
 Object.assign(EXAMPLES, {
   "arn": ["mar\u1E25ab\u0101 bikum", "al-\u02BFarabiyyah lughah jam\u012Blah", "kayfa 7aaluka y\u0101 \u1E63ad\u012Bq\u012B"]
 });
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 2: arabische Schriften) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/beispiele.md */
+Object.assign(EXAMPLES, {
+  xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
+  ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"],
+  kkar: ["qazaq tili", "Ile, Altay, Tarbaghatay, Qaramay, Kuytun", "a ae b v g gh d e zh z iy k q l m n ng o oe p r s t w u ue f x h H ch sh y i iyw iya"],
+  shi: ["tashlHit", "agadir, tiznit, tarudant, tafrawt, warzazat", "a i u b t j H x d r z Z s sh S D T gh ` f q k g l m n h w y"],
+  ks: ["kaaeshur", "srinagar, anantnag, baramula, sopor, pahalgam, gulmarg", "a aa i ii y yy u uu e ee o oo ae aae oe ooe, p b t d tt dd k g ph th tth kh ts tsh ch chh j s z sh h m n w r rr l q x f gh S T D Z H"],
+  sw: ["kiswahili", "mombasa, zanzibar, lamu, kilwa, tanga, pemba", "a e i o u b p t th j ch kh d dh r z s sh gh f v k g l m n ng' ny w h y"]
+});
+Object.assign(NOTES, {
+  xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft.",
+  ugar: "Eingabe in der uigurischen Lateinschrift (ULY): ch gh ng sh zh und q x j y h w; die Vokale a e é i o ö u ü schreibst du immer aus. ASCII-Ersatz: ee für é, oe für ö, ue für ü. Das Hamza ئ steht automatisch am Wortanfang und nach einem Vokal; \\ davor unterdrückt es. ' oder \\ trennt Buchstaben (n'g statt ڭ), ' wird sonst weggelassen. Nicht von Muttersprachlern geprüft.",
+  kkar: "ASCII-Eingabe mit Digraphen (gh ng zh ch sh), H = ح, x = خ, h = ھ; zusätzlich werden ä ö ü ğ ñ ş ç akzeptiert. Die Wortmarke ٴ für weiche Wörter setzt das Programm selbst, wenn nur vordere Vokale (ae oe ue i) vorkommen und weder a o u y noch q gh noch e k g; \\ am Wortanfang unterdrückt sie, ~ erzwingt sie. \\ trennt auch Digraphe (n\\g), ' wird weggelassen. Х schreiben die Quellen teils mit ح, teils mit خ. ц (ts), ё (iyo) und э (e) sind abgeleitet, nicht belegt. Nicht von Muttersprachlern geprüft.",
+  shi: "Backtick ` ergibt ع, \\ trennt. g ergibt ݣ, Z und ẓ ergeben ڞ, Z~ das gewöhnliche ظ. Die Großbuchstaben S T D H sind emphatisch (ص ط ض ح), auch am Wortanfang: Namen klein schreiben; ebenso ṣ ṭ ḍ ḥ. Angenommen werden ɣ γ (غ), ɛ ε (ع), c š (ش), ž (ژ), ṛ (ر). a steht nur am Wortanfang und -ende (ا), i und u sind Buchstaben (ي و), am Anfang mit ا; aa ergibt immer ا. ' wird weggelassen. Nicht von Muttersprachlern geprüft.",
+  ks: "Vokalzeichen stehen immer (Teil der Rechtschreibung): a aa i ii u uu e ee o oo, y yy für ɨ, ae aae oe ooe. y vor einem Vokal ist der Halbvokal ی; \\ trennt (y\\a). tt dd rr ergeben ٹ ڈ ڑ, ts ژ, ch چ; aspiriert ph th tth kh tsh chh. Lehnlaute: q x f gh, ` für ع, S T D Z H, s~ ث, z~ ذ. ' nach einem Konsonanten ergibt ؠ, ~ nach einem Vokal die Nasalierung. Nicht umgesetzt: Jazm über -r/-j, feine Zeichenreihenfolge. Nicht von Muttersprachlern geprüft.",
+  sw: "Die Vokalzeichen (Schalter, Standard an) sind a e i o u als ◌َ ◌ٖ ◌ِ ◌ٗ ◌ُ; Betonungsträger gibt es nicht. Hamza am Wortanfang und nach Vokalen setzt das Programm selbst. t~ d~ ergeben ٹ ڈ, T D S Z H ط ض ص ظ ح, Backtick ع. ' macht aspiriert (p' t' k' ch'). mb nd ng nj sind Vorgenasale, m\\b ein silbisches m, ng' ergibt نݝ. \\ trennt (t\\h). Keine einheitliche Norm. Nicht von Muttersprachlern geprüft."
+});
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
 const ruYe = (atStart, afterVowel, prev) =>
@@ -3895,6 +4298,13 @@ function convOptions(id, vowels, variantKey) {
   if (v && v !== sc.variants[0].key) opts.variant = v;
   return opts;
 }
+/* ---------- Konverter der Version 1.8.0 anmelden ---------- */
+CONVERTERS.xej = (t, id, sc, opts) => convertXej(t, opts);
+CONVERTERS.ugar = (t, id, sc) => convertUyghur(t);
+CONVERTERS.kkar = (t, id, sc) => convertKazakhChina(t);
+CONVERTERS.shi = (t, id, sc) => convertBerber(t);
+CONVERTERS.ks = (t, id, sc) => convertKashmiri(t);
+CONVERTERS.sw = (t, id, sc, opts) => convertSwahili(t, opts);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
