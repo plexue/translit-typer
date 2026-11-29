@@ -3218,6 +3218,101 @@ SCHEMES.lep = { group: "Südasien", label: "Lepcha (Róng)", type: "lepcha", rtl
 REGIONS.find((r) => r.name === "Südasien").ids.push("lep");
 SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("lep");
 SCRIPT_OF.lep = "Indische Schriften (Brahmi)";
+/* ---------- Todhri: Eingabe nach dem modernen albanischen Alphabet, 52 Buchstaben (U+105C0 bis U+105F3) ---------- */
+/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/todhri.md. Ausgabe ausserhalb der Basisebene (codePoint). */
+const TODHRI_CP = {
+  a: 0x105C0, "as~": 0x105C1, b: 0x105C2, mb: 0x105C3, c: 0x105C4, "c~": 0x105C5, "\u00e7": 0x105C5, d: 0x105C6, nd: 0x105C7,
+  dh: 0x105C8, e: 0x105C9, "e~": 0x105CA, "\u00eb": 0x105CA, f: 0x105CB, g: 0x105CC, ng: 0x105CD, gj: 0x105CE, ngj: 0x105CF,
+  h: 0x105D0, hj: 0x105D1, i: 0x105D2, j: 0x105D3, k: 0x105D4, l: 0x105D5, ll: 0x105D6, m: 0x105D7, n: 0x105D8, nj: 0x105D9,
+  o: 0x105DA, p: 0x105DB, q: 0x105DC, r: 0x105DD, rr: 0x105DE, s: 0x105DF, sh: 0x105E0, sht: 0x105E1, t: 0x105E2, th: 0x105E3,
+  u: 0x105E4, v: 0x105E5, x: 0x105E6, nx: 0x105E7, xh: 0x105E8, nxh: 0x105E9, y: 0x105EA, jy: 0x105EB, z: 0x105EC, zh: 0x105ED,
+  "\u03b3": 0x105EE, st: 0x105EF, "\u03db": 0x105EF, sk: 0x105F0, "\u03be": 0x105F0, "\u03c7": 0x105F1, ps: 0x105F2, "\u03c8": 0x105F2,
+  "\u03c9": 0x105F3
+};
+const TODHRI_KEYS = Object.keys(TODHRI_CP).sort((a, b) => b.length - a.length);
+function convertTodhri(text) {
+  const s = String(text).normalize("NFC");
+  const low = Array.from(s).map((c) => { const l = c.toLowerCase(); return l.length === c.length ? l : c; }).join("");
+  let out = "", i = 0;
+  while (i < s.length) {
+    if (s[i] === "\\") { i++; continue; }
+    const k = TODHRI_KEYS.find((x) => low.startsWith(x, i));
+    if (k) { out += String.fromCodePoint(TODHRI_CP[k]); i += k.length; continue; }
+    const cp = String.fromCodePoint(s.codePointAt(i));
+    out += cp; i += cp.length;
+  }
+  return out;
+}
+const TODHRI_MAP = {};
+Object.keys(TODHRI_CP).forEach((k) => { TODHRI_MAP[k] = String.fromCodePoint(TODHRI_CP[k]); });
+SCHEMES.todr = { group: "Historisches Europa", label: "Todhri (Albanisch)", type: "todhri", rtl: false, map: TODHRI_MAP };
+REGIONS.find((r) => r.name === "Historisches Europa").ids.push("todr");
+SCRIPTGROUPS.find((g) => g.name === "Weitere Schriften").ids.push("todr");
+SCRIPT_OF.todr = "Weitere Schriften";
+/* ---------- Alttuerkisch (Orkhon): rechts nach links, harte und weiche Reihen, Ligaturen ---------- */
+/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/alttuerkisch.md. Block U+10C00 bis U+10C4F (ausserhalb der Basisebene). */
+const OTK_VOW = {
+  a: [0x10C00, "h"], ae: [0x10C00, "s"], "\u00e4": [0x10C00, "s"], i: [0x10C03, "s"], ii: [0x10C03, "h"], "\u0131": [0x10C03, "h"],
+  o: [0x10C06, "h"], u: [0x10C06, "h"], oe: [0x10C07, "s"], "\u00f6": [0x10C07, "s"], ue: [0x10C07, "s"], "\u00fc": [0x10C07, "s"],
+  e: [0x10C05, "s"]
+};
+const OTK_PAIR = {
+  b: [0x10C09, 0x10C0B], d: [0x10C11, 0x10C13], g: [0x10C0D, 0x10C0F], gh: [0x10C0D, 0x10C0F], l: [0x10C1E, 0x10C20],
+  n: [0x10C23, 0x10C24], r: [0x10C3A, 0x10C3C], s: [0x10C3D, 0x10C3E], t: [0x10C43, 0x10C45], y: [0x10C16, 0x10C18],
+  j: [0x10C16, 0x10C18], k: [0x10C34, 0x10C1A], q: [0x10C34, 0x10C1A]
+};
+const OTK_SINGLE = {
+  ch: 0x10C32, "\u010d": 0x10C32, sh: 0x10C41, "\u0161": 0x10C41, ng: 0x10C2D, "\u014b": 0x10C2D, ny: 0x10C2A,
+  z: 0x10C14, m: 0x10C22, p: 0x10C2F
+};
+const OTK_LIG = {
+  ich: [0x10C31, "s"], "i\u010d": [0x10C31, "s"], chi: [0x10C31, "s"], "\u010di": [0x10C31, "s"],
+  iiq: [0x10C36, "h"], qii: [0x10C36, "h"], "\u0131q": [0x10C36, "h"], "q\u0131": [0x10C36, "h"],
+  nch: [0x10C28, "b"], "n\u010d": [0x10C28, "b"], lt: [0x10C21, "b"], nt: [0x10C26, "b"],
+  ash: [0x10C3F, "h"], "a\u0161": [0x10C3F, "h"], ot: [0x10C47, "h"], ut: [0x10C47, "h"], bash: [0x10C48, "h"], "ba\u0161": [0x10C48, "h"],
+  oq: [0x10C38, "h"], uq: [0x10C38, "h"], oek: [0x10C1C, "s"], uek: [0x10C1C, "s"], "\u00f6k": [0x10C1C, "s"], "\u00fck": [0x10C1C, "s"]
+};
+const OTK_KEYS = [...Object.keys(OTK_VOW), ...Object.keys(OTK_PAIR), ...Object.keys(OTK_SINGLE), ...Object.keys(OTK_LIG)]
+  .sort((a, b) => b.length - a.length);
+const OTK_FIRST_VOWEL = /ae|oe|ue|\u00e4|\u00f6|\u00fc|ii|\u0131|a|o|u|i|e/;
+const otkCh = (cp) => String.fromCodePoint(cp);
+
+function otkWord(src) {
+  const low = Array.from(src).map((c) => { const l = c.toLowerCase(); return l.length === c.length ? l : c; }).join("");
+  const probe = low.replace(/\\/g, "|").replace(/~/g, "_").match(OTK_FIRST_VOWEL);
+  const cls = probe && OTK_VOW[probe[0]][1] === "s" ? "s" : "h";
+  let out = "", i = 0;
+  while (i < src.length) {
+    if (src[i] === "\\") { i++; continue; }
+    const k = OTK_KEYS.find((x) => {
+      if (!low.startsWith(x, i)) return false;
+      const l = OTK_LIG[x];
+      return !l || l[1] === "b" || l[1] === cls;
+    });
+    if (!k) { const cp = String.fromCodePoint(src.codePointAt(i)); out += cp; i += cp.length; continue; }
+    i += k.length;
+    if (OTK_LIG[k]) out += otkCh(OTK_LIG[k][0]);
+    else if (OTK_VOW[k]) out += otkCh(OTK_VOW[k][0]);
+    else if (OTK_PAIR[k]) {
+      const soft = src[i] === "~" || cls === "s";
+      if (src[i] === "~") i++;
+      out += otkCh(OTK_PAIR[k][soft ? 1 : 0]);
+    } else out += otkCh(OTK_SINGLE[k]);
+  }
+  return out;
+}
+function convertOldTurkic(text) {
+  return String(text).normalize("NFC").replace(/[\p{L}\p{M}\\~]+|[^\p{L}\p{M}\\~]/gu, (m) => (m === " " ? "\u205A" : /^[\p{L}\p{M}\\~]/u.test(m) ? otkWord(m) : m));
+}
+const OTK_MAP = {};
+Object.keys(OTK_VOW).forEach((k) => { OTK_MAP[k] = otkCh(OTK_VOW[k][0]); });
+Object.keys(OTK_PAIR).forEach((k) => { OTK_MAP[k] = otkCh(OTK_PAIR[k][0]); });
+Object.keys(OTK_SINGLE).forEach((k) => { OTK_MAP[k] = otkCh(OTK_SINGLE[k]); });
+Object.keys(OTK_LIG).forEach((k) => { OTK_MAP[k] = otkCh(OTK_LIG[k][0]); });
+SCHEMES.otk = { group: "Zentralasien", label: "Alttürkisch (Orkhon)", type: "otk", rtl: true, map: OTK_MAP };
+REGIONS.find((r) => r.name === "Zentralasien").ids.push("otk");
+SCRIPTGROUPS.find((g) => g.name === "Runen und Ogham").ids.push("otk");
+SCRIPT_OF.otk = "Runen und Ogham";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -4165,6 +4260,16 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   bbc: "Batak (Toba), Eingabe in lateinischer Schreibung. a ist inhärent; i und u am Anfang ergeben ᯤ ᯥ, e é è ê ergeben ᯩ. Ein Konsonant ohne Vokal bekommt den Pangolat ᯲; nur ng und h am Silbenende werden zu ᯰ ᯱ. h und k ergeben beide ᯂ. Fremdlaute: f v → p, z → j, c → ᯚ᯦, q → k. nd und mb sind zwei Buchstaben. \\ trennt (ka\\ng). Ziffern und Satzzeichen bleiben. Nicht von Muttersprachlern geprüft."
 });
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 4: Todhri, Alttürkisch) ---------- */
+/* Eigene Wörter und Namen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/todhri.md, alttuerkisch.md */
+Object.assign(EXAMPLES, {
+  todr: ["shqip, mirë, faleminderit, bukuri, shtëpi, ndihmë, mbrëmje", "gjuha, ngjyrë, xhaketë, nxënës, kristi, çaj, zhurmë, rrugë, llampë, dhe", "a b c ç d dh e ë f g gj h i j k l ll m n nj o p q r rr s sh t th u v x xh y z zh, mb nd ng ngj nx nxh sht st sk ps, as~ hj jy, γ ϛ ξ χ ψ ω, n\\d"],
+  otk: ["tengri, bilge kagan, oguz, otuz, kul tegin", "bashliq, tashi, otuz, oq, ötüken, qilich, anchi, alt, qant", "a ae i ii o u oe ue e, b d g gh l n r s t y j k q, ch sh ng ny z m p, ich iiq nch lt nt ash bash ot oq oek, b~ba t~a, a\\sh"]
+});
+Object.assign(NOTES, {
+  todr: "Todhri (Albanisch, 18. Jh.), Eingabe nach dem modernen albanischen Alphabet. Digraphen dh gj ll nj rr sh th xh zh; ç = c~ oder ç, ë = e~ oder ë. Vorgenasale (mb nd ng ngj nx nxh) und Cluster (sht st sk ps) setzt das Programm automatisch, \\ verhindert das (n\\d). as~ = AS, hj = HJ, jy = JY; auch γ ϛ ξ χ ψ ω. Ziffern, Satzzeichen und Akzente bleiben. Nicht von Muttersprachlern geprüft.",
+  otk: "Alttürkisch (Orkhon), von rechts nach links. Vokale a o u i e, ae oe ue (ä ö ü), ii (ı); alle Vokale werden geschrieben. Hart oder weich folgt aus dem ersten Vokal des Wortes (ohne Vokal hart); ~ nach dem Konsonanten erzwingt weich (t~). k/q und g/gh sind je ein Paar; ch sh ng ny z m p. Ligaturen automatisch (ich iiq nch lt nt ash bash ot ut oq uq oek), \\ trennt. Leerzeichen werden zum Trenner U+205A. Nur Orkhon-Zeichen, dazu e als Yenisei-Zeichen. Nicht von Muttersprachlern geprüft."
+});
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
 const ruYe = (atStart, afterVowel, prev) =>
@@ -4472,6 +4577,9 @@ CONVERTERS.ks = (t, id, sc) => convertKashmiri(t);
 CONVERTERS.sw = (t, id, sc, opts) => convertSwahili(t, opts);
 /* ---------- Konverter der Brahmi-Schriften (Version 1.8.0) anmelden ---------- */
 CONVERTERS.lepcha = (t, id, sc) => convertLepcha(t);
+/* ---------- Konverter der sonstigen Schriften (Version 1.8.0) anmelden ---------- */
+CONVERTERS.todhri = (t, id, sc) => convertTodhri(t);
+CONVERTERS.otk = (t, id, sc) => convertOldTurkic(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
