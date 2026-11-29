@@ -899,6 +899,29 @@ function convertNusa(text, id) {
   return out;
 }
 
+/* ---------- Batak (Toba): Daten für den nusa-Konverter (siehe 22-nusantara.js) ---------- */
+/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/batak.md. Block U+1BC0 bis U+1BFF. */
+/* Region und Schriftgruppe trägt src/40f-texts-batak.js ein (REGIONS und SCRIPTGROUPS entstehen erst in 34 und 35). */
+NU_DATA.bbc = {
+  cons: { p:"ᯇ", f:"ᯇ", v:"ᯇ", b:"ᯅ", t:"ᯖ", d:"ᯑ", j:"ᯐ", z:"ᯐ", k:"ᯂ", q:"ᯂ", h:"ᯂ", g:"ᯎ", s:"ᯘ", c:"ᯚ᯦",
+          m:"ᯔ", n:"ᯉ", ng:"ᯝ", ny:"ᯠ", r:"ᯒ", l:"ᯞ", w:"ᯋ", y:"ᯛ" },
+  murda: {}, ind: { a:"ᯀ", i:"ᯤ", u:"ᯥ" },
+  sign: { i:"ᯪ", u:"ᯮ", e:"ᯩ", "é":"ᯩ", o:"ᯬ" },
+  fin: { ng:"ᯰ", h:"ᯱ" }, vir: "᯲", med: {}, dig: null, punct: {}
+};
+(() => {
+  const d = NU_DATA.bbc;
+  d.ckeys = Object.keys(d.cons).sort(byLen);
+  d.vtoks = NU_ALL.filter(v => {
+    const n = NU_NORM[v] || v;
+    return n === "a" || d.sign[n] !== undefined;
+  });
+  const map = {};
+  for (const k in d.cons) map[k + "a"] = d.cons[k];
+  for (const v in d.ind) map[v] = d.ind[v];
+  for (const k of ["k", "t", "p", "s"]) for (const v in d.sign) map[k + v] = d.cons[k] + d.sign[v];
+  SCHEMES.bbc = { group:"Südostasien", label:"Batak (Toba)", type:"nusa", map };
+})();
 /* ---------- Myanmar (Birmanisch) und Khmer ---------- */
 const SEA_DATA = {"my": {"cons": {"k": "က", "kh": "ခ", "g": "ဂ", "gh": "ဃ", "ng": "င", "c": "စ", "ch": "ဆ", "j": "ဇ", "jh": "ဈ", "ny": "ဉ", "nny": "ည", "tt": "ဋ", "tth": "ဌ", "dd": "ဍ", "ddh": "ဎ", "nn": "ဏ", "t": "တ", "th": "ထ", "d": "ဒ", "dh": "ဓ", "n": "န", "p": "ပ", "ph": "ဖ", "b": "ဗ", "bh": "ဘ", "m": "မ", "y": "ယ", "r": "ရ", "l": "လ", "w": "ဝ", "s": "သ", "h": "ဟ", "ll": "ဠ", "a": "အ"}, "vow": {"aa": "ာ", "ii": "ီ", "uu": "ူ", "au": "ော", "aw": "ော", "ai": "ဲ", "i": "ိ", "u": "ု", "e": "ေ", "o": "ို", "a": ""}, "fin": {"ng": "င", "ny": "ည", "k": "က", "c": "စ", "t": "တ", "n": "န", "p": "ပ", "m": "မ", "s": "သ"}}, "km": {"cons": {"k": "ក", "kh": "ខ", "ch": "ច", "chh": "ឆ", "dd": "ដ", "tth": "ឋ", "t": "ត", "th": "ថ", "b": "ប", "ph": "ផ", "s": "ស", "h": "ហ", "ll": "ឡ", "q": "អ", "ng": "ង", "K": "គ", "Kh": "ឃ", "Ng": "ង", "J": "ជ", "Jh": "ឈ", "Ny": "ញ", "Dd": "ឌ", "Tth": "ឍ", "Nn": "ណ", "T": "ទ", "Th": "ធ", "N": "ន", "P": "ព", "Ph": "ភ", "M": "ម", "Y": "យ", "R": "រ", "L": "ល", "V": "វ"}, "vow": {"aa": "ា", "i": "ិ", "ii": "ី", "oe": "ឹ", "oee": "ឺ", "u": "ុ", "uu": "ូ", "ua": "ួ", "aoe": "ើ", "oea": "ឿ", "ie": "ៀ", "e": "េ", "ae": "ែ", "ai": "ៃ", "ao": "ោ", "au": "ៅ", "a": "", "o": ""}, "sign": {"@": "ំ", ":": "ះ", "'": "់", "`": "៉", "^": "៊", "~": "៍"}}};
 const MY = SEA_DATA.my, KM = SEA_DATA.km;
@@ -3080,6 +3103,121 @@ SCHEMES.sw = {
 REGIONS.find((r) => r.name === "Afrika").ids.push("sw");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("sw");
 SCRIPT_OF.sw = "Arabische Schrift";
+/* ---------- Newa (Prachalit), Nepal Bhasa: Hindi-Konvention, eigene Zeichentabelle ---------- */
+/* Entscheidungen: docs/entscheidungen-1.8.0/newa.md. Block U+11400 bis U+1147F. */
+const NEWA_NUKTA = "𑑆";
+const nw = (ch) => ch + NEWA_NUKTA;
+const NEWA_CONS = {
+  k:"𑐎", kh:"𑐏", g:"𑐐", gh:"𑐑", "~N":"𑐒",
+  "~Nh":"𑐓", ch:"𑐔", c:"𑐔", chh:"𑐕", Ch:"𑐕",
+  j:"𑐖", jh:"𑐗", "~n":"𑐘", "~nh":"𑐙", T:"𑐚",
+  Th:"𑐛", D:"𑐜", Dh:"𑐝", N:"𑐞", t:"𑐟",
+  th:"𑐠", d:"𑐡", dh:"𑐢", n:"𑐣", nh:"𑐤",
+  p:"𑐥", ph:"𑐦", b:"𑐧", bh:"𑐨", m:"𑐩",
+  mh:"𑐪", y:"𑐫", r:"𑐬", rh:"𑐭", l:"𑐮",
+  lh:"𑐯", v:"𑐰", w:"𑐰", sh:"𑐱", Sh:"𑐲",
+  s:"𑐳", h:"𑐴",
+  q:nw("𑐎"), K:nw("𑐏"), G:nw("𑐐"), z:nw("𑐖"), f:nw("𑐦"), ".D":nw("𑐜"), ".Dh":nw("𑐝"),
+  x:"𑐎𑑂𑐲", GY:"𑐖𑑂𑐘"
+};
+const NEWA_VOW = {
+  a:["𑐀",""], aa:["𑐁","𑐵"], A:["𑐁","𑐵"], i:["𑐂","𑐶"],
+  ii:["𑐃","𑐷"], I:["𑐃","𑐷"], ee:["𑐃","𑐷"], u:["𑐄","𑐸"],
+  uu:["𑐅","𑐹"], U:["𑐅","𑐹"], oo:["𑐅","𑐹"], Ri:["𑐆","𑐺"],
+  RRi:["𑐇","𑐻"], Li:["𑐈","𑐼"], LLi:["𑐉","𑐽"], e:["𑐊","𑐾"],
+  ai:["𑐋","𑐿"], o:["𑐌","𑑀"], au:["𑐍","𑑁"]
+};
+
+SCHEMES.new = buildIndic({ group:"Südasien", label:"Newa (Nepal Bhasa)", native:true,
+  baseCons:NEWA_CONS, vow:NEWA_VOW,
+  signs:{ ".N":"𑑃", ".n":"𑑄", M:"𑑄", H:"𑑅" },
+  startAlt:{}, punct:{ "|":"𑑋", "||":"𑑌" },
+  virama:"𑑂", lo:0x11400 });
+REGIONS.find((r) => r.name === "Südasien").ids.push("new");
+SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("new");
+SCRIPT_OF.new = "Indische Schriften (Brahmi)";
+/* ---------- Lepcha (Róng): eigener Konverter mit Endzeichen, Medialen und Verbindungen ---------- */
+/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/lepcha.md. Block U+1C00 bis U+1C4F. */
+const LEP_CONS = {
+  k:"ᰀ", kl:"ᰁ", kh:"ᰂ", g:"ᰃ", gl:"ᰄ", ng:"ᰅ", c:"ᰆ", ch:"ᰇ", j:"ᰈ", ny:"ᰉ", t:"ᰊ",
+  th:"ᰋ", d:"ᰌ", n:"ᰍ", p:"ᰎ", pl:"ᰏ", ph:"ᰐ", f:"ᰑ", fl:"ᰒ", b:"ᰓ", bl:"ᰔ", m:"ᰕ", ml:"ᰖ",
+  ts:"ᰗ", tsh:"ᰘ", dz:"ᰙ", z:"ᰙ", y:"ᰚ", r:"ᰛ", l:"ᰜ", h:"ᰝ", hl:"ᰞ", v:"ᰟ", s:"ᰠ", sh:"ᰡ",
+  w:"ᰢ", T:"ᱍ", Th:"ᱎ", D:"ᱏ"
+};
+const LEP_VOW = { a:"", aa:"ᰦ", "á":"ᰦ", i:"ᰧ", o:"ᰨ", oo:"ᰩ", "ó":"ᰩ", u:"ᰪ", uu:"ᰫ", "ú":"ᰫ", e:"ᰬ" };
+const LEP_FINAL = { k:"ᰭ", m:"ᰮ", l:"ᰯ", n:"ᰰ", p:"ᰱ", r:"ᰲ", t:"ᰳ" };
+const LEP_CLUSTER = new Set(["kl", "gl", "pl", "fl", "bl", "ml", "hl"]);
+const LEP_CARRIER = "ᰣ", LEP_MED_Y = "ᰤ", LEP_MED_R = "ᰥ", LEP_NYIN = "ᰴ", LEP_KANG = "ᰵ", LEP_RAN = "ᰶ";
+const LEP_CAPS = ["Th", "T", "D"];
+const LEP_KEYS = [...Object.keys(LEP_CONS).filter((k) => !LEP_CAPS.includes(k)).map((k) => ["c", k]), ...Object.keys(LEP_VOW).map((k) => ["v", k])]
+  .sort((a, b) => b[1].length - a[1].length);
+
+function lepTokens(s) {
+  const T = []; let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === "\\") { T.push({ t: "sep" }); i++; continue; }
+    if (ch === "^") { T.push({ t: "ran" }); i++; continue; }
+    if (ch === "'") { T.push({ t: "q" }); i++; continue; }
+    if (ch === "#" && /[0-9]/.test(s[i + 1] || "")) {
+      let j = i + 1, o = "";
+      while (j < s.length && /[0-9]/.test(s[j])) { o += String.fromCharCode(0x1C40 + +s[j]); j++; }
+      T.push({ t: "raw", s: o }); i = j; continue;
+    }
+    let hit = null;
+    for (const k of LEP_CAPS) if (s.startsWith(k, i)) { hit = { t: "c", k }; break; }
+    if (!hit) for (const [t, k] of LEP_KEYS) if (s.substr(i, k.length).toLowerCase() === k) { hit = { t, k }; break; }
+    if (hit) { T.push(hit); i += hit.k.length; continue; }
+    const cp = String.fromCodePoint(s.codePointAt(i));
+    T.push({ t: "raw", s: cp }); i += cp.length;
+  }
+  return T;
+}
+
+function convertLepcha(text) {
+  const T = lepTokens(String(text).normalize("NFC"));
+  let out = "", prev = null, i = 0;
+  const isV = (x) => !!x && x.t === "v";
+  const isC = (x, k) => !!x && x.t === "c" && x.k === k;
+  while (i < T.length) {
+    const x = T[i];
+    if (x.t === "raw") { out += x.s; prev = null; i++; continue; }
+    if (x.t === "sep") { i++; continue; }
+    if (x.t === "ran") { out += LEP_RAN; i++; continue; }
+    if (x.t === "v") { out += LEP_CARRIER + LEP_VOW[x.k]; prev = { inherent: LEP_VOW[x.k] === "", fin: false }; i++; continue; }
+    if (x.t === "q") {
+      let j = i + 1, med = "";
+      if (isC(T[j], "r")) { med += LEP_MED_R; j++; }
+      if (isC(T[j], "y")) { med += LEP_MED_Y; j++; }
+      if (isV(T[j])) {
+        const v = LEP_VOW[T[j].k];
+        out += LEP_CARRIER + med + v; prev = { inherent: v === "", fin: false }; i = j + 1; continue;
+      }
+      out += LEP_CARRIER; prev = { inherent: true, fin: false }; i++; continue;
+    }
+    let j = i + 1, med = "";
+    if (isC(T[j], "r")) { med += LEP_MED_R; j++; }
+    if (isC(T[j], "y")) { med += LEP_MED_Y; j++; }
+    if (isV(T[j])) {
+      const v = LEP_VOW[T[j].k];
+      out += LEP_CONS[x.k] + med + v; prev = { inherent: v === "", fin: false }; i = j + 1; continue;
+    }
+    if (LEP_CLUSTER.has(x.k)) { T.splice(i, 1, { t: "c", k: x.k[0] }, { t: "c", k: x.k[1] }); continue; }
+    if (prev && !prev.fin && (LEP_FINAL[x.k] || x.k === "ng")) {
+      out += x.k === "ng" ? (prev.inherent ? LEP_NYIN : LEP_KANG) : LEP_FINAL[x.k];
+      prev.fin = true; i++; continue;
+    }
+    out += LEP_CONS[x.k]; prev = { inherent: true, fin: false }; i++;
+  }
+  return out;
+}
+
+const LEP_MAP = Object.assign({}, LEP_CONS, { "^": LEP_RAN, "'": LEP_CARRIER });
+Object.keys(LEP_VOW).forEach((k) => { LEP_MAP[k] = LEP_CARRIER + LEP_VOW[k]; });
+SCHEMES.lep = { group: "Südasien", label: "Lepcha (Róng)", type: "lepcha", rtl: false, map: LEP_MAP };
+REGIONS.find((r) => r.name === "Südasien").ids.push("lep");
+SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("lep");
+SCRIPT_OF.lep = "Indische Schriften (Brahmi)";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -4000,6 +4138,33 @@ Object.assign(NOTES, {
   ks: "Vokalzeichen stehen immer (Teil der Rechtschreibung): a aa i ii u uu e ee o oo, y yy für ɨ, ae aae oe ooe. y vor einem Vokal ist der Halbvokal ی; \\ trennt (y\\a). tt dd rr ergeben ٹ ڈ ڑ, ts ژ, ch چ; aspiriert ph th tth kh tsh chh. Lehnlaute: q x f gh, ` für ع, S T D Z H, s~ ث, z~ ذ. ' nach einem Konsonanten ergibt ؠ, ~ nach einem Vokal die Nasalierung. Nicht umgesetzt: Jazm über -r/-j, feine Zeichenreihenfolge. Nicht von Muttersprachlern geprüft.",
   sw: "Die Vokalzeichen (Schalter, Standard an) sind a e i o u als ◌َ ◌ٖ ◌ِ ◌ٗ ◌ُ; Betonungsträger gibt es nicht. Hamza am Wortanfang und nach Vokalen setzt das Programm selbst. t~ d~ ergeben ٹ ڈ, T D S Z H ط ض ص ظ ح, Backtick ع. ' macht aspiriert (p' t' k' ch'). mb nd ng nj sind Vorgenasale, m\\b ein silbisches m, ng' ergibt نݝ. \\ trennt (t\\h). Keine einheitliche Norm. Nicht von Muttersprachlern geprüft."
 });
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Brahmi-Schriften) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/ */
+Object.assign(EXAMPLES, {
+  "new": ["nepaal, kaaThamaaNDau, lalitapur, bhak^tapur, kiir^tipur, thimi", "paTan, banepaa, dhulikhel, nagarkoT, panauti", "ka kha ga gha ~Na ~Nha ca cha ja jha ~na ~nha Ta Tha Da Dha Na ta tha da dha na nha pa pha ba bha ma mha ya ra rha la lha wa sha Sha sa ha qa za fa x GY kRi kRRi kLi kLLi kaM kaH ka.N k^ |"]
+});
+Object.assign(NOTES, {
+  "new": "Newa (Prachalit) für Nepal Bhasa, Eingabe nach Hindi-Konvention (kh, Th, N, sh, Sh). Murmellaute: ~Nh ~nh nh mh rh lh; \\ trennt (n\\h), ^ setzt das Virama. Vokalisches R und L: Ri RRi Li LLi. x und GY sind Konjunkte, q K G z f .D .Dh bilden Nukta-Formen (für Newar nicht belegt). Ziffern bleiben unverändert. Nicht von Muttersprachlern geprüft."
+});
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Lepcha) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/lepcha.md */
+Object.assign(EXAMPLES, {
+  lep: ["roong ring, mayel lyang, kalimpong, sikkim", "gangtok, namchi, pelling, tashiding, yuksom", "ka kla kha ga gla nga ca cha ja nya ta tha da na pa pla pha fa fla ba bla ma mla tsa tsha dza za ya ra la ha hla va sa sha wa Ta Tha Da ka kaa ki ko koo ku kuu ke kra kya krya kak kam kal kan kap kar kat kang king ka^ ki^ 'a 'i 'ya #0123456789"]
+});
+Object.assign(NOTES, {
+  lep: "Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; z = dz; ^ = RAN, ' = Träger ᰣ (auch mit y/r: 'ya). T Th D: ṭ ṭh ḍ (nur groß). #12 ergibt Lepcha-Ziffern. \\ trennt. Nicht von Muttersprachlern geprüft."
+});
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Batak) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/batak.md */
+REGIONS.find((r) => r.name === "Südostasien").ids.push("bbc");
+SCRIPTGROUPS.find((g) => g.name === "Indonesische Schriften").ids.push("bbc");
+SCRIPT_OF.bbc = "Indonesische Schriften";
+Object.assign(EXAMPLES, {
+  bbc: ["toba, samosir, balige, parapat, tarutung, siborongborong", "horas, mauliate, hita, dongan, tondi, ambar, sombaon, nyaman", "a i u e é è ê o, ka ha ba pa ta da ga ja sa ma na nga nya ra la wa ya ca fa va za qa ki ku ke ko, kak kah kang kam kan kap kar kat, ka\\ng"]
+});
+Object.assign(NOTES, {
+  bbc: "Batak (Toba), Eingabe in lateinischer Schreibung. a ist inhärent; i und u am Anfang ergeben ᯤ ᯥ, e é è ê ergeben ᯩ. Ein Konsonant ohne Vokal bekommt den Pangolat ᯲; nur ng und h am Silbenende werden zu ᯰ ᯱ. h und k ergeben beide ᯂ. Fremdlaute: f v → p, z → j, c → ᯚ᯦, q → k. nd und mb sind zwei Buchstaben. \\ trennt (ka\\ng). Ziffern und Satzzeichen bleiben. Nicht von Muttersprachlern geprüft."
+});
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
 const ruYe = (atStart, afterVowel, prev) =>
@@ -4305,6 +4470,8 @@ CONVERTERS.kkar = (t, id, sc) => convertKazakhChina(t);
 CONVERTERS.shi = (t, id, sc) => convertBerber(t);
 CONVERTERS.ks = (t, id, sc) => convertKashmiri(t);
 CONVERTERS.sw = (t, id, sc, opts) => convertSwahili(t, opts);
+/* ---------- Konverter der Brahmi-Schriften (Version 1.8.0) anmelden ---------- */
+CONVERTERS.lepcha = (t, id, sc) => convertLepcha(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
