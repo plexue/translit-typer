@@ -53,3 +53,4 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 - Fragen B1 bis B7 beantworten.
 - Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen beantworten (hohe Priorität); Quellen dazu lesen.
 - Verweis auf diese Datei in `TODO.md` (Abschnitt „Plan Version 1.8.2“) steht noch aus; diese Datei ist bis dahin die einzige Quelle.
+- [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
