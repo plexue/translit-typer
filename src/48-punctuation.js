@@ -17,8 +17,8 @@ function armPunct(s) {
   return s.replace(/\.{3}/g, "\u2026").replace(/(?<!\d)\.(?!\d)/g, "\u0589").replace(/"([^"\n]*)"/g, "\u00AB$1\u00BB");
 }
 POSTPROCESS.hy = armPunct;
-/* Griechisch: ? wird ; (Fragezeichen), ; wird · (Ano Teleia U+0387), "…" wird « » */
-POSTPROCESS.el = (s) => s.replace(/;/g, "\u0387").replace(/\?/g, ";").replace(/"([^"\n]*)"/g, "\u00AB$1\u00BB");
+/* Griechisch: ? wird ; (Fragezeichen), ; wird · (Ano Teleia U+0387), "…" wird « »; Μπ vor einem Großbuchstaben wird ΜΠ (BAR → ΜΠΑΡ) */
+POSTPROCESS.el = (s) => s.replace(/Μπ(?=\p{Lu})/gu, "ΜΠ").replace(/;/g, "\u0387").replace(/\?/g, ";").replace(/"([^"\n]*)"/g, "\u00AB$1\u00BB");
 /* Danda statt Punkt: traditionell bei Hindi, Bengalisch, Punjabi und Odia (Gujarati und dravidische Sprachen behalten ".") */
 const dandaPunct = (s) => s.replace(/(?<![.\d])\.(?![.\d])/g, "\u0964");
 for (const id of ["hi", "bn", "pa", "or", "ne", "sa", "mai", "doi", "hne", "anp", "as"]) POSTPROCESS[id] = dandaPunct;
