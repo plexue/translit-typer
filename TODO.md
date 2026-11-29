@@ -30,21 +30,21 @@ Gruppe 2, arabische Schriften
 
 Gruppe 3, Brahmi-Schriften
 
-- [ ] Newa: Eingabe nach der Konvention der vorhandenen indischen Schriften (vorher im Repository prüfen). Noto Sans Newa.
-- [ ] Lepcha: Endkonsonanten automatisch am Wortende, in der Wortmitte mit einem Zeichen. Noto Sans Lepcha.
-- [ ] Batak: Eingabe auf Basis von Toba. Noto Sans Batak.
+- [ ] Newa: Eingabe nach der Hindi-Konvention der vorhandenen indischen Schriften (Murmelkonsonanten `~Nh`, `~nh`, `nh`, `mh`, `rh`, `lh`), nur Prachalit, keine Ranjana. Noto Sans Newa.
+- [ ] Lepcha: Konsonanten nach den Unicode-Namen; Endkonsonanten automatisch am Wortende und vor jedem Konsonanten außer y und r, vor y und r mit `~` zum Endkonsonanten. Nicht enthalten: Ran-Zeichen und Nukta. Noto Sans Lepcha.
+- [ ] Batak (Toba): Tabelle für den bestehenden `nusa`-Konverter; `e` ist das Pepet, `é` das e; ng und h als Endzeichen, sonst Pangolat. Noto Sans Batak.
 
 Gruppe 4, sonstige Schriften und Abschluss
 
-- [ ] Alttürkisch (Orkhon): Die Konsonantenform (hart oder weich) wird automatisch aus den Vokalen des Wortes gewählt; Wörter ohne Vokal bekommen die harte Form, ein Zeichen erzwingt die weiche. Leerzeichen werden zum Worttrenner (U+205A). Noto Sans Old Turkic.
-- [ ] Todhri: alle Zeichen des Unicode-Blocks (U+105C0 bis U+105FF) aus dem Unicode-Diagramm. Die ID darf nicht `tod` heißen (belegt durch Todo-Mongolisch). Noto Serif Todhri.
+- [ ] Alttürkisch (Orkhon): rechts nach links, nur Orkhon-Zeichen; hart oder weich automatisch aus den Vokalen des Wortes (ohne Vokal hart, `~` erzwingt weich); alle Vokale werden geschrieben; Ligaturen automatisch, `\` unterdrückt; Leerzeichen werden zum Worttrenner (U+205A). Noto Sans Old Turkic.
+- [ ] Todhri (`todr`, nicht `tod`, das ist belegt durch Todo-Mongolisch): albanische Eingabe mit `c~` und `e~`; Vorgenasale und Clusterbuchstaben automatisch, `\` unterdrückt; Ausgabe nicht normalisieren. Noto Serif Todhri.
 - [ ] Schriftarten eintragen: Newa, Lepcha, Batak, Old Turkic, Todhri in `index.html` (Google-Fonts-Link), `style.css` und `NOTICE.md`.
 - [ ] Version erhöhen, `CHANGES.md` (neuer Eintrag ganz oben), `README.md`, `index.html`, `src/`; `tests/golden.json` mit `npm run golden` neu erzeugen und nur die neuen Zeilen prüfen.
 
 ### Noch offen vor dem Bauen
 
 - [ ] Zeichentabellen und Eingabeentwurf je Schrift an den Quellen prüfen (Omniglot, Wikipedia, Unicode, r12a, Library of Congress) und als nicht muttersprachlich geprüft kennzeichnen.
-- [ ] Offen je Schrift: Kasachisch (Х als ح oder خ, Eingabe für й und и), Swahili Ajami (Varianten bei Vorgenasalen, ng'), Berber (ݣ und ڞ), Todhri (Vorgenasalte automatisch, seltene Ligaturen mit `+`), Kaschmiri, Newa, Lepcha und Batak (Zeichentabellen noch nicht erarbeitet).
+- [ ] Vorzulegende Tabellen beim Bauen: Kaschmiri (Vokale und Konsonanten), Todhri (Vokale nach dem Unicode-Antrag), Zeichenzuordnung bei Newa, Lepcha und Batak (Vokalzeichen e, Pakpak-e und ee). Details in `TODO-1.8.0.md`.
 
 ## Plan Version 1.8.1 (zurückgestellt)
 
@@ -133,7 +133,10 @@ Gruppe 4, sonstige Schriften und Abschluss
 
 ## Ideen und Wünsche
 
-- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (11 Schriften, Varianten-Schalter, zusammengefügte Beispiele), 1.8.1 (zurückgestellte Schriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (muttersprachliche Prüfung, Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Nach 1.8.0 anlegen und offene Punkte zuordnen.
+- [ ] Lehnwörter (bis Version 2.5.0): Allgemein fremdschriftige Wörter mitten im Text für alle Schriften eingeben können; speziell arabische, persische und russische Lehnwörter bei Kasachisch und Xiao'erjing.
+- [ ] Alttürkisch: historische Schreibung mit ausgelassenen mittleren Vokalen als Schalter oder Automatik prüfen.
+- [ ] Lepcha: Ran-Zeichen (U+1C36) und Nukta (U+1C37) ergänzen.
+- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (zurückgestellte Schriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (muttersprachliche Prüfung, Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Nach 1.8.0 anlegen und offene Punkte zuordnen.
 - [ ] Klassisches Latein als Ausgabe (Beispiel: Latium → LATIVM). Grundregel: Großbuchstaben, U und V ergeben V, J ergibt I. Offen: Worttrenner (Interpunkt), W als VV und die claudischen Buchstaben.
 - [ ] Vokalzeichen-Schalter für Sindhi und Shahmukhi (Urdu hat ihn bereits). Klären, ob sie die Urdu-Regeln übernehmen oder eigene Regeln brauchen (siehe nächster Punkt).
 - [ ] Tests für alle Schriften: Umfang klären (zum Beispiel Rundlauf- oder Beispieltest je Schrift, Prüfung der Zeichentabellen gegen die Schemaübersicht).
@@ -142,7 +145,6 @@ Gruppe 4, sonstige Schriften und Abschluss
 - [ ] Weitere Varianten-Schalter: Der Mechanismus kommt in 1.8.0 (Xiao'erjing). Später Kabyle (g), Fula Ajami (Dialekte), weitere nach Bedarf.
 - [ ] Xiao'erjing: Alltags-System. Beschlossen, aber ohne belegte Zeichentabelle; warten, bis eine Quelle vorliegt.
 - [ ] Batak: weitere Dialekte (Karo, Simalungun, Mandailing, Pakpak), wenn belegte Tabellen vorliegen (Toba ist in 1.8.0).
-- [ ] Auswahlmenü: zusätzlich nach Schriftfamilie gruppieren (arabische, indische, alte Schriften), ergänzend zum Regionsmodell.
 - [ ] Arabische Schriften: Zeichenabdeckung von Noto Sans Arabic prüfen (zum Beispiel ڭ, ݣ, ٴ und die Kaschmiri-Zeichen); bei Lücken eine zweite Familie ergänzen (zum Beispiel Noto Naskh Arabic).
 - [ ] Sonderformen für Serbisch und Bulgarisch in Kyrillisch (für eine spätere Version zurückgestellt).
 - [ ] Englische Oberfläche (Interface, Hinweise und Beispiele zweisprachig; Umfang noch offen).
