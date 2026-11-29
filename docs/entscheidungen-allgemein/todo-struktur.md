@@ -59,8 +59,10 @@ PR #22 wurde am 2026-11-29 gemergt (Merge-Commit `345e6cd`, von GitHub gelesen).
 
 Spätere Nachträge (2026-11-29, Branch `docs/todo-nachtrag`): PR #23 (Merge-Commit `7d3315e`) enthält nur den Commit `90f32f7` (T7 und Vormerkung in `TODO-1.8.2.md`). PR #24 (Merge-Commit `51b9e91`) enthält die Commits `d0aa8f1`, `74563b6`, `5a37199`, `b246b4b` und `046eaee` (T5 bestätigt, `TODO-1.9.0.md`, Zeile 1.9.0 in `TODO.md`, T2-Hinweis gestrichen). Ob `npm run check` und `npm test` liefen, ist für beide nicht belegt.
 
+Branches (2026-11-29): Auf GitHub besteht nur noch `main` (von GitHub gelesen). Lokal meldete `git branch -d`, dass `docs/todo-aufteilung` nicht existiert, und löschte `docs/todo-nachtrag` (war `90f32f7`); der lokale `main` wurde auf `d8622fe` vorgezogen (Ausgabe des Nutzers).
+
 Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Außer den beschlossenen Änderungen gab es nur die zwei Abweichungen, die mit `d722a5b` behoben sind. Der Satz in „Neue Schriften“ (Plan 1.8.1 → Verweis auf `DONE.md` und „Zurückgestellt“) wurde auf Wunsch des Nutzers angepasst.
 
 ## Offene Punkte
 
-- Branch `docs/todo-nachtrag` auf GitHub löschen und beide Branches (`docs/todo-aufteilung`, `docs/todo-nachtrag`) lokal löschen (Nutzer). `docs/todo-aufteilung` ist auf GitHub nicht mehr vorhanden (gelesen am 2026-11-29); der lokale Stand beider Branches ist nicht geprüft.
+Keine.
