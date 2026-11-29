@@ -1,6 +1,6 @@
 # Xiao'erjing (`xej`), arabische Schrift
 
-Status: Silbentabelle am 29.11.2026 vom Nutzer als Grundlage bestätigt. Quelle: Wikipedia (Xiao'erjing, Abschnitt „Correspondences with pinyin“, nach Sobieroj 2019), sinoarabica. Nicht von Muttersprachlern geprüft. Offen: die Schreibung von `ceng` (siehe unten).
+Status: Silbentabelle am 29.11.2026 vom Nutzer als Grundlage bestätigt; `ceng` am 29.11.2026 entschieden (siehe Auffälligkeiten). Quelle: Wikipedia (Xiao'erjing, Abschnitt „Correspondences with pinyin“, nach Sobieroj 2019), sinoarabica. Nicht von Muttersprachlern geprüft.
 
 ## Regeln
 
@@ -21,7 +21,7 @@ Bei `j` steht د statt ݣ (zum Beispiel `ji` ݣِ wird دِ). Bei `q` steht ٿ s
 |---|---|
 | a, e, o | a اَ · ai اَیْ · an اً · ang اَنْ · ao اَوْ · e عَ · er عَر · o عِو · ou عِوْ |
 | b | ba بَا · bai بَیْ · ban بًا · bang بَانْ · bao بَوْ · bei بُوِ · ben بٌ · beng بٍْ · bi بِ · bian بِیًا · biao بِیَوْ · bie بِیَ · bin بٍ · bing بِیٍٔ · bo بُوَ · bu بُ |
-| c | ca ڞَا · cai ڞَیْ · can ڞًا · cang ڞَانْ · cao ڞَوْ · ce ڞَ · cen ڞٍ · ceng (siehe Auffälligkeiten) · ci ڞِ · cong ڞْو · cou ڞِوْ · cu ڞُ · cuan ڞُوًا · cui ڞُوِ · cun ڞٌ · cuo ڞُوَ |
+| c | ca ڞَا · cai ڞَیْ · can ڞًا · cang ڞَانْ · cao ڞَوْ · ce ڞَ · cen ڞٍ · ceng ڞٍْ · ci ڞِ · cong ڞْو · cou ڞِوْ · cu ڞُ · cuan ڞُوًا · cui ڞُوِ · cun ڞٌ · cuo ڞُوَ |
 | ch | cha چَا · chai چَیْ · chan چًا · chang چَانْ · chao چَوْ · che چَ · chen چٍ · cheng چٍْ · chi چِ · chong چْو · chou چِوْ · chu چُ · chuai چُوَیْ · chuan چُوًا · chuang چُوَانْ · chui چُوِ · chun چٌ · chuo چُوَ |
 | d | da دَا · dai دَیْ · dan دًا · dang دَانْ · dao دَوْ · de دْ · dei دِْ · deng دٍْ · di دِ · dia دِیَا · dian دِیًا · diao دِیَوْ · die دِیَ · ding دٍ · diu دِیُوْ · dong دْو · dou دِوْ · du دُو · duan دُوًا · dui دُوِ · dun دٌ · duo دُوَ |
 | f | fa فَا · fan فًا · fang فَانْ · fei فِ · fen فٌ · feng فٍْ · fo فُوَ · fou فِوْ · fu فُ |
@@ -46,7 +46,7 @@ Bei `j` steht د statt ݣ (zum Beispiel `ji` ݣِ wird دِ). Bei `q` steht ٿ s
 
 ## Auffälligkeiten der Quelle
 
-- `ceng`: Die Quelle schreibt ڞ (U+069E) + Sukun (U+0652) + ZWNJ (U+200C) + Kasratan (U+064D). Die vergleichbaren Silben (`cheng`, `deng`, `zeng`) haben die Reihenfolge Kasratan, dann Sukun. Vorschlag: ڞ + Kasratan + Sukun (U+069E U+064D U+0652), ohne ZWNJ. Noch nicht entschieden; bis dahin ist `ceng` offen.
+- `ceng`: Entscheidung 29.11.2026: ڞ (U+069E) + Kasratan (U+064D) + Sukun (U+0652), ohne ZWNJ, wie `cheng`, `deng` und `zeng`. Die Quelle schreibt ڞ + Sukun + ZWNJ (U+200C) + Kasratan.
 - Die Endungstabelle der Quelle führt `-eng` in beiden Reihenfolgen (Sukun vor Kasratan und umgekehrt). Das ist eine Inkonsistenz der Quelle.
 - `ei` und `eng` haben keinen Eintrag; sie bleiben lateinisch. Auch `den`, `kei`, `nia` und ähnliche seltene Silben fehlen.
 - `bei`, `pei`, `mei`, `nei`, `lei`, `zhei`, `shei` enden gleich wie `zhui` und `shui` (ُوِ). Das ist für die Richtung Pinyin nach Xiao'erjing unproblematisch.
