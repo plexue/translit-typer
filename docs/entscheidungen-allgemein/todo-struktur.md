@@ -1,0 +1,63 @@
+# Aufteilung von TODO.md, Entscheidungen
+
+Stand: 2026-11-29. Status: bestätigt (Nr. T1 bis T4 und T6, vom Nutzer am 2026-11-29); die Zeile zu `TODO-2.0.0.md` (Ausblick, T5) ist eine Annahme und nicht einzeln bestätigt. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (siehe Abschnitt „Umsetzung“).
+Auftrag des Nutzers (2026-11-29): Die erledigten Versionen gehören nicht in `TODO.md`, sondern in `DONE.md`. Offene Punkte einer Version werden nur in `TODO-x.x.x.md` gepflegt; `TODO.md` verweist nur darauf.
+Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `TODO-1.8.1.md`, `TODO-1.8.2.md`. Suche nach „TODO“ in `README.md`, `NOTICE.md`, `CHANGES.md`, `package.json`, `index.html`, `script.js`, `sw.js`, `tools/`, `tests/`, `src/` (Ausgabe des Nutzers, 2026-11-29).
+
+## Entscheidungen
+
+| Nr. | Frage | Antwort | Status | Datum |
+|-----|-------|---------|--------|-------|
+| T1 | Wohin kommt die Erledigt-Liste? | In `DONE.md` (Dateiname so bestätigt), neueste Version oben, Text unverändert | bestätigt | 2026-11-29 |
+| T2 | Wo stehen offene Punkte einer Version? | Nur in `TODO-x.x.x.md`; `TODO.md` zeigt nur den Verweis (gilt ab sofort, Projektanweisungen sind vom Nutzer anzupassen, Annahme) | bestätigt | 2026-11-29 |
+| T3 | Wohin kommen die Abschnitte „Offen aus Version 1.1.1 bis 1.8.0“? | In `TODO-1.8.5.md` (Antwort des Nutzers; Empfehlung war `TODO-1.8.2.md`) | bestätigt | 2026-11-29 |
+| T4 | Release-Verwaltung (Tags v1.x, Titel und Beschreibung von GitHub-Releases) | Eigener Abschnitt „Verwaltung (Tags und Releases)“ in `TODO-2.0.0.md` | bestätigt | 2026-11-29 |
+| T5 | Ausblick 2.0.0 bis 2.3.0 (Themefarben, Schriftart-Auswahl) | Wandert nach `TODO-2.0.0.md` (folgt aus T2) | Annahme, nicht einzeln bestätigt | 2026-11-29 |
+| T6 | Offene Punkte aus 1.8.0: Kurz- oder Langfassung? | Die ausführliche Fassung aus `TODO-1.8.1.md` wandert in `TODO-1.8.5.md` und ersetzt dort die Kurzfassung aus `TODO.md`; `TODO-1.8.1.md` verweist darauf | bestätigt | 2026-11-29 |
+
+## Zielstruktur
+
+| Datei | Inhalt | Herkunft |
+|-------|--------|----------|
+| `DONE.md` (neu) | Erledigte Versionen 1.0.0 bis 1.8.1, neueste oben | Abschnitt „Erledigt“ in `TODO.md` |
+| `TODO.md` | Stand-Zeile, Verweis je Version auf ihre Plan-Datei, Abschnitte ohne Versionsbezug (Zurückgestellt, Ideen und Wünsche, Vorschläge von Perplexity, Neue Schriften) | bleibt |
+| `TODO-1.8.1.md` | Stand „umgesetzt“ und Abschnitt „Offene Punkte aus Version 1.8.1“ | bestehende Datei, gelesen am 2026-11-29 |
+| `TODO-1.8.2.md` | Prüfung der Bestandssysteme und Akzente im Altkirchenslavischen; der Abschnitt „Übernommene offene Punkte“ verweist auf `TODO-1.8.5.md` | bestehende Datei |
+| `TODO-1.8.5.md` (neu) | Varianten-Schalter (Stand aus `docs/entscheidungen-1.8.5/varianten.md`) und alle Abschnitte „Offen aus Version 1.1.1 bis 1.8.0“ | Abschnitte in `TODO.md` und `TODO-1.8.1.md` |
+| `TODO-2.0.0.md` (neu) | Ende der Release-Pause, Ausblick 2.0.0 bis 2.3.0 und Verwaltung (Tags und Releases) | Abschnitte in `TODO.md` |
+
+## Ablauf beim Release (neu)
+
+1. Die Pläne einer Version stehen in `TODO-x.x.x.md`.
+2. Beim Release kommt der Eintrag nach `DONE.md`; offene Reste der Version bleiben in `TODO-x.x.x.md` oder wandern in die Datei der nächsten Version.
+3. `TODO.md` zeigt nur den Verweis und die Abschnitte ohne Versionsbezug.
+
+## Prüfung der Verweise (2026-11-29)
+
+- `README.md` Zeilen 80 und 157 verlinken `TODO.md` (Link bleibt gültig).
+- `NOTICE.md` Zeile 11 verweist für das Selbsthosten der Google-Fonts-Schriften auf `TODO.md`; der zugehörige Punkt steht in „Vorschläge von Perplexity“ und bleibt in `TODO.md`.
+- `CHANGES.md` Zeilen 17 und 86 sind historische Texte und bleiben unverändert. Zeile 17 nennt für 1.8.0 die Datei `TODO-1.9.0.md`; laut Kopf von `TODO-1.8.1.md` wurde sie durch diese Datei ersetzt (kein Fehler im Repo).
+- Code, Tests und `tools/` verweisen nicht auf `TODO.md` (die übrigen Treffer sind das Wort „Todo“ als Schrift).
+
+## Umsetzung (2026-11-29, Branch `docs/todo-aufteilung`)
+
+| Commit | Inhalt |
+|--------|--------|
+| `ccc4733` | Diese Datei (Entwurf) |
+| `cadf5c2` | `DONE.md`, `TODO-2.0.0.md` |
+| `c221c8c` | `TODO-1.8.5.md`, Teil 1 |
+| `f245a98` | `TODO-1.8.5.md`, Teil 2 |
+| `338f210` | `TODO-1.8.1.md` (Stand umgesetzt), `TODO-2.0.0.md` (Tag-Punkt 1.8.1), diese Datei (T6) |
+| `53df350` | `TODO-1.8.5.md` (Langfassung der offenen Punkte aus 1.8.0) |
+| `ff06c7d` | `TODO-1.8.2.md` (Verweis auf `TODO-1.8.5.md` und `TODO-1.8.1.md`) |
+| `27bc8c3` | `TODO.md` (Verweise statt Abschnitte, Satz in „Neue Schriften“ angepasst) |
+| `d722a5b` | `TODO.md`: zwei arabische Zeichen (U+0763) auf den Stand von `main` zurückgesetzt |
+
+Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Außer den beschlossenen Änderungen gab es nur die zwei Abweichungen, die mit `d722a5b` behoben sind. Der Satz in „Neue Schriften“ (Plan 1.8.1 → Verweis auf `DONE.md` und „Zurückgestellt“) wurde auf Wunsch des Nutzers angepasst.
+
+## Offene Punkte
+
+- Projektanweisungen auf die neue Regel umstellen (Nutzer): „TODO.md bleibt die Gesamtliste“ und „Offene Punkte stehen immer in TODO.md und in der Plan-Datei“ gelten nicht mehr.
+- Arabische Zeichen in `TODO-1.8.5.md` (aus `TODO-1.8.1.md` übernommen) nicht Zeichen für Zeichen gegen `main` verglichen; vor dem Pull Request abgleichen oder bewusst überspringen (Annahme: unverändert).
+- Pull Request anlegen (Titel noch offen; Vorschlag: „Doku: TODO-Aufteilung in Plan-Dateien und DONE.md“), mergen, Branch lokal und auf GitHub löschen (Nutzer).
+- Entscheidung T5 einzeln bestätigen (Ausblick gehört nach `TODO-2.0.0.md`).
