@@ -61,6 +61,5 @@ Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Auße
 
 ## Offene Punkte
 
-- Projektanweisungen auf die neue Regel umstellen (Nutzer): „TODO.md bleibt die Gesamtliste“ und „Offene Punkte stehen immer in TODO.md und in der Plan-Datei“ gelten nicht mehr.
 - Arabische Zeichen in `TODO-1.8.5.md` (aus `TODO-1.8.1.md` übernommen) nicht Zeichen für Zeichen gegen `main` verglichen; vor dem nächsten Release abgleichen oder bewusst überspringen (Annahme: unverändert).
 - Branch `docs/todo-aufteilung` lokal und auf GitHub löschen (Nutzer), sofern nicht schon geschehen (nicht geprüft).
