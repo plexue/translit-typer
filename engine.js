@@ -3016,6 +3016,70 @@ SCHEMES.ks = {
 REGIONS.find((r) => r.name === "S\u00FCdasien").ids.push("ks");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ks");
 SCRIPT_OF.ks = "Arabische Schrift";
+/* ---------- Swahili Ajami (arabische Schrift, Variante B) ---------- */
+/* Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 1997). Regeln: docs/entscheidungen-1.8.0/swahili.md */
+const SW_CONS = {
+  b: "\u0628", p: "\u067E", t: "\u062A", "t~": "\u0679", T: "\u0637", th: "\u062B", j: "\u062C", ch: "\u0686", kh: "\u062E",
+  d: "\u062F", "d~": "\u0688", D: "\u0636", dh: "\u0630", r: "\u0631", z: "\u0632", Z: "\u0638", zh: "\u0698", "`": "\u0639",
+  s: "\u0633", S: "\u0635", sh: "\u0634", gh: "\u063A", f: "\u0641", v: "\u06A4", k: "\u0643", g: "\u06A0", q: "\u0642",
+  l: "\u0644", m: "\u0645", n: "\u0646", "ng'": "\u0646\u075D", ny: "\u0646\u0652\u064A", w: "\u0648", h: "\u0647", H: "\u062D", y: "\u064A",
+  "p'": "\u067E\u0652\u06BE", "t'": "\u062A\u0652\u06BE", "t~'": "\u0679\u06BE", "k'": "\u0643\u06BE", "ch'": "\u0686\u06BE",
+  mb: "\u0646\u0652\u0628", nd: "\u0646\u0652\u062F", "nd~": "\u0646\u0652\u0688", ng: "\u0646\u0652\u06A0", nj: "\u0646\u0652\u062C", "m\\b": "\u0645\u0652\u0628"
+};
+const SW_VOW = { a: "\u064E", e: "\u0656", i: "\u0650", o: "\u0657", u: "\u064F" };
+const SW_INIT = { a: "\u0623", e: "\u0625", i: "\u0625", o: "\u0623", u: "\u0623" };
+const SW_CARRIER = { a: "\u0623", e: "\u0626", i: "\u0626", o: "\u0624", u: "\u0624" };
+const SW_CAPS = new Set(["T", "D", "S", "Z", "H"]), SW_LOW = new Set(["t", "d", "s", "z", "h"]);
+const SW_KEYS = [...Object.keys(SW_CONS), ...Object.keys(SW_VOW)].sort((a, b) => b.length - a.length);
+
+function swMatch(w, i) {
+  for (const k of SW_KEYS) {
+    const s = w.substr(i, k.length);
+    if (s.length !== k.length) continue;
+    if (SW_CAPS.has(k) || SW_LOW.has(k)) { if (s === k) return k; continue; }
+    if (s.toLowerCase() === k) return k;
+  }
+  return null;
+}
+
+function swWord(w, marks) {
+  const toks = [];
+  let i = 0;
+  while (i < w.length) {
+    const k = swMatch(w, i);
+    if (k) { toks.push({ k }); i += k.length; continue; }
+    const c = w[i];
+    if (c !== "\\" && c !== "'") toks.push({ lit: c });
+    i++;
+  }
+  let out = "", prev = null;
+  toks.forEach((t, n) => {
+    if (t.lit !== undefined) { out += t.lit; prev = null; return; }
+    const v = SW_VOW[t.k];
+    if (!v) { out += SW_CONS[t.k]; prev = null; return; }
+    const m = marks ? v : "";
+    if (n === 0) out += SW_INIT[t.k] + m;
+    else if (prev) out += SW_CARRIER[t.k === "a" ? prev : t.k] + m;
+    else out += m;
+    prev = t.k;
+  });
+  return out;
+}
+
+function convertSwahili(text, opts) {
+  const marks = !!(opts && opts.vowels);
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}`'\\~]+/gu, (w) => swWord(w, marks));
+}
+
+const SW_SHOW = (k) => SW_INIT[k] + SW_VOW[k] + " \u00B7 \u25CC" + SW_VOW[k];
+SCHEMES.sw = {
+  group: "Afrika", label: "Swahili Ajami (arabisch)", type: "sw", rtl: true, noCase: true, vocalize: true,
+  map: Object.assign({}, SW_CONS, Object.fromEntries(Object.keys(SW_VOW).map((k) => [k, SW_SHOW(k)])))
+};
+REGIONS.find((r) => r.name === "Afrika").ids.push("sw");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("sw");
+SCRIPT_OF.sw = "Arabische Schrift";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -3925,14 +3989,16 @@ Object.assign(EXAMPLES, {
   ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"],
   kkar: ["qazaq tili", "Ile, Altay, Tarbaghatay, Qaramay, Kuytun", "a ae b v g gh d e zh z iy k q l m n ng o oe p r s t w u ue f x h H ch sh y i iyw iya"],
   shi: ["tashlHit", "agadir, tiznit, tarudant, tafrawt, warzazat", "a i u b t j H x d r z Z s sh S D T gh ` f q k g l m n h w y"],
-  ks: ["kaaeshur", "srinagar, anantnag, baramula, sopor, pahalgam, gulmarg", "a aa i ii y yy u uu e ee o oo ae aae oe ooe, p b t d tt dd k g ph th tth kh ts tsh ch chh j s z sh h m n w r rr l q x f gh S T D Z H"]
+  ks: ["kaaeshur", "srinagar, anantnag, baramula, sopor, pahalgam, gulmarg", "a aa i ii y yy u uu e ee o oo ae aae oe ooe, p b t d tt dd k g ph th tth kh ts tsh ch chh j s z sh h m n w r rr l q x f gh S T D Z H"],
+  sw: ["kiswahili", "mombasa, zanzibar, lamu, kilwa, tanga, pemba", "a e i o u b p t th j ch kh d dh r z s sh gh f v k g l m n ng' ny w h y"]
 });
 Object.assign(NOTES, {
   xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft.",
   ugar: "Eingabe in der uigurischen Lateinschrift (ULY): ch gh ng sh zh und q x j y h w; die Vokale a e é i o ö u ü schreibst du immer aus. ASCII-Ersatz: ee für é, oe für ö, ue für ü. Das Hamza ئ steht automatisch am Wortanfang und nach einem Vokal; \\ davor unterdrückt es. ' oder \\ trennt Buchstaben (n'g statt ڭ), ' wird sonst weggelassen. Nicht von Muttersprachlern geprüft.",
   kkar: "ASCII-Eingabe mit Digraphen (gh ng zh ch sh), H = ح, x = خ, h = ھ; zusätzlich werden ä ö ü ğ ñ ş ç akzeptiert. Die Wortmarke ٴ für weiche Wörter setzt das Programm selbst, wenn nur vordere Vokale (ae oe ue i) vorkommen und weder a o u y noch q gh noch e k g; \\ am Wortanfang unterdrückt sie, ~ erzwingt sie. \\ trennt auch Digraphe (n\\g), ' wird weggelassen. Х schreiben die Quellen teils mit ح, teils mit خ. ц (ts), ё (iyo) und э (e) sind abgeleitet, nicht belegt. Nicht von Muttersprachlern geprüft.",
   shi: "Backtick ` ergibt ع, \\ trennt. g ergibt ݣ, Z und ẓ ergeben ڞ, Z~ das gewöhnliche ظ. Die Großbuchstaben S T D H sind emphatisch (ص ط ض ح), auch am Wortanfang: Namen klein schreiben; ebenso ṣ ṭ ḍ ḥ. Angenommen werden ɣ γ (غ), ɛ ε (ع), c š (ش), ž (ژ), ṛ (ر). a steht nur am Wortanfang und -ende (ا), i und u sind Buchstaben (ي و), am Anfang mit ا; aa ergibt immer ا. ' wird weggelassen. Nicht von Muttersprachlern geprüft.",
-  ks: "Vokalzeichen stehen immer (Teil der Rechtschreibung): a aa i ii u uu e ee o oo, y yy für ɨ, ae aae oe ooe. y vor einem Vokal ist der Halbvokal ی; \\ trennt (y\\a). tt dd rr ergeben ٹ ڈ ڑ, ts ژ, ch چ; aspiriert ph th tth kh tsh chh. Lehnlaute: q x f gh, ` für ع, S T D Z H, s~ ث, z~ ذ. ' nach einem Konsonanten ergibt ؠ, ~ nach einem Vokal die Nasalierung. Nicht umgesetzt: Jazm über -r/-j, feine Zeichenreihenfolge. Nicht von Muttersprachlern geprüft."
+  ks: "Vokalzeichen stehen immer (Teil der Rechtschreibung): a aa i ii u uu e ee o oo, y yy für ɨ, ae aae oe ooe. y vor einem Vokal ist der Halbvokal ی; \\ trennt (y\\a). tt dd rr ergeben ٹ ڈ ڑ, ts ژ, ch چ; aspiriert ph th tth kh tsh chh. Lehnlaute: q x f gh, ` für ع, S T D Z H, s~ ث, z~ ذ. ' nach einem Konsonanten ergibt ؠ, ~ nach einem Vokal die Nasalierung. Nicht umgesetzt: Jazm über -r/-j, feine Zeichenreihenfolge. Nicht von Muttersprachlern geprüft.",
+  sw: "Die Vokalzeichen (Schalter, Standard an) sind a e i o u als ◌َ ◌ٖ ◌ِ ◌ٗ ◌ُ; Betonungsträger gibt es nicht. Hamza am Wortanfang und nach Vokalen setzt das Programm selbst. t~ d~ ergeben ٹ ڈ, T D S Z H ط ض ص ظ ح, Backtick ع. ' macht aspiriert (p' t' k' ch'). mb nd ng nj sind Vorgenasale, m\\b ein silbisches m, ng' ergibt نݝ. \\ trennt (t\\h). Keine einheitliche Norm. Nicht von Muttersprachlern geprüft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
@@ -4238,6 +4304,7 @@ CONVERTERS.ugar = (t, id, sc) => convertUyghur(t);
 CONVERTERS.kkar = (t, id, sc) => convertKazakhChina(t);
 CONVERTERS.shi = (t, id, sc) => convertBerber(t);
 CONVERTERS.ks = (t, id, sc) => convertKashmiri(t);
+CONVERTERS.sw = (t, id, sc, opts) => convertSwahili(t, opts);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
