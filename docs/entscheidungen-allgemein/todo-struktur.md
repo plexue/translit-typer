@@ -55,10 +55,12 @@ Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `
 | `d722a5b` | `TODO.md`: zwei arabische Zeichen (U+0763) auf den Stand von `main` zurückgesetzt |
 | `4800cde` | Diese Datei (Status bestätigt, Umsetzung, offene Punkte); Head von PR #22 |
 
-PR #22 wurde am 2026-11-29 gemergt (Merge-Commit nicht gelesen). Ob `npm run check` und `npm test` vor dem Merge liefen, ist nicht belegt.
+PR #22 wurde am 2026-11-29 gemergt (Merge-Commit `345e6cd`, von GitHub gelesen). Ob `npm run check` und `npm test` vor dem Merge liefen, ist nicht belegt.
+
+Spätere Nachträge (2026-11-29, Branch `docs/todo-nachtrag`): PR #23 (Merge-Commit `7d3315e`) enthält nur den Commit `90f32f7` (T7 und Vormerkung in `TODO-1.8.2.md`). PR #24 (Merge-Commit `51b9e91`) enthält die Commits `d0aa8f1`, `74563b6`, `5a37199`, `b246b4b` und `046eaee` (T5 bestätigt, `TODO-1.9.0.md`, Zeile 1.9.0 in `TODO.md`, T2-Hinweis gestrichen). Ob `npm run check` und `npm test` liefen, ist für beide nicht belegt.
 
 Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Außer den beschlossenen Änderungen gab es nur die zwei Abweichungen, die mit `d722a5b` behoben sind. Der Satz in „Neue Schriften“ (Plan 1.8.1 → Verweis auf `DONE.md` und „Zurückgestellt“) wurde auf Wunsch des Nutzers angepasst.
 
 ## Offene Punkte
 
-- Branch `docs/todo-aufteilung` lokal und auf GitHub löschen (Nutzer), sofern nicht schon geschehen (nicht geprüft).
+- Branch `docs/todo-nachtrag` auf GitHub löschen und beide Branches (`docs/todo-aufteilung`, `docs/todo-nachtrag`) lokal löschen (Nutzer). `docs/todo-aufteilung` ist auf GitHub nicht mehr vorhanden (gelesen am 2026-11-29); der lokale Stand beider Branches ist nicht geprüft.
