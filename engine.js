@@ -3924,7 +3924,7 @@ Object.assign(EXAMPLES, {
   xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
   ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"],
   kkar: ["qazaq tili", "Ile, Altay, Tarbaghatay, Qaramay, Kuytun", "a ae b v g gh d e zh z iy k q l m n ng o oe p r s t w u ue f x h H ch sh y i iyw iya"],
-  shi: ["tashlHit", "Agadir, Tiznit, Tarudant, Tafrawt, Warzazat", "a i u b t j H x d r z Z s sh S D T gh ` f q k g l m n h w y"],
+  shi: ["tashlHit", "agadir, tiznit, tarudant, tafrawt, warzazat", "a i u b t j H x d r z Z s sh S D T gh ` f q k g l m n h w y"],
   ks: ["kaaeshur", "srinagar, anantnag, baramula, sopor, pahalgam, gulmarg", "a aa i ii y yy u uu e ee o oo ae aae oe ooe, p b t d tt dd k g ph th tth kh ts tsh ch chh j s z sh h m n w r rr l q x f gh S T D Z H"]
 });
 Object.assign(NOTES, {
