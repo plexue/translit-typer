@@ -28,21 +28,28 @@ Der Rest von `script.js`, `src/43-keysof.js`, `src/47m-register-v180.js`, die Gr
 
 ## Übernommene offene Punkte aus früheren Versionen
 
-Aus `TODO.md` übernommen (Entscheidung T3 in `docs/entscheidungen-allgemein/todo-struktur.md`), Text unverändert. Die Tag- und Release-Punkte stehen in `TODO-2.0.0.md`. Die Prüfung der Bestandssysteme in Version 1.8.2 nutzt diese Liste als Ausgangslage.
+Aus `TODO.md` und `TODO-1.8.1.md` übernommen (Entscheidungen T3 und T6 in `docs/entscheidungen-allgemein/todo-struktur.md`), Text unverändert. Die Tag- und Release-Punkte stehen in `TODO-2.0.0.md`. Die Prüfung der Bestandssysteme in Version 1.8.2 nutzt diese Liste als Ausgangslage.
 
 ### Offen aus Version 1.8.0
 
-Details je Schrift in `TODO-1.8.1.md`.
+#### Arabische Schrift
 
-- [ ] Swahili Ajami: Betonungsträger der vollen Konvention (vorletzte Silbe) fehlen.
-- [ ] Kasachisch (China): ц ё э sind abgeleitet, nicht belegt; Quellen uneinheitlich bei Х (ح oder خ).
-- [ ] Kaschmiri: Jazm über mittlerem -r und -j und feinere Reihenfolge der Kombinationszeichen fehlen.
-- [ ] Xiao'erjing: `-eng` in der Quelle uneinheitlich; Silben ohne Eintrag (ei, eng, den, kei, nia) bleiben lateinisch; Erhua fehlt; Formen von `bing` und `ling` prüfen.
-- [ ] Newa: Nukta-Formen für Newar nicht belegt; Ziffern, OM, Avagraha und Final Anusvara fehlen.
-- [ ] Lepcha: Quellen (r12a, Wikipedia) vollständig gegenlesen; `ʒ`, Nukta und Satzzeichen fehlen; Grenzfälle der Endkonsonanten.
-- [ ] Batak (Toba): Quellen vollständig gegenlesen; Kongressform 2022, `x`; Annahme `t` = ᯖ.
-- [ ] Alttürkisch: Yenisei-Buchstaben und ORKHON OP fehlen; Ligaturbedingungen außer oq und ök aus dem Vokal abgeleitet.
-- [ ] Todhri: Betonungszeichen und Ligatur të fehlen; Namensliste von Unicode 16.0 gegenlesen.
+- [ ] Swahili Ajami: Betonungsträger der vollen Konvention (vorletzte Silbe) sind nicht umgesetzt (Umfang war Variante B: Diakritika und Hamza).
+- [ ] Kasachisch (China): Die Lehnwortbuchstaben ц (`ts`), ё (`iyo`) und э (`e`) sind abgeleitet und nicht belegt; der Hinweis kennzeichnet sie. Belege suchen.
+- [ ] Kasachisch (China): Die Quellen sind bei Х uneinheitlich (Library of Congress und Wikipedia-Alphabettabelle ح, Wikipedia-Artikel zur Sprache خ). Umgesetzt: خ auf `x`, ح auf `H`; Е ist ە (die Library of Congress schreibt ه).
+- [ ] Kaschmiri: Das Jazm über mittlerem -r und -j und die feinere Reihenfolge der Kombinationszeichen sind nicht umgesetzt.
+- [ ] Xiao'erjing: Die Quelle führt `-eng` in beiden Reihenfolgen; `ceng` ist wie `cheng`, `deng` und `zeng` geschrieben. Silben ohne Eintrag (ei, eng, den, kei, nia) bleiben lateinisch, das r-Suffix (Erhua) ist nicht umgesetzt. Die Formen von `bing`, `ling`, `ming`, `ning`, `ping` gegen weitere Quellen prüfen. Das Alltags-System steht in den Ideen von `TODO.md`.
+
+#### Brahmi-Schriften
+
+- [ ] Newa: Die Nukta-Formen (`q K G z f .D .Dh`) sind für Newar nicht belegt. Nicht umgesetzt: Ziffern U+11450 bis U+11459, OM, Avagraha, Final Anusvara, Siddhi und Zeichen für Vedisch. `M` und `H` am Wortanfang bleiben Zeichen.
+- [ ] Lepcha: Die Quellen (r12a, Wikipedia) vollständig gegenlesen (das Abrufwerkzeug lieferte nur die Seitenanfänge), besonders Medialen, Endzeichen, ng-Regel und RAN. `ʒ` für ᰈ fehlt; RAN (`^`) wird überall zugelassen; Nukta U+1C37 und die Satzzeichen U+1C3B bis U+1C3F fehlen. Grenzfälle: `mangan` wird als ma-nga-n gelesen (`man\gan` trennt); `T`, `Th` und `D` am Wortanfang sind immer Retroflexe, Namen klein schreiben.
+- [ ] Batak (Toba): Die Quellen (r12a, Wikipedia) vollständig gegenlesen, besonders Toba-Vokalzeichen, `nd` und `mb` (nur Karo) und den Kongress 2022. Kongressform für `ka` (ᯄ᯦) und `ha` (ᯄ) später anbieten. `x` hat keinen Eintrag; `au` und `ai` werden als zwei Silben gesetzt. Annahme: `t` ergibt ᯖ (SOUTHERN TA) nach r12a. Weitere Dialekte stehen in den Ideen von `TODO.md`.
+
+#### Sonstige Schriften
+
+- [ ] Alttürkisch: Yenisei-Buchstaben (außer E, U+10C05) und ORKHON OP (U+10C30) nicht aufgenommen. Die Bedingungen der Ligaturen außer `oq` (hart) und `ök` (weich) und die Wahl hart oder weich bei gemischten Wörtern sind aus dem Vokal abgeleitet, nicht aus einer Quelle belegt (vom Nutzer bestätigt). Annahme: Ziffern und Satzzeichen bleiben unverändert. Die historische Schreibung ohne mittlere Vokale steht in den Ideen von `TODO.md`.
+- [ ] Todhri: Betonungszeichen nicht umgesetzt (der Antrag empfiehlt U+0301, U+0304, U+035E und U+0311 über OO); die Ligatur të (von Hahn) fehlt. Die Namensliste der Endfassung von Unicode 16.0 gegen den Antrag L2/20-188R2 gegenlesen (die Gegenprobe mit dem Noto-Beispielwort „gjithë“ passt). Automatische Vorgenasale und Clusterbuchstaben können von der Schreibung der Handschriften abweichen; `\` trennt. Annahmen: Ziffern und Satzzeichen unverändert, Großbuchstaben gelten wie Kleinbuchstaben.
 
 ### Offen aus Version 1.7.0
 
@@ -101,5 +108,4 @@ Details je Schrift in `TODO-1.8.1.md`.
 ## Offene Punkte
 
 - Die Tag- und Release-Punkte aus den Versionen 1.2.0, 1.3.0, 1.6.0 und 1.7.0 stehen in `TODO-2.0.0.md` (Entscheidung T4).
-- `CHANGES.md` Zeile 17 nennt für 1.8.0 die Datei `TODO-1.9.0.md`, die im Repo nicht gesehen wurde (alter Fehler im Changelog, kein Teil der Umsetzung).
 - Nicht von Muttersprachlern geprüft: Kennzeichnung in den Hinweisen, wo zutreffend.
