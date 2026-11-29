@@ -1,5 +1,8 @@
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Batak) ---------- */
 /* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/batak.md */
+REGIONS.find((r) => r.name === "Südostasien").ids.push("bbc");
+SCRIPTGROUPS.find((g) => g.name === "Indonesische Schriften").ids.push("bbc");
+SCRIPT_OF.bbc = "Indonesische Schriften";
 Object.assign(EXAMPLES, {
   bbc: ["toba, samosir, balige, parapat, tarutung, siborongborong", "horas, mauliate, hita, dongan, tondi, ambar, sombaon, nyaman", "a i u e é è ê o, ka ha ba pa ta da ga ja sa ma na nga nya ra la wa ya ca fa va za qa ki ku ke ko, kak kah kang kam kan kap kar kat, ka\\ng"]
 });

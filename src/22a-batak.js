@@ -1,5 +1,6 @@
 /* ---------- Batak (Toba): Daten für den nusa-Konverter (siehe 22-nusantara.js) ---------- */
 /* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/batak.md. Block U+1BC0 bis U+1BFF. */
+/* Region und Schriftgruppe trägt src/40f-texts-batak.js ein (REGIONS und SCRIPTGROUPS entstehen erst in 34 und 35). */
 NU_DATA.bbc = {
   cons: { p:"ᯇ", f:"ᯇ", v:"ᯇ", b:"ᯅ", t:"ᯖ", d:"ᯑ", j:"ᯐ", z:"ᯐ", k:"ᯂ", q:"ᯂ", h:"ᯂ", g:"ᯎ", s:"ᯘ", c:"ᯚ᯦",
           m:"ᯔ", n:"ᯉ", ng:"ᯝ", ny:"ᯠ", r:"ᯒ", l:"ᯞ", w:"ᯋ", y:"ᯛ" },
@@ -19,7 +20,4 @@ NU_DATA.bbc = {
   for (const v in d.ind) map[v] = d.ind[v];
   for (const k of ["k", "t", "p", "s"]) for (const v in d.sign) map[k + v] = d.cons[k] + d.sign[v];
   SCHEMES.bbc = { group:"Südostasien", label:"Batak (Toba)", type:"nusa", map };
-  REGIONS.find((r) => r.name === "Südostasien").ids.push("bbc");
-  SCRIPTGROUPS.find((g) => g.name === "Indonesische Schriften").ids.push("bbc");
-  SCRIPT_OF.bbc = "Indonesische Schriften";
 })();
