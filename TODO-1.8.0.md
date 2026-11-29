@@ -2,15 +2,19 @@
 
 Diese Datei sammelt Vorhaben und Anweisungen für die gerade entstehende Version. Sie wird nach jeder Runde beantworteter Fragen aktualisiert und vor dem Build mit `TODO.md` verglichen. `TODO.md` bleibt die Gesamtliste, hier steht die Detailfassung. Annahme, noch nicht bestätigt: Nach dem Release wird die Datei gelöscht, ihr Inhalt steht dann in `CHANGES.md`.
 
-Stand: 29.11.2026 (Querschnitt und alle elf Schriften entschieden; offen nur die Prüfungen unter „Vor dem Bauen im Code prüfen“).
+Stand: 29.11.2026 (alle elf Schriften entschieden; Tabellen und Beispiele liegen unter `docs/entscheidungen-1.8.0/`; offen sind nur die Prüfungen unter „Vor dem Bauen im Code prüfen“).
 
 ## Umfang
 
 - 11 Schriften: Swahili Ajami, Berber (Tashelhit), Uigurisch (arabisch), Kasachisch (China), Kaschmiri, Xiao'erjing, Alttürkisch (Orkhon), Batak (Toba), Todhri, Newa, Lepcha.
 - Zurückgestellt nach 1.8.1: Kabyle, Fula Ajami, Tai Viet, Blackfoot, Kirgisisch (arabisch).
-- Vier Pull Requests, ein Branch pro Gruppe (Namen nicht wie ein Tag). Gruppen: 1 Grundlagen, 2 arabische Schriften, 3 Brahmi-Schriften (Newa, Lepcha, Batak), 4 sonstige Schriften (Alttürkisch, Todhri) mit Abschluss.
+- Vier Pull Requests, ein Branch pro Gruppe: `feature/grundlagen-1-8-0`, `feature/arabisch-1-8-0`, `feature/brahmi-1-8-0`, `feature/sonstige-1-8-0` (keiner heißt wie ein Tag). Gruppen: 1 Grundlagen, 2 arabische Schriften, 3 Brahmi-Schriften (Newa, Lepcha, Batak), 4 sonstige Schriften (Alttürkisch, Todhri) mit Abschluss. Reihenfolge 1 bis 4, jeweils erst nach bestandenem Test und Merge der vorigen Gruppe.
 - `VERSION` in `sw.js` und `package.json` bleiben bis zum letzten PR bei 1.7.0. Zwischenstände mit Strg+Shift+R oder im privaten Fenster testen.
 - Vor dem Merge jedes PR: `git status --short` sauber, `npm run check`, `npm test`.
+- Entscheidungsdateien: `docs/entscheidungen-1.8.0/` (`kaschmiri.md`, `xiaoerjing.md`, `beispiele.md`; weitere je Schrift beim Bauen). Regel: Jede Tabelle, die zur Entscheidung vorgelegt wird, steht vorher in der Datei der jeweiligen Schrift; diese Datei verweist nur darauf.
+- Arbeitsteilung (29.11.2026 bestätigt): Der Assistent schreibt neue Dateien in `src/` und neue Testdateien auf den jeweiligen Branch (je nach Bestätigung). Er kann Code und Tests nicht ausführen. Der Nutzer holt den Branch, führt `npm run build`, `npm run check` und `npm test` aus und meldet Fehlermeldungen. Änderungen an `script.js`, `index.html`, `style.css` und `CHANGES.md` gibt es als gezielte Anweisungen (Suchtext, Einfügestelle) zum lokalen Einfügen.
+- Zeichentabellen für Newa, Lepcha und Batak werden aus den Unicode-Namen und den r12a-Notes gebaut, unter `docs/entscheidungen-1.8.0/` abgelegt und beim Testen in der Schema-Übersicht geprüft; die Todhri-Vokale kommen aus dem Unicode-Antrag.
+- Hinweistexte entwirft der Assistent ohne eigene Bestätigungsrunde in einer neuen Datei unter `src/`; Prüfung in der Oberfläche.
 
 ## Beschlossen: Querschnitt
 
@@ -54,7 +58,7 @@ Sonderzeichen-Tasten: gibt es in der Oberfläche nicht, kein Arbeitspunkt.
 ## Beschlossen: Grundlagen (Gruppe 1)
 
 - Allgemeiner Mechanismus für Varianten-Schalter neben `vowels` (Oberfläche, Speicherung, Tests). Erster Nutzer ist Xiao'erjing (q und j).
-- Beispiele: `src/50a-examples-merged.js` führt `EXAMPLES[id]` pro Schrift zu einem Eintrag mit Zeilenumbrüchen zusammen (Übergangslösung). Quelldateien bleiben unberührt, der Markdown-Modus behält sein Beispiel. Der Hinweis zu drei Beispielen in `index.html` wird angepasst.
+- Beispiele: `src/50a-examples-merged.js` führt `EXAMPLES[id]` pro Schrift zu einem Eintrag mit Zeilenumbrüchen zusammen (Übergangslösung). Quelldateien bleiben unberührt, der Markdown-Modus behält sein Beispiel. Der Hinweis zu drei Beispielen in `index.html` wird angepasst. Die Entwürfe für die elf neuen Schriften stehen bestätigt in `docs/entscheidungen-1.8.0/beispiele.md`.
 - Schriftwechsel: Beispiel nur laden, wenn das Eingabefeld leer ist oder genau das Beispiel der vorherigen Schrift enthält. Beim Seitenstart wird nichts geladen. Der Markdown-Modus bleibt beim Wechsel unverändert.
 - Tests: je neue Schrift 5 bis 10 feste Fälle (auch für Sonderregeln) und eine Prüfung, dass bestehende Einträge in `tests/golden.json` unverändert bleiben. `tests/schemes.test.js` und `tests/ui-smoke.test.js` auf die Annahme „drei Beispiele“ prüfen. `tests/vowels.test.js` mitpflegen.
 
@@ -93,7 +97,7 @@ Eingabe (ASCII; Akzentzeichen siehe unten):
 - е = ە (die LoC schreibt ه; ە gewählt, weil die Weichwort-Regel daran hängt).
 - Wortmarke ٴ (U+0674) steht getrennt vor dem ersten Buchstaben (nie die zusammengesetzten Formen ٵ ٶ ٷ ٸ). Automatik: Marke, wenn das Wort mindestens einen vorderen Vokal (`ae`, `oe`, `ue`, `i`) und keinen hinteren (`a`, `o`, `u`, `y`) und keinen hinteren Konsonanten (`q`, `gh`) enthält; neutral sind `e`, `iy`, `w`. Enthält das Wort schon ە, ك oder گ, bekommt es keine Marke. `\` unterdrückt, `~` erzwingt.
 - Lehnwörter: щ = `shsh` (شش, belegt); ц = `ts`, ё = `iyo`, э = `e` sind abgeleitet und nicht belegt (im Hinweis so kennzeichnen). `'` steht für ъ und ь und wird weggelassen.
-- Akzentzeichen (Vorschlag, nicht ausdrücklich bestätigt): ä = `ae`, ö = `oe`, ü = `ue`, ğ = `gh`, ñ = `ng`, ş = `sh`, ç = `ch`. ı wird nicht akzeptiert (in Wikipedia-Tabellen für і und nicht für ы), es bleibt unverändert.
+- Akzentzeichen (bestätigt): ä = `ae`, ö = `oe`, ü = `ue`, ğ = `gh`, ñ = `ng`, ş = `sh`, ç = `ch`. ı wird nicht akzeptiert (in Wikipedia-Tabellen für і und nicht für ы), es bleibt unverändert.
 - Wo ein Digraph aus zwei Einzelbuchstaben bestehen soll, trennt `\` (zum Beispiel `n\g`).
 
 ### Uigurisch (`ugar`)
@@ -107,11 +111,12 @@ Quellen: r12a (Uighur orthography notes), Wikipedia (Uyghur Latin alphabet), ken
 
 ### Xiao'erjing (`xej`)
 
-Quelle: Wikipedia (Xiao'erjing, vollständige Pinyin-Silbentabelle nach Sobieroj 2019), sinoarabica. Nicht von Muttersprachlern geprüft.
+Quelle: Wikipedia (Xiao'erjing, vollständige Pinyin-Silbentabelle nach Sobieroj 2019), sinoarabica. Nicht von Muttersprachlern geprüft. Silbentabelle, Linxia-Regeln und Auffälligkeiten der Quelle: `docs/entscheidungen-1.8.0/xiaoerjing.md`.
 
 - Grundlage ist die Silbentabelle (Moschee-System). Linxia-Variante über den Schalter: j mit د statt ڭ (ݣ), q mit ٿ statt ک.
 - Das Programm zerlegt ein Pinyin-Wort selbst in Silben (längste Übereinstimmung zuerst); `'` oder `-` trennt von Hand (xi'an). Zwischen den Silben eines Wortes steht ZWNJ (U+200C).
 - Silben, die nicht in der Tabelle stehen (zum Beispiel ei, eng), bleiben als lateinischer Text stehen; der Hinweis nennt das.
+- `ceng` wird ڞ + Kasratan + Sukun (ڞٍْ, ohne ZWNJ), wie `cheng` und `deng` (Entscheidung 29.11.2026; die Quelle schreibt Sukun, ZWNJ, Kasratan).
 - `v` und `ü` gelten beide für ü; Tonzahlen (ma3) und Tonzeichen (mǎ) werden angenommen und weggelassen.
 - Arabische und persische Wörter in `[...]` (Inhalt im Arabisch-Schema) oder mit `@` vor einem einzelnen Wort. Alltags-System wartet auf eine belegte Quelle (siehe `TODO.md`).
 
@@ -130,13 +135,13 @@ Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 19
 Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Muttersprachlern geprüft.
 
 - Basis ist das Persisch-Schema (`src/29-perso-arabic.js`), aber mit arabischem ك und ي statt ک und ی.
-- `g` → ݣ; `Z` und `ẓ` → ڞ; normales ظ (U+0638) über `Z~` (Vorschlag, nicht ausdrücklich bestätigt, aber ظ muss erreichbar sein).
+- `g` → ݣ; `Z` und `ẓ` → ڞ; normales ظ (U+0638) über `Z~` (bestätigt).
 - Sonderzeichen werden akzeptiert: ɣ und γ → غ, ɛ und ε → ع, c und š → ش, ž → ژ, ṛ → ر. Das Backtick für ع bleibt. Die Punktzeichen ṣ ṭ ḍ ḥ und die Großbuchstaben `S T D H` ergeben ص ط ض ح.
 - Vokale: `a` → ا am Anfang und Ende, in der Mitte nichts; `i` → اي, ي, ي (Anfang, Mitte, Ende); `u` → او, و, و; `aa` → ا überall. Kein Vokalzeichen-Schalter.
 
 ### Kaschmiri (`ks`)
 
-- Vokal- und Konsonantentabelle sind bestätigt. Die Tabelle steht nicht in dieser Datei, sie wird beim Bauen aus der Quelle neu vorgelegt und geprüft.
+- Vokal- und Konsonantentabelle, Regeln und die Regel für `y` (vor Vokal Halbvokal ی, sonst Vokal ɨ) stehen bestätigt in `docs/entscheidungen-1.8.0/kaschmiri.md`.
 - Vokalzeichen stehen immer, auch am Wortanfang; Palatalisierung mit `'`, Nasalierung mit `~`.
 - Einschränkungen bei Jazm und Reihenfolge der Zeichen kommen in den Hinweis. Nicht von Muttersprachlern geprüft.
 
@@ -148,7 +153,7 @@ Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Mutterspra
 
 ## Beschlossen: sonstige Schriften (Gruppe 4)
 
-- Alttürkisch (Orkhon): Richtung rechts nach links, nur Orkhon-Zeichen (Ausnahme 𐰅 für e). Vokale `a o u i e`, `ae ö ue` für ä ö ü, `ı` oder `ii` für ı; `y` und `j` sind der Halbvokal. Konsonanten `ch sh ng ny z m p`, `k` und `q` sowie `g` und `gh` bilden je eine Reihe. Hart oder weich wählt das Programm aus den Vokalen des Wortes, ohne Vokal hart, `~` erzwingt weich. Alle eingetippten Vokale werden geschrieben. Ligaturen (ič/či, ıq/qı, nč, ny, lt, nt, aš, ot/ut, baš, oq, ök) werden automatisch gesetzt, die längste Folge gewinnt, `\` unterdrückt. Leerzeichen werden zum Worttrenner U+205A. Noto Sans Old Turkic.
+- Alttürkisch (Orkhon): Richtung rechts nach links, nur Orkhon-Zeichen (Ausnahme 𐰅 für e). Vokale `a o u i e`, `ae oe ue` für ä ö ü (ä ö ü selbst werden ebenfalls akzeptiert), `ı` oder `ii` für ı; `y` und `j` sind der Halbvokal. Konsonanten `ch sh ng ny z m p`, `k` und `q` sowie `g` und `gh` bilden je eine Reihe. Hart oder weich wählt das Programm aus den Vokalen des Wortes, ohne Vokal hart, `~` erzwingt weich. Alle eingetippten Vokale werden geschrieben. Ligaturen (ič/či, ıq/qı, nč, ny, lt, nt, aš, ot/ut, baš, oq, ök) werden automatisch gesetzt, die längste Folge gewinnt, `\` unterdrückt. Leerzeichen werden zum Worttrenner U+205A. Noto Sans Old Turkic.
 - Todhri: Eingabe nach dem modernen albanischen Alphabet mit `dh gj ll nj rr sh th xh zh`, `c~` und `e~` (auch `ç` und `ë`). Vorgenasalierte Buchstaben (`mb nd ng ngj nx nxh`) und Clusterbuchstaben (`sht st sk ps`) setzt die Engine automatisch, die längste Folge gewinnt, `\` unterdrückt. Griechische Buchstaben γ ϛ ξ χ ψ ω werden als Eingabe angenommen. Die Vokaltabelle kommt aus dem Unicode-Antrag und wird vor dem Bauen vorgelegt. Die Ausgabe wird nicht normalisiert (EI und U zerlegen sich bei NFD). Noto Serif Todhri.
 - Schriftarten in `index.html`, `style.css` und `NOTICE.md` eintragen: Newa, Lepcha, Batak, Old Turkic, Todhri.
 
@@ -164,13 +169,13 @@ Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Mutterspra
 
 ## Offen: Entscheidung ausstehend
 
-Alle Punkte sind entschieden. Bei Kasachisch sind die Akzentzeichen ä ö ü ğ ñ ş ç bestätigt, ı nicht. Bei Berber ist `Z~` für ظ bestätigt. Nur die beim Bauen vorzulegenden Tabellen bleiben offen: Kaschmiri, Todhri-Vokale, Zeichenzuordnung bei Newa, Lepcha und Batak.
+Keine Entscheidung offen. Beim Bauen und Testen zu prüfen: Zeichentabellen für Newa, Lepcha und Batak (aus Unicode-Namen und r12a, abgelegt in `docs/entscheidungen-1.8.0/`, geprüft in der Schema-Übersicht), Todhri-Vokale (Unicode-Antrag), Reihenfolge der Kombinationszeichen bei Kaschmiri und `bing`/`ling`-Formen bei Xiao'erjing.
 
 ## Anweisungen für den Build
 
-1. Eigenen Branch anlegen, Name nicht wie ein Tag.
+1. Eigenen Branch anlegen (Namen siehe Umfang), Name nicht wie ein Tag.
 2. Änderungen in `src/`, nicht in `engine.js`; danach `npm run build`.
-3. Große Dateien (`script.js`, `engine.js`, `CHANGES.md`, `index.html`, `style.css`) nur mit gezielten Änderungen vom Nutzer lokal; neue Dateien in `src/` kann der Assistent komplett anlegen, vorher prüfen, ob der Name existiert.
+3. Große Dateien (`script.js`, `engine.js`, `CHANGES.md`, `index.html`, `style.css`) nur mit gezielten Änderungen vom Nutzer lokal; neue Dateien in `src/` kann der Assistent komplett anlegen, vorher prüfen, ob der Name existiert. Der Assistent führt weder Code noch Tests aus; der Nutzer meldet Fehler.
 4. Tests schreiben oder anpassen; `npm run check` und `npm test`. `tests/golden.json` nur mit `npm run golden` neu erzeugen, danach `git diff --numstat` (keine gelöschten Zeilen).
 5. Oberfläche im Browser testen (Strg+Shift+R, bei Cache-Problemen Service Worker abmelden oder privates Fenster).
 6. Vor jedem Commit `git status --short`, gezielt `git add` mit Dateinamen, committen, pushen.
@@ -180,7 +185,7 @@ Alle Punkte sind entschieden. Bei Kasachisch sind die Akzentzeichen ä ö ü ğ 
 ## Vergleich vor dem Build
 
 - [ ] Diese Datei gegen den Abschnitt „Plan Version 1.8.0“ in `TODO.md` abgleichen; Abweichungen klären.
-- [ ] Korrektur in `TODO.md`: Der Punkt „Auswahlmenü: zusätzlich nach Schriftfamilie gruppieren“ ist überholt, die Ansicht nach Schriftsystem besteht bereits (`SCRIPTGROUPS`). Punkt streichen. Ebenso den Punkt „Sonderzeichen-Tasten“, falls er dort steht.
-- [ ] Neuer Punkt in `TODO.md` (bis 2.5.0): Lehnwörter, allgemein (fremdschriftige Wörter im Text für alle Schriften) und speziell Arabisch, Persisch und Russisch bei Kasachisch und Xiao'erjing.
-- [ ] Alle Punkte unter „Offen“ sind entschieden oder als Annahme gekennzeichnet.
+- [x] Korrektur in `TODO.md`: Der Punkt „Auswahlmenü: zusätzlich nach Schriftfamilie gruppieren“ ist gestrichen (Commit `d97a2dc`); „Sonderzeichen-Tasten“ stand dort nicht.
+- [x] Neuer Punkt in `TODO.md` (bis 2.5.0): Lehnwörter, allgemein und speziell Arabisch, Persisch und Russisch bei Kasachisch und Xiao'erjing (Commit `d97a2dc`).
+- [x] Alle Punkte unter „Offen“ sind entschieden oder als Annahme gekennzeichnet (Newa als Annahme).
 - [ ] Alle als „nicht muttersprachlich geprüft“ zu kennzeichnenden Zuordnungen sind in den Hinweisen vermerkt.
