@@ -2,7 +2,7 @@
 
 Diese Datei sammelt Vorhaben und Anweisungen für die gerade entstehende Version. Sie wird nach jeder Runde beantworteter Fragen aktualisiert und vor dem Build mit `TODO.md` verglichen. `TODO.md` bleibt die Gesamtliste, hier steht die Detailfassung. Annahme, noch nicht bestätigt: Nach dem Release wird die Datei gelöscht, ihr Inhalt steht dann in `CHANGES.md`.
 
-Stand: 29.11.2026 (alle elf Schriften entschieden; Tabellen und Beispiele liegen unter `docs/entscheidungen-1.8.0/`; offen sind nur die Prüfungen unter „Vor dem Bauen im Code prüfen“).
+Stand: 29.11.2026 (alle elf Schriften entschieden; Gruppe 1 gebaut und getestet, Pull Request offen; Tabellen und Beispiele liegen unter `docs/entscheidungen-1.8.0/`; offen sind nur die Prüfungen unter „Vor dem Bauen im Code prüfen“).
 
 ## Umfang
 
@@ -12,7 +12,7 @@ Stand: 29.11.2026 (alle elf Schriften entschieden; Tabellen und Beispiele liegen
 - `VERSION` in `sw.js` und `package.json` bleiben bis zum letzten PR bei 1.7.0. Zwischenstände mit Strg+Shift+R oder im privaten Fenster testen.
 - Vor dem Merge jedes PR: `git status --short` sauber, `npm run check`, `npm test`.
 - Entscheidungsdateien: `docs/entscheidungen-1.8.0/` (`kaschmiri.md`, `xiaoerjing.md`, `beispiele.md`; weitere je Schrift beim Bauen). Regel: Jede Tabelle, die zur Entscheidung vorgelegt wird, steht vorher in der Datei der jeweiligen Schrift; diese Datei verweist nur darauf.
-- Arbeitsteilung (29.11.2026 bestätigt): Der Assistent schreibt neue Dateien in `src/` und neue Testdateien auf den jeweiligen Branch (je nach Bestätigung). Er kann Code und Tests nicht ausführen. Der Nutzer holt den Branch, führt `npm run build`, `npm run check` und `npm test` aus und meldet Fehlermeldungen. Änderungen an `script.js`, `index.html`, `style.css` und `CHANGES.md` gibt es als gezielte Anweisungen (Suchtext, Einfügestelle) zum lokalen Einfügen.
+- Arbeitsteilung (29.11.2026 bestätigt): Der Assistent schreibt neue Dateien in `src/` und neue Testdateien auf den jeweiligen Branch (je nach Bestätigung). Er kann Code und Tests nicht ausführen. Der Nutzer holt den Branch, führt `npm run build`, `npm run check` und `npm test` aus und meldet Fehlermeldungen. Änderungen an `script.js`, `index.html`, `style.css` und `CHANGES.md` gibt es als gezielte Anweisungen (Suchtext, Einfügestelle) zum lokalen Einfügen. Lokale Befehle stehen immer in Codeblöcken.
 - Zeichentabellen für Newa, Lepcha und Batak werden aus den Unicode-Namen und den r12a-Notes gebaut, unter `docs/entscheidungen-1.8.0/` abgelegt und beim Testen in der Schema-Übersicht geprüft; die Todhri-Vokale kommen aus dem Unicode-Antrag.
 - Hinweistexte entwirft der Assistent ohne eigene Bestätigungsrunde in einer neuen Datei unter `src/`; Prüfung in der Oberfläche.
 
@@ -34,7 +34,7 @@ Kürzel, Region und Schriftgruppe (`REGIONS` in `src/34-regions.js`, `SCRIPTGROU
 | Batak (Toba) | `bbc` | Südostasien | Indonesische Schriften |
 | Todhri | `todr` | Historisches Europa | Weitere Schriften |
 
-Belegt und zu meiden: `ug`, `kk`, `tod`, `ota`.
+Belegt und zu meiden: `ug`, `kk`, `tod`, `ota`. Alle elf Kürzel der Tabelle sind frei (29.11.2026 gegen die gebaute `engine.js` geprüft: kein Eintrag in `SCHEMES`).
 
 Steuerzeichen:
 
@@ -47,20 +47,23 @@ Hinweise (`src/39p-notes-short.js` oder neue Datei):
 - Inhalt in dieser Reihenfolge: Eingabebesonderheiten (Automatik, `\`, `~`, Großbuchstaben bei Emphatischen, Schalter), bekannte Einschränkungen, zuletzt „Nicht von Muttersprachlern geprüft.“
 - Nicht in den Hinweis: Quellen (gehören in `CHANGES.md` und `NOTICE.md`), Geschichte der Schrift und alles, was die Zeichentabelle schon zeigt.
 
-Varianten-Schalter:
+Varianten-Schalter (in Gruppe 1 gebaut, siehe dort):
 
-- Auswahlliste statt Checkbox; Titel und Optionen liefert das Schema, der Schalter erscheint nur bei Schriften mit Varianten. Die Wahl wird wie beim Vokalzeichen-Schalter gespeichert, falls dieser speichert (prüfen).
+- Auswahlliste statt Checkbox; Titel und Optionen liefert das Schema, der Schalter erscheint nur bei Schriften mit Varianten.
 - Xiao'erjing: Titel „Schreibung von q und j“, Optionen „Moschee-System (Standard)“ und „Linxia“.
-- Anbindung über `opts` in `convert(text, opts)` (laut `src/47-interface.js` für Optionen reserviert).
+- Anbindung über `opts` in `convert(text, opts)`: Der Konverter liest `opts.variant`; fehlt der Schlüssel, gilt die Standardvariante.
 
 Sonderzeichen-Tasten: gibt es in der Oberfläche nicht, kein Arbeitspunkt.
 
-## Beschlossen: Grundlagen (Gruppe 1)
+## Gruppe 1: Grundlagen (gebaut und getestet, Branch `feature/grundlagen-1-8-0`)
 
-- Allgemeiner Mechanismus für Varianten-Schalter neben `vowels` (Oberfläche, Speicherung, Tests). Erster Nutzer ist Xiao'erjing (q und j).
-- Beispiele: `src/50a-examples-merged.js` führt `EXAMPLES[id]` pro Schrift zu einem Eintrag mit Zeilenumbrüchen zusammen (Übergangslösung). Quelldateien bleiben unberührt, der Markdown-Modus behält sein Beispiel. Der Hinweis zu drei Beispielen in `index.html` wird angepasst. Die Entwürfe für die elf neuen Schriften stehen bestätigt in `docs/entscheidungen-1.8.0/beispiele.md`.
-- Schriftwechsel: Beispiel nur laden, wenn das Eingabefeld leer ist oder genau das Beispiel der vorherigen Schrift enthält. Beim Seitenstart wird nichts geladen. Der Markdown-Modus bleibt beim Wechsel unverändert.
-- Tests: je neue Schrift 5 bis 10 feste Fälle (auch für Sonderregeln) und eine Prüfung, dass bestehende Einträge in `tests/golden.json` unverändert bleiben. `tests/schemes.test.js` und `tests/ui-smoke.test.js` auf die Annahme „drei Beispiele“ prüfen. `tests/vowels.test.js` mitpflegen.
+Stand 29.11.2026: Browsertest bestanden, 166 Tests grün, `tests/golden.json` unverändert. Commits: `e0f432f` (Assistent: Logik und Tests), `9f2017a` (Nutzer: Oberfläche).
+
+- Varianten-Schalter: Ein Schema trägt `variantTitle` und `variants: [{ key, label }]`, der erste Eintrag ist der Standard. `pickVariant` und `convOptions` stehen in `src/47l-variants.js`. `convOptions` setzt `opts.variant` nur bei einer Nicht-Standard-Variante und `opts.vowels` nur bei `vocalize`. Die Wahl steht je Schrift unter `translit.variant.<id>` (der Vokalzeichen-Schalter speichert dagegen global unter `translit.vowels`). Oberfläche: `#variantOpt` mit `#variantSelect` unter dem Vokalzeichen-Block, `buildVariantOpt()` in `script.js`. Der Worker reicht `opts` unverändert durch. Erster Nutzer folgt mit Xiao'erjing in Gruppe 2; bis dahin zeigt keine Schrift den Schalter.
+- Beispiele: `src/50a-examples-merged.js` legt `EXAMPLE_TEXTS[id]` an (die Beispiele einer Schrift, mit Zeilenumbruch verbunden). `EXAMPLES` bleibt unverändert und ist die Quelle für `golden.json`, `mdSample` (Markdown-Beispiel) und die Menü-Vorschau. Beispiele sind Zeichenketten; die Entwürfe für die elf neuen Schriften (`docs/entscheidungen-1.8.0/beispiele.md`) kommen als `EXAMPLES`-Einträge, `EXAMPLE_TEXTS` entsteht automatisch. Der Hinweistext zu drei Beispielen in `index.html` ist angepasst.
+- Schriftwechsel: Das Sprachmenü (`choose` in `script.js`) lädt das Beispiel nur, wenn das Eingabefeld leer ist oder genau das Beispiel der vorherigen Schrift enthält. Sprach-Chip und der Knopf „Beispiel“ laden immer das Beispiel der Schrift. Beim Seitenstart wird nichts geladen. Der Markdown-Modus bleibt unverändert.
+- Tests: `tests/variants.test.js` (fünf Tests: Auswahl, Optionen, Schriften ohne Varianten, `EXAMPLE_TEXTS`, Zeilenumbruch-Gleichheit über alle Schriften) und ein Test in `tests/ui-smoke.test.js` für den Schalter. `tests/schemes.test.js` und `tests/ui-smoke.test.js` hatten keine Annahme „drei Beispiele“. `tests/vowels.test.js` bleibt bis Gruppe 2 unverändert; dort muss die feste Liste der vokalisierbaren Schriften um `sw` erweitert werden, falls Swahili Ajami `vocalize` nutzt.
+- Für den Changelog des letzten PR: `EXAMPLE_TEXTS` statt Zusammenführen von `EXAMPLES` (Begründung: `golden.json` prüft `EXAMPLES` index-weise); Beispiel ist nun ein mehrzeiliger Text je Schrift.
 
 ## Beschlossen: arabische Schriften (Gruppe 2)
 
@@ -135,7 +138,7 @@ Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 19
 Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Muttersprachlern geprüft.
 
 - Basis ist das Persisch-Schema (`src/29-perso-arabic.js`), aber mit arabischem ك und ي statt ک und ی.
-- `g` → ݣ; `Z` und `ẓ` → ڞ; normales ظ (U+0638) über `Z~` (bestätigt).
+- `g` → ڭ; `Z` und `ẓ` → ڞ; normales ظ (U+0638) über `Z~` (bestätigt).
 - Sonderzeichen werden akzeptiert: ɣ und γ → غ, ɛ und ε → ع, c und š → ش, ž → ژ, ṛ → ر. Das Backtick für ع bleibt. Die Punktzeichen ṣ ṭ ḍ ḥ und die Großbuchstaben `S T D H` ergeben ص ط ض ح.
 - Vokale: `a` → ا am Anfang und Ende, in der Mitte nichts; `i` → اي, ي, ي (Anfang, Mitte, Ende); `u` → او, و, و; `aa` → ا überall. Kein Vokalzeichen-Schalter.
 
@@ -153,15 +156,15 @@ Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Mutterspra
 
 ## Beschlossen: sonstige Schriften (Gruppe 4)
 
-- Alttürkisch (Orkhon): Richtung rechts nach links, nur Orkhon-Zeichen (Ausnahme 𐰅 für e). Vokale `a o u i e`, `ae oe ue` für ä ö ü (ä ö ü selbst werden ebenfalls akzeptiert), `ı` oder `ii` für ı; `y` und `j` sind der Halbvokal. Konsonanten `ch sh ng ny z m p`, `k` und `q` sowie `g` und `gh` bilden je eine Reihe. Hart oder weich wählt das Programm aus den Vokalen des Wortes, ohne Vokal hart, `~` erzwingt weich. Alle eingetippten Vokale werden geschrieben. Ligaturen (ič/či, ıq/qı, nč, ny, lt, nt, aš, ot/ut, baš, oq, ök) werden automatisch gesetzt, die längste Folge gewinnt, `\` unterdrückt. Leerzeichen werden zum Worttrenner U+205A. Noto Sans Old Turkic.
+- Alttürkisch (Orkhon): Richtung rechts nach links, nur Orkhon-Zeichen (Ausnahme 𐠅 für e). Vokale `a o u i e`, `ae oe ue` für ä ö ü (ä ö ü selbst werden ebenfalls akzeptiert), `ı` oder `ii` für ı; `y` und `j` sind der Halbvokal. Konsonanten `ch sh ng ny z m p`, `k` und `q` sowie `g` und `gh` bilden je eine Reihe. Hart oder weich wählt das Programm aus den Vokalen des Wortes, ohne Vokal hart, `~` erzwingt weich. Alle eingetippten Vokale werden geschrieben. Ligaturen (ič/či, ıq/qı, nč, ny, lt, nt, aš, ot/ut, baš, oq, ök) werden automatisch gesetzt, die längste Folge gewinnt, `\` unterdrückt. Leerzeichen werden zum Worttrenner U+205A. Noto Sans Old Turkic.
 - Todhri: Eingabe nach dem modernen albanischen Alphabet mit `dh gj ll nj rr sh th xh zh`, `c~` und `e~` (auch `ç` und `ë`). Vorgenasalierte Buchstaben (`mb nd ng ngj nx nxh`) und Clusterbuchstaben (`sht st sk ps`) setzt die Engine automatisch, die längste Folge gewinnt, `\` unterdrückt. Griechische Buchstaben γ ϛ ξ χ ψ ω werden als Eingabe angenommen. Die Vokaltabelle kommt aus dem Unicode-Antrag und wird vor dem Bauen vorgelegt. Die Ausgabe wird nicht normalisiert (EI und U zerlegen sich bei NFD). Noto Serif Todhri.
 - Schriftarten in `index.html`, `style.css` und `NOTICE.md` eintragen: Newa, Lepcha, Batak, Old Turkic, Todhri.
 
 ## Vor dem Bauen im Code prüfen
 
-- [ ] Kürzel gegen alle Einträge in `SCHEMES` prüfen (nicht nur `REGIONS` und `SCRIPTGROUPS`).
-- [ ] `~` ist in keinem Schema und in keiner Tastenregel belegt.
-- [ ] Vokalzeichen-Schalter: Beschriftung und Speicherung in `script.js` nachlesen.
+- [x] Kürzel gegen alle Einträge in `SCHEMES` prüfen: erledigt 29.11.2026, alle elf frei (Abfrage gegen die gebaute `engine.js`).
+- [ ] `~` ist in keinem Schema und in keiner Tastenregel belegt. Stand: In den Hinweistexten von `index.html` kommt `~` bei Mongolisch/Mandschu/Sibe/Todo (`~0` bis `~4`), Swanisch (`a~ o~ u~`) und Khmer vor; das betrifft keine der elf neuen Schriften. Die Konverter selbst sind noch nicht durchsucht.
+- [x] Vokalzeichen-Schalter: Beschriftung und Speicherung in `script.js` nachgelesen. Er speichert global (`translit.vowels`, „0“ oder „1“), Standard aus; `convOpts()` setzt `vowels` nur bei `vocalize`. Bei Swahili Ajami ist „Standard an“ festgelegt: Das braucht einen eigenen Standardwert je Schema (Gruppe 2 klären, `vowelsOn` kennt bisher nur einen globalen Wert).
 - [ ] Welche Konverter-Typen (`CONVERTERS` in `src/47-interface.js`) die neuen Schriften nutzen: bestehender Typ (`perso`, `abugida`, …) oder neuer. Berber kann `perso` mit eigener Tabelle nutzen; im Persisch-Schema ist `'` das Hamza (ء), das kollidiert mit `'` als Aspirations- und Trennzeichen bei Swahili, Uigurisch und Kasachisch.
 - [ ] Zeichen außerhalb der Basisebene (Newa U+114xx, Alttürkisch U+10C00, Todhri U+105C0): `charCodeAt` und `String.fromCharCode` in den Konvertern durch `codePointAt` und `fromCodePoint` ersetzen oder prüfen.
 - [ ] Batak über den `nusa`-Typ: `fin`, `vir` und `dropCoda` für Pangolat prüfen; `vtoks` und `NU_ALL` kennen `e` und `é` bereits.
@@ -169,14 +172,14 @@ Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Mutterspra
 
 ## Offen: Entscheidung ausstehend
 
-Keine Entscheidung offen. Beim Bauen und Testen zu prüfen: Zeichentabellen für Newa, Lepcha und Batak (aus Unicode-Namen und r12a, abgelegt in `docs/entscheidungen-1.8.0/`, geprüft in der Schema-Übersicht), Todhri-Vokale (Unicode-Antrag), Reihenfolge der Kombinationszeichen bei Kaschmiri und `bing`/`ling`-Formen bei Xiao'erjing.
+Keine Entscheidung offen. Beim Bauen und Testen zu prüfen: Zeichentabellen für Newa, Lepcha und Batak (aus Unicode-Namen und r12a, abgelegt in `docs/entscheidungen-1.8.0/`, geprüft in der Schema-Übersicht), Todhri-Vokale (Unicode-Antrag), Reihenfolge der Kombinationszeichen bei Kaschmiri und `bing`/`ling`-Formen bei Xiao'erjing. Neu aus Gruppe 1: Standardwert des Vokalzeichen-Schalters je Schema (Swahili Ajami, siehe oben).
 
 ## Anweisungen für den Build
 
 1. Eigenen Branch anlegen (Namen siehe Umfang), Name nicht wie ein Tag.
-2. Änderungen in `src/`, nicht in `engine.js`; danach `npm run build`.
+2. Änderungen in `src/`, nicht in `engine.js`; danach `npm run build`. Neue Dateinamen müssen `^\d+[a-z]?-.*\.js$` entsprechen (ein Buchstabe nach der Zahl) und sortieren nach diesem Namen.
 3. Große Dateien (`script.js`, `engine.js`, `CHANGES.md`, `index.html`, `style.css`) nur mit gezielten Änderungen vom Nutzer lokal; neue Dateien in `src/` kann der Assistent komplett anlegen, vorher prüfen, ob der Name existiert. Der Assistent führt weder Code noch Tests aus; der Nutzer meldet Fehler.
-4. Tests schreiben oder anpassen; `npm run check` und `npm test`. `tests/golden.json` nur mit `npm run golden` neu erzeugen, danach `git diff --numstat` (keine gelöschten Zeilen).
+4. Tests schreiben oder anpassen; `npm run check` und `npm test`. Neue Schriften brauchen Einträge in `tests/golden.json`: Der Test meldet sonst Abweichungen für jede ID ohne Eintrag. `tests/golden.json` nur mit `npm run golden` neu erzeugen, danach `git diff --numstat` (keine gelöschten Zeilen). In Gruppe 1 blieb die Datei unverändert.
 5. Oberfläche im Browser testen (Strg+Shift+R, bei Cache-Problemen Service Worker abmelden oder privates Fenster).
 6. Vor jedem Commit `git status --short`, gezielt `git add` mit Dateinamen, committen, pushen.
 7. Nach dem letzten PR: Version in `package.json` und `sw.js`, Eintrag ganz oben in `CHANGES.md` (Neu, Beispiel, Geändert, Testzahl, Hinweis zu `golden.json`), Texte in `README.md`, `index.html`, `src/`, Quellen und Schriftarten in `NOTICE.md`.
