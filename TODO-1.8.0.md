@@ -2,7 +2,7 @@
 
 Diese Datei sammelt Vorhaben und Anweisungen für die gerade entstehende Version. Sie wird nach jeder Runde beantworteter Fragen aktualisiert und vor dem Build mit `TODO.md` verglichen. `TODO.md` bleibt die Gesamtliste, hier steht die Detailfassung. Annahme, noch nicht bestätigt: Nach dem Release wird die Datei gelöscht, ihr Inhalt steht dann in `CHANGES.md`.
 
-Stand: 29.11.2026 (Querschnitt sowie Kasachisch, Uigurisch, Xiao'erjing, Swahili Ajami und Berber entschieden; Kaschmiri und Gruppen 3 und 4 offen).
+Stand: 29.11.2026 (Querschnitt und alle elf Schriften entschieden; offen nur die Prüfungen unter „Vor dem Bauen im Code prüfen“).
 
 ## Umfang
 
@@ -35,7 +35,7 @@ Belegt und zu meiden: `ug`, `kk`, `tod`, `ota`.
 Steuerzeichen:
 
 - `\` unterdrückt eine automatische Regel (Hamza bei Uigurisch, Wortmarke bei Kasachisch) und trennt Buchstaben, die sonst zusammengezogen würden. Das ist die bestehende Rolle von `\` als Trenner.
-- `~` erzwingt die nicht automatische Form (weiche Wortmarke bei Kasachisch, weiche Konsonantenform bei Alttürkisch, Endkonsonant in der Wortmitte bei Lepcha, alveolares ٹ ڈ bei Swahili). Vor dem Bauen prüfen, dass `~` in keinem Schema belegt ist. `^` wurde wegen der Tottaste der deutschen Tastatur nicht gewählt.
+- `~` erzwingt die nicht automatische Form (weiche Wortmarke bei Kasachisch, weiche Konsonantenform bei Alttürkisch, Endkonsonant vor y und r bei Lepcha, alveolares ٹ ڈ bei Swahili, ظ bei Berber, ç und ë bei Todhri, Nasalierung bei Kaschmiri). Vor dem Bauen prüfen, dass `~` in keinem Schema belegt ist und sich die Bedeutungen nicht überschneiden. `^` wurde wegen der Tottaste der deutschen Tastatur nicht gewählt.
 
 Hinweise (`src/39p-notes-short.js` oder neue Datei):
 
@@ -134,17 +134,23 @@ Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Mutterspra
 - Sonderzeichen werden akzeptiert: ɣ und γ → غ, ɛ und ε → ع, c und š → ش, ž → ژ, ṛ → ر. Das Backtick für ع bleibt. Die Punktzeichen ṣ ṭ ḍ ḥ und die Großbuchstaben `S T D H` ergeben ص ط ض ح.
 - Vokale: `a` → ا am Anfang und Ende, in der Mitte nichts; `i` → اي, ي, ي (Anfang, Mitte, Ende); `u` → او, و, و; `aa` → ا überall. Kein Vokalzeichen-Schalter.
 
+### Kaschmiri (`ks`)
+
+- Vokal- und Konsonantentabelle sind bestätigt. Die Tabelle steht nicht in dieser Datei, sie wird beim Bauen aus der Quelle neu vorgelegt und geprüft.
+- Vokalzeichen stehen immer, auch am Wortanfang; Palatalisierung mit `'`, Nasalierung mit `~`.
+- Einschränkungen bei Jazm und Reihenfolge der Zeichen kommen in den Hinweis. Nicht von Muttersprachlern geprüft.
+
 ## Beschlossen: Brahmi-Schriften (Gruppe 3)
 
-- Newa: Eingabe nach der Konvention der vorhandenen indischen Schriften (vorher im Repository prüfen). Noto Sans Newa.
-- Lepcha: Endkonsonanten automatisch am Wortende, in der Wortmitte mit `~`. Noto Sans Lepcha.
-- Batak: Eingabe auf Basis von Toba; weitere Dialekte später. Noto Sans Batak.
+- Newa (Antwort „Passt“ auf Entscheidung 14, Annahme): Eingabe nach der Hindi-Konvention der vorhandenen indischen Schriften. Murmelkonsonanten `~Nh`, `~nh`, `nh`, `mh`, `rh`, `lh`. Nur der Prachalit-Block, keine Ranjana. Ziffern und Satzzeichen wie bei den bestehenden indischen Schemata. Noto Sans Newa.
+- Lepcha: Konsonanten nach den Unicode-Namen (`k kl kh g gl ng c ch j ny t th d n p pl ph f b bl m ml ts tsh dz y r l h hl v s sh w`), Träger `a`, Vokale `aa i o oo u uu e`. Endkonsonanten setzt die Engine automatisch am Wortende und vor jedem Konsonanten außer y und r. Vor y und r entsteht standardmäßig die Basis mit Medial (`kya`, `kra`), `~` direkt nach dem Konsonanten macht ihn zum Endkonsonanten (`k~ra`). ng ergibt ᰴ ohne und ᰵ mit Vokal. Nicht enthalten: Ran-Zeichen und Nukta. Ziffern und Satzzeichen wie bei Newa. Noto Sans Lepcha.
+- Batak (Toba): Neue Tabelle für den bestehenden `nusa`-Konverter (`src/22-nusantara.js`). `h` und `k` ergeben beide ᯂ. Vorgenasale `nd` und `mb` sind eigene Buchstaben. `ng` und `h` ohne folgenden Vokal werden zu ᯰ und ᯱ, alle anderen Konsonanten ohne Vokal bekommen Pangolat. Wie in der Region ist `e` das Pepet und `é` das e (`è` gilt als `é`, `ê` als `e`). Die Zuordnung der Vokalzeichen (e, Pakpak-e, ee) wird vor dem Bauen an Unicode und r12a geprüft. Weitere Dialekte später. Noto Sans Batak.
 
 ## Beschlossen: sonstige Schriften (Gruppe 4)
 
-- Alttürkisch: Konsonantenform (hart oder weich) automatisch aus den Vokalen des Wortes; Wörter ohne Vokal bekommen die harte Form, `~` erzwingt die weiche. Leerzeichen werden zum Worttrenner (U+205A). Noto Sans Old Turkic.
-- Todhri: alle Zeichen des Unicode-Blocks (U+105C0 bis U+105FF) aus dem Unicode-Diagramm. Noto Serif Todhri.
-- Schriftarten in `index.html` (Google-Fonts-Link), `style.css` und `NOTICE.md` eintragen: Newa, Lepcha, Batak, Old Turkic, Todhri.
+- Alttürkisch (Orkhon): Richtung rechts nach links, nur Orkhon-Zeichen (Ausnahme 𐰅 für e). Vokale `a o u i e`, `ae ö ue` für ä ö ü, `ı` oder `ii` für ı; `y` und `j` sind der Halbvokal. Konsonanten `ch sh ng ny z m p`, `k` und `q` sowie `g` und `gh` bilden je eine Reihe. Hart oder weich wählt das Programm aus den Vokalen des Wortes, ohne Vokal hart, `~` erzwingt weich. Alle eingetippten Vokale werden geschrieben. Ligaturen (ič/či, ıq/qı, nč, ny, lt, nt, aš, ot/ut, baš, oq, ök) werden automatisch gesetzt, die längste Folge gewinnt, `\` unterdrückt. Leerzeichen werden zum Worttrenner U+205A. Noto Sans Old Turkic.
+- Todhri: Eingabe nach dem modernen albanischen Alphabet mit `dh gj ll nj rr sh th xh zh`, `c~` und `e~` (auch `ç` und `ë`). Vorgenasalierte Buchstaben (`mb nd ng ngj nx nxh`) und Clusterbuchstaben (`sht st sk ps`) setzt die Engine automatisch, die längste Folge gewinnt, `\` unterdrückt. Griechische Buchstaben γ ϛ ξ χ ψ ω werden als Eingabe angenommen. Die Vokaltabelle kommt aus dem Unicode-Antrag und wird vor dem Bauen vorgelegt. Die Ausgabe wird nicht normalisiert (EI und U zerlegen sich bei NFD). Noto Serif Todhri.
+- Schriftarten in `index.html`, `style.css` und `NOTICE.md` eintragen: Newa, Lepcha, Batak, Old Turkic, Todhri.
 
 ## Vor dem Bauen im Code prüfen
 
@@ -152,19 +158,13 @@ Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Nicht von Mutterspra
 - [ ] `~` ist in keinem Schema und in keiner Tastenregel belegt.
 - [ ] Vokalzeichen-Schalter: Beschriftung und Speicherung in `script.js` nachlesen.
 - [ ] Welche Konverter-Typen (`CONVERTERS` in `src/47-interface.js`) die neuen Schriften nutzen: bestehender Typ (`perso`, `abugida`, …) oder neuer. Berber kann `perso` mit eigener Tabelle nutzen; im Persisch-Schema ist `'` das Hamza (ء), das kollidiert mit `'` als Aspirations- und Trennzeichen bei Swahili, Uigurisch und Kasachisch.
+- [ ] Zeichen außerhalb der Basisebene (Newa U+114xx, Alttürkisch U+10C00, Todhri U+105C0): `charCodeAt` und `String.fromCharCode` in den Konvertern durch `codePointAt` und `fromCodePoint` ersetzen oder prüfen.
+- [ ] Batak über den `nusa`-Typ: `fin`, `vir` und `dropCoda` für Pangolat prüfen; `vtoks` und `NU_ALL` kennen `e` und `é` bereits.
+- [ ] Ligaturen bei Alttürkisch und Todhri: gemeinsame Hilfsfunktion für längste Folge plus `\`.
 
 ## Offen: Entscheidung ausstehend
 
-- [ ] Swahili Ajami: Basis Persisch-Schema oder eigene Tabelle (wegen `'`); Zuordnung der übrigen Buchstaben (Tabelle aus der Quelle gegen Wikipedia prüfen); Hamza-Regeln im Detail.
-- [ ] Kasachisch: Akzentzeichen bestätigen (siehe oben).
-- [ ] Berber: `Z~` für ظ bestätigen.
-- [ ] Xiao'erjing: Linxia-Abweichungen außerhalb von j und q (nur falls Quelle vorliegt); Anzahl der Silben und Vollständigkeit der Tabelle bei der Umsetzung prüfen.
-- [ ] Kaschmiri: Basis-Schema; Zeichen für die Kaschmiri-Vokale; Zeichentabelle.
-- [ ] Newa: Zeichentabelle, Ziffern, Satzzeichen, Virama-Ligaturen.
-- [ ] Lepcha: Zeichentabelle, Endkonsonanten, ya und ra, Ziffern.
-- [ ] Batak: Toba-Tabelle, Vokalzeichen, Pangolat, Ziffern und Satzzeichen.
-- [ ] Alttürkisch: Zeichentabelle, Schreibrichtung (an Unicode prüfen), Zahlzeichen.
-- [ ] Todhri: Zuordnung der 52 Zeichen; Vorgenasalte automatisch?; seltene Ligaturen mit `+`.
+Alle Punkte sind entschieden. Bei Kasachisch sind die Akzentzeichen ä ö ü ğ ñ ş ç bestätigt, ı nicht. Bei Berber ist `Z~` für ظ bestätigt. Nur die beim Bauen vorzulegenden Tabellen bleiben offen: Kaschmiri, Todhri-Vokale, Zeichenzuordnung bei Newa, Lepcha und Batak.
 
 ## Anweisungen für den Build
 
