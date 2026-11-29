@@ -16,6 +16,7 @@ Umfang: zwei neue, einfache Schriften (Auswahl des Assistenten). Detailfassung: 
 
 Ab Version 1.8.2 werden die vorhandenen Schriften und Eingabesysteme gegen belegte Quellen geprüft und verbessert (Wunsch des Nutzers vom 29.11.2026). Detailfassung, Prüfkriterien und offene Fragen B1 bis B7: `TODO-1.8.2.md`.
 
+- [ ] Priorität hoch (bestätigt am 29.11.2026): Akzente im Altkirchenslavischen (`cu`). Alle Einzelheiten offen, Fragen A1 bis A7 und Quellen in `docs/entscheidungen-1.8.2/akzente-cu.md`; Annahme: erste Aufgabe der Runde 1.
 - [ ] Fragen B1 bis B7 beantworten (Umfang je Runde, Reihenfolge, Prüfbericht je Schrift, Fehler und Verbesserungen, Tests, Muttersprachler, Verhältnis zu 2.0.0).
 - [ ] Runde 1 festlegen und prüfen; Annahme: weitere Runden folgen als Patch-Versionen (1.8.3, 1.8.4); noch nicht bestätigt.
 - [ ] Die „Offen aus Version …“-Abschnitte weiter unten sind die Ausgangsliste der Prüfung.
