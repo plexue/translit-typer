@@ -3313,6 +3313,48 @@ SCHEMES.otk = { group: "Zentralasien", label: "Alttürkisch (Orkhon)", type: "ot
 REGIONS.find((r) => r.name === "Zentralasien").ids.push("otk");
 SCRIPTGROUPS.find((g) => g.name === "Runen und Ogham").ids.push("otk");
 SCRIPT_OF.otk = "Runen und Ogham";
+/* ---------- Imperial Aramaic (Reichsaramäisch): rechts nach links, Eingabe wie Phönizisch ---------- */
+/* Block U+10840 bis U+10855 (ausserhalb der Basisebene). Zahlzeichen und Abschnittszeichen sind nicht umgesetzt. */
+const ARMI_ORDER = ["'", "b", "g", "d", "h", "w", "z", "H", "T", "y", "k", "l", "m", "n", "s", "`", "p", "C", "q", "r", "sh", "t"];
+const ARMI_MAP = {};
+ARMI_ORDER.forEach((k, n) => { ARMI_MAP[k] = String.fromCodePoint(0x10840 + n); });
+SCHEMES.armi = { group: "Naher Osten", label: "Imperial Aramaic (Reichsaramäisch)", type: "cmap", rtl: true, map: ARMI_MAP,
+  ckeys: Object.keys(ARMI_MAP).sort(byLen) };
+REGIONS.find((r) => r.name === "Naher Osten").ids.push("armi");
+SCRIPTGROUPS.find((g) => g.name === "Hebräisch, Syrisch und Verwandte").ids.push("armi");
+SCRIPT_OF.armi = "Hebräisch, Syrisch und Verwandte";
+/* ---------- Kyprische Silbenschrift: rechts nach links, Silben wie bei Linear B ---------- */
+/* Block U+10800 bis U+1083F, 55 Zeichen (ausserhalb der Basisebene). Nur die Silben der Tabelle, keine Aliase. */
+const CYP_VOWELS = ["a", "e", "i", "o", "u"];
+const CYP_ROWS = { k: 0x1080A, l: 0x1080F, m: 0x10814, n: 0x10819, p: 0x1081E, r: 0x10823, s: 0x10828, t: 0x1082D };
+const CYP_MAP = {};
+CYP_VOWELS.forEach((v, n) => { CYP_MAP[v] = String.fromCodePoint(0x10800 + n); });
+CYP_MAP.ja = String.fromCodePoint(0x10805);
+CYP_MAP.jo = String.fromCodePoint(0x10808);
+for (const c in CYP_ROWS) CYP_VOWELS.forEach((v, n) => { CYP_MAP[c + v] = String.fromCodePoint(CYP_ROWS[c] + n); });
+["a", "e", "i", "o"].forEach((v, n) => { CYP_MAP["w" + v] = String.fromCodePoint(0x10832 + n); });
+CYP_MAP.xa = String.fromCodePoint(0x10837);
+CYP_MAP.xe = String.fromCodePoint(0x10838);
+CYP_MAP.za = String.fromCodePoint(0x1083C);
+CYP_MAP.zo = String.fromCodePoint(0x1083F);
+const CYP_KEYS = Object.keys(CYP_MAP).sort(byLen);
+function convertCypriot(text) {
+  const t = String(text).normalize("NFC").toLowerCase();
+  let out = "", i = 0;
+  while (i < t.length) {
+    const c = t[i];
+    if (c === "-" || c === "\\") { i++; continue; }
+    const k = CYP_KEYS.find((x) => t.startsWith(x, i));
+    if (k) { out += CYP_MAP[k]; i += k.length; continue; }
+    const ch = String.fromCodePoint(t.codePointAt(i));
+    out += ch; i += ch.length;
+  }
+  return out;
+}
+SCHEMES.cprt = { group: "Historisches Europa", label: "Kyprische Silbenschrift", type: "cprt", rtl: true, noCase: true, map: CYP_MAP };
+REGIONS.find((r) => r.name === "Historisches Europa").ids.push("cprt");
+SCRIPTGROUPS.find((g) => g.name === "Antike und frühe Alphabete").ids.push("cprt");
+SCRIPT_OF.cprt = "Antike und frühe Alphabete";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -4270,6 +4312,16 @@ Object.assign(NOTES, {
   todr: "Todhri (Albanisch, 18. Jh.), Eingabe nach dem modernen albanischen Alphabet. Digraphen dh gj ll nj rr sh th xh zh; ç = c~ oder ç, ë = e~ oder ë. Vorgenasale (mb nd ng ngj nx nxh) und Cluster (sht st sk ps) setzt das Programm automatisch, \\ verhindert das (n\\d). as~ = AS, hj = HJ, jy = JY; auch γ ϛ ξ χ ψ ω. Ziffern, Satzzeichen und Akzente bleiben. Nicht von Muttersprachlern geprüft.",
   otk: "Alttürkisch (Orkhon), von rechts nach links. Vokale a o u i e, ae oe ue (ä ö ü), ii (ı); alle Vokale werden geschrieben. Hart oder weich folgt aus dem ersten Vokal des Wortes (ohne Vokal hart); ~ nach dem Konsonanten erzwingt weich (t~). k/q und g/gh sind je ein Paar; ch sh ng ny z m p. Ligaturen automatisch (ich iiq nch lt nt ash bash ot ut oq uq oek), \\ trennt. Leerzeichen werden zum Trenner U+205A. Nur Orkhon-Zeichen, dazu e als Yenisei-Zeichen. Nicht von Muttersprachlern geprüft."
 });
+/* ---------- Beispiele und Hinweise 1.8.1 (Imperial Aramaic, Kyprische Silbenschrift) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
+Object.assign(EXAMPLES, {
+  armi: ["'rm, mlk, byt, 'b, 'm", "dmsq, bbl, nynwh, 'shwr", "' b g d h w z H T y k l m n s ` p C q r sh t"],
+  cprt: ["a-to-ro-po-se", "pa-po-se, ku-ri-o-ne, ta-ma-so-se, sa-la-mi-ne, ki-ti-o-ne", "a e i o u ja jo ka ke ki ko ku la le li lo lu ma me mi mo mu na ne ni no nu pa pe pi po pu ra re ri ro ru sa se si so su ta te ti to tu wa we wi wo xa xe za zo"]
+});
+Object.assign(NOTES, {
+  armi: "Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \\ trennt (s\\h). Nicht von Muttersprachlern geprüft.",
+  cprt: "Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \\ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Silben ohne Zeichen bleiben lateinisch. Nicht von Muttersprachlern geprüft."
+});
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
 const ruYe = (atStart, afterVowel, prev) =>
@@ -4580,6 +4632,8 @@ CONVERTERS.lepcha = (t, id, sc) => convertLepcha(t);
 /* ---------- Konverter der sonstigen Schriften (Version 1.8.0) anmelden ---------- */
 CONVERTERS.todhri = (t, id, sc) => convertTodhri(t);
 CONVERTERS.otk = (t, id, sc) => convertOldTurkic(t);
+/* ---------- Konverter der Version 1.8.1 anmelden ---------- */
+CONVERTERS.cprt = (t, id, sc) => convertCypriot(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
