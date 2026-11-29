@@ -38,6 +38,11 @@ test("Lepcha: Vokale, Tr\u00e4ger, Medialen und Verbindungen mit l", () => {
     ["kra^", "\u1c00\u1c25\u1c36"],
     ["'a", "\u1c23"],
     ["'i", "\u1c23\u1c27"],
+    ["'ya", "\u1c23\u1c24"],
+    ["'rya", "\u1c23\u1c25\u1c24"],
+    ["'yi", "\u1c23\u1c24\u1c27"],
+    ["'y", "\u1c23\u1c1a"],
+    ["'yak", "\u1c23\u1c24\u1c2d"],
     ["a", "\u1c23"],
     ["i", "\u1c23\u1c27"],
     ["aa", "\u1c23\u1c26"],
@@ -85,6 +90,7 @@ test("Lepcha: RAN-Zeichen steht, wo es eingegeben wird", () => {
     ["ka^k", "\u1c00\u1c36\u1c2d"],
     ["kak^", "\u1c00\u1c2d\u1c36"],
     ["ang^", "\u1c23\u1c34\u1c36"],
+    ["'ya^", "\u1c23\u1c24\u1c36"],
   ]);
 });
 

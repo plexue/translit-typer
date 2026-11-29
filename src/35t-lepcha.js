@@ -48,8 +48,14 @@ function convertLepcha(text) {
     if (x.t === "ran") { out += LEP_RAN; i++; continue; }
     if (x.t === "v") { out += LEP_CARRIER + LEP_VOW[x.k]; prev = { inherent: LEP_VOW[x.k] === "", fin: false }; i++; continue; }
     if (x.t === "q") {
-      const n = T[i + 1], v = isV(n) ? LEP_VOW[n.k] : "";
-      out += LEP_CARRIER + v; prev = { inherent: v === "", fin: false }; i += isV(n) ? 2 : 1; continue;
+      let j = i + 1, med = "";
+      if (isC(T[j], "r")) { med += LEP_MED_R; j++; }
+      if (isC(T[j], "y")) { med += LEP_MED_Y; j++; }
+      if (isV(T[j])) {
+        const v = LEP_VOW[T[j].k];
+        out += LEP_CARRIER + med + v; prev = { inherent: v === "", fin: false }; i = j + 1; continue;
+      }
+      out += LEP_CARRIER; prev = { inherent: true, fin: false }; i++; continue;
     }
     let j = i + 1, med = "";
     if (isC(T[j], "r")) { med += LEP_MED_R; j++; }

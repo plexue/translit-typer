@@ -20,7 +20,7 @@ Quellen: r12a (Lepcha orthography notes), Wikipedia (Lepcha script), Unicode-Zei
 | 9 | Ziffern und Satzzeichen | Ziffern werden nur mit `#` davor umgewandelt (`#2026`), sonst bleiben sie; Lepcha-Satzzeichen U+1C3B bis U+1C3F nicht umgesetzt | bestätigt (Auslegung A1 bestätigt) | 2026-11-29 |
 | 10 | `z` | Alias für `dz` (ᰙ), nach r12a | bestätigt | 2026-11-29 |
 | 11 | Tabellen 1 bis 4 | wie unten | bestätigt (Freigabe zur Umsetzung) | 2026-11-29 |
-| 12 | Träger mit Medialen (A5) | nicht umgesetzt; `'` trägt nur Vokale | offen (nicht beantwortet) | 2026-11-29 |
+| 12 | Träger mit Medialen (A5) | `'` trägt Medialen und Vokal wie ein Konsonant: `'ya` ergibt ᰣᰤ, `'rya` ergibt ᰣᰥᰤ (nach r12a: ᰊᰣᰤᰪ) | bestätigt | 2026-11-29 |
 | 13 | Beispiele und Hinweis | wie unten, eigene Wörter und Ortsnamen | Entwurf, bis Tests und Browsertest gemeldet sind | 2026-11-29 |
 
 ## Quellenlage
@@ -37,7 +37,7 @@ Gelesen: die r12a-Orthography-Notes (Stand 28. April 2026) und der Wikipedia-Art
 ## Regeln
 
 1. Eine Silbe besteht aus Konsonant und Vokal (`a` für den inhärenten Vokal ist immer einzugeben, wie bei Hindi): `ka` ergibt ᰀ, `ki` ergibt ᰀᰧ.
-2. Medialen: Folgt auf den Konsonanten ein `r` und/oder `y` (in dieser Reihenfolge) und dann ein Vokal, werden sie zu Zeichen. Folgt kein Vokal, bleiben sie eigene Konsonanten.
+2. Medialen: Folgt auf den Konsonanten ein `r` und/oder `y` (in dieser Reihenfolge) und dann ein Vokal, werden sie zu Zeichen. Folgt kein Vokal, bleiben sie eigene Konsonanten. Das gilt auch für den Träger `'` (`'ya` ergibt ᰣᰤ; `'y` ohne Vokal ergibt ᰣᰚ).
 3. Verbindungen mit -l- werden nur dann zum festen Buchstaben, wenn ein Vokal folgt. Sonst wird die Verbindung getrennt: `kl` ohne Vokal ergibt Buchstabe `k` plus Endzeichen `l`.
 4. Ein Konsonant ohne Vokal ist ein Endzeichen, wenn eine Silbe vorausgeht, noch kein Endzeichen in der Silbe steht und der Konsonant in der Liste steht. Sonst steht der volle Buchstabe.
 5. `ng` vor einem Vokal ist der Buchstabe NGA; sonst ist es das Endzeichen. `n\g` trennt (Endzeichen `n`, dann `g`).
@@ -51,7 +51,7 @@ Gelesen: die r12a-Orthography-Notes (Stand 28. April 2026) und der Wikipedia-Art
 - A2: Das Programm bekommt einen eigenen Konverter (Typ `lepcha`), weil die Abugida-Engine keine Endzeichen, Medialen und Verbindungen kennt (Vorbild: Meetei Mayek).
 - A3: Die Eingabetabelle (`map`, 52 Einträge) zeigt Buchstaben (mit `z`), die Vokale als Träger plus Zeichen, `^` und `'`. Endzeichen und Medialen stehen in den Hinweisen und Regeln.
 - A4 (entschieden am 2026-11-29): `z` ist Alias für `dz` (ᰙ), weil r12a ᰙ auch für den Laut z nennt. r12a nennt ᰈ auch für ʒ; das ist nicht umgesetzt. Eingaben ohne Eintrag bleiben unverändert.
-- A5 (offen): Der Träger `'` könnte wie ein Konsonant Medialen tragen (r12a: ᰊᰣᰤᰪ). Nicht umgesetzt, weil nicht beantwortet; `'ya` ergibt ᰣ und dann ᰚ.
+- A5 (bestätigt am 2026-11-29): Der Träger `'` trägt wie ein Konsonant Medialen (r12a: ᰊᰣᰤᰪ). `'ya` ergibt ᰣᰤ, `'rya` ergibt ᰣᰥᰤ. Ohne folgenden Vokal bleibt `'` allein, und `y` oder `r` sind eigene Konsonanten (`'y` ergibt ᰣᰚ).
 
 ## Tabelle 1: Buchstaben (Anlaut, mit inhärentem a)
 
@@ -142,11 +142,11 @@ Nicht enthalten: Nukta U+1C37, Satzzeichen U+1C3B bis U+1C3F.
 |-----|---------|---------|
 | 1 | roong ring, mayel lyang, kalimpong, sikkim | ᰛᰩᰵ ᰛᰧᰵ, ᰕᰚᰬᰯ ᰜᰤᰴ, ᰀᰜᰧᰮᰎᰨᰵ, ᰠᰧᰭᰀᰧᰮ |
 | 2 | gangtok, namchi, pelling, tashiding, yuksom | ᰃᰴᰊᰨᰭ, ᰍᰮᰇᰧ, ᰎᰬᰯᰜᰧᰵ, ᰊᰡᰧᰌᰧᰵ, ᰚᰪᰭᰠᰨᰮ |
-| 3 | Sondertasten (siehe `src/40e-texts-lepcha.js`) | alle Tasten der Tabellen 1 bis 4, dazu `za`, `ki^`, `'a`, `'i` |
+| 3 | Sondertasten (siehe `src/40e-texts-lepcha.js`) | alle Tasten der Tabellen 1 bis 4, dazu `za`, `ki^`, `'a`, `'i`, `'ya` |
 
 ## Hinweistext (unter 450 Zeichen)
 
-Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; z = dz; ^ = RAN, ' = Träger ᰣ. T Th D: ṭ ṭh ḍ (nur groß). #12 ergibt Lepcha-Ziffern. \ trennt. Nicht von Muttersprachlern geprüft.
+Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; z = dz; ^ = RAN, ' = Träger ᰣ (auch mit y/r: 'ya). T Th D: ṭ ṭh ḍ (nur groß). #12 ergibt Lepcha-Ziffern. \ trennt. Nicht von Muttersprachlern geprüft.
 
 ## Technik
 
@@ -154,7 +154,7 @@ Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal 
 - Aufbau: Die Eingabe wird in Zeichen (Konsonant, Vokal, Träger, RAN, Trenner, Ziffernblock) zerlegt, dann werden je Silbe Buchstabe, Medialen, Vokal und Endzeichen gesetzt. Alle Zeichen liegen im Basisbereich (U+1C00 bis U+1C4F).
 - 52 Einträge in der Eingabetabelle (39 Buchstaben inklusive `z`, 11 Vokale, `^` und `'`).
 - Schrift: Noto Sans Lepcha (Google Fonts, SIL OFL). Link in `index.html`, Eintrag in `style.css`; Vermerk in `NOTICE.md` kommt im letzten PR.
-- Ein Prototyp in Node (ohne das Repository) lief mit allen Tests aus `tests/lepcha.test.js` (9 von 9). `npm test` und Browsertest stehen aus.
+- Ein Prototyp in Node (ohne das Repository) lieferte die erwarteten Ausgaben der Tests; `npm test` und Browsertest stehen aus.
 
 ## Quellen
 
@@ -165,7 +165,6 @@ Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal 
 
 ## Offene Punkte (auch in TODO.md eintragen)
 
-- Träger mit Medialen (A5) offen.
 - `ʒ` für ᰈ (r12a) nicht umgesetzt.
 - RAN wird überall zugelassen, auch wo r12a es nicht vorsieht (zum Beispiel nach `u`).
 - Nukta, Satzzeichen U+1C3B bis U+1C3F nicht umgesetzt.
