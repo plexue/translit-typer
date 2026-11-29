@@ -1,54 +1,32 @@
 # Offene Punkte / To do
 
-Stand: Version 1.7.0 (gemergt als PR #16; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.0, siehe Plan. Beschlossene Änderungen für 1.8.0 stehen im Unterkapitel „Beschlossene Änderungen“ und werden nach der Umsetzung gestrichen und unter „Erledigt“ eingetragen. Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.8.0 (gemergt als PR #20; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.1, Detailfassung in `TODO-1.8.1.md`. Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
-## Plan Version 1.8.0 (in Vorbereitung)
+## Plan Version 1.8.1 (in Vorbereitung)
 
-Umfang: 11 Schriften. Arabische Schrift: Swahili Ajami, Berber (Tashelhit), Uigurisch, Kasachisch (China), Kaschmiri, Xiao'erjing. Andere Schriften: Alttürkisch (Orkhon), Batak, Todhri, Newa, Lepcha. Zurückgestellt nach 1.8.1: Kabyle, Fula Ajami, Tai Viet, Blackfoot und Kirgisisch (arabisch).
+Umfang: zwei neue, einfache Schriften (Auswahl des Assistenten). Detailfassung, Quellenlage und Fragen vor dem Bauen: `TODO-1.8.1.md`.
 
-Ablauf: vier Pull Requests, je ein Branch pro Gruppe (Branch-Namen nicht wie ein Tag). Gruppen: 1 Grundlagen, 2 arabische Schriften, 3 Brahmi-Schriften (Newa, Lepcha, Batak), 4 sonstige Schriften (Alttürkisch, Todhri) mit Abschluss. `VERSION` in `sw.js` und `package.json` bleiben bis zum letzten PR bei 1.7.0; beim Testen von Zwischenständen Strg+Shift+R oder ein privates Fenster nutzen, weil der Service Worker alte Dateien halten kann. Der letzte PR erhöht die Version, schreibt den Eintrag in `CHANGES.md` und passt `README.md`, `index.html`, `NOTICE.md` und die Texte in `src/` an. Die neuen Schriften bekommen jeweils eine bestehende Region im Auswahlmenü.
+- [ ] Imperial Aramaic (Vorschlag `armi`, Naher Osten, von rechts nach links, 22 Konsonantenbuchstaben, Noto Sans Imperial Aramaic).
+- [ ] Kyprische Silbenschrift (Vorschlag `cprt`, Historisches Europa, 55 Silbenzeichen, Noto Sans Cypriot).
+- [ ] Schriftarten eintragen (`index.html`, `style.css`, `NOTICE.md`), Version erhöhen, `CHANGES.md` (neuer Eintrag ganz oben), `README.md`, `index.html`, `src/`; `tests/golden.json` mit `npm run golden` neu erzeugen und nur die neuen Zeilen prüfen.
 
-### Beschlossene Änderungen (bis zur Umsetzung)
+## Zurückgestellt (kein Termin)
 
-Gruppe 1, Grundlagen
+- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ڭ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt, siehe unten).
 
-- [ ] Allgemeiner Mechanismus für Varianten-Schalter neben `vowels` (Oberfläche in `index.html` und `script.js`, Speicherung, Tests). Erster Nutzer: Xiao'erjing (q und j, Moschee-Schreibung oder Linxia). Weitere Schalter folgen später.
-- [ ] Beispiele zusammenführen: `src/50a-examples-merged.js` führt `EXAMPLES[id]` pro Schrift zu einem Eintrag mit Zeilenumbrüchen zusammen (Übergangslösung); die Quelldateien bleiben unberührt. Der Markdown-Modus behält sein Beispiel. Hinweis zu drei Beispielen in `index.html` anpassen; `tests/schemes.test.js` und `tests/ui-smoke.test.js` auf die Annahme „drei Beispiele“ prüfen.
-- [ ] Schriftwechsel: Das Beispiel wird nur geladen, wenn das Eingabefeld leer ist oder genau das Beispiel der vorherigen Schrift enthält; sonst bleibt der eigene Text. Beim Seitenstart wird nichts geladen. Der Markdown-Modus bleibt beim Wechsel unverändert.
-- [ ] Tests: je neue Schrift 5 bis 10 feste Eingabe-Ausgabe-Fälle (auch für Sonderregeln) und eine Prüfung, dass die bestehenden Einträge in `tests/golden.json` unverändert bleiben (nur neue Zeilen durch die neuen Schriften, `git diff --numstat` prüfen). `tests/vowels.test.js` mitpflegen.
+## Offen aus Version 1.8.0
 
-Gruppe 2, arabische Schriften
+Details je Schrift in `TODO-1.8.1.md`.
 
-- [ ] Emphatische Konsonanten: Großbuchstaben `S T D Z H` (ص ط ض ظ ح) nur bei Berber, Kaschmiri und Swahili Ajami; nicht bei Uigurisch, Kasachisch und Xiao'erjing. Basis ist das Persisch-Schema (Backtick für ع, `\` als Trenner).
-- [ ] Berber (Tashelhit): Basis das Persisch-Schema plus Berber-Zusätze; zusätzlich werden die berberischen Sonderzeichen (zum Beispiel ɣ, č, ǧ, ɛ) akzeptiert.
-- [ ] Swahili Ajami: `e` und `o` über den vorhandenen Vokalzeichen-Schalter (Standard an).
-- [ ] Uigurisch: Eingabe in ULY (`sh ch zh gh ng`, `é`). Das Hamza (ئ) wird automatisch gesetzt und lässt sich unterdrücken.
-- [ ] Kasachisch (China): Die Wortmarke für weiche Wörter wird automatisch gesetzt, lässt sich unterdrücken und von Hand erzwingen. Eingabe: ASCII mit Digraphen als Standard, die offiziellen Akzentzeichen werden zusätzlich akzeptiert.
-- [ ] Kaschmiri: Vokalzeichen sind immer gesetzt, kein Schalter; Hinweis im Text, dass sie zur Rechtschreibung gehören.
-- [ ] Xiao'erjing: nur das Moschee-System; Pinyin als Eingabe, Tonzahlen und Tonzeichen werden akzeptiert und weggelassen. Arabische und persische Wörter stehen in `[...]` (Inhalt im Arabisch-Schema) oder mit `@` vor einem einzelnen Wort. Schalter für q und j (Linxia, über den neuen Mechanismus).
-- [ ] Schrift: Noto Sans Arabic; fehlende Zeichen als bekannte Einschränkung in den Hinweisen.
-
-Gruppe 3, Brahmi-Schriften
-
-- [ ] Newa: Eingabe nach der Hindi-Konvention der vorhandenen indischen Schriften (Murmelkonsonanten `~Nh`, `~nh`, `nh`, `mh`, `rh`, `lh`), nur Prachalit, keine Ranjana. Noto Sans Newa.
-- [ ] Lepcha: Konsonanten nach den Unicode-Namen; Endkonsonanten automatisch am Wortende und vor jedem Konsonanten außer y und r, vor y und r mit `~` zum Endkonsonanten. Nicht enthalten: Ran-Zeichen und Nukta. Noto Sans Lepcha.
-- [ ] Batak (Toba): Tabelle für den bestehenden `nusa`-Konverter; `e` ist das Pepet, `é` das e; ng und h als Endzeichen, sonst Pangolat. Noto Sans Batak.
-
-Gruppe 4, sonstige Schriften und Abschluss
-
-- [ ] Alttürkisch (Orkhon): rechts nach links, nur Orkhon-Zeichen; hart oder weich automatisch aus den Vokalen des Wortes (ohne Vokal hart, `~` erzwingt weich); alle Vokale werden geschrieben; Ligaturen automatisch, `\` unterdrückt; Leerzeichen werden zum Worttrenner (U+205A). Noto Sans Old Turkic.
-- [ ] Todhri (`todr`, nicht `tod`, das ist belegt durch Todo-Mongolisch): albanische Eingabe mit `c~` und `e~`; Vorgenasale und Clusterbuchstaben automatisch, `\` unterdrückt; Ausgabe nicht normalisieren. Noto Serif Todhri.
-- [ ] Schriftarten eintragen: Newa, Lepcha, Batak, Old Turkic, Todhri in `index.html` (Google-Fonts-Link), `style.css` und `NOTICE.md`.
-- [ ] Version erhöhen, `CHANGES.md` (neuer Eintrag ganz oben), `README.md`, `index.html`, `src/`; `tests/golden.json` mit `npm run golden` neu erzeugen und nur die neuen Zeilen prüfen.
-
-### Noch offen vor dem Bauen
-
-- [ ] Zeichentabellen und Eingabeentwurf je Schrift an den Quellen prüfen (Omniglot, Wikipedia, Unicode, r12a, Library of Congress) und als nicht muttersprachlich geprüft kennzeichnen.
-- [ ] Vorzulegende Tabellen beim Bauen: Kaschmiri (Vokale und Konsonanten), Todhri (Vokale nach dem Unicode-Antrag), Zeichenzuordnung bei Newa, Lepcha und Batak (Vokalzeichen e, Pakpak-e und ee). Details in `TODO-1.8.0.md`.
-
-## Plan Version 1.8.1 (zurückgestellt)
-
-- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ݣ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt, siehe unten).
+- [ ] Swahili Ajami: Betonungsträger der vollen Konvention (vorletzte Silbe) fehlen.
+- [ ] Kasachisch (China): ц ё э sind abgeleitet, nicht belegt; Quellen uneinheitlich bei Х (ح oder خ).
+- [ ] Kaschmiri: Jazm über mittlerem -r und -j und feinere Reihenfolge der Kombinationszeichen fehlen.
+- [ ] Xiao'erjing: `-eng` in der Quelle uneinheitlich; Silben ohne Eintrag (ei, eng, den, kei, nia) bleiben lateinisch; Erhua fehlt; Formen von `bing` und `ling` prüfen.
+- [ ] Newa: Nukta-Formen für Newar nicht belegt; Ziffern, OM, Avagraha und Final Anusvara fehlen.
+- [ ] Lepcha: Quellen (r12a, Wikipedia) vollständig gegenlesen; `ʒ`, Nukta und Satzzeichen fehlen; Grenzfälle der Endkonsonanten.
+- [ ] Batak (Toba): Quellen vollständig gegenlesen; Kongressform 2022, `x`; Annahme `t` = ᯖ.
+- [ ] Alttürkisch: Yenisei-Buchstaben und ORKHON OP fehlen; Ligaturbedingungen außer oq und ök aus dem Vokal abgeleitet.
+- [ ] Todhri: Betonungszeichen und Ligatur të fehlen; Namensliste von Unicode 16.0 gegenlesen.
 
 ## Ausblick Versionen 2.0.0 bis 2.3.0
 
@@ -57,7 +35,7 @@ Gruppe 4, sonstige Schriften und Abschluss
 
 ## Offen aus Version 1.7.0
 
-- [ ] Altungarisch: Prüfen lassen (Kenner, Muttersprachler), ob die Zahlzeichen mit dem Faktor vor Hunderter und Tausender (`#200`, `#25000`) und die automatischen Ligaturen so gewünscht sind. Offen: eine Schaltermöglichkeit für Ligaturen aus, `#0` und Zahlen ab 1000000.
+- [ ] Altungarisch: Entscheiden, ob die Zahlzeichen mit dem Faktor vor Hunderter und Tausender (`#200`, `#25000`) und die automatischen Ligaturen so gewünscht sind. Offen: eine Schaltermöglichkeit für Ligaturen aus, `#0` und Zahlen ab 1000000.
 - [ ] Altungarisch: q, w und y stehen als Zuordnung auf k, v und i. oldhungarian.eu führt sie auch als eigene Doppelformen; entscheiden, ob eine Auswahl angeboten wird.
 - [ ] Tag `v1.7.0`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt.
 
@@ -67,7 +45,6 @@ Gruppe 4, sonstige Schriften und Abschluss
 - [ ] Arabisch, Umschrift: Sonderfälle dokumentieren oder entschärfen: `ah` am Wortende ergibt immer ة (`shah` → `\` zum Trennen), und die Großbuchstaben S T D Z H gelten als emphatisch (`Salām` → صلام, Namen am Satzanfang).
 - [ ] Arabizi: Die Ziffernbelegung folgt der üblichen Chat-Belegung (8 ق, 9 ص). Regional gibt es Abweichungen (zum Beispiel 2 oder 9 für ق); optional wählbar machen.
 - [ ] Arabisch, Umschrift: In der Suche der Sprachauswahl (Alias in `script.js`) die Begriffe „Arabizi“, „DIN 31635“ und „Chat-Alphabet“ ergänzen.
-- [ ] Muttersprachliche Prüfung von Arabisch, Umschrift (Hamza-Träger, Artikel mit Sonnenbuchstaben, Tanwin, ى und ة).
 - [ ] Tag `v1.6.0`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt (Tag und Release v1.5.2 bestehen).
 - [ ] `CHANGES.md`, Eintrag 1.1.0: Dort steht „NaN Tests“; die Testzahl nachtragen.
 
@@ -89,12 +66,10 @@ Gruppe 4, sonstige Schriften und Abschluss
 - [ ] Shavian: Eingabe nach Buchstabennamen oder nach englischer Rechtschreibung (Wörterbuch) als Alternative zur Lautschrift; Namenpunkt und die Abkürzungen (the, of, and, to, for) eventuell automatisch setzen.
 - [ ] Shavian steht bei „Historisches Europa“ als Behelf, weil keine Region passt. Prüfen, ob eine eigene Region oder eine andere Zuordnung besser ist.
 - [ ] Osage: Längen- und Tonzeichen werden nur durchgereicht. Regeln für Betonung und Dehnung und die Reihenfolge der Kombinationszeichen prüfen.
-- [ ] Muttersprachliche Prüfung von Shavian, Altungarisch und Osage.
 
 ## Offen aus Version 1.4.0
 
 - [ ] Prüfen, ob die einmaligen Skripte `tools/flatten-merge.js` und `tools/split-engine.js` bleiben sollen (das Verzeichnis `previous-versions/` ist seit 1.5.0 entfernt).
-- [ ] Hamza- und Tanwin-Regeln von Muttersprachlern prüfen lassen (Träger nach dem stärkeren Vokal, Fathatan auf dem Buchstaben vor dem Alif).
 - [ ] Hamza-Träger bei Persisch, Urdu und Paschto: entscheiden, ob lange Vokale (zum Beispiel `u` in Persisch) als Vorvokal zählen sollen. Derzeit zählen nur kurze Vokale.
 
 ## Offen aus Version 1.3.0
@@ -106,8 +81,7 @@ Gruppe 4, sonstige Schriften und Abschluss
 
 - [ ] GitHub-Release v1.2.0: Titel und Beschreibung sind noch leer; nachtragen (Text aus `CHANGES.md`).
 - [ ] Schriftarten prüfen: Werden Hausa Ajami und Wolofal ohne Kästchen dargestellt, oder braucht es Scheherazade New? (Noto Sans Rejang, Noto Sans Buginese und Noto Sans Meetei Mayek sind seit 1.3.0 eingetragen.)
-- [ ] Meetei Mayek: offen sind das Lonsum ꯢ, die Satzzeichen des Erweiterungsblocks und die Schreibung der Anfangsvokale e und o (derzeit die moderne Form mit ꯑ).
-- [ ] Muttersprachliche Prüfung von Hausa Ajami, Wolofal, Meetei Mayek, Lontara und Rejang.
+- [ ] Meetei Mayek: offen sind das Lonsum ꛢ, die Satzzeichen des Erweiterungsblocks und die Schreibung der Anfangsvokale e und o (derzeit die moderne Form mit ꯑ).
 
 ## Offen aus Version 1.1.1
 
@@ -119,6 +93,7 @@ Gruppe 4, sonstige Schriften und Abschluss
 
 ## Erledigt
 
+- [x] Version 1.8.0: elf neue Schriften (arabische Schrift: Swahili Ajami, Berber/Tashelhit, Uigurisch, Kasachisch in China, Kaschmiri, Xiao'erjing; außerdem Newa, Lepcha, Batak Toba, Alttürkisch/Orkhon und Todhri), 208 Schriften, Varianten-Schalter als Auswahlliste (erster Nutzer: Xiao'erjing), mehrzeilige Beispiele (`EXAMPLE_TEXTS`), Schriftarten Noto Sans Newa, Lepcha, Batak, Old Turkic und Noto Serif Todhri eingetragen, 240 Tests (PR #17 bis #20). `tests/golden.json`: 110 Zeilen hinzugefügt, keine gelöscht. Kein Tag, kein GitHub-Release.
 - [x] Version 1.7.0: Altungarisch mit den neun Ligaturen (automatisch, `\` verhindert sie), q = k, w = v, x = k + sz, y = i und Zahlzeichen mit `#` (additiv, Hunderter und Tausender mit vorangestelltem Faktor), 160 Tests (PR #16). `tests/golden.json` nur in zwei Altungarisch-Zeilen geändert. Kein GitHub-Release.
 - [x] Version 1.6.0: Arabisch, Umschrift (DIN 31635) und Arabizi (Schema `arn`, Naher Osten) mit Vokalzeichen-Schalter, Hamza-Trägern, Artikel, Tanwin und den Wortende-Alternativen für ى und ة; `tests/golden.json` nur um `arn` ergänzt, 154 Tests (PR #15). Kein GitHub-Release.
 - [x] Version 1.5.2: Swanisch mit Segoe UI für Ausgabe, Vorschau und Schema-Tabelle (Kästchen bei den Kombinationszeichen unter Windows), 148 Tests (PR #14). Tag und Release v1.5.2 bestehen.
@@ -134,18 +109,18 @@ Gruppe 4, sonstige Schriften und Abschluss
 ## Ideen und Wünsche
 
 - [ ] Lehnwörter (bis Version 2.5.0): Allgemein fremdschriftige Wörter mitten im Text für alle Schriften eingeben können; speziell arabische, persische und russische Lehnwörter bei Kasachisch und Xiao'erjing.
-- [ ] WX-Eingabe für indische Schriften: Eingabe in der WX-Notation (ASCII-Schema aus der Computerlinguistik, entstanden am IIT Kanpur, in der indischen NLP-Forschung verbreitet) als Alternative zur Hindi-Konvention. Merkmale laut Wikipedia: jeder Konsonant und jeder Vokal hat genau ein Zeichen; Kleinbuchstaben für unbehauchte Konsonanten und kurze Vokale, Großbuchstaben für behauchte Konsonanten und lange Vokale; die retroflexen Laute stehen auf `t T d D`, die dentalen auf `w W x X`; Anunasika `z`; die Operatoren `Y`, `V` und `Z` für Zeichen außerhalb von Devanagari und das Nukta. Quellen: Wikipedia (WX notation), Akshar Bharati, Chaitanya und Sangal 1996 (Anhang B). Offen: Schalter oder eigene Schemata, für welche Schriften (`hi bn pa gu or ta te kn ml mr ne sa mai doi hne anp as`, später Newa), Umgang mit den Operatoren, und der Widerspruch zur vorhandenen Eingabe, in der Großbuchstaben die Retroflexe bezeichnen (`T D N`), während `T` in WX ṭh ist. Die Tabelle vor dem Bauen an den Quellen prüfen und als nicht muttersprachlich geprüft kennzeichnen.
+- [ ] WX-Eingabe für indische Schriften: Eingabe in der WX-Notation (ASCII-Schema aus der Computerlinguistik, entstanden am IIT Kanpur, in der indischen NLP-Forschung verbreitet) als Alternative zur Hindi-Konvention. Merkmale laut Wikipedia: jeder Konsonant und jeder Vokal hat genau ein Zeichen; Kleinbuchstaben für unbehauchte Konsonanten und kurze Vokale, Großbuchstaben für behauchte Konsonanten und lange Vokale; die retroflexen Laute stehen auf `t T d D`, die dentalen auf `w W x X`; Anunasika `z`; die Operatoren `Y`, `V` und `Z` für Zeichen außerhalb von Devanagari und das Nukta. Quellen: Wikipedia (WX notation), Akshar Bharati, Chaitanya und Sangal 1996 (Anhang B). Offen: Schalter oder eigene Schemata, für welche Schriften (`hi bn pa gu or ta te kn ml mr ne sa mai doi hne anp as`, später Newa), Umgang mit den Operatoren, und der Widerspruch zur vorhandenen Eingabe, in der Großbuchstaben die Retroflexe bezeichnen (`T D N`), während `T` in WX ṭh ist. Die Tabelle vor dem Bauen an den Quellen prüfen.
 - [ ] Alttürkisch: historische Schreibung mit ausgelassenen mittleren Vokalen als Schalter oder Automatik prüfen.
-- [ ] Lepcha: Ran-Zeichen (U+1C36) und Nukta (U+1C37) ergänzen.
-- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (zurückgestellte Schriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (muttersprachliche Prüfung, Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Nach 1.8.0 anlegen und offene Punkte zuordnen.
+- [ ] Lepcha: Nukta (U+1C37) ergänzen (das Ran-Zeichen U+1C36 ist seit 1.8.0 umgesetzt).
+- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (erledigt: 11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (zwei neue Schriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Anlegen und offene Punkte zuordnen; Zeitpunkt offen.
 - [ ] Klassisches Latein als Ausgabe (Beispiel: Latium → LATIVM). Grundregel: Großbuchstaben, U und V ergeben V, J ergibt I. Offen: Worttrenner (Interpunkt), W als VV und die claudischen Buchstaben.
 - [ ] Vokalzeichen-Schalter für Sindhi und Shahmukhi (Urdu hat ihn bereits). Klären, ob sie die Urdu-Regeln übernehmen oder eigene Regeln brauchen (siehe nächster Punkt).
 - [ ] Tests für alle Schriften: Umfang klären (zum Beispiel Rundlauf- oder Beispieltest je Schrift, Prüfung der Zeichentabellen gegen die Schemaübersicht).
 - [ ] Vokalisierungs-Schalter für die übrigen arabisch basierten Schriften (Persisch, Urdu, Paschto und Sorani sind seit 1.3.0 dabei, Arabisch in der Umschrift seit 1.6.0): Arabisch (Buckwalter), Sindhi, Shahmukhi, Bosnisch-Arabisch, Belarussisch-Arabisch, Ottomanisch, Jawi, Pegon, Hausa Ajami und Wolofal. Die Zeichen werden automatisch gesetzt, wo die Regeln es erlauben. Das Pegon mit Kasra, Damma und Sukun hängt daran. Sindhi und Shahmukhi nutzen den Konverter von Persisch und brauchen eigene Regeln.
 - [ ] Richtigen gemeinsamen Beispieltext pro Schrift schreiben (ersetzt „Beispieltexte erweitern“): ein Text, der in allen Schriften umwandelbar ist, eigene Sätze oder frei lizenziert, Quelle in `CHANGES.md` und `NOTICE.md`. Bis dahin gilt die Übergangslösung aus Version 1.8.0 (drei Beispiele zusammengefügt).
-- [ ] Weitere Varianten-Schalter: Der Mechanismus kommt in 1.8.0 (Xiao'erjing). Später Kabyle (g), Fula Ajami (Dialekte), weitere nach Bedarf.
+- [ ] Weitere Varianten-Schalter: Der Mechanismus besteht seit 1.8.0 (Xiao'erjing). Später Kabyle (g), Fula Ajami (Dialekte), weitere nach Bedarf.
 - [ ] Xiao'erjing: Alltags-System. Beschlossen, aber ohne belegte Zeichentabelle; warten, bis eine Quelle vorliegt.
-- [ ] Batak: weitere Dialekte (Karo, Simalungun, Mandailing, Pakpak), wenn belegte Tabellen vorliegen (Toba ist in 1.8.0).
+- [ ] Batak: weitere Dialekte (Karo, Simalungun, Mandailing, Pakpak), wenn belegte Tabellen vorliegen (Toba ist seit 1.8.0 dabei).
 - [ ] Arabische Schriften: Zeichenabdeckung von Noto Sans Arabic prüfen (zum Beispiel ڭ, ݣ, ٴ und die Kaschmiri-Zeichen); bei Lücken eine zweite Familie ergänzen (zum Beispiel Noto Naskh Arabic).
 - [ ] Sonderformen für Serbisch und Bulgarisch in Kyrillisch (für eine spätere Version zurückgestellt).
 - [ ] Englische Oberfläche (Interface, Hinweise und Beispiele zweisprachig; Umfang noch offen).
@@ -158,7 +133,6 @@ Gruppe 4, sonstige Schriften und Abschluss
 ## Vorschläge von Perplexity
 
 - [ ] Google-Fonts-Schriften selbst hosten (WOFF2 im Repository, `@font-face` in `style.css`, OFL-Text und Copyright-Hinweis beilegen). Dann entfällt die Übertragung der IP-Adresse an Google. Siehe `NOTICE.md`.
-- [ ] Muttersprachliche Prüfung der Beispiele und Zuordnungen, besonders bei den neueren Schriften (Westarmenisch, Ottomanisch, Tsakonisch, Sindhi, Shahmukhi, Arebica, Kitab, Jawi, Pegon).
 - [ ] Release-Prüfliste in `README.md` abarbeiten, bevor ein Tag gesetzt wird.
 - [ ] Release-Prüfliste in `README.md` ergänzen: Zweige nicht wie den Tag benennen (sonst scheitert das Pushen des Tags) und vor `git add -A` die Dateiliste mit `git status --short` prüfen.
 - [ ] `tests/ui-smoke.test.js` arbeitet mit festen Wartezeiten und scheiterte auf langsameren Rechnern zufällig. Langfristig auf Ereignisse statt feste Wartezeiten umstellen.
@@ -168,23 +142,23 @@ Gruppe 4, sonstige Schriften und Abschluss
 
 ## Neue Schriften (Vorschläge von Perplexity)
 
-Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und 17 und der Liste der noch nicht kodierten Schriften. Regionen mit wenigen Einträgen (Südostasien, Afrika, Südasien, Amerika) stehen vorn. Vor dem Bauen wird jede Zuordnung an Quellen geprüft; die Aufwandsangaben sind Schätzungen. Neue Unicode-Schriften brauchen eine Schriftart, die sie darstellt: vorher prüfen, ob es eine passende Noto-Familie gibt. Schriften aus den Plänen 1.8.0 und 1.8.1 stehen dort und werden hier nicht noch einmal geführt.
+Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und 17 und der Liste der noch nicht kodierten Schriften. Regionen mit wenigen Einträgen (Südostasien, Afrika, Südasien, Amerika) stehen vorn. Vor dem Bauen wird jede Zuordnung an Quellen geprüft; die Aufwandsangaben sind Schätzungen. Neue Unicode-Schriften brauchen eine Schriftart, die sie darstellt: vorher prüfen, ob es eine passende Noto-Familie gibt. Schriften aus dem Plan 1.8.1 und den zurückgestellten Schriften stehen dort und werden hier nicht noch einmal geführt.
 
 ### Afrika
 
-- [ ] Ajami für weitere Sprachen (Swahili ist im Plan 1.8.0, Fula im Plan 1.8.1): Mandinka, Songhay, Kanuri, Yoruba und Tamasheq.
+- [ ] Ajami für weitere Sprachen (Swahili ist seit 1.8.0 dabei, Fula bei den zurückgestellten): Mandinka, Songhay, Kanuri, Yoruba und Tamasheq.
 - [ ] Beria Erfe (Zaghawa, Tschad und Sudan; neu in Unicode 17). Noch keine Noto-Schriftart; erst angehen, wenn eine Schriftart verfügbar ist.
 - [ ] Amharisch und Tigrinya mit eigenen Eingabekonventionen (zuerst prüfen, wie `gez` aufgebaut ist).
-- [ ] Tifinagh-Varianten für Berber (Neo-Tifinagh, Amtsschrift für Tamazight in Marokko seit 2003); zuerst prüfen, ob eine Tifinagh-Schrift schon im Projekt ist.
+- [ ] Tifinagh-Varianten für Berber (Neo-Tifinagh, Amtsschrift für Tamazight in Marokko seit 2003); zuerst prüfen, ob eine Tifinagh-Schrift schon im Projekt ist (`tfng` ist vorhanden).
 
 ### Südostasien
 
-- [ ] Indonesische Abugidas: Lampung, Sasak, Cham (Batak ist im Plan 1.8.0; Lontara und Rejang sind seit 1.2.0 dabei).
-- [ ] Shan, Mon und Tai Yo (neu in Unicode 17; Tai Viet ist im Plan 1.8.1).
+- [ ] Indonesische Abugidas: Lampung, Sasak, Cham (Batak ist seit 1.8.0 dabei; Lontara und Rejang sind seit 1.2.0 dabei).
+- [ ] Shan, Mon und Tai Yo (neu in Unicode 17; Tai Viet steht bei den zurückgestellten).
 
 ### Südasien
 
-- [ ] Limbu, Chakma, Saurashtra (Newa und Lepcha sind im Plan 1.8.0; Meetei Mayek ist seit 1.2.0 dabei).
+- [ ] Limbu, Chakma, Saurashtra (Newa und Lepcha sind seit 1.8.0 dabei; Meetei Mayek ist seit 1.2.0 dabei).
 - [ ] Neue Schriften aus Unicode 16 und 17: Ol Onal, Sunuwar, Gurung Khema, Kirat Rai, Tolong Siki, Tulu-Tigalari (wenige Quellen).
 - [ ] Arabische Schrift in Südasien: Belutschisch, Brahui, Saraiki.
 
@@ -192,10 +166,11 @@ Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und
 
 - [ ] Kirgisisch in arabischer Schrift, sobald die vollständige Zeichentabelle vorliegt (Omniglot hat sie als Grafik). Regel: ق und ع nur mit Hinterzungenvokalen, ك und گ nur mit Vorderzungenvokalen.
 - [ ] Jiddisch (YIVO-Orthographie, hebräische Schrift) und Ladino.
+- [ ] Weitere kleine Alphabete der Antike, die in `src/34-regions.js` fehlen: Lykisch, Lydisch, Karisch und Altpermisch (Noto-Familien und Quellen vorher prüfen).
 
 ### Amerika
 
-- [ ] Carrier (Kanadische Silbenschrift); ergänzen Cherokee, Cree, Ojibwe und Inuktitut (Osage ist seit 1.5.0 dabei, Blackfoot im Plan 1.8.1).
+- [ ] Carrier (Kanadische Silbenschrift); ergänzen Cherokee, Cree, Ojibwe und Inuktitut (Osage ist seit 1.5.0 dabei, Blackfoot bei den zurückgestellten). Hinweis: `chr`, `cr`, `oj` und `iu` stehen schon in der Region Nordamerika; zuerst prüfen, was fehlt.
 
 ### Eher nicht (Begründung)
 
