@@ -1,8 +1,8 @@
 # Lepcha (Róng), Entscheidungen Version 1.8.0
 
 Stand: 2026-11-29. Teil 3 von 4 (Brahmi-Schriften).
-Schema-ID (Vorschlag): `lep` (ISO 639-3 für Lepcha). Gruppe: Südasien, Schriftsystem: Indische Schriften (Brahmi).
-Umsetzung (geplant): `src/35t-lepcha.js`, `src/40e-texts-lepcha.js`, `src/47n-register-brahmi.js`, `tests/lepcha.test.js`.
+Schema-ID: `lep` (ISO 639-3 für Lepcha). Gruppe: Südasien, Schriftsystem: Indische Schriften (Brahmi).
+Umsetzung: `src/35t-lepcha.js`, `src/40e-texts-lepcha.js`, `src/47n-register-brahmi.js`, `tests/lepcha.test.js`.
 Quellen: r12a (Lepcha orthography notes), Wikipedia (Lepcha script), Unicode-Zeichendatenbank (Block U+1C00 bis U+1C4F, Unicode 15.0).
 
 ## Entscheidungen
@@ -17,9 +17,11 @@ Quellen: r12a (Lepcha orthography notes), Wikipedia (Lepcha script), Unicode-Zei
 | 6 | RAN-Zeichen | `^` ergibt SIGN RAN, als Letztes der Silbe einzugeben | bestätigt | 2026-11-29 |
 | 7 | Retroflexe | `T Th D` ergeben TTA TTHA DDA; das Nukta-Zeichen U+1C37 entfällt (veraltete Schreibung) | bestätigt | 2026-11-29 |
 | 8 | Vokal am Anfang | Vokal ohne Konsonant bekommt den Träger ᰣ (`a` ergibt ᰣ, `i` ergibt ᰣᰧ); `'` ist ebenfalls der Träger | bestätigt | 2026-11-29 |
-| 9 | Ziffern und Satzzeichen | Ziffern werden nur mit `#` davor umgewandelt (`#2026`), sonst bleiben sie; Lepcha-Satzzeichen U+1C3B bis U+1C3F nicht umgesetzt | bestätigt (Auslegung von `#` siehe Annahme A1) | 2026-11-29 |
-| 10 | Tabellen 1 bis 4 | wie unten | Entwurf | 2026-11-29 |
-| 11 | Beispiele und Hinweis | wie unten, eigene Wörter und Ortsnamen | Entwurf | 2026-11-29 |
+| 9 | Ziffern und Satzzeichen | Ziffern werden nur mit `#` davor umgewandelt (`#2026`), sonst bleiben sie; Lepcha-Satzzeichen U+1C3B bis U+1C3F nicht umgesetzt | bestätigt (Auslegung A1 bestätigt) | 2026-11-29 |
+| 10 | `z` | Alias für `dz` (ᰙ), nach r12a | bestätigt | 2026-11-29 |
+| 11 | Tabellen 1 bis 4 | wie unten | bestätigt (Freigabe zur Umsetzung) | 2026-11-29 |
+| 12 | Träger mit Medialen (A5) | nicht umgesetzt; `'` trägt nur Vokale | offen (nicht beantwortet) | 2026-11-29 |
+| 13 | Beispiele und Hinweis | wie unten, eigene Wörter und Ortsnamen | Entwurf, bis Tests und Browsertest gemeldet sind | 2026-11-29 |
 
 ## Quellenlage
 
@@ -45,11 +47,11 @@ Gelesen: die r12a-Orthography-Notes (Stand 28. April 2026) und der Wikipedia-Art
 
 ## Annahmen
 
-- A1: `#` unmittelbar vor einer Ziffer wandelt die ganze Ziffernfolge in Lepcha-Ziffern um; das `#` entfällt. `#` ohne Ziffer bleibt stehen. Nicht von dir bestätigt, so aus der Aussage „wenn mit # markiert“ abgeleitet (wie bei Altüngarisch).
+- A1 (bestätigt am 2026-11-29): `#` unmittelbar vor einer Ziffer wandelt die ganze Ziffernfolge in Lepcha-Ziffern um; das `#` entfällt. `#` ohne Ziffer bleibt stehen. Abgeleitet aus der Aussage „wenn mit # markiert“ (wie bei Altungarisch).
 - A2: Das Programm bekommt einen eigenen Konverter (Typ `lepcha`), weil die Abugida-Engine keine Endzeichen, Medialen und Verbindungen kennt (Vorbild: Meetei Mayek).
-- A3: Die Eingabetabelle (`map`) zeigt Buchstaben, Vokalzeichen, `^`, `'` und die Retroflexen. Endzeichen und Medialen stehen in den Hinweisen und Regeln.
-- A4: `z` hat in dieser Fassung kein Zeichen. r12a nennt ᰙ auch für den Laut z (und ᰈ für ʒ). Die Frage ist offen; Eingaben ohne Eintrag bleiben unverändert.
-- A5: Der Träger `'` kann wie ein Konsonant Medialen tragen (r12a: ᰊᰣᰤᰪ). `'ya` ergibt dann ᰣᰤ. Aus dem Beispiel von r12a abgeleitet, nicht von dir bestätigt.
+- A3: Die Eingabetabelle (`map`, 52 Einträge) zeigt Buchstaben (mit `z`), die Vokale als Träger plus Zeichen, `^` und `'`. Endzeichen und Medialen stehen in den Hinweisen und Regeln.
+- A4 (entschieden am 2026-11-29): `z` ist Alias für `dz` (ᰙ), weil r12a ᰙ auch für den Laut z nennt. r12a nennt ᰈ auch für ʒ; das ist nicht umgesetzt. Eingaben ohne Eintrag bleiben unverändert.
+- A5 (offen): Der Träger `'` könnte wie ein Konsonant Medialen tragen (r12a: ᰊᰣᰤᰪ). Nicht umgesetzt, weil nicht beantwortet; `'ya` ergibt ᰣ und dann ᰚ.
 
 ## Tabelle 1: Buchstaben (Anlaut, mit inhärentem a)
 
@@ -80,7 +82,7 @@ Gelesen: die r12a-Orthography-Notes (Stand 28. April 2026) und der Wikipedia-Art
 | ml | ᰖ | MLA |
 | ts | ᰗ | TSA |
 | tsh | ᰘ | TSHA |
-| dz | ᰙ | DZA |
+| dz, z | ᰙ | DZA |
 | y | ᰚ | YA |
 | r | ᰛ | RA |
 | l | ᰜ | LA |
@@ -134,17 +136,25 @@ Gelesen: die r12a-Orthography-Notes (Stand 28. April 2026) und der Wikipedia-Art
 
 Nicht enthalten: Nukta U+1C37, Satzzeichen U+1C3B bis U+1C3F.
 
-## Beispiele (eigene Wörter, Ortsnamen; Ausgabe aus einem Prototyp der Regeln, nach dem Build prüfen)
+## Beispiele (eigene Wörter, Ortsnamen)
 
-| Nr. | Eingabe | Erwartete Ausgabe |
-|-----|---------|-------------------|
+| Nr. | Eingabe | Ausgabe |
+|-----|---------|---------|
 | 1 | roong ring, mayel lyang, kalimpong, sikkim | ᰛᰩᰵ ᰛᰧᰵ, ᰕᰚᰬᰯ ᰜᰤᰴ, ᰀᰜᰧᰮᰎᰨᰵ, ᰠᰧᰭᰀᰧᰮ |
 | 2 | gangtok, namchi, pelling, tashiding, yuksom | ᰃᰴᰊᰨᰭ, ᰍᰮᰇᰧ, ᰎᰬᰯᰜᰧᰵ, ᰊᰡᰧᰌᰧᰵ, ᰚᰪᰭᰠᰨᰮ |
-| 3 | Sondertasten (siehe `src/40e-texts-lepcha.js`) | alle Tasten der Tabellen 1 bis 4 |
+| 3 | Sondertasten (siehe `src/40e-texts-lepcha.js`) | alle Tasten der Tabellen 1 bis 4, dazu `za`, `ki^`, `'a`, `'i` |
 
-## Hinweistext (Entwurf, unter 450 Zeichen)
+## Hinweistext (unter 450 Zeichen)
 
-Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Ein Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; ^ = RAN, ' = Träger ᰣ. T Th D: ṭ ṭh ḍ. #12 ergibt Lepcha-Ziffern. \ trennt. Nicht von Muttersprachlern geprüft.
+Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; z = dz; ^ = RAN, ' = Träger ᰣ. T Th D: ṭ ṭh ḍ (nur groß). #12 ergibt Lepcha-Ziffern. \ trennt. Nicht von Muttersprachlern geprüft.
+
+## Technik
+
+- Eigener Konverter `convertLepcha` (Typ `lepcha`), angemeldet in `src/47n-register-brahmi.js`. Die Abugida-Engine bleibt unverändert.
+- Aufbau: Die Eingabe wird in Zeichen (Konsonant, Vokal, Träger, RAN, Trenner, Ziffernblock) zerlegt, dann werden je Silbe Buchstabe, Medialen, Vokal und Endzeichen gesetzt. Alle Zeichen liegen im Basisbereich (U+1C00 bis U+1C4F).
+- 52 Einträge in der Eingabetabelle (39 Buchstaben inklusive `z`, 11 Vokale, `^` und `'`).
+- Schrift: Noto Sans Lepcha (Google Fonts, SIL OFL). Link in `index.html`, Eintrag in `style.css`; Vermerk in `NOTICE.md` kommt im letzten PR.
+- Ein Prototyp in Node (ohne das Repository) lief mit allen Tests aus `tests/lepcha.test.js` (9 von 9). `npm test` und Browsertest stehen aus.
 
 ## Quellen
 
@@ -155,8 +165,10 @@ Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Ein Konsonant plus Vo
 
 ## Offene Punkte (auch in TODO.md eintragen)
 
-- Auslegung von `#` (A1), Träger mit Medialen (A5), `z` als Alias für dza (A4).
+- Träger mit Medialen (A5) offen.
+- `ʒ` für ᰈ (r12a) nicht umgesetzt.
 - RAN wird überall zugelassen, auch wo r12a es nicht vorsieht (zum Beispiel nach `u`).
 - Nukta, Satzzeichen U+1C3B bis U+1C3F nicht umgesetzt.
 - Grenzfälle der Endkonsonanten-Regel (zum Beispiel `mangan` wird als ma-nga-n gelesen, `man\gan` trennt).
+- Namen mit Großbuchstaben `T` oder `D` am Wortanfang werden retroflex (klein schreiben).
 - Browsertest und `npm test` ausstehen.
