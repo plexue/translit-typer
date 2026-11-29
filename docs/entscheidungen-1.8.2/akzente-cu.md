@@ -1,7 +1,7 @@
 # Akzente im Altkirchenslavischen (`cu`), Entscheidungen Version 1.8.2
 
-Stand: 2026-11-29. Status: Entwurf. Bestätigt sind Nr. E1 (Aufnahme und Priorität) und E4 (Sprachstand); bei E3 ist nur die Richtung bestätigt, die Zeichenmenge ist offen. Alle anderen Einträge sind offen.
-Auftrag des Nutzers (2026-11-29): „todo 1.8.2 Akzente altkirchenslavisch. hohe priorität.“ Zu A1 (2026-11-29): „Was sagt der Wikipedia-Artikel? Richte dich danach.“ Zu E4 (2026-11-29): „Ich entscheide mich für b“ (Antwort auf die Wahl zwischen a und b, siehe E4).
+Stand: 2026-11-29. Status: Entwurf. Bestätigt sind Nr. E1 (Aufnahme und Priorität), E4 (Sprachstand) und E6 (Umfang); bei E3 ist das Ziel bestätigt, die Zeichenliste ist eine Annahme. Alle anderen Einträge sind offen.
+Auftrag des Nutzers (2026-11-29): „todo 1.8.2 Akzente altkirchenslavisch. hohe priorität.“ Zu A1 (2026-11-29): „Was sagt der Wikipedia-Artikel? Richte dich danach.“ Zu E4 (2026-11-29): „Ich entscheide mich für b“ (Antwort auf die Wahl zwischen a und b, siehe E4). Zu E3 (2026-11-29): „Ich möchte alle Akzente. Ich möchte historische und liturgische Dokumente möglichst korrekt darstellen können“. Zu E6 (2026-11-29): „Gruppe 2 jetzt mitaufnehmen“.
 Gelesen am 2026-11-29: `tests/property.test.js` (nennt `cu` unter den kyrillischen Schriften und die drei Prüfungen, siehe unten); die Tabelle von `cu` in `src/32-cyrillic-kartvelian.js` (Blob `800233a`, nur diese Datei gelesen; nicht gelesen sind die Eingabe-Engine, Hinweis, Beispiele, Schriftart und die `tests/golden.json`-Zeilen von `cu`). Quellen zu den Akzenten, nur als Suchauszüge gelesen (nicht die ganzen Seiten): Wikipedia (de: Altkyrillisches Alphabet, Titlo; en: Church Slavonic, Old Church Slavonic) und Unicode UTN #41 (Auszüge). Es gibt keine belegte Zeichentabelle in dieser Datei; die Seiten Wikipedia en „Church Slavonic“ und de „Kirchenslawisch“ sind nur im Anfang gelesen (der Abruf der ganzen Seite war abgeschnitten).
 
 ## Ist-Stand von `cu` (gelesen 2026-11-29)
@@ -14,15 +14,50 @@ Gelesen am 2026-11-29: `tests/property.test.js` (nennt `cu` unter den kyrillisch
 |-----|-------|---------|--------|-------|
 | E1 | Aufnahme und Priorität | Akzente im Altkirchenslavischen kommen in Version 1.8.2, Priorität hoch | bestätigt | 2026-11-29 |
 | E2 | Reihenfolge in Runde 1 | Annahme: diese Aufgabe steht vor der Prüfung der übrigen Schriften | offen | 2026-11-29 |
-| E3 | A1: Welche Zeichen zählen zu „Akzente“? | Nach Wikipedia: Betonungszeichen sind Oksia (Akut) und Varia (Gravis). Wikipedia (de, Altkyrillisches Alphabet) führt außerdem Trema, Titlo, Dasia und Psili als diakritische Zeichen des Altkyrillischen auf; welche davon zusätzlich aufgenommen werden, ist offen. Codepoints: Wikipedia de nennt für Varia und Oksia U+0340 und U+0341, UTN #41 nennt U+0300 und U+0301; klären bei A5. Dasia U+0485, Psili U+0486, Titlo U+0483, Trema U+0308 (laut Wikipedia de) | Richtung bestätigt, Zeichenmenge offen | 2026-11-29 |
+| E3 | A1: Welche Zeichen zählen zu „Akzente“? | Alle Akzente und Hauchzeichen (Gruppe 1, Liste unten), damit historische und liturgische Dokumente möglichst korrekt dargestellt werden können. Frühere Fassung (nur Wikipedia: Oksia und Varia) ist damit überholt. Die Zeichenliste ist eine Annahme, bis UTN #41 Abschnitt 2.4 vollständig gelesen ist | Ziel bestätigt, Liste Annahme | 2026-11-29 |
 | E4 | Sprachstand von `cu` | Wahl b: `cu` wird zum Kirchenslawischen im engeren Sinn (liturgische Form, Synodal-Fassung) erweitert, nicht nur um Akzente. Zur Wahl standen a (`cu` bleibt Frühkyrillisch, Akzente als optionaler Zusatz) und b (Erweiterung um Buchstaben und Formen des Synodal-Alphabets). Hintergrund: Wikipedia en (Old Church Slavonic): Die altkirchenslawischen Texte markieren keine Akzente, möglicherweise mit Ausnahme des Kiewer Missale; Wikipedia en (Church Slavonic): In der russischen Redaktion bleiben Betonungszeichen und Titla in Gebrauch | bestätigt | 2026-11-29 |
 | E5 | Folgen von E4 für den Umfang | Annahme: Der bestehende frühkyrillische Bestand der Tabelle von `cu` bleibt unverändert (bestehende Zeilen in `golden.json` unverändert), die Erweiterung kommt hinzu. Welche Buchstaben und Formen hinzukommen, ist offen und braucht eine Quelle. Ob die Erweiterung in 1.8.2 oder in einer eigenen Version erscheint, ist offen; mehr Umfang bedeutet mehr Quellenprüfung und Tests | Annahme, nicht bestätigt | 2026-11-29 |
+| E6 | Umfang: Gruppe 2 (weitere Zeichen über dem Wort) | Gruppe 2 (Liste unten) kommt jetzt mit in diese Version, zusätzlich zu Gruppe 1. Die Zeichenliste ist eine Annahme, bis UTN #41 Abschnitt 2.4 vollständig gelesen ist | Umfang bestätigt, Liste Annahme | 2026-11-29 |
+
+## Zeichenliste (Annahme, nicht gegen UTN #41 Abschnitt 2.4 geprüft)
+
+Quellen (nur als Suchauszüge gelesen): UTN #41, Unicode Kapitel 7, Unicode `NamesList.txt`, ponomar.net (Cyrillic Font Summary Table), eine Tastaturbeschreibung für Kirchenslawisch auf sancti.ru, fsymbols.com (nicht belegt als Quelle, nur Hinweis). Alle Codepoints sind vor dem Bauen mit Python `unicodedata` zu prüfen.
+
+Gruppe 1: Akzente und Hauchzeichen
+
+| Zeichen | Codepoint | Hinweis |
+|---------|-----------|---------|
+| Oksia | U+0301 | UTN #41; Wikipedia de nennt U+0341 (siehe A5) |
+| Varia | U+0300 | UTN #41; Wikipedia de nennt U+0340 (siehe A5) |
+| Kamora | U+0311 | UTN #41; nicht als U+0302 oder U+0342 kodieren |
+| Psili | U+0486 | steht über dem Anfangsvokal |
+| Dasia | U+0485 | in einer Quelle als selten bezeichnet |
+| Kendema | U+030F | nur für den Buchstaben `ѷ`; nur in einer Tastaturbeschreibung gefunden, nicht in UTN #41 |
+| Iso | U+0486 plus U+0301 | Reihenfolge: Psili, dann Akzent |
+| Apostrof | U+0486 plus U+0300 | wie Iso |
+| Großer Apostrof | U+0486 plus U+0311 | wie Iso |
+
+Kombinationen mit der Dasia: nicht belegt.
+
+Gruppe 2: weitere Zeichen über dem Wort
+
+| Zeichen | Codepoint | Hinweis |
+|---------|-----------|---------|
+| Titlo | U+0483 | Abkürzungszeichen; Unicode nennt für Abkürzungen teils das Vzmet |
+| Titlo-Hälften | U+FE2E, U+FE2F | für das Titlo über mehreren Buchstaben |
+| Pokrytie | U+0487 | nur mit hochgestellten Titlo-Buchstaben |
+| Vzmet | U+A66F | Titlo-Variante |
+| Kavyka | U+A67C, U+A67E | Markierung von Wort oder Wortteil |
+| Payerok | U+A67D, U+A67F | steht für ein ausgelassenes Jer |
+| Palatalisierung | U+0484 | frühe Handschriften; nicht für die Kamora |
+
+Nicht Teil von E6, offen: die hochgestellten Titlo-Buchstaben (Glagol, Dobro, On, Rtsy, Slovo und weitere, brauchen eine eigene Eingabe) und das Slavonic Asterisk (U+A673).
 
 ## Fragen (vor dem Bauen vorlegen)
 
 | Nr. | Frage | Vorschlag (nicht belegt) | Status |
 |-----|-------|--------------------------|--------|
-| A1 | Welche Zeichen gehören zu „Akzente“ (Betonungszeichen, Spiritus-Zeichen, Titlo und ähnliche Kombinationszeichen)? | Nach den Quellen entscheiden; erst eine belegte Tabelle in diese Datei, dann abstimmen | teilweise beantwortet (E3) |
+| A1 | Welche Zeichen gehören zu „Akzente“ (Betonungszeichen, Spiritus-Zeichen, Titlo und ähnliche Kombinationszeichen)? | Nach den Quellen entscheiden; erst eine belegte Tabelle in diese Datei, dann abstimmen | im Umfang beantwortet (E3, E6), Zeichenliste Annahme |
 | A2 | Eingabe: Wie werden die Akzente getippt? | Eine Kombinationszeichen-Eingabe hinter dem Vokal; die Tasten dürfen keine vorhandenen Einträge der Tabelle von `cu` ersetzen. Belegt sind laut Tabelle unter anderem `'` (ergibt `ь`) und `"` (ergibt `ъ`); die übrigen Tasten sind nicht vollständig geprüft | offen |
 | A3 | Setzung: automatisch oder nur auf ausdrücklichen Wunsch? | Annahme: nur auf ausdrücklichen Wunsch, weil die Betonung aus dem Wort nicht ableitbar ist | offen |
 | A4 | Schalter oder immer möglich? | Annahme: immer möglich, kein Schalter; Klarheit nach A1 und A2 | offen |
@@ -44,7 +79,7 @@ Gelesen am 2026-11-29: `tests/property.test.js` (nennt `cu` unter den kyrillisch
 
 ## Offene Punkte
 
-- Fragen A2 bis A7 beantworten, E2 und E5 bestätigen, bei E3 die Zeichenmenge festlegen.
+- Fragen A2 bis A7 beantworten, E2 und E5 bestätigen, bei E3 und E6 die Zeichenliste gegen UTN #41 Abschnitt 2.4 prüfen.
 - Zu E5: Buchstabenmenge des Kirchenslawischen festlegen, Version der Erweiterung entscheiden. Der Plan in `TODO-1.8.2.md` ist darauf noch nicht angepasst.
 - Quellen lesen und eine belegte Tabelle der Akzentzeichen und der zusätzlichen Buchstaben in diese Datei schreiben, bevor Code entsteht.
 - Nach der Entscheidung zuerst diese Datei ändern, dann den Code.

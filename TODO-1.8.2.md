@@ -16,6 +16,8 @@ Auftrag des Nutzers am 29.11.2026: Akzente beim Altkirchenslavischen in Version 
 
 Sprachstand (E4, bestätigt am 29.11.2026): `cu` wird zum Kirchenslawischen im engeren Sinn (liturgische Form, Synodal-Fassung) erweitert, nicht nur um Akzente. Folgen (E5, Annahme, nicht bestätigt): Der bestehende frühkyrillische Bestand bleibt unverändert, die Erweiterung kommt hinzu; Buchstabenmenge und Version der Erweiterung sind offen.
 
+Umfang der Akzente (E3 und E6, bestätigt am 29.11.2026): Alle Akzente und Hauchzeichen (Gruppe 1) und die weiteren Zeichen über dem Wort (Gruppe 2: Titlo, Pokrytie, Vzmet, Kavyka, Payerok, Palatalisierung) kommen in diese Version, damit historische und liturgische Dokumente möglichst korrekt dargestellt werden können. Die Zeichenliste steht in der Entscheidungsdatei und ist eine Annahme, bis UTN #41 Abschnitt 2.4 vollständig gelesen ist.
+
 Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in der Liste der kyrillischen Schriften. Dort gelten drei Prüfungen: Jeder Eingabeschlüssel ergibt allein getippt seinen Eintrag der Tabelle, kyrillische Eingabe, Ziffern und Satzzeichen bleiben unverändert, die Beispiele enthalten keine Lateinreste. Neue Regeln dürfen diese Prüfungen nicht verletzen oder müssen sie ausdrücklich anpassen. Die Tabelle von `cu` steht in `src/32-cyrillic-kartvelian.js` (gelesen am 29.11.2026, Einzelheiten in der Entscheidungsdatei). Nicht gelesen: die Eingabe-Engine, Hinweis, Beispiele und Schriftart.
 
 ## Prüfkriterien je Schrift
@@ -54,6 +56,7 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 
 - Fragen B1 bis B7 beantworten.
 - Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen beantworten (hohe Priorität); Quellen dazu lesen.
+- [ ] Zeichenliste der Akzente (Gruppe 1 und 2, E3 und E6) gegen UTN #41 Abschnitt 2.4 prüfen und mit Python `unicodedata` die Codepoints und Namen kontrollieren.
 - [ ] Erweiterung von `cu` zum Kirchenslawischen (E4, E5 in `docs/entscheidungen-1.8.2/akzente-cu.md`): Buchstabenmenge des Synodal-Alphabets aus einer Quelle festlegen, entscheiden, ob die Erweiterung in 1.8.2 oder in einer eigenen Version erscheint, und E5 bestätigen. Der Umfang von 1.8.2 wächst dadurch (offen, in welchem Maß).
 - Verweis auf diese Datei in `TODO.md` (Abschnitt „Plan Version 1.8.2“) steht noch aus; diese Datei ist bis dahin die einzige Quelle.
 - [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
