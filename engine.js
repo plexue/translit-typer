@@ -899,6 +899,29 @@ function convertNusa(text, id) {
   return out;
 }
 
+/* ---------- Batak (Toba): Daten für den nusa-Konverter (siehe 22-nusantara.js) ---------- */
+/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/batak.md. Block U+1BC0 bis U+1BFF. */
+/* Region und Schriftgruppe trägt src/40f-texts-batak.js ein (REGIONS und SCRIPTGROUPS entstehen erst in 34 und 35). */
+NU_DATA.bbc = {
+  cons: { p:"ᯇ", f:"ᯇ", v:"ᯇ", b:"ᯅ", t:"ᯖ", d:"ᯑ", j:"ᯐ", z:"ᯐ", k:"ᯂ", q:"ᯂ", h:"ᯂ", g:"ᯎ", s:"ᯘ", c:"ᯚ᯦",
+          m:"ᯔ", n:"ᯉ", ng:"ᯝ", ny:"ᯠ", r:"ᯒ", l:"ᯞ", w:"ᯋ", y:"ᯛ" },
+  murda: {}, ind: { a:"ᯀ", i:"ᯤ", u:"ᯥ" },
+  sign: { i:"ᯪ", u:"ᯮ", e:"ᯩ", "é":"ᯩ", o:"ᯬ" },
+  fin: { ng:"ᯰ", h:"ᯱ" }, vir: "᯲", med: {}, dig: null, punct: {}
+};
+(() => {
+  const d = NU_DATA.bbc;
+  d.ckeys = Object.keys(d.cons).sort(byLen);
+  d.vtoks = NU_ALL.filter(v => {
+    const n = NU_NORM[v] || v;
+    return n === "a" || d.sign[n] !== undefined;
+  });
+  const map = {};
+  for (const k in d.cons) map[k + "a"] = d.cons[k];
+  for (const v in d.ind) map[v] = d.ind[v];
+  for (const k of ["k", "t", "p", "s"]) for (const v in d.sign) map[k + v] = d.cons[k] + d.sign[v];
+  SCHEMES.bbc = { group:"Südostasien", label:"Batak (Toba)", type:"nusa", map };
+})();
 /* ---------- Myanmar (Birmanisch) und Khmer ---------- */
 const SEA_DATA = {"my": {"cons": {"k": "က", "kh": "ခ", "g": "ဂ", "gh": "ဃ", "ng": "င", "c": "စ", "ch": "ဆ", "j": "ဇ", "jh": "ဈ", "ny": "ဉ", "nny": "ည", "tt": "ဋ", "tth": "ဌ", "dd": "ဍ", "ddh": "ဎ", "nn": "ဏ", "t": "တ", "th": "ထ", "d": "ဒ", "dh": "ဓ", "n": "န", "p": "ပ", "ph": "ဖ", "b": "ဗ", "bh": "ဘ", "m": "မ", "y": "ယ", "r": "ရ", "l": "လ", "w": "ဝ", "s": "သ", "h": "ဟ", "ll": "ဠ", "a": "အ"}, "vow": {"aa": "ာ", "ii": "ီ", "uu": "ူ", "au": "ော", "aw": "ော", "ai": "ဲ", "i": "ိ", "u": "ု", "e": "ေ", "o": "ို", "a": ""}, "fin": {"ng": "င", "ny": "ည", "k": "က", "c": "စ", "t": "တ", "n": "န", "p": "ပ", "m": "မ", "s": "သ"}}, "km": {"cons": {"k": "ក", "kh": "ខ", "ch": "ច", "chh": "ឆ", "dd": "ដ", "tth": "ឋ", "t": "ត", "th": "ថ", "b": "ប", "ph": "ផ", "s": "ស", "h": "ហ", "ll": "ឡ", "q": "អ", "ng": "ង", "K": "គ", "Kh": "ឃ", "Ng": "ង", "J": "ជ", "Jh": "ឈ", "Ny": "ញ", "Dd": "ឌ", "Tth": "ឍ", "Nn": "ណ", "T": "ទ", "Th": "ធ", "N": "ន", "P": "ព", "Ph": "ភ", "M": "ម", "Y": "យ", "R": "រ", "L": "ល", "V": "វ"}, "vow": {"aa": "ា", "i": "ិ", "ii": "ី", "oe": "ឹ", "oee": "ឺ", "u": "ុ", "uu": "ូ", "ua": "ួ", "aoe": "ើ", "oea": "ឿ", "ie": "ៀ", "e": "េ", "ae": "ែ", "ai": "ៃ", "ao": "ោ", "au": "ៅ", "a": "", "o": ""}, "sign": {"@": "ំ", ":": "ះ", "'": "់", "`": "៉", "^": "៊", "~": "៍"}}};
 const MY = SEA_DATA.my, KM = SEA_DATA.km;
@@ -4130,6 +4153,17 @@ Object.assign(EXAMPLES, {
 });
 Object.assign(NOTES, {
   lep: "Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; z = dz; ^ = RAN, ' = Träger ᰣ (auch mit y/r: 'ya). T Th D: ṭ ṭh ḍ (nur groß). #12 ergibt Lepcha-Ziffern. \\ trennt. Nicht von Muttersprachlern geprüft."
+});
+/* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Batak) ---------- */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/batak.md */
+REGIONS.find((r) => r.name === "Südostasien").ids.push("bbc");
+SCRIPTGROUPS.find((g) => g.name === "Indonesische Schriften").ids.push("bbc");
+SCRIPT_OF.bbc = "Indonesische Schriften";
+Object.assign(EXAMPLES, {
+  bbc: ["toba, samosir, balige, parapat, tarutung, siborongborong", "horas, mauliate, hita, dongan, tondi, ambar, sombaon, nyaman", "a i u e é è ê o, ka ha ba pa ta da ga ja sa ma na nga nya ra la wa ya ca fa va za qa ki ku ke ko, kak kah kang kam kan kap kar kat, ka\\ng"]
+});
+Object.assign(NOTES, {
+  bbc: "Batak (Toba), Eingabe in lateinischer Schreibung. a ist inhärent; i und u am Anfang ergeben ᯤ ᯥ, e é è ê ergeben ᯩ. Ein Konsonant ohne Vokal bekommt den Pangolat ᯲; nur ng und h am Silbenende werden zu ᯰ ᯱ. h und k ergeben beide ᯂ. Fremdlaute: f v → p, z → j, c → ᯚ᯦, q → k. nd und mb sind zwei Buchstaben. \\ trennt (ka\\ng). Ziffern und Satzzeichen bleiben. Nicht von Muttersprachlern geprüft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
