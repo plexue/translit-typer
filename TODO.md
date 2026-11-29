@@ -1,18 +1,15 @@
 # Offene Punkte / To do
 
-Stand: Version 1.8.0 (gemergt als PR #20; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.1 (Entscheidungen am 29.11.2026 bestätigt, Umsetzung folgt; Detailfassung in `TODO-1.8.1.md`). Danach 1.8.2 (Prüfung der Bestandssysteme, Detailfassung in `TODO-1.8.2.md`) und 1.8.5 (Varianten-Schalter für Bestandsschriften). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.8.1 (gemergt als PR #21, Merge-Commit 060585d; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.2 (Prüfung der Bestandssysteme, Akzente im Altkirchenslavischen mit hoher Priorität; Detailfassung in `TODO-1.8.2.md`). Danach 1.8.5 (Varianten-Schalter für Bestandsschriften). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
-## Plan Version 1.8.1 (Entscheidungen bestätigt, Umsetzung offen)
+## Offen aus Version 1.8.1
 
-Umfang: zwei neue, einfache Schriften (Auswahl des Assistenten). Detailfassung: `TODO-1.8.1.md`; Entscheidungen: `docs/entscheidungen-1.8.1/armi.md` und `cprt.md` (alle Vorschläge am 29.11.2026 angenommen).
-
-- [ ] Imperial Aramaic (`armi`, Naher Osten, Gruppe „Hebräisch, Syrisch und Verwandte“, von rechts nach links, 22 Konsonantenbuchstaben, Eingabe wie Phönizisch, Vokale bleiben unverändert, Zahlzeichen und Abschnittszeichen nicht umgesetzt, Noto Sans Imperial Aramaic). Neue Dateien: `src/35w-imperial-aramaic.js`.
-- [ ] Kyprische Silbenschrift (`cprt`, Historisches Europa, Gruppe „Antike und frühe Alphabete“, von rechts nach links, 55 Silbenzeichen, Eingabe silbenweise wie Linear B, ohne Aliase, Noto Sans Cypriot). Neue Dateien: `src/35x-cypriot.js`, `src/47p-register-v181.js`.
-- [ ] Beispiele und Hinweise beider Schriften in `src/40h-texts-v181.js` (neu).
-- [ ] Schriftarten eintragen (`index.html`, `style.css`, `NOTICE.md`), Version erhöhen, `CHANGES.md` (neuer Eintrag ganz oben), `README.md`, `index.html`, `src/`; `tests/golden.json` mit `npm run golden` neu erzeugen und nur die neuen Zeilen prüfen; `tests/vowels.test.js` mitpflegen.
+- [ ] Kyprische Silbenschrift: Bei Silben ohne Zeichen bleibt nur der Konsonant lateinisch (`ze` ergibt `z` plus das Zeichen für `e`). Der Hinweis „Silben ohne Zeichen bleiben lateinisch“ ist dazu ungenau; präzisieren und `docs/entscheidungen-1.8.1/cprt.md` (C3) nachtragen.
 - [ ] Wikipedia-Artikel „Cypriot syllabary“ vollständig gegenlesen (Silbenstruktur, Doppelwerte, geschlossene Silben); der Abruf war gekürzt.
-
-## Plan Version 1.8.2 (Entwurf): Bestandssysteme prüfen und verbessern
+- [ ] Imperial Aramaic: Zahlzeichen und Abschnittszeichen sind nicht umgesetzt.
+- [ ] Tastenleiste: Annahme, nicht geprüft: Für `cprt` erscheint in der Tastenleiste zusätzlich die Taste `'`, die dort nichts bedeutet. Gleiches gilt vermutlich für `otk` und `todr`. Prüfen, ob eine Ausnahme in `script.js` nötig ist.
+- [ ] Tag `v1.8.1`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt.
+- [ ] `TODO-1.8.1.md` auf den Stand „umgesetzt“ bringen (die Detailfassung ist noch auf dem Stand vor dem Bauen).
 
 Ab Version 1.8.2 werden die vorhandenen Schriften und Eingabesysteme gegen belegte Quellen geprüft und verbessert (Wunsch des Nutzers vom 29.11.2026). Detailfassung, Prüfkriterien und offene Fragen B1 bis B7: `TODO-1.8.2.md`.
 
@@ -122,6 +119,7 @@ Details je Schrift in `TODO-1.8.1.md`.
 
 ## Erledigt
 
+- [x] Version 1.8.1: Imperial Aramaic (`armi`, Naher Osten, rechts nach links, 22 Buchstaben) und Kyprische Silbenschrift (`cprt`, Historisches Europa, rechts nach links, 55 Silbenzeichen), 210 Schriften, Schriftarten Noto Sans Imperial Aramaic und Noto Sans Cypriot eingetragen, 248 Tests (PR #21). `tests/golden.json`: 20 Zeilen hinzugefügt, keine gelöscht. Kein Tag, kein GitHub-Release.
 - [x] Version 1.8.0: elf neue Schriften (arabische Schrift: Swahili Ajami, Berber/Tashelhit, Uigurisch, Kasachisch in China, Kaschmiri, Xiao'erjing; außerdem Newa, Lepcha, Batak Toba, Alttürkisch/Orkhon und Todhri), 208 Schriften, Varianten-Schalter als Auswahlliste (erster Nutzer: Xiao'erjing), mehrzeilige Beispiele (`EXAMPLE_TEXTS`), Schriftarten Noto Sans Newa, Lepcha, Batak, Old Turkic und Noto Serif Todhri eingetragen, 240 Tests (PR #17 bis #20). `tests/golden.json`: 110 Zeilen hinzugefügt, keine gelöscht. Kein Tag, kein GitHub-Release.
 - [x] Version 1.7.0: Altungarisch mit den neun Ligaturen (automatisch, `\` verhindert sie), q = k, w = v, x = k + sz, y = i und Zahlzeichen mit `#` (additiv, Hunderter und Tausender mit vorangestelltem Faktor), 160 Tests (PR #16). `tests/golden.json` nur in zwei Altungarisch-Zeilen geändert. Kein GitHub-Release.
 - [x] Version 1.6.0: Arabisch, Umschrift (DIN 31635) und Arabizi (Schema `arn`, Naher Osten) mit Vokalzeichen-Schalter, Hamza-Trägern, Artikel, Tanwin und den Wortende-Alternativen für ى und ة; `tests/golden.json` nur um `arn` ergänzt, 154 Tests (PR #15). Kein GitHub-Release.
@@ -141,7 +139,7 @@ Details je Schrift in `TODO-1.8.1.md`.
 - [ ] WX-Eingabe für indische Schriften: Eingabe in der WX-Notation (ASCII-Schema aus der Computerlinguistik, entstanden am IIT Kanpur, in der indischen NLP-Forschung verbreitet) als Alternative zur Hindi-Konvention. Merkmale laut Wikipedia: jeder Konsonant und jeder Vokal hat genau ein Zeichen; Kleinbuchstaben für unbehauchte Konsonanten und kurze Vokale, Großbuchstaben für behauchte Konsonanten und lange Vokale; die retroflexen Laute stehen auf `t T d D`, die dentalen auf `w W x X`; Anunasika `z`; die Operatoren `Y`, `V` und `Z` für Zeichen außerhalb von Devanagari und das Nukta. Quellen: Wikipedia (WX notation), Akshar Bharati, Chaitanya und Sangal 1996 (Anhang B). Offen: Schalter oder eigene Schemata, für welche Schriften (`hi bn pa gu or ta te kn ml mr ne sa mai doi hne anp as`, später Newa), Umgang mit den Operatoren, und der Widerspruch zur vorhandenen Eingabe, in der Großbuchstaben die Retroflexe bezeichnen (`T D N`), während `T` in WX ṭh ist. Die Tabelle vor dem Bauen an den Quellen prüfen.
 - [ ] Alttürkisch: historische Schreibung mit ausgelassenen mittleren Vokalen als Schalter oder Automatik prüfen.
 - [ ] Lepcha: Nukta (U+1C37) ergänzen (das Ran-Zeichen U+1C36 ist seit 1.8.0 umgesetzt).
-- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (erledigt: 11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (zwei neue Schriften), 1.8.2 (Prüfung der Bestandssysteme), 1.8.5 (Varianten-Schalter für Bestandsschriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Anlegen und offene Punkte zuordnen; Zeitpunkt offen.
+- [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (erledigt: 11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (erledigt: zwei neue Schriften), 1.8.2 (Prüfung der Bestandssysteme), 1.8.5 (Varianten-Schalter für Bestandsschriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Anlegen und offene Punkte zuordnen; Zeitpunkt offen.
 - [ ] Klassisches Latein als Ausgabe (Beispiel: Latium → LATIVM). Grundregel: Großbuchstaben, U und V ergeben V, J ergibt I. Offen: Worttrenner (Interpunkt), W als VV und die claudischen Buchstaben.
 - [ ] Vokalzeichen-Schalter für Sindhi und Shahmukhi (Urdu hat ihn bereits). Klären, ob sie die Urdu-Regeln übernehmen oder eigene Regeln brauchen (siehe nächster Punkt).
 - [ ] Tests für alle Schriften: Umfang klären (zum Beispiel Rundlauf- oder Beispieltest je Schrift, Prüfung der Zeichentabellen gegen die Schemaübersicht).
