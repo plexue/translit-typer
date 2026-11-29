@@ -50,8 +50,8 @@ Schriftart (gelesen `NOTICE.md`, `style.css`): Die Seite lädt Noto-Familien von
 
 ## Offene Punkte
 
-- Alle Fragen A1 bis A7 sind im Umfang beantwortet; offen sind Umsetzungsdetails (siehe die Spalte „Status“). E2 und E5 bestätigen (siehe `akzente-cu-e01-e10.md`), bei E3, E6 und E7 die Zeichenliste gegen UTN #41 Abschnitt 2.4 und die Unicode-Tabellen prüfen und U+A67E und U+A67F dort korrigieren.
-- Zu E28: Versionsnummer und Buchstabenmenge der Erweiterung festlegen; `TODO-1.8.2.md` anpassen (Satz zum wachsenden Umfang).
+- Alle Fragen A1 bis A7 sind im Umfang beantwortet; offen sind Umsetzungsdetails (siehe die Spalte „Status“). E2 und E5 sind bestätigt (siehe `akzente-cu-e01-e10.md`). Bei E3, E6 und E7 die Zeichenliste gegen UTN #41 Abschnitt 2.4 und die Unicode-Tabellen prüfen und U+A67E und U+A67F dort korrigieren. Die Plan-Punkte der Version stehen in `TODO-1.8.2.md`.
+- Zu E28: Versionsnummer und Buchstabenmenge der Erweiterung festlegen; `TODO-1.8.2.md` ist angepasst.
 - Quellen lesen und eine belegte Tabelle der Akzentzeichen und der zusätzlichen Buchstaben in `akzente-cu-zeichenliste.md` schreiben, bevor Code entsteht.
 - Nach der Entscheidung zuerst diese Datei ändern, dann den Code.
 - Nicht von Muttersprachlern geprüft: Kennzeichnung im Hinweis, wo zutreffend.
