@@ -82,6 +82,7 @@ test("Swahili Ajami: Eingabetabelle (52 Eintr\u00e4ge), Region, Schriftgruppe, S
   assert.equal(SCHEMES.sw.group, "Afrika");
   assert.equal(SCHEMES.sw.rtl, true);
   assert.equal(SCHEMES.sw.vocalize, true);
+  assert.equal(SCHEMES.sw.vowelsDefault, true);
   assert.equal(EXAMPLES.sw.length, 3);
   for (const e of EXAMPLES.sw) {
     assert.ok(!/[A-Za-z]/.test(on(e)), e);

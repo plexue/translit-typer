@@ -56,7 +56,7 @@ function convertSwahili(text, opts) {
 
 const SW_SHOW = (k) => SW_INIT[k] + SW_VOW[k] + " \u00B7 \u25CC" + SW_VOW[k];
 SCHEMES.sw = {
-  group: "Afrika", label: "Swahili Ajami (arabisch)", type: "sw", rtl: true, noCase: true, vocalize: true,
+  group: "Afrika", label: "Swahili Ajami (arabisch)", type: "sw", rtl: true, noCase: true, vocalize: true, vowelsDefault: true,
   map: Object.assign({}, SW_CONS, Object.fromEntries(Object.keys(SW_VOW).map((k) => [k, SW_SHOW(k)])))
 };
 REGIONS.find((r) => r.name === "Afrika").ids.push("sw");

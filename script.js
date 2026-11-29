@@ -20,7 +20,13 @@ let convSeq = 0;
 const VOWEL_KEY = "translit.vowels";
 let vowelsOn = store.get(VOWEL_KEY, "0") === "1";
 const VARIANT_KEY = (id) => "translit.variant." + id;
-const convOpts = () => convOptions(lang.value, vowelsOn, store.get(VARIANT_KEY(lang.value), ""));
+const VOWEL_ID_KEY = (id) => "translit.vowels." + id;
+function vowelsFor(id) {
+  const sc = SCHEMES[id];
+  if (sc && sc.vowelsDefault) return store.get(VOWEL_ID_KEY(id), "1") === "1";
+  return vowelsOn;
+}
+const convOpts = () => convOptions(lang.value, vowelsFor(lang.value), store.get(VARIANT_KEY(lang.value), ""));
 
 function isDark() {
   const t = root.dataset.theme;
@@ -231,6 +237,7 @@ function onLangChange() {
   /* lang-Attribut schaltet die OpenType-locl-Formen (bg, sr, mk) der Schriftart ein */
   const tag = LANG_TAG[lang.value] || ""; outp.lang = tag; mdOut.lang = tag; $("rules").dataset.lang = tag;
   $("vowelOpt").hidden = !SCHEMES[lang.value].vocalize;
+  $("vowelToggle").checked = vowelsFor(lang.value);
   buildVariantOpt();
   buildKeys(); renderRules(); update();
   bus.emit("langchange");
@@ -448,8 +455,13 @@ $("clear").addEventListener("click", () => { inp.value = ""; update(); inp.focus
 $("example").addEventListener("click", () => { inp.value = mdOn ? mdSample(lang.value) : nextExample(lang.value); update(); inp.focus(); });
 inp.addEventListener("input", update);
 lang.addEventListener("change", onLangChange);
-$("vowelToggle").checked = vowelsOn;
-$("vowelToggle").addEventListener("change", () => { vowelsOn = $("vowelToggle").checked; store.set(VOWEL_KEY, vowelsOn ? "1" : "0"); update(); });
+$("vowelToggle").checked = vowelsFor(lang.value);
+$("vowelToggle").addEventListener("change", () => {
+  const on = $("vowelToggle").checked, sc = SCHEMES[lang.value];
+  if (sc && sc.vowelsDefault) store.set(VOWEL_ID_KEY(lang.value), on ? "1" : "0");
+  else { vowelsOn = on; store.set(VOWEL_KEY, on ? "1" : "0"); }
+  update();
+});
 function buildVariantOpt() {
   const sc = SCHEMES[lang.value], box = $("variantOpt"), sel = $("variantSelect");
   const has = !!(sc.variants && sc.variants.length);
