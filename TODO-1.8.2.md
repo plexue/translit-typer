@@ -2,7 +2,7 @@
 
 Diese Datei ist die Detailfassung des Plans für Version 1.8.2. Sie wird nach jeder Runde beantworteter Fragen aktualisiert und vor dem Build mit `TODO.md` abgeglichen; `TODO.md` zeigt nur den Verweis.
 
-Stand: 29.11.2026. Status: Entwurf, Fragen B4 und B7 offen; B1 und B2 sind beantwortet (`docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`); B3, B5 und B6 sind am 29.11.2026 auf Wunsch des Nutzers nach Version 1.9.0 verschoben (`TODO-1.9.0.md`). Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten); `cu` wird zum Kirchenslawischen im engeren Sinn erweitert (E4). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
+Stand: 29.11.2026. Status: Entwurf, Frage B4 offen; B7 ist bis zum Abschluss von Runde 1 offen gelassen (Wahl c); B1 und B2 sind beantwortet und Runde 1 ist nur `cu` (`docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`); B3, B5 und B6 sind am 29.11.2026 auf Wunsch des Nutzers nach Version 1.9.0 verschoben (`TODO-1.9.0.md`). Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten); `cu` wird zum Kirchenslawischen im engeren Sinn erweitert (E4). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
 
 ## Ziel
 
@@ -33,11 +33,11 @@ Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in 
 
 ## Fragen für die Entscheidungsdatei (vor dem Bauen vorlegen)
 
-- [x] B1 Umfang (beantwortet am 29.11.2026, Wahl a): Prüfung in Runden nach Region (`src/34-regions.js`); Version 1.8.2 ist Runde 1, jede weitere Runde eine Patch-Version. Die Zahl von 210 Schriften ist eine Annahme. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
+- [x] B1 Umfang (beantwortet am 29.11.2026, Wahl a): Prüfung in Runden nach Region (`src/34-regions.js`); Version 1.8.2 ist Runde 1, jede weitere Runde eine Patch-Version. Die Zahl von 210 Schriften ist eine Annahme. Runde 1 ist nur `cu` (R1, 29.11.2026). Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 - [x] B2 Reihenfolge der Runden (beantwortet am 29.11.2026, Wahl a): zuerst die Akzente im Altkirchenslavischen, dann die Schriften mit offenen Punkten oder Annahmen, dann die übrigen nach Region. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 - B3, B5 und B6 sind am 29.11.2026 nach Version 1.9.0 verschoben und stehen nur noch in `TODO-1.9.0.md` (die Wahl c zu B3 steht in `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`).
-- [ ] B4 Fehler und Verbesserungen: Fehler (falsches Zeichen, falsche Regel) in derselben Runde beheben; Verbesserungen (neue Optionen, Schalter) nur nach Entscheidung und in `TODO.md` eintragen.
-- [ ] B7 Verhältnis zu Version 2.0.0: Ob die Prüfrunden vor 2.0.0 (Ende der Release-Pause) abgeschlossen sein sollen. Offen.
+- [ ] B4 Fehler und Verbverbesserungen: Fehler (falsches Zeichen, falsche Regel) in derselben Runde beheben; Verbesserungen (neue Optionen, Schalter) nur nach Entscheidung und in `TODO.md` eintragen.
+- [ ] B7 Verhältnis zu Version 2.0.0 (Wahl c am 29.11.2026): offen gelassen, bis Runde 1 abgeschlossen ist; dann entscheiden, ob die Prüfrunden vor 2.0.0 (Ende der Release-Pause) abgeschlossen sein sollen. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 
 ## Ausgangslage: offene Punkte früherer Versionen
 
@@ -45,16 +45,17 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 
 ## Vorgehen (Vorschlag)
 
-1. Die Fragen B4 und B7 und A1 bis A7 beantworten; Antworten in `docs/entscheidungen-1.8.2/` ablegen (Datum und Status).
-2. Runde 1 festlegen (B1); der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
+1. Die Fragen B4 und B7 beantworten (B7 nach Runde 1); A1 bis A7 sind im Umfang beantwortet; Antworten in `docs/entscheidungen-1.8.2/` ablegen (Datum und Status).
+2. Runde 1 ist nur `cu` (Akzente, B1); die erste Region folgt in Runde 2. Der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
 3. Eigenen Branch anlegen (Name nicht wie ein Tag), Änderungen in `src/`, danach `npm run build`, `npm run check`, `npm test`.
 4. Nach jeder Runde den Stand in dieser Datei und die erledigten Punkte in `TODO-1.8.5.md` und `TODO-1.8.1.md` aktualisieren; `TODO.md` zeigt nur den Verweis.
 
 ## Offene Punkte
 
-- Fragen B4 und B7 beantworten.
-- Runde 1 festlegen: welche Region und welche Schriften außer `cu` dazugehören (B1).
-- Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen beantworten (hohe Priorität); Quellen dazu lesen.
+- Frage B4 beantworten; B7 nach Abschluss von Runde 1 entscheiden.
+- Region der Runde 2 festlegen (nach Abschluss von Runde 1; B1 und B2).
+- Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen sind im Umfang beantwortet (E3 bis E37); die Umsetzungsdetails stehen in den Punkten „Umsetzung der Akzente“.
+- [ ] Quellen zu den Akzenten lesen (Liste in `docs/entscheidungen-1.8.2/akzente-cu.md`, Abschnitt „Zu lesende Quellen“).
 - [ ] Zeichenliste der Akzente (Gruppe 1 und 2, E3 und E6) gegen UTN #41 Abschnitt 2.4 prüfen und mit Python `unicodedata` die Codepoints und Namen kontrollieren.
 - [ ] Erweiterung von `cu` zum Kirchenslawischen (E4, E5 in `docs/entscheidungen-1.8.2/akzente-cu-e01-e10.md`, E28 in `docs/entscheidungen-1.8.2/akzente-cu-e11-e32.md`): Buchstabenmenge des Synodal-Alphabets aus einer Quelle festlegen und die Versionsnummer der eigenen Version bestimmen (nicht Teil von 1.8.2).
 - [ ] Umsetzung der Akzente, Zeichenliste: U+A67E und U+A67F in `akzente-cu-zeichenliste.md` korrigieren (laut Prüfung mit `unicodedata` keine kombinierenden Zeichen).
