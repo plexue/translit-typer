@@ -1,5 +1,5 @@
 /* ---------- Uigurisch in arabischer Schrift (Eingabe in ULY) ---------- */
-/* Quellen: r12a (Uighur orthography notes), Wikipedia (Uyghur Latin alphabet). Regeln: TODO-1.8.0.md */
+/* Quellen: r12a (Uighur orthography notes), Wikipedia (Uyghur Latin alphabet). */
 const UG_CONS = { b: "\u0628", p: "\u067E", t: "\u062A", j: "\u062C", ch: "\u0686", x: "\u062E", d: "\u062F", r: "\u0631", z: "\u0632", zh: "\u0698", s: "\u0633", sh: "\u0634", gh: "\u063A", f: "\u0641", q: "\u0642", k: "\u0643", g: "\u06AF", ng: "\u06AD", l: "\u0644", m: "\u0645", n: "\u0646", h: "\u06BE", w: "\u06CB", y: "\u064A" };
 const UG_VOW = { a: "\u0627", e: "\u06D5", "\u00E9": "\u06D0", "\u00EB": "\u06D0", ee: "\u06D0", i: "\u0649", o: "\u0648", "\u00F6": "\u06C6", oe: "\u06C6", u: "\u06C7", "\u00FC": "\u06C8", ue: "\u06C8" };
 const UG_KEYS = Object.keys(Object.assign({}, UG_CONS, UG_VOW)).sort((a, b) => b.length - a.length);

@@ -1,5 +1,5 @@
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Brahmi-Schriften) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/ */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 Object.assign(EXAMPLES, {
   "new": ["nepaal, kaaThamaaNDau, lalitapur, bhak^tapur, kiir^tipur, thimi", "paTan, banepaa, dhulikhel, nagarkoT, panauti", "ka kha ga gha ~Na ~Nha ca cha ja jha ~na ~nha Ta Tha Da Dha Na ta tha da dha na nha pa pha ba bha ma mha ya ra rha la lha wa sha Sha sa ha qa za fa x GY kRi kRRi kLi kLLi kaM kaH ka.N k^ |"]
 });

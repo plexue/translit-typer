@@ -900,7 +900,7 @@ function convertNusa(text, id) {
 }
 
 /* ---------- Batak (Toba): Daten für den nusa-Konverter (siehe 22-nusantara.js) ---------- */
-/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/batak.md. Block U+1BC0 bis U+1BFF. */
+/* Block U+1BC0 bis U+1BFF. */
 /* Region und Schriftgruppe trägt src/40f-texts-batak.js ein (REGIONS und SCRIPTGROUPS entstehen erst in 34 und 35). */
 NU_DATA.bbc = {
   cons: { p:"ᯇ", f:"ᯇ", v:"ᯇ", b:"ᯅ", t:"ᯖ", d:"ᯑ", j:"ᯐ", z:"ᯐ", k:"ᯂ", q:"ᯂ", h:"ᯂ", g:"ᯎ", s:"ᯘ", c:"ᯚ᯦",
@@ -2719,7 +2719,7 @@ const hungExtra = (() => {
   return { prepare, number };
 })();
 /* ---------- Xiao'erjing: Pinyin in arabischer Schrift (Moschee-System, Linxia) ---------- */
-/* Quelle: Wikipedia (Xiao'erjing, Pinyin-Silbentabelle nach Sobieroj 2019). Tabelle und Regeln: docs/entscheidungen-1.8.0/xiaoerjing.md */
+/* Quelle: Wikipedia (Xiao'erjing, Pinyin-Silbentabelle nach Sobieroj 2019). */
 const XEJ_TABLE = `a اَ · ai اَیْ · an اً · ang اَنْ · ao اَوْ · e عَ · er عَر · o عِو · ou عِوْ
 ba بَا · bai بَیْ · ban بًا · bang بَانْ · bao بَوْ · bei بُوِ · ben بٌ · beng بٍْ · bi بِ · bian بِیًا · biao بِیَوْ · bie بِیَ · bin بٍ · bing بِیٍٔ · bo بُوَ · bu بُ
 ca ڞَا · cai ڞَیْ · can ڞًا · cang ڞَانْ · cao ڞَوْ · ce ڞَ · cen ڞٍ · ceng ڞٍْ · ci ڞِ · cong ڞْو · cou ڞِوْ · cu ڞُ · cuan ڞُوًا · cui ڞُوِ · cun ڞٌ · cuo ڞُوَ
@@ -2803,7 +2803,7 @@ REGIONS.find((r) => r.name === "Ostasien").ids.push("xej");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("xej");
 SCRIPT_OF.xej = "Arabische Schrift";
 /* ---------- Uigurisch in arabischer Schrift (Eingabe in ULY) ---------- */
-/* Quellen: r12a (Uighur orthography notes), Wikipedia (Uyghur Latin alphabet). Regeln: TODO-1.8.0.md */
+/* Quellen: r12a (Uighur orthography notes), Wikipedia (Uyghur Latin alphabet). */
 const UG_CONS = { b: "\u0628", p: "\u067E", t: "\u062A", j: "\u062C", ch: "\u0686", x: "\u062E", d: "\u062F", r: "\u0631", z: "\u0632", zh: "\u0698", s: "\u0633", sh: "\u0634", gh: "\u063A", f: "\u0641", q: "\u0642", k: "\u0643", g: "\u06AF", ng: "\u06AD", l: "\u0644", m: "\u0645", n: "\u0646", h: "\u06BE", w: "\u06CB", y: "\u064A" };
 const UG_VOW = { a: "\u0627", e: "\u06D5", "\u00E9": "\u06D0", "\u00EB": "\u06D0", ee: "\u06D0", i: "\u0649", o: "\u0648", "\u00F6": "\u06C6", oe: "\u06C6", u: "\u06C7", "\u00FC": "\u06C8", ue: "\u06C8" };
 const UG_KEYS = Object.keys(Object.assign({}, UG_CONS, UG_VOW)).sort((a, b) => b.length - a.length);
@@ -2842,7 +2842,7 @@ REGIONS.find((r) => r.name === "Zentralasien").ids.push("ugar");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ugar");
 SCRIPT_OF.ugar = "Arabische Schrift";
 /* ---------- Kasachisch (China) in arabischer Schrift (ASCII-Eingabe mit Digraphen) ---------- */
-/* Quellen: Library of Congress (Kazakh in Arabic Script, 2012), Wikipedia (Kazakh alphabets). Regeln: TODO-1.8.0.md */
+/* Quellen: Library of Congress (Kazakh in Arabic Script, 2012), Wikipedia (Kazakh alphabets). */
 const KZ_LET = {
   a: "\u0627", ae: "\u0627", b: "\u0628", v: "\u06C6", g: "\u06AF", gh: "\u0639", d: "\u062F", e: "\u06D5", zh: "\u062C", z: "\u0632",
   iy: "\u064A", k: "\u0643", q: "\u0642", l: "\u0644", m: "\u0645", n: "\u0646", ng: "\u06AD", p: "\u067E",
@@ -2898,7 +2898,7 @@ REGIONS.find((r) => r.name === "Zentralasien").ids.push("kkar");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("kkar");
 SCRIPT_OF.kkar = "Arabische Schrift";
 /* ---------- Berber (Tashelhit) in arabischer Schrift ---------- */
-/* Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Regeln: TODO-1.8.0.md */
+/* Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. */
 const BW_CONS = {
   b: "\u0628", t: "\u062A", j: "\u062C", x: "\u062E", d: "\u062F", r: "\u0631", z: "\u0632", s: "\u0633", sh: "\u0634",
   gh: "\u063A", f: "\u0641", q: "\u0642", k: "\u0643", g: "\u0763", l: "\u0644", m: "\u0645", n: "\u0646", h: "\u0647",
@@ -2953,7 +2953,7 @@ REGIONS.find((r) => r.name === "Afrika").ids.push("shi");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("shi");
 SCRIPT_OF.shi = "Arabische Schrift";
 /* ---------- Kaschmiri in arabischer Schrift (Eingabe nach den Entscheidungen 1.8.0) ---------- */
-/* Quellen: Library of Congress (Kashmiri romanization table), r12a (Kashmiri Arabic orthography notes), Wikipedia. Tabelle: docs/entscheidungen-1.8.0/kaschmiri.md */
+/* Quellen: Library of Congress (Kashmiri romanization table), r12a (Kashmiri Arabic orthography notes), Wikipedia. */
 const KS_CONS = {
   p: "\u067E", b: "\u0628", t: "\u062A", d: "\u062F", k: "\u06A9", g: "\u06AF", j: "\u062C", s: "\u0633", z: "\u0632", sh: "\u0634",
   h: "\u0647", m: "\u0645", n: "\u0646", w: "\u0648", r: "\u0631", l: "\u0644",
@@ -3040,7 +3040,7 @@ REGIONS.find((r) => r.name === "S\u00FCdasien").ids.push("ks");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ks");
 SCRIPT_OF.ks = "Arabische Schrift";
 /* ---------- Swahili Ajami (arabische Schrift, Variante B) ---------- */
-/* Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 1997). Regeln: docs/entscheidungen-1.8.0/swahili.md */
+/* Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 1997). */
 const SW_CONS = {
   b: "\u0628", p: "\u067E", t: "\u062A", "t~": "\u0679", T: "\u0637", th: "\u062B", j: "\u062C", ch: "\u0686", kh: "\u062E",
   d: "\u062F", "d~": "\u0688", D: "\u0636", dh: "\u0630", r: "\u0631", z: "\u0632", Z: "\u0638", zh: "\u0698", "`": "\u0639",
@@ -3104,7 +3104,7 @@ REGIONS.find((r) => r.name === "Afrika").ids.push("sw");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("sw");
 SCRIPT_OF.sw = "Arabische Schrift";
 /* ---------- Newa (Prachalit), Nepal Bhasa: Hindi-Konvention, eigene Zeichentabelle ---------- */
-/* Entscheidungen: docs/entscheidungen-1.8.0/newa.md. Block U+11400 bis U+1147F. */
+/* Block U+11400 bis U+1147F. */
 const NEWA_NUKTA = "𑑆";
 const nw = (ch) => ch + NEWA_NUKTA;
 const NEWA_CONS = {
@@ -3137,7 +3137,7 @@ REGIONS.find((r) => r.name === "Südasien").ids.push("new");
 SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("new");
 SCRIPT_OF.new = "Indische Schriften (Brahmi)";
 /* ---------- Lepcha (Róng): eigener Konverter mit Endzeichen, Medialen und Verbindungen ---------- */
-/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/lepcha.md. Block U+1C00 bis U+1C4F. */
+/* Block U+1C00 bis U+1C4F. */
 const LEP_CONS = {
   k:"ᰀ", kl:"ᰁ", kh:"ᰂ", g:"ᰃ", gl:"ᰄ", ng:"ᰅ", c:"ᰆ", ch:"ᰇ", j:"ᰈ", ny:"ᰉ", t:"ᰊ",
   th:"ᰋ", d:"ᰌ", n:"ᰍ", p:"ᰎ", pl:"ᰏ", ph:"ᰐ", f:"ᰑ", fl:"ᰒ", b:"ᰓ", bl:"ᰔ", m:"ᰕ", ml:"ᰖ",
@@ -3219,7 +3219,7 @@ REGIONS.find((r) => r.name === "Südasien").ids.push("lep");
 SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("lep");
 SCRIPT_OF.lep = "Indische Schriften (Brahmi)";
 /* ---------- Todhri: Eingabe nach dem modernen albanischen Alphabet, 52 Buchstaben (U+105C0 bis U+105F3) ---------- */
-/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/todhri.md. Ausgabe ausserhalb der Basisebene (codePoint). */
+/* Ausgabe ausserhalb der Basisebene (codePoint). */
 const TODHRI_CP = {
   a: 0x105C0, "as~": 0x105C1, b: 0x105C2, mb: 0x105C3, c: 0x105C4, "c~": 0x105C5, "\u00e7": 0x105C5, d: 0x105C6, nd: 0x105C7,
   dh: 0x105C8, e: 0x105C9, "e~": 0x105CA, "\u00eb": 0x105CA, f: 0x105CB, g: 0x105CC, ng: 0x105CD, gj: 0x105CE, ngj: 0x105CF,
@@ -3250,7 +3250,7 @@ REGIONS.find((r) => r.name === "Historisches Europa").ids.push("todr");
 SCRIPTGROUPS.find((g) => g.name === "Weitere Schriften").ids.push("todr");
 SCRIPT_OF.todr = "Weitere Schriften";
 /* ---------- Alttuerkisch (Orkhon): rechts nach links, harte und weiche Reihen, Ligaturen ---------- */
-/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/alttuerkisch.md. Block U+10C00 bis U+10C4F (ausserhalb der Basisebene). */
+/* Block U+10C00 bis U+10C4F (ausserhalb der Basisebene). */
 const OTK_VOW = {
   a: [0x10C00, "h"], ae: [0x10C00, "s"], "\u00e4": [0x10C00, "s"], i: [0x10C03, "s"], ii: [0x10C03, "h"], "\u0131": [0x10C03, "h"],
   o: [0x10C06, "h"], u: [0x10C06, "h"], oe: [0x10C07, "s"], "\u00f6": [0x10C07, "s"], ue: [0x10C07, "s"], "\u00fc": [0x10C07, "s"],
@@ -4216,7 +4216,7 @@ Object.assign(EXAMPLES, {
   "arn": ["mar\u1E25ab\u0101 bikum", "al-\u02BFarabiyyah lughah jam\u012Blah", "kayfa 7aaluka y\u0101 \u1E63ad\u012Bq\u012B"]
 });
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 2: arabische Schriften) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/beispiele.md */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 Object.assign(EXAMPLES, {
   xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
   ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"],
@@ -4234,7 +4234,7 @@ Object.assign(NOTES, {
   sw: "Die Vokalzeichen (Schalter, Standard an) sind a e i o u als ◌َ ◌ٖ ◌ِ ◌ٗ ◌ُ; Betonungsträger gibt es nicht. Hamza am Wortanfang und nach Vokalen setzt das Programm selbst. t~ d~ ergeben ٹ ڈ, T D S Z H ط ض ص ظ ح, Backtick ع. ' macht aspiriert (p' t' k' ch'). mb nd ng nj sind Vorgenasale, m\\b ein silbisches m, ng' ergibt نݝ. \\ trennt (t\\h). Keine einheitliche Norm. Nicht von Muttersprachlern geprüft."
 });
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Brahmi-Schriften) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/ */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 Object.assign(EXAMPLES, {
   "new": ["nepaal, kaaThamaaNDau, lalitapur, bhak^tapur, kiir^tipur, thimi", "paTan, banepaa, dhulikhel, nagarkoT, panauti", "ka kha ga gha ~Na ~Nha ca cha ja jha ~na ~nha Ta Tha Da Dha Na ta tha da dha na nha pa pha ba bha ma mha ya ra rha la lha wa sha Sha sa ha qa za fa x GY kRi kRRi kLi kLLi kaM kaH ka.N k^ |"]
 });
@@ -4242,7 +4242,7 @@ Object.assign(NOTES, {
   "new": "Newa (Prachalit) für Nepal Bhasa, Eingabe nach Hindi-Konvention (kh, Th, N, sh, Sh). Murmellaute: ~Nh ~nh nh mh rh lh; \\ trennt (n\\h), ^ setzt das Virama. Vokalisches R und L: Ri RRi Li LLi. x und GY sind Konjunkte, q K G z f .D .Dh bilden Nukta-Formen (für Newar nicht belegt). Ziffern bleiben unverändert. Nicht von Muttersprachlern geprüft."
 });
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Lepcha) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/lepcha.md */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 Object.assign(EXAMPLES, {
   lep: ["roong ring, mayel lyang, kalimpong, sikkim", "gangtok, namchi, pelling, tashiding, yuksom", "ka kla kha ga gla nga ca cha ja nya ta tha da na pa pla pha fa fla ba bla ma mla tsa tsha dza za ya ra la ha hla va sa sha wa Ta Tha Da ka kaa ki ko koo ku kuu ke kra kya krya kak kam kal kan kap kar kat kang king ka^ ki^ 'a 'i 'ya #0123456789"]
 });
@@ -4250,7 +4250,7 @@ Object.assign(NOTES, {
   lep: "Lepcha (Róng) mit Latein-Eingabe nach r12a und Wikipedia. Konsonant plus Vokal (a = inhärent) ist eine Silbe. Konsonant ohne Vokal nach einer Silbe: Endzeichen (k m l n p r t ng); y und r vor dem Vokal: Zeichen unter dem Buchstaben; kl gl pl fl bl ml hl: eigene Buchstaben; z = dz; ^ = RAN, ' = Träger ᰣ (auch mit y/r: 'ya). T Th D: ṭ ṭh ḍ (nur groß). #12 ergibt Lepcha-Ziffern. \\ trennt. Nicht von Muttersprachlern geprüft."
 });
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Batak) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/batak.md */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 REGIONS.find((r) => r.name === "Südostasien").ids.push("bbc");
 SCRIPTGROUPS.find((g) => g.name === "Indonesische Schriften").ids.push("bbc");
 SCRIPT_OF.bbc = "Indonesische Schriften";
@@ -4261,7 +4261,7 @@ Object.assign(NOTES, {
   bbc: "Batak (Toba), Eingabe in lateinischer Schreibung. a ist inhärent; i und u am Anfang ergeben ᯤ ᯥ, e é è ê ergeben ᯩ. Ein Konsonant ohne Vokal bekommt den Pangolat ᯲; nur ng und h am Silbenende werden zu ᯰ ᯱ. h und k ergeben beide ᯂ. Fremdlaute: f v → p, z → j, c → ᯚ᯦, q → k. nd und mb sind zwei Buchstaben. \\ trennt (ka\\ng). Ziffern und Satzzeichen bleiben. Nicht von Muttersprachlern geprüft."
 });
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 4: Todhri, Alttürkisch) ---------- */
-/* Eigene Wörter und Namen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/todhri.md, alttuerkisch.md */
+/* Eigene Wörter und Namen, nicht von Muttersprachlern geprüft. */
 Object.assign(EXAMPLES, {
   todr: ["shqip, mirë, faleminderit, bukuri, shtëpi, ndihmë, mbrëmje", "gjuha, ngjyrë, xhaketë, nxënës, kristi, çaj, zhurmë, rrugë, llampë, dhe", "a b c ç d dh e ë f g gj h i j k l ll m n nj o p q r rr s sh t th u v x xh y z zh, mb nd ng ngj nx nxh sht st sk ps, as~ hj jy, γ ϛ ξ χ ψ ω, n\\d"],
   otk: ["tengri, bilge kagan, oguz, otuz, kul tegin", "bashliq, tashi, otuz, oq, ötüken, qilich, anchi, alt, qant", "a ae i ii o u oe ue e, b d g gh l n r s t y j k q, ch sh ng ny z m p, ich iiq nch lt nt ash bash ot oq oek, b~ba t~a, a\\sh"]

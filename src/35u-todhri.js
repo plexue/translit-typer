@@ -1,5 +1,5 @@
 /* ---------- Todhri: Eingabe nach dem modernen albanischen Alphabet, 52 Buchstaben (U+105C0 bis U+105F3) ---------- */
-/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/todhri.md. Ausgabe ausserhalb der Basisebene (codePoint). */
+/* Ausgabe ausserhalb der Basisebene (codePoint). */
 const TODHRI_CP = {
   a: 0x105C0, "as~": 0x105C1, b: 0x105C2, mb: 0x105C3, c: 0x105C4, "c~": 0x105C5, "\u00e7": 0x105C5, d: 0x105C6, nd: 0x105C7,
   dh: 0x105C8, e: 0x105C9, "e~": 0x105CA, "\u00eb": 0x105CA, f: 0x105CB, g: 0x105CC, ng: 0x105CD, gj: 0x105CE, ngj: 0x105CF,

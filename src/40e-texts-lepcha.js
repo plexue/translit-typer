@@ -1,5 +1,5 @@
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Lepcha) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/lepcha.md */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 Object.assign(EXAMPLES, {
   lep: ["roong ring, mayel lyang, kalimpong, sikkim", "gangtok, namchi, pelling, tashiding, yuksom", "ka kla kha ga gla nga ca cha ja nya ta tha da na pa pla pha fa fla ba bla ma mla tsa tsha dza za ya ra la ha hla va sa sha wa Ta Tha Da ka kaa ki ko koo ku kuu ke kra kya krya kak kam kal kan kap kar kat kang king ka^ ki^ 'a 'i 'ya #0123456789"]
 });

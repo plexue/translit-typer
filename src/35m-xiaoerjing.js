@@ -1,5 +1,5 @@
 /* ---------- Xiao'erjing: Pinyin in arabischer Schrift (Moschee-System, Linxia) ---------- */
-/* Quelle: Wikipedia (Xiao'erjing, Pinyin-Silbentabelle nach Sobieroj 2019). Tabelle und Regeln: docs/entscheidungen-1.8.0/xiaoerjing.md */
+/* Quelle: Wikipedia (Xiao'erjing, Pinyin-Silbentabelle nach Sobieroj 2019). */
 const XEJ_TABLE = `a اَ · ai اَیْ · an اً · ang اَنْ · ao اَوْ · e عَ · er عَر · o عِو · ou عِوْ
 ba بَا · bai بَیْ · ban بًا · bang بَانْ · bao بَوْ · bei بُوِ · ben بٌ · beng بٍْ · bi بِ · bian بِیًا · biao بِیَوْ · bie بِیَ · bin بٍ · bing بِیٍٔ · bo بُوَ · bu بُ
 ca ڞَا · cai ڞَیْ · can ڞًا · cang ڞَانْ · cao ڞَوْ · ce ڞَ · cen ڞٍ · ceng ڞٍْ · ci ڞِ · cong ڞْو · cou ڞِوْ · cu ڞُ · cuan ڞُوًا · cui ڞُوِ · cun ڞٌ · cuo ڞُوَ

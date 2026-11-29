@@ -8,7 +8,6 @@ Stand: 29.11.2026. `TODO-1.8.0.md` und `docs/entscheidungen-1.8.0/` sind entfern
 
 ### Swahili Ajami (`sw`)
 
-- [ ] Standardwert „an“ des Vokalzeichen-Schalters je Schema prüfen: `script.js` kannte bisher nur einen globalen Wert (`translit.vowels`, Standard aus). Falls nicht gebaut, nachholen.
 - [ ] Betonungsträger der vollen Konvention (vorletzte Silbe) sind nicht umgesetzt (Umfang war Variante B: Diakritika und Hamza).
 
 ### Kasachisch, China (`kkar`)

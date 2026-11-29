@@ -1,5 +1,5 @@
 /* ---------- Alttuerkisch (Orkhon): rechts nach links, harte und weiche Reihen, Ligaturen ---------- */
-/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/alttuerkisch.md. Block U+10C00 bis U+10C4F (ausserhalb der Basisebene). */
+/* Block U+10C00 bis U+10C4F (ausserhalb der Basisebene). */
 const OTK_VOW = {
   a: [0x10C00, "h"], ae: [0x10C00, "s"], "\u00e4": [0x10C00, "s"], i: [0x10C03, "s"], ii: [0x10C03, "h"], "\u0131": [0x10C03, "h"],
   o: [0x10C06, "h"], u: [0x10C06, "h"], oe: [0x10C07, "s"], "\u00f6": [0x10C07, "s"], ue: [0x10C07, "s"], "\u00fc": [0x10C07, "s"],
