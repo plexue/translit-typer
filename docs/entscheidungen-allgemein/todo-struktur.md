@@ -61,5 +61,4 @@ Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Auße
 
 ## Offene Punkte
 
-- Arabische Zeichen in `TODO-1.8.5.md` (aus `TODO-1.8.1.md` übernommen) nicht Zeichen für Zeichen gegen `main` verglichen; vor dem nächsten Release abgleichen oder bewusst überspringen (Annahme: unverändert).
 - Branch `docs/todo-aufteilung` lokal und auf GitHub löschen (Nutzer), sofern nicht schon geschehen (nicht geprüft).
