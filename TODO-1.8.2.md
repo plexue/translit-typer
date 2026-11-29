@@ -36,7 +36,7 @@ Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in 
 - [x] B1 Umfang (beantwortet am 29.11.2026, Wahl a): Prüfung in Runden nach Region (`src/34-regions.js`); Version 1.8.2 ist Runde 1, jede weitere Runde eine Patch-Version. Die Zahl von 210 Schriften ist eine Annahme. Runde 1 ist nur `cu` (R1, 29.11.2026). Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 - [x] B2 Reihenfolge der Runden (beantwortet am 29.11.2026, Wahl a): zuerst die Akzente im Altkirchenslavischen, dann die Schriften mit offenen Punkten oder Annahmen, dann die übrigen nach Region. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 - B3, B5 und B6 sind am 29.11.2026 nach Version 1.9.0 verschoben und stehen nur noch in `TODO-1.9.0.md` (die Wahl c zu B3 steht in `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`).
-- [ ] B4 Fehler und Verbverbesserungen: Fehler (falsches Zeichen, falsche Regel) in derselben Runde beheben; Verbesserungen (neue Optionen, Schalter) nur nach Entscheidung und in `TODO.md` eintragen.
+- [ ] B4 Fehler und Verbesserungen: Fehler (falsches Zeichen, falsche Regel) in derselben Runde beheben; Verbesserungen (neue Optionen, Schalter) nur nach Entscheidung und in `TODO.md` eintragen.
 - [ ] B7 Verhältnis zu Version 2.0.0 (Wahl c am 29.11.2026): offen gelassen, bis Runde 1 abgeschlossen ist; dann entscheiden, ob die Prüfrunden vor 2.0.0 (Ende der Release-Pause) abgeschlossen sein sollen. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 
 ## Ausgangslage: offene Punkte früherer Versionen
