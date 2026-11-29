@@ -1,5 +1,5 @@
 /* ---------- Newa (Prachalit), Nepal Bhasa: Hindi-Konvention, eigene Zeichentabelle ---------- */
-/* Entscheidungen: docs/entscheidungen-1.8.0/newa.md. Block U+11400 bis U+1147F. */
+/* Block U+11400 bis U+1147F. */
 const NEWA_NUKTA = "𑑆";
 const nw = (ch) => ch + NEWA_NUKTA;
 const NEWA_CONS = {

@@ -1,5 +1,5 @@
 /* ---------- Lepcha (Róng): eigener Konverter mit Endzeichen, Medialen und Verbindungen ---------- */
-/* Entscheidungen und Tabellen: docs/entscheidungen-1.8.0/lepcha.md. Block U+1C00 bis U+1C4F. */
+/* Block U+1C00 bis U+1C4F. */
 const LEP_CONS = {
   k:"ᰀ", kl:"ᰁ", kh:"ᰂ", g:"ᰃ", gl:"ᰄ", ng:"ᰅ", c:"ᰆ", ch:"ᰇ", j:"ᰈ", ny:"ᰉ", t:"ᰊ",
   th:"ᰋ", d:"ᰌ", n:"ᰍ", p:"ᰎ", pl:"ᰏ", ph:"ᰐ", f:"ᰑ", fl:"ᰒ", b:"ᰓ", bl:"ᰔ", m:"ᰕ", ml:"ᰖ",

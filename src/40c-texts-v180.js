@@ -1,5 +1,5 @@
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 2: arabische Schriften) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/beispiele.md */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 Object.assign(EXAMPLES, {
   xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
   ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"],

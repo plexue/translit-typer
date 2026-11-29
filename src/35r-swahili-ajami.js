@@ -1,5 +1,5 @@
 /* ---------- Swahili Ajami (arabische Schrift, Variante B) ---------- */
-/* Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 1997). Regeln: docs/entscheidungen-1.8.0/swahili.md */
+/* Quelle: Wikipedia (Swahili Ajami, Rechtschreibung von Yahya Ali Omar, Mombasa 1997). */
 const SW_CONS = {
   b: "\u0628", p: "\u067E", t: "\u062A", "t~": "\u0679", T: "\u0637", th: "\u062B", j: "\u062C", ch: "\u0686", kh: "\u062E",
   d: "\u062F", "d~": "\u0688", D: "\u0636", dh: "\u0630", r: "\u0631", z: "\u0632", Z: "\u0638", zh: "\u0698", "`": "\u0639",

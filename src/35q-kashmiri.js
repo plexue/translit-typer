@@ -1,5 +1,5 @@
 /* ---------- Kaschmiri in arabischer Schrift (Eingabe nach den Entscheidungen 1.8.0) ---------- */
-/* Quellen: Library of Congress (Kashmiri romanization table), r12a (Kashmiri Arabic orthography notes), Wikipedia. Tabelle: docs/entscheidungen-1.8.0/kaschmiri.md */
+/* Quellen: Library of Congress (Kashmiri romanization table), r12a (Kashmiri Arabic orthography notes), Wikipedia. */
 const KS_CONS = {
   p: "\u067E", b: "\u0628", t: "\u062A", d: "\u062F", k: "\u06A9", g: "\u06AF", j: "\u062C", s: "\u0633", z: "\u0632", sh: "\u0634",
   h: "\u0647", m: "\u0645", n: "\u0646", w: "\u0648", r: "\u0631", l: "\u0644",

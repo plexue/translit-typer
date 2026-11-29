@@ -1,5 +1,5 @@
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 3: Batak) ---------- */
-/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwurf: docs/entscheidungen-1.8.0/batak.md */
+/* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
 REGIONS.find((r) => r.name === "Südostasien").ids.push("bbc");
 SCRIPTGROUPS.find((g) => g.name === "Indonesische Schriften").ids.push("bbc");
 SCRIPT_OF.bbc = "Indonesische Schriften";

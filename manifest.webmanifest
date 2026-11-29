@@ -1,7 +1,7 @@
 {
   "name": "Transliteration Converter",
   "short_name": "Umschrift",
-  "description": "Lateinische Umschrift live in über 190 Schriften umwandeln, mit Markdown-Modus.",
+  "description": "Lateinische Umschrift live in über 200 Schriften umwandeln, mit Markdown-Modus.",
   "lang": "de",
   "start_url": "./",
   "id": "./",

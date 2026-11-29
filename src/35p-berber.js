@@ -1,5 +1,5 @@
 /* ---------- Berber (Tashelhit) in arabischer Schrift ---------- */
-/* Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. Regeln: TODO-1.8.0.md */
+/* Quellen: Wikipedia (Berber Arabic alphabet), Saadouni 2019. */
 const BW_CONS = {
   b: "\u0628", t: "\u062A", j: "\u062C", x: "\u062E", d: "\u062F", r: "\u0631", z: "\u0632", s: "\u0633", sh: "\u0634",
   gh: "\u063A", f: "\u0641", q: "\u0642", k: "\u0643", g: "\u0763", l: "\u0644", m: "\u0645", n: "\u0646", h: "\u0647",
