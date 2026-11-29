@@ -2,7 +2,7 @@
 
 Diese Datei ist die Detailfassung des Plans für Version 1.8.2. Sie wird nach jeder Runde beantworteter Fragen aktualisiert und vor dem Build mit `TODO.md` abgeglichen; `TODO.md` zeigt nur den Verweis.
 
-Stand: 29.11.2026. Status: Entwurf, Fragen B1 bis B7 offen. Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
+Stand: 29.11.2026. Status: Entwurf, Fragen B1 bis B7 offen. Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten); `cu` wird zum Kirchenslawischen im engeren Sinn erweitert (E4). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
 
 ## Ziel
 
@@ -14,7 +14,9 @@ Stand: 29.11.2026. Status: Entwurf, Fragen B1 bis B7 offen. Bestätigt am 29.11.
 
 Auftrag des Nutzers am 29.11.2026: Akzente beim Altkirchenslavischen in Version 1.8.2, hohe Priorität. Bestätigt ist die Aufnahme in 1.8.2 und die hohe Priorität. Die Reihenfolge innerhalb der Runde 1 (Annahme: diese Aufgabe steht vor der Prüfung der übrigen Schriften) und alle Einzelheiten sind offen. Detailfassung und Fragen A1 bis A7: `docs/entscheidungen-1.8.2/akzente-cu.md` (Entwurf).
 
-Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in der Liste der kyrillischen Schriften. Dort gelten drei Prüfungen: Jeder Eingabeschlüssel ergibt allein getippt seinen Eintrag der Tabelle, kyrillische Eingabe, Ziffern und Satzzeichen bleiben unverändert, die Beispiele enthalten keine Lateinreste. Neue Regeln dürfen diese Prüfungen nicht verletzen oder müssen sie ausdrücklich anpassen. Nicht gelesen: die Tabelle von `cu`, ihre Eingabe, Hinweis, Beispiele und Schriftart.
+Sprachstand (E4, bestätigt am 29.11.2026): `cu` wird zum Kirchenslawischen im engeren Sinn (liturgische Form, Synodal-Fassung) erweitert, nicht nur um Akzente. Folgen (E5, Annahme, nicht bestätigt): Der bestehende frühkyrillische Bestand bleibt unverändert, die Erweiterung kommt hinzu; Buchstabenmenge und Version der Erweiterung sind offen.
+
+Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in der Liste der kyrillischen Schriften. Dort gelten drei Prüfungen: Jeder Eingabeschlüssel ergibt allein getippt seinen Eintrag der Tabelle, kyrillische Eingabe, Ziffern und Satzzeichen bleiben unverändert, die Beispiele enthalten keine Lateinreste. Neue Regeln dürfen diese Prüfungen nicht verletzen oder müssen sie ausdrücklich anpassen. Die Tabelle von `cu` steht in `src/32-cyrillic-kartvelian.js` (gelesen am 29.11.2026, Einzelheiten in der Entscheidungsdatei). Nicht gelesen: die Eingabe-Engine, Hinweis, Beispiele und Schriftart.
 
 ## Prüfkriterien je Schrift
 
@@ -52,5 +54,6 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 
 - Fragen B1 bis B7 beantworten.
 - Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen beantworten (hohe Priorität); Quellen dazu lesen.
+- [ ] Erweiterung von `cu` zum Kirchenslawischen (E4, E5 in `docs/entscheidungen-1.8.2/akzente-cu.md`): Buchstabenmenge des Synodal-Alphabets aus einer Quelle festlegen, entscheiden, ob die Erweiterung in 1.8.2 oder in einer eigenen Version erscheint, und E5 bestätigen. Der Umfang von 1.8.2 wächst dadurch (offen, in welchem Maß).
 - Verweis auf diese Datei in `TODO.md` (Abschnitt „Plan Version 1.8.2“) steht noch aus; diese Datei ist bis dahin die einzige Quelle.
 - [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
