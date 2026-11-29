@@ -11,7 +11,7 @@ Stand: 29.11.2026. Status: Entwurf. Auftrag des Nutzers am 29.11.2026 (bestätig
 
 ## Umfang (Annahme, nicht bestätigt)
 
-Die Liste der betroffenen Schriften ist eine Annahme und noch nicht gegen `src/` geprüft (gelesen sind nur `src/00-cyrillic-basis.js` und `src/32-cyrillic-kartvelian.js` in Teilen).
+Die Liste der betroffenen Schriften ist eine Annahme und noch nicht gegen die Schemata in `src/` vollständig geprüft (gelesen am 29.11.2026: `src/00-cyrillic-basis.js`, `src/04-cyrillic-more.js`, `src/30-historic-europe.js`, `src/32-cyrillic-kartvelian.js` und `src/33a-cyrillic-v65.js`; nicht gelesen sind die anderen Dateien in `src/`, die Eingabe-Engine, Hinweise, Beispiele und Tests).
 
 | Zeichen | Schriften (IDs) |
 |---|---|

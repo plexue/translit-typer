@@ -2,7 +2,7 @@
 
 Stand: 2026-11-29. Status: Entwurf. Bestätigt ist Nr. E1 (Auftrag). Alle anderen Einträge sind Annahmen oder offen.
 Auftrag des Nutzers (2026-11-29): „Als todo für Version 1.8.4: Akutakzent bei allen slawischen kyrillischen Schriften hinzufügen. Ausser bei Bulgarisch. Das bekommt den gravis aktuent. Jeweils als combining diacritical mark.“
-Gelesen am 2026-11-29: `src/00-cyrillic-basis.js` und `src/32-cyrillic-kartvelian.js` (nur diese Dateien). Nicht gelesen: `src/04-cyrillic-more.js` in den Teilen zu den slawischen Schriften nur nach dem Kopf, die Eingabe-Engine, Hinweise, Beispiele, Schriftart, Tests.
+Gelesen am 2026-11-29: `src/00-cyrillic-basis.js`, `src/04-cyrillic-more.js`, `src/30-historic-europe.js`, `src/32-cyrillic-kartvelian.js` und `src/33a-cyrillic-v65.js` (nur diese Dateien). Nicht gelesen: die übrigen Dateien in `src/`, die Eingabe-Engine, Hinweise, Beispiele, Schriftart und Tests.
 
 ## Entscheidungen
 
