@@ -1,6 +1,6 @@
 # Aufteilung von TODO.md, Entscheidungen
 
-Stand: 2026-11-29. Status: Entwurf; Nr. T1 bis T4 und T6 sind vom Nutzer am 2026-11-29 bestätigt, die Zeile zu `TODO-2.0.0.md` (Ausblick, T5) ist eine Annahme.
+Stand: 2026-11-29. Status: bestätigt (Nr. T1 bis T4 und T6, vom Nutzer am 2026-11-29); die Zeile zu `TODO-2.0.0.md` (Ausblick, T5) ist eine Annahme und nicht einzeln bestätigt. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (siehe Abschnitt „Umsetzung“).
 Auftrag des Nutzers (2026-11-29): Die erledigten Versionen gehören nicht in `TODO.md`, sondern in `DONE.md`. Offene Punkte einer Version werden nur in `TODO-x.x.x.md` gepflegt; `TODO.md` verweist nur darauf.
 Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `TODO-1.8.1.md`, `TODO-1.8.2.md`. Suche nach „TODO“ in `README.md`, `NOTICE.md`, `CHANGES.md`, `package.json`, `index.html`, `script.js`, `sw.js`, `tools/`, `tests/`, `src/` (Ausgabe des Nutzers, 2026-11-29).
 
@@ -39,7 +39,25 @@ Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `
 - `CHANGES.md` Zeilen 17 und 86 sind historische Texte und bleiben unverändert. Zeile 17 nennt für 1.8.0 die Datei `TODO-1.9.0.md`; laut Kopf von `TODO-1.8.1.md` wurde sie durch diese Datei ersetzt (kein Fehler im Repo).
 - Code, Tests und `tools/` verweisen nicht auf `TODO.md` (die übrigen Treffer sind das Wort „Todo“ als Schrift).
 
+## Umsetzung (2026-11-29, Branch `docs/todo-aufteilung`)
+
+| Commit | Inhalt |
+|--------|--------|
+| `ccc4733` | Diese Datei (Entwurf) |
+| `cadf5c2` | `DONE.md`, `TODO-2.0.0.md` |
+| `c221c8c` | `TODO-1.8.5.md`, Teil 1 |
+| `f245a98` | `TODO-1.8.5.md`, Teil 2 |
+| `338f210` | `TODO-1.8.1.md` (Stand umgesetzt), `TODO-2.0.0.md` (Tag-Punkt 1.8.1), diese Datei (T6) |
+| `53df350` | `TODO-1.8.5.md` (Langfassung der offenen Punkte aus 1.8.0) |
+| `ff06c7d` | `TODO-1.8.2.md` (Verweis auf `TODO-1.8.5.md` und `TODO-1.8.1.md`) |
+| `27bc8c3` | `TODO.md` (Verweise statt Abschnitte, Satz in „Neue Schriften“ angepasst) |
+| `d722a5b` | `TODO.md`: zwei arabische Zeichen (U+0763) auf den Stand von `main` zurückgesetzt |
+
+Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Außer den beschlossenen Änderungen gab es nur die zwei Abweichungen, die mit `d722a5b` behoben sind. Der Satz in „Neue Schriften“ (Plan 1.8.1 → Verweis auf `DONE.md` und „Zurückgestellt“) wurde auf Wunsch des Nutzers angepasst.
+
 ## Offene Punkte
 
 - Projektanweisungen auf die neue Regel umstellen (Nutzer): „TODO.md bleibt die Gesamtliste“ und „Offene Punkte stehen immer in TODO.md und in der Plan-Datei“ gelten nicht mehr.
-- Umsetzung der Dateien in Schritten, jeder Push nach Bestätigung; Änderungen nach der Entscheidung zuerst hier nachtragen. Noch offen: `TODO-1.8.5.md` (Langfassung 1.8.0), `TODO-1.8.2.md` (Verweis, Wegfall des Punkts zur Kyprischen Silbenschrift) und zuletzt `TODO.md`.
+- Arabische Zeichen in `TODO-1.8.5.md` (aus `TODO-1.8.1.md` übernommen) nicht Zeichen für Zeichen gegen `main` verglichen; vor dem Pull Request abgleichen oder bewusst überspringen (Annahme: unverändert).
+- Pull Request anlegen (Titel noch offen; Vorschlag: „Doku: TODO-Aufteilung in Plan-Dateien und DONE.md“), mergen, Branch lokal und auf GitHub löschen (Nutzer).
+- Entscheidung T5 einzeln bestätigen (Ausblick gehört nach `TODO-2.0.0.md`).
