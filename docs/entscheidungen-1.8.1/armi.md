@@ -1,7 +1,7 @@
 # Imperial Aramaic (`armi`), Entscheidungen Version 1.8.1
 
-Stand: 2026-11-29. Status: Entwurf, Fragen A1 bis A6 offen.
-Schema-ID: `armi` (Annahme: frei, vor dem Bauen gegen `SCHEMES` prüfen). Region: Naher Osten. Schriftgruppe: siehe Frage A5. Typ `cmap` wie Phönizisch (`phn`) in `src/25-near-east.js`; von rechts nach links.
+Stand: 2026-11-29. Status: bestätigt (alle Vorschläge A1 bis A6 angenommen am 2026-11-29).
+Schema-ID: `armi` (frei, vom Nutzer lokal bestätigt am 2026-11-29). Region: Naher Osten. Schriftgruppe: „Hebräisch, Syrisch und Verwandte“ (A5). Typ `cmap` wie Phönizisch (`phn`) in `src/25-near-east.js`; von rechts nach links.
 Block: U+10840 bis U+1085F, 31 vergebene Zeichen (U+10856 ist nicht vergeben). Einfache Buchstabenschrift ohne Groß- und Kleinschreibung: 22 Konsonantenbuchstaben, keine Vokalzeichen.
 Quellen: Unicode-Standard Kapitel 10.4 (nur als Auszug gelesen: 22 Konsonantenbuchstaben, keine Vokalzeichen), Unicode-Zeichendatenbank (Namen und Codepunkte, mit Python `unicodedata` in Unicode 15.0 geprüft), Wikipedia (Imperial Aramaic (Unicode block)), `src/25-near-east.js` (Eingabe von `phn`). Schriftart: Noto Sans Imperial Aramaic (bei Google Fonts vorhanden).
 
@@ -9,12 +9,12 @@ Quellen: Unicode-Standard Kapitel 10.4 (nur als Auszug gelesen: 22 Konsonantenbu
 
 | Nr. | Frage | Vorschlag | Status | Datum |
 |-----|-------|-----------|--------|-------|
-| A1 | Eingabe der Buchstaben | wie Phönizisch (Tabelle 1); `H T C` sind andere Buchstaben als `h t c` | Entwurf, Frage A1 | 2026-11-29 |
-| A2 | Vokale `a e i o u` | unverändert lassen wie bei Phönizisch, Samaritanisch und Mandäisch; Alternative: weglassen | Entwurf, Frage A2 | 2026-11-29 |
-| A3 | Zahlen | nicht umgesetzt, Ziffern bleiben; Alternative: `#` vor der Zahl, additiv aus Tabelle 2 | Entwurf, Frage A3 | 2026-11-29 |
-| A4 | Abschnittszeichen U+10857 | nicht umgesetzt; Alternative: `\|` | Entwurf, Frage A4 | 2026-11-29 |
-| A5 | Schriftgruppe | „Hebräisch, Syrisch und Verwandte“ (`he syr sam man`); Alternative „Altorientalische Schriften“ (`phn uga peo`) | Entwurf, Frage A5 | 2026-11-29 |
-| A6 | Beispiele und Hinweis | wie unten | Entwurf, Frage A6 | 2026-11-29 |
+| A1 | Eingabe der Buchstaben | wie Phönizisch (Tabelle 1); `H T C` sind andere Buchstaben als `h t c` | bestätigt | 2026-11-29 |
+| A2 | Vokale `a e i o u` | unverändert lassen wie bei Phönizisch, Samaritanisch und Mandäisch; Alternative: weglassen | bestätigt (unverändert) | 2026-11-29 |
+| A3 | Zahlen | nicht umgesetzt, Ziffern bleiben; Alternative: `#` vor der Zahl, additiv aus Tabelle 2 | bestätigt (nicht umgesetzt) | 2026-11-29 |
+| A4 | Abschnittszeichen U+10857 | nicht umgesetzt; Alternative: `\|` | bestätigt (nicht umgesetzt) | 2026-11-29 |
+| A5 | Schriftgruppe | „Hebräisch, Syrisch und Verwandte“ (`he syr sam man`); Alternative „Altorientalische Schriften“ (`phn uga peo`) | bestätigt | 2026-11-29 |
+| A6 | Beispiele und Hinweis | wie unten | bestätigt | 2026-11-29 |
 | 7 | Schriftart | Noto Sans Imperial Aramaic; Link in `index.html`, Eintrag in `style.css` und `NOTICE.md` | Annahme | 2026-11-29 |
 
 ## Regeln (nach dem vorhandenen Konverter `convertCmap`)
@@ -50,9 +50,11 @@ Quellen: Unicode-Standard Kapitel 10.4 (nur als Auszug gelesen: 22 Konsonantenbu
 | sh | 𐡔 | U+10854 LETTER SHIN |
 | t | 𐡕 | U+10855 LETTER TAW |
 
-Die Eingaben entsprechen genau der Tabelle von `phn` in `src/25-near-east.js` (gleiche 22 Schlüssel in der gleichen Reihenfolge der Buchstaben).
+Die Eingaben entsprechen genau der Tabelle von `phn` in `src/25-near-east.js` (gleiche 22 Schlüssel in der gleichen Reihenfolge der Buchstaben; am Quelltext geprüft am 2026-11-29).
 
 ## Tabelle 2: Abschnittszeichen und Zahlzeichen (U+10857 bis U+1085F)
+
+Nicht umgesetzt (A3, A4).
 
 | Zeichen | Unicode-Name |
 |---------|--------------|
@@ -66,16 +68,16 @@ Die Eingaben entsprechen genau der Tabelle von `phn` in `src/25-near-east.js` (g
 | 𐡞 | U+1085E NUMBER ONE THOUSAND |
 | 𐡟 | U+1085F NUMBER TEN THOUSAND |
 
-## Fragen mit Empfehlung
+## Entscheidungen im Wortlaut (bestätigt 2026-11-29)
 
-- **A1 Eingabe:** Empfehlung: genau wie bei Phönizisch (Tabelle 1), damit beide Schriften gleich getippt werden. Zusätzliche Kürzel wie bei Hebräisch (`kh`, `ts`, `f`, `v`) werden nicht aufgenommen.
-- **A2 Vokale:** Empfehlung: unverändert lassen (wie `phn`, `sam`, `man`). Die Schrift hat keine Vokalzeichen, im Ergebnis stehen dann lateinische Vokale zwischen den Buchstaben. Alternative: Vokale weglassen (näher an der echten Schrift, aber ein Wort wie `malka` ergäbe nur MEM, LAMEDH, KAPH).
-- **A3 Zahlen:** Empfehlung: in 1.8.1 nicht umsetzen. Die Zahlzeichen sind additiv (1, 2, 3, 10, 20, 100, 1000, 10000) und bräuchten wie bei Altungarisch eine Eingabe mit `#`.
-- **A4 Abschnittszeichen:** Empfehlung: nicht umsetzen.
-- **A5 Schriftgruppe:** Empfehlung: „Hebräisch, Syrisch und Verwandte“, weil Imperial Aramaic die Vorstufe von Hebräisch und Syrisch ist. Phönizisch steht in „Altorientalische Schriften“.
-- **A6 Beispiele:** Entwurf in den Beispielen unten.
+- **A1 Eingabe:** genau wie bei Phönizisch (Tabelle 1), damit beide Schriften gleich getippt werden. Zusätzliche Kürzel wie bei Hebräisch (`kh`, `ts`, `f`, `v`) werden nicht aufgenommen.
+- **A2 Vokale:** unverändert lassen (wie `phn`, `sam`, `man`). Die Schrift hat keine Vokalzeichen, im Ergebnis stehen dann lateinische Vokale zwischen den Buchstaben. Alternative (verworfen): Vokale weglassen.
+- **A3 Zahlen:** in 1.8.1 nicht umsetzen. Die Zahlzeichen sind additiv (1, 2, 3, 10, 20, 100, 1000, 10000) und bräuchten wie bei Altungarisch eine Eingabe mit `#`.
+- **A4 Abschnittszeichen:** nicht umsetzen.
+- **A5 Schriftgruppe:** „Hebräisch, Syrisch und Verwandte“, weil Imperial Aramaic die Vorstufe von Hebräisch und Syrisch ist. Phönizisch steht in „Altorientalische Schriften“.
+- **A6 Beispiele:** wie unten.
 
-## Beispiele und Hinweis (Entwurf)
+## Beispiele und Hinweis (bestätigt)
 
 Eigene Wörter und Ortsnamen, als Konsonantengerüst geschrieben (unabhängig von A2). Nicht gegen Quellen geprüft; Zeile 3 ist das Alphabet in der Eingabeschreibung.
 
@@ -83,10 +85,18 @@ Eigene Wörter und Ortsnamen, als Konsonantengerüst geschrieben (unabhängig vo
 - Zeile 2: `dmsq, bbl, nynwh, 'shwr`
 - Zeile 3: `' b g d h w z H T y k l m n s ` p C q r sh t`
 
-Hinweis (höchstens 450 Zeichen, Entwurf): „Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \ trennt (s\h). Nicht von Muttersprachlern geprüft.“
+Hinweis (höchstens 450 Zeichen): „Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \ trennt (s\h). Nicht von Muttersprachlern geprüft.“
+
+## Umsetzung (bestätigt)
+
+- `src/35w-imperial-aramaic.js` (neu): Karte wie `phn` mit den Zeichen U+10840 bis U+10855; `SCHEMES.armi` mit `type:"cmap"`, `rtl:true`, `ckeys` nach Länge sortiert (wie in `src/25-near-east.js`); Eintrag in Region „Naher Osten“ und Schriftgruppe „Hebräisch, Syrisch und Verwandte“ nach dem Muster von `src/35v-old-turkic.js` (`REGIONS.find(...).ids.push`, `SCRIPTGROUPS.find(...).ids.push`, `SCRIPT_OF.armi`).
+- Ein eigener Konverter ist nicht nötig: `CONVERTERS.cmap` in `src/47-interface.js` ruft `convertCmap(t, id)` auf.
+- Beispiele und Hinweis in `src/40h-texts-v181.js` (neu; `Object.assign(EXAMPLES, ...)` und `Object.assign(NOTES, ...)` nach dem Muster von `src/40g-texts-sonstige.js`).
+- Schriftart Noto Sans Imperial Aramaic in `index.html`, `style.css`, `NOTICE.md`.
+- Dateinamen `35w` und `40h` vom Nutzer lokal als frei bestätigt (35w) beziehungsweise in der Dateiliste des Branches nicht vorhanden (40h).
 
 ## Offene Punkte
 
-- Fragen A1 bis A6 beantworten.
-- Kennung `armi` gegen alle Einträge in `SCHEMES` prüfen.
-- Zahlzeichen und Abschnittszeichen (A3, A4) bleiben offen, wenn nicht umgesetzt.
+- Zahlzeichen und Abschnittszeichen (A3, A4) bleiben unumgesetzt; später prüfen (Eingabe mit `#`, additiv).
+- Zuordnungen nicht von Muttersprachlern geprüft.
+- `tests/vowels.test.js` und `tests/golden.json` mitpflegen (siehe Release-Prüfliste in `TODO.md`).
