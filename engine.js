@@ -3880,6 +3880,21 @@ SCHEMES.arn.vocalize = true;
 /* ---------- Altungarisch: Konverter mit Ligaturen-Schutz und Zahlzeichen ---------- */
 /* Vor der Umwandlung: #-Zahlen in Zahlzeichen, Backslash vor us (vor z), ent (vor y) und enc (vor s), damit sz, ty und cs Digraphen bleiben. */
 CONVERTERS.hungarian = (t, id, sc, opts) => convertGeneric(hungExtra.prepare(t), id);
+/* ---------- Varianten-Schalter: Auswahlliste je Schema ---------- */
+/* Ein Schema nennt variantTitle und variants [{ key, label }, ...]; der erste Eintrag ist der Standard. */
+function pickVariant(id, key) {
+  const sc = SCHEMES[id], list = sc && sc.variants;
+  if (!list || !list.length) return "";
+  return list.some((v) => v.key === key) ? key : list[0].key;
+}
+
+function convOptions(id, vowels, variantKey) {
+  const sc = SCHEMES[id], opts = {};
+  if (sc && sc.vocalize && vowels) opts.vowels = true;
+  const v = pickVariant(id, variantKey);
+  if (v && v !== sc.variants[0].key) opts.variant = v;
+  return opts;
+}
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
@@ -3987,6 +4002,10 @@ function findMissingWords(words, id) {
   return list;
 }
 
+/* ---------- Ein zusammengeführtes Beispiel je Schrift (Oberfläche) ---------- */
+/* EXAMPLES bleibt unverändert (Tests, golden.json, Markdown-Beispiel). */
+const EXAMPLE_TEXTS = {};
+for (const id of Object.keys(SCHEMES)) EXAMPLE_TEXTS[id] = (EXAMPLES[id] || []).join("\n");
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, NOTES, convert, findMissingWords };
+  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions };
 }

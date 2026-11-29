@@ -19,7 +19,8 @@ const convClient = createWorkerClient("worker.js", typeof Worker !== "undefined"
 let convSeq = 0;
 const VOWEL_KEY = "translit.vowels";
 let vowelsOn = store.get(VOWEL_KEY, "0") === "1";
-const convOpts = () => (SCHEMES[lang.value].vocalize && vowelsOn) ? { vowels: true } : {};
+const VARIANT_KEY = (id) => "translit.variant." + id;
+const convOpts = () => convOptions(lang.value, vowelsOn, store.get(VARIANT_KEY(lang.value), ""));
 
 function isDark() {
   const t = root.dataset.theme;
@@ -55,12 +56,7 @@ document.addEventListener("click", (e) => {
   if (!langMenu.hidden && !langMenu.contains(e.target) && !langBtn.contains(e.target)) closeMenu();
 });
 
-function nextExample(id) {
-  const list = EXAMPLES[id] || [];
-  if (!list.length) return "";
-  const cur = list.indexOf(inp.value);
-  return list[cur >= 0 ? (cur + 1) % list.length : 0];
-}
+function nextExample(id) { return EXAMPLE_TEXTS[id] || ""; }
 
 let exRegion = null;
 function renderExamples() {
@@ -81,10 +77,8 @@ function renderExamples() {
     b.type = "button"; b.className = "chip" + (id === lang.value ? " active" : ""); b.dataset.id = id;
     b.textContent = SCHEMES[id].label.replace(/ \(.*\)/, "");
     b.addEventListener("click", () => {
-      const sameLang = lang.value === id;
       lang.value = id;
-      inp.value = sameLang ? nextExample(id) : (EXAMPLES[id].includes(inp.value) ? nextExample(id) : EXAMPLES[id][0]);
-      onLangChange(); inp.focus();
+      inp.value = nextExample(id);onLangChange(); inp.focus();
     });
     chips.appendChild(b);
   }
@@ -227,7 +221,7 @@ function update() {
 
 const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddd": "ddd", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "bs": "bs", "sd": "sd", "pnb": "pa-Arab", "bsar": "bs-Arab", "bear": "be-Arab", "arn": "ar"};
 function onLangChange() {
-  inp.placeholder = (EXAMPLES[lang.value] || [""])[0];
+  inp.placeholder = (EXAMPLE_TEXTS[lang.value] || "").split("\n")[0];
   syncExamples();
   $("hint").textContent = NOTES[lang.value] || "";
   langBtn.textContent = SCHEMES[lang.value].label;
@@ -237,6 +231,7 @@ function onLangChange() {
   /* lang-Attribut schaltet die OpenType-locl-Formen (bg, sr, mk) der Schriftart ein */
   const tag = LANG_TAG[lang.value] || ""; outp.lang = tag; mdOut.lang = tag; $("rules").dataset.lang = tag;
   $("vowelOpt").hidden = !SCHEMES[lang.value].vocalize;
+  buildVariantOpt();
   buildKeys(); renderRules(); update();
   bus.emit("langchange");
 }
@@ -455,6 +450,20 @@ inp.addEventListener("input", update);
 lang.addEventListener("change", onLangChange);
 $("vowelToggle").checked = vowelsOn;
 $("vowelToggle").addEventListener("change", () => { vowelsOn = $("vowelToggle").checked; store.set(VOWEL_KEY, vowelsOn ? "1" : "0"); update(); });
+function buildVariantOpt() {
+  const sc = SCHEMES[lang.value], box = $("variantOpt"), sel = $("variantSelect");
+  const has = !!(sc.variants && sc.variants.length);
+  box.hidden = !has;
+  if (!has) return;
+  $("variantLabel").textContent = sc.variantTitle || "Variante";
+  sel.textContent = "";
+  for (const v of sc.variants) {
+    const o = document.createElement("option");
+    o.value = v.key; o.textContent = v.label; sel.appendChild(o);
+  }
+  sel.value = pickVariant(lang.value, store.get(VARIANT_KEY(lang.value), ""));
+}
+$("variantSelect").addEventListener("change", () => { store.set(VARIANT_KEY(lang.value), $("variantSelect").value); update(); });
 
 buildSelect();
 buildExamples();
@@ -737,13 +746,15 @@ onLangChange();
     render(); listEl.scrollTop = 0;
   }));
 
-  function choose(id) {
-    lang.value = id;
-    pushRecent(id);
-    onLangChange();
-    closeMenu();
-    langBtn.focus();
-  }
+function choose(id) {
+  const prev = lang.value;
+  lang.value = id;
+  if (!mdOn && prev !== id && (inp.value === "" || inp.value === EXAMPLE_TEXTS[prev])) inp.value = nextExample(id);
+  pushRecent(id);
+  onLangChange();
+  closeMenu();
+  langBtn.focus();
+}
 
   window.openMenu = function () {
     langMenu.hidden = false;

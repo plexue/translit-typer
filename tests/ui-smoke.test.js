@@ -130,3 +130,19 @@ test('Layout: Hinweisbereich ist am Desktop aufgeklappt', () => {
   mq.matches = false; mq._l.forEach((f) => f({ matches: false }));
   ok(det.open === false, 'Wieder schmal: eingeklappt');
 });
+test('Varianten-Schalter: nur bei Schemas mit Varianten, Wahl wird je Schrift gespeichert', async () => {
+  const lang = els['lang'], box = els['variantOpt'], select = els['variantSelect'];
+  lang.value = 'ru'; fire(lang, 'change');
+  ok(box.hidden === true, 'ru: kein Varianten-Schalter');
+  run('SCHEMES.ru.variantTitle = "Test"; SCHEMES.ru.variants = [{ key: "a", label: "A" }, { key: "b", label: "B" }]');
+  fire(lang, 'change');
+  ok(box.hidden === false && select.children.length === 2, 'ru mit Varianten: Schalter sichtbar, zwei Optionen');
+  ok(els['variantLabel'].textContent === 'Test', 'Titel kommt vom Schema');
+  ok(run('convOpts()').variant === undefined, 'Standardvariante setzt kein variant');
+  select.value = 'b'; fire(select, 'change');
+  ok(ls.data['translit.variant.ru'] === 'b', 'Wahl wird je Schrift gespeichert');
+  ok(run('convOpts()').variant === 'b', 'Gewählte Variante geht in opts');
+  lang.value = 'uk'; fire(lang, 'change');
+  ok(box.hidden === true, 'uk: Schalter wieder verborgen');
+  run('delete SCHEMES.ru.variants; delete SCHEMES.ru.variantTitle');
+});
