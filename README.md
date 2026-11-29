@@ -6,12 +6,12 @@
 
 ## Deutsch
 
-**translit-typer** wandelt lateinische Umschrift live in über 180 Schriften und Schreibweisen um, von Kyrillisch und Griechisch über Arabisch, Devanagari und Hangul bis zu Runen, Hieroglyphen und IPA. Das Programm läuft komplett im Browser, ohne Server und ohne Build-Schritt für die Nutzung.
+**translit-typer** wandelt lateinische Umschrift live in über 200 Schriften und Schreibweisen um, von Kyrillisch und Griechisch über Arabisch, Devanagari und Hangul bis zu Runen, Hieroglyphen und IPA. Das Programm läuft komplett im Browser, ohne Server und ohne Build-Schritt für die Nutzung.
 
 ### Funktionen
 
 - Live-Umwandlung: Du tippst in Latein, rechts erscheint die Zielschrift.
-- Über 180 Zielschriften, geordnet nach Region und nach Schriftsystem; Suche, zuletzt benutzte Schriften.
+- Über 200 Zielschriften, geordnet nach Region und nach Schriftsystem; Suche, zuletzt benutzte Schriften.
 - Pro Schrift ein Eingabeschema mit Sonderzeichen-Tasten, drei Beispielen und Hinweisen.
 - Markdown-Modus mit gerenderter Vorschau; nur der Text wird umgewandelt, nie die Syntax.
 - Hinweis auf nicht umgewandelte Wörter, Hell- und Dunkelmodus, einstellbare Schriftgröße.
@@ -83,12 +83,12 @@ Der Code steht unter der [MIT-Lizenz](LICENSE). Hinweise zu Schriftarten (Noto, 
 
 ## English
 
-**translit-typer** converts Latin transliteration live into more than 180 scripts and orthographies, from Cyrillic and Greek through Arabic, Devanagari and Hangul to runes, hieroglyphs and IPA. It runs entirely in the browser, with no server and no build step for use.
+**translit-typer** converts Latin transliteration live into more than 200 scripts and orthographies, from Cyrillic and Greek through Arabic, Devanagari and Hangul to runes, hieroglyphs and IPA. It runs entirely in the browser, with no server and no build step for use.
 
 ### Features
 
 - Live conversion: you type in Latin, the target script appears on the right.
-- More than 180 target scripts, grouped by region and by writing system; search and recently used scripts.
+- More than 200 target scripts, grouped by region and by writing system; search and recently used scripts.
 - Each script has an input scheme with special-character keys, three examples and notes.
 - Markdown mode with a rendered preview; only the text is converted, never the syntax.
 - Notice for words that were not converted, light and dark mode, adjustable font size.
