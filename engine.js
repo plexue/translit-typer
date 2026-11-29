@@ -2818,6 +2818,62 @@ SCHEMES.ugar = {
 REGIONS.find((r) => r.name === "Zentralasien").ids.push("ugar");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ugar");
 SCRIPT_OF.ugar = "Arabische Schrift";
+/* ---------- Kasachisch (China) in arabischer Schrift (ASCII-Eingabe mit Digraphen) ---------- */
+/* Quellen: Library of Congress (Kazakh in Arabic Script, 2012), Wikipedia (Kazakh alphabets). Regeln: TODO-1.8.0.md */
+const KZ_LET = {
+  a: "\u0627", ae: "\u0627", b: "\u0628", v: "\u06C6", g: "\u06AF", gh: "\u0639", d: "\u062F", e: "\u06D5", zh: "\u062C", z: "\u0632",
+  iy: "\u064A", k: "\u0643", q: "\u0642", l: "\u0644", m: "\u0645", n: "\u0646", ng: "\u06AD", p: "\u067E",
+  r: "\u0631", s: "\u0633", t: "\u062A", w: "\u06CB", u: "\u06C7", ue: "\u06C7", f: "\u0641", x: "\u062E", h: "\u06BE", H: "\u062D",
+  ch: "\u0686", sh: "\u0634", y: "\u0649", i: "\u0649", iyw: "\u064A\u06CB", iya: "\u064A\u0627", o: "\u0648", oe: "\u0648"
+};
+const KZ_ACCENT = { "\u00E4": "ae", "\u00F6": "oe", "\u00FC": "ue", "\u011F": "gh", "\u00F1": "ng", "\u015F": "sh", "\u00E7": "ch" };
+const KZ_KEYS = Object.keys(Object.assign({}, KZ_LET, KZ_ACCENT)).sort((a, b) => b.length - a.length);
+const KZ_FRONT = new Set(["ae", "oe", "ue", "i"]), KZ_BACKV = new Set(["a", "o", "u", "y"]);
+const KZ_BACKC = new Set(["q", "gh"]), KZ_SOFT = new Set(["e", "k", "g"]);
+const KZ_MARK = "\u0674";
+
+function kzMatch(w, i) {
+  for (const k of KZ_KEYS) {
+    const s = w.substr(i, k.length);
+    if (s.length !== k.length) continue;
+    if (k === "H") { if (s === "H") return k; continue; }
+    if (k === "h") { if (s === "h") return k; continue; }
+    if (s.toLowerCase() === k) return k;
+  }
+  return null;
+}
+
+function kzWord(w) {
+  const toks = [];
+  let force = false, suppress = false, i = 0;
+  while (i < w.length) {
+    const c = w[i];
+    if (c === "~") { force = true; i++; continue; }
+    if (c === "\\") { if (!toks.length) suppress = true; i++; continue; }
+    if (c === "'") { i++; continue; }
+    const hit = kzMatch(w, i);
+    if (!hit) { toks.push({ lit: c }); i++; continue; }
+    toks.push({ k: KZ_ACCENT[hit] || hit });
+    i += hit.length;
+  }
+  const keys = toks.filter((t) => t.k).map((t) => t.k);
+  const auto = keys.some((k) => KZ_FRONT.has(k)) && !keys.some((k) => KZ_BACKV.has(k) || KZ_BACKC.has(k) || KZ_SOFT.has(k));
+  const mark = force || (auto && !suppress);
+  return (mark ? KZ_MARK : "") + toks.map((t) => (t.lit !== undefined ? t.lit : KZ_LET[t.k])).join("");
+}
+
+function convertKazakhChina(text) {
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}'\\~]+/gu, kzWord);
+}
+
+SCHEMES.kkar = {
+  group: "Zentralasien", label: "Kasachisch, China (arabisch)", type: "kkar", rtl: true, noCase: true,
+  map: Object.assign({}, KZ_LET, Object.fromEntries(Object.entries(KZ_ACCENT).map(([k, v]) => [k, KZ_LET[v]])))
+};
+REGIONS.find((r) => r.name === "Zentralasien").ids.push("kkar");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("kkar");
+SCRIPT_OF.kkar = "Arabische Schrift";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -3724,11 +3780,13 @@ Object.assign(EXAMPLES, {
 /* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/beispiele.md */
 Object.assign(EXAMPLES, {
   xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
-  ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"]
+  ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"],
+  kkar: ["qazaq tili", "Ile, Altay, Tarbaghatay, Qaramay, Kuytun", "a ae b v g gh d e zh z iy k q l m n ng o oe p r s t w u ue f x h H ch sh y i iyw iya"]
 });
 Object.assign(NOTES, {
   xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft.",
-  ugar: "Eingabe in der uigurischen Lateinschrift (ULY): ch gh ng sh zh und q x j y h w; die Vokale a e é i o ö u ü schreibst du immer aus. ASCII-Ersatz: ee für é, oe für ö, ue für ü. Das Hamza ئ steht automatisch am Wortanfang und nach einem Vokal; \\ davor unterdrückt es. ' oder \\ trennt Buchstaben (n'g statt ڭ), ' wird sonst weggelassen. Nicht von Muttersprachlern geprüft."
+  ugar: "Eingabe in der uigurischen Lateinschrift (ULY): ch gh ng sh zh und q x j y h w; die Vokale a e é i o ö u ü schreibst du immer aus. ASCII-Ersatz: ee für é, oe für ö, ue für ü. Das Hamza ئ steht automatisch am Wortanfang und nach einem Vokal; \\ davor unterdrückt es. ' oder \\ trennt Buchstaben (n'g statt ڭ), ' wird sonst weggelassen. Nicht von Muttersprachlern geprüft.",
+  kkar: "ASCII-Eingabe mit Digraphen (gh ng zh ch sh), H = ح, x = خ, h = ھ; zusätzlich werden ä ö ü ğ ñ ş ç akzeptiert. Die Wortmarke ٴ für weiche Wörter setzt das Programm selbst, wenn nur vordere Vokale (ae oe ue i) vorkommen und weder a o u y noch q gh noch e k g; \\ am Wortanfang unterdrückt sie, ~ erzwingt sie. \\ trennt auch Digraphe (n\\g), ' wird weggelassen. Х schreiben die Quellen teils mit ح, teils mit خ. ц (ts), ё (iyo) und э (e) sind abgeleitet, nicht belegt. Nicht von Muttersprachlern geprüft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
@@ -4031,6 +4089,7 @@ function convOptions(id, vowels, variantKey) {
 /* ---------- Konverter der Version 1.8.0 anmelden ---------- */
 CONVERTERS.xej = (t, id, sc, opts) => convertXej(t, opts);
 CONVERTERS.ugar = (t, id, sc) => convertUyghur(t);
+CONVERTERS.kkar = (t, id, sc) => convertKazakhChina(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
