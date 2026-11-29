@@ -1,0 +1,29 @@
+# Arbeitsstand Version 2.0.0 (Entwurf)
+
+Diese Datei ist die Detailfassung des Plans für Version 2.0.0 und die Versionen bis 2.3.0. `TODO.md` verweist nur auf sie.
+
+Stand: 29.11.2026. Status: Entwurf, nichts entschieden. Angelegt bei der Aufteilung von `TODO.md` (Entscheidung T2, T4 und T5 in `docs/entscheidungen-allgemein/todo-struktur.md`; T5 ist eine Annahme).
+
+## Ziel
+
+- Ende der Release-Pause: GitHub-Releases sind bis 2.0.0 ausgesetzt. Bisher als Stichwort in `TODO.md` (Meilensteine): „2.0.0 (Ende der Release-Pause, Altlasten aufräumen)“. Inhalt und Umfang sind nicht festgelegt.
+
+## Ausblick Versionen 2.0.0 bis 2.3.0
+
+- [ ] Themefarben: Ab Version 2.0.0 besprechen, bis Version 2.3.0 umsetzen. Nutzer wählen die Themefarben über ein Schaltelement, ähnlich wie beim Dunkelmodus (die Auswahl wird im Browser gespeichert und wirkt zusammen mit hell und dunkel). Offen: Zahl und Art der Paletten, Kontrast und Lesbarkeit prüfen, Auswirkungen auf `style.css` und die Vorschau.
+- [ ] Schriftart-Auswahl: Sans-Serif wählbar machen (ab 2.0.0 besprechen, bis 2.3.0 umsetzen). Offen: Gilt die Auswahl für die Oberfläche, die Ausgabe oder beides, wird auch Serif angeboten, und was passiert bei Schriften ohne passende Familie? Hängt mit dem Font-Picker (siehe Ideen in `TODO.md`) und den Schriftarten der Zielschriften zusammen.
+
+## Verwaltung (Tags und Releases)
+
+Diese Punkte stammen aus den früheren Abschnitten „Offen aus Version …“ in `TODO.md` und sind hierher verschoben (Entscheidung T4).
+
+- [ ] Tag `v1.7.0`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt.
+- [ ] Tag `v1.6.0`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt (Tag und Release v1.5.2 bestehen).
+- [ ] GitHub-Release v1.3.0: Der Titel enthält einen Tippfehler („Vokalezeichen-Schalter“); in „Vokalzeichen-Schalter“ ändern.
+- [ ] GitHub-Release v1.2.0: Titel und Beschreibung sind noch leer; nachtragen (Text aus `CHANGES.md`).
+- [ ] Tags und Releases für 1.8.0 und 1.8.1: soweit bekannt nicht gesetzt (in `DONE.md` bei 1.8.0 „Kein Tag, kein GitHub-Release“, bei 1.8.1 offen); entscheiden, ob nachgetragen wird.
+
+## Offene Punkte
+
+- Umfang von 2.0.0 festlegen („Altlasten aufräumen“ ist nur ein Stichwort).
+- Entscheidung T5 bestätigen (Ausblick gehört in diese Datei).
