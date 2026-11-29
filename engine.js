@@ -2779,6 +2779,45 @@ SCHEMES.xej = {
 REGIONS.find((r) => r.name === "Ostasien").ids.push("xej");
 SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("xej");
 SCRIPT_OF.xej = "Arabische Schrift";
+/* ---------- Uigurisch in arabischer Schrift (Eingabe in ULY) ---------- */
+/* Quellen: r12a (Uighur orthography notes), Wikipedia (Uyghur Latin alphabet). Regeln: TODO-1.8.0.md */
+const UG_CONS = { b: "\u0628", p: "\u067E", t: "\u062A", j: "\u062C", ch: "\u0686", x: "\u062E", d: "\u062F", r: "\u0631", z: "\u0632", zh: "\u0698", s: "\u0633", sh: "\u0634", gh: "\u063A", f: "\u0641", q: "\u0642", k: "\u0643", g: "\u06AF", ng: "\u06AD", l: "\u0644", m: "\u0645", n: "\u0646", h: "\u06BE", w: "\u06CB", y: "\u064A" };
+const UG_VOW = { a: "\u0627", e: "\u06D5", "\u00E9": "\u06D0", "\u00EB": "\u06D0", ee: "\u06D0", i: "\u0649", o: "\u0648", "\u00F6": "\u06C6", oe: "\u06C6", u: "\u06C7", "\u00FC": "\u06C8", ue: "\u06C8" };
+const UG_KEYS = Object.keys(Object.assign({}, UG_CONS, UG_VOW)).sort((a, b) => b.length - a.length);
+const UG_HAMZA = "\u0626";
+
+function ugWord(w) {
+  let out = "", i = 0, started = false, prevVowel = false, plain = false;
+  while (i < w.length) {
+    const c = w[i];
+    if (c === "\\") { plain = true; i++; continue; }
+    if (c === "'") { i++; continue; }
+    const hit = UG_KEYS.find((k) => w.substr(i, k.length).toLowerCase() === k);
+    if (!hit) { out += c; started = true; prevVowel = false; plain = false; i++; continue; }
+    if (UG_VOW[hit]) {
+      out += ((!started || prevVowel) && !plain ? UG_HAMZA : "") + UG_VOW[hit];
+      prevVowel = true;
+    } else {
+      out += UG_CONS[hit];
+      prevVowel = false;
+    }
+    started = true; plain = false; i += hit.length;
+  }
+  return out;
+}
+
+function convertUyghur(text) {
+  return String(text).normalize("NFC").replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\p{L}\p{M}'\\]+/gu, ugWord);
+}
+
+SCHEMES.ugar = {
+  group: "Zentralasien", label: "Uigurisch (arabisch)", type: "ugar", rtl: true, noCase: true,
+  map: Object.assign({}, UG_CONS, UG_VOW)
+};
+REGIONS.find((r) => r.name === "Zentralasien").ids.push("ugar");
+SCRIPTGROUPS.find((g) => g.name === "Arabische Schrift").ids.push("ugar");
+SCRIPT_OF.ugar = "Arabische Schrift";
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -3684,10 +3723,12 @@ Object.assign(EXAMPLES, {
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 2: arabische Schriften) ---------- */
 /* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. Entwürfe: docs/entscheidungen-1.8.0/beispiele.md */
 Object.assign(EXAMPLES, {
-  xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"]
+  xej: ["Zhongguo, Huizu, Xiao'erjing", "Lanzhou, Linxia, Xi'an, Yinchuan, Xining, Wuzhong, Guyuan", "ba pa ma fa da ta na la ga ka ha ji qi xi zhi chi shi ri zi ci si"],
+  ugar: ["uyghur tili", "Ürümchi, Qeshqer, Turpan, Xoten, Aqsu, Ghulja, Qumul", "a b p t j ch x d r z zh s sh gh f q k g ng l m n h o u ö ü w é e i y"]
 });
 Object.assign(NOTES, {
-  xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft."
+  xej: "Eingabe in Pinyin. Das Programm zerlegt jedes Wort selbst in Silben; ' oder - trennt von Hand (xi'an). Zwischen den Silben steht ein ZWNJ. v und ü gelten gleich, Tonzahlen (ma3) und Tonzeichen (mǎ) entfallen. Arabische Wörter stehen in [eckigen Klammern] oder mit @ vor einem Wort (Eingabe wie bei Arabisch). Der Schalter „Schreibung von q und j“ wählt Moschee-System oder Linxia. Silben ohne Eintrag in der Tabelle (ei, eng, den, kei) und das r-Suffix fehlen; solche Stücke bleiben lateinisch. Nicht von Muttersprachlern geprüft.",
+  ugar: "Eingabe in der uigurischen Lateinschrift (ULY): ch gh ng sh zh und q x j y h w; die Vokale a e é i o ö u ü schreibst du immer aus. ASCII-Ersatz: ee für é, oe für ö, ue für ü. Das Hamza ئ steht automatisch am Wortanfang und nach einem Vokal; \\ davor unterdrückt es. ' oder \\ trennt Buchstaben (n'g statt ڭ), ' wird sonst weggelassen. Nicht von Muttersprachlern geprüft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
@@ -3989,6 +4030,7 @@ function convOptions(id, vowels, variantKey) {
 }
 /* ---------- Konverter der Version 1.8.0 anmelden ---------- */
 CONVERTERS.xej = (t, id, sc, opts) => convertXej(t, opts);
+CONVERTERS.ugar = (t, id, sc) => convertUyghur(t);
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
