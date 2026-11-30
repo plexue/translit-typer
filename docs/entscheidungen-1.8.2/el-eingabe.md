@@ -17,19 +17,18 @@ Datum: 30.11.2026. Status je Punkt in der Zeile. Gelesen am 30.11.2026: `src/00-
 - E11 (bestätigt, 30.11.2026): Neugriechisch (`el`) kommt in der Planung von Version 1.8.2 in Runde 2 (Antwort des Nutzers: „Griechisch ist Runde 2“). Der Eintrag steht in `TODO-1.8.2.md` (Commit `ac037931838b3f9dbfad2cbe961c3d0bd7677d58`).
 - E12 (bestätigt, 30.11.2026): Griechisch bleibt in Version 1.8.2 (Antwort des Nutzers: „Es bleibt bei Version 1.8.2“). Vorausgegangen war die Folgerung des Assistenten, dass Runde 2 nach B1 („jede weitere Runde eine Patch-Version“) Version 1.8.3 wäre; sie ist damit nicht bestellt. Folge: Der Pull Request heißt „Version 1.8.2: …“; die Griechisch-Einträge stehen in `TODO-1.8.2.md`. Ob B1 angepasst wird, ist offen.
 - E13 (bestätigt, 30.11.2026): αυ und ευ werden als `au` und `eu` eingegeben (Antwort des Nutzers: „αυ ευ möchte ich als au und eu eingeben“). `ay` und `ey` ergeben weiter αυ und ευ. Ein α vor ου wird als `a\u` getippt (αου). Versal: `AU` → ΑΥ, `EU` → ΕΥ, `Au` → Αυ, `Eu` → Ευ. Tsakonisch (`tsa`, `tsc`) erbt die Tasten (E8); die Hinweise zu `tsa` und `tsc` nennen sie (E16).
-- E14 (Annahme, nicht bestätigt): `au'` → αύ und `eu'` → εύ als eigene Tasten (Akzent auf dem υ, wie in αύριο); sonst würde `au'` als α + ού (αού) gelesen. Nicht berücksichtigt ist die Akzentsetzung auf dem α oder ε (άυ, έυ): dafür tippt man `a'y` und `e'y`.
+- E14 (bestätigt, 30.11.2026): `au'` → αύ und `eu'` → εύ als eigene Tasten (Antwort des Nutzers: „Ich bestätige E14“). Begründung: Akzent auf dem υ, wie in αύριο; sonst würde `au'` als α + ού (αού) gelesen. Nicht berücksichtigt ist die Akzentsetzung auf dem α oder ε (άυ, έυ): dafür tippt man `a'y` und `e'y`.
 - E15 (bestätigt, 30.11.2026): `ēu` ergibt ηυ (Antwort des Nutzers: „ēu soll ηυ ergeben“). Annahme (nicht bestätigt, wie bei E5): Dasselbe gilt für `e:u` und `eeu`; mit Akzent ergeben `ēu'`, `e:u'` und `eeu'` → ηύ (wie bei E14). Versal: `Ēu` → Ηυ, `ĒU` → ΗΥ. Andere Diphthonge (zum Beispiel ωυ) werden nicht gesondert behandelt: `wu` ergibt ωου.
 - E16 (bestätigt, 30.11.2026): Der Hinweis zu `tsc` nennt die Tasten `u`, `ou`, `au`, `eu` und `ēu` (Antwort des Nutzers: „bitte auch in tsc den Hinweis ergänzen“). Der Hinweis zu `tsa` nennt sie ebenfalls.
 
 ## Umsetzungsstand
 
 - Gepusht am 30.11.2026 auf Branch `docs/griechisch-neugriechisch` (E1 bis E12, Commits bis `4c9b2d1a015c62ce1100c7a55610ac4d6592df55`) und über PR #29 nach `main` gemergt (Merge-Commit `7341c589dc0bd6d9aaa3fdde59131ac0d0cb6214` laut Werkzeug; Meldung des Nutzers: „Merge durch“). Laut Nutzer: `npm test` 255 von 255 bestanden (nach dem Merge von `origin/main`), Browsertest erfolgreich.
-- E13 und E14 auf dem Branch `docs/griechisch-au-eu` (von `main` abgezweigt), Commit `d9107615d141a9e7e955f2543ef2fa8c23fc5b23` (laut Werkzeug 22 hinzugefügt, 15 gelöscht). E15 und E16 folgen als eigener Commit auf demselben Branch: `src/00-cyrillic-basis.js`, `src/39s-el-texts.js`, `src/39g-tsakonian-texts.js`, `tests/el.test.js` und diese Datei. `npm run build`, `npm test` und `npm run golden` stehen aus (nicht belegt); `engine.js` und `tests/golden.json` sind nicht neu erzeugt.
+- E13 bis E16 auf dem Branch `docs/griechisch-au-eu` (von `main` abgezweigt): Commit `d9107615d141a9e7e955f2543ef2fa8c23fc5b23` (E13 und E14; laut Werkzeug 22 hinzugefügt, 15 gelöscht), Commit `18510fbf8c06cf7a345a9ee377f5fc23a0d7ea9b` (E15 und E16; laut Werkzeug 23 hinzugefügt, 14 gelöscht), Commit `e862cbc` (`engine.js` und `tests/golden.json` neu erzeugt; laut Ausgabe des Nutzers 2 Dateien, 9 hinzugefügt, 9 gelöscht). Laut Nutzer auf diesem Branch: `npm test` 256 von 256 bestanden, Browsertest erfolgreich. Die Ausgabe von `git diff --numstat` liegt nicht vor (nicht belegt).
 
 ## Offen
 
-- Lokal ausführen: `npm run build`, `npm test`, `npm run golden`, `git diff --numstat`, `npm test`; dann `engine.js` und `tests/golden.json` committen. Browsertest für `au`, `eu`, `au'`, `eu'`, `ēu`, `e:u`, `eeu`, `a\u`.
-- E14 und die Annahmen in E15 (`e:u`, `eeu`, Akzent) vom Nutzer bestätigen lassen.
+- Annahmen in E15 (`e:u`, `eeu`, Akzent) vom Nutzer bestätigen lassen.
 - Weitere Diphthonge (ωυ und andere): ob sie eigene Tasten bekommen, ist offen.
 - Pull Request für E13 bis E16; Merge macht der Nutzer.
 - Die Zeile in `TODO-1.8.2.md`, die den Hinweis zu `tsc` als Einschränkung nennt („der Hinweis zu `tsc` nennt `u` → ου nicht“), ist seit E16 veraltet und wird nach dem Merge bereinigt.
