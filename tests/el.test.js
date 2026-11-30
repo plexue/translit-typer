@@ -28,14 +28,17 @@ test("Neugriechisch: υ nur über y, Dialytika, ΐ und ΰ", () => {
   assert.equal(el("i:' y:'"), "ΐ ΰ");
 });
 
-test("Neugriechisch: u und ou ergeben ου", () => {
+test("Neugriechisch: u und ou ergeben ου, au und eu ergeben αυ und ευ", () => {
   assert.equal(el("u ou oy"), "ου ου ου");
   assert.equal(el("u' ou'"), "ού ού");
-  assert.equal(el("au ay eu ey"), "αου αυ εου ευ");
+  assert.equal(el("au ay eu ey"), "αυ αυ ευ ευ");
+  assert.equal(el("au' eu'"), "αύ εύ");
+  assert.equal(el("Au AU Eu EU"), "Αυ ΑΥ Ευ ΕΥ");
+  assert.equal(el("a\\u"), "αου");
   assert.equal(el("mou Uranos"), "μου Ουρανος");
   assert.equal(el("Ou OU"), "Ου ΟΥ");
   assert.equal(el("KU KURIOS"), "ΚΟΥ ΚΟΥΡΙΟΣ");
-  assert.equal(el("Eycharistw' poly'"), "Ευχαριστώ πολύ");
+  assert.equal(el("Eucharistw' poly'"), "Ευχαριστώ πολύ");
 });
 
 test("Neugriechisch: b am Wortanfang μπ, sonst β", () => {
