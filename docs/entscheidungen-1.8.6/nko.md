@@ -16,5 +16,7 @@ Stand: 30.11.2026.
 | E10 | Neue Kürzel dürfen die Ausgabe bestehender N'Ko-Eingaben nicht ändern; in `tests/golden.json` kommen nur neue Zeilen für `nko` dazu. | 30.11.2026 | bestätigt |
 | E11 | Quellen lesen (Unicode-Tabelle, Wikipedia, r12a) und die Kürzel dagegen prüfen. Der Nutzer hat das Lesen erlaubt; gelesen sind die Quellen noch nicht. | 30.11.2026 | bestätigt |
 | E12 | `z` ergibt weiterhin ߖ wie `j` (Näherung, unverändert). | 30.11.2026 | bestätigt |
+| E13 | Zusatzzeichen außerhalb des Unicode-Blocks, die der Standard für N'Ko nennt, kommen dazu: ⸜ (U+2E1C LEFT LOW PARAPHRASE BRACKET), ⸝ (U+2E1D RIGHT LOW PARAPHRASE BRACKET), ﴾ (U+FD3E ORNATE LEFT PARENTHESIS), ﴿ (U+FD3F ORNATE RIGHT PARENTHESIS) und ، (U+060C ARABIC COMMA). Namen mit Python `unicodedata` geprüft. Der Nutzer antwortete „Ja“ auf die Zusatzfrage; die Kürzel sind nicht festgelegt. | 30.11.2026 | bestätigt (Aufnahme); Kürzel offen |
+| E14 | Die Nasalierung ߲ (U+07F2) lässt sich auch auf Ziffern setzen (Ordinalzahlen, wie es der Standard vorsieht). Der Nutzer antwortete „Ja“ auf die Zusatzfrage; die Eingabe ist nicht festgelegt. | 30.11.2026 | bestätigt (Aufnahme); Eingabe offen |
 
 Befund (Ist-Stand): Gelesen ist nur `src/09-nko.js` (Blob-SHA `47c655b735eb407575a96ac68f90faf408e33a2d`, Stand `main`). Hinweis, Beispiel, Tests, `tests/golden.json`, Schriftart und Schemaübersicht von `nko` sind nicht gelesen.
