@@ -62,4 +62,4 @@ Alle Zeilen von `evn` gelten auch bei `eve`. Dazu kommt:
 | `eve` | `ö` + U+0304 | `ө` + U+0304 |
 | `eve` | `oe` + U+0304 | `ө` + U+0304 |
 
-Dazu `npm run golden` und `git diff --numstat` (keine gelöschten Zeilen). Die Prüfung in `tests/property.test.js` (jeder Schlüssel allein getippt ergibt seinen Eintrag) gilt für die neuen Schlüssel mit.
+Dazu `npm run golden` und `git diff --numstat`. Annahme (nicht bestätigt, Stand 2026-11-30): In `tests/golden.json` dürfen nur geänderte `evn`- und `eve`-Zeilen gelöscht werden, jede einzeln im Diff begründet durch L3, L8, L11 oder L12; Zeilen anderer Schriften bleiben unverändert. Die Prüfung in `tests/property.test.js` (jeder Schlüssel allein getippt ergibt seinen Eintrag) gilt für die neuen Schlüssel mit.
