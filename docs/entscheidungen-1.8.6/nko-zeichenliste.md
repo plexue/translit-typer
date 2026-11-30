@@ -14,14 +14,14 @@ Stand: 30.11.2026. Status: Entwurf. Codepoints und Namen mit Python `unicodedata
 | ߱ | U+07F1 | NKO COMBINING LONG RISING TONE | U+0303 (Tilde) | bestätigt (E6) |
 | ߲ | U+07F2 | NKO COMBINING NASALIZATION MARK | `~` nach dem Vokal | bestätigt (E7) |
 | ߳ | U+07F3 | NKO COMBINING DOUBLE DOT ABOVE | U+0308 (Trema) | bestätigt (E7) |
-| ߴ | U+07F4 | NKO HIGH TONE APOSTROPHE | `+h` | Annahme (E8) |
-| ߵ | U+07F5 | NKO LOW TONE APOSTROPHE | `+l` | Annahme (E8) |
-| ߶ | U+07F6 | NKO SYMBOL OO DENNEN | `+dennen` | Annahme (E9) |
-| ߷ | U+07F7 | NKO SYMBOL GBAKURUNEN | `+gbak` | Annahme (E9) |
-| ߺ | U+07FA | NKO LAJANYALAN | `+laja` | Annahme (E9) |
-| ߽ | U+07FD | NKO DANTAYALAN | `+danta` | Annahme (E9) |
-| ߾ | U+07FE | NKO DOROME SIGN | `+dorome` | Annahme (E9) |
-| ߿ | U+07FF | NKO TAMAN SIGN | `+taman` | Annahme (E9) |
+| ߴ | U+07F4 | NKO HIGH TONE APOSTROPHE | `+h` | bestätigt (E8) |
+| ߵ | U+07F5 | NKO LOW TONE APOSTROPHE | `+l` | bestätigt (E8) |
+| ߶ | U+07F6 | NKO SYMBOL OO DENNEN | `+dennen` | bestätigt (E9) |
+| ߷ | U+07F7 | NKO SYMBOL GBAKURUNEN | `+gbak` | bestätigt (E9) |
+| ߺ | U+07FA | NKO LAJANYALAN | `+laja` | bestätigt (E9) |
+| ߽ | U+07FD | NKO DANTAYALAN | `+danta` | bestätigt (E9) |
+| ߾ | U+07FE | NKO DOROME SIGN | `+dorome` | bestätigt (E9) |
+| ߿ | U+07FF | NKO TAMAN SIGN | `+taman` | bestätigt (E9) |
 
 Bereits vorhanden (laut `src/09-nko.js`): sieben Vokale, die übrigen Konsonanten, die Töne U+07EB bis U+07EF auf den kombinierenden Akzenten Akut, Gravis, Hatschek, Zirkumflex und Makron, Ziffern U+07C0 bis U+07C9, Satzzeichen ߸ (U+07F8) und ߹ (U+07F9) sowie ؟ und ؛.
 

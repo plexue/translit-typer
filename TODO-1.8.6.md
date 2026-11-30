@@ -2,7 +2,7 @@
 
 Diese Datei ist die Detailfassung des Plans für Version 1.8.6. Entscheidungen: `docs/entscheidungen-1.8.6/nko.md`, Zeichenliste: `docs/entscheidungen-1.8.6/nko-zeichenliste.md`.
 
-Stand: 30.11.2026. Status: Entwurf. Bestätigt: N'Ko wird in einer Patch-Version vervollständigt (Nummer 1.8.6, Branch `fix/nko-vollstaendig`). Eingabekürzel E5 bis E7 bestätigt, E8 und E9 als Annahme; E10 bis E12 bestätigt.
+Stand: 30.11.2026. Status: Entwurf. Bestätigt: N'Ko wird in einer Patch-Version vervollständigt (Nummer 1.8.6, Branch `fix/nko-vollstaendig`). Eingabekürzel E5 bis E9 bestätigt; E10 bis E12 bestätigt.
 
 ## Ziel
 
@@ -10,7 +10,6 @@ N'Ko (`nko`) deckt die Zeichen des Unicode-Blocks U+07C0 bis U+07FF ab, soweit s
 
 ## Offene Punkte
 
-- [ ] E8 und E9 bestätigen (Tonapostrophe `+h` und `+l`; Symbole mit Präfix `+`; Lesart des Nutzers ist Annahme).
 - [ ] Quellen lesen (E11, erlaubt): Unicode-Block N'Ko, Wikipedia, r12a; die Kürzel dagegen prüfen (nicht gelesen).
 - [ ] Hinweis, Beispiel, Tests, `tests/golden.json`, Schriftart und Schemaübersicht von `nko` lesen (nicht gelesen); Kollisionen der Kürzel mit der bestehenden Eingabe prüfen.
 - [ ] Umsetzung in `src/09-nko.js` (Code, braucht eigene Bestätigung), danach `npm run build`, `npm run check`, `npm test`. Bestehende N'Ko-Ausgabe bleibt unverändert (E10), `z` bleibt ߖ (E12).
