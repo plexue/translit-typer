@@ -42,7 +42,7 @@ test("Neugriechisch: Digraphen, Trenner, Schlusssigma und Satzzeichen", () => {
   assert.equal(el("p\\sa"), "πσα");
   assert.equal(el("kosmos"), "κοσμος");
   assert.equal(el("KOSMOS"), "ΚΟΣΜΟΣ");
-  assert.equal(el("Ti? ok; \"logos\""), "Τι; οκ· «λογος»");
+  assert.equal(el("Ti? ok; \"logos\""), "Τι; οκ\u0387 «λογος»");
 });
 
 test("Neugriechisch: Beispielsatz", () => {
