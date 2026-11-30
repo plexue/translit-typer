@@ -64,10 +64,10 @@ const SCHEMES = {
 
   el: { group:"", label:"Neugriechisch", finalSigma:true, map: {
     a:"α",b:"β",v:"β",g:"γ",d:"δ",e:"ε",z:"ζ","ē":"η","e:":"η",ee:"η",th:"θ",i:"ι",k:"κ",
-    l:"λ",m:"μ",n:"ν",x:"ξ",ks:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",y:"υ",u:"υ",
+    l:"λ",m:"μ",n:"ν",x:"ξ",ks:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",y:"υ",u:"ου",ou:"ου",
     f:"φ",ph:"φ",ch:"χ",ps:"ψ",w:"ω",
-    "a'":"ά","e'":"έ","ē'":"ή","e:'":"ή","ee'":"ή","i'":"ί","o'":"ό","y'":"ύ","u'":"ύ","w'":"ώ",
-    "i:":"ϊ","y:":"ϋ","u:":"ϋ","i:'":"ΐ","y:'":"ΰ","u:'":"ΰ" }},
+    "a'":"ά","e'":"έ","ē'":"ή","e:'":"ή","ee'":"ή","i'":"ί","o'":"ό","y'":"ύ","u'":"ού","ou'":"ού","w'":"ώ",
+    "i:":"ϊ","y:":"ϋ","i:'":"ΐ","y:'":"ΰ" }},
 
   ka: { group:"", label:"Georgisch (Mchedruli)", noCase:true,
     upper:{ t:"ტ", k:"კ", p:"პ", ts:"წ", ch:"ჭ" }, map: {
@@ -4217,14 +4217,14 @@ Object.assign(NOTES, {
 });
 /* ---------- Neugriechisch (el): Hinweis und Beispiele (ab 1.8.2) ---------- */
 /* Diese Einträge überschreiben die älteren Fassungen in 36-examples-a.js und 37-notes-a.js
-   (Entscheidungen E1 bis E8 in docs/entscheidungen-1.8.2/el-eingabe.md). */
+   (Entscheidungen E1 bis E10 in docs/entscheidungen-1.8.2/el-eingabe.md). */
 Object.assign(EXAMPLES, {
   el: ["Kalēme'ra! Ei'mai apo' tēn Ella'da kai agapw' tē filosofi'a.",
-       "O ko'smos ei'nai o'morfos kai o chro'nos pe'rnaei grē'gora. Eucharistw' polu'.",
-       "a' e' ē' e:' ee' i' o' y' w' i: y: u: i:' y:' u:' ē e: ee b th ph ch ps ks"]
+       "O ko'smos ei'nai o'morfos kai o chro'nos pe'rnaei grē'gora. Eycharistw' poly'.",
+       "a' e' ē' e:' ee' i' o' y' w' i: y: i:' y:' u u' ou ou' ē e: ee b th ph ch ps ks"]
 });
 Object.assign(NOTES, {
-  el: `Akzent mit ' (a' → ά) · η = ē, e: oder ee (mit ' → ή), h allein bleibt Latein · i: y: u: → ϊ ϋ ϋ · i:' y:' u:' → ΐ ΰ ΰ · b am Wortanfang → μπ, sonst β (wie v) · y/u → υ · x/ks → ξ · th ph ch ps → θ φ χ ψ, \\ trennt (p\\sa → πσα) · σ am Wortende → ς · ? → ; · ; → · · "…" → «…» · Nicht von Muttersprachlern geprüft.`
+  el: `Akzent mit ' (a' → ά) · η = ē, e: oder ee (mit ' → ή), h allein bleibt Latein · u und ou → ου (u' → ού), υ nur mit y (y' → ύ, y: → ϋ, y:' → ΰ) · i: → ϊ, i:' → ΐ · b am Wortanfang → μπ, sonst β (wie v) · x/ks → ξ · th ph ch ps → θ φ χ ψ, \\ trennt (p\\sa → πσα) · σ am Wortende → ς · ? → ; · ; → · · "…" → «…» · Nicht von Muttersprachlern geprüft.`
 });
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
@@ -4666,8 +4666,8 @@ function armPunct(s) {
   return s.replace(/\.{3}/g, "\u2026").replace(/(?<!\d)\.(?!\d)/g, "\u0589").replace(/"([^"\n]*)"/g, "\u00AB$1\u00BB");
 }
 POSTPROCESS.hy = armPunct;
-/* Griechisch: ? wird ; (Fragezeichen), ; wird · (Ano Teleia U+0387), "…" wird « »; Μπ vor einem Großbuchstaben wird ΜΠ (BAR → ΜΠΑΡ) */
-POSTPROCESS.el = (s) => s.replace(/Μπ(?=\p{Lu})/gu, "ΜΠ").replace(/;/g, "\u0387").replace(/\?/g, ";").replace(/"([^"\n]*)"/g, "\u00AB$1\u00BB");
+/* Griechisch: ? wird ; (Fragezeichen), ; wird · (Ano Teleia U+0387), "…" wird « »; Μπ vor einem Großbuchstaben wird ΜΠ (BAR → ΜΠΑΡ), Ου neben einem Großbuchstaben wird ΟΥ (KU → ΚΟΥ) */
+POSTPROCESS.el = (s) => s.replace(/(?<=\p{Lu})Ου|Ου(?=\p{Lu})/gu, "ΟΥ").replace(/Μπ(?=\p{Lu})/gu, "ΜΠ").replace(/;/g, "\u0387").replace(/\?/g, ";").replace(/"([^"\n]*)"/g, "\u00AB$1\u00BB");
 /* Danda statt Punkt: traditionell bei Hindi, Bengalisch, Punjabi und Odia (Gujarati und dravidische Sprachen behalten ".") */
 const dandaPunct = (s) => s.replace(/(?<![.\d])\.(?![.\d])/g, "\u0964");
 for (const id of ["hi", "bn", "pa", "or", "ne", "sa", "mai", "doi", "hne", "anp", "as"]) POSTPROCESS[id] = dandaPunct;
