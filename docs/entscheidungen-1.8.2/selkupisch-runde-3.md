@@ -1,6 +1,6 @@
 # Selkupisch (`sel`): Überarbeitung (Runde 3)
 
-Stand: 30.11.2026 | Status: Entwurf (S5, S6, S7, S13, S14 und S15 bestätigt; Zeichenlisten am 30.11.2026 gegen Wikipedia en und den Spiegel der Wikipedia ru geprüft)
+Stand: 30.11.2026 | Status: Entwurf (S5, S6, S7, S10, S13, S14 und S15 bestätigt; Zeichenlisten am 30.11.2026 gegen Wikipedia en und den Spiegel der Wikipedia ru geprüft)
 
 Auftrag des Nutzers am 30.11.2026: Runde 3 ist Selkupisch (`sel`). Damit ist die in `TODO-1.8.2.md` offene „erste Region“ für Runde 3 ersetzt (Status: bestätigt durch den Auftrag; ob weitere Schriften der Region folgen, ist offen, siehe S8).
 
@@ -17,6 +17,7 @@ Quellen:
 - S5 (bestätigt am 30.11.2026): ң entfällt. `ng` und `ñ` ergeben ӈ (wie bei `yrk`, `kca`, `mns` und `eve`). Beleg: Das Taz-Alphabet enthält ӈ, kein ң (Wikipedia en und ru). ң steht nur im Narym-Vorschlag von 1993 (Pustai und Kuper), der laut Wikipedia ru keine Verbreitung fand.
 - S6 (bestätigt am 30.11.2026, ohne ө): `q` ergibt ӄ, `ə` ergibt ә, `ü` und `ue` ergeben ӱ. Belege im Bestand (gelesen in `src/33a-cyrillic-v65.js`, Blob-SHA 5ba382b5): `q` → ӄ bei `kpy`, `itl`, `niv`, `ess`, `alr`; `ə` → ә bei `alr`, `ude`, `itl`, `tof`, `wbl`; `ü` und `ue` → ӱ bei `krl` und `gag`. Die Eingabe für ө steht in S10. Offen zur Prüfung vor dem Bauen: Großschreibung (`noCase`) und die drei Prüfungen in `tests/property.test.js` (nicht gelesen). Folge von `ue`: Wer „ue“ als у plus е meint, schreibt `u\e` (Trenner `\`).
 - S7 (bestätigt am 30.11.2026): Nordselkupisch (Taz) und Südselkupisch werden unterschieden. Zeitliche Einordnung: siehe S13.
+- S10 (bestätigt am 30.11.2026, Option A): `ö` und `oe` bleiben ӧ (Bestand von `sel` unverändert). ө bekommt die Eingabe `o:`. Folgen und offene Prüfungen: Ein Doppelpunkt direkt nach `o` (zum Beispiel „dato: dann“) ergibt ө; wer den Doppelpunkt meint, schreibt `o\:`. `:` steht bei `el` schon für das Trema (`i:'`, `y:`, `e:u`), die Tabelle von `sel` hat bisher keinen Eintrag mit `:`. Zu prüfen vor dem Bauen: ob `property.test.js` (Satzzeichen bleiben unverändert) und die Engine das zulassen (nicht gelesen) und wie die Eingabe für das lange ө aussieht (S12).
 - S13 (bestätigt am 30.11.2026, Option C): Südselkupisch kommt erst nach Version 1.8.5. Runde 3 überarbeitet nur das Nordschema `sel` (Taz). Süd wird später eine Variante von `sel` (Umbau nach D7 und D10 in `TODO-1.8.5.md`). Der offene Punkt steht in `TODO-1.8.6.md` (S15).
 - S14 (bestätigt am 30.11.2026, Lesart des Nutzers „a“): Die erste Südvariante ist Schoschkupisch (Mittelob, 1999); die Antwort „a“ war mehrdeutig, gewählt wurde die zuerst genannte Variante. Ket (1998) und Narym folgen danach; Tjujkum (2023) erst, wenn das Alphabet genauer belegt ist (Annahme zur Reihenfolge). Die ID des Südschemas ist offen und wird erst vor dem Bauen auf Existenz geprüft.
 - S15 (bestätigt am 30.11.2026, Lesart des Nutzers „S15 todo 1.8.6“): Der offene Punkt für Südselkupisch steht in `TODO-1.8.6.md` (Commit `052eb34a`, Blob-SHA `4a8a754b098381a1380385292ebce9ee3136f2b7`). Annahme: Der Umfang von Version 1.8.6 neben N'Ko ist noch zu bestätigen. Der Punkt steht nur dort, nicht zusätzlich in `TODO.md` (T2).
@@ -53,13 +54,12 @@ Südselkupische Alphabete (Wikipedia ru, Spiegel):
 ## Annahmen (Status: Annahme)
 
 - S1: Grundlage des Nordschemas ist der Taz-Dialekt, heutiger Standard (Wikipedia en und ru).
-- S3: ө wird ergänzt; die Eingabe steht in S10 (ӄ, ә und ӱ sind mit S6 bestätigt).
+- S3: ө wird ergänzt, Eingabe `o:` (S10); ӄ, ә und ӱ sind mit S6 bestätigt.
 - S4: Die Zeichenliste kommt aus Wikipedia en und ru; Omniglot dient als Gegenprobe (Alphabettabelle dort nicht gelesen).
 
 ## Fragen (offen)
 
 - S8: Soll die Runde weitere Schriften der Region umfassen?
 - S9: ӓ und і aufnehmen? Eingaben offen (zum Beispiel `ä` und `ae` für ӓ; `i_` oder `ï` für і; in `tof` ergibt `ï` schon і).
-- S10: Konflikt ӧ und ө: Bleibt `ö` und `oe` bei ӧ und bekommt ө eine eigene Eingabe (zum Beispiel `o_`)? Oder ergibt `ö` ө (wie bei `eve`, `dlg`, `tof`)?
 - S11: Quelle: Wikipedia ru und en als Hauptquellen, Omniglot als Gegenprobe?
 - S12: Makron für lange Vokale wie bei `evn` und `eve` (Verdoppelung, kombinierendes U+0304)?
