@@ -37,6 +37,5 @@ Die Liste der betroffenen Schriften ist bestätigt, aber noch nicht gegen die Sc
 - Anzahl der neuen Fallzeilen je Schrift in `tests/golden.json` festlegen (E9).
 - Prüfen, ob `´` und der Backtick in den Tabellen der Schriften aus E2 frei sind, wie sie auf der deutschen Tastatur ankommen (Tottasten) und wie sie sich im Markdown-Modus verhalten (E10, nicht geprüft).
 - Schriftenliste gegen `SCHEMES` und `src/34-regions.js` abgleichen (E2).
-- Codepoints gegen die Zeichentabelle von Unicode prüfen (E3).
 - Zuerst die Entscheidungsdatei ändern, dann den Code.
 - Nicht von Muttersprachlern geprüft: Kennzeichnung im Hinweis, wo zutreffend.
