@@ -1,6 +1,6 @@
 # Aufteilung von TODO.md, Entscheidungen
 
-Stand: 2026-11-29. Status: bestätigt (Nr. T1 bis T7, vom Nutzer am 2026-11-29). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
+Stand: 2026-11-30. Status: bestätigt (Nr. T1 bis T8, vom Nutzer am 2026-11-29 und T8 am 2026-11-30). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
 Auftrag des Nutzers (2026-11-29): Die erledigten Versionen gehören nicht in `TODO.md`, sondern in `DONE.md`. Offene Punkte einer Version werden nur in `TODO-x.x.x.md` gepflegt; `TODO.md` verweist nur darauf.
 Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `TODO-1.8.1.md`, `TODO-1.8.2.md`. Suche nach „TODO“ in `README.md`, `NOTICE.md`, `CHANGES.md`, `package.json`, `index.html`, `script.js`, `sw.js`, `tools/`, `tests/`, `src/` (Ausgabe des Nutzers, 2026-11-29).
 
@@ -15,13 +15,14 @@ Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `
 | T5 | Ausblick 2.0.0 bis 2.3.0 (Themefarben, Schriftart-Auswahl) | Wandert nach `TODO-2.0.0.md` (folgt aus T2); Ort bestätigt, Inhalt der Punkte bleibt offen | bestätigt | 2026-11-29 |
 | T6 | Offene Punkte aus 1.8.0: Kurz- oder Langfassung? | Die ausführliche Fassung aus `TODO-1.8.1.md` wandert in `TODO-1.8.5.md` und ersetzt dort die Kurzfassung aus `TODO.md`; `TODO-1.8.1.md` verweist darauf | bestätigt | 2026-11-29 |
 | T7 | Was passiert mit DONE.md nach dem Release? | `DONE.md` wird nach dem Release geleert und neu begonnen; die Details der Version stehen in `CHANGES.md` (Annahme: `CHANGES.md` enthält sie vollständig, nicht geprüft). T1 gilt bis zur ersten Leerung | Leerung bestätigt, Ziel `CHANGES.md` Annahme | 2026-11-29 |
+| T8 | Wie ausführlich stehen die Einträge der `TODO-x.x.x.md` in `TODO.md`? | Nicht wörtlich: In `TODO.md` genügt je Version ein Stichwort und der Verweis auf die `TODO-x.x.x.md` (Auftrag des Nutzers im Chat). Die bestehenden Zeilen der Tabelle „Versionen“ sind länger; ob sie gekürzt werden, ist noch offen | bestätigt (Regel); Kürzung der bestehenden Zeilen offen | 2026-11-30 |
 
 ## Zielstruktur
 
 | Datei | Inhalt | Herkunft |
 |-------|--------|----------|
 | `DONE.md` (neu) | Erledigte Versionen 1.0.0 bis 1.8.1, neueste oben (wird nach dem Release geleert, T7) | Abschnitt „Erledigt“ in `TODO.md` |
-| `TODO.md` | Stand-Zeile, Verweis je Version auf ihre Plan-Datei, Abschnitte ohne Versionsbezug (Zurückgestellt, Ideen und Wünsche, Vorschläge von Perplexity, Neue Schriften) | bleibt |
+| `TODO.md` | Stand-Zeile, je Version ein Stichwort und der Verweis auf ihre Plan-Datei (T8), Abschnitte ohne Versionsbezug (Zurückgestellt, Ideen und Wünsche, Vorschläge von Perplexity, Neue Schriften) | bleibt |
 | `TODO-1.8.1.md` | Stand „umgesetzt“ und Abschnitt „Offene Punkte aus Version 1.8.1“ | bestehende Datei, gelesen am 2026-11-29 |
 | `TODO-1.8.2.md` | Prüfung der Bestandssysteme und Akzente im Altkirchenslavischen; der Abschnitt „Übernommene offene Punkte“ verweist auf `TODO-1.8.5.md` | bestehende Datei |
 | `TODO-1.8.5.md` (neu) | Varianten-Schalter (Stand aus `docs/entscheidungen-1.8.5/varianten.md`) und alle Abschnitte „Offen aus Version 1.1.1 bis 1.8.0“ | Abschnitte in `TODO.md` und `TODO-1.8.1.md` |
@@ -65,4 +66,4 @@ Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Auße
 
 ## Offene Punkte
 
-Keine.
+- Kürzung der bestehenden Zeilen der Tabelle „Versionen“ in `TODO.md` nach T8 (nicht angefasst; braucht den Auftrag des Nutzers und wegen PR #25 und PR #26 eine Abstimmung mit diesen Änderungen an `TODO.md`).
