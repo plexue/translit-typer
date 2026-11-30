@@ -23,6 +23,13 @@ Auftrag des Nutzers am 29.11.2026, Entscheidung D1 in `docs/entscheidungen-2.0.0
 
 - [ ] Allein stehende Kombinationszeichen: In allen Schriften, in denen die Umwandlung Kombinationszeichen (combining diacritical marks) ausgibt und die Regel zutrifft, bekommt ein Zeichen ohne Grundzeichen davor (Textanfang, nach einem Leerzeichen oder nach einem Zeilenumbruch) den gestrichelten Kreis U+25CC davor, wie bei `cu` (E31 in `docs/entscheidungen-1.8.2/akzente-cu.md`). Das Zeichen bekommt eine feste Basis und erscheint in jeder Schrift gleich; der Text wird um ein Zeichen länger. Offen und nicht geprüft: Liste der betroffenen Schriften (nicht erhoben), Schriften, in denen allein stehende Zeichen gewollt sind (zum Beispiel als Ausgabe der Eingabe von Kombinationszeichen), Verhalten bei mehreren Zeichen hintereinander und bei `\` vor dem Zeichen, Darstellung von U+25CC in den Schriftarten der Zielschriften, Auswirkung auf bestehende Zeilen in `tests/golden.json`.
 
+## Korrekturrunde nach Version 2.0.0
+
+Auftrag des Nutzers am 30.11.2026: „spätere korrekturrunde nach version 2.0.0“ (L17 in `docs/entscheidungen-1.8.2/makron-evn-eve.md`, Z5 in `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`). Zeitpunkt und Umfang der Runde sind offen. Die Zuordnung des Griechisch-Punktes zu dieser Runde ist eine Annahme (der Nutzer sagte dort nur „zurückstellen“).
+
+- [ ] Evenki und Ewenisch: Die Alphabet-Grafiken von Omniglot (Evenki, Even) gegen die Tabellen von `evn` und `eve` abgleichen. Die Grafiken sind als Text nicht lesbar; der Nutzer liefert die Buchstaben oder die Excel-Tabelle von Omniglot. Die Lautwerte von `ц` bis `я` bei Evenki aus Wikipedia nachlesen.
+- [ ] Griechisch: Die alten `el`-Einträge in `src/36-examples-a.js` und `src/37-notes-a.js` aufräumen (überschrieben durch `src/39s-el-texts.js`).
+
 ## Verwaltung (Tags und Releases)
 
 Diese Punkte stammen aus den früheren Abschnitten „Offen aus Version …“ in `TODO.md` und sind hierher verschoben (Entscheidung T4).

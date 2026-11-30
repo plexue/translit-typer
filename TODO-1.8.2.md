@@ -4,6 +4,8 @@ Diese Datei ist die Detailfassung des Plans für Version 1.8.2. Sie wird nach je
 
 Stand: 30.11.2026. Status: Entwurf; B4 ist beantwortet (Wahl c: Funde nur melden); B7 ist bis zum Abschluss von Runde 1 offen gelassen (Wahl c); B1 und B2 sind beantwortet und Runde 1 ist nur `cu` (`docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`); B3, B5 und B6 sind am 29.11.2026 auf Wunsch des Nutzers nach Version 1.9.0 verschoben (`TODO-1.9.0.md`); die Schriftart Ponomar für `cu` ist nach Version 1.9.0 verschoben (`TODO-1.9.0.md`, E41 in `docs/entscheidungen-1.8.2/akzente-cu.md`). Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten); `cu` wird zum Kirchenslawischen im engeren Sinn erweitert (E4). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
 
+Zuschnitt (bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`): Version 1.8.2 umfasst Runde 1 (`cu`, Akzente) und Runde 2 (Griechisch sowie Evenki/Ewenisch, Makron); die erste Region folgt als Runde 3, ab Runde 3 gilt je Runde eine Patch-Version (B1 geändert).
+
 ## Ziel
 
 - Jede vorhandene Schrift wird gegen belegte Quellen (Unicode, Wikipedia, Omniglot, r12a, Library of Congress) geprüft.
@@ -20,6 +22,10 @@ Umfang der Akzente (E3 und E6, bestätigt am 29.11.2026): Alle Akzente und Hauch
 
 Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in der Liste der kyrillischen Schriften. Dort gelten drei Prüfungen: Jeder Eingabeschlüssel ergibt allein getippt seinen Eintrag der Tabelle, kyrillische Eingabe, Ziffern und Satzzeichen bleiben unverändert, die Beispiele enthalten keine Lateinreste. Neue Regeln dürfen diese Prüfungen nicht verletzen oder müssen sie ausdrücklich anpassen. Die Tabelle von `cu` steht in `src/32-cyrillic-kartvelian.js` (gelesen am 29.11.2026, Einzelheiten in der Entscheidungsdatei). Nicht gelesen: die Eingabe-Engine, Hinweis, Beispiele und Schriftart.
 
+## Makron bei Evenki und Ewenisch (`evn`, `eve`)
+
+Auftrag des Nutzers am 30.11.2026: Bei Evenki und Even fehlen die Makrons für die langen Vokale (Runde 2, Z1 und Z7). Entscheidungen L1 bis L17 (bestätigt am 30.11.2026): lange Vokale nur mit dem kombinierenden Makron U+0304 (keine vorkomponierten Zeichen); bei Evenki und Ewenisch zusätzlich die Eingabe durch Verdoppelung, ein einfaches `e` immer `э`, die j-Formen wie die y-Formen, `ӫ` entfällt und `ō` ergibt `о` + U+0304, langes `ө` über `öö` und `oeoe`. Detailfassung: `docs/entscheidungen-1.8.2/makron-evn-eve.md`, Tabellen und Testfälle: `docs/entscheidungen-1.8.2/makron-evn-eve-zeichenliste.md` (Entwurf, Branch `docs/makron-evn-eve`). Die Zuordnung zu Version 1.8.2 ist bestätigt (L14). Code, Tests und Pull Request brauchen eine eigene Bestätigung (L16: zuerst als Diff im Chat zeigen).
+
 ## Prüfkriterien je Schrift
 
 1. Zeichentabelle gegen eine Quelle lesen; bei Unicode-Schriften den Block mit Python `unicodedata` auf Vollständigkeit und Namen prüfen.
@@ -33,7 +39,7 @@ Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in 
 
 ## Fragen für die Entscheidungsdatei (vor dem Bauen vorlegen)
 
-- [x] B1 Umfang (beantwortet am 29.11.2026, Wahl a): Prüfung in Runden nach Region (`src/34-regions.js`); Version 1.8.2 ist Runde 1, jede weitere Runde eine Patch-Version. Die Zahl von 210 Schriften ist eine Annahme. Runde 1 ist nur `cu` (R1, 29.11.2026). Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
+- [x] B1 Umfang (beantwortet am 29.11.2026, Wahl a): Prüfung in Runden nach Region (`src/34-regions.js`); Version 1.8.2 ist Runde 1, jede weitere Runde eine Patch-Version. Die Zahl von 210 Schriften ist eine Annahme. Runde 1 ist nur `cu` (R1, 29.11.2026). Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`. Geändert am 30.11.2026 (Z3, `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`): Version 1.8.2 umfasst Runde 1 (`cu`) und Runde 2 (Griechisch, Evenki/Ewenisch); die erste Region ist Runde 3, ab Runde 3 gilt je Runde eine Patch-Version.
 - [x] B2 Reihenfolge der Runden (beantwortet am 29.11.2026, Wahl a): zuerst die Akzente im Altkirchenslavischen, dann die Schriften mit offenen Punkten oder Annahmen, dann die übrigen nach Region. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 - B3, B5 und B6 sind am 29.11.2026 nach Version 1.9.0 verschoben und stehen nur noch in `TODO-1.9.0.md` (die Wahl c zu B3 steht in `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`).
 - [x] B4 Fehler und Verbesserungen (beantwortet am 30.11.2026, Wahl c): Alles wird nur gemeldet, nichts wird ohne Auftrag geändert, auch keine Fehler. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
@@ -46,16 +52,16 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 ## Vorgehen (Vorschlag)
 
 1. Die Frage B7 nach Runde 1 beantworten; B4 und A1 bis A7 sind beantwortet; Antworten in `docs/entscheidungen-1.8.2/` ablegen (Datum und Status).
-2. Runde 1 ist nur `cu` (Akzente, B1); die erste Region folgt in Runde 2. Der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
+2. Runde 1 ist nur `cu` (Akzente, B1); Runde 2 sind Griechisch und Evenki/Ewenisch; die erste Region folgt in Runde 3 (Z7). Der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
 3. Eigenen Branch anlegen (Name nicht wie ein Tag), Änderungen in `src/`, danach `npm run build`, `npm run check`, `npm test`.
 4. Nach jeder Runde den Stand in dieser Datei und die erledigten Punkte in `TODO-1.8.5.md` und `TODO-1.8.1.md` aktualisieren; `TODO.md` zeigt nur den Verweis.
 
 ## Offene Punkte
 
 - B7 nach Abschluss von Runde 1 entscheiden.
-- Region der Runde 2 festlegen (nach Abschluss von Runde 1; B1 und B2).
-- [ ] Griechisch (`el`, Neugriechisch) gehört zu Version 1.8.2 und ist Runde 2 (E11 und E12, bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/el-eingabe.md`); nur modernes Griechisch. Antikes/polytonisches Griechisch und der Schalter: siehe `TODO-2.0.0.md`. Die Reihenfolge „Griechisch zuerst“ in `docs/entscheidungen-1.8.2/griechisch-neugriechisch.md` ist durch E11 überholt (Runde 1 ist nur `cu`). Spannung zu B1 („jede weitere Runde eine Patch-Version“): Der Nutzer hat entschieden, dass Griechisch bei Version 1.8.2 bleibt (E12); ob B1 angepasst wird, ist offen.
-- [ ] Griechisch, Eingabe (E1 bis E16 in `docs/entscheidungen-1.8.2/el-eingabe.md`, alles bestätigt am 30.11.2026): ΐ und ΰ nur über `y` (`i:'`, `y:'`), `y:` → ϋ, `u` und `ou` → ου (υ nur über `y`), `au` und `eu` → αυ und ευ (`au'` → αύ, `eu'` → εύ), `ēu`, `e:u` und `eeu` → ηυ, `b` am Wortanfang μπ, η über `ē`, `e:` und `ee`, `h` allein entfällt, Hinweistext, `tests/el.test.js`; Tsakonisch (`tsa`, `tsc`) folgt `el`, die Hinweise nennen die Tasten (E16). Umgesetzt und über PR #29 und PR #30 nach `main` gemergt; laut Nutzer `npm test` 256 von 256 bestanden, Browsertest erfolgreich. Offen: weitere Diphthonge (ωυ und andere); die alten `el`-Einträge in `src/36-examples-a.js` und `src/37-notes-a.js` aufräumen (überschrieben durch `src/39s-el-texts.js`); `tests/ui-smoke.test.js` und `src/35x-cypriot.js` sind nicht gelesen.
+- Region der Runde 3 festlegen (nach Abschluss von Runde 1; B1, B2 und Z7).
+- [ ] Griechisch (`el`, Neugriechisch) gehört zu Version 1.8.2 und ist Runde 2 (E11 und E12, bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/el-eingabe.md`); nur modernes Griechisch. Antikes/polytonisches Griechisch und der Schalter: siehe `TODO-2.0.0.md`. Die Reihenfolge „Griechisch zuerst“ in `docs/entscheidungen-1.8.2/griechisch-neugriechisch.md` ist durch E11 überholt (Runde 1 ist nur `cu`). Die Spannung zu B1 ist durch Z3 aufgelöst (B1 geändert am 30.11.2026): Griechisch bleibt bei Version 1.8.2 (E12).
+- [ ] Griechisch, Eingabe (E1 bis E16 in `docs/entscheidungen-1.8.2/el-eingabe.md`, alles bestätigt am 30.11.2026): ΐ und ΰ nur über `y` (`i:'`, `y:'`), `y:` → ϋ, `u` und `ou` → ου (υ nur über `y`), `au` und `eu` → αυ und ευ (`au'` → αύ, `eu'` → εύ), `ēu`, `e:u` und `eeu` → ηυ, `b` am Wortanfang μπ, η über `ē`, `e:` und `ee`, `h` allein entfällt, Hinweistext, `tests/el.test.js`; Tsakonisch (`tsa`, `tsc`) folgt `el`, die Hinweise nennen die Tasten (E16). Umgesetzt und über PR #29 und PR #30 nach `main` gemergt; laut Nutzer `npm test` 256 von 256 bestanden, Browsertest erfolgreich. Weitere Diphthonge (ωυ und andere): nach Version 1.9.0 verschoben (Z4, `TODO-1.9.0.md`). Die alten `el`-Einträge in `src/36-examples-a.js` und `src/37-notes-a.js` (überschrieben durch `src/39s-el-texts.js`) aufräumen: zurückgestellt (Z5, Korrekturrunde nach Version 2.0.0, `TODO-2.0.0.md`). Offen: `tests/ui-smoke.test.js` und `src/35x-cypriot.js` sind nicht gelesen.
 - Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen sind im Umfang beantwortet (E3 bis E40); die Umsetzungsdetails stehen in den Punkten „Umsetzung der Akzente“.
 - [ ] Quellen zu den Akzenten lesen (Liste in `docs/entscheidungen-1.8.2/akzente-cu.md`, Abschnitt „Zu lesende Quellen“).
 - [ ] Zeichenliste der Akzente (Gruppe 1 und 2, E3 und E6) gegen UTN #41 Abschnitt 2.4 prüfen und mit Python `unicodedata` die Codepoints und Namen kontrollieren.
@@ -69,3 +75,7 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 - [ ] Umsetzung der Akzente, Markdown: Verhalten von `/`, `<`, `>`, `=`, `~` und `+` im Markdown-Modus prüfen (E10, E11, E19); `script.js` ist noch nicht gelesen.
 - Verweis auf diese Datei in `TODO.md` (Abschnitt „Plan Version 1.8.2“) steht noch aus; diese Datei ist bis dahin die einzige Quelle.
 - [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
+- [ ] Makron, Code entwerfen (L16): Diff für `src/32-cyrillic-kartvelian.js`, `src/41-context.js` und `src/33a-cyrillic-v65.js` im Chat zeigen, dann eigener Branch (der Pull Request braucht eine eigene Bestätigung). Vorher die Dateien neu lesen; die Befunde stammen vom Stand `82950142`, `main` ist weiter.
+- [ ] Makron, Tests: neue Testdatei (Namen vorher auf Existenz prüfen) nach der Tabelle in `docs/entscheidungen-1.8.2/makron-evn-eve-zeichenliste.md`; danach `npm run golden` und `git diff --numstat` (keine gelöschten Zeilen), `npm run build`, `npm run check` und `npm test` (Nutzer). Ob `engine.js` aus `src/` gebaut wird, ist nicht belegt.
+- [ ] Makron, vorher lesen (nicht gelesen): `isLetter`, `POSTPROCESS`, `tools/build-engine.js`, `tests/property.test.js` und die vorhandenen Tests zu `evn` und `eve`.
+- [ ] Makron, prüfen (nicht gelesen): Hat `eve` weitere Einträge mit `ӫ`? Kommen in Beispielen, Hinweisen oder Tests zu `evn` und `eve` die bisherigen Eingaben vor (`ja`, `je`, `ju`, `jo` als `й`-Formen, `e` mitten im Wort als `е`, `ō` als `ӫ`)? Ob der Hinweistext zu `evn` und `eve` um die Eingabe der Makrons ergänzt wird, ist nicht besprochen und offen.
