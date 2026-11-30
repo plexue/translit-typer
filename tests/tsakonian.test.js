@@ -14,7 +14,7 @@ test("Tsakonisch (Digraphen): Sonderlaute", () => {
   assert.equal(a("tz'"), "τζ");
   assert.equal(a("rz"), "ρζ");
   assert.equal(a("e'nni"), "έννι");
-  assert.equal(a("s\\h"), "ση");
+  assert.equal(a("s\u0113"), "ση");
 });
 
 test("Tsakonisch (Costakis): Kombinationszeichen", () => {

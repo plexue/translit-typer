@@ -13,6 +13,10 @@ Stand: 29.11.2026. Status: Entwurf, nichts entschieden. Angelegt bei der Aufteil
 - [ ] Themefarben: Ab Version 2.0.0 besprechen, bis Version 2.3.0 umsetzen. Nutzer wählen die Themefarben über ein Schaltelement, ähnlich wie beim Dunkelmodus (die Auswahl wird im Browser gespeichert und wirkt zusammen mit hell und dunkel). Offen: Zahl und Art der Paletten, Kontrast und Lesbarkeit prüfen, Auswirkungen auf `style.css` und die Vorschau.
 - [ ] Schriftart-Auswahl: Sans-Serif wählbar machen (ab 2.0.0 besprechen, bis 2.3.0 umsetzen). Offen: Gilt die Auswahl für die Oberfläche, die Ausgabe oder beides, wird auch Serif angeboten, und was passiert bei Schriften ohne passende Familie? Hängt mit dem Font-Picker (siehe Ideen in `TODO.md`) und den Schriftarten der Zielschriften zusammen.
 
+## Griechisch: Varianten-Schalter
+
+- [ ] Griechisch: In Version 2.0.0 soll zwischen modernem Griechisch (Neugriechisch, Schema `el`) und antikem/polytonischem Griechisch umgeschaltet werden können. Entscheidung (bestätigt, 30.11.2026): `docs/entscheidungen-2.0.0/griechisch-varianten.md`. Bis dahin wird nur das moderne Griechisch bearbeitet (siehe `TODO-1.8.2.md`). Offen: Schema-ID der antiken Variante, Eingabe der polytonischen Zeichen (Spiritus, Akzente, Iota subscriptum, Trema), Schriftart, Schlusssigma, Tests, Anbindung an den Varianten-Mechanismus (seit 1.8.0; nicht gelesen).
+
 ## Kombinationszeichen in allen Schriften
 
 Auftrag des Nutzers am 29.11.2026, Entscheidung D1 in `docs/entscheidungen-2.0.0/kombinationszeichen-allgemein.md` (Entwurf).
