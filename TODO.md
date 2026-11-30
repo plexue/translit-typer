@@ -18,7 +18,7 @@ Stand: Version 1.8.1 (gemergt als PR #21, Merge-Commit 060585d; kein Tag, kein G
 
 ## Zurückgestellt (kein Termin)
 
-- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ڣ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt, siehe unten).
+- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ݣ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt, siehe unten).
 
 ## Ideen und Wünsche
 
@@ -35,7 +35,7 @@ Stand: Version 1.8.1 (gemergt als PR #21, Merge-Commit 060585d; kein Tag, kein G
 - [ ] Weitere Varianten-Schalter: Der Mechanismus besteht seit 1.8.0 (Xiao'erjing). Tsakonisch und ähnliche Fälle sind für 1.8.5 geplant (siehe `TODO-1.8.5.md`). Später Kabyle (g), Fula Ajami (Dialekte), weitere nach Bedarf.
 - [ ] Xiao'erjing: Alltags-System. Beschlossen, aber ohne belegte Zeichentabelle; warten, bis eine Quelle vorliegt.
 - [ ] Batak: weitere Dialekte (Karo, Simalungun, Mandailing, Pakpak), wenn belegte Tabellen vorliegen (Toba ist seit 1.8.0 dabei).
-- [ ] Arabische Schriften: Zeichenabdeckung von Noto Sans Arabic prüfen (zum Beispiel ڭ, ڣ, ٴ und die Kaschmiri-Zeichen); bei Lücken eine zweite Familie ergänzen (zum Beispiel Noto Naskh Arabic).
+- [ ] Arabische Schriften: Zeichenabdeckung von Noto Sans Arabic prüfen (zum Beispiel ڭ, ݣ, ٴ und die Kaschmiri-Zeichen); bei Lücken eine zweite Familie ergänzen (zum Beispiel Noto Naskh Arabic).
 - [ ] Sonderformen für Serbisch und Bulgarisch in Kyrillisch (für eine spätere Version zurückgestellt).
 - [ ] Englische Oberfläche (Interface, Hinweise und Beispiele zweisprachig; Umfang noch offen).
 - [ ] Favicon pro Alphabet? (Idee, noch zu prüfen)
