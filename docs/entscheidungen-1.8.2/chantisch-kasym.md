@@ -1,0 +1,48 @@
+# Chantisch (`kca`, Nordchantisch, Kasym): Entscheidungen (Runde 3)
+
+Stand: 30.11.2026 | Status: K1 bis K7, K9 und K10 bestätigt, K2 bestätigt, K8 Annahme
+
+Auftrag des Nutzers am 30.11.2026 (S8 in `selkupisch-runde-3.md`): Neben `sel` wird Chantisch (`kca`) verbessert. Mundart: Nordchantisch, Kasym.
+
+## Quellen und Lesestand
+
+- Nemysova, Koshkareva, Solovar: Regeln der Orthographie und Zeichensetzung der chantischen Sprache (Kasym-Mundart), Tjumen 2023, 188 S.: https://natlang.ru/upload/medialibrary/b2a/ik8666rgnntpcz8wbcdw7iyony2531py.pdf. Gelesen: Ausschnitt (Einleitung, Alphabet, Buchstabennamen, Phonologie, Buchstabenparagrafen bis § 18 und Teile von § 12 bis § 16). Der Rest ist nicht gelesen. Hauptquelle für das Alphabet.
+- Koshkareva, N. B.: Folien zu den Regeln für Kasym, Schurischkar und Prijuralje (2023): https://iro86.ru/images/09.2023/%D0%9A%D0%BE%D1%88%D0%BA%D0%B0%D1%80%D1%91%D0%B2%D0%B0_%D0%9D.%D0%91.pdf. Gelesen: Ausschnitt (Alphabet, Namen, Gründe gegen jotierte Buchstaben in nativen Wörtern).
+- Nicht als Grundlage verwendet: Wikipedia (en, de, ru, fr) und Omniglot. Die Abrufe waren abgeschnitten, die Alphabettabellen sind nicht gelesen. Eine frühere Liste („Alphabet B“, 60 Einträge, französische Wikipedia) war nicht belegt und ist zurückgenommen.
+- Moldanov, Transliteration Tables for Kazym Khanty (2003): nur Titel gelesen, ältere Umschrift, nicht verwendet.
+
+## Alphabet laut Regeln von 2023
+
+29 Buchstabenpaare: А Ӑ В И Й К Л Љ Ԓ М Н Њ Ӈ О Ө П Р С Т (Tje) У Ў Х Ш Щ Ы Э Є Ә
+
+- Kurze Vokale: ӑ /ă/, ў /ŭ/. Lange Vokale: є /ε/, ө /ǫ/. ә ist der Vokal unvollständiger Bildung.
+- Konsonanten: љ /λʹ/, њ /ńʹ/, Tje /tʹ/ (Name „те“), ԓ /λ/, ӈ /ŋ/ (nicht am Wortanfang).
+- Es gibt 28 Phoneme und 29 Buchstaben, weil и und ы dieselbe Phonem /i/ je nach Position bezeichnen.
+- Das PDF schreibt den Tje-Buchstaben als lateinisches „n“ (Schriftersatz), die Folien als „Ть ть“. Einen Codepunkt nennt die Quelle nicht.
+- Russische Buchstaben stehen nur in Lehnwörtern. Jotierte Buchstaben (я, ё, ю, е) kommen in ursprünglich chantischen Wörtern nicht vor; dort steht й plus Vokal.
+
+## Entscheidungen
+
+- K1 (bestätigt am 30.11.2026): `kca` bildet das Nordchantische in der Kasym-Mundart ab.
+- K2 (bestätigt am 30.11.2026): Jetzt nur Kasym; weitere Mundarten später als Varianten nach Version 1.8.5, wie bei Südselkupisch (S13).
+- K3 (bestätigt am 30.11.2026, Option A): `ö` und `oe` ergeben ө, ӧ entfällt. Das ändert das bestehende Verhalten von `kca` (bisher ӧ). Beleg: Alphabet der Regeln von 2023 enthält Ө und kein Ӧ.
+- K4 (bestätigt am 30.11.2026): `ü` und `ue` ergeben ў. Folge: Wer „ue“ als у plus е meint, schreibt `u\e`.
+- K5 (bestätigt am 30.11.2026): `ê` ergibt є.
+- K6 (bestätigt am 30.11.2026, Weg A): `tj` ergibt ᲊ (Tje, /tʹ/). Folge: Wer т plus й meint, schreibt `t\j`. Risiko: Die Quelle nennt keinen Codepunkt und schreibt den Buchstaben selbst als lateinisches „n“. Codepunkt und Schriftdarstellung (U+1C89, U+1C8A) sind nicht belegt und werden vor dem Bauen mit der Schriftprüfung (Prüfkriterium 5 in `TODO-1.8.2.md`) geprüft; fehlt die Darstellung, wird neu entschieden.
+- K7 (bestätigt am 30.11.2026): `ă` ergibt ӑ, `ə` ergibt ә, `lj` ergibt љ, `nj` ergibt њ. Folge: Wer л plus й oder н plus й meint, schreibt `l\j` oder `n\j`.
+- K8 (Annahme): ԓ und ӈ bleiben wie im Bestand (`lh` ergibt ԓ, `ng` und `ñ` ergeben ӈ). Die Quelle schreibt Ԓ und Ӈ; die Codepunkte der Quelle sind nicht geprüft.
+- K9 (bestätigt am 30.11.2026): `kca` bildet das Alphabet der Regeln von 2023 mit 29 Buchstaben ab. Die russischen Buchstaben des Grundschemas bleiben für Lehnwörter unverändert.
+- K10 (bestätigt am 30.11.2026, unverändert lassen): `ja`, `jo`, `ju`, `je` und `ya`, `yo`, `yu`, `ye` ergeben weiterhin я, ё, ю, е. Die Regeln schreiben für ursprünglich chantische Wörter й plus Vokal; wer das meint, schreibt `j\a`, `j\o`, `j\u` oder `j\e`. Das ist eine bewusste Abweichung des Bestands von der Norm.
+
+## Ausgangslage (gelesen am 30.11.2026)
+
+`kca` steht in `src/33a-cyrillic-v65.js` (Blob `5ba382b594b67e70f64a4ff384c93b082e7505e3`, Branch `doku-runde-3-selkupisch`). Sonderzeichen: `ng` und `ñ` ergeben ӈ, `oe` und `ö` ergeben ӧ, `lh` ergibt ԓ. Alles übrige ist das allgemeine Kyrillisch-Grundschema (`ya`/`ja` → я, `yo`/`jo` → ё, `yu`/`ju` → ю, `ye`/`je` → е).
+
+Nicht gelesen: Hinweistext, Beispiele, Schriftart, `tests/golden.json` und `tests/property.test.js` für `kca`, der Rest der Regeln von 2023.
+
+## Befunde (nur gemeldet)
+
+- F1: ӧ steht im Bestand von `kca`, gehört aber nicht zum Kasym-Alphabet (K3).
+- F2: ӑ, ә, ө, ў, є, љ, њ und Tje fehlen in `kca` (K3 bis K7).
+- F3: `w` hat in `kca` keine Zuordnung; die Norm kennt в /w/. Nicht beschlossen.
+- F4: Der Bestand weicht bei я, ё, ю, е von der Norm ab (K10).
