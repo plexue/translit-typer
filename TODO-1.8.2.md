@@ -2,19 +2,23 @@
 
 Diese Datei ist die Detailfassung des Plans für Version 1.8.2. Sie wird nach jeder Runde beantworteter Fragen aktualisiert und vor dem Build mit `TODO.md` abgeglichen; `TODO.md` zeigt nur den Verweis.
 
-Stand: 29.11.2026. Status: Entwurf, Fragen B1 bis B7 offen. Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
+Stand: 30.11.2026. Status: Entwurf; B4 ist beantwortet (Wahl c: Funde nur melden); B7 ist bis zum Abschluss von Runde 1 offen gelassen (Wahl c); B1 und B2 sind beantwortet und Runde 1 ist nur `cu` (`docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`); B3, B5 und B6 sind am 29.11.2026 auf Wunsch des Nutzers nach Version 1.9.0 verschoben (`TODO-1.9.0.md`); die Schriftart Ponomar für `cu` ist nach Version 1.9.0 verschoben (`TODO-1.9.0.md`, E41 in `docs/entscheidungen-1.8.2/akzente-cu.md`). Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten); `cu` wird zum Kirchenslawischen im engeren Sinn erweitert (E4). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
 
 ## Ziel
 
 - Jede vorhandene Schrift wird gegen belegte Quellen (Unicode, Wikipedia, Omniglot, r12a, Library of Congress) geprüft.
-- Fehler in Zuordnungen, Kontextregeln, Hinweisen, Beispielen, Schriftarten und Tests werden behoben.
+- Fehler in Zuordnungen, Kontextregeln, Hinweisen, Beispielen, Schriftarten und Tests werden gemeldet und nur auf Anweisung des Nutzers behoben (B4, Wahl c).
 - Annahmen, die bisher in `TODO.md` und in den Hinweisen stehen, werden belegt oder bleiben ausdrücklich gekennzeichnet.
 
 ## Priorität hoch: Akzente im Altkirchenslavischen (`cu`)
 
-Auftrag des Nutzers am 29.11.2026: Akzente beim Altkirchenslavischen in Version 1.8.2, hohe Priorität. Bestätigt ist die Aufnahme in 1.8.2 und die hohe Priorität. Die Reihenfolge innerhalb der Runde 1 (Annahme: diese Aufgabe steht vor der Prüfung der übrigen Schriften) und alle Einzelheiten sind offen. Detailfassung und Fragen A1 bis A7: `docs/entscheidungen-1.8.2/akzente-cu.md` (Entwurf).
+Auftrag des Nutzers am 29.11.2026: Akzente beim Altkirchenslavischen in Version 1.8.2, hohe Priorität. Bestätigt ist die Aufnahme in 1.8.2 und die hohe Priorität. Die Reihenfolge innerhalb der Runde 1 (E2, bestätigt am 29.11.2026: diese Aufgabe steht vor der Prüfung der übrigen Schriften) ist festgelegt; die Einzelheiten stehen in den Entscheidungsdateien. Detailfassung (Entwurf): Entscheidungen E1 bis E10 in `docs/entscheidungen-1.8.2/akzente-cu-e01-e10.md`, Entscheidungen E11 bis E32 in `docs/entscheidungen-1.8.2/akzente-cu-e11-e32.md`, Entscheidungen ab E33 in `docs/entscheidungen-1.8.2/akzente-cu.md`, Zeichenliste in `docs/entscheidungen-1.8.2/akzente-cu-zeichenliste.md`, Fragen A1 bis A7 in `docs/entscheidungen-1.8.2/akzente-cu-fragen.md`.
 
-Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in der Liste der kyrillischen Schriften. Dort gelten drei Prüfungen: Jeder Eingabeschlüssel ergibt allein getippt seinen Eintrag der Tabelle, kyrillische Eingabe, Ziffern und Satzzeichen bleiben unverändert, die Beispiele enthalten keine Lateinreste. Neue Regeln dürfen diese Prüfungen nicht verletzen oder müssen sie ausdrücklich anpassen. Nicht gelesen: die Tabelle von `cu`, ihre Eingabe, Hinweis, Beispiele und Schriftart.
+Sprachstand (E4, bestätigt am 29.11.2026): `cu` wird zum Kirchenslawischen im engeren Sinn (liturgische Form, Synodal-Fassung) erweitert, nicht nur um Akzente. Folgen (E5, bestätigt am 29.11.2026): Der bestehende frühkyrillische Bestand bleibt unverändert, die Erweiterung kommt hinzu. Die Erweiterung der Buchstaben kommt in einer eigenen Version (E28); Buchstabenmenge und Versionsnummer sind offen.
+
+Umfang der Akzente (E3 und E6, bestätigt am 29.11.2026): Alle Akzente und Hauchzeichen (Gruppe 1) und die weiteren Zeichen über dem Wort (Gruppe 2: Titlo, Pokrytie, Vzmet, Kavyka, Payerok, Palatalisierung) kommen in diese Version, damit historische und liturgische Dokumente möglichst korrekt dargestellt werden können. Die Zeichenliste steht in `docs/entscheidungen-1.8.2/akzente-cu-zeichenliste.md` und ist eine Annahme, bis UTN #41 Abschnitt 2.4 vollständig gelesen ist.
+
+Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in der Liste der kyrillischen Schriften. Dort gelten drei Prüfungen: Jeder Eingabeschlüssel ergibt allein getippt seinen Eintrag der Tabelle, kyrillische Eingabe, Ziffern und Satzzeichen bleiben unverändert, die Beispiele enthalten keine Lateinreste. Neue Regeln dürfen diese Prüfungen nicht verletzen oder müssen sie ausdrücklich anpassen. Die Tabelle von `cu` steht in `src/32-cyrillic-kartvelian.js` (gelesen am 29.11.2026, Einzelheiten in der Entscheidungsdatei). Nicht gelesen: die Eingabe-Engine, Hinweis, Beispiele und Schriftart.
 
 ## Prüfkriterien je Schrift
 
@@ -29,13 +33,11 @@ Ausgangslage (am 29.11.2026 gelesen): `cu` steht in `tests/property.test.js` in 
 
 ## Fragen für die Entscheidungsdatei (vor dem Bauen vorlegen)
 
-- [ ] B1 Umfang: Alle Schriften (210 nach 1.8.1, Annahme) lassen sich nicht in einer Version prüfen. Vorschlag: Prüfung in Runden nach Region (`src/34-regions.js`); Version 1.8.2 ist Runde 1, jede weitere Runde eine Patch-Version.
-- [ ] B2 Reihenfolge der Runden: Vorschlag: zuerst die Akzente im Altkirchenslavischen (hohe Priorität, bestätigt), dann die Schriften mit offenen Punkten oder Annahmen (siehe unten), dann die übrigen nach Region.
-- [ ] B3 Prüfbericht: je Schrift eine Datei `docs/pruefung-1.8.2/<id>.md` mit Quellen, Befund, Änderungen und offenen Punkten (Vorschlag).
-- [ ] B4 Fehler und Verbesserungen: Fehler (falsches Zeichen, falsche Regel) in derselben Runde beheben; Verbesserungen (neue Optionen, Schalter) nur nach Entscheidung und in `TODO.md` eintragen.
-- [ ] B5 Tests: Rundlauf- oder Beispieltest je Schrift und Prüfung der Zeichentabellen gegen die Schemaübersicht (siehe Ideen in `TODO.md`, „Tests für alle Schriften“).
-- [ ] B6 Muttersprachler: Wie lassen sich Zuordnungen prüfen lassen (zum Beispiel Aufruf im Repository, Issue-Vorlage)? Offen.
-- [ ] B7 Verhältnis zu Version 2.0.0: Ob die Prüfrunden vor 2.0.0 (Ende der Release-Pause) abgeschlossen sein sollen. Offen.
+- [x] B1 Umfang (beantwortet am 29.11.2026, Wahl a): Prüfung in Runden nach Region (`src/34-regions.js`); Version 1.8.2 ist Runde 1, jede weitere Runde eine Patch-Version. Die Zahl von 210 Schriften ist eine Annahme. Runde 1 ist nur `cu` (R1, 29.11.2026). Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
+- [x] B2 Reihenfolge der Runden (beantwortet am 29.11.2026, Wahl a): zuerst die Akzente im Altkirchenslavischen, dann die Schriften mit offenen Punkten oder Annahmen, dann die übrigen nach Region. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
+- B3, B5 und B6 sind am 29.11.2026 nach Version 1.9.0 verschoben und stehen nur noch in `TODO-1.9.0.md` (die Wahl c zu B3 steht in `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`).
+- [x] B4 Fehler und Verbesserungen (beantwortet am 30.11.2026, Wahl c): Alles wird nur gemeldet, nichts wird ohne Auftrag geändert, auch keine Fehler. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
+- [ ] B7 Verhältnis zu Version 2.0.0 (Wahl c am 29.11.2026): offen gelassen, bis Runde 1 abgeschlossen ist; dann entscheiden, ob die Prüfrunden vor 2.0.0 (Ende der Release-Pause) abgeschlossen sein sollen. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 
 ## Ausgangslage: offene Punkte früherer Versionen
 
@@ -43,17 +45,25 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 
 ## Vorgehen (Vorschlag)
 
-1. Die Fragen B1 bis B7 und A1 bis A7 beantworten; Antworten in `docs/entscheidungen-1.8.2/` ablegen (Datum und Status).
-2. Runde 1 festlegen und je Schrift den Prüfbericht schreiben (nur aus belegten Quellen).
+1. Die Frage B7 nach Runde 1 beantworten; B4 und A1 bis A7 sind beantwortet; Antworten in `docs/entscheidungen-1.8.2/` ablegen (Datum und Status).
+2. Runde 1 ist nur `cu` (Akzente, B1); die erste Region folgt in Runde 2. Der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
 3. Eigenen Branch anlegen (Name nicht wie ein Tag), Änderungen in `src/`, danach `npm run build`, `npm run check`, `npm test`.
 4. Nach jeder Runde den Stand in dieser Datei und die erledigten Punkte in `TODO-1.8.5.md` und `TODO-1.8.1.md` aktualisieren; `TODO.md` zeigt nur den Verweis.
 
 ## Offene Punkte
 
-- Fragen B1 bis B7 beantworten.
-- Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen beantworten (hohe Priorität); Quellen dazu lesen.
-- [ ] Griechisch (`el`, Neugriechisch) ist das erste Bestandssystem der Prüfphase; nur modernes Griechisch (bestätigt, 30.11.2026, `docs/entscheidungen-1.8.2/griechisch-neugriechisch.md`). Antikes/polytonisches Griechisch und der Schalter: siehe `TODO-2.0.0.md`.
-- [ ] Griechisch, Eingabe (E1 bis E8 in `docs/entscheidungen-1.8.2/el-eingabe.md`, alles bestätigt am 30.11.2026): ΐ und ΰ (`i:'`, `y:'`, `u:'`), `u:` → ϋ, `b` am Wortanfang μπ, η über `ē`, `e:` und `ee`, `h` allein entfällt, Hinweistext, `tests/el.test.js`; Tsakonisch (`tsa`, `tsc`) folgt `el`. Umsetzung am 30.11.2026 auf dem Branch `docs/griechisch-neugriechisch` gepusht (Commit `2b39058ba0ad361dfc3bbf7c202a1d95e4bbf5fb`). Offen: lokal `npm run build`, `npm run check`, `npm test` und `npm run golden` (nicht belegt; `engine.js` ist nicht neu gebaut); die alten `el`-Einträge in `src/36-examples-a.js` und `src/37-notes-a.js` aufräumen (überschrieben durch `src/39s-el-texts.js`); `tests/ui-smoke.test.js` und `src/35x-cypriot.js` sind nicht gelesen.
-- [ ] Offen: Welche weiteren ein bis zwei Bestandssysteme in dieser Runde folgen (Frage des Nutzers: zwei oder drei Systeme).
+- B7 nach Abschluss von Runde 1 entscheiden.
+- Region der Runde 2 festlegen (nach Abschluss von Runde 1; B1 und B2).
+- Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen sind im Umfang beantwortet (E3 bis E40); die Umsetzungsdetails stehen in den Punkten „Umsetzung der Akzente“.
+- [ ] Quellen zu den Akzenten lesen (Liste in `docs/entscheidungen-1.8.2/akzente-cu.md`, Abschnitt „Zu lesende Quellen“).
+- [ ] Zeichenliste der Akzente (Gruppe 1 und 2, E3 und E6) gegen UTN #41 Abschnitt 2.4 prüfen und mit Python `unicodedata` die Codepoints und Namen kontrollieren.
+- [ ] Erweiterung von `cu` zum Kirchenslawischen (E4, E5 in `docs/entscheidungen-1.8.2/akzente-cu-e01-e10.md`, E28 in `docs/entscheidungen-1.8.2/akzente-cu-e11-e32.md`): Buchstabenmenge des Synodal-Alphabets aus einer Quelle festlegen und die Versionsnummer der eigenen Version bestimmen (nicht Teil von 1.8.2).
+- [ ] Umsetzung der Akzente, Zeichenliste: U+A67E und U+A67F in `akzente-cu-zeichenliste.md` korrigieren (laut Prüfung mit `unicodedata` keine kombinierenden Zeichen).
+- [x] Umsetzung der Akzente, Lesen (erledigt am 29.11.2026): `mk` (`src/00-cyrillic-basis.js`), `src/43-keysof.js`, `src/50-helpers.js`, `src/47-interface.js`, `core.js` und `index.html` gelesen; `^ ~ + { } / < > = °` sind in `cu` frei; die Befunde stehen in `docs/entscheidungen-1.8.2/akzente-cu.md`.
+- [ ] Umsetzung der Akzente, Lesen: `script.js` (Markdown-Verarbeitung), die `cu`-Zeilen in `tests/golden.json`, den Hinweistext und die Beispiele von `cu` in `src/` lesen. Der Live-Hinweis bei unbekannten Namen in Klammern ist entschieden (E29: bleibt unverändert).
+- Die Schriftart Ponomar (E22, E26) ist am 30.11.2026 nach Version 1.9.0 verschoben (E41; zuvor nach 1.8.3) und steht nur noch in `TODO-1.9.0.md`. Bis dahin gilt für `cu` weiter „Noto Serif“; ob es die Zeichen aus E7 darstellt, ist nicht belegt.
+- [ ] Umsetzung der Akzente, Tabelle (E9 bis E15, E17, E23, E24, E27, E38 und E39): Kürzel, Präfix, Namen und Zahlwerte in die Tabelle von `cu` einbauen, kein NFC (E42) und Reihenfolge nach E20.
+- [ ] Umsetzung der Akzente, Tests (E21): Fallzeilen in `tests/golden.json` (bestehende Zeilen unverändert, `git diff --numstat`) und automatische Prüfung in `tests/property.test.js` (Änderung braucht eigene Bestätigung).
+- [ ] Umsetzung der Akzente, Markdown: Verhalten von `/`, `<`, `>`, `=`, `~` und `+` im Markdown-Modus prüfen (E10, E11, E19); `script.js` ist noch nicht gelesen.
 - Verweis auf diese Datei in `TODO.md` (Abschnitt „Plan Version 1.8.2“) steht noch aus; diese Datei ist bis dahin die einzige Quelle.
 - [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
