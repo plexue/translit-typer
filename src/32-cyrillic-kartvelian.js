@@ -48,7 +48,11 @@ Object.assign(SCHEMES, {
   dng: { group:"", label:"Dunganisch", map: cyrj({
     c:"ц","ä":"ә","ə":"ә",ae:"ә",dj:"җ","ñ":"ң",ng:"ң",w:"ў","ŭ":"ў","ü":"ү",ue:"ү",x:"х",y:"ы",j:"й" }) },
   evn: { group:"", label:"Ewenkisch", map: cyrj({
-    c:"ц",ng:"ӈ","ñ":"ӈ",x:"х",y:"ы",j:"й" }) },
+    c:"ц",ng:"ӈ","ñ":"ӈ",x:"х",y:"ы",j:"й",
+    e:"э",ja:"я",je:"е",ju:"ю",jo:"ё",
+    aa:"а\u0304",ee:"э\u0304",ii:"и\u0304",oo:"о\u0304",uu:"у\u0304",yy:"ы\u0304",
+    yaa:"я\u0304",jaa:"я\u0304",yee:"е\u0304",jee:"е\u0304",
+    yuu:"ю\u0304",juu:"ю\u0304",yoo:"ё\u0304",joo:"ё\u0304" }) },
   mrj: { group:"", label:"Mari (Bergmari)", map: cyrj({
     ae:"ӓ","ä":"ӓ",oe:"ӧ","ö":"ӧ",ue:"ӱ","ü":"ӱ","ÿ":"ӹ","y:":"ӹ",y:"ы",j:"й" }) },
   myv: { group:"", label:"Ersja (Mordwinisch)", map: Object.assign({}, SCHEMES.ru.map) },
