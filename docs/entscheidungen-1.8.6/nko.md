@@ -13,8 +13,8 @@ Stand: 30.11.2026.
 | E7 | Nasalierung: `~` nach dem Vokal ergibt ߲ (U+07F2); das Trema U+0308 ergibt ߳ (U+07F3). | 30.11.2026 | bestätigt |
 | E8 | Tonapostrophe: `+h` ergibt ߴ (U+07F4), `+l` ergibt ߵ (U+07F5). Der Apostroph `'` bleibt für `n'` (ߒ) frei. Der Nutzer schrieb „Apostrophe machen wir so“; gelesen als Übernahme des Vorschlags. | 30.11.2026 | Annahme |
 | E9 | Symbole sind eingebbar, mit Präfix `+`: `+dennen` ߶, `+gbak` ߷, `+laja` ߺ, `+danta` ߽, `+dorome` ߾, `+taman` ߿. Der Nutzer schrieb „+_Präfix ist super“; gelesen als Präfix `+` mit den vorgeschlagenen Kürzeln (kein Unterstrich). | 30.11.2026 | Annahme |
-| E10 | Neue Kürzel dürfen die Ausgabe bestehender N'Ko-Eingaben nicht ändern; in `tests/golden.json` kämen nur neue Zeilen für `nko` dazu. | 30.11.2026 | offen (nicht beantwortet) |
-| E11 | Quellen lesen (Unicode-Tabelle, Wikipedia, r12a) und die Kürzel dagegen prüfen. | 30.11.2026 | offen (nicht beantwortet) |
-| E12 | `z` ergibt heute ߖ wie `j`; beibehalten oder ändern. | 30.11.2026 | offen (nicht beantwortet) |
+| E10 | Neue Kürzel dürfen die Ausgabe bestehender N'Ko-Eingaben nicht ändern; in `tests/golden.json` kommen nur neue Zeilen für `nko` dazu. | 30.11.2026 | bestätigt |
+| E11 | Quellen lesen (Unicode-Tabelle, Wikipedia, r12a) und die Kürzel dagegen prüfen. Der Nutzer hat das Lesen erlaubt; gelesen sind die Quellen noch nicht. | 30.11.2026 | bestätigt |
+| E12 | `z` ergibt weiterhin ߖ wie `j` (Näherung, unverändert). | 30.11.2026 | bestätigt |
 
 Befund (Ist-Stand): Gelesen ist nur `src/09-nko.js` (Blob-SHA `47c655b735eb407575a96ac68f90faf408e33a2d`, Stand `main`). Hinweis, Beispiel, Tests, `tests/golden.json`, Schriftart und Schemaübersicht von `nko` sind nicht gelesen.

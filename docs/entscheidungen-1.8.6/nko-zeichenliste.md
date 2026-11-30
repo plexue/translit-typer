@@ -25,4 +25,4 @@ Stand: 30.11.2026. Status: Entwurf. Codepoints und Namen mit Python `unicodedata
 
 Bereits vorhanden (laut `src/09-nko.js`): sieben Vokale, die übrigen Konsonanten, die Töne U+07EB bis U+07EF auf den kombinierenden Akzenten Akut, Gravis, Hatschek, Zirkumflex und Makron, Ziffern U+07C0 bis U+07C9, Satzzeichen ߸ (U+07F8) und ߹ (U+07F9) sowie ؟ und ؛.
 
-Offen (Status: Annahme, nicht bestätigt): `z` ergibt heute ߖ wie `j` (Näherung, E12). Die Quellen (Unicode-Block N'Ko, Wikipedia, r12a) sind für diese Version noch nicht gelesen (E11). Mögliche Kollisionen der Kürzel mit der bestehenden Eingabe sind nicht geprüft.
+Entschieden (E12, bestätigt): `z` ergibt weiterhin ߖ wie `j`. Offen: Die Quellen (Unicode-Block N'Ko, Wikipedia, r12a) sind noch nicht gelesen; das Lesen ist erlaubt (E11). Mögliche Kollisionen der Kürzel mit der bestehenden Eingabe sind nicht geprüft.
