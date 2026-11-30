@@ -22,6 +22,12 @@ test("Neugriechisch: η über ē, e: und ee, h allein bleibt Latein", () => {
   assert.equal(el("e\\e"), "εε");
 });
 
+test("Neugriechisch: ēu, e:u und eeu ergeben ηυ", () => {
+  assert.equal(el("\u0113u e:u eeu"), "ηυ ηυ ηυ");
+  assert.equal(el("\u0113u' e:u' eeu'"), "ηύ ηύ ηύ");
+  assert.equal(el("\u0112u \u0112U"), "Ηυ ΗΥ");
+});
+
 test("Neugriechisch: υ nur über y, Dialytika, ΐ und ΰ", () => {
   assert.equal(el("y y'"), "υ ύ");
   assert.equal(el("i: y:"), "ϊ ϋ");
