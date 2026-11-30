@@ -39,3 +39,4 @@ Die Liste der betroffenen Schriften ist bestätigt, aber noch nicht gegen die Sc
 - Schriftenliste gegen `SCHEMES` und `src/34-regions.js` abgleichen (E2).
 - Zuerst die Entscheidungsdatei ändern, dann den Code.
 - Nicht von Muttersprachlern geprüft: Kennzeichnung im Hinweis, wo zutreffend.
+- Versionsnummer auf der Webseite anpassen (Annahme: die auf der Eingabeseite angezeigte Versionsnummer wird auf 1.8.4 gesetzt; Fundstelle in `index.html`, `src/` und `sw.js` nicht gelesen; Status: Annahme, Auftrag des Nutzers am 30.11.2026).
