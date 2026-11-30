@@ -4,7 +4,7 @@ Diese Datei ist die Detailfassung des Plans für Version 1.8.2. Sie wird nach je
 
 Stand: 30.11.2026. Status: Entwurf; B4 ist beantwortet (Wahl c: Funde nur melden); B7 ist bis zum Abschluss von Runde 1 offen gelassen (Wahl c); B1 und B2 sind beantwortet und Runde 1 ist nur `cu` (`docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`); B3, B5 und B6 sind am 29.11.2026 auf Wunsch des Nutzers nach Version 1.9.0 verschoben (`TODO-1.9.0.md`); die Schriftart Ponomar für `cu` ist nach Version 1.9.0 verschoben (`TODO-1.9.0.md`, E41 in `docs/entscheidungen-1.8.2/akzente-cu.md`). Bestätigt am 29.11.2026: Akzente im Altkirchenslavischen (`cu`) gehören in Version 1.8.2, Priorität hoch (siehe unten); `cu` wird zum Kirchenslawischen im engeren Sinn erweitert (E4). Angelegt auf Wunsch des Nutzers: Ab Version 1.8.2 werden Bestandssysteme (die vorhandenen Schriften und Eingabesysteme) geprüft und verbessert. Version 1.8.1 (Imperial Aramaic und Kyprische Silbenschrift) ist die letzte Version mit neuen Schriften vor dieser Phase (Annahme: danach gibt es bis auf Weiteres keine neuen Schriften; das ist mit dem Nutzer zu bestätigen).
 
-Zuschnitt (bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`): Version 1.8.2 umfasst Runde 1 (`cu`, Akzente) und Runde 2 (Griechisch sowie Evenki/Ewenisch, Makron); die erste Region folgt als Runde 3, ab Runde 3 gilt je Runde eine Patch-Version (B1 geändert).
+Zuschnitt (bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`): Version 1.8.2 umfasst Runde 1 (`cu`, Akzente) und Runde 2 (Griechisch sowie Evenki/Ewenisch, Makron); die erste Region folgt als Runde 3 (Runde 3 ist Selkupisch, Auftrag des Nutzers am 30.11.2026), ab Runde 3 gilt je Runde eine Patch-Version (B1 geändert).
 
 ## Ziel
 
@@ -54,14 +54,14 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 ## Vorgehen (Vorschlag)
 
 1. Die Frage B7 nach Runde 1 beantworten; B4 und A1 bis A7 sind beantwortet; Antworten in `docs/entscheidungen-1.8.2/` ablegen (Datum und Status).
-2. Runde 1 ist nur `cu` (Akzente, B1); Runde 2 sind Griechisch und Evenki/Ewenisch; die erste Region folgt in Runde 3 (Z7). Der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
+2. Runde 1 ist nur `cu` (Akzente, B1); Runde 2 sind Griechisch und Evenki/Ewenisch; die erste Region folgt in Runde 3 (Z7); Runde 3 ist Selkupisch (Auftrag des Nutzers am 30.11.2026). Der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
 3. Eigenen Branch anlegen (Name nicht wie ein Tag), Änderungen in `src/`, danach `npm run build`, `npm run check`, `npm test`.
 4. Nach jeder Runde den Stand in dieser Datei und die erledigten Punkte in `TODO-1.8.5.md` und `TODO-1.8.1.md` aktualisieren; `TODO.md` zeigt nur den Verweis.
 
 ## Offene Punkte
 
 - B7 nach Abschluss von Runde 1 entscheiden.
-- Region der Runde 3 festlegen (nach Abschluss von Runde 1; B1, B2 und Z7).
+- [ ] Runde 3 ist Selkupisch (`sel`, Auftrag des Nutzers am 30.11.2026; Branch `doku-runde-3-selkupisch`): Entwurf, Befunde F1 bis F5 und Annahmen S1 bis S4 in `docs/entscheidungen-1.8.2/selkupisch-runde-3.md`; Fragen S5 bis S8 offen; Code erst nach Antworten, als Diff im Chat; Hinweis, Beispiele, Schriftart und Tests von `sel` sind nicht gelesen.
 - [ ] Griechisch (`el`, Neugriechisch) gehört zu Version 1.8.2 und ist Runde 2 (E11 und E12, bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/el-eingabe.md`); nur modernes Griechisch. Antikes/polytonisches Griechisch und der Schalter: siehe `TODO-2.0.0.md`. Die Reihenfolge „Griechisch zuerst“ in `docs/entscheidungen-1.8.2/griechisch-neugriechisch.md` ist durch E11 überholt (Runde 1 ist nur `cu`). Die Spannung zu B1 ist durch Z3 aufgelöst (B1 geändert am 30.11.2026): Griechisch bleibt bei Version 1.8.2 (E12).
 - [ ] Griechisch, Eingabe (E1 bis E16 in `docs/entscheidungen-1.8.2/el-eingabe.md`, alles bestätigt am 30.11.2026): ΐ und ΰ nur über `y` (`i:'`, `y:'`), `y:` → ϋ, `u` und `ou` → ου (υ nur über `y`), `au` und `eu` → αυ und ευ (`au'` → αύ, `eu'` → εύ), `ēu`, `e:u` und `eeu` → ηυ, `b` am Wortanfang μπ, η über `ē`, `e:` und `ee`, `h` allein entfällt, Hinweistext, `tests/el.test.js`; Tsakonisch (`tsa`, `tsc`) folgt `el`, die Hinweise nennen die Tasten (E16). Umgesetzt und über PR #29 und PR #30 nach `main` gemergt; laut Nutzer `npm test` 256 von 256 bestanden, Browsertest erfolgreich. Weitere Diphthonge (ωυ und andere): nach Version 1.9.0 verschoben (Z4, `TODO-1.9.0.md`). Die alten `el`-Einträge in `src/36-examples-a.js` und `src/37-notes-a.js` (überschrieben durch `src/39s-el-texts.js`) aufräumen: zurückgestellt (Z5, Korrekturrunde nach Version 2.0.0, `TODO-2.0.0.md`). Offen: `tests/ui-smoke.test.js` und `src/35x-cypriot.js` sind nicht gelesen.
 - Fragen A1 bis A7 zu den Akzenten im Altkirchenslavischen sind im Umfang beantwortet (E3 bis E40); die Umsetzungsdetails stehen in den Punkten „Umsetzung der Akzente“.
