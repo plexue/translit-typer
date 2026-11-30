@@ -1,0 +1,18 @@
+# Arbeitsstand Version 1.8.6 (Entwurf)
+
+Diese Datei ist die Detailfassung des Plans für Version 1.8.6. Entscheidungen: `docs/entscheidungen-1.8.6/nko.md`, Zeichenliste: `docs/entscheidungen-1.8.6/nko-zeichenliste.md`.
+
+Stand: 30.11.2026. Status: Entwurf. Bestätigt: N'Ko wird in einer Patch-Version vervollständigt (Nummer 1.8.6, Branch `fix/nko-vollstaendig`).
+
+## Ziel
+
+N'Ko (`nko`) deckt die Zeichen des Unicode-Blocks U+07C0 bis U+07FF ab, soweit sie sich sinnvoll eingeben lassen.
+
+## Offene Punkte
+
+- [ ] Eingabekürzel für die 18 fehlenden Zeichen festlegen (E5, Nutzer).
+- [ ] Quellen lesen: Unicode-Block N'Ko, Wikipedia, r12a (nicht gelesen).
+- [ ] Hinweis, Beispiel, Tests, `tests/golden.json`, Schriftart und Schemaübersicht von `nko` lesen (nicht gelesen).
+- [ ] Umsetzung in `src/09-nko.js` (Code, braucht eigene Bestätigung), danach `npm run build`, `npm run check`, `npm test`.
+- [ ] `tests/golden.json` nur mit `npm run golden` ändern, danach `git diff --numstat` prüfen (keine gelöschten Zeilen).
+- [ ] Zeile für 1.8.6 in der Tabelle „Versionen“ von `TODO.md` eintragen (nicht in diesem Branch, weil PR #25 und PR #26 `TODO.md` ändern).
