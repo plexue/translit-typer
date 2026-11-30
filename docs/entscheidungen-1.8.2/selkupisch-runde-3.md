@@ -1,6 +1,6 @@
 # Selkupisch (`sel`): Überarbeitung (Runde 3)
 
-Stand: 30.11.2026 | Status: Entwurf (S5, S7, S13 und S14 bestätigt; Zeichenlisten am 30.11.2026 gegen Wikipedia en und den Spiegel der Wikipedia ru geprüft)
+Stand: 30.11.2026 | Status: Entwurf (S5, S7, S13, S14 und S15 bestätigt; Zeichenlisten am 30.11.2026 gegen Wikipedia en und den Spiegel der Wikipedia ru geprüft)
 
 Auftrag des Nutzers am 30.11.2026: Runde 3 ist Selkupisch (`sel`). Damit ist die in `TODO-1.8.2.md` offene „erste Region“ für Runde 3 ersetzt (Status: bestätigt durch den Auftrag; ob weitere Schriften der Region folgen, ist offen, siehe S8).
 
@@ -16,8 +16,9 @@ Quellen:
 
 - S5 (bestätigt am 30.11.2026): ң entfällt. `ng` und `ñ` ergeben ӈ (wie bei `yrk`, `kca`, `mns` und `eve`). Beleg: Das Taz-Alphabet enthält ӈ, kein ң (Wikipedia en und ru). ң steht nur im Narym-Vorschlag von 1993 (Pustai und Kuper), der laut Wikipedia ru keine Verbreitung fand.
 - S7 (bestätigt am 30.11.2026): Nordselkupisch (Taz) und Südselkupisch werden unterschieden. Zeitliche Einordnung: siehe S13.
-- S13 (bestätigt am 30.11.2026, Option C): Südselkupisch kommt erst nach Version 1.8.5. Runde 3 überarbeitet nur das Nordschema `sel` (Taz). Süd wird später eine Variante von `sel` (Umbau nach D7 und D10 in `TODO-1.8.5.md`). Der offene Punkt für Süd ist noch nicht angelegt (siehe S15).
+- S13 (bestätigt am 30.11.2026, Option C): Südselkupisch kommt erst nach Version 1.8.5. Runde 3 überarbeitet nur das Nordschema `sel` (Taz). Süd wird später eine Variante von `sel` (Umbau nach D7 und D10 in `TODO-1.8.5.md`). Der offene Punkt steht in `TODO-1.8.6.md` (S15).
 - S14 (bestätigt am 30.11.2026, Lesart des Nutzers „a“): Die erste Südvariante ist Schoschkupisch (Mittelob, 1999); die Antwort „a“ war mehrdeutig, gewählt wurde die zuerst genannte Variante. Ket (1998) und Narym folgen danach; Tjujkum (2023) erst, wenn das Alphabet genauer belegt ist (Annahme zur Reihenfolge). Die ID des Südschemas ist offen und wird erst vor dem Bauen auf Existenz geprüft.
+- S15 (bestätigt am 30.11.2026, Lesart des Nutzers „S15 todo 1.8.6“): Der offene Punkt für Südselkupisch steht in `TODO-1.8.6.md` (Commit `052eb34a`, Blob-SHA `4a8a754b098381a1380385292ebce9ee3136f2b7`). Annahme: Der Umfang von Version 1.8.6 neben N'Ko ist noch zu bestätigen. Der Punkt steht nur dort, nicht zusätzlich in `TODO.md` (T2).
 
 ## Ausgangslage (gelesen am 30.11.2026)
 
@@ -62,4 +63,3 @@ Südselkupische Alphabete (Wikipedia ru, Spiegel):
 - S10: Konflikt ӧ und ө: Bleibt `ö` und `oe` bei ӧ und bekommt ө eine eigene Eingabe (zum Beispiel `o_`)? Oder ergibt `ö` ө (wie bei `eve`, `dlg`, `tof`)?
 - S11: Quelle: Wikipedia ru und en als Hauptquellen, Omniglot als Gegenprobe?
 - S12: Makron für lange Vokale wie bei `evn` und `eve` (Verdoppelung, kombinierendes U+0304)?
-- S15: Wo steht der offene Punkt für Südselkupisch (nach 1.8.5): in `TODO.md` unter „Ideen und Wünsche“ (Annahme, ohne Versionsbezug) oder in der Plan-Datei einer bestimmten Version?
