@@ -22,9 +22,20 @@ test("Neugriechisch: η über ē, e: und ee, h allein bleibt Latein", () => {
   assert.equal(el("e\\e"), "εε");
 });
 
-test("Neugriechisch: Dialytika, ΐ und ΰ", () => {
-  assert.equal(el("i: y: u:"), "ϊ ϋ ϋ");
-  assert.equal(el("i:' y:' u:'"), "ΐ ΰ ΰ");
+test("Neugriechisch: υ nur über y, Dialytika, ΐ und ΰ", () => {
+  assert.equal(el("y y'"), "υ ύ");
+  assert.equal(el("i: y:"), "ϊ ϋ");
+  assert.equal(el("i:' y:'"), "ΐ ΰ");
+});
+
+test("Neugriechisch: u und ou ergeben ου", () => {
+  assert.equal(el("u ou oy"), "ου ου ου");
+  assert.equal(el("u' ou'"), "ού ού");
+  assert.equal(el("au ay eu ey"), "αου αυ εου ευ");
+  assert.equal(el("mou Uranos"), "μου Ουρανος");
+  assert.equal(el("Ou OU"), "Ου ΟΥ");
+  assert.equal(el("KU KURIOS"), "ΚΟΥ ΚΟΥΡΙΟΣ");
+  assert.equal(el("Eycharistw' poly'"), "Ευχαριστώ πολύ");
 });
 
 test("Neugriechisch: b am Wortanfang μπ, sonst β", () => {
@@ -35,6 +46,7 @@ test("Neugriechisch: b am Wortanfang μπ, sonst β", () => {
   assert.equal(el("mpar"), "μπαρ");
   assert.equal(el("vari"), "βαρι");
   assert.equal(el("1 b 2"), "1 μπ 2");
+  assert.equal(el("bou BOU"), "μπου ΜΠΟΥ");
 });
 
 test("Neugriechisch: Digraphen, Trenner, Schlusssigma und Satzzeichen", () => {
