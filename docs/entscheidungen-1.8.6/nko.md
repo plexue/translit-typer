@@ -8,6 +8,13 @@ Stand: 30.11.2026.
 | E2 | Die Vervollständigung steht in einer Patch-Version, nicht in 1.8.2. | 30.11.2026 | bestätigt |
 | E3 | Die Patch-Version trägt die Nummer 1.8.6 (nächste freie Nummer nach 1.8.5). | 30.11.2026 | bestätigt |
 | E4 | Arbeitsbranch: `fix/nko-vollstaendig`. | 30.11.2026 | bestätigt |
-| E5 | Die Eingabekürzel der fehlenden Zeichen sind nicht festgelegt (siehe `nko-zeichenliste.md`). | 30.11.2026 | offen |
+| E5 | Seltene Buchstaben mit Präfix `+`: `+dg` ߑ, `+nw` ߠ, `+nyw` ߧ, `+jj` ߨ, `+jc` ߩ, `+jr` ߪ. Die Präfixwahl ist bestätigt; die einzelnen Kürzel stammen aus dem Vorschlag, den der Nutzer mit „Mit Präfix“ übernommen hat. | 30.11.2026 | bestätigt |
+| E6 | Lange Töne: ߰ (U+07F0) auf dem doppelten Gravis U+030F, ߱ (U+07F1) auf der Tilde U+0303. | 30.11.2026 | bestätigt |
+| E7 | Nasalierung: `~` nach dem Vokal ergibt ߲ (U+07F2); das Trema U+0308 ergibt ߳ (U+07F3). | 30.11.2026 | bestätigt |
+| E8 | Tonapostrophe: `+h` ergibt ߴ (U+07F4), `+l` ergibt ߵ (U+07F5). Der Apostroph `'` bleibt für `n'` (ߒ) frei. Der Nutzer schrieb „Apostrophe machen wir so“; gelesen als Übernahme des Vorschlags. | 30.11.2026 | Annahme |
+| E9 | Symbole sind eingebbar, mit Präfix `+`: `+dennen` ߶, `+gbak` ߷, `+laja` ߺ, `+danta` ߽, `+dorome` ߾, `+taman` ߿. Der Nutzer schrieb „+_Präfix ist super“; gelesen als Präfix `+` mit den vorgeschlagenen Kürzeln (kein Unterstrich). | 30.11.2026 | Annahme |
+| E10 | Neue Kürzel dürfen die Ausgabe bestehender N'Ko-Eingaben nicht ändern; in `tests/golden.json` kämen nur neue Zeilen für `nko` dazu. | 30.11.2026 | offen (nicht beantwortet) |
+| E11 | Quellen lesen (Unicode-Tabelle, Wikipedia, r12a) und die Kürzel dagegen prüfen. | 30.11.2026 | offen (nicht beantwortet) |
+| E12 | `z` ergibt heute ߖ wie `j`; beibehalten oder ändern. | 30.11.2026 | offen (nicht beantwortet) |
 
 Befund (Ist-Stand): Gelesen ist nur `src/09-nko.js` (Blob-SHA `47c655b735eb407575a96ac68f90faf408e33a2d`, Stand `main`). Hinweis, Beispiel, Tests, `tests/golden.json`, Schriftart und Schemaübersicht von `nko` sind nicht gelesen.
