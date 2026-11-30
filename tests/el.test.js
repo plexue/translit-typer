@@ -22,20 +22,29 @@ test("Neugriechisch: η über ē, e: und ee, h allein bleibt Latein", () => {
   assert.equal(el("e\\e"), "εε");
 });
 
+test("Neugriechisch: ēu, e:u und eeu ergeben ηυ", () => {
+  assert.equal(el("\u0113u e:u eeu"), "ηυ ηυ ηυ");
+  assert.equal(el("\u0113u' e:u' eeu'"), "ηύ ηύ ηύ");
+  assert.equal(el("\u0112u \u0112U"), "Ηυ ΗΥ");
+});
+
 test("Neugriechisch: υ nur über y, Dialytika, ΐ und ΰ", () => {
   assert.equal(el("y y'"), "υ ύ");
   assert.equal(el("i: y:"), "ϊ ϋ");
   assert.equal(el("i:' y:'"), "ΐ ΰ");
 });
 
-test("Neugriechisch: u und ou ergeben ου", () => {
+test("Neugriechisch: u und ou ergeben ου, au und eu ergeben αυ und ευ", () => {
   assert.equal(el("u ou oy"), "ου ου ου");
   assert.equal(el("u' ou'"), "ού ού");
-  assert.equal(el("au ay eu ey"), "αου αυ εου ευ");
+  assert.equal(el("au ay eu ey"), "αυ αυ ευ ευ");
+  assert.equal(el("au' eu'"), "αύ εύ");
+  assert.equal(el("Au AU Eu EU"), "Αυ ΑΥ Ευ ΕΥ");
+  assert.equal(el("a\\u"), "αου");
   assert.equal(el("mou Uranos"), "μου Ουρανος");
   assert.equal(el("Ou OU"), "Ου ΟΥ");
   assert.equal(el("KU KURIOS"), "ΚΟΥ ΚΟΥΡΙΟΣ");
-  assert.equal(el("Eycharistw' poly'"), "Ευχαριστώ πολύ");
+  assert.equal(el("Eucharistw' poly'"), "Ευχαριστώ πολύ");
 });
 
 test("Neugriechisch: b am Wortanfang μπ, sonst β", () => {

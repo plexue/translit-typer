@@ -64,9 +64,9 @@ const SCHEMES = {
 
   el: { group:"", label:"Neugriechisch", finalSigma:true, map: {
     a:"α",b:"β",v:"β",g:"γ",d:"δ",e:"ε",z:"ζ","ē":"η","e:":"η",ee:"η",th:"θ",i:"ι",k:"κ",
-    l:"λ",m:"μ",n:"ν",x:"ξ",ks:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",y:"υ",u:"ου",ou:"ου",
+    l:"λ",m:"μ",n:"ν",x:"ξ",ks:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",y:"υ",u:"ου",ou:"ου",au:"αυ",eu:"ευ","ēu":"ηυ","e:u":"ηυ",eeu:"ηυ",
     f:"φ",ph:"φ",ch:"χ",ps:"ψ",w:"ω",
-    "a'":"ά","e'":"έ","ē'":"ή","e:'":"ή","ee'":"ή","i'":"ί","o'":"ό","y'":"ύ","u'":"ού","ou'":"ού","w'":"ώ",
+    "a'":"ά","e'":"έ","ē'":"ή","e:'":"ή","ee'":"ή","i'":"ί","o'":"ό","y'":"ύ","u'":"ού","ou'":"ού","au'":"αύ","eu'":"εύ","ēu'":"ηύ","e:u'":"ηύ","eeu'":"ηύ","w'":"ώ",
     "i:":"ϊ","y:":"ϋ","i:'":"ΐ","y:'":"ΰ" }},
 
   ka: { group:"", label:"Georgisch (Mchedruli)", noCase:true,
@@ -4049,8 +4049,8 @@ Object.assign(EXAMPLES, {
   tsc: ["Grou'sa na'mou e'nni ta Tsakw'nika.", "sh tsh t' k' p' tz' rz nn ll", "Tsakwnia', Lewni'dio, Pra'stos, Kosma's"]
 });
 Object.assign(NOTES, {
-  tsa: `Tsakonisch in griechischer Schrift, Laienschreibung mit Digraphen für Laute, die das Neugriechische nicht hat. Normale Buchstaben wie bei Neugriechisch (Akzent mit ' nach dem Vokal, w ω, ē η, y υ, u und ou ου). Kurztasten: sh σχ (ʃ), tsh τσχ (tʃ), t' τθ, k' κχ, p' πφ (behauchte Verschlusslaute), tz' τζ, rz ρζ (ergibt sich aus r und z). sh ist immer σχ; σ und η tippst du als sē · Es gibt keine amtliche Norm; die Schreibung folgt der Beschreibung bei Wikipedia und bei Nicholas · Nicht von Muttersprachlern geprüft`,
-  tsc: `Tsakonisch in griechischer Schrift, Zeichen nach der Rechtschreibung von Thanasis Costakis (Kombinationszeichen auf griechischen Buchstaben). Normale Buchstaben wie bei Neugriechisch. Kurztasten: sh σ̌ (ʃ), tsh σ̓ (tʃ), t' τ̔, k' κ̔, p' π̔ (behauchte Verschlusslaute), tz' τζ̌, nn ν̇ (n), ll λ̣ (l), rz ρζ · nn und ll werden immer so umgesetzt; für zwei einzelne ν oder λ trenne mit Backslash (n\\n) · Die Quellen weichen bei ν und λ untereinander ab; hier gilt die Tabelle der englischen Wikipedia (ν̇ = n, λ̣ = l) · Nicht von Muttersprachlern geprüft`
+  tsa: `Tsakonisch in griechischer Schrift, Laienschreibung mit Digraphen für Laute, die das Neugriechische nicht hat. Normale Buchstaben wie bei Neugriechisch (Akzent mit ' nach dem Vokal, w ω, ē η, y υ, u und ou ου, au und eu αυ und ευ, ēu ηυ). Kurztasten: sh σχ (ʃ), tsh τσχ (tʃ), t' τθ, k' κχ, p' πφ (behauchte Verschlusslaute), tz' τζ, rz ρζ (ergibt sich aus r und z). sh ist immer σχ; σ und η tippst du als sē · Es gibt keine amtliche Norm; die Schreibung folgt der Beschreibung bei Wikipedia und bei Nicholas · Nicht von Muttersprachlern geprüft`,
+  tsc: `Tsakonisch in griechischer Schrift, Zeichen nach der Rechtschreibung von Thanasis Costakis (Kombinationszeichen auf griechischen Buchstaben). Normale Buchstaben wie bei Neugriechisch (u und ou ου, au und eu αυ und ευ, ēu ηυ). Kurztasten: sh σ̌ (ʃ), tsh σ̓ (tʃ), t' τ̔, k' κ̔, p' π̔ (behauchte Verschlusslaute), tz' τζ̌, nn ν̇ (n), ll λ̣ (l), rz ρζ · nn und ll werden immer so umgesetzt; für zwei einzelne ν oder λ trenne mit Backslash (n\\n) · Die Quellen weichen bei ν und λ untereinander ab; hier gilt die Tabelle der englischen Wikipedia (ν̇ = n, λ̣ = l) · Nicht von Muttersprachlern geprüft`
 });
 /* ---------- Beispiele und Hinweise für Jawi und Pegon ---------- */
 Object.assign(EXAMPLES, {
@@ -4216,14 +4216,14 @@ Object.assign(NOTES, {
 });
 /* ---------- Neugriechisch (el): Hinweis und Beispiele (ab 1.8.2) ---------- */
 /* Diese Einträge überschreiben die älteren Fassungen in 36-examples-a.js und 37-notes-a.js
-   (Entscheidungen E1 bis E10 in docs/entscheidungen-1.8.2/el-eingabe.md). */
+   (Entscheidungen E1 bis E16 in docs/entscheidungen-1.8.2/el-eingabe.md). */
 Object.assign(EXAMPLES, {
   el: ["Kalēme'ra! Ei'mai apo' tēn Ella'da kai agapw' tē filosofi'a.",
-       "O ko'smos ei'nai o'morfos kai o chro'nos pe'rnaei grē'gora. Eycharistw' poly'.",
-       "a' e' ē' e:' ee' i' o' y' w' i: y: i:' y:' u u' ou ou' ē e: ee b th ph ch ps ks"]
+       "O ko'smos ei'nai o'morfos kai o chro'nos pe'rnaei grē'gora. Eucharistw' poly'.",
+       "a' e' ē' e:' ee' i' o' y' w' i: y: i:' y:' u u' ou ou' au eu au' eu' ēu ē e: ee b th ph ch ps ks"]
 });
 Object.assign(NOTES, {
-  el: `Akzent mit ' (a' → ά) · η = ē, e: oder ee (mit ' → ή), h allein bleibt Latein · u und ou → ου (u' → ού), υ nur mit y (y' → ύ, y: → ϋ, y:' → ΰ) · i: → ϊ, i:' → ΐ · b am Wortanfang → μπ, sonst β (wie v) · x/ks → ξ · th ph ch ps → θ φ χ ψ, \\ trennt (p\\sa → πσα) · σ am Wortende → ς · ? → ; · ; → · · "…" → «…» · Nicht von Muttersprachlern geprüft.`
+  el: `Akzent mit ' (a' → ά) · η = ē, e: oder ee (mit ' → ή; ēu → ηυ), h allein bleibt Latein · u und ou → ου (u' → ού), au und eu → αυ und ευ (au' → αύ), υ sonst nur mit y (y' → ύ, y: → ϋ, y:' → ΰ) · i: → ϊ, i:' → ΐ · b am Wortanfang → μπ, sonst β (wie v) · x/ks → ξ · th ph ch ps → θ φ χ ψ, \\ trennt (p\\sa → πσα, a\\u → αου) · σ am Wortende → ς · ? → ; · ; → · · "…" → «…» · Nicht von Muttersprachlern geprüft.`
 });
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
