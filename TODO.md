@@ -6,7 +6,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 
 | Version | Stand | Stichwort | Plan-Datei |
 |---|---|---|---|
-| 1.8.1 | umgesetzt (PR #21) | Zwei neue Schriften | `TODO-1.8.1.md` |
+| 1.8.1 | umgesetzt (PR #21) | Zwei neue Schriften | `DONE.md` |
 | 1.8.2 | Entwurf | Prüfung der Bestandssysteme (`cu`, Griechisch, Evenki/Ewenisch, Selkupisch, Chantisch) | `TODO-1.8.2.md` |
 | 1.8.3 | Entwurf | Umfang offen | `TODO-1.8.3.md` |
 | 1.8.4 | Entwurf | Akut und Gravis bei slawischen kyrillischen Schriften | `TODO-1.8.4.md` |
