@@ -1,5 +1,7 @@
 # Aufbau der Entscheidungsdateien, Entscheidungen
 
+Hinweis (2026-12-01): Teile dieser Regeln sind durch die neue Projektanweisung abgelöst, siehe projektanweisung-neu.md in diesem Ordner.
+
 Stand: 2026-11-29. Status: Entwurf. Bei G1 ist der Auftrag bestätigt, bei G3 der Zeitpunkt; die übrige Reichweite (G2, G4, G5) ist eine Annahme und wartet auf Bestätigung.
 Auftrag des Nutzers (2026-11-29): „Übernimm bitte diese Aufteilung der Entscheidungsdateien für das gesamte repository. Das soll jetzt automatisch passieren.“ Vorausgegangen: Aufteilung von `docs/entscheidungen-1.8.2/akzente-cu.md` in drei Dateien (Commit `d9a52d7`, Branch `docs/akzente-cu`) auf Wunsch des Nutzers. Zu G3 (2026-11-29): „Erst aufteilen, wenn sie das nächste Mal verwendet werden.“
 Gelesen am 2026-11-29: `docs/entscheidungen-allgemein/todo-struktur.md` (Blob `a268ffa`), der Ordner `docs/entscheidungen-1.8.2/` und die drei Dateien von `akzente-cu`. Nicht gelesen: `docs/entscheidungen-1.8.1/`, `docs/entscheidungen-1.8.5/` und die Entscheidungsdatei auf dem Branch `docs/todo-1-8-4-akzente`.
