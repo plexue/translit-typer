@@ -1,6 +1,6 @@
 # Aufteilung von TODO.md, Entscheidungen
 
-Stand: 2026-12-01. Status: bestätigt (Nr. T1 bis T10, vom Nutzer am 2026-11-29, T8 am 2026-11-30, T9 und T10 am 2026-12-01). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
+Stand: 2026-12-01. Status: bestätigt (Nr. T1 bis T11, vom Nutzer am 2026-11-29, T8 am 2026-11-30, T9, T10 und T11 am 2026-12-01). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
 Auftrag des Nutzers (2026-11-29): Die erledigten Versionen gehören nicht in `TODO.md`, sondern in `DONE.md`. Offene Punkte einer Version werden nur in `TODO-x.x.x.md` gepflegt; `TODO.md` verweist nur darauf.
 Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `TODO-1.8.1.md`, `TODO-1.8.2.md`. Suche nach „TODO“ in `README.md`, `NOTICE.md`, `CHANGES.md`, `package.json`, `index.html`, `script.js`, `sw.js`, `tools/`, `tests/`, `src/` (Ausgabe des Nutzers, 2026-11-29).
 
@@ -18,6 +18,7 @@ Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `
 | T8 | Wie ausführlich stehen die Einträge der `TODO-x.x.x.md` in `TODO.md`? | Nicht wörtlich: In `TODO.md` genügt je Version ein Stichwort und der Verweis auf die `TODO-x.x.x.md` (Auftrag des Nutzers im Chat). Die Kürzung der bestehenden Zeilen ist mit T9 umgesetzt | bestätigt | 2026-11-30 |
 | T9 | Wie ist die Tabelle „Versionen“ in `TODO.md` aufgebaut, und wie lang ist die Stand-Zeile? | Vier Spalten: Version, Stand, Stichwort, Plan-Datei. Die Zeilen enthalten nur Status, ein kurzes Stichwort und den Verweis. Die Stand-Zeile nennt die aktuelle Version (Beleg `package.json`), die nächste Version und den Stand von Tag und Release; PR-Nummern und Merge-Commits stehen dort nicht. Zeile 1.8.6 ist ergänzt. | bestätigt (Auftrag des Nutzers im Chat) | 2026-12-01 |
 | T10 | Wo steht der Punkt „Lepcha: Nukta (U+1C37)“, der in `TODO.md` (Ideen und Wünsche) und in `TODO-1.8.5.md` (Eintrag Lepcha) doppelt stand? | Nur in `TODO-1.8.5.md` (Antwort des Nutzers im Chat); die Zeile in `TODO.md` entfällt | bestätigt | 2026-12-01 |
+| T11 | Welche Werte hat die Spalte „Stand“ in der Tabelle „Versionen“ in `TODO.md`? | Nur „Entwurf“, „umgesetzt (PR #…)“ und „erledigt“; kein Zwischenstatus wie „in Arbeit“, der nur aufhält (Auftrag des Nutzers im Chat). Fortschritt und Reste stehen nur in der `TODO-x.x.x.md`. Zeile 1.8.1: „, Reste offen“ entfällt (Vorschlag von Perplexity, vom Nutzer mit „Ja“ bestätigt) | bestätigt | 2026-12-01 |
 
 ## Zielstruktur
 
@@ -68,7 +69,9 @@ Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Auße
 
 T9 (2026-12-01): umgesetzt über PR #43 (gemergt, von GitHub gelesen); Tabelle „Versionen“ mit Spalte „Stichwort“ und Zeile 1.8.6, gekürzte Stand-Zeile in `TODO.md`.
 
-T10 (2026-12-01): umgesetzt auf dem Branch `doku/todo-lepcha`; die Zeile „Lepcha: Nukta (U+1C37) ergänzen“ entfällt in `TODO.md`, `TODO-1.8.5.md` bleibt unverändert.
+T10 (2026-12-01): umgesetzt über PR #45 (gemergt, von GitHub gelesen); die Zeile „Lepcha: Nukta (U+1C37) ergänzen“ entfiel in `TODO.md`, `TODO-1.8.5.md` blieb unverändert.
+
+T11 (2026-12-01): umgesetzt auf dem Branch `doku/todo-stand`; Stichwort der Zeile 1.8.2 um Selkupisch und Chantisch ergänzt (Stand bleibt „Entwurf“), bei Zeile 1.8.1 entfällt „, Reste offen“.
 
 ## Offene Punkte
 
