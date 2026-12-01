@@ -38,8 +38,8 @@ Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“,
 - A30: `gj` bleibt bei A14 (γ + U+0307), obwohl Wiktionary γϳ führt. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
 - A31: Die Eingabe wird vor dem Abgleich mit der Map in die Form NFC normalisiert, damit `ë` (U+00EB) und `e` + U+0308 sowie `ç` (U+00E7) und `c` + U+0327 gleich behandelt werden. Die Ausgabe wird nicht normalisiert. Im Test zu prüfen. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
 - A32: Im Code werden die Zeichen von `aat` als Unicode-Escapes abgelegt (Projektregel). Ein Test prüft die Codepunkte von b, B, d, D, ȣ, Ȣ, ϳ, Ϳ sowie die Folge d + σ bei `x` und `xh`, damit lateinische und griechische Zeichen nicht verwechselt werden. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A33: Wortende für A25: Ein kleines σ steht am Wortende, wenn danach (nach eventuellen Kombinationszeichen U+0307, U+0308, U+0330) kein Buchstabe folgt. Als Buchstabe zählen griechische Buchstaben, ϳ/Ϳ (U+03F3, U+037F) sowie die lateinischen Zeichen b, B, d, D, ȣ, Ȣ. Leerzeichen, Satzzeichen, Ziffern, Zeilenende und Textende sind Wortende. Der Apostroph zählt nicht als Buchstabe, `s'` ergibt also ς'. Das große Σ bleibt unverändert. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
 
 ## Offen
 
-- Definition des Wortendes für A25 im Code.
 - Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“ im Code und im Register `CONVERTERS.arvanitic`.
