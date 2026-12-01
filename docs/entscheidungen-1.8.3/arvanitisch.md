@@ -28,12 +28,18 @@ Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“,
 - A20: `l` → λ, Großbuchstabe Λ; `ll` → λλ, Großbuchstabe Λλ; `lj` → λ + U+0307 (λ̇), Großbuchstabe Λ̇. `lj` ist kein Buchstabe des Standardalbanischen und eine Ausnahme von A2. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A21: `m` → μ, Großbuchstabe Μ; `n` → ν, Großbuchstabe Ν; `nj` → ν + U+0307 (ν̇), Großbuchstabe Nj → Ν + U+0307 (Ν̇). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A22: `o` → ο, Großbuchstabe Ο, als eigener Eintrag. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A23: `p` → π, Großbuchstabe Π, als eigener Eintrag. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A24: `r` → ρ, Großbuchstabe Ρ; `rr` → ρ + U+0307 (ρ̇), Großbuchstabe Rr → Ρ + U+0307 (Ρ̇). Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A25: `s` → σ, Großbuchstabe Σ; `sh` → σ + U+0308 (σ̈), Großbuchstabe Sh → Σ + U+0308 (Σ̈). Am Wortende wird jedes kleine σ zu ς, auch vor Kombinationszeichen (ς̈) und in τσ, τσ̈, dσ, dσ̈ (τς, τς̈, dς, dς̈); der Großbuchstabe Σ bleibt. Dafür gilt ein eigenes Register `CONVERTERS.arvanitic`. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A26: `t` → τ, Großbuchstabe Τ; `th` → θ, Großbuchstabe Th → Θ. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A27: `u` → ȣ (U+0223), Großbuchstabe Ȣ (U+0222), lateinische Buchstaben; `y` → υ, Großbuchstabe Υ. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A28: `z` → ζ, Großbuchstabe Ζ; `zh` → ζ + U+0307 (ζ̇), Großbuchstabe Zh → Ζ + U+0307 (Ζ̇); `x` → d + σ (U+0064 + U+03C3), Großbuchstabe X → D + σ (U+0044 + U+03C3); `xh` → d + σ + U+0308 (dσ̈), Großbuchstabe Xh → D + σ + U+0308 (Dσ̈). Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A29: A11 bleibt bei U+0330 für `ë`, obwohl die Wiktionary-Kategorie „Arvanitika Albanian letters“ ε̱ (U+0331) führt. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
 
 ## Offen
 
-- Buchstaben p bis zh der Eingabe (in der Reihenfolge der Tafel).
-- Quelle von A7: „Albanian alphabet“ (en) konnte beim Abruf nicht gelesen werden; Quelle für A5 bis A22 sind die Wiktionary-Einträge und der Artikel „Arvanitic alphabet“ (en). Wortlaut von A7 anpassen.
+- Quelle von A7: „Albanian alphabet“ (en) konnte beim Abruf nicht gelesen werden; Quelle für A5 bis A28 sind die Wiktionary-Einträge und der Artikel „Arvanitic alphabet“ (en). Wortlaut von A7 anpassen.
 - Abweichung bei `gj`: Wiktionary schreibt Γϳ, A14 legt Γ̇ fest.
 - Ob `ë` als ein Zeichen (U+00EB) und als `e` + U+0308 gleich behandelt wird (Normalisierung, im Test prüfen).
-- Codepunkte der Zeichen b, d, j in der Quelle (Latein oder Griechisch) vor dem Code prüfen.
-- Eigenes Register `CONVERTERS.arvanitic` für das Schluss-Sigma vor Kombinationszeichen (nach Pontisch-Muster); Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“.
+- Codepunkte der Zeichen b, d, j, u in der Quelle (Latein oder Griechisch) vor dem Code prüfen.
+- Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“; Definition des Wortendes für A25 im Code.
