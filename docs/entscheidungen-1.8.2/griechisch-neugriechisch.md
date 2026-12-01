@@ -22,3 +22,7 @@ Datum: 30.11.2026. Status: bestätigt (Vorschlag und Auftrag des Nutzers im Chat
 
 - Die Reihenfolge „erstes Bestandssystem“ ist durch E11 und E12 in `docs/entscheidungen-1.8.2/el-eingabe.md` überholt: Runde 1 ist nur `cu`, Griechisch ist Runde 2 und bleibt in Version 1.8.2.
 - Die Eingabe von `el` ist am 30.11.2026 überarbeitet (E1 bis E12 in `el-eingabe.md`); die Angaben unter „Ausgangslage“ gelten nicht mehr (zum Beispiel entfallen `h'` und `u'` → ύ, siehe E6 und E9).
+
+## Nachtrag (01.12.2026)
+
+- Ort von `el`: Seit der Auftrennung (Issue #89, Pull Request #88, Version 1.8.3) steht `el` in `src/00a-greek.js` und nicht mehr in `src/00-cyrillic-basis.js`; der Inhalt ist unverändert. Siehe `docs/entscheidungen-allgemein/schemata-auftrennen.md`. Status: Nachtrag, gilt mit dem Merge von Pull Request #88.
