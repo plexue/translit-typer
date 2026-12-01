@@ -16,12 +16,16 @@ Ein Punkt wird zum Issue, wenn mindestens eines davon zutrifft:
 
 Alle übrigen Punkte bleiben als Checkbox in `TODO-x.x.x.md` bzw. `TODO.md`.
 
+## Labels (Status: bestätigt, 2026-12-01)
+
+Es werden die vorhandenen Standardlabels des Repos genutzt: `enhancement` für Features und `bug` für Bugs. Eigene Labels wie `typ:feature` und `typ:bug` werden nicht angelegt.
+
 ## Ablage
 
 - Der Punkt lebt im Issue und steht nicht zusätzlich als Text in der Plan-Datei.
 - In der Plan-Datei steht nur eine Verweiszeile, z. B. `- [ ] #12 Kurztitel`.
 - Der Verweis steht in der Plan-Datei der Version, zu der das Issue gehört. Punkte ohne Versionsbezug stehen in `TODO.md`.
-- Jedes Issue bekommt einen Meilenstein `x.y.z` und das Label `typ:feature` oder `typ:bug`.
+- Jedes Issue bekommt einen Meilenstein `x.y.z` und das Label `enhancement` oder `bug`.
 
 ## Status und Abschluss
 
@@ -38,7 +42,7 @@ Alle übrigen Punkte bleiben als Checkbox in `TODO-x.x.x.md` bzw. `TODO.md`.
 ## Offen
 
 - Schwelle für „größer“ (siehe Annahme).
-- Label- und Meilenstein-Namen.
+- Meilenstein-Namen (im Repo sind noch keine angelegt).
 - Ob Bestandspunkte nachträglich umgewandelt werden oder nur neue.
 
 ## Folgeänderungen (nicht Teil dieser Datei)
