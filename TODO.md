@@ -1,20 +1,21 @@
 # Offene Punkte / To do
 
-Stand: Version 1.8.1 (gemergt als PR #21, Merge-Commit 060585d; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.2. Diese Datei zeigt nur den Verweis auf die Plan-Dateien je Version und die Abschnitte ohne Versionsbezug; offene Punkte einer Version stehen nur in deren `TODO-x.x.x.md` (Entscheidung T2 in `docs/entscheidungen-allgemein/todo-struktur.md`). Erledigte Versionen stehen in `DONE.md`. Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.2. Offene Punkte einer Version stehen nur in deren `TODO-x.x.x.md`, erledigte Versionen in `DONE.md` (Regeln: `docs/entscheidungen-allgemein/todo-struktur.md`). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
 ## Versionen
 
-| Version | Stand | Plan-Datei |
-|---|---|---|
-| 1.8.1 | umgesetzt (PR #21); offene Punkte: Kypros-Hinweis, Quellen gegenlesen, Zahl- und Abschnittszeichen bei Imperial Aramaic, Tastenleiste, `vowels.test.js` | `TODO-1.8.1.md` |
-| 1.8.2 | Entwurf: Prüfung der Bestandssysteme; Runde 1 nur `cu` (Akzente, Priorität hoch), Runde 2 Griechisch und Evenki/Ewenisch (Makron; Entscheidungen L1 bis L17 bestätigt, Code offen), erste Region als Runde 3; Fragen A1 bis A7 im Umfang beantwortet (E3 bis E40), Umsetzung offen; B7 offen; B3, B5 und B6 nach 1.9.0 verschoben | `TODO-1.8.2.md` |
-| 1.8.3 | Entwurf: Umfang offen | `TODO-1.8.3.md` |
-| 1.8.4 | Entwurf: Akut (Bulgarisch: Gravis) als Kombinationszeichen bei den slawischen kyrillischen Schriften; Fragen F1 bis F5, F7 und F8 beantwortet, F6 (Darstellung, Prüfung durch den Nutzer bis 1.8.8) offen | `TODO-1.8.4.md` |
-| 1.8.5 | Entwurf, Entscheidungen D1 bis D11 bestätigt: Varianten-Schalter für Bestandsschriften; sammelt die offenen Punkte der Versionen 1.1.1 bis 1.8.0 | `TODO-1.8.5.md` |
-| 1.9.0 | Entwurf: Umfang offen; Abgleich der arabischen Zeichen in `TODO-1.8.5.md`; B3, B5 und B6 aus 1.8.2; Schriftart Ponomar für `cu` aus 1.8.3; Griechisch, weitere Diphthonge aus 1.8.2 | `TODO-1.9.0.md` |
-| 1.9.9 | Entwurf: Links zu Omniglot.com und Wikipedia je Schriftsystem auf der Eingabeseite, direkt über der Eingabeschema-Tabelle; Fragen Q1 bis Q6 offen | `TODO-1.9.9.md` |
-| 2.0.0 bis 2.3.0 | Entwurf: Ende der Release-Pause, Themefarben, Schriftart-Auswahl, Tags und Releases; Korrekturrunde nach 2.0.0 (Omniglot-Abgleich Evenki/Ewenisch, alte `el`-Einträge) | `TODO-2.0.0.md` |
-| 1.0.0 bis 1.8.1 | erledigt | `DONE.md` |
+| Version | Stand | Stichwort | Plan-Datei |
+|---|---|---|---|
+| 1.8.1 | umgesetzt (PR #21), Reste offen | Zwei neue Schriften | `TODO-1.8.1.md` |
+| 1.8.2 | Entwurf | Prüfung der Bestandssysteme (`cu`, Griechisch, Evenki/Ewenisch) | `TODO-1.8.2.md` |
+| 1.8.3 | Entwurf | Umfang offen | `TODO-1.8.3.md` |
+| 1.8.4 | Entwurf | Akut und Gravis bei slawischen kyrillischen Schriften | `TODO-1.8.4.md` |
+| 1.8.5 | Entwurf | Varianten-Schalter für Bestandsschriften; sammelt offene Punkte bis 1.8.0 | `TODO-1.8.5.md` |
+| 1.8.6 | Entwurf | N'Ko vervollständigen; Umfang Südselkupisch offen | `TODO-1.8.6.md` |
+| 1.9.0 | Entwurf | Umfang offen | `TODO-1.9.0.md` |
+| 1.9.9 | Entwurf | Links zu Omniglot.com und Wikipedia je Schriftsystem | `TODO-1.9.9.md` |
+| 2.0.0 bis 2.3.0 | Entwurf | Ende der Release-Pause, Themefarben, Schriftart-Auswahl, Tags und Releases | `TODO-2.0.0.md` |
+| 1.0.0 bis 1.8.1 | erledigt | siehe `DONE.md` | `DONE.md` |
 
 ## Zurückgestellt (kein Termin)
 
