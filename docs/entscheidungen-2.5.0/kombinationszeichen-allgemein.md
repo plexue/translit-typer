@@ -8,4 +8,4 @@ Lesart (bestätigt am 2026-11-30 mit „d1 ja“): Die Regel E31 aus `docs/entsc
 
 | Nr. | Frage | Antwort | Status | Datum |
 |-----|-------|---------|--------|-------|
-| D1 | Allein stehende Kombinationszeichen in allen Schriften | Gestrichelten Kreis U+25CC davor setzen, in allen Schriften, auf die es zutrifft; Plan-Punkt in `TODO-2.0.0.md`, Abschnitt „Kombinationszeichen in allen Schriften“. Offen: Liste der betroffenen Schriften, Ausnahmen, Verhalten bei mehreren Zeichen und bei `\`, Darstellung in den Schriftarten, Auswirkung auf `tests/golden.json` (alles nicht geprüft) | Auftrag und Lesart bestätigt (2026-11-30), Umfang Annahme | 2026-11-29 |
+| D1 | Allein stehende Kombinationszeichen in allen Schriften | Gestrichelten Kreis U+25CC davor setzen, in allen Schriften, auf die es zutrifft; Plan-Punkt in `TODO-2.0.0.md`, Abschnitt „Kombinationszeichen in allen Schriften“. Offen: Liste der betroffenen Schriften, Ausnahmen, Verhalten bei mehreren Zeichen und bei `\\`, Darstellung in den Schriftarten, Auswirkung auf `tests/golden.json` (alles nicht geprüft) | Auftrag und Lesart bestätigt (2026-11-30), Umfang Annahme | 2026-11-29 |
