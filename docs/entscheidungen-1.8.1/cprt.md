@@ -4,7 +4,7 @@ Stand: 2026-11-29. Status: bestätigt (alle Vorschläge C1 bis C6 angenommen am 
 Schema-ID: `cprt` (frei, vom Nutzer lokal bestätigt am 2026-11-29). Region: Historisches Europa. Schriftgruppe: „Antike und frühe Alphabete“ (C5). Eigener Konverter nach dem Muster von `convertLinB` in `src/30-historic-europe.js` (am Quelltext geprüft: längste Übereinstimmung, `-` und `\` übersprungen, Kleinbuchstaben); von rechts nach links.
 Block: U+10800 bis U+1083F, 55 vergebene Zeichen (Unicode ab 4.0). Offene Silbenschrift ohne Groß- und Kleinschreibung: 5 Vokale und Silben aus Konsonant und Vokal.
 Quellen: Unicode-Zeichendatenbank (Namen und Codepunkte, mit Python `unicodedata` in Unicode 15.0 geprüft: 55 Zeichen), Wikipedia (Cypriot syllabary: Kopfdaten und Schreibrichtung gelesen, der Artikel war beim Abruf gekürzt; Cypriot Syllabary (Unicode block)), `src/30-historic-europe.js` (Eingabe von `linb`). Schriftart: Noto Sans Cypriot (bei Google Fonts vorhanden).
-Änderung gegenüber `TODO-1.8.1.md`: U+10805 ist JA (keine Lücke), U+10808 ist JO; Lücken liegen bei U+10806, U+10807, U+10809, U+10836, U+10839 bis U+1083B und U+1083D bis U+1083E.
+Änderung gegenüber der früheren Plan-Datei von Version 1.8.1: U+10805 ist JA (keine Lücke), U+10808 ist JO; Lücken liegen bei U+10806, U+10807, U+10809, U+10836, U+10839 bis U+1083B und U+1083D bis U+1083E.
 
 ## Entscheidungen
 
