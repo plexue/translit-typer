@@ -1,5 +1,7 @@
 # Aufteilung von TODO.md, Entscheidungen
 
+Hinweis (2026-12-01): Teile dieser Regeln sind durch die neue Projektanweisung abgelöst, siehe projektanweisung-neu.md in diesem Ordner.
+
 Stand: 2026-12-01. Status: bestätigt (Nr. T1 bis T13, vom Nutzer am 2026-11-29, T8 am 2026-11-30, T9 bis T13 am 2026-12-01). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
 Auftrag des Nutzers (2026-11-29): Die erledigten Versionen gehören nicht in `TODO.md`, sondern in `DONE.md`. Offene Punkte einer Version werden nur in `TODO-x.x.x.md` gepflegt; `TODO.md` verweist nur darauf.
 Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `TODO-1.8.1.md`, `TODO-1.8.2.md`. Suche nach „TODO“ in `README.md`, `NOTICE.md`, `CHANGES.md`, `package.json`, `index.html`, `script.js`, `sw.js`, `tools/`, `tests/`, `src/` (Ausgabe des Nutzers, 2026-11-29).
