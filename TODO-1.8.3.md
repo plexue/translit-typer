@@ -20,3 +20,4 @@ Stand: 29.11.2026. Status: Entwurf. Angelegt auf Wunsch des Nutzers (29.11.2026)
 - [ ] #78 Tastenleiste: Taste `'` bei `cprt`, `otk`, `todr`
 - [ ] #79 `tests/vowels.test.js` für `armi` und `cprt` prüfen
 - [ ] #83 Beim Release von 1.8.2: DONE.md leeren, TODO.md auf CHANGES.md umstellen
+- [ ] #89 Schemata auftrennen: Griechisch, Georgisch und Armenisch aus 00-cyrillic-basis.js
