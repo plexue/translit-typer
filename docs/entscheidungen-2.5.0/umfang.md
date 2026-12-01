@@ -17,6 +17,10 @@ Die Reihenfolge ist offen (nicht entschieden).
 - #104: Meilenstein 2.5.0 durch den Nutzer am 2026-12-01 (Bestätigung im Chat, danach von GitHub zurückgelesen). Vorher ohne Meilenstein.
 - #102 Schriftart-Auswahl (Sans-Serif) war zeitweise Teil von 2.5.0 und liegt jetzt in Meilenstein 2.3.0 (siehe `docs/entscheidungen-2.3.0/umfang.md`).
 
+## Fälligkeitsdatum
+
+- Der Meilenstein „2.5.0“ hat das Fälligkeitsdatum 2026-12-31. Das Datum ist vom Nutzer gewollt (Aussage im Chat am 2026-12-01). Status: bestätigt.
+
 ## Offene Punkte
 
 - Reihenfolge festlegen. Die Entscheidung „keine feste Reihenfolge“ vom 2026-12-01 galt für #98 und #102; #102 gehört nicht mehr zu 2.5.0, für #98 und #104 ist sie nicht bestätigt.
