@@ -1,6 +1,6 @@
 # Offene Punkte / To do
 
-Stand: Version 1.8.1 (gemergt als PR #21, Merge-Commit 060585d; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.2. Diese Datei zeigt nur den Verweis auf die Plan-Dateien je Version und die Abschnitte ohne Versionsbezug; offene Punkte einer Version stehen nur in deren `TODO-x.x.x.md` (Entscheidung T2 in `docs/entscheidungen-allgemein/todo-struktur.md`). Erledigte Versionen stehen in `DONE.md`. Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.2. Offene Punkte einer Version stehen nur in deren `TODO-x.x.x.md`, erledigte Versionen in `DONE.md` (Regeln: `docs/entscheidungen-allgemein/todo-struktur.md`). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
 ## Versionen
 
