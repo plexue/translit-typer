@@ -1,20 +1,20 @@
 # Pontisch (pnt)
 
-Datum: 2026-12-01. Status: Entwurf.
+Datum: 2026-12-01. Status: bestätigt am 2026-12-02.
 
 Quellen: Wikipedia (en) „Pontic Greek“; ISO 639-3 (SIL): Pontic [pnt]. Die Omniglot-Seite zu Pontisch war nur abgeschnitten lesbar und ist nicht ausgewertet. Die Alphabet-Tafel dort ist nicht geprüft.
 
 ## Entscheidungen
 
-- P1: Variante der Tabelle in Wikipedia (en) mit Haček. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- P2: [ʃ] = χ̌, [d͡ʒ] = τζ̌, [t͡ʃ] = τσ̌. Eingabe `sh`, `tzh`, `tsh`. Entscheidung des Nutzers am 2026-12-01 („passt so“). Status: Entwurf.
-- P3: Das Haček ist das kombinierende Zeichen U+030C. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- P4: [æ] = ια, [ø] = ιο (Eingabe `ia`, `io`). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- P5: υ steht für [u]. Eingabe `u` ergibt υ (bei `el` ergibt `u` ου). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- P6: Ξ, Ψ, Η, Ω bleiben wie bei `el`. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- P7: Kürzel `pnt` (ISO 639-3), Schemaname „Pontisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- P8: `ou` → ου bleibt bei `pnt` erhalten (aus `el` geerbt). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- P9: Eigenes Register `CONVERTERS.pontic` statt Wiederverwendung von `tsakonian`, um Konflikte zu vermeiden. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P1: Variante der Tabelle in Wikipedia (en) mit Haček. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P2: [ʃ] = χ̌, [d͡ʒ] = τζ̌, [t͡ʃ] = τσ̌. Eingabe `sh`, `tzh`, `tsh`. Entscheidung des Nutzers am 2026-12-01 („passt so“). Status: bestätigt am 2026-12-02.
+- P3: Das Haček ist das kombinierende Zeichen U+030C. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P4: [æ] = ια, [ø] = ιο (Eingabe `ia`, `io`). Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P5: υ steht für [u]. Eingabe `u` ergibt υ (bei `el` ergibt `u` ου). Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P6: Ξ, Ψ, Η, Ω bleiben wie bei `el`. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P7: Kürzel `pnt` (ISO 639-3), Schemaname „Pontisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P8: `ou` → ου bleibt bei `pnt` erhalten (aus `el` geerbt). Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P9: Eigenes Register `CONVERTERS.pontic` statt Wiederverwendung von `tsakonian`, um Konflikte zu vermeiden. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
 
 ## Alphabet
 
