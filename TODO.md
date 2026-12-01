@@ -19,7 +19,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 
 ## Zurückgestellt (kein Termin)
 
-- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ݣ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt, siehe unten).
+- [ ] Kabyle (kein Standard; Schalter für g: ڨ oder ݣ; offen sind č, ǧ, c und j), Fula Ajami (Adamawa; c, ŋ und die Vorgenasalen fehlen in der Tabelle), Tai Viet (Noto-Schriftart prüfen), Blackfoot (Kanadische Silbenschrift; Schriftart offen), Kirgisisch in arabischer Schrift (Tabelle fehlt; Issue #60).
 
 ## Ideen und Wünsche
 
@@ -56,35 +56,35 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 
 ## Neue Schriften (Vorschläge von Perplexity)
 
-Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und 17 und der Liste der noch nicht kodierten Schriften. Regionen mit wenigen Einträgen (Südostasien, Afrika, Südasien, Amerika) stehen vorn. Vor dem Bauen wird jede Zuordnung an Quellen geprüft; die Aufwandsangaben sind Schätzungen. Neue Unicode-Schriften brauchen eine Schriftart, die sie darstellt: vorher prüfen, ob es eine passende Noto-Familie gibt. Schriften der Versionen bis 1.8.1 stehen in `DONE.md`, die zurückgestellten Schriften in „Zurückgestellt“; sie werden hier nicht noch einmal geführt.
+Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und 17 und der Liste der noch nicht kodierten Schriften. Regionen mit wenigen Einträgen (Südostasien, Afrika, Südasien, Amerika) stehen vorn. Vor dem Bauen wird jede Zuordnung an Quellen geprüft; die Aufwandsangaben sind Schätzungen. Neue Unicode-Schriften brauchen eine Schriftart, die sie darstellt: vorher prüfen, ob es eine passende Noto-Familie gibt. Schriften der Versionen bis 1.8.1 stehen in `DONE.md`, die zurückgestellten Schriften in „Zurückgestellt“; sie werden hier nicht noch einmal geführt. Die Punkte stehen als GitHub-Issues (Label `enhancement`); hier steht je Punkt nur der Verweis (Regel: `docs/entscheidungen-allgemein/issues-fuer-grosse-punkte.md`).
 
 ### Afrika
 
-- [ ] Ajami für weitere Sprachen (Swahili ist seit 1.8.0 dabei, Fula bei den zurückgestellten): Mandinka, Songhay, Kanuri, Yoruba und Tamasheq.
-- [ ] Beria Erfe (Zaghawa, Tschad und Sudan; neu in Unicode 17). Noch keine Noto-Schriftart; erst angehen, wenn eine Schriftart verfügbar ist.
-- [ ] Amharisch und Tigrinya mit eigenen Eingabekonventionen (zuerst prüfen, wie `gez` aufgebaut ist).
-- [ ] Tifinagh-Varianten für Berber (Neo-Tifinagh, Amtsschrift für Tamazight in Marokko seit 2003); zuerst prüfen, ob eine Tifinagh-Schrift schon im Projekt ist (`tfng` ist vorhanden).
+- [ ] #51 Ajami für weitere Sprachen (Mandinka, Songhay, Kanuri, Yoruba, Tamasheq)
+- [ ] #52 Beria Erfe
+- [ ] #53 Amharisch und Tigrinya mit eigenen Eingabekonventionen
+- [ ] #54 Tifinagh-Varianten für Berber
 
 ### Südostasien
 
-- [ ] Indonesische Abugidas: Lampung, Sasak, Cham (Batak ist seit 1.8.0 dabei; Lontara und Rejang sind seit 1.2.0 dabei).
-- [ ] Shan, Mon und Tai Yo (neu in Unicode 17; Tai Viet steht bei den zurückgestellten).
+- [ ] #57 Indonesische Abugidas (Lampung, Sasak, Cham)
+- [ ] #55 Shan, Mon und Tai Yo
 
 ### Südasien
 
-- [ ] Limbu, Chakma, Saurashtra (Newa und Lepcha sind seit 1.8.0 dabei; Meetei Mayek ist seit 1.2.0 dabei).
-- [ ] Neue Schriften aus Unicode 16 und 17: Ol Onal, Sunuwar, Gurung Khema, Kirat Rai, Tolong Siki, Tulu-Tigalari (wenige Quellen).
-- [ ] Arabische Schrift in Südasien: Belutschisch, Brahui, Saraiki.
+- [ ] #56 Limbu, Chakma, Saurashtra
+- [ ] #58 Neue Schriften aus Unicode 16 und 17
+- [ ] #59 Arabische Schrift in Südasien (Belutschisch, Brahui, Saraiki)
 
 ### Europa, Naher Osten, Zentralasien
 
-- [ ] Kirgisisch in arabischer Schrift, sobald die vollständige Zeichentabelle vorliegt (Omniglot hat sie als Grafik). Regel: ق und ع nur mit Hinterzungenvokalen, ك und گ nur mit Vorderzungenvokalen.
-- [ ] Jiddisch (YIVO-Orthographie, hebräische Schrift) und Ladino.
-- [ ] Weitere kleine Alphabete der Antike, die in `src/34-regions.js` fehlen: Lykisch, Lydisch, Karisch und Altpermisch (Noto-Familien und Quellen vorher prüfen).
+- [ ] #60 Kirgisisch in arabischer Schrift
+- [ ] #63 Jiddisch und Ladino
+- [ ] #62 Antike Alphabete (Lykisch, Lydisch, Karisch, Altpermisch)
 
 ### Amerika
 
-- [ ] Carrier (Kanadische Silbenschrift); ergänzen Cherokee, Cree, Ojibwe und Inuktitut (Osage ist seit 1.5.0 dabei, Blackfoot bei den zurückgestellten). Hinweis: `chr`, `cr`, `oj` und `iu` stehen schon in der Region Nordamerika; zuerst prüfen, was fehlt.
+- [ ] #61 Carrier und Kanadische Silbenschrift (Cherokee, Cree, Ojibwe, Inuktitut)
 
 ### Eher nicht (Begründung)
 
