@@ -12,7 +12,7 @@ Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“,
 - A4: Akzentformen aus `el` (`a'`, `e'`, `i'`, `o'`, `y'` usw.) entfallen bei `aat`. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A5: `b` → lateinisches b (U+0062), Großbuchstabe B (U+0042); `v` → β/Β. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A6: `c` → τσ, Großbuchstabe Τσ (Digraph, nur das erste Zeichen groß). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
-- A7: Variante 2 der englischen Wikipedia („Albanian alphabet“) gilt für das ganze Alphabet: Kombinationszeichen statt Zusätzen. `ç` → τσ̈ (σ + U+0308). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A7: Für das ganze Alphabet gelten Kombinationszeichen (U+0307 Punkt darüber, U+0308 Trema, U+0330 Tilde darunter) statt Zusätzen wie i oder ϳ (Variante 2 der Wikipedia-Alphabete; Zeichen belegt durch die Wiktionary-Reihe, siehe A19). `ç` → τσ̈ (σ + U+0308). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A8: `d` → lateinisches d (U+0064), Großbuchstabe D (U+0044); `dh` → δ/Δ. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A9: Die Map von `aat` baut nicht auf `SCHEMES.el.map` auf, sie enthält nur die albanischen Eingabekürzel mit ihren Zeichen. Das ändert A3: `a` → α bleibt, aber als eigener Eintrag, nicht geerbt. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A10: `e` → ε, Großbuchstabe Ε, als eigener Eintrag (Folge aus A9). Entscheidung des Nutzers am 2026-12-01 (Folge aus A9). Status: Entwurf.
@@ -35,11 +35,11 @@ Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“,
 - A27: `u` → ȣ (U+0223), Großbuchstabe Ȣ (U+0222), lateinische Buchstaben; `y` → υ, Großbuchstabe Υ. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
 - A28: `z` → ζ, Großbuchstabe Ζ; `zh` → ζ + U+0307 (ζ̇), Großbuchstabe Zh → Ζ + U+0307 (Ζ̇); `x` → d + σ (U+0064 + U+03C3), Großbuchstabe X → D + σ (U+0044 + U+03C3); `xh` → d + σ + U+0308 (dσ̈), Großbuchstabe Xh → D + σ + U+0308 (Dσ̈). Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
 - A29: A11 bleibt bei U+0330 für `ë`, obwohl die Wiktionary-Kategorie „Arvanitika Albanian letters“ ε̱ (U+0331) führt. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A30: `gj` bleibt bei A14 (γ + U+0307), obwohl Wiktionary γϳ führt. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A31: Die Eingabe wird vor dem Abgleich mit der Map in die Form NFC normalisiert, damit `ë` (U+00EB) und `e` + U+0308 sowie `ç` (U+00E7) und `c` + U+0327 gleich behandelt werden. Die Ausgabe wird nicht normalisiert. Im Test zu prüfen. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
+- A32: Im Code werden die Zeichen von `aat` als Unicode-Escapes abgelegt (Projektregel). Ein Test prüft die Codepunkte von b, B, d, D, ȣ, Ȣ, ϳ, Ϳ sowie die Folge d + σ bei `x` und `xh`, damit lateinische und griechische Zeichen nicht verwechselt werden. Entscheidung des Nutzers am 2026-12-02. Status: Entwurf.
 
 ## Offen
 
-- Quelle von A7: „Albanian alphabet“ (en) konnte beim Abruf nicht gelesen werden; Quelle für A5 bis A28 sind die Wiktionary-Einträge und der Artikel „Arvanitic alphabet“ (en). Wortlaut von A7 anpassen.
-- Abweichung bei `gj`: Wiktionary schreibt Γϳ, A14 legt Γ̇ fest.
-- Ob `ë` als ein Zeichen (U+00EB) und als `e` + U+0308 gleich behandelt wird (Normalisierung, im Test prüfen).
-- Codepunkte der Zeichen b, d, j, u in der Quelle (Latein oder Griechisch) vor dem Code prüfen.
-- Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“; Definition des Wortendes für A25 im Code.
+- Definition des Wortendes für A25 im Code.
+- Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“ im Code und im Register `CONVERTERS.arvanitic`.
