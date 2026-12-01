@@ -28,7 +28,7 @@ Der Rest von `script.js`, `src/43-keysof.js`, `src/47m-register-v180.js`, die Gr
 
 ## Übernommene offene Punkte aus früheren Versionen
 
-Aus `TODO.md` und `TODO-1.8.1.md` übernommen (Entscheidungen T3 und T6 in `docs/entscheidungen-allgemein/todo-struktur.md`), Text unverändert. Die Tag- und Release-Punkte stehen in `TODO-2.0.0.md`. Die Prüfung der Bestandssysteme in Version 1.8.2 nutzt diese Liste als Ausgangslage.
+Aus `TODO.md` und der früheren Plan-Datei von Version 1.8.1 übernommen (Entscheidungen T3 und T6 in `docs/entscheidungen-allgemein/todo-struktur.md`), Text unverändert. Die Tag- und Release-Punkte stehen in `TODO-2.0.0.md`. Die Prüfung der Bestandssysteme in Version 1.8.2 nutzt diese Liste als Ausgangslage.
 
 ### Offen aus Version 1.8.0
 

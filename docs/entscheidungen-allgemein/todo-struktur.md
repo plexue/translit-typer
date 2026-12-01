@@ -1,6 +1,6 @@
 # Aufteilung von TODO.md, Entscheidungen
 
-Stand: 2026-11-30. Status: bestätigt (Nr. T1 bis T8, vom Nutzer am 2026-11-29 und T8 am 2026-11-30). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
+Stand: 2026-12-01. Status: bestätigt (Nr. T1 bis T13, vom Nutzer am 2026-11-29, T8 am 2026-11-30, T9 bis T13 am 2026-12-01). Bei T7 ist nur die Leerung von `DONE.md` bestätigt; das Ziel `CHANGES.md` ist eine Annahme. Umgesetzt am 2026-11-29 auf dem Branch `docs/todo-aufteilung` (PR #22, am 2026-11-29 gemergt; siehe Abschnitt „Umsetzung“).
 Auftrag des Nutzers (2026-11-29): Die erledigten Versionen gehören nicht in `TODO.md`, sondern in `DONE.md`. Offene Punkte einer Version werden nur in `TODO-x.x.x.md` gepflegt; `TODO.md` verweist nur darauf.
 Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `TODO-1.8.1.md`, `TODO-1.8.2.md`. Suche nach „TODO“ in `README.md`, `NOTICE.md`, `CHANGES.md`, `package.json`, `index.html`, `script.js`, `sw.js`, `tools/`, `tests/`, `src/` (Ausgabe des Nutzers, 2026-11-29).
 
@@ -15,7 +15,12 @@ Gelesen am 2026-11-29: `TODO.md` auf `main` (Merge-Commit 060585d von PR #21), `
 | T5 | Ausblick 2.0.0 bis 2.3.0 (Themefarben, Schriftart-Auswahl) | Wandert nach `TODO-2.0.0.md` (folgt aus T2); Ort bestätigt, Inhalt der Punkte bleibt offen | bestätigt | 2026-11-29 |
 | T6 | Offene Punkte aus 1.8.0: Kurz- oder Langfassung? | Die ausführliche Fassung aus `TODO-1.8.1.md` wandert in `TODO-1.8.5.md` und ersetzt dort die Kurzfassung aus `TODO.md`; `TODO-1.8.1.md` verweist darauf | bestätigt | 2026-11-29 |
 | T7 | Was passiert mit DONE.md nach dem Release? | `DONE.md` wird nach dem Release geleert und neu begonnen; die Details der Version stehen in `CHANGES.md` (Annahme: `CHANGES.md` enthält sie vollständig, nicht geprüft). T1 gilt bis zur ersten Leerung | Leerung bestätigt, Ziel `CHANGES.md` Annahme | 2026-11-29 |
-| T8 | Wie ausführlich stehen die Einträge der `TODO-x.x.x.md` in `TODO.md`? | Nicht wörtlich: In `TODO.md` genügt je Version ein Stichwort und der Verweis auf die `TODO-x.x.x.md` (Auftrag des Nutzers im Chat). Die bestehenden Zeilen der Tabelle „Versionen“ sind länger; ob sie gekürzt werden, ist noch offen | bestätigt (Regel); Kürzung der bestehenden Zeilen offen | 2026-11-30 |
+| T8 | Wie ausführlich stehen die Einträge der `TODO-x.x.x.md` in `TODO.md`? | Nicht wörtlich: In `TODO.md` genügt je Version ein Stichwort und der Verweis auf die `TODO-x.x.x.md` (Auftrag des Nutzers im Chat). Die Kürzung der bestehenden Zeilen ist mit T9 umgesetzt | bestätigt | 2026-11-30 |
+| T9 | Wie ist die Tabelle „Versionen“ in `TODO.md` aufgebaut, und wie lang ist die Stand-Zeile? | Vier Spalten: Version, Stand, Stichwort, Plan-Datei. Die Zeilen enthalten nur Status, ein kurzes Stichwort und den Verweis. Die Stand-Zeile nennt die aktuelle Version (Beleg `package.json`), die nächste Version und den Stand von Tag und Release; PR-Nummern und Merge-Commits stehen dort nicht. Zeile 1.8.6 ist ergänzt. | bestätigt (Auftrag des Nutzers im Chat) | 2026-12-01 |
+| T10 | Wo steht der Punkt „Lepcha: Nukta (U+1C37)“, der in `TODO.md` (Ideen und Wünsche) und in `TODO-1.8.5.md` (Eintrag Lepcha) doppelt stand? | Nur in `TODO-1.8.5.md` (Antwort des Nutzers im Chat); die Zeile in `TODO.md` entfällt | bestätigt | 2026-12-01 |
+| T11 | Welche Werte hat die Spalte „Stand“ in der Tabelle „Versionen“ in `TODO.md`? | Nur „Entwurf“, „umgesetzt (PR #…)“ und „erledigt“; kein Zwischenstatus wie „in Arbeit“, der nur aufhält (Auftrag des Nutzers im Chat). Fortschritt und Reste stehen nur in der `TODO-x.x.x.md`. Zeile 1.8.1: „, Reste offen“ entfällt (Vorschlag von Perplexity, vom Nutzer mit „Ja“ bestätigt) | bestätigt | 2026-12-01 |
+| T12 | Gilt die Annahme in `TODO-1.8.2.md`, dass es nach Version 1.8.1 keine neuen Schriften mehr gibt? | Nein, die Annahme entfällt. Neue Schriften sind nicht ausgeschlossen. Klingonisch bleibt in `TODO-1.9.0.md` (Wahl b des Nutzers im Chat). | bestätigt | 2026-12-01 |
+| T13 | Was passiert mit `TODO-1.8.1.md`, nachdem Version 1.8.1 umgesetzt ist? | Die Datei wird aufgelöst (gelöscht; Auftrag des Nutzers im Chat). Die fünf offenen Punkte stehen als Issues #75 bis #79 (Meilenstein 1.8.2, Verweiszeilen in `TODO-1.8.2.md`); die Zeile 1.8.1 in `TODO.md` verweist auf `DONE.md`. Quellen und Entscheidungen zu Imperial Aramaic und Kyprischer Silbenschrift stehen in `docs/entscheidungen-1.8.1/armi.md` und `cprt.md`. Ohne neuen Ort entfallen: die Begründung der Auswahl (Lisu, Ol Chiki und Adlam waren schon vorhanden), der Branchname `feature/aramaeisch-zypern-1-8-1` und der Teststand (acht Tests, 20 Zeilen in `tests/golden.json`, 248 Tests bestanden, Meldung des Nutzers). Die Datei steht in der Git-Historie (Blob `18e7635b58f10f11179e0286d40aef5d2b6d2d74`, zuletzt auf `main` vor diesem PR). Allgemeine Regel, dass Plan-Dateien erledigter Versionen aufgelöst werden dürfen, wenn alle offenen Punkte Issues sind: Annahme, nur für 1.8.1 bestätigt. | bestätigt für `TODO-1.8.1.md`; allgemeine Regel Annahme | 2026-12-01 |
 
 ## Zielstruktur
 
@@ -64,6 +69,19 @@ Branches (2026-11-29): Auf GitHub besteht nur noch `main` (von GitHub gelesen). 
 
 Vergleich `TODO.md` auf `main` (Blob f2fb04a) mit dem Branch (2026-11-29): Außer den beschlossenen Änderungen gab es nur die zwei Abweichungen, die mit `d722a5b` behoben sind. Der Satz in „Neue Schriften“ (Plan 1.8.1 → Verweis auf `DONE.md` und „Zurückgestellt“) wurde auf Wunsch des Nutzers angepasst.
 
+T9 (2026-12-01): umgesetzt über PR #43 (gemergt, von GitHub gelesen); Tabelle „Versionen“ mit Spalte „Stichwort“ und Zeile 1.8.6, gekürzte Stand-Zeile in `TODO.md`.
+
+T10 (2026-12-01): umgesetzt über PR #45 (gemergt, von GitHub gelesen); die Zeile „Lepcha: Nukta (U+1C37) ergänzen“ entfiel in `TODO.md`, `TODO-1.8.5.md` blieb unverändert.
+
+T11 (2026-12-01): umgesetzt auf dem Branch `doku/todo-stand`; Stichwort der Zeile 1.8.2 um Selkupisch und Chantisch ergänzt (Stand bleibt „Entwurf“), bei Zeile 1.8.1 entfällt „, Reste offen“.
+
+T12 (2026-12-01): umgesetzt auf dem Branch `doku/todo-neue-schriften`; die Annahme im Kopf von `TODO-1.8.2.md` entfällt.
+
+T13 (2026-12-01): umgesetzt auf dem Branch `doku/todo-1-8-1-aufloesen`; `TODO-1.8.1.md` gelöscht, Zeile 1.8.1 in `TODO.md` verweist auf `DONE.md`, `TODO-1.8.2.md` verweist auf die Issues #75 bis #79.
+
+T13, Nachtrag (2026-12-01, Branch `doku/todo-1-8-1-verweise`): Die Verweise auf `TODO-1.8.1.md` in `TODO-1.8.5.md`, `TODO-1.9.0.md` und `docs/entscheidungen-1.8.1/cprt.md` sind durch „die frühere Plan-Datei von Version 1.8.1“ ersetzt (Auftrag des Nutzers im Chat). In diesem Protokoll bleibt der Dateiname als Bezeichnung der damaligen Datei stehen (T6, Zielstruktur, Tabelle von PR #22, T13).
+
 ## Offene Punkte
 
-- Kürzung der bestehenden Zeilen der Tabelle „Versionen“ in `TODO.md` nach T8 (nicht angefasst; braucht den Auftrag des Nutzers und wegen PR #25 und PR #26 eine Abstimmung mit diesen Änderungen an `TODO.md`).
+- Verweise auf `TODO-1.8.1.md`: Die Fundstellen in `TODO-1.8.5.md`, `TODO-1.9.0.md` und `docs/entscheidungen-1.8.1/cprt.md` sind ersetzt (Nachtrag zu T13). In `TODO-2.0.0.md` entfällt der Verweis mit PR #81 (Stand beim Schreiben: offen).
+- Nicht gelesen für T13: `README.md`, `NOTICE.md`, `CHANGES.md`, Code und Tests (Suche des Nutzers vom 2026-11-29 siehe oben, nicht gezielt auf `TODO-1.8.1.md`).

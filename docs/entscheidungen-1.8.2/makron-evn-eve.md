@@ -1,6 +1,6 @@
 # Makron für lange Vokale bei Evenki (`evn`) und Ewenisch (`eve`), Entscheidungen Version 1.8.2
 
-Stand: 2026-11-30. Status: Entwurf (Entscheidungen bestätigt, Code und Tests offen). Die Eingabetabellen und Testfälle stehen in `docs/entscheidungen-1.8.2/makron-evn-eve-zeichenliste.md`, der Zuschnitt von Version 1.8.2 in `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`. Nummern: `L1` bis `L17`. Offene Punkte stehen nur in `TODO-1.8.2.md`.
+Stand: 2026-12-01. Status: Entwurf (Entscheidungen bestätigt, Code und Tests offen). Die Eingabetabellen und Testfälle stehen in `docs/entscheidungen-1.8.2/makron-evn-eve-zeichenliste.md`, der Zuschnitt von Version 1.8.2 in `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`. Nummern: `L1` bis `L18`. Offene Punkte stehen nur in `TODO-1.8.2.md`.
 Auftrag des Nutzers (2026-11-30): „Bei Evenki und Even [...] Fehlen die Makrons für die langen Vokale in meinem Translit Typer“ und „Bitte keine vorkombinierten Zeichen. Es sollen combining diacritical marks bleiben.“ Zu L2 bis L7 (2026-11-30): „1 ӈ bleibt, für һ sehe ich keine evidenz. Das kann weg. 2 genau so. 3 beide Optionen soll es geben. 4 es kann nach jedem Vokal stehen. 5 ja, bleiben erreichbar.“ und „Für macron auf Vokalen gibt es zwei Varianten: Doppelt (aa, ee, ii, oo, uu, yaa/jaa, jee/yee, yuu/juu, joo/yoo. Y ergibt, wenn ohne weiter Vokale, ы“. Zu L8 bis L10 (2026-11-30): „1. ja. 2. ja 4. ja.“ Zu L11 (2026-11-30): „ӫ soll es nicht geben. Belasse ō“ und „M7 und M9 stimmen so“. Zu L12 und L13 (2026-11-30): „Punkt 1 Option B.“, „Option D“ und „Benutze bei eve die gleichen vokalregeln wie bei evn“. Zu L14 bis L17 (2026-11-30): „3 ja“, „4 angenommen“, „5 ja“ und „6 ja, zurückstellen - spätere korrekturrunde nach version 2.0.0“.
 
 ## Entscheidungen
@@ -24,6 +24,7 @@ Auftrag des Nutzers (2026-11-30): „Bei Evenki und Even [...] Fehlen die Makron
 | L15 | Kontextkorrektur `lastBase` in `src/49-generic.js` | Wird nicht eingebaut; nur wenn ein Test zeigt, dass sie nötig ist (Annahme: für `evn` und `eve` nicht nötig, nicht getestet) | bestätigt | 2026-11-30 |
 | L16 | Wird der Code jetzt entworfen? | Ja; zuerst als Diff im Chat zeigen, dann eigener Branch; Pull Request und Merge brauchen eine eigene Bestätigung | bestätigt | 2026-11-30 |
 | L17 | Abgleich mit den Omniglot-Alphabetbildern | Zurückgestellt auf eine spätere Korrekturrunde nach Version 2.0.0 (`TODO-2.0.0.md`) | bestätigt | 2026-11-30 |
+| L18 | Welche Zeilen von `tests/golden.json` dürfen sich ändern? | Gelöscht werden dürfen nur geänderte `evn`- und `eve`-Zeilen, jede einzeln im Diff begründet durch L3, L8, L11 oder L12; Zeilen anderer Schriften bleiben unverändert (Annahme aus `TODO-1.8.2.md`, Issue #70). Ergebnis laut Nutzer am 2026-11-30: nur `evn` und `eve` geändert, 8 Einfügungen und 8 Löschungen | bestätigt (Antwort des Nutzers im Chat: „Bestätige Annahme B“) | 2026-12-01 |
 
 ## Quellen (am 2026-11-30 gelesen)
 
