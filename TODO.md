@@ -15,6 +15,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 | 1.9.0 | Entwurf | Umfang offen | `TODO-1.9.0.md` |
 | 1.9.9 | Entwurf | Links zu Omniglot.com und Wikipedia je Schriftsystem | `TODO-1.9.9.md` |
 | 2.0.0 bis 2.3.0 | Entwurf | Ende der Release-Pause, Themefarben, Schriftart-Auswahl, Tags und Releases | `TODO-2.0.0.md` |
+| 2.5.0 | Entwurf | Lehnwörter; Umfang sonst offen | `TODO-2.5.0.md` |
 | 1.0.0 bis 1.8.1 | erledigt | siehe `DONE.md` | `DONE.md` |
 
 ## Zurückgestellt (kein Termin)
@@ -23,8 +24,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 
 ## Ideen und Wünsche
 
-- [ ] Lehnwörter (bis Version 2.5.0): Allgemein fremdschriftige Wörter mitten im Text für alle Schriften eingeben können; speziell arabische, persische und russische Lehnwörter bei Kasachisch und Xiao'erjing.
-- [ ] WX-Eingabe für indische Schriften: Eingabe in der WX-Notation (ASCII-Schema aus der Computerlinguistik, entstanden am IIT Kanpur, in der indischen NLP-Forschung verbreitet) als Alternative zur Hindi-Konvention. Merkmale laut Wikipedia: jeder Konsonant und jeder Vokal hat genau ein Zeichen; Kleinbuchstaben für unbehauchte Konsonanten und kurze Vokale, Großbuchstaben für behauchte Konsonanten und lange Vokale; die retroflexen Laute stehen auf `t T d D`, die dentalen auf `w W x X`; Anunasika `z`; die Operatoren `Y`, `V` und `Z` für Zeichen außerhalb von Devanagari und das Nukta. Quellen: Wikipedia (WX notation), Akshar Bharati, Chaitanya und Sangal 1996 (Anhang B). Offen: Schalter oder eigene Schemata, für welche Schriften (`hi bn pa gu or ta te kn ml mr ne sa mai doi hne anp as`, später Newa), Umgang mit den Operatoren, und der Widerspruch zur vorhandenen Eingabe, in der Großbuchstaben die Retroflexe bezeichnen (`T D N`), während `T` in WX ṭh ist. Die Tabelle vor dem Bauen an den Quellen prüfen.
+- [ ] #97 WX-Eingabe für indische Schriften
 - [ ] Alttürkisch: historische Schreibung mit ausgelassenen mittleren Vokalen als Schalter oder Automatik prüfen.
 - [ ] Meilensteine (GitHub Milestones) definieren, zum Beispiel: 1.8.0 (erledigt: 11 Schriften, Varianten-Schalter, zusammengeführte Beispiele), 1.8.1 (erledigt: zwei neue Schriften), 1.8.2 (Prüfung der Bestandssysteme), 1.8.5 (Varianten-Schalter für Bestandsschriften), 2.0.0 (Ende der Release-Pause, Altlasten aufräumen), Darstellung (2.0.0 bis 2.3.0: Themefarben und Schriftart-Auswahl), Qualität (Tests für alle Schriften, Hinweistexte), Technik (Schriftarten selbst hosten, Hinweis auf neue Versionen, UI-Tests stabilisieren) und Neue Schriften (Vorrat nach Regionen). Anlegen und offene Punkte zuordnen; Zeitpunkt offen.
 - [ ] Klassisches Latein als Ausgabe (Beispiel: Latium → LATIVM). Grundregel: Großbuchstaben, U und V ergeben V, J ergibt I. Offen: Worttrenner (Interpunkt), W als VV und die claudischen Buchstaben.
@@ -44,7 +44,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 - [ ] Font-Picker? (Idee: Schriftart pro Zielschrift wählbar; siehe `TODO-2.0.0.md`)
 - [ ] Umschriften des Chinesischen ineinander umwandeln: Pinyin, Gwoyeu Romatzyh, Yale und Wade-Giles (in beide Richtungen).
 - [ ] #71 Erweiterung von `cu` zum Kirchenslawischen
-- [ ] #90 Schemata auftrennen: Mingrelisch und Swanisch (xmf, sva) aus 32-cyrillic-kartvelian.js
+- [x] #90 Schemata auftrennen: Mingrelisch und Swanisch (xmf, sva) aus 32-cyrillic-kartvelian.js: erledigt am 01.12.2026 über PR #92 (Zuordnung nach Titel, Annahme)
 
 ## Vorschläge von Perplexity
 
