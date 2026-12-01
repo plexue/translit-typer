@@ -1,5 +1,7 @@
 # Issues für größere Punkte
 
+Hinweis (2026-12-01): Teile dieser Regeln sind durch die neue Projektanweisung abgelöst, siehe projektanweisung-neu.md in diesem Ordner.
+
 - Datum: 2026-12-01
 - Status: Entwurf
 
