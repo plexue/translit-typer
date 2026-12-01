@@ -13,6 +13,8 @@ Quellen: Wikipedia (en) „Pontic Greek“; ISO 639-3 (SIL): Pontic [pnt]. Die O
 - P5: υ steht für [u]. Eingabe `u` ergibt υ (bei `el` ergibt `u` ου). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - P6: Ξ, Ψ, Η, Ω bleiben wie bei `el`. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - P7: Kürzel `pnt` (ISO 639-3), Schemaname „Pontisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P8: `ou` → ου bleibt bei `pnt` erhalten (aus `el` geerbt). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P9: Eigenes Register `CONVERTERS.pontic` statt Wiederverwendung von `tsakonian`, um Konflikte zu vermeiden. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 
 ## Alphabet
 
