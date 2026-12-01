@@ -1,0 +1,31 @@
+# Pontisch (pnt)
+
+Datum: 2026-12-01. Status: Entwurf.
+
+Quellen: Wikipedia (en) „Pontic Greek“; ISO 639-3 (SIL): Pontic [pnt]. Die Omniglot-Seite zu Pontisch war nur abgeschnitten lesbar und ist nicht ausgewertet. Die Alphabet-Tafel dort ist nicht geprüft.
+
+## Entscheidungen
+
+- P1: Variante der Tabelle in Wikipedia (en) mit Haček. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P2: [ʃ] = χ̌, [d͡ʒ] = τζ̌, [t͡ʃ] = τσ̌. Eingabe `sh`, `tzh`, `tsh`. Entscheidung des Nutzers am 2026-12-01 („passt so“). Status: Entwurf.
+- P3: Das Haček ist das kombinierende Zeichen U+030C. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P4: [æ] = ια, [ø] = ιο (Eingabe `ia`, `io`). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P5: υ steht für [u]. Eingabe `u` ergibt υ (bei `el` ergibt `u` ου). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P6: Ξ, Ψ, Η, Ω bleiben wie bei `el`. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P7: Kürzel `pnt` (ISO 639-3), Schemaname „Pontisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P8: `ou` → ου bleibt bei `pnt` erhalten (aus `el` geerbt). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- P9: Eigenes Register `CONVERTERS.pontic` statt Wiederverwendung von `tsakonian`, um Konflikte zu vermeiden. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+
+## Alphabet
+
+Α α, Β β, Γ γ, Δ δ, Ε ε, Ζ ζ, Θ θ, Ι ι, Κ κ, Λ λ, Μ μ, Ν ν, Ο ο, Π π, Ρ ρ, Σ σ/ς, Τ τ, Υ υ, Φ φ, Χ χ, Χ̌ χ̌, Τζ̌ τζ̌, Τσ̌ τσ̌. Dazu die Digraphen ια, ιο. Ξ Ψ Η Ω wie bei `el`.
+
+## Abweichungen in der Quelle
+
+- Die Beschreibung nennt Digraphen statt Diakritika, die Tabelle führt χ̌ und τζ̌ mit Haček.
+- Kopfzelle für [t͡ʃ] zeigt „ΤΣ τς“, das Beispielwort *alaçeman* ist mit τσ̌ geschrieben. Gewählt ist τσ̌.
+
+## Offen
+
+- Quelle Omniglot ergänzen, wenn die Seite vollständig gelesen ist.
+- Griechische Orthographie (σ̌, α̈, ο̈) ist nicht aufgenommen.
