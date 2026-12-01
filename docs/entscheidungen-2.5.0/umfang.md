@@ -6,19 +6,23 @@ Meilenstein „2.5.0“ (vom Nutzer angelegt). Die Version hat zwei Issues, dami
 
 ## Umfang und Reihenfolge
 
-1. #98 Lehnwörter
-2. #102 Schriftart-Auswahl (Sans-Serif)
+- #98 Lehnwörter
+- #104 Kombinationszeichen: allein stehende Zeichen in allen Schriften
 
-Die Reihenfolge ist eine Annahme (nach Issue-Nummer), nicht bestätigt.
+Die Reihenfolge ist offen (nicht entschieden).
 
 ## Zuordnung
 
 - #98: Meilenstein 2.5.0 durch den Nutzer am 2026-12-01 (siehe `lehnwoerter.md`, L1).
-- #102: Meilenstein 2.5.0 durch den Nutzer am 2026-12-01 (Auftrag im Chat, danach von GitHub zurückgelesen).
+- #104: Meilenstein 2.5.0 durch den Nutzer am 2026-12-01 (Bestätigung im Chat, danach von GitHub zurückgelesen). Vorher ohne Meilenstein.
+- #102 Schriftart-Auswahl (Sans-Serif) war zeitweise Teil von 2.5.0 und liegt jetzt in Meilenstein 2.3.0 (siehe `docs/entscheidungen-2.3.0/umfang.md`).
+
+## Fälligkeitsdatum
+
+- Der Meilenstein „2.5.0“ hat das Fälligkeitsdatum 2026-12-31. Das Datum ist vom Nutzer gewollt (Aussage im Chat am 2026-12-01). Status: bestätigt.
 
 ## Offene Punkte
 
-- Reihenfolge bestätigen.
-- Der Text von #102 nennt „bis 2.3.0 umsetzen“; die Zuordnung zu 2.5.0 weicht davon ab. Ob der Text so bleibt, ist offen.
+- Reihenfolge festlegen. Die Entscheidung „keine feste Reihenfolge“ vom 2026-12-01 galt für #98 und #102; #102 gehört nicht mehr zu 2.5.0, für #98 und #104 ist sie nicht bestätigt.
+- Der Text von #104 verweist auf die Entscheidung D1 in `docs/entscheidungen-2.0.0/kombinationszeichen-allgemein.md` (Entwurf). Ob diese Datei zu 2.5.0 passt, ist ungeklärt (nicht gelesen).
 - Weiterer Umfang von 2.5.0: offen.
-- `TODO-2.5.0.md` auflösen und L2 in `lehnwoerter.md` als abgelöst vermerken (eigene Schritte).
