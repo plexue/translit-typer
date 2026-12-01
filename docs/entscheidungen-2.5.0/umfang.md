@@ -24,5 +24,5 @@ Die Reihenfolge ist offen (nicht entschieden).
 ## Offene Punkte
 
 - Reihenfolge festlegen. Die Entscheidung „keine feste Reihenfolge“ vom 2026-12-01 galt für #98 und #102; #102 gehört nicht mehr zu 2.5.0, für #98 und #104 ist sie nicht bestätigt.
-- Der Text von #104 verweist auf die Entscheidung D1 in `docs/entscheidungen-2.0.0/kombinationszeichen-allgemein.md` (Entwurf). Ob diese Datei zu 2.5.0 passt, ist ungeklärt (nicht gelesen).
+- Der Text von #104 verweist auf die Entscheidung D1 in `docs/entscheidungen-2.0.0/kombinationszeichen-allgemein.md` (Entwurf). Die Datei ist am 2026-12-01 nach `docs/entscheidungen-2.5.0/kombinationszeichen-allgemein.md` verschoben worden, inhaltlich unverändert. Sie nennt weiter Version 2.0.0 und `TODO-2.0.0.md`. Der Pfad im Text von #104 zeigt noch auf den alten Ort. Ob die Datei und das Issue angepasst werden, ist offen.
 - Weiterer Umfang von 2.5.0: offen.
