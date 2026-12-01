@@ -15,7 +15,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 | 1.9.0 | Entwurf | Umfang offen | `TODO-1.9.0.md` |
 | 1.9.9 | Entwurf | Links zu Omniglot.com und Wikipedia je Schriftsystem | `TODO-1.9.9.md` |
 | 2.0.0 bis 2.3.0 | Entwurf | Ende der Release-Pause, Themefarben, Schriftart-Auswahl, Tags und Releases | `TODO-2.0.0.md` |
-| 2.5.0 | Entwurf | Lehnwörter; Umfang sonst offen | `TODO-2.5.0.md` |
+| 2.5.0 | Entwurf | Lehnwörter (#98); Schriftart-Auswahl (#102) | `docs/entscheidungen-2.5.0/umfang.md` |
 | 1.0.0 bis 1.8.1 | erledigt | siehe `DONE.md` | `DONE.md` |
 
 ## Zurückgestellt (kein Termin)
