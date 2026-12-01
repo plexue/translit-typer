@@ -60,15 +60,21 @@ const SCHEMES = {
 
   tt: { group:"", label:"Tatarisch", map: cyr({
     h:"һ","ä":"ә",ae:"ә","ö":"ө",oe:"ө","ü":"ү",ue:"ү",
-    ng:"ң","ñ":"ң",dj:"җ","ı":"ы","ç":"ч","ş":"ш" })},
+    ng:"ң","ñ":"ң",dj:"җ","ı":"ы","ç":"ч","ş":"ш" })}
+};
 
+/* Neugriechisch; aus 00-cyrillic-basis.js ausgelagert, Inhalt unverändert. */
+Object.assign(SCHEMES, {
   el: { group:"", label:"Neugriechisch", finalSigma:true, map: {
     a:"α",b:"β",v:"β",g:"γ",d:"δ",e:"ε",z:"ζ","ē":"η","e:":"η",ee:"η",th:"θ",i:"ι",k:"κ",
     l:"λ",m:"μ",n:"ν",x:"ξ",ks:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",y:"υ",u:"ου",ou:"ου",au:"αυ",eu:"ευ","ēu":"ηυ","e:u":"ηυ",eeu:"ηυ",
     f:"φ",ph:"φ",ch:"χ",ps:"ψ",w:"ω",
     "a'":"ά","e'":"έ","ē'":"ή","e:'":"ή","ee'":"ή","i'":"ί","o'":"ό","y'":"ύ","u'":"ού","ou'":"ού","au'":"αύ","eu'":"εύ","ēu'":"ηύ","e:u'":"ηύ","eeu'":"ηύ","w'":"ώ",
-    "i:":"ϊ","y:":"ϋ","i:'":"ΐ","y:'":"ΰ" }},
+    "i:":"ϊ","y:":"ϋ","i:'":"ΐ","y:'":"ΰ" }}
+});
 
+/* Georgisch und Armenisch; aus 00-cyrillic-basis.js ausgelagert, Inhalt unverändert. */
+Object.assign(SCHEMES, {
   ka: { group:"", label:"Georgisch (Mchedruli)", noCase:true,
     upper:{ t:"ტ", k:"კ", p:"პ", ts:"წ", ch:"ჭ" }, map: {
     a:"ა",b:"ბ",g:"გ",d:"დ",e:"ე",v:"ვ",z:"ზ",t:"თ",i:"ი",l:"ლ",m:"მ",n:"ნ",
@@ -83,7 +89,7 @@ const SCHEMES = {
     h:"հ",y:"յ",w:"ւ",q:"ք",c:"ց",x:"խ",
     th:"թ",ph:"փ",kh:"խ",gh:"ղ",zh:"ժ",sh:"շ",ch:"չ",tch:"ճ",
     ts:"ծ",dz:"ձ",rr:"ռ",oh:"օ",eh:"է","e'":"ը","ə":"ը",ew:"և" }}
-};
+});
 
 /* ---------- Indische Schriften (Abugida-Engine) ---------- */
 const NUKTA_DEV = "\u093C";
