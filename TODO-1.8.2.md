@@ -33,14 +33,14 @@ Zuschnitt (bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.
 
 ## Ausgangslage: offene Punkte früherer Versionen
 
-Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Abschnitt „Übernommene offene Punkte aus früheren Versionen“), die offenen Punkte von Version 1.8.1 in `TODO-1.8.1.md`. Sie werden hier nicht wiederholt. Die Prüfung der Bestandssysteme nutzt diese Listen als Ausgangslage. Offene Punkte, die in einer Prüfrunde erledigt werden, werden dort abgehakt.
+Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Abschnitt „Übernommene offene Punkte aus früheren Versionen“), die offenen Punkte von Version 1.8.1 als Issues #75 bis #79 (siehe „Offene Punkte“). Sie werden hier nicht wiederholt. Die Prüfung der Bestandssysteme nutzt diese Listen als Ausgangslage. Offene Punkte, die in einer Prüfrunde erledigt werden, werden dort abgehakt.
 
 ## Vorgehen (Vorschlag)
 
 1. Die Frage B7 nach Runde 1 beantworten; B4 und A1 bis A7 sind beantwortet; Antworten in `docs/entscheidungen-1.8.2/` ablegen (Datum und Status).
 2. Runde 1 ist nur `cu` (Akzente, B1); Runde 2 sind Griechisch und Evenki/Ewenisch; die erste Region folgt in Runde 3 (Z7); Runde 3 ist Selkupisch (Auftrag des Nutzers am 30.11.2026). Der Prüfbericht je Schrift (B3) ist nach Version 1.9.0 verschoben.
 3. Eigenen Branch anlegen (Name nicht wie ein Tag), Änderungen in `src/`, danach `npm run build`, `npm run check`, `npm test`.
-4. Nach jeder Runde den Stand in dieser Datei und die erledigten Punkte in `TODO-1.8.5.md` und `TODO-1.8.1.md` aktualisieren; `TODO.md` zeigt nur den Verweis.
+4. Nach jeder Runde den Stand in dieser Datei und die erledigten Punkte in `TODO-1.8.5.md` und den Issues #75 bis #79 aktualisieren; `TODO.md` zeigt nur den Verweis.
 
 ## Offene Punkte
 
@@ -54,3 +54,8 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 - [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
 - [x] Makron, Code entwerfen (L16): erledigt am 30.11.2026 über PR #35. Diff für `src/32-cyrillic-kartvelian.js`, `src/41-context.js` und `src/33a-cyrillic-v65.js` im Chat zeigen, dann eigener Branch (der Pull Request braucht eine eigene Bestätigung). Vorher die Dateien neu lesen; die Befunde stammen vom Stand `82950142`, `main` ist weiter.
 - [ ] #70 Makron bei Evenki und Ewenisch (`evn`, `eve`)
+- [ ] #75 Kyprische Silbenschrift (`cprt`): Hinweis zu Silben ohne Zeichen präzisieren
+- [ ] #76 Kyprische Silbenschrift (`cprt`): Wikipedia-Artikel gegenlesen
+- [ ] #77 Imperial Aramaic (`armi`): Zahlzeichen und Abschnittszeichen
+- [ ] #78 Tastenleiste: Taste `'` bei `cprt`, `otk`, `todr`
+- [ ] #79 `tests/vowels.test.js` für `armi` und `cprt` prüfen
