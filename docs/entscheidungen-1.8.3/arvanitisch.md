@@ -19,10 +19,21 @@ Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“,
 - A11: `ë` → ε + U+0330 (ε̰), Großbuchstabe Ë → Ε + U+0330 (Ε̰). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A12: `e'` ergibt dasselbe wie `ë` (Ersatz-Eingabe für Tastaturen ohne ë). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 - A13: `f` → φ, Großbuchstabe Φ, als eigener Eintrag. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A14: `g` → γ, Großbuchstabe Γ; `gj` → γ + U+0307 (γ̇), Großbuchstabe Gj → Γ + U+0307 (Γ̇). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A15: `h` → χ, Großbuchstabe Χ; `hj` → χ + U+0307 (χ̇), Großbuchstabe Χ + U+0307 (Χ̇). `hj` ist kein Buchstabe des Standardalbanischen und ist hier ausdrücklich als Ausnahme von A2 aufgenommen. Entscheidung des Nutzers am 2026-12-01 (ersetzt den ersten Vorschlag `h` → χ̇). Status: Entwurf.
+- A16: `i` → ι, Großbuchstabe Ι, als eigener Eintrag. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A17: `j` → ϳ (U+03F3), Großbuchstabe J → Ϳ (U+037F). Die Codepunkte sind aus dem Unicode-Standard, nicht aus den Quellen, und im Test zu prüfen. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A18: `k` → κ, Großbuchstabe Κ; `q` → κ + U+0307 (κ̇), Großbuchstabe Κ̇. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A19: Wiktionary (en) ist eine zulässige Ergänzungsquelle, wenn Wikipedia-Seiten nicht lesbar sind; Wikipedia bleibt die Hauptquelle (ergänzt A1). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A20: `l` → λ, Großbuchstabe Λ; `ll` → λλ, Großbuchstabe Λλ; `lj` → λ + U+0307 (λ̇), Großbuchstabe Λ̇. `lj` ist kein Buchstabe des Standardalbanischen und eine Ausnahme von A2. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A21: `m` → μ, Großbuchstabe Μ; `n` → ν, Großbuchstabe Ν; `nj` → ν + U+0307 (ν̇), Großbuchstabe Nj → Ν + U+0307 (Ν̇). Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
+- A22: `o` → ο, Großbuchstabe Ο, als eigener Eintrag. Entscheidung des Nutzers am 2026-12-01. Status: Entwurf.
 
 ## Offen
 
-- Buchstaben g bis zh der Eingabe (in der Reihenfolge der Tafel), `ll`, `hj`.
+- Buchstaben p bis zh der Eingabe (in der Reihenfolge der Tafel).
+- Quelle von A7: „Albanian alphabet“ (en) konnte beim Abruf nicht gelesen werden; Quelle für A5 bis A22 sind die Wiktionary-Einträge und der Artikel „Arvanitic alphabet“ (en). Wortlaut von A7 anpassen.
+- Abweichung bei `gj`: Wiktionary schreibt Γϳ, A14 legt Γ̇ fest.
 - Ob `ë` als ein Zeichen (U+00EB) und als `e` + U+0308 gleich behandelt wird (Normalisierung, im Test prüfen).
-- Codepunkte der Zeichen b, d in der Quelle (Latein oder Griechisch) vor dem Code prüfen.
+- Codepunkte der Zeichen b, d, j in der Quelle (Latein oder Griechisch) vor dem Code prüfen.
 - Eigenes Register `CONVERTERS.arvanitic` für das Schluss-Sigma vor Kombinationszeichen (nach Pontisch-Muster); Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“.
