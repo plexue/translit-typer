@@ -1,5 +1,7 @@
 # Entscheidung: Entscheidungspushes ohne Rückfrage
 
+Hinweis (2026-12-01): Teile dieser Regeln sind durch die neue Projektanweisung abgelöst, siehe projektanweisung-neu.md in diesem Ordner.
+
 Datum: 30.11.2026. Status: bestätigt (Auftrag des Nutzers im Chat: „Ich möchte entscheidungspushes in Zukunft nicht bestätigen“).
 
 ## Entscheidung
