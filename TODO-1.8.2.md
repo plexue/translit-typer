@@ -44,12 +44,12 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 
 ## Offene Punkte
 
-- [ ] #68 Griechisch (`el`, Neugriechisch): Runde 2
+- [x] #68 Griechisch (`el`, Neugriechisch): Runde 2
 - [ ] #65 Akzente im Altkirchenslavischen (`cu`)
 - [x] Umsetzung der Akzente, Lesen (erledigt am 29.11.2026): `mk` (`src/00-cyrillic-basis.js`), `src/43-keysof.js`, `src/50-helpers.js`, `src/47-interface.js`, `core.js` und `index.html` gelesen; `^ ~ + { } / < > = °` sind in `cu` frei; die Befunde stehen in `docs/entscheidungen-1.8.2/akzente-cu.md`.
 - Die Schriftart Ponomar (E22, E26) ist am 30.11.2026 nach Version 1.9.0 verschoben (E41; zuvor nach 1.8.3) und steht nur noch in `TODO-1.9.0.md`. Bis dahin gilt für `cu` weiter „Noto Serif“; ob es die Zeichen aus E7 darstellt, ist nicht belegt.
 - [x] Verweis auf diese Datei in `TODO.md`: erledigt (Tabelle „Versionen“, Zeile 1.8.2; Stand der Zeile am 30.11.2026 mit Runde 2 und Runde 3 nachgezogen).
-- [ ] Beim Release dieser Version (T7): `DONE.md` leeren und neu beginnen. Vorher in `TODO.md` die Zeile „1.0.0 bis 1.8.1 erledigt“ in der Tabelle „Versionen“ und den Satz in „Neue Schriften“ („Schriften der Versionen bis 1.8.1 stehen in `DONE.md` …“) auf `CHANGES.md` umstellen. Prüfen, ob `CHANGES.md` die Details bis 1.8.1 vollständig enthält (nicht geprüft).
+- [ ] #83 Beim Release von 1.8.2: DONE.md leeren, TODO.md auf CHANGES.md umstellen
 - [x] Makron, Code entwerfen (L16): erledigt am 30.11.2026 über PR #35. Diff für `src/32-cyrillic-kartvelian.js`, `src/41-context.js` und `src/33a-cyrillic-v65.js` im Chat zeigen, dann eigener Branch (der Pull Request braucht eine eigene Bestätigung). Vorher die Dateien neu lesen; die Befunde stammen vom Stand `82950142`, `main` ist weiter.
 - [ ] #70 Makron bei Evenki und Ewenisch (`evn`, `eve`)
 - [ ] #75 Kyprische Silbenschrift (`cprt`): Hinweis zu Silben ohne Zeichen präzisieren
