@@ -44,8 +44,6 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 
 ## Offene Punkte
 
-- [ ] #67 Runde 3: Selkupisch (`sel`)
-- [ ] #72 Runde 3: Chantisch (`kca`)
 - [ ] #68 Griechisch (`el`, Neugriechisch): Runde 2
 - [ ] #65 Akzente im Altkirchenslavischen (`cu`)
 - [x] Umsetzung der Akzente, Lesen (erledigt am 29.11.2026): `mk` (`src/00-cyrillic-basis.js`), `src/43-keysof.js`, `src/50-helpers.js`, `src/47-interface.js`, `core.js` und `index.html` gelesen; `^ ~ + { } / < > = °` sind in `cu` frei; die Befunde stehen in `docs/entscheidungen-1.8.2/akzente-cu.md`.
