@@ -6,6 +6,8 @@ Stand: 30.11.2026. Status: Entwurf; B4 ist beantwortet (Wahl c: Funde nur melden
 
 Zuschnitt (bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.md`): Version 1.8.2 umfasst Runde 1 (`cu`, Akzente) und Runde 2 (Griechisch sowie Evenki/Ewenisch, Makron); die erste Region folgt als Runde 3 (Runde 3 ist Selkupisch, Auftrag des Nutzers am 30.11.2026), ab Runde 3 gilt je Runde eine Patch-Version (B1 geändert).
 
+Verschoben (Auftrag des Nutzers am 01.12.2026): Alle offenen Punkte dieser Version (#65, #70, #73, #75 bis #79, #83) und Runde 3 (#67, #72) stehen jetzt in `TODO-1.8.3.md` (Meilenstein 1.8.3); siehe R3-1 und R3-4 in `docs/entscheidungen-1.8.3/runde-3.md`. Die Fragen B1 bis B4 und die Prüfkriterien bleiben hier.
+
 ## Ziel
 
 - Jede vorhandene Schrift wird gegen belegte Quellen (Unicode, Wikipedia, Omniglot, r12a, Library of Congress) geprüft.
@@ -29,7 +31,6 @@ Zuschnitt (bestätigt am 30.11.2026, `docs/entscheidungen-1.8.2/zuschnitt-1-8-2.
 - [x] B2 Reihenfolge der Runden (beantwortet am 29.11.2026, Wahl a): zuerst die Akzente im Altkirchenslavischen, dann die Schriften mit offenen Punkten oder Annahmen, dann die übrigen nach Region. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
 - B3, B5 und B6 sind am 29.11.2026 nach Version 1.9.0 verschoben und stehen nur noch in `TODO-1.9.0.md` (die Wahl c zu B3 steht in `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`).
 - [x] B4 Fehler und Verbesserungen (beantwortet am 30.11.2026, Wahl c): Alles wird nur gemeldet, nichts wird ohne Auftrag geändert, auch keine Fehler. Siehe `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`.
-- [ ] #73 B7: Verhältnis zu Version 2.0.0
 
 ## Ausgangslage: offene Punkte früherer Versionen
 
@@ -45,15 +46,7 @@ Die offenen Punkte der Versionen 1.1.1 bis 1.8.0 stehen in `TODO-1.8.5.md` (Absc
 ## Offene Punkte
 
 - [x] #68 Griechisch (`el`, Neugriechisch): Runde 2
-- [ ] #65 Akzente im Altkirchenslavischen (`cu`)
 - [x] Umsetzung der Akzente, Lesen (erledigt am 29.11.2026): `mk` (`src/00-cyrillic-basis.js`), `src/43-keysof.js`, `src/50-helpers.js`, `src/47-interface.js`, `core.js` und `index.html` gelesen; `^ ~ + { } / < > = °` sind in `cu` frei; die Befunde stehen in `docs/entscheidungen-1.8.2/akzente-cu.md`.
 - Die Schriftart Ponomar (E22, E26) ist am 30.11.2026 nach Version 1.9.0 verschoben (E41; zuvor nach 1.8.3) und steht nur noch in `TODO-1.9.0.md`. Bis dahin gilt für `cu` weiter „Noto Serif“; ob es die Zeichen aus E7 darstellt, ist nicht belegt.
 - [x] Verweis auf diese Datei in `TODO.md`: erledigt (Tabelle „Versionen“, Zeile 1.8.2; Stand der Zeile am 30.11.2026 mit Runde 2 und Runde 3 nachgezogen).
-- [ ] #83 Beim Release von 1.8.2: DONE.md leeren, TODO.md auf CHANGES.md umstellen
 - [x] Makron, Code entwerfen (L16): erledigt am 30.11.2026 über PR #35. Diff für `src/32-cyrillic-kartvelian.js`, `src/41-context.js` und `src/33a-cyrillic-v65.js` im Chat zeigen, dann eigener Branch (der Pull Request braucht eine eigene Bestätigung). Vorher die Dateien neu lesen; die Befunde stammen vom Stand `82950142`, `main` ist weiter.
-- [ ] #70 Makron bei Evenki und Ewenisch (`evn`, `eve`)
-- [ ] #75 Kyprische Silbenschrift (`cprt`): Hinweis zu Silben ohne Zeichen präzisieren
-- [ ] #76 Kyprische Silbenschrift (`cprt`): Wikipedia-Artikel gegenlesen
-- [ ] #77 Imperial Aramaic (`armi`): Zahlzeichen und Abschnittszeichen
-- [ ] #78 Tastenleiste: Taste `'` bei `cprt`, `otk`, `todr`
-- [ ] #79 `tests/vowels.test.js` für `armi` und `cprt` prüfen
