@@ -79,7 +79,9 @@ T12 (2026-12-01): umgesetzt auf dem Branch `doku/todo-neue-schriften`; die Annah
 
 T13 (2026-12-01): umgesetzt auf dem Branch `doku/todo-1-8-1-aufloesen`; `TODO-1.8.1.md` gelöscht, Zeile 1.8.1 in `TODO.md` verweist auf `DONE.md`, `TODO-1.8.2.md` verweist auf die Issues #75 bis #79.
 
+T13, Nachtrag (2026-12-01, Branch `doku/todo-1-8-1-verweise`): Die Verweise auf `TODO-1.8.1.md` in `TODO-1.8.5.md`, `TODO-1.9.0.md` und `docs/entscheidungen-1.8.1/cprt.md` sind durch „die frühere Plan-Datei von Version 1.8.1“ ersetzt (Auftrag des Nutzers im Chat). In diesem Protokoll bleibt der Dateiname als Bezeichnung der damaligen Datei stehen (T6, Zielstruktur, Tabelle von PR #22, T13).
+
 ## Offene Punkte
 
-- Verweise auf `TODO-1.8.1.md` in `TODO-1.8.5.md`, `TODO-1.9.0.md`, `TODO-2.0.0.md` und `docs/entscheidungen-1.8.1/cprt.md` sind mit T13 nicht angepasst. In `TODO-2.0.0.md` (Zeile zu Tag und Release 1.8.1) zeigt der Zusatz „(siehe `TODO-1.8.1.md`)“ ins Leere.
+- Verweise auf `TODO-1.8.1.md`: Die Fundstellen in `TODO-1.8.5.md`, `TODO-1.9.0.md` und `docs/entscheidungen-1.8.1/cprt.md` sind ersetzt (Nachtrag zu T13). In `TODO-2.0.0.md` entfällt der Verweis mit PR #81 (Stand beim Schreiben: offen).
 - Nicht gelesen für T13: `README.md`, `NOTICE.md`, `CHANGES.md`, Code und Tests (Suche des Nutzers vom 2026-11-29 siehe oben, nicht gezielt auf `TODO-1.8.1.md`).
