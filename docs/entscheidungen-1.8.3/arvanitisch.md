@@ -26,4 +26,3 @@ Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“,
 - Ob `ë` als ein Zeichen (U+00EB) und als `e` + U+0308 gleich behandelt wird (Normalisierung, im Test prüfen).
 - Codepunkte der Zeichen b, d in der Quelle (Latein oder Griechisch) vor dem Code prüfen.
 - Eigenes Register `CONVERTERS.arvanitic` für das Schluss-Sigma vor Kombinationszeichen (nach Pontisch-Muster); Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“.
-- Griechische Wikipedia nennt für Arvanitisch keine Tafel, nur „b, d, e, ϳ, ȣ und Diakritika“.
