@@ -43,6 +43,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 - [ ] Markdown und Rich Text? (Idee, Umfang offen; der Markdown-Modus mit Vorschau und „HTML kopieren“ besteht bereits)
 - [ ] Font-Picker? (Idee: Schriftart pro Zielschrift wählbar; siehe `TODO-2.0.0.md`)
 - [ ] Umschriften des Chinesischen ineinander umwandeln: Pinyin, Gwoyeu Romatzyh, Yale und Wade-Giles (in beide Richtungen).
+- [ ] #71 Erweiterung von `cu` zum Kirchenslawischen
 
 ## Vorschläge von Perplexity
 
