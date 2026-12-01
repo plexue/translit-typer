@@ -11,7 +11,8 @@ Stand: 29.11.2026. Status: Entwurf. Angelegt auf Wunsch des Nutzers (29.11.2026)
 - [ ] #65 Akzente im Altkirchenslavischen (`cu`)
 - [ ] #70 Makron bei Evenki und Ewenisch (`evn`, `eve`)
 - [ ] #67 Runde 3: Selkupisch (`sel`)
-- [ ] #72 Runde 3: Chantisch (`kca`)
+- [x] #72 Runde 3: Chantisch (`kca`): erledigt am 01.12.2026 über PR #85, Restpunkte in #86
+- [ ] #86 Chantisch (`kca`): Restpunkte nach PR #85
 - [ ] #73 B7: Verhältnis zu Version 2.0.0
 - [ ] #75 Kyprische Silbenschrift (`cprt`): Hinweis zu Silben ohne Zeichen präzisieren
 - [ ] #76 Kyprische Silbenschrift (`cprt`): Wikipedia-Artikel gegenlesen
