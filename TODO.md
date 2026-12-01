@@ -44,6 +44,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 - [ ] Font-Picker? (Idee: Schriftart pro Zielschrift wählbar; siehe `TODO-2.0.0.md`)
 - [ ] Umschriften des Chinesischen ineinander umwandeln: Pinyin, Gwoyeu Romatzyh, Yale und Wade-Giles (in beide Richtungen).
 - [ ] #71 Erweiterung von `cu` zum Kirchenslawischen
+- [ ] #90 Schemata auftrennen: Mingrelisch und Swanisch (xmf, sva) aus 32-cyrillic-kartvelian.js
 
 ## Vorschläge von Perplexity
 
