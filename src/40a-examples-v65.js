@@ -7,7 +7,7 @@ Object.assign(EXAMPLES, {
   "udi": ["udin muz — Azerbajdjan.","Nidj, Oguz, Gabala.","ae oe ue a\" gh h q xq dj dj| zh| k| p| t| ts| ch| sh| c` ch` kg"],
   "ttt": ["Zhuhuri — Derbent.","Derbent, Kuba, Dagestan.","gh h g| xj ue ch zh sh"],
   "yrk": ["nenehcya` vada","Salekhard, Yamal, Nadym.","ng ñ ` `` eh ya yu yo ye y"],
-  "kca": ["Khanty — Khanty-Mansijsk.","Salekhard, Surgut, Kazym.","ng ñ oe ö lh"],
+  "kca": ["Khanty — Khanty-Mansijsk.","Salekhard, Surgut, Kazym.","ng ñ oe ö ue ü ê tj ă ə lj nj lh"],
   "mns": ["Man'si — Khanty-Mansijsk.","Sos'va, Tavda, Ob'.","ng a_ e_ i_ o_ u_ y_ eh_ yu_ ya_ yo_ ā ē ī ō ū"],
   "sel": ["Sel'kup — Tomsk, Yamal.","Tazovskij, Tomsk, Krasnosel'kup.","ng ñ oe ö"],
   "eve": ["Even — Magadan, Yakutiya.","Okhot\\sk, Kamchatka, Amur.","ng ñ oe ö ō e"],
