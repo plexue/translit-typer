@@ -38,7 +38,7 @@ Diese Punkte stammen aus den früheren Abschnitten „Offen aus Version …“ i
 - [ ] Tag `v1.6.0`: offen, ob er gesetzt wird. GitHub-Releases sind bis 2.0.0 ausgesetzt (Tag und Release v1.5.2 bestehen).
 - [ ] GitHub-Release v1.3.0: Der Titel enthält einen Tippfehler („Vokalezeichen-Schalter“); in „Vokalzeichen-Schalter“ ändern.
 - [ ] GitHub-Release v1.2.0: Titel und Beschreibung sind noch leer; nachtragen (Text aus `CHANGES.md`).
-- [ ] Tag und Release für 1.8.1: soweit bekannt nicht gesetzt (Stand 29.11.2026); entscheiden, ob sie gesetzt werden. Für 1.8.0 gilt die Entscheidung des Nutzers: kein Tag, kein GitHub-Release (siehe `TODO-1.8.1.md`).
+- [ ] Tag und Release für 1.8.1: soweit bekannt nicht gesetzt (Stand 29.11.2026); entscheiden, ob sie gesetzt werden. Für 1.8.0 gilt die Entscheidung des Nutzers: kein Tag, kein GitHub-Release.
 
 ## Offene Punkte
 
