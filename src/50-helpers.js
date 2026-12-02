@@ -1,4 +1,4 @@
-/* ---------- Hilfsfunktion für den Live-Hinweis (auch im Web Worker genutzt) ---------- */
+/* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
   const list = [];
