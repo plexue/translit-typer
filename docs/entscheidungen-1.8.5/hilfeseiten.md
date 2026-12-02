@@ -30,7 +30,18 @@ Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.8.5. Pilot mit Hausa-Ajami, Mende
 - Status: bestätigt
 - Entscheidung: Für die Tabelle gilt der Quellcode (was die App tatsächlich tut). Für den Hintergrund stehen Wikipedia und Omniglot nebeneinander, bei Abweichungen mit Hinweis auf der Seite.
 
+## 6. Ordnerstruktur nach Sprache und Region
+
+- Status: bestätigt (Variante B)
+- Entscheidung: Oberster Ordner ist die Sprache, darunter folgt die Region, darunter die Seite der Schrift. Beispiel: `docs/help/de/suedasien/lepcha.md` und `docs/help/en/suedasien/lepcha.md`.
+- Annahme (nicht bestätigt): Die Ordnernamen der Regionen werden ohne Umlaute geschrieben (z. B. `suedasien`). Die Regionen richten sich nach `REGIONS` im Quellcode.
+
+## 7. Hinweise der App
+
+- Status: bestätigt
+- Entscheidung: Das Skript liest zusätzlich zur Tabelle die Hinweise (Notes) der App aus.
+
 ## Offen
 
-- Wie die Sprachen technisch getrennt werden (eine Datei je Sprache oder Unterordner), ist nicht entschieden.
-- Ob das Skript Hinweise (Notes) ebenfalls ausliest oder nur die Tabellen, ist nicht entschieden.
+- Genaue Schreibweise der Regionsordner (siehe Annahme in 6).
+- Wie das Skript mit Schriften umgeht, deren Hinweise nur in einer Sprache vorliegen.
