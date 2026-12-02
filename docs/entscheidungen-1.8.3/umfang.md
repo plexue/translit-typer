@@ -19,8 +19,10 @@ Offen:
 - #79 `tests/vowels.test.js` für `armi` und `cprt` prüfen
 - #83 Beim Release von 1.8.2: DONE.md leeren, TODO.md auf CHANGES.md umstellen
 - #86 Chantisch (`kca`): Restpunkte nach PR #85
+- #106 Griechisch: alte `el`-Einträge aufräumen
 - #111 Pontisch (pnt) in die Gruppe Griechisch aufnehmen
 - #113 Arvanitisch (aat): Umsetzung im Code
+- #124 Chantisch (`kca`): Tje-Buchstabe erscheint als Kästchen
 
 Geschlossen:
 
@@ -34,6 +36,8 @@ Die Reihenfolge ist offen (nicht entschieden).
 - #113: Meilenstein 1.8.3 durch den Nutzer am 2026-12-02 (Bestätigung im Chat, danach von GitHub zurückgelesen).
 - #111: Meilenstein 1.8.3 laut GitHub; Zeitpunkt und Anlass der Zuordnung nicht belegt.
 - Die übrigen Issues: Meilenstein 1.8.3 laut GitHub und laut `TODO-1.8.3.md`; Zeitpunkt der Zuordnung nicht belegt.
+- #124: Meilenstein 1.8.3 durch den Nutzer am 2026-12-02 (Bestätigung im Chat, danach von GitHub zurückgelesen).
+- #106: Meilenstein 1.8.3 durch den Nutzer am 2026-12-02 (Bestätigung im Chat, danach von GitHub zurückgelesen). Der Text von #106 nennt die „Korrekturrunde nach Version 2.0.0“; die Zuordnung dazu ist dort als Annahme gekennzeichnet.
 
 ## Entscheidungsdateien
 
@@ -46,3 +50,4 @@ Die Reihenfolge ist offen (nicht entschieden).
 - Umfang von 1.8.3 festlegen (`TODO-1.8.3.md`: „Umfang von Version 1.8.3 festlegen“).
 - Reihenfolge festlegen.
 - Ob `TODO-1.8.3.md` und die Beschreibung des Meilensteins „Umfang offen“ nach der Festlegung angepasst werden.
+- #105 (Evenki und Ewenisch: Alphabete gegen Omniglot abgleichen) bleibt auf Wunsch des Nutzers am 2026-12-02 ohne Meilenstein.
