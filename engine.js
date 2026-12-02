@@ -551,9 +551,14 @@ SCHEMES.tfng = { group:"", label:"Tifinagh (Neo-Tifinagh)", noCase:true, upperMi
 const NKO_MAP = { a:"ߊ", e:"ߋ", "ɛ":"ߍ", i:"ߌ", o:"ߏ", "ɔ":"ߐ", u:"ߎ",
   b:"ߓ", p:"ߔ", t:"ߕ", j:"ߖ", ch:"ߗ", c:"ߗ", d:"ߘ", r:"ߙ", rr:"ߚ", s:"ߛ", gb:"ߜ", g:"ߜ",
   f:"ߝ", v:"ߝ", k:"ߞ", l:"ߟ", m:"ߡ", ny:"ߢ", "ɲ":"ߢ", h:"ߤ", w:"ߥ", y:"ߦ", "ŋ":"ߒ", z:"ߖ" };
-const NKO_TONE = { "\u0301":"߫", "\u0300":"߬", "\u030C":"߭", "\u0302":"߮", "\u0304":"߯" };
+const NKO_TONE = { "\u0301":"߫", "\u0300":"߬", "\u030C":"߭", "\u0302":"߮", "\u0304":"߯",
+  "\u030F":"߰", "\u0303":"߱", "\u0308":"߳" };
 const NKO_PUNCT = { ",":"߸", "!":"߹", "?":"؟", ";":"؛" };
+const NKO_PLUS = { dg:"ߑ", nw:"ߠ", nyw:"ߧ", jj:"ߨ", jc:"ߩ", jr:"ߪ", h:"ߴ", l:"ߵ",
+  dennen:"߶", gbak:"߷", laja:"ߺ", danta:"߽", dorome:"߾", taman:"߿",
+  ",":"،", "(":"\uFD3F", ")":"\uFD3E", "[":"⸜", "]":"⸝" };
 const NKO_KEYS = Object.keys(NKO_MAP).sort((a, b) => b.length - a.length);
+const NKO_PLUS_KEYS = Object.keys(NKO_PLUS).sort((a, b) => b.length - a.length);
 SCHEMES.nko = { group:"", label:"N'Ko (Manding)", type:"nko", rtl:true,
   map: Object.assign({}, NKO_MAP, { n:"ߣ", "n'":"ߒ" }) };
 function convertNko(text) {
@@ -565,6 +570,22 @@ function convertNko(text) {
     if (NKO_TONE[c]) { out += NKO_TONE[c]; i++; continue; }
     if (/[0-9]/.test(c)) { out += String.fromCharCode(0x7C0 + Number(c)); i++; continue; }
     if (NKO_PUNCT[c]) { out += NKO_PUNCT[c]; i++; continue; }
+    if (c === "+") {
+      const p = NKO_PLUS_KEYS.find(k => t.startsWith(k, i + 1));
+      if (p) { out += NKO_PLUS[p]; i += 1 + p.length; continue; }
+      out += c; i++; continue;
+    }
+    if (c === "~") {
+      let j = i - 1;
+      while (j >= 0 && /[\u0300-\u036F]/.test(t[j])) j--;
+      const b = j >= 0 ? t[j] : "";
+      if (/[0-9]/.test(b)) {
+        const single = b === "1" && !(j > 0 && /[0-9]/.test(t[j - 1]));
+        out += single ? "߭" : "߲"; i++; continue;
+      }
+      if (/[aeiouɛɔ]/.test(b)) { out += "߲"; i++; continue; }
+      out += c; i++; continue;
+    }
     if (c === "n") {
       const n1 = t[i + 1];
       if (n1 === "'" || n1 === "’") { out += "ߒ"; i += 2; continue; }
@@ -3368,6 +3389,22 @@ SCHEMES.cprt = { group: "Historisches Europa", label: "Kyprische Silbenschrift",
 REGIONS.find((r) => r.name === "Historisches Europa").ids.push("cprt");
 SCRIPTGROUPS.find((g) => g.name === "Antike und frühe Alphabete").ids.push("cprt");
 SCRIPT_OF.cprt = "Antike und frühe Alphabete";
+/* ---------- Arvanitisch (aat): griechische Schrift, Eingabe nach der albanischen Rechtschreibung (Entscheidungen A1 bis A35 in docs/entscheidungen-1.8.3/arvanitisch.md) ---------- */
+/* Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes (A32). b und d sind lateinische Buchstaben (U+0062, U+0042, U+0064, U+0044), nicht griechisch. */
+const AAT_MAP = {
+  a: '\u03b1', b: 'b', c: '\u03c4\u03c3', '\u00e7': '\u03c4\u03c3\u0308', d: 'd', dh: '\u03b4',
+  e: '\u03b5', '\u00eb': '\u03b5\u0330', "e'": '\u03b5\u0330', f: '\u03c6',
+  g: '\u03b3', gj: '\u03b3\u0307', h: '\u03c7', hj: '\u03c7\u0307', i: '\u03b9', j: '\u03f3',
+  k: '\u03ba', l: '\u03bb', ll: '\u03bb\u03bb', lj: '\u03bb\u0307', m: '\u03bc', n: '\u03bd', nj: '\u03bd\u0307',
+  o: '\u03bf', p: '\u03c0', q: '\u03ba\u0307', r: '\u03c1', rr: '\u03c1\u0307',
+  s: '\u03c3', sh: '\u03c3\u0308', t: '\u03c4', th: '\u03b8', u: '\u0223', v: '\u03b2',
+  x: 'd\u03c3', xh: 'd\u03c3\u0308', y: '\u03c5', z: '\u03b6', zh: '\u03b6\u0307'
+};
+SCHEMES.aat = { group: '', label: 'Arvanitisch', type: 'arvanitic', map: AAT_MAP };
+REGIONS.find((r) => r.name === 'Balkan und S\u00fcdeuropa').ids.push('aat');
+SCHEMES.aat.group = 'Balkan und S\u00fcdeuropa';
+SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('aat');
+SCRIPT_OF.aat = 'Griechisch';
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -4238,6 +4275,13 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   el: `Akzent mit ' (a' → ά) · η = ē, e: oder ee (mit ' → ή; ēu → ηυ), h allein bleibt Latein · u und ou → ου (u' → ού), au und eu → αυ und ευ (au' → αύ), υ sonst nur mit y (y' → ύ, y: → ϋ, y:' → ΰ) · i: → ϊ, i:' → ΐ · b am Wortanfang → μπ, sonst β (wie v) · x/ks → ξ · th ph ch ps → θ φ χ ψ, \\ trennt (p\\sa → πσα, a\\u → αου) · σ am Wortende → ς · ? → ; · ; → · · "…" → «…» · Nicht von Muttersprachlern geprüft.`
 });
+/* ---------- Beispiele und Hinweise fuer Arvanitisch (aat) ---------- */
+Object.assign(EXAMPLES, {
+  aat: ["a b c \u00e7 d dh e \u00eb f g gj h hj i j k l ll lj m n nj o p q r rr s sh t th u v x xh y z zh", "Shqip\u00ebria, gjuha, \u00e7aj, xhaxha, shum\u00eb", "Arb\u00ebri, gjak, thesar"]
+});
+Object.assign(NOTES, {
+  aat: `Arvanitisch in griechischer Schrift, Eingabe nach der albanischen Rechtschreibung. Kurztasten: c \u03c4\u03c3, \u00e7 \u03c4\u03c3\u0308, dh \u03b4, \u00eb und e' \u03b5\u0330, gj \u03b3\u0307, h \u03c7, hj \u03c7\u0307, j \u03f3, lj \u03bb\u0307, nj \u03bd\u0307, q \u03ba\u0307, rr \u03c1\u0307, sh \u03c3\u0308, th \u03b8, u \u0223, x d\u03c3, xh d\u03c3\u0308, zh \u03b6\u0307 \u00b7 b, d und u ergeben lateinische Buchstaben (b, d, \u0223), nicht griechische \u00b7 Schluss-Sigma: \u03c3 am Wortende wird \u03c2, ein einzelnes \u03c3 bleibt \u03c3 \u00b7 Die Quelle ist nur Wikipedia (Albanian alphabet, Lingua Arbanitica, \u0391\u03c1\u03b2\u03b1\u03bd\u03af\u03c4\u03b9\u03ba\u03b1) \u00b7 Nicht von Muttersprachlern gepr\u00fcft`
+});
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -4343,7 +4387,7 @@ Object.assign(EXAMPLES, {
 });
 Object.assign(NOTES, {
   armi: "Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \\ trennt (s\\h). Nicht von Muttersprachlern geprüft.",
-  cprt: "Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \\ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Silben ohne Zeichen bleiben lateinisch. Nicht von Muttersprachlern geprüft."
+  cprt: "Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \\ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Bei Silben ohne Zeichen (ze) bleibt der Konsonant lateinisch, der Vokal wird zum Zeichen (z𐠁). Nicht von Muttersprachlern geprüft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
@@ -4659,6 +4703,10 @@ CONVERTERS.todhri = (t, id, sc) => convertTodhri(t);
 CONVERTERS.otk = (t, id, sc) => convertOldTurkic(t);
 /* ---------- Konverter der Version 1.8.1 anmelden ---------- */
 CONVERTERS.cprt = (t, id, sc) => convertCypriot(t);
+/* ---------- Arvanitisch: Konverter anmelden (A25, A31, A33 bis A35) ---------- */
+/* Eingabe nach NFC (A31), Ausgabe nicht. Kleines sigma (U+03C3) wird zu U+03C2, wenn im selben Wort davor ein Buchstabe steht (A34) und danach, nach den Kombinationszeichen U+0307, U+0308, U+0330, kein Buchstabe und kein weiteres Kombinationszeichen folgt (A33, A35). Das grosse Sigma bleibt. */
+CONVERTERS.arvanitic = (t, id, sc, opts) => convertGeneric(String(t).normalize('NFC'), id, sc, opts)
+  .replace(/(?<=[\p{L}\p{M}])\u03c3(?=[\u0307\u0308\u0330]*(?:[^\p{L}\p{M}]|$))/gu, '\u03c2');
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
