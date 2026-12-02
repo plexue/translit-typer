@@ -11,7 +11,6 @@ const NOTES = {
   tg: `gh → ғ · q → қ · h → ҳ · j → ҷ · i:/ī → ӣ · u:/ū → ӯ`,
   mn: `e → э · ye/je → е · ö/oe → ө · ü/ue → ү`,
   tt: `ä/ae → ә · ö/oe → ө · ü/ue → ү · ng/ñ → ң · dj → җ · h → һ`,
-  el: `Akzent mit ' (a' → ά) · i: → ϊ · σ am Wortende wird ς · ? → ; (Fragezeichen) · ; → · (Ano Teleia) · "…" → «…»`,
   ka: `Ejektive: t' k' p' ts' ch' oder T K P Ts Ch · q → ყ`,
   hy: `u → ու · e' → ը · eh → է · oh → օ · ew → և · . → ։ · ? und ! → ՞ ՜ auf dem letzten Vokal des Worts (oder direkt hinter den Vokal tippen: inchpe?s) · "…" → «…»`,
   hi: `${INDIC_NOTE} · .n = ं · .N = ँ · H = ः · | = । · Satzpunkt . → ।`,
