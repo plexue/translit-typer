@@ -16,6 +16,7 @@ Gruppe 1: Akzente und Hauchzeichen
 | Psili | U+0486 | steht über dem Anfangsvokal |
 | Dasia | U+0485 | in einer Quelle als selten bezeichnet |
 | Kendema | U+030F | nur für den Buchstaben `ѷ`; nur in einer Tastaturbeschreibung gefunden, nicht in UTN #41 |
+| Kendema über `і` | U+0308 | UTN #41 Tabelle 13 (nur über eine Scribd-Kopie gelesen, nicht das Original); ergibt `ї`; nur über Namen, siehe E51 in `akzente-cu.md` |
 | Iso | U+0486 plus U+0301 | Reihenfolge: Psili, dann Akzent |
 | Apostrof | U+0486 plus U+0300 | wie Iso |
 | Großer Apostrof | U+0486 plus U+0311 | wie Iso |
