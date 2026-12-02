@@ -110,7 +110,7 @@ function buildKeys() {
   const s = SCHEMES[lang.value];
   const chars = Object.keys(s.map)
     .filter(k => k.length === 1 && k.charCodeAt(0) > 127 && /[\p{Script=Latin}]/u.test(k));
-  const base = s.type === "abugida" ? ["^"] : (s.type === "telex" || s.type === "rota" || ["syllabic", "hangul", "kana", "nko", "adlam", "vai", "bassa", "garay", "medef", "egypt", "phil", "nusa", "myanmar", "khmer", "ntl", "tham", "cmap", "thaana", "tibetan", "sinhala", "mongolian", "yi", "linb", "bopomofo"].includes(s.type)) ? [] : ["'"];
+  const base = s.type === "abugida" ? ["^"] : (s.type === "telex" || s.type === "rota" || ["syllabic", "hangul", "kana", "nko", "adlam", "vai", "bassa", "garay", "medef", "egypt", "phil", "nusa", "myanmar", "khmer", "ntl", "tham", "cmap", "thaana", "tibetan", "sinhala", "mongolian", "yi", "linb", "bopomofo", "cprt", "otk", "todhri"].includes(s.type)) ? [] : ["'"];
   const list = [...new Set([...chars, ...base, "\\"])];
   const box = $("keys");
   box.innerHTML = "";
