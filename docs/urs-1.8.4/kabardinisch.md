@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 13 sind besprochen; damit sind die Eingaben aller Konsonanten, der Vokale А, Э, Е, Ё, И, О, У und des Buchstabens Я festgelegt (ab Gruppe 10 mit sieben Buchstaben je Gruppe; Status je Zeile in der Tabelle). Ы, Ю, ъ und die einzelne Palochka sind noch nicht besprochen.
+Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 14 sind besprochen; damit sind die Eingaben aller Konsonanten und aller Vokalbuchstaben (А, Э, Е, Ё, И, О, У, Ы, Ю, Я) festgelegt (ab Gruppe 10 mit sieben Buchstaben je Gruppe, Gruppe 14 mit zwei; Status je Zeile in der Tabelle). Ъ und die einzelne Palochka sind noch nicht besprochen.
 
 ## Entscheidungen
 
@@ -18,7 +18,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K2 | Welche Schrift? | Kyrillisch, 59 Buchstaben nach der Tabelle unten | Annahme |
 | K3 | Welche Quellen? | Fandom (vom Nutzer genannt), Wikipedia, Omniglot; für Vokale zusätzlich wikipedia.ru | bestätigt (Auftrag 2026-12-02), wikipedia.ru nicht gelesen |
 | K4 | Wird Чӏ aufgenommen? | Ja, als dialektale Variante; Eingabe `ch'` | bestätigt (Nutzer 2026-12-02) |
-| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen (Gruppen 1 bis 9), ab Gruppe 10 in Gruppen zu sieben (Gruppe 13: Vokale А, Э, Е, Ё, И, О, У); Ы, Ю, ъ und die einzelne Palochka folgen | in Arbeit |
+| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen (Gruppen 1 bis 9), ab Gruppe 10 in Gruppen zu sieben (Gruppe 13: Vokale А, Э, Е, Ё, И, О, У; Gruppe 14: Ы, Ю); ъ und die einzelne Palochka folgen | in Arbeit |
 | K6 | Gibt es weitere Schriften (Latein nach ADDER, Perso-Arabisch)? | Nicht Teil dieses Entwurfs | offen |
 | K7 | Dialektale Lautwerte von Кӏ und Дж | Betreffen die Aussprache, nicht die Schreibung; die Tabelle nennt beide | Annahme |
 | K8 | Zeichen im Code | Nicht-ASCII als `\uXXXX` (Palochka Ӏ U+04C0, ӏ U+04CF) nach der Zeichenregel | Annahme |
@@ -88,9 +88,9 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 51 | Щ щ | [ɕ] | ``sh` `` und `shj` | bestätigt | `shj` ist Kürzel; ш+ь als ``sh\` `` |
 | 52 | Щӏ щӏ | [ɕʼ] | `shj'` und `sh'` | bestätigt | |
 | 53 | Ъ ъ | [ˠ] | — | offen (K11) | Modifikator |
-| 54 | Ы ы | [ə] | — | — | |
+| 54 | Ы ы | [ə] | `y`, `ı` und `ə` | bestätigt | `y` aus der Basis; `ı` (ADDER) und `ə` (wissenschaftlich) als Zusatz; im Code `\u0131` und `\u0259`; ы+Vokal als `y\a`, `y\aa`, `y\u` |
 | 55 | Ь ь | [ʲ] | `` ` `` | bestätigt (K13) | Modifikator |
-| 56 | Ю ю | [ju] | — | — | |
+| 56 | Ю ю | [ju] | `yu` und `ju` | bestätigt | Basis; й+у als `j\u` oder `jw` |
 | 57 | Я я | [jaː] | `yaa` und `jaa` | bestätigt | ы+А als `y\aa`, й+А als `j\aa` |
 | 58 | Ӏ ӏ | [ʔ] | `'` | offen (K12) | Palochka |
 | 59 | Ӏу ӏу | [ʔʷ] | `'u` | offen (K12) | |
