@@ -1,8 +1,8 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V8 (2026-12-02). Offen bleibt die Label-Liste (V5).
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V9 (2026-12-02). Offen sind nur die unten genannten Einzelpunkte.
 
-Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
+Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V9), der in der Besprechung einzeln bestätigt wird.
 
 ## Struktur
 
@@ -50,12 +50,13 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Genau den zugestimmten Inhalt pushen; bei Abweichung vorher zeigen.
 - Merge, Tags, Releases und lokale Git-Befehle macht der Nutzer.
 
-## V5: Vorlagen statt Textregeln (bestätigt 2026-12-02)
+## V5: Vorlagen und Labels (bestätigt 2026-12-02)
 
 - PR-Vorlage `.github/pull_request_template.md` (gelesen, Blob-SHA `14714e0e`): Die zwei Zeilen der Prüfliste zu `TODO-x.x.x.md` und zur Tabellenzeile in `TODO.md` entfallen. Neuer Abschnitt "Issues" mit "Closes #n" (nur wenn das Issue ganz erledigt ist). Die Zeilen zu Entscheidungen in `docs/`, zu `CHANGES.md` (nur angehängt, deletions = 0) und zu den Verweisen bleiben.
-- Issue-Formular `.github/ISSUE_TEMPLATE/` (Datei existiert nicht): ein Formular "Detailfassung" mit den Labels `perplexity` und, bei neuen Funktionen, `enhancement`; Felder: offene Fragen, Quellen, Entscheidungen in `docs/`. Das Label `bug` ist offen (P7 in `projektanweisung-neu.md`).
+- Issue-Formular `.github/ISSUE_TEMPLATE/` (Datei existiert nicht): ein Formular "Detailfassung" mit den Labels `perplexity` und, bei neuen Funktionen, `enhancement`; Felder: offene Fragen, Quellen, Entscheidungen in `docs/`.
+- Label-Liste (Nutzer, 2026-12-02): `enhancement` (neue Funktion oder neue Schrift), `bug` (Fehler; bleibt, steht auf den Issues #117 und #124), `documentation` (Doku, Hinweise, Hilfetexte), `perplexity` (von Perplexity angelegt), `bestandssystem` (Überarbeitung einer vorhandenen Schrift), `darstellung` (Glyphen, Schriftart, Anzeige), `technik` (Aufräumen, Struktur, Tests). Die drei neuen Labels hat der Nutzer am 2026-12-02 angelegt; von GitHub gelesen: 14 Labels, darunter die drei mit den Farben `5319e7`, `fbca04` und `0e8a16`. Die Standard-Labels `accessibility`, `duplicate`, `good first issue`, `help wanted`, `invalid`, `question` und `wontfix` bleiben unberührt (Annahme).
 - Die Release-Checkliste bleibt in `README.md`, Abschnitt "Versionen und Releases", und wird nicht als Issue-Vorlage dupliziert. Dort kommt ein Schritt dazu: Entwurf der Release Notes prüfen (V2).
-- `.github/release.yml` (Datei existiert nicht) gruppiert die Release Notes nach Labels. Die Label-Liste erstellen Nutzer und Perplexity im Anschluss (Nutzer, 2026-12-02).
+- `.github/release.yml` (Datei existiert nicht) gruppiert die Release Notes nach den Labels der Pull Requests, nicht der Issues. Vorschlag (Entwurf), Reihenfolge der Kategorien: Neue Funktionen (`enhancement`), Fehlerbehebungen (`bug`), Bestandssysteme (`bestandssystem`), Darstellung (`darstellung`), Dokumentation (`documentation`), Technik (`technik`), dazu eine Sammelkategorie für alles andere. Ob der Connector Labels an Pull Requests setzen kann, ist nicht geprüft; ein Werkzeug zum Anlegen von Labels hat er nicht.
 - PR-Titel: "Version x.y.z: Kurzbeschreibung" oder "Doku: Kurzbeschreibung".
 - Die Dateien sind noch nicht angelegt. Jede Änderung braucht Branch und PR (V3, V4).
 
@@ -77,6 +78,12 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Ein GitHub Project wird nicht verwendet. Es existiert nicht (Nutzer, 2026-12-02); Issues mit Meilenstein und Label genügen.
 - `TODO.md` bleibt die Ideensammlung des Nutzers ohne Verpflichtung. Ein Eintrag wird erst zum Issue, wenn der Nutzer ihn annimmt. Angenommene Punkte ohne Issue bekommen eines (Einzelbestätigung, V7).
 - Vorschläge von Perplexity dürfen im Chat stehen. Wird ein Vorschlag angenommen, wird er ein Issue.
+
+## V9: Lokale Befehle für Windows und macOS (bestätigt 2026-12-02)
+
+- Befehle für den Nutzer stehen als Codeblock, getrennt für Windows (PowerShell, `C:\GitHub\translit-typer`) und macOS (Terminal, zsh). Andere Systeme werden nicht bedient (Nutzer: "Nur windows und mac").
+- Der Pfad zum Repository auf dem Mac ist nicht bekannt; Befehle für macOS tragen einen Platzhalter.
+- Das ersetzt die Zeile "Windows, PowerShell, C:\GitHub\translit-typer" unter "Lokales" in `projektanweisung-neu.md`.
 
 ## V2: CHANGES.md und Release Notes (bestätigt 2026-12-02, Option B)
 
@@ -108,17 +115,18 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 ## Lokales
 
-- Befehle für den Nutzer (Windows, PowerShell, C:\GitHub\translit-typer) als Codeblock.
+- Befehle für den Nutzer als Codeblock, für Windows (PowerShell, C:\GitHub\translit-typer) und macOS (Terminal, zsh), siehe V9.
 
 ## Offene Punkte
 
 - V1: Inhalt der Plan-Dateien der Versionen größer als 1.8.3 ist nicht gelesen. Laut `TODO.md` stehen die Pläne in `TODO-x.x.x.md`, nur 2.5.0 hat `umfang.md`; die `TODO-x.x.x.md` werden nach `projektanweisung-neu.md` aufgelöst. Wie sie in Meilenstein und Issues überführt werden, ist offen.
 - V3: Die Hook-Datei `.githooks/pre-push` ist noch nicht angelegt (Branch und PR). Der Hook ist nicht getestet; ob der Dateimodus "ausführbar" über die API gesetzt wird, ist nicht geprüft. Ob das Repository privat ist, stammt aus der Angabe des Nutzers, nicht aus einer Abfrage.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
-- V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; die Label-Liste ist im Chat vorgeschlagen und noch nicht entschieden; Label `bug`.
+- V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt. Die Kategorien von `release.yml` sind ein Vorschlag, nicht entschieden. Das beschreibende Feld von `perplexity` ist leer (Änderung braucht Einzelbestätigung). Die Zuordnung der Labels zu den bestehenden Issues ist nicht entschieden.
 - V6: Ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo). Der Bestand wird später gezählt und korrigiert.
 - V7: Ob der PR zur Plan-Bestätigung gehört; Connector-Einstellungen für Freigaben (nicht gelesen, vom Nutzer zu prüfen).
 - V8: Welche Einträge in `TODO.md` als angenommen gelten, wird beim Überführen Eintrag für Eintrag geklärt. `TODO.md` (gelesen, Blob-SHA `900ced12`) enthält Versionstabelle, Zurückgestelltes, Ideen und Vorschläge von Perplexity.
+- V9: Pfad zum Repository auf dem Mac.
 
 ## Anhang: Testcode für V6 (Entwurf, nicht angelegt)
 
