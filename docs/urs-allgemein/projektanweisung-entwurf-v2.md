@@ -1,13 +1,13 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V6 (2026-12-02); V7 ist als Entwurf aufgenommen; alle anderen Punkte sind Entwurf.
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V7 (2026-12-02). Offen bleiben der Branch-Schutz (V3), die Label-Liste (V5) und V8 (noch nicht besprochen).
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
 ## Struktur
 
 - `TODO.md`: gehört nur dem Nutzer, Ideensammlung. Perplexity liest, schreibt nie hinein.
-- Angenommener offener Punkt: genau ein Ort mit Inhalt, ein Issue (optional in einem GitHub Project). Nie nur im Chat. (V8)
+- Angenommener offener Punkt: genau ein Ort mit Inhalt, ein Issue (optional in einem GitHub Project). Nie nur im Chat. (V8, nicht besprochen)
 - Issue: Detailfassung eines Punkts mit offenen Fragen, Quellen oder Diskussionsbedarf. Label `enhancement` für neue Funktionen.
 - Version "x.y.z": erst anlegen, wenn sie mindestens zwei konkrete Issues hat. Dann nur der Meilenstein "x.y.z" mit einem Satz Ziel in der Beschreibung. Der Meilenstein ist der einzige Ort für den Umfang; `umfang.md` entfällt. (V1, bestätigt 2026-12-02)
 - Entscheidungen zur Version: `docs/urs-<version>/entscheidungen.md`.
@@ -17,6 +17,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Der Meilenstein ist der einzige Ort für Umfang, Zuordnung und Fälligkeitsdatum. Neue Versionen bekommen kein `umfang.md`.
 - Die Meilenstein-Beschreibung darf einen Satz Ziel enthalten. Das ersetzt die Regel "nur Name, ohne Beschreibung".
 - Bestehende Versionen (Weg B): `umfang.md` offener Versionen wird migriert, `umfang.md` abgeschlossener Versionen bleibt als Historie. Was nicht aus GitHub ableitbar ist (zum Beispiel eine beschlossene Reihenfolge), kommt nach `docs/urs-<version>/entscheidungen.md`.
+- Offen sind alle Versionen größer als 1.8.3 (Nutzer, 2026-12-02). Ordner unter `docs/` (gelesen): `urs-1.8.4`, `urs-1.8.5`, `urs-1.8.6`, `urs-1.9.0`, `urs-1.9.9`, `urs-2.0.0`, `urs-2.3.0`, `urs-2.5.0`. Die Versionen bis 1.8.3 gelten als abgeschlossen; ihre Dateien bleiben.
 - Release: Die Anpassung von `umfang.md` beider Versionen im selben PR entfällt. Die Prüfung vor dem Build lautet: Meilenstein und Issues der Version stimmen überein.
 
 ## Entscheidungen
@@ -31,7 +32,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 - Alles läuft über Branch und Pull Request, auch kleine Nachträge in einer Datei. Die bisherige Ausnahme "auf main nur reine Nachträge in einer Datei, nur mit Zustimmung" entfällt. Kein Push auf `main`.
 - Pushes von Entscheidungsdateien auf Branches ohne Rückfrage (`urs-pushes.md`) bleiben unberührt.
-- Branch-Schutz für `main` (Pull Request vor dem Merge, kein direkter Push): Der Nutzer richtet ihn in den Repository-Einstellungen ein. Ob er aktiviert wird, ist offen und nicht Teil der Bestätigung. Perplexity kann ihn weder lesen noch einrichten. Aus der Branch-Liste ist der Schutzstatus von `main` nicht belegt.
+- Branch-Schutz für `main`: Auf dem Konto des Nutzers nicht möglich (Nutzer, 2026-12-02). Laut GitHub-Dokumentation sind Branch-Schutz und Rulesets in privaten Repositories erst mit GitHub Pro, Team oder Enterprise verfügbar ([Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)). Eine Ersatzlösung wird gesucht (siehe Offene Punkte). Bis dahin gilt die Textregel: Perplexity schreibt nie auf `main` und führt keinen Merge aus.
 
 ## V4: Branches und Pushes (bestätigt 2026-12-02)
 
@@ -48,7 +49,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - PR-Vorlage `.github/pull_request_template.md` (gelesen, Blob-SHA `14714e0e`): Die zwei Zeilen der Prüfliste zu `TODO-x.x.x.md` und zur Tabellenzeile in `TODO.md` entfallen. Neuer Abschnitt "Issues" mit "Closes #n" (nur wenn das Issue ganz erledigt ist). Die Zeilen zu Entscheidungen in `docs/`, zu `CHANGES.md` (nur angehängt, deletions = 0) und zu den Verweisen bleiben.
 - Issue-Formular `.github/ISSUE_TEMPLATE/` (Datei existiert nicht): ein Formular "Detailfassung" mit den Labels `perplexity` und, bei neuen Funktionen, `enhancement`; Felder: offene Fragen, Quellen, Entscheidungen in `docs/`. Das Label `bug` ist offen (P7 in `projektanweisung-neu.md`).
 - Die Release-Checkliste bleibt in `README.md`, Abschnitt "Versionen und Releases", und wird nicht als Issue-Vorlage dupliziert. Dort kommt ein Schritt dazu: Entwurf der Release Notes prüfen (V2).
-- `.github/release.yml` (Datei existiert nicht) gruppiert die Release Notes nach Labels. Welche Labels es im Repo gibt, ist nicht gelesen.
+- `.github/release.yml` (Datei existiert nicht) gruppiert die Release Notes nach Labels. Die Label-Liste erstellen Nutzer und Perplexity im Anschluss (Nutzer, 2026-12-02).
 - PR-Titel: "Version x.y.z: Kurzbeschreibung" oder "Doku: Kurzbeschreibung".
 - Die Dateien sind noch nicht angelegt. Jede Änderung braucht Branch und PR (V3, V4).
 
@@ -56,7 +57,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 - Standard-Schlüsselwörter ("Closes #n") im PR, wenn das Issue ganz erledigt ist. Der Merge durch den Nutzer schließt es. Eine eigene Bestätigung entfällt dafür.
 
-## V7: Bestätigungen bündeln (Entwurf, 2026-12-02)
+## V7: Bestätigungen bündeln (bestätigt 2026-12-02)
 
 - Plan-Bestätigung (einmal je Plan): Branch anlegen, Dateien auf einem Branch pushen, PR anlegen. Perplexity nennt vorher Branch, Dateien, geänderte und wörtlich bleibende Abschnitte, PR-Titel und -Beschreibung. Das "ja" des Nutzers deckt den Plan ab. Ob der PR dazugehört, ist offen.
 - Einzelbestätigung: Issue ändern oder schließen, Meilenstein oder Label anlegen, Löschen, Release. Jeweils mit Titel, Text, Label, Meilenstein.
@@ -74,7 +75,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Prüfung nach dem Push: deletions 0. Die Prüfung "additions passt zum Eintrag" bleibt, nur ohne Diff-Zahlen im Text.
 - Meilenstein und Issues der Version schließen. Offene Reste einmal in die nächste Version verschieben, nicht kopieren.
 - Vor dem Build: Meilenstein und Issues der Version stimmen überein.
-- Die bisherige `CHANGES.md` wurde mit Release 1.8.2 archiviert (`CHANGES-archiv.md`).
+- Das Archiv `CHANGES-archiv.md` liegt im Wurzelverzeichnis (Nutzer, 2026-12-02). Die bisherige `CHANGES.md` wurde mit Release 1.8.2 archiviert.
 
 ## V6: Zeichenregel als Test (bestätigt 2026-12-02)
 
@@ -97,13 +98,13 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 ## Offene Punkte
 
-- V1: Welche Versionen als offen gelten und migriert werden. Gelesen ist bisher nur `docs/urs-2.5.0/umfang.md`.
-- V2: Name und Ort des Archivs sind in `CHANGES.md` mit `CHANGES-archiv.md` genannt; ob die Datei im Wurzelverzeichnis liegt, ist nicht gelesen.
-- V3: Ob der Nutzer den Branch-Schutz für `main` aktiviert.
+- V1: Inhalt der Plan-Dateien der Versionen größer als 1.8.3 ist nicht gelesen. Laut `TODO.md` stehen die Pläne in `TODO-x.x.x.md`, nur 2.5.0 hat `umfang.md`; die `TODO-x.x.x.md` werden nach `projektanweisung-neu.md` aufgelöst. Wie sie in Meilenstein und Issues überführt werden, ist offen.
+- V3: Ersatzlösung für den fehlenden Branch-Schutz (privates Repository, Konto ohne Pro). Optionen werden gesucht.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
-- V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; Label-Liste für `release.yml`; Label `bug`.
+- V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; die Label-Liste folgt im Anschluss; Label `bug`.
 - V6: Ob `index.html` unter die Regel fällt (Entitäten außerhalb von `<script>`), ob `.css` dazukommt, wie viele Bestandsdateien verstoßen (nicht gelesen), und ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo).
-- V7: Ob der PR zur Plan-Bestätigung gehört; ausdrückliche Bestätigung von V7 (bisher nur Entwurf); Connector-Einstellungen für Freigaben (nicht gelesen, vom Nutzer zu prüfen).
+- V7: Ob der PR zur Plan-Bestätigung gehört; Connector-Einstellungen für Freigaben (nicht gelesen, vom Nutzer zu prüfen).
+- V8: Nicht besprochen. Ein GitHub Project existiert nicht (Nutzer, 2026-12-02). `TODO.md` (gelesen, Blob-SHA `900ced12`) enthält Versionstabelle, Zurückgestelltes, Ideen und Vorschläge von Perplexity; wie diese Punkte je einen Ort bekommen, ist offen.
 
 ## Anhang: Testcode für V6 (Entwurf, nicht angelegt)
 
