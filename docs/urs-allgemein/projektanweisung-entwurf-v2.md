@@ -1,6 +1,6 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1, V2 und V3 (2026-12-02); alle anderen Punkte sind Entwurf.
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1, V2, V3 und V4 (2026-12-02); alle anderen Punkte sind Entwurf.
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
@@ -33,10 +33,13 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Pushes von Entscheidungsdateien auf Branches ohne Rückfrage (`urs-pushes.md`) bleiben unberührt.
 - Branch-Schutz für `main` (Pull Request vor dem Merge, kein direkter Push): Der Nutzer richtet ihn in den Repository-Einstellungen ein. Ob er aktiviert wird, ist offen und nicht Teil der Bestätigung. Perplexity kann ihn weder lesen noch einrichten. Aus der Branch-Liste ist der Schutzstatus von `main` nicht belegt.
 
-## Branches, Pushes, Pull Requests (V4)
+## V4: Branches und Pushes (bestätigt 2026-12-02)
 
-- Ein Branch pro Thema, mehrere Commits erlaubt. Der PR-Diff ersetzt die Vergleiche nach dem Push.
+- Releases: Es gilt `branch-pro-version.md` unverändert (ein Branch `version/x.y.z`, ein PR nach `main`).
+- Alles andere: ein Branch pro Thema, mehrere Commits erlaubt. Der PR-Diff ersetzt die Vergleiche nach dem Push (bestehende Dateien gegen `main`, neue gegen die Quelle). Issue-Texte werden weiter nach dem Anlegen oder Ändern zurückgelesen und verglichen, weil sie nicht im PR-Diff stehen.
+- Mehrere Dateien in einem Push sind auf einem Branch erlaubt, wenn sie zum selben Thema gehören. Die Grenze von 420 Zeichen je Datei (`push-mehrere-dateien.md`) und die Regel "ein Push pro Datei" entfallen.
 - Vor jeder Änderung den Stand des Branches lesen und den Blob-SHA nennen. Vor einer neuen Datei prüfen, ob der Name existiert.
+- Vor dem Push nennen: Dateien, geänderte Abschnitte, wörtlich bleibende Abschnitte. Nach dem Push: Dateien, Branch, Commit-ID.
 - Genau den zugestimmten Inhalt pushen; bei Abweichung vorher zeigen.
 - Merge, Tags, Releases und lokale Git-Befehle macht der Nutzer.
 
@@ -89,3 +92,4 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - V1: Welche Versionen als offen gelten und migriert werden. Gelesen ist bisher nur `docs/urs-2.5.0/umfang.md`.
 - V2: Name und Ort des Archivs sind in `CHANGES.md` mit `CHANGES-archiv.md` genannt; ob die Datei im Wurzelverzeichnis liegt, ist nicht gelesen.
 - V3: Ob der Nutzer den Branch-Schutz für `main` aktiviert.
+- V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
