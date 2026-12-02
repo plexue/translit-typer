@@ -3405,6 +3405,18 @@ REGIONS.find((r) => r.name === 'Balkan und S\u00fcdeuropa').ids.push('aat');
 SCHEMES.aat.group = 'Balkan und S\u00fcdeuropa';
 SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('aat');
 SCRIPT_OF.aat = 'Griechisch';
+/* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/entscheidungen-1.8.3/pontisch.md) ---------- */
+/* Eingabe wie Neugriechisch (el) mit den Abweichungen P2, P4, P5. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
+const PNT_EXTRA = {
+  sh: '\u03c7\u030c', tzh: '\u03c4\u03b6\u030c', tsh: '\u03c4\u03c3\u030c',
+  ia: '\u03b9\u03b1', io: '\u03b9\u03bf',
+  u: '\u03c5', "u'": '\u03cd'
+};
+SCHEMES.pnt = { group: '', label: 'Pontisch', type: 'pontic', map: Object.assign({}, SCHEMES.el.map, PNT_EXTRA) };
+REGIONS.find((r) => r.name === 'Balkan und S\u00fcdeuropa').ids.push('pnt');
+SCHEMES.pnt.group = 'Balkan und S\u00fcdeuropa';
+SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('pnt');
+SCRIPT_OF.pnt = 'Griechisch';
 const EXAMPLES = {
   cnr: ["Crna Gora je država na Balkanu. Njen glavni grad je Podgorica.",
        "Crnogorski jezik se piše latinicom i ćirilicom. Posebna slova su ś i ź.",
@@ -4282,6 +4294,13 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   aat: `Arvanitisch in griechischer Schrift, Eingabe nach der albanischen Rechtschreibung. Kurztasten: c \u03c4\u03c3, \u00e7 \u03c4\u03c3\u0308, dh \u03b4, \u00eb und e' \u03b5\u0330, gj \u03b3\u0307, h \u03c7, hj \u03c7\u0307, j \u03f3, lj \u03bb\u0307, nj \u03bd\u0307, q \u03ba\u0307, rr \u03c1\u0307, sh \u03c3\u0308, th \u03b8, u \u0223, x d\u03c3, xh d\u03c3\u0308, zh \u03b6\u0307 \u00b7 b, d und u ergeben lateinische Buchstaben (b, d, \u0223), nicht griechische \u00b7 Schluss-Sigma: \u03c3 am Wortende wird \u03c2, ein einzelnes \u03c3 bleibt \u03c3 \u00b7 Die Quelle ist nur Wikipedia (Albanian alphabet, Lingua Arbanitica, \u0391\u03c1\u03b2\u03b1\u03bd\u03af\u03c4\u03b9\u03ba\u03b1) \u00b7 Nicht von Muttersprachlern gepr\u00fcft`
 });
+/* ---------- Beispiele und Hinweise fuer Pontisch (pnt) ---------- */
+Object.assign(EXAMPLES, {
+  pnt: ["a b g d e z th i k l m n o p r s t u f ch ps sh tsh tzh ia io x w", "pontiaka', rwmai'ika, kala'tsheman, ganeu'w, do'nti", "the'kw, ospito'pon, cha'son, e'morfa, ega'pesa"]
+});
+Object.assign(NOTES, {
+  pnt: `Pontisch in griechischer Schrift, Eingabe wie Neugriechisch. Kurztasten: sh \u03c7\u030c, tsh \u03c4\u03c3\u030c, tzh \u03c4\u03b6\u030c, ia \u03b9\u03b1, io \u03b9\u03bf, u \u03c5 (u' \u03cd), ou \u03bf\u03c5 \u00b7 Das Ha\u010dek ist das kombinierende Zeichen U+030C \u00b7 Schluss-Sigma: \u03c3 am Wortende wird \u03c2, nicht vor dem Ha\u010dek (\u03c4\u03c3\u030c) \u00b7 Die Quelle ist Wikipedia (Pontic Greek) \u00b7 Nicht von Muttersprachlern gepr\u00fcft`
+});
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -4707,6 +4726,8 @@ CONVERTERS.cprt = (t, id, sc) => convertCypriot(t);
 /* Eingabe nach NFC (A31), Ausgabe nicht. Kleines sigma (U+03C3) wird zu U+03C2, wenn im selben Wort davor ein Buchstabe steht (A34) und danach, nach den Kombinationszeichen U+0307, U+0308, U+0330, kein Buchstabe und kein weiteres Kombinationszeichen folgt (A33, A35). Das grosse Sigma bleibt. */
 CONVERTERS.arvanitic = (t, id, sc, opts) => convertGeneric(String(t).normalize('NFC'), id, sc, opts)
   .replace(/(?<=[\p{L}\p{M}])\u03c3(?=[\u0307\u0308\u0330]*(?:[^\p{L}\p{M}]|$))/gu, '\u03c2');
+/* ---------- Pontisch: Konverter anmelden (Schluss-Sigma wie bei Tsakonisch, P9) ---------- */
+CONVERTERS.pontic = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).replace(/(?<=[\p{L}\p{M}])\u03c3(?![\p{L}\p{M}])/gu, '\u03c2');
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
