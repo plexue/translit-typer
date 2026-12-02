@@ -43,6 +43,16 @@ npm run golden                      # tests/golden.json neu erzeugen
 
 Die Engine wird nur in `src/` bearbeitet; `engine.js` ist die daraus erzeugte Datei.
 
+### Hilfeseiten (Pilot)
+
+Für drei Schriften gibt es Hilfeseiten mit Umwandlungstabelle und Hinweisen. Sie werden aus dem Quellcode erzeugt (`node tools/build-help.js`, Prüfung mit `--check`). Die Hinweise liegen nur auf Deutsch vor.
+
+| Schrift | Deutsch | English |
+|---|---|---|
+| Hausa Ajami | [Seite](docs/help/de/afrika/hausa-ajami.md) | [page](docs/help/en/afrika/hausa-ajami.md) |
+| Mende Kikakui | [Seite](docs/help/de/afrika/mende.md) | [page](docs/help/en/afrika/mende.md) |
+| Lepcha | [Seite](docs/help/de/suedasien/lepcha.md) | [page](docs/help/en/suedasien/lepcha.md) |
+
 ### Projektstruktur
 
 ```
@@ -119,6 +129,16 @@ npm run golden                      # regenerate tests/golden.json
 ```
 
 Edit the engine only in `src/`; `engine.js` is the generated file.
+
+### Help pages (pilot)
+
+Three scripts have help pages with a conversion table and notes. They are generated from the source code (`node tools/build-help.js`, verify with `--check`). The notes are available in German only.
+
+| Script | Deutsch | English |
+|---|---|---|
+| Hausa Ajami | [Seite](docs/help/de/afrika/hausa-ajami.md) | [page](docs/help/en/afrika/hausa-ajami.md) |
+| Mende Kikakui | [Seite](docs/help/de/afrika/mende.md) | [page](docs/help/en/afrika/mende.md) |
+| Lepcha | [Seite](docs/help/de/suedasien/lepcha.md) | [page](docs/help/en/suedasien/lepcha.md) |
 
 ### Project structure
 
