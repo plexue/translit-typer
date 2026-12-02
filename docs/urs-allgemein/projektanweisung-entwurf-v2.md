@@ -1,6 +1,6 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1, V2, V3 und V4 (2026-12-02); alle anderen Punkte sind Entwurf.
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V5 (2026-12-02); alle anderen Punkte sind Entwurf.
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
@@ -43,12 +43,14 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Genau den zugestimmten Inhalt pushen; bei Abweichung vorher zeigen.
 - Merge, Tags, Releases und lokale Git-Befehle macht der Nutzer.
 
-## Vorlagen statt Textregeln (V5)
+## V5: Vorlagen statt Textregeln (bestätigt 2026-12-02)
 
-- `.github/pull_request_template.md`: Neu, Geändert, Tests, Bekannte Einschränkungen, Nicht Teil dieses PR. (Datei existiert bereits; Inhalt nicht gelesen.)
-- `.github/ISSUE_TEMPLATE/`: Formulare setzen die Labels `perplexity` und `enhancement`.
-- Release-Checkliste als Issue-Vorlage (aus README.md, Abschnitt "Versionen und Releases").
+- PR-Vorlage `.github/pull_request_template.md` (gelesen, Blob-SHA `14714e0e`): Die zwei Zeilen der Prüfliste zu `TODO-x.x.x.md` und zur Tabellenzeile in `TODO.md` entfallen. Neuer Abschnitt "Issues" mit "Closes #n" (nur wenn das Issue ganz erledigt ist). Die Zeilen zu Entscheidungen in `docs/`, zu `CHANGES.md` (nur angehängt, deletions = 0) und zu den Verweisen bleiben.
+- Issue-Formular `.github/ISSUE_TEMPLATE/` (Datei existiert nicht): ein Formular "Detailfassung" mit den Labels `perplexity` und, bei neuen Funktionen, `enhancement`; Felder: offene Fragen, Quellen, Entscheidungen in `docs/`. Das Label `bug` ist offen (P7 in `projektanweisung-neu.md`).
+- Die Release-Checkliste bleibt in `README.md`, Abschnitt "Versionen und Releases", und wird nicht als Issue-Vorlage dupliziert. Dort kommt ein Schritt dazu: Entwurf der Release Notes prüfen (V2).
+- `.github/release.yml` (Datei existiert nicht) gruppiert die Release Notes nach Labels. Welche Labels es im Repo gibt, ist nicht gelesen.
 - PR-Titel: "Version x.y.z: Kurzbeschreibung" oder "Doku: Kurzbeschreibung".
+- Die Dateien sind noch nicht angelegt. Jede Änderung braucht Branch und PR (V3, V4).
 
 ## Issues schließen
 
@@ -93,3 +95,4 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - V2: Name und Ort des Archivs sind in `CHANGES.md` mit `CHANGES-archiv.md` genannt; ob die Datei im Wurzelverzeichnis liegt, ist nicht gelesen.
 - V3: Ob der Nutzer den Branch-Schutz für `main` aktiviert.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
+- V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; Label-Liste für `release.yml`; Label `bug`.
