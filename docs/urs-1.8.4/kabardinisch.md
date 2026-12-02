@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 10 sind besprochen (ab Gruppe 10 mit sieben Konsonanten je Gruppe; Status je Zeile in der Tabelle). Die Einträge ab Zeile 42 hat der Nutzer selbst eingetragen; sie sind nicht bestätigt (Status "—"). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
+Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 11 sind besprochen (ab Gruppe 10 mit sieben Konsonanten je Gruppe; Status je Zeile in der Tabelle). Die Einträge ab Zeile 49 hat der Nutzer selbst eingetragen; sie sind nicht bestätigt (Status "—"). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
 
 ## Entscheidungen
 
@@ -76,13 +76,13 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 39 | У у | [w/əw] | — | — | |
 | 40 | Ф ф | [f] | `f` | bestätigt | |
 | 41 | Фӏ фӏ | [fʼ] | `f'` | bestätigt | |
-| 42 | Х х | [x] | x | — | |
-| 43 | Ху ху | [xʷ] | xu | — | |
-| 44 | Хъ хъ | [χ] | xh | — | |
-| 45 | Хъу хъу | [χʷ] | xhu | — | |
-| 46 | Хь хь | [ħ] | h | — | |
-| 47 | Ц ц | [t͡s] | ts oder c | — | |
-| 48 | Цӏ цӏ | [t͡sʼ] | ts' oder c' | — | |
+| 42 | Х х | [x] | x | bestätigt | |
+| 43 | Ху ху | [xʷ] | xu | bestätigt | |
+| 44 | Хъ хъ | [χ] | xh | bestätigt | |
+| 45 | Хъу хъу | [χʷ] | xhu | bestätigt | |
+| 46 | Хь хь | [ħ] | h | bestätigt | |
+| 47 | Ц ц | [t͡s] | ts oder c | bestätigt | |
+| 48 | Цӏ цӏ | [t͡sʼ] | ts' oder c' | bestätigt | |
 | 49 | Ч ч | [t͡ʃ] | ch | — | |
 | 50 | Ш ш | [ʃ] | sh | — | |
 | 51 | Щ щ | [ɕ] | sh` s` shj | — | |
