@@ -37,6 +37,7 @@ Auftrag des Nutzers (2026-12-02): zuerst „Wir verwenden das Alphabet von Deše
 | T8 | Fortis (кк, пп, тт, цц, чч, гг) | doppeltes Tippen (`kk`, `pp`, `tt`, `cc`, `gg`, `chch`) und zusätzlich `ç` → ч, `çç` → чч (Nutzer: „frage 1 b“; Lesart: A plus ç); `gh` bleibt гъ | bestätigt | 2026-12-02 |
 | T9 | Weitere Sonderzeichen | `ş` → ш und `ı` → ы zusätzlich zu `sh` und `y` (Nutzer: „Ja. Machen wir so.“) | bestätigt | 2026-12-02 |
 | T10 | Ejektive (кӏ, пӏ, тӏ, цӏ, чӏ) | mit `'` hinter dem Konsonanten tippen (Nutzer: „Weiterhin will ich dass ejektive mit ' getippt werden.“); konkretisiert K5. Folge: `k'` ergibt кӏ, nicht кь; кь, хь und гь werden über `kj`, `xj` und `h` getippt | bestätigt (Prinzip), Einzelheiten offen | 2026-12-02 |
+| T11 | Tasten für гӏ und хӏ; Alias `\|` | гӏ über `g'`, `g\|` und `ʕ`; хӏ über `x'`, `x\|` und `hh`; `ʕ` und `hh` (Latein 2007) gelten zusätzlich (Nutzer: „Ja, nimm ʕ und hh als T11 auf“). `\|` bleibt neben `'` für alle Ejektive gültig (Nutzer: „1 beide Varianten sollen verfügbar sein. (Entschieden)“; Lesart: beide = `'` und `\|`) | bestätigt | 2026-12-02 |
 
 ## Beispieltext (Entwurf, nicht im Issue geändert)
 
@@ -60,7 +61,7 @@ Nicht geändert, offen: „джыьраь“ (ыь ist in keinem der Alphabete e
 
 ## Offene Punkte
 
-- Tasten: allgemeine Tasten und Fortis entschieden (T1 bis T10); offen sind die Taste für гӏ und хӏ (`g'`, `x'`, `ʕ`, `hh` oder `|`), ob `|` als Alias für Ejektive bleibt, und die Kürzel `gh`, `q`, `kj`, `xq`, `xj` (Frage 5).
+- Tasten: allgemeine Tasten, Fortis, Ejektive und Pharyngale entschieden (T1 bis T11); offen sind die Kürzel `gh`, `q`, `kj`, `xq`, `xj` (Frage 5).
 - Beispieltext: „джыьраь“, „Кхунакхенд“; Änderung im Issue #126 nur auf ausdrücklichen Auftrag.
 - B2 (Palochka-Codepoint, Groß-/Kleinschreibung): siehe `docs/urs-1.8.5/palochka.md` (Version 1.8.5, Issue #170).
 - Beispiele (EXAMPLES, NOTES) für kjj anpassen.
