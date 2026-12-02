@@ -58,7 +58,7 @@ Object.keys(OTK_VOW).forEach((k) => { OTK_MAP[k] = otkCh(OTK_VOW[k][0]); });
 Object.keys(OTK_PAIR).forEach((k) => { OTK_MAP[k] = otkCh(OTK_PAIR[k][0]); });
 Object.keys(OTK_SINGLE).forEach((k) => { OTK_MAP[k] = otkCh(OTK_SINGLE[k]); });
 Object.keys(OTK_LIG).forEach((k) => { OTK_MAP[k] = otkCh(OTK_LIG[k][0]); });
-SCHEMES.otk = { group: "Zentralasien", label: "Alttürkisch (Orkhon)", type: "otk", rtl: true, map: OTK_MAP };
+SCHEMES.otk = { group: "Zentralasien", label: "Altt\u00fcrkisch (Orkhon)", type: "otk", rtl: true, map: OTK_MAP };
 REGIONS.find((r) => r.name === "Zentralasien").ids.push("otk");
 SCRIPTGROUPS.find((g) => g.name === "Runen und Ogham").ids.push("otk");
 SCRIPT_OF.otk = "Runen und Ogham";
