@@ -31,6 +31,6 @@ Sonst "nicht belegt".
 
 - [ ] Offene Punkte stehen nur in der Plan-Datei (TODO-x.x.x.md), nicht zusätzlich in TODO.md
 - [ ] Tabellenzeile in TODO.md passt zur Plan-Datei
-- [ ] Entscheidungen sind in docs/entscheidungen-… mit Datum und Status abgelegt
+- [ ] Entscheidungen sind in docs/urs-… mit Datum und Status abgelegt
 - [ ] CHANGES.md: nur angehängt, deletions = 0
 - [ ] Verweise in README.md, NOTICE.md, CHANGES.md, Code und Tests geprüft (bei Umbenennen, Verschieben oder Aufteilen)

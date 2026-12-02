@@ -1,6 +1,6 @@
 # Zuschnitt von Version 1.8.2, Entscheidungen
 
-Stand: 2026-11-30. Status: Entwurf (alle Zeilen bestätigt, Auslegung einzelner Zeilen Annahme). Ergänzt `docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md`, die dort stehenden Zeilen bleiben unverändert (bei Widerspruch gilt diese Datei). Nummern: `Z1` bis `Z8`. Offene Punkte stehen nur in `TODO-1.8.2.md`.
+Stand: 2026-11-30. Status: Entwurf (alle Zeilen bestätigt, Auslegung einzelner Zeilen Annahme). Ergänzt `docs/urs-1.8.2/pruefung-bestandsschriften.md`, die dort stehenden Zeilen bleiben unverändert (bei Widerspruch gilt diese Datei). Nummern: `Z1` bis `Z8`. Offene Punkte stehen nur in `TODO-1.8.2.md`.
 Auftrag des Nutzers (2026-11-30), Antwort auf zwölf Fragen: „1. Nein, cu gehört hier mit rein. 2. ok 3. ja 4. angenommen 5 ja 6 ja, zurückstellen - spätere korrekturrunde nach version 2.0.0 7. ja, machen wir in 1.9.0 8. zurückstellen 9. B1 änern nach deinen vorschlägen 10 ok 11. ok, runde 3 12. noch nicht“. Die Fragen 3 bis 6 betreffen das Makron und stehen in `makron-evn-eve.md` (L14 bis L17).
 
 ## Entscheidungen

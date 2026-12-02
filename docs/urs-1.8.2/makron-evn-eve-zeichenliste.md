@@ -1,6 +1,6 @@
 # Makron bei Evenki und Ewenisch, Zeichenliste und Testfälle (Version 1.8.2)
 
-Stand: 2026-11-30. Status: Entwurf (die Eingaben sind bestätigt, die Testfälle sind eine Annahme). Die Entscheidungen L1 bis L17 stehen in `docs/entscheidungen-1.8.2/makron-evn-eve.md`. In dieser Datei steht `+ U+0304` für das kombinierende Makron nach dem Zeichen davor.
+Stand: 2026-11-30. Status: Entwurf (die Eingaben sind bestätigt, die Testfälle sind eine Annahme). Die Entscheidungen L1 bis L17 stehen in `docs/urs-1.8.2/makron-evn-eve.md`. In dieser Datei steht `+ U+0304` für das kombinierende Makron nach dem Zeichen davor.
 
 ## Evenki (`evn`): Verdoppelung (L7, L9)
 

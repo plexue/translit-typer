@@ -1,6 +1,6 @@
 /* ---------- Neugriechisch (el): Hinweis und Beispiele (ab 1.8.2) ---------- */
 /* Diese Einträge überschreiben die älteren Fassungen in 36-examples-a.js und 37-notes-a.js
-   (Entscheidungen E1 bis E16 in docs/entscheidungen-1.8.2/el-eingabe.md). */
+   (Entscheidungen E1 bis E16 in docs/urs-1.8.2/el-eingabe.md). */
 Object.assign(EXAMPLES, {
   el: ["Kalēme'ra! Ei'mai apo' tēn Ella'da kai agapw' tē filosofi'a.",
        "O ko'smos ei'nai o'morfos kai o chro'nos pe'rnaei grē'gora. Eucharistw' poly'.",

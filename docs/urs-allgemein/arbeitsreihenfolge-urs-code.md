@@ -8,7 +8,7 @@ Zuerst die Entscheidungsdatei ändern, dann den Code.
 
 ## Herkunft
 
-Der Satz stand als offener Punkt in `TODO-1.8.4.md` (Text unverändert). Beim Auflösen dieser Datei hat der Nutzer am 2026-12-02 entschieden, dass die Regel in `docs/entscheidungen-allgemein/` abgelegt wird. Auftrag des Nutzers (2026-12-02): „Status auf bestätigt setzen und Entwurf pushen“.
+Der Satz stand als offener Punkt in `TODO-1.8.4.md` (Text unverändert). Beim Auflösen dieser Datei hat der Nutzer am 2026-12-02 entschieden, dass die Regel in `docs/urs-allgemein/` abgelegt wird. Auftrag des Nutzers (2026-12-02): „Status auf bestätigt setzen und Entwurf pushen“.
 
 ## Offen
 

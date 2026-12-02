@@ -3389,7 +3389,7 @@ SCHEMES.cprt = { group: "Historisches Europa", label: "Kyprische Silbenschrift",
 REGIONS.find((r) => r.name === "Historisches Europa").ids.push("cprt");
 SCRIPTGROUPS.find((g) => g.name === "Antike und frühe Alphabete").ids.push("cprt");
 SCRIPT_OF.cprt = "Antike und frühe Alphabete";
-/* ---------- Arvanitisch (aat): griechische Schrift, Eingabe nach der albanischen Rechtschreibung (Entscheidungen A1 bis A35 in docs/entscheidungen-1.8.3/arvanitisch.md) ---------- */
+/* ---------- Arvanitisch (aat): griechische Schrift, Eingabe nach der albanischen Rechtschreibung (Entscheidungen A1 bis A35 in docs/urs-1.8.3/arvanitisch.md) ---------- */
 /* Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes (A32). b und d sind lateinische Buchstaben (U+0062, U+0042, U+0064, U+0044), nicht griechisch. */
 const AAT_MAP = {
   a: '\u03b1', b: 'b', c: '\u03c4\u03c3', '\u00e7': '\u03c4\u03c3\u0308', d: 'd', dh: '\u03b4',
@@ -3405,12 +3405,12 @@ REGIONS.find((r) => r.name === 'Balkan und S\u00fcdeuropa').ids.push('aat');
 SCHEMES.aat.group = 'Balkan und S\u00fcdeuropa';
 SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('aat');
 SCRIPT_OF.aat = 'Griechisch';
-/* ---------- Ewenkisch (evn) und Ewenisch (eve): w ergibt \u0432, wie v (L19 in docs/entscheidungen-1.8.2/makron-evn-eve.md, #70) ---------- */
+/* ---------- Ewenkisch (evn) und Ewenisch (eve): w ergibt \u0432, wie v (L19 in docs/urs-1.8.2/makron-evn-eve.md, #70) ---------- */
 Object.assign(SCHEMES.evn.map, { w: '\u0432' });
 Object.assign(SCHEMES.eve.map, { w: '\u0432' });
-/* ---------- Chantisch (kca): w ergibt in, wie v (K11 in docs/entscheidungen-1.8.2/chantisch-kasym.md, #86) ---------- */
+/* ---------- Chantisch (kca): w ergibt in, wie v (K11 in docs/urs-1.8.2/chantisch-kasym.md, #86) ---------- */
 Object.assign(SCHEMES.kca.map, { w: '\u0432' });
-/* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/entscheidungen-1.8.3/pontisch.md) ---------- */
+/* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/urs-1.8.3/pontisch.md) ---------- */
 /* Eingabe wie Neugriechisch (el) mit den Abweichungen P2, P4, P5. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
 const PNT_EXTRA = {
   sh: '\u03c7\u030c', tzh: '\u03c4\u03b6\u030c', tsh: '\u03c4\u03c3\u030c',
@@ -3825,7 +3825,7 @@ Object.assign(EXAMPLES, {
        "a i u ka ku ga gu xa ca ja ji ta tu da di du tha pa ba fa na nu ma mi mu ya va vi ra ru la sa za sha ssa ha"],
 });
 
-/* ---------- Selkupisch (sel): Eingabe nach S5 bis S12 (docs/entscheidungen-1.8.2/selkupisch-runde-3.md) ---------- */
+/* ---------- Selkupisch (sel): Eingabe nach S5 bis S12 (docs/urs-1.8.2/selkupisch-runde-3.md) ---------- */
 /* Ueberschreibt und ergaenzt die Zeile sel in src/33a-cyrillic-v65.js. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
 const SEL_NEW = { ng: '\u04c8', q: '\u04c4', '\u0259': '\u04d9', '\u00fc': '\u04f1', ue: '\u04f1', '\u00e4': '\u04d3', ae: '\u04d3', '\u00ef': '\u0456', 'i:': '\u0456', 'o:': '\u04e9' };
 const SEL_LONG = { a: '\u0430', '\u00e4': '\u04d3', ae: '\u04d3', e: '\u0435', ye: '\u0435', je: '\u0435', '\u0259': '\u04d9', yo: '\u0451', jo: '\u0451', i: '\u0438', '\u00ef': '\u0456', 'i:': '\u0456', o: '\u043e', 'o:': '\u04e9', '\u00f6': '\u04e7', oe: '\u04e7', u: '\u0443', '\u00fc': '\u04f1', ue: '\u04f1', y: '\u044b', eh: '\u044d', yu: '\u044e', ju: '\u044e', ya: '\u044f', ja: '\u044f' };
@@ -4289,7 +4289,7 @@ Object.assign(NOTES, {
 });
 /* ---------- Neugriechisch (el): Hinweis und Beispiele (ab 1.8.2) ---------- */
 /* Diese Einträge überschreiben die älteren Fassungen in 36-examples-a.js und 37-notes-a.js
-   (Entscheidungen E1 bis E16 in docs/entscheidungen-1.8.2/el-eingabe.md). */
+   (Entscheidungen E1 bis E16 in docs/urs-1.8.2/el-eingabe.md). */
 Object.assign(EXAMPLES, {
   el: ["Kalēme'ra! Ei'mai apo' tēn Ella'da kai agapw' tē filosofi'a.",
        "O ko'smos ei'nai o'morfos kai o chro'nos pe'rnaei grē'gora. Eucharistw' poly'.",
