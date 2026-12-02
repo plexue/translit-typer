@@ -79,9 +79,10 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 ## V6: Zeichenregel als Test (bestätigt 2026-12-02)
 
-- In Code-Dateien (.js, .html) stehen nicht-ASCII-Zeichen als Unicode-Codepoints. Ein Test erzwingt das: `tests/ascii.test.js` läuft mit `npm test` (`node --test tests/`). Es gibt kein CI (`.github/workflows/` existiert nicht) und kein eigenes Skript.
-- Umfang: `.js` und `.html`. Ausgeschlossen: `.git`, `node_modules`, `previous-versions`, `docs`, `icons`. Markdown-Dateien und `tests/golden.json` fallen durch die Endung heraus.
-- Bestand: Eine Liste `ALTLASTEN` im Test enthält Dateien mit bekannten Verstößen. Ein zweiter Test schlägt fehl, wenn ein Eintrag fehlt oder die Datei sauber ist, damit die Liste nur kleiner wird.
+- In Code-Dateien (.js, .html, .css) stehen nicht-ASCII-Zeichen als Unicode-Codepoints. Ein Test erzwingt das: `tests/ascii.test.js` läuft mit `npm test` (`node --test tests/`). Es gibt kein CI (`.github/workflows/` existiert nicht) und kein eigenes Skript.
+- Schreibweise je Dateityp (Nutzer, 2026-12-02): In `.js` (auch in `<script>` von `index.html`) als `\uXXXX`, in HTML (`index.html`, außerhalb von `<script>`) in der HTML-Schreibweise `&#xXXXX;`, in `.css` als CSS-Escape `\XXXX`.
+- Umfang: `.js`, `.html` und `.css` (Nutzer, 2026-12-02). Ausgeschlossen: `.git`, `node_modules`, `previous-versions`, `docs`, `icons`. Markdown-Dateien und `tests/golden.json` fallen durch die Endung heraus.
+- Bestand: Eine Liste `ALTLASTEN` im Test enthält Dateien mit bekannten Verstößen. Ein zweiter Test schlägt fehl, wenn ein Eintrag fehlt oder die Datei sauber ist, damit die Liste nur kleiner wird. Die Zählung und Korrektur des Bestands ist zurückgestellt und erfolgt später (Nutzer, 2026-12-02).
 - Ein Sammel-Issue verfolgt die Umstellung der Bestandsdateien. Die Regel "nach und nach nachholen" entfällt.
 - Nicht-lateinische Zeichen besonders prüfen.
 - Der Testcode steht im Anhang. Er ist nicht angelegt und braucht Branch und PR (V3, V4). Mit dem Anlegen entfällt der Anhang.
@@ -102,13 +103,13 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - V3: Ersatzlösung für den fehlenden Branch-Schutz (privates Repository, Konto ohne Pro). Optionen werden gesucht.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
 - V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; die Label-Liste folgt im Anschluss; Label `bug`.
-- V6: Ob `index.html` unter die Regel fällt (Entitäten außerhalb von `<script>`), ob `.css` dazukommt, wie viele Bestandsdateien verstoßen (nicht gelesen), und ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo).
+- V6: Ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo). Der Bestand wird später gezählt und korrigiert.
 - V7: Ob der PR zur Plan-Bestätigung gehört; Connector-Einstellungen für Freigaben (nicht gelesen, vom Nutzer zu prüfen).
 - V8: Nicht besprochen. Ein GitHub Project existiert nicht (Nutzer, 2026-12-02). `TODO.md` (gelesen, Blob-SHA `900ced12`) enthält Versionstabelle, Zurückgestelltes, Ideen und Vorschläge von Perplexity; wie diese Punkte je einen Ort bekommen, ist offen.
 
 ## Anhang: Testcode für V6 (Entwurf, nicht angelegt)
 
-Ziel: `tests/ascii.test.js`. In einer Testumgebung geprüft, nicht im Repo.
+Ziel: `tests/ascii.test.js`. In einer Testumgebung geprüft (Stand vor der Aufnahme von `.css`), nicht im Repo.
 
 ```js
 "use strict";
@@ -118,7 +119,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
-const EXTENSIONS = new Set([".js", ".html"]);
+const EXTENSIONS = new Set([".js", ".html", ".css"]);
 const SKIP_DIRS = new Set([".git", "node_modules", "previous-versions", "docs", "icons"]);
 
 // Bestand mit bekannten Verstoessen (Pfade relativ zum Wurzelverzeichnis, mit "/").
