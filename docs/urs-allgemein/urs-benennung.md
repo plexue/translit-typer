@@ -13,13 +13,12 @@ Umgesetzt mit PR #153 (gemergt 2026-12-02). Gelesen vor der Umsetzung: Verzeichn
 | U1 | Wie heißen die Dateien? | `entscheidungen-ablage.md` wird `urs-ablage.md`, `entscheidungsdateien.md` wird `urs-dateien.md`, `entscheidungspushes.md` wird `urs-pushes.md`, `arbeitsreihenfolge-entscheidung-code.md` wird `arbeitsreihenfolge-urs-code.md` | bestätigt (Auftrag) |
 | U2 | Gilt das auch für die Ordner? | `docs/entscheidungen-<version>/` und `docs/entscheidungen-allgemein/` heißen `docs/urs-<version>/` und `docs/urs-allgemein/` | Annahme, umgesetzt (PR #153) |
 | U3 | Pfadverweise im Repository | Der Pfadanteil `docs/entscheidungen-` wird zu `docs/urs-`, ebenso die vier Dateinamen, in `docs/`, in Kommentaren von `engine.js` und `src/` und in `.github/pull_request_template.md` | bestätigt (Befehle ausgeführt) |
-| U4 | Wort im Fließtext | Das Wort „Entscheidung“ im Fließtext, in Überschriften und Kennungen bleibt vorerst unverändert | Annahme, nicht bestätigt |
-| U5 | Historische und aufzulösende Dateien | `CHANGES.md`, `DONE.md` und `TODO-x.x.x.md` bleiben unverändert; Verweise dort zeigen auf die alten Namen | Annahme, nicht bestätigt |
+| U4 | Wort im Fließtext | Das Wort „Entscheidung“ im Fließtext, in Überschriften und Kennungen bleibt vorerst unverändert | bestätigt (2026-12-02, Nutzer: Option a) |
+| U5 | Historische und aufzulösende Dateien | `CHANGES.md`, `DONE.md` und `TODO-x.x.x.md` bleiben unverändert; Verweise dort zeigen auf die alten Namen | bestätigt (2026-12-02, Nutzer: Option a) |
 | U6 | Projektanweisung und `TODO.md` | Der Nutzer passt die Projektanweisung (Projekteinstellungen) und `TODO.md` selbst an | offen |
 
 ## Offene Punkte
 
-- U4 und U5 warten auf die Antwort des Nutzers.
 - Projektanweisung und `TODO.md` sind noch nicht angepasst (U6).
 - Ob `engine.js` aus `src/` gebaut wird, ist nicht gelesen.
 - Konflikte offener Branches mit Dateien unter `docs/entscheidungen-*` sind nicht geprüft.
