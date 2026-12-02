@@ -1,6 +1,6 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind nur V1 und V2 (2026-12-02); V3 ist als Entwurf festgeschrieben; alle anderen Punkte sind Entwurf.
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1, V2 und V3 (2026-12-02); alle anderen Punkte sind Entwurf.
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
@@ -27,11 +27,11 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Pro Eintrag Datum und Status (Entwurf, bestätigt, Annahme). "Bestätigt" erst nach ausdrücklicher Bestätigung.
 - Schriftsysteme: Wikipedia und Omniglot.com sind die Grundlage, dazu https://languages.fandom.com/.
 
-## V3: Kein Push auf main (Entwurf, 2026-12-02)
+## V3: Kein Push auf main (bestätigt 2026-12-02)
 
 - Alles läuft über Branch und Pull Request, auch kleine Nachträge in einer Datei. Die bisherige Ausnahme "auf main nur reine Nachträge in einer Datei, nur mit Zustimmung" entfällt. Kein Push auf `main`.
 - Pushes von Entscheidungsdateien auf Branches ohne Rückfrage (`urs-pushes.md`) bleiben unberührt.
-- Branch-Schutz für `main` (Pull Request vor dem Merge, kein direkter Push): Der Nutzer richtet ihn in den Repository-Einstellungen ein. Ob er aktiviert wird, ist offen. Perplexity kann ihn weder lesen noch einrichten. Aus der Branch-Liste ist der Schutzstatus von `main` nicht belegt.
+- Branch-Schutz für `main` (Pull Request vor dem Merge, kein direkter Push): Der Nutzer richtet ihn in den Repository-Einstellungen ein. Ob er aktiviert wird, ist offen und nicht Teil der Bestätigung. Perplexity kann ihn weder lesen noch einrichten. Aus der Branch-Liste ist der Schutzstatus von `main` nicht belegt.
 
 ## Branches, Pushes, Pull Requests (V4)
 
@@ -88,4 +88,4 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 - V1: Welche Versionen als offen gelten und migriert werden. Gelesen ist bisher nur `docs/urs-2.5.0/umfang.md`.
 - V2: Name und Ort des Archivs sind in `CHANGES.md` mit `CHANGES-archiv.md` genannt; ob die Datei im Wurzelverzeichnis liegt, ist nicht gelesen.
-- V3: Ob der Branch-Schutz für `main` aktiviert wird, und die ausdrückliche Bestätigung von V3 (bisher nur Entwurf).
+- V3: Ob der Nutzer den Branch-Schutz für `main` aktiviert.
