@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Dreiergruppen festgelegt. Gruppen 1 bis 7 sind besprochen (Status je Zeile in der Tabelle). Gruppe 8 (Л, Лъ, Лӏ) ist nur ein Vorschlag und wird am 2026-12-03 fortgesetzt. Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
+Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Dreiergruppen festgelegt. Gruppen 1 bis 8 sind besprochen (Status je Zeile in der Tabelle). Die Einträge ab Zeile 30 hat der Nutzer selbst eingetragen; sie sind nicht bestätigt (Status "—"). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
 
 ## Entscheidungen
 
@@ -27,7 +27,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Dreiergruppen fe
 | K11 | Eingabe für ъ | Wird später festgelegt | offen |
 | K12 | Zweite Eingabe für die einzelne Palochka | Wird später festgelegt | offen |
 | K13 | Eingabe für ь | In жь ist der Backtick bestätigt (``zh` `` und `zj`); allgemeine Belegung offen | offen |
-| K14 | Kürzel als eigene Einträge | `gh`, `dj`, `q`, `kx`, `zj`, `lq` (Vorschlag); `kh` bleibt х nach der Basisbelegung; Annahme: bei der Eingabe gewinnt die längste Übereinstimmung, `engine.js` nicht gelesen | Annahme |
+| K14 | Kürzel als eigene Einträge | `gh`, `dj`, `q`, `kx`, `zj`, `lh` (Vorschlag); `kh` bleibt х nach der Basisbelegung; Annahme: bei der Eingabe gewinnt die längste Übereinstimmung, `engine.js` nicht gelesen | Annahme |
 
 ## Zeichentabelle (Entwurf)
 
@@ -61,9 +61,9 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 24 | Кхъу кхъу | [q͡χʷ] | `kxu` | Annahme | |
 | 25 | Кӏ кӏ | [t͡ʃʼ] oder [kʲʼ] | `k'` | bestätigt | dialektal |
 | 26 | Кӏу кӏу | [kʷʼ] | `k'u` | bestätigt | |
-| 27 | Л л | [ɮ] oder [l] | `l` | Entwurf (Gruppe 8) | |
-| 28 | Лъ лъ | [ɬ] | `lh` | Entwurf (Gruppe 8) | Kürzel |
-| 29 | Лӏ лӏ | [ɬʼ] | `l'` oder `lh'` | Entwurf (Gruppe 8) | |
+| 27 | Л л | [ɮ] oder [l] | `l` | bestätigt | |
+| 28 | Лъ лъ | [ɬ] | `lh` | bestätigt | Kürzel |
+| 29 | Лӏ лӏ | [ɬʼ] | `l'` oder `lh'` | bestätigt | |
 | 30 | М м | [m] | `m` | — | |
 | 31 | Н н | [n] | `n` | — | |
 | 32 | О о | [ɜw] / [wa] | — | — | Fandom: [aw/wa] |
