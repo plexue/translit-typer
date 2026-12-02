@@ -464,3 +464,5 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 /* Swanisch: Noto Serif Georgian hat die Kombinationszeichen (U+0302, U+0304, U+0308) nicht in der cmap
    (notofonts/georgian #7), im Browser erscheinen Kästchen. Segoe UI zeichnet sie (Windows). */
 textarea:lang(sva), .md-out:lang(sva), #rules[data-lang="sva"] .rt-out { font-family: "Segoe UI", var(--serif); }
+@font-face { font-family: "Charis Tje"; src: url("fonts/charis/Charis-Regular.ttf") format("truetype"); unicode-range: U+1C89-1C8A; font-display: swap; }
+textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-family: "Charis Tje", var(--serif); }
