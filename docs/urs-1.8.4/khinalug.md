@@ -23,6 +23,21 @@ Auftrag des Nutzers (2026-12-02): zuerst „Wir verwenden das Alphabet von Deše
 | B1 | Einzelnes Ӏ in „СаьӀаьлаьтир“ (Beispieltext) | Antwort des Nutzers: B, also „Саьгӏаьлаьтир“ (г ergänzt, ʕ nach Alxas). Das г ist geraten, Bedeutung des Wortes ungeklärt | bestätigt (Nutzer: „K2, k4, k3 und b1 bestätigt.“) | 2026-12-02 |
 | B2 | Codepoint der Palochka | verschoben nach Version 1.8.5 (Nutzer: „B2 in Version 1.8.5“); Entscheidung in `docs/urs-1.8.5/palochka.md` | verschoben | 2026-12-02 |
 
+## Entscheidungen Tasten
+
+| Nr. | Frage | Antwort | Status | Datum |
+|-----|-------|---------|--------|-------|
+| T1 | Taste `h` | → гь (Nutzer: „1 Ja.“; Lesart: гь statt х) | bestätigt | 2026-12-02 |
+| T2 | Tasten `w` und `v` | beide → в (Nutzer: „2 ja. Zusätzlich auch v“) | bestätigt | 2026-12-02 |
+| T3 | `shch`, `sch` (Щ) | entfallen (Nutzer: „3 ja, entfällt“) | bestätigt | 2026-12-02 |
+| T4 | `ye`, `je` | gestrichen; е wird als `e` eingegeben (Nutzer: „4 streichen. е wird als e eingegeben.“); `jo`, `ju`, `ja` bleiben | bestätigt | 2026-12-02 |
+| T5 | `c` und `ts` | beide → ц (Nutzer: „5 ja, beides behalten.“) | bestätigt | 2026-12-02 |
+| T6 | `kh`, `dz`, `lq` | entfallen, nicht im Alphabet; „Кхунакхенд“ wird als `kx` getippt (Nutzer: „Frage 3 bestätigt.“) | bestätigt | 2026-12-02 |
+| T7 | Kollisionen durch `h` → гь | Digraphen (`sh`, `ch`, `zh`, `gh`) haben Vorrang; Folgen wie с + гь sind nicht tippbar; Hinweis in NOTES (Nutzer: „Frage 2 a“) | bestätigt | 2026-12-02 |
+| T8 | Fortis (кк, пп, тт, цц, чч, гг) | doppeltes Tippen (`kk`, `pp`, `tt`, `cc`, `gg`, `chch`) und zusätzlich `ç` → ч, `çç` → чч (Nutzer: „frage 1 b“; Lesart: A plus ç); `gh` bleibt гъ | bestätigt | 2026-12-02 |
+| T9 | Weitere Sonderzeichen | `ş` → ш und `ı` → ы zusätzlich zu `sh` und `y` (Nutzer: „Ja. Machen wir so.“) | bestätigt | 2026-12-02 |
+| T10 | Ejektive (кӏ, пӏ, тӏ, цӏ, чӏ) | mit `'` hinter dem Konsonanten tippen (Nutzer: „Weiterhin will ich dass ejektive mit ' getippt werden.“); konkretisiert K5. Folge: `k'` ergibt кӏ, nicht кь; кь, хь und гь werden über `kj`, `xj` und `h` getippt | bestätigt (Prinzip), Einzelheiten offen | 2026-12-02 |
+
 ## Beispieltext (Entwurf, nicht im Issue geändert)
 
 Umsetzung des Textes aus #126 (Omniglot, Dešeriev 1959): Ӏ (U+04C0) → ӏ (U+04CF) an allen 17 Stellen, ә → аь (5-mal), а̃ → а (1-mal), „СаьӀаьлаьтир“ → „Саьгӏаьлаьтир“. Ergebnis:
@@ -45,7 +60,7 @@ Nicht geändert, offen: „джыьраь“ (ыь ist in keinem der Alphabete e
 
 ## Offene Punkte
 
-- Konsonanten: Tastenbasis (bisherige Tasten von `kjj`, Latein 2007 oder 2013), Reihen mit Ӏ, Fortis, Pharyngale, Einzelheiten zu `'`.
+- Tasten: allgemeine Tasten und Fortis entschieden (T1 bis T10); offen sind die Taste für гӏ und хӏ (`g'`, `x'`, `ʕ`, `hh` oder `|`), ob `|` als Alias für Ejektive bleibt, und die Kürzel `gh`, `q`, `kj`, `xq`, `xj` (Frage 5).
 - Beispieltext: „джыьраь“, „Кхунакхенд“; Änderung im Issue #126 nur auf ausdrücklichen Auftrag.
 - B2 (Palochka-Codepoint, Groß-/Kleinschreibung): siehe `docs/urs-1.8.5/palochka.md` (Version 1.8.5, Issue #170).
 - Beispiele (EXAMPLES, NOTES) für kjj anpassen.
