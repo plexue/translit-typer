@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 12 sind besprochen; damit sind die Eingaben aller Konsonanten festgelegt (ab Gruppe 10 mit sieben Konsonanten je Gruppe; Status je Zeile in der Tabelle). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
+Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 13 sind besprochen; damit sind die Eingaben aller Konsonanten, der Vokale А, Э, Е, Ё, И, О, У und des Buchstabens Я festgelegt (ab Gruppe 10 mit sieben Buchstaben je Gruppe; Status je Zeile in der Tabelle). Ы, Ю, ъ und die einzelne Palochka sind noch nicht besprochen.
 
 ## Entscheidungen
 
@@ -18,7 +18,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K2 | Welche Schrift? | Kyrillisch, 59 Buchstaben nach der Tabelle unten | Annahme |
 | K3 | Welche Quellen? | Fandom (vom Nutzer genannt), Wikipedia, Omniglot; für Vokale zusätzlich wikipedia.ru | bestätigt (Auftrag 2026-12-02), wikipedia.ru nicht gelesen |
 | K4 | Wird Чӏ aufgenommen? | Ja, als dialektale Variante; Eingabe `ch'` | bestätigt (Nutzer 2026-12-02) |
-| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen (Gruppen 1 bis 9), ab Gruppe 10 in Gruppen zu sieben; Vokale, ъ, ь und die einzelne Palochka folgen | in Arbeit |
+| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen (Gruppen 1 bis 9), ab Gruppe 10 in Gruppen zu sieben (Gruppe 13: Vokale А, Э, Е, Ё, И, О, У); Ы, Ю, ъ und die einzelne Palochka folgen | in Arbeit |
 | K6 | Gibt es weitere Schriften (Latein nach ADDER, Perso-Arabisch)? | Nicht Teil dieses Entwurfs | offen |
 | K7 | Dialektale Lautwerte von Кӏ und Дж | Betreffen die Aussprache, nicht die Schreibung; die Tabelle nennt beide | Annahme |
 | K8 | Zeichen im Code | Nicht-ASCII als `\uXXXX` (Palochka Ӏ U+04C0, ӏ U+04CF) nach der Zeichenregel | Annahme |
@@ -35,8 +35,8 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 
 | Nr. | Buchstabe | Lautwert | Eingabe | Status Eingabe | Hinweis |
 |-----|-----------|----------|---------|----------------|---------|
-| 1 | А а | [aː] | — | — | |
-| 2 | Э э | [a] | — | — | |
+| 1 | А а | [aː] | `aa` | bestätigt | э+э als `a\a` |
+| 2 | Э э | [a] | `a` und `eh` | bestätigt | überschreibt `a`→а der Basis; `eh` bleibt aus der Basis |
 | 3 | Б б | [b] | `b` | bestätigt | |
 | 4 | В в | [v] | `v` | bestätigt | |
 | 5 | Г г | [ɣ] | `g` | bestätigt | |
@@ -46,12 +46,12 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 9 | Д д | [d] | `d` | bestätigt | |
 | 10 | Дж дж | [d͡ʒ] oder [ɡʲ] | `dj` | bestätigt | dialektal; Kürzel |
 | 11 | Дз дз | [d͡z] | `dz` | bestätigt | |
-| 12 | Е е | [ja/aj] | — | — | |
-| 13 | Ё ё | [jo] | — | — | |
+| 12 | Е е | [ja/aj] | `ya`, `ja`, `e`, `ye`, `je` | bestätigt | `e`, `ye`, `je` aus der Basis; е+э als `ya\a` |
+| 13 | Ё ё | [jo] | `yo` und `jo` | bestätigt | Basis |
 | 14 | Ж ж | [ʒ] | `zh` | bestätigt | |
 | 15 | Жь жь | [ʑ] | ``zh` `` und `zj` | bestätigt | `zj` ist Kürzel |
 | 16 | З з | [z] | `z` | bestätigt | |
-| 17 | И и | [jə/əj] | — | — | |
+| 17 | И и | [jə/əj] | `i`, `jy`, `yj` | bestätigt | й+ы als `j\y`, ы+й als `y\j` |
 | 18 | Й й | [j] | `j` | bestätigt | |
 | 19 | К к | [k] | `k` | bestätigt | |
 | 20 | Ку ку | [kʷ] | `ku` | bestätigt | |
@@ -66,14 +66,14 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 29 | Лӏ лӏ | [ɬʼ] | `l'` oder `lh'` | bestätigt | |
 | 30 | М м | [m] | `m` | bestätigt | |
 | 31 | Н н | [n] | `n` | bestätigt | |
-| 32 | О о | [ɜw] / [wa] | — | — | Fandom: [aw/wa] |
+| 32 | О о | [ɜw] / [wa] | `wa`, `aw`, `ua`, `o` | bestätigt | Fandom: [aw/wa]; э+у als `a\w`, у+э als `w\a` oder `u\a` |
 | 33 | П п | [p] | `p` | bestätigt | |
 | 34 | Пӏ пӏ | [pʼ] | `p'` | bestätigt | |
 | 35 | Р р | [r] | `r` | bestätigt | |
 | 36 | С с | [s] | `s` | bestätigt | |
 | 37 | Т т | [t] | `t` | bestätigt | т+с als `t\s` |
 | 38 | Тӏ тӏ | [tʼ] | `t'` | bestätigt | |
-| 39 | У у | [w/əw] | — | — | |
+| 39 | У у | [w/əw] | `wy`, `yw`, `uy`, `w`, `u` | bestätigt | у+ы als `u\y`, ы+у als `y\u`; у+А als `w\aa` |
 | 40 | Ф ф | [f] | `f` | bestätigt | |
 | 41 | Фӏ фӏ | [fʼ] | `f'` | bestätigt | |
 | 42 | Х х | [x] | `x` | bestätigt | |
@@ -91,7 +91,7 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 54 | Ы ы | [ə] | — | — | |
 | 55 | Ь ь | [ʲ] | `` ` `` | bestätigt (K13) | Modifikator |
 | 56 | Ю ю | [ju] | — | — | |
-| 57 | Я я | [jaː] | — | — | |
+| 57 | Я я | [jaː] | `yaa` und `jaa` | bestätigt | ы+А als `y\aa`, й+А als `j\aa` |
 | 58 | Ӏ ӏ | [ʔ] | `'` | offen (K12) | Palochka |
 | 59 | Ӏу ӏу | [ʔʷ] | `'u` | offen (K12) | |
 | zusätzlich | Чӏ чӏ | [t͡ʃʼ] | `ch'` | bestätigt | dialektale Variante, nur bei Fandom (K4) |
