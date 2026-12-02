@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 11 sind besprochen (ab Gruppe 10 mit sieben Konsonanten je Gruppe; Status je Zeile in der Tabelle). Die Einträge ab Zeile 49 hat der Nutzer selbst eingetragen; sie sind nicht bestätigt (Status "—"). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
+Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 12 sind besprochen; damit sind die Eingaben aller Konsonanten festgelegt (ab Gruppe 10 mit sieben Konsonanten je Gruppe; Status je Zeile in der Tabelle). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
 
 ## Entscheidungen
 
@@ -26,7 +26,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K10 | Trennzeichen | `\` trennt Folgen, die sonst einen anderen Buchstaben ergäben | bestätigt (Nutzer 2026-12-02, "wie immer"); Beispiele wie `z\j` und `k\x` sind Annahme |
 | K11 | Eingabe für ъ | Wird später festgelegt | offen |
 | K12 | Zweite Eingabe für die einzelne Palochka | Wird später festgelegt | offen |
-| K13 | Eingabe für ь | In жь ist der Backtick bestätigt (``zh` `` und `zj`); allgemeine Belegung offen | offen |
+| K13 | Eingabe für ь | Der Backtick bedeutet ь (allgemeine Taste). In жь: ``zh` `` und `zj`; in щ: ``sh` `` und `shj`; ш+ь als ``sh\` `` | bestätigt (Nutzer 2026-12-02, Variante A) |
 | K14 | Kürzel als eigene Einträge | `gh`, `dj`, `q`, `kx`, `zj`, `lh` (Vorschlag); `kh` bleibt х nach der Basisbelegung; Annahme: bei der Eingabe gewinnt die längste Übereinstimmung, `engine.js` nicht gelesen | Annahme |
 
 ## Zeichentabelle (Entwurf)
@@ -76,20 +76,20 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 39 | У у | [w/əw] | — | — | |
 | 40 | Ф ф | [f] | `f` | bestätigt | |
 | 41 | Фӏ фӏ | [fʼ] | `f'` | bestätigt | |
-| 42 | Х х | [x] | x | bestätigt | |
-| 43 | Ху ху | [xʷ] | xu | bestätigt | |
-| 44 | Хъ хъ | [χ] | xh | bestätigt | |
-| 45 | Хъу хъу | [χʷ] | xhu | bestätigt | |
-| 46 | Хь хь | [ħ] | h | bestätigt | |
-| 47 | Ц ц | [t͡s] | ts oder c | bestätigt | |
-| 48 | Цӏ цӏ | [t͡sʼ] | ts' oder c' | bestätigt | |
-| 49 | Ч ч | [t͡ʃ] | ch | — | |
-| 50 | Ш ш | [ʃ] | sh | — | |
-| 51 | Щ щ | [ɕ] | sh` s` shj | — | |
-| 52 | Щӏ щӏ | [ɕʼ] | shj' sh' | — | |
+| 42 | Х х | [x] | `x` | bestätigt | |
+| 43 | Ху ху | [xʷ] | `xu` | bestätigt | |
+| 44 | Хъ хъ | [χ] | `xh` | bestätigt | |
+| 45 | Хъу хъу | [χʷ] | `xhu` | bestätigt | |
+| 46 | Хь хь | [ħ] | `h` | bestätigt | |
+| 47 | Ц ц | [t͡s] | `ts` oder `c` | bestätigt | |
+| 48 | Цӏ цӏ | [t͡sʼ] | `ts'` oder `c'` | bestätigt | |
+| 49 | Ч ч | [t͡ʃ] | `ch` | bestätigt | |
+| 50 | Ш ш | [ʃ] | `sh` | bestätigt | |
+| 51 | Щ щ | [ɕ] | ``sh` `` und `shj` | bestätigt | `shj` ist Kürzel; ш+ь als ``sh\` `` |
+| 52 | Щӏ щӏ | [ɕʼ] | `shj'` und `sh'` | bestätigt | |
 | 53 | Ъ ъ | [ˠ] | — | offen (K11) | Modifikator |
 | 54 | Ы ы | [ə] | — | — | |
-| 55 | Ь ь | [ʲ] | — | offen (K13) | Modifikator |
+| 55 | Ь ь | [ʲ] | `` ` `` | bestätigt (K13) | Modifikator |
 | 56 | Ю ю | [ju] | — | — | |
 | 57 | Я я | [jaː] | — | — | |
 | 58 | Ӏ ӏ | [ʔ] | `'` | offen (K12) | Palochka |
