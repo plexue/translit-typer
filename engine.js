@@ -4432,6 +4432,14 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   kca: "Nordchantisch (Kasym): ng/\u00f1 \u2192 \u04c8 \u00b7 \u00f6/oe \u2192 \u04e9 \u00b7 \u00fc/ue \u2192 \u045e \u00b7 \u00ea \u2192 \u0454 \u00b7 \u0103 \u2192 \u04d1 \u00b7 \u0259 \u2192 \u04d9 \u00b7 tj \u2192 \u1c8a (Tje) \u00b7 lj \u2192 \u0459 \u00b7 nj \u2192 \u045a \u00b7 lh \u2192 \u0513 \u00b7 v/w \u2192 \u0432 \u00b7 ja jo ju je und ya yo yu ye ergeben \u044f \u0451 \u044e \u0435, f\u00fcr \u0439 + Vokal schreibe j\\a, j\\o, j\\u, j\\e \u00b7 f\u00fcr \u0442 + \u0439, \u043b + \u0439, \u043d + \u0439, \u0443 + \u0435 schreibe t\\j, l\\j, n\\j, u\\e \u00b7 Tje ist neu im Unicode (2024) und fehlt in manchen Schriften \u00b7 Nicht von Muttersprachlern gepr\u00fcft."
 });
+/* ---------- Ewenkisch (evn) und Ewenisch (eve): Beispiele und Hinweise, Makron (#70) ---------- */
+/* Beispiel 1 und 2 bleiben, Beispiel 3 zeigt die neuen Eingaben. Fremde Zeichen stehen als \u-Escapes. */
+EXAMPLES.evn = [EXAMPLES.evn[0], EXAMPLES.evn[1], "ng \u00f1 ya yu yo e ye aa ee ii yaa jee yy a\\a"];
+EXAMPLES.eve = [EXAMPLES.eve[0], EXAMPLES.eve[1], "ng \u00f1 oe \u00f6 \u014d e aa ee yaa jee \u00f6\u00f6 oeoe"];
+Object.assign(NOTES, {
+  evn: "Ewenkisch (Evenki): ng/\u00f1 \u2192 \u04c8 \u00b7 e \u2192 \u044d immer, \u0435 nur \u00fcber ye/je \u00b7 ya yu yo ye und ja ju jo je \u2192 \u044f \u044e \u0451 \u0435 \u00b7 y \u2192 \u044b \u00b7 Lange Vokale mit dem kombinierenden Makron: Vokal + Makron tippen oder verdoppeln: aa ee ii oo uu yy \u2192 \u0430\u0304 \u044d\u0304 \u0438\u0304 \u043e\u0304 \u0443\u0304 \u044b\u0304, yaa/jaa \u2192 \u044f\u0304, yee/jee \u2192 \u0435\u0304, yuu/juu \u2192 \u044e\u0304, yoo/joo \u2192 \u0451\u0304 \u00b7 Aa und AA ergeben \u0410\u0304 \u00b7 a\\a trennt zwei gleiche Vokale ohne L\u00e4nge \u00b7 shch \u2192 \u0449, \" \u2192 \u044a, ' \u2192 \u044c f\u00fcr Lehnw\u00f6rter \u00b7 Nicht von Muttersprachlern gepr\u00fcft",
+  eve: "Ewenisch (Even): ng/\u00f1 \u2192 \u04c8 \u00b7 oe/\u00f6 \u2192 \u04e9 \u00b7 \u014d \u2192 \u043e\u0304 \u00b7 e \u2192 \u044d immer, \u0435 nur \u00fcber ye/je \u00b7 ya yu yo ye und ja ju jo je \u2192 \u044f \u044e \u0451 \u0435 \u00b7 y \u2192 \u044b \u00b7 Lange Vokale mit dem kombinierenden Makron: Vokal + Makron tippen oder verdoppeln (aa ee ii oo uu yy, yaa yee yuu yoo auch mit j) \u00b7 \u00f6\u00f6 und oeoe \u2192 \u04e9\u0304 \u00b7 a\\a trennt zwei gleiche Vokale ohne L\u00e4nge \u00b7 Die offizielle Orthographie markiert die L\u00e4nge nicht \u00b7 Nicht von Muttersprachlern gepr\u00fcft"
+});
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
 const ruYe = (atStart, afterVowel, prev) =>
