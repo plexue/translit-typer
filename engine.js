@@ -3405,6 +3405,9 @@ REGIONS.find((r) => r.name === 'Balkan und S\u00fcdeuropa').ids.push('aat');
 SCHEMES.aat.group = 'Balkan und S\u00fcdeuropa';
 SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('aat');
 SCRIPT_OF.aat = 'Griechisch';
+/* ---------- Ewenkisch (evn) und Ewenisch (eve): w ergibt \u0432, wie v (L19 in docs/entscheidungen-1.8.2/makron-evn-eve.md, #70) ---------- */
+Object.assign(SCHEMES.evn.map, { w: '\u0432' });
+Object.assign(SCHEMES.eve.map, { w: '\u0432' });
 /* ---------- Chantisch (kca): w ergibt in, wie v (K11 in docs/entscheidungen-1.8.2/chantisch-kasym.md, #86) ---------- */
 Object.assign(SCHEMES.kca.map, { w: '\u0432' });
 /* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/entscheidungen-1.8.3/pontisch.md) ---------- */
@@ -4437,8 +4440,8 @@ Object.assign(NOTES, {
 EXAMPLES.evn = [EXAMPLES.evn[0], EXAMPLES.evn[1], "ng \u00f1 ya yu yo e ye aa ee ii yaa jee yy a\\a"];
 EXAMPLES.eve = [EXAMPLES.eve[0], EXAMPLES.eve[1], "ng \u00f1 oe \u00f6 \u014d e aa ee yaa jee \u00f6\u00f6 oeoe"];
 Object.assign(NOTES, {
-  evn: "Ewenkisch (Evenki): ng/\u00f1 \u2192 \u04c8 \u00b7 e \u2192 \u044d immer, \u0435 nur \u00fcber ye/je \u00b7 ya yu yo ye und ja ju jo je \u2192 \u044f \u044e \u0451 \u0435 \u00b7 y \u2192 \u044b \u00b7 Lange Vokale mit dem kombinierenden Makron: Vokal + Makron tippen oder verdoppeln: aa ee ii oo uu yy \u2192 \u0430\u0304 \u044d\u0304 \u0438\u0304 \u043e\u0304 \u0443\u0304 \u044b\u0304, yaa/jaa \u2192 \u044f\u0304, yee/jee \u2192 \u0435\u0304, yuu/juu \u2192 \u044e\u0304, yoo/joo \u2192 \u0451\u0304 \u00b7 Aa und AA ergeben \u0410\u0304 \u00b7 a\\a trennt zwei gleiche Vokale ohne L\u00e4nge \u00b7 shch \u2192 \u0449, \" \u2192 \u044a, ' \u2192 \u044c f\u00fcr Lehnw\u00f6rter \u00b7 Nicht von Muttersprachlern gepr\u00fcft",
-  eve: "Ewenisch (Even): ng/\u00f1 \u2192 \u04c8 \u00b7 oe/\u00f6 \u2192 \u04e9 \u00b7 \u014d \u2192 \u043e\u0304 \u00b7 e \u2192 \u044d immer, \u0435 nur \u00fcber ye/je \u00b7 ya yu yo ye und ja ju jo je \u2192 \u044f \u044e \u0451 \u0435 \u00b7 y \u2192 \u044b \u00b7 Lange Vokale mit dem kombinierenden Makron: Vokal + Makron tippen oder verdoppeln (aa ee ii oo uu yy, yaa yee yuu yoo auch mit j) \u00b7 \u00f6\u00f6 und oeoe \u2192 \u04e9\u0304 \u00b7 a\\a trennt zwei gleiche Vokale ohne L\u00e4nge \u00b7 Die offizielle Orthographie markiert die L\u00e4nge nicht \u00b7 Nicht von Muttersprachlern gepr\u00fcft"
+  evn: "Ewenkisch (Evenki): ng/\u00f1 \u2192 \u04c8 \u00b7 e \u2192 \u044d immer, \u0435 nur \u00fcber ye/je \u00b7 ya yu yo ye und ja ju jo je \u2192 \u044f \u044e \u0451 \u0435 \u00b7 y \u2192 \u044b \u00b7 w \u2192 \u0432 \u00b7 Lange Vokale mit dem kombinierenden Makron: Vokal + Makron tippen oder verdoppeln: aa ee ii oo uu yy \u2192 \u0430\u0304 \u044d\u0304 \u0438\u0304 \u043e\u0304 \u0443\u0304 \u044b\u0304, yaa/jaa \u2192 \u044f\u0304, yee/jee \u2192 \u0435\u0304, yuu/juu \u2192 \u044e\u0304, yoo/joo \u2192 \u0451\u0304 \u00b7 Aa und AA ergeben \u0410\u0304 \u00b7 a\\a trennt zwei gleiche Vokale ohne L\u00e4nge \u00b7 shch \u2192 \u0449, \" \u2192 \u044a, ' \u2192 \u044c f\u00fcr Lehnw\u00f6rter \u00b7 Nicht von Muttersprachlern gepr\u00fcft",
+  eve: "Ewenisch (Even): ng/\u00f1 \u2192 \u04c8 \u00b7 oe/\u00f6 \u2192 \u04e9 \u00b7 \u014d \u2192 \u043e\u0304 \u00b7 e \u2192 \u044d immer, \u0435 nur \u00fcber ye/je \u00b7 ya yu yo ye und ja ju jo je \u2192 \u044f \u044e \u0451 \u0435 \u00b7 y \u2192 \u044b \u00b7 w \u2192 \u0432 \u00b7 Lange Vokale mit dem kombinierenden Makron: Vokal + Makron tippen oder verdoppeln (aa ee ii oo uu yy, yaa yee yuu yoo auch mit j) \u00b7 \u00f6\u00f6 und oeoe \u2192 \u04e9\u0304 \u00b7 a\\a trennt zwei gleiche Vokale ohne L\u00e4nge \u00b7 Die offizielle Orthographie markiert die L\u00e4nge nicht \u00b7 Nicht von Muttersprachlern gepr\u00fcft"
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
