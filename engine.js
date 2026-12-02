@@ -3405,6 +3405,8 @@ REGIONS.find((r) => r.name === 'Balkan und S\u00fcdeuropa').ids.push('aat');
 SCHEMES.aat.group = 'Balkan und S\u00fcdeuropa';
 SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('aat');
 SCRIPT_OF.aat = 'Griechisch';
+/* ---------- Chantisch (kca): w ergibt in, wie v (K11 in docs/entscheidungen-1.8.2/chantisch-kasym.md, #86) ---------- */
+Object.assign(SCHEMES.kca.map, { w: '\u0432' });
 /* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/entscheidungen-1.8.3/pontisch.md) ---------- */
 /* Eingabe wie Neugriechisch (el) mit den Abweichungen P2, P4, P5. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
 const PNT_EXTRA = {
@@ -4407,6 +4409,14 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   armi: "Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \\ trennt (s\\h). Nicht von Muttersprachlern geprüft.",
   cprt: "Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \\ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Bei Silben ohne Zeichen (ze) bleibt der Konsonant lateinisch, der Vokal wird zum Zeichen (z𐠁). Nicht von Muttersprachlern geprüft."
+});
+/* ---------- Chantisch (kca): Beispiele und Hinweis, Runde 3 (#86) ---------- */
+/* Ueberschreibt EXAMPLES.kca aus 40a-examples-v65.js. Fremde Zeichen stehen als \u-Escapes. */
+Object.assign(EXAMPLES, {
+  kca: ["Khanty \u2014 Khanty-Mansijsk.", "Salekhard, Surgut, Kazym.", "w ng \u00f1 oe \u00f6 ue \u00fc \u00ea tj \u0103 \u0259 lj nj lh"]
+});
+Object.assign(NOTES, {
+  kca: "Nordchantisch (Kasym): ng/\u00f1 \u2192 \u04c8 \u00b7 \u00f6/oe \u2192 \u04e9 \u00b7 \u00fc/ue \u2192 \u045e \u00b7 \u00ea \u2192 \u0454 \u00b7 \u0103 \u2192 \u04d1 \u00b7 \u0259 \u2192 \u04d9 \u00b7 tj \u2192 \u1c8a (Tje) \u00b7 lj \u2192 \u0459 \u00b7 nj \u2192 \u045a \u00b7 lh \u2192 \u0513 \u00b7 v/w \u2192 \u0432 \u00b7 ja jo ju je und ya yo yu ye ergeben \u044f \u0451 \u044e \u0435, f\u00fcr \u0439 + Vokal schreibe j\\a, j\\o, j\\u, j\\e \u00b7 f\u00fcr \u0442 + \u0439, \u043b + \u0439, \u043d + \u0439, \u0443 + \u0435 schreibe t\\j, l\\j, n\\j, u\\e \u00b7 Tje ist neu im Unicode (2024) und fehlt in manchen Schriften \u00b7 Nicht von Muttersprachlern gepr\u00fcft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
