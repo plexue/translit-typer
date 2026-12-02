@@ -21,7 +21,7 @@ Datum: 2026-12-02. Status je Eintrag. Issue: #182, umgesetzt in PR #183 (gemergt
 
 ## Desktoplayout
 
-- Status: Annahme. "Desktoplayout" heißt ab 761 px Breite (`@media (min-width: 761px)`), passend zur vorhandenen Grenze `max-width: 760px`.
+- Status: bestätigt (Nutzer, 2026-12-02: "Bestätige die Annahme zur Grenze von 761 px"). "Desktoplayout" heißt ab 761 px Breite (`@media (min-width: 761px)`), passend zur vorhandenen Grenze `max-width: 760px`.
 - Das Handy-Layout bleibt unverändert. Die Aussage des Nutzers war "zumindest im desktoplayout"; eine Handy-Änderung war nicht verlangt.
 
 ## Stand
