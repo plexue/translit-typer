@@ -1,6 +1,6 @@
 # Offene Punkte / To do
 
-Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.2. Offene Punkte einer Version stehen nur in deren `TODO-x.x.x.md`, erledigte Versionen in `CHANGES.md` (Regeln: `docs/entscheidungen-allgemein/todo-struktur.md`). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
+Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Releases sind bis 2.0.0 ausgesetzt). Nächste Version: 1.8.2. Offene Punkte einer Version stehen nur in deren `TODO-x.x.x.md`, erledigte Versionen in `CHANGES.md` (Regeln: `docs/urs-allgemein/todo-struktur.md`). Diese Datei wird bei jeder Änderung gepflegt und auf `main` übertragen. Die Reihenfolge stellt keine Gewichtung dar.
 
 ## Versionen
 
@@ -15,7 +15,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 | 1.9.0 | Entwurf | Umfang offen | `TODO-1.9.0.md` |
 | 1.9.9 | Entwurf | Links zu Omniglot.com und Wikipedia je Schriftsystem | `TODO-1.9.9.md` |
 | 2.0.0 bis 2.3.0 | Entwurf | Ende der Release-Pause, Themefarben, Schriftart-Auswahl, Tags und Releases | `TODO-2.0.0.md` |
-| 2.5.0 | Entwurf | Lehnwörter (#98); Schriftart-Auswahl (#102) | `docs/entscheidungen-2.5.0/umfang.md` |
+| 2.5.0 | Entwurf | Lehnwörter (#98); Schriftart-Auswahl (#102) | `docs/urs-2.5.0/umfang.md` |
 | 1.0.0 bis 1.8.1 | erledigt | siehe `CHANGES.md` | `CHANGES.md` |
 
 ## Zurückgestellt (kein Termin)
@@ -58,7 +58,7 @@ Stand: Version 1.8.1 (`package.json`; kein Tag, kein GitHub-Release; GitHub-Rele
 
 ## Neue Schriften (Vorschläge von Perplexity)
 
-Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und 17 und der Liste der noch nicht kodierten Schriften. Regionen mit wenigen Einträgen (Südostasien, Afrika, Südasien, Amerika) stehen vorn. Vor dem Bauen wird jede Zuordnung an Quellen geprüft; die Aufwandsangaben sind Schätzungen. Neue Unicode-Schriften brauchen eine Schriftart, die sie darstellt: vorher prüfen, ob es eine passende Noto-Familie gibt. Schriften der Versionen bis 1.8.1 stehen in `CHANGES.md`, die zurückgestellten Schriften in „Zurückgestellt“; sie werden hier nicht noch einmal geführt. Die Punkte stehen als GitHub-Issues (Label `enhancement`); hier steht je Punkt nur der Verweis (Regel: `docs/entscheidungen-allgemein/issues-fuer-grosse-punkte.md`).
+Auswahl nach Omniglot (Schriften nach Kontinenten), den Unicode-Versionen 16 und 17 und der Liste der noch nicht kodierten Schriften. Regionen mit wenigen Einträgen (Südostasien, Afrika, Südasien, Amerika) stehen vorn. Vor dem Bauen wird jede Zuordnung an Quellen geprüft; die Aufwandsangaben sind Schätzungen. Neue Unicode-Schriften brauchen eine Schriftart, die sie darstellt: vorher prüfen, ob es eine passende Noto-Familie gibt. Schriften der Versionen bis 1.8.1 stehen in `CHANGES.md`, die zurückgestellten Schriften in „Zurückgestellt“; sie werden hier nicht noch einmal geführt. Die Punkte stehen als GitHub-Issues (Label `enhancement`); hier steht je Punkt nur der Verweis (Regel: `docs/urs-allgemein/issues-fuer-grosse-punkte.md`).
 
 ### Afrika
 
