@@ -73,3 +73,11 @@ test("Evenki und Ewenisch: Hinweistext vorhanden, kurz und ohne den alten Wortan
     assert.ok(!NOTES[id].includes("am Wortanfang"), id);
   }
 });
+
+test("Evenki und Ewenisch: w und W ergeben \u0432 und \u0412 (L19)", () => {
+  for (const fn of [evn, eve]) check(fn, [["w", "\u0432"], ["W", "\u0412"], ["wa", "\u0432\u0430"]]);
+});
+
+test("Evenki und Ewenisch: Hinweistext nennt w (L20)", () => {
+  for (const id of ["evn", "eve"]) assert.ok(NOTES[id].includes("w \u2192 \u0432"), id);
+});
