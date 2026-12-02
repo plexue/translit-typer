@@ -1,6 +1,6 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V5 (2026-12-02); alle anderen Punkte sind Entwurf.
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V6 (2026-12-02); alle anderen Punkte sind Entwurf.
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
@@ -74,10 +74,14 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Vor dem Build: Meilenstein und Issues der Version stimmen überein.
 - Die bisherige `CHANGES.md` wurde mit Release 1.8.2 archiviert (`CHANGES-archiv.md`).
 
-## Zeichenregel (V6)
+## V6: Zeichenregel als Test (bestätigt 2026-12-02)
 
-- In Code-Dateien (.js, .html) stehen nicht-ASCII-Zeichen als Unicode-Codepoints. Eine Prüfung (CI oder Skript) erzwingt das. Bestandsdateien sammelt ein Issue.
+- In Code-Dateien (.js, .html) stehen nicht-ASCII-Zeichen als Unicode-Codepoints. Ein Test erzwingt das: `tests/ascii.test.js` läuft mit `npm test` (`node --test tests/`). Es gibt kein CI (`.github/workflows/` existiert nicht) und kein eigenes Skript.
+- Umfang: `.js` und `.html`. Ausgeschlossen: `.git`, `node_modules`, `previous-versions`, `docs`, `icons`. Markdown-Dateien und `tests/golden.json` fallen durch die Endung heraus.
+- Bestand: Eine Liste `ALTLASTEN` im Test enthält Dateien mit bekannten Verstößen. Ein zweiter Test schlägt fehl, wenn ein Eintrag fehlt oder die Datei sauber ist, damit die Liste nur kleiner wird.
+- Ein Sammel-Issue verfolgt die Umstellung der Bestandsdateien. Die Regel "nach und nach nachholen" entfällt.
 - Nicht-lateinische Zeichen besonders prüfen.
+- Der Testcode steht im Anhang. Er ist nicht angelegt und braucht Branch und PR (V3, V4). Mit dem Anlegen entfällt der Anhang.
 
 ## Prüfen
 
@@ -96,3 +100,79 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - V3: Ob der Nutzer den Branch-Schutz für `main` aktiviert.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
 - V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; Label-Liste für `release.yml`; Label `bug`.
+- V6: Ob `index.html` unter die Regel fällt (Entitäten außerhalb von `<script>`), ob `.css` dazukommt, wie viele Bestandsdateien verstößen (nicht gelesen), und ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo).
+
+## Anhang: Testcode für V6 (Entwurf, nicht angelegt)
+
+Ziel: `tests/ascii.test.js`. In einer Testumgebung geprüft, nicht im Repo.
+
+```js
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.resolve(__dirname, "..");
+const EXTENSIONS = new Set([".js", ".html"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "previous-versions", "docs", "icons"]);
+
+// Bestand mit bekannten Verstoessen (Pfade relativ zum Wurzelverzeichnis, mit "/").
+// Die Liste darf nur kleiner werden.
+const ALTLASTEN = [];
+
+function collect(dir, out) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!SKIP_DIRS.has(entry.name)) collect(path.join(dir, entry.name), out);
+    } else if (EXTENSIONS.has(path.extname(entry.name))) {
+      out.push(path.join(dir, entry.name));
+    }
+  }
+  return out;
+}
+
+function findNonAscii(file) {
+  const found = [];
+  const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  lines.forEach((line, i) => {
+    let col = 0;
+    for (const ch of line) {
+      col += 1;
+      const cp = ch.codePointAt(0);
+      if (cp > 0x7f) {
+        found.push("Zeile " + (i + 1) + ", Spalte " + col + ": U+" +
+          cp.toString(16).toUpperCase().padStart(4, "0"));
+      }
+    }
+  });
+  return found;
+}
+
+const files = collect(ROOT, []).map((f) => ({
+  file: f,
+  rel: path.relative(ROOT, f).split(path.sep).join("/"),
+}));
+
+test("Code-Dateien enthalten nur ASCII (Rest als Unicode-Codepoints)", () => {
+  const errors = [];
+  for (const { file, rel } of files) {
+    if (ALTLASTEN.includes(rel)) continue;
+    const hits = findNonAscii(file);
+    if (hits.length) {
+      errors.push(rel + " (" + hits.length + " Zeichen), erste: " + hits.slice(0, 3).join("; "));
+    }
+  }
+  assert.deepEqual(errors, [], "Nicht-ASCII-Zeichen gefunden:\n" + errors.join("\n"));
+});
+
+test("ALTLASTEN: jeder Eintrag existiert und verstoesst noch", () => {
+  const errors = [];
+  for (const rel of ALTLASTEN) {
+    const entry = files.find((f) => f.rel === rel);
+    if (!entry) errors.push(rel + ": Datei nicht gefunden, Eintrag entfernen");
+    else if (findNonAscii(entry.file).length === 0) errors.push(rel + ": ist sauber, Eintrag entfernen");
+  }
+  assert.deepEqual(errors, [], errors.join("\n"));
+});
+```
