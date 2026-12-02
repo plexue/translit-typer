@@ -33,6 +33,7 @@ Auftrag des Nutzers am 30.11.2026 (S8 in `selkupisch-runde-3.md`): Neben `sel` w
 - K8 (Annahme): ԓ und ӈ bleiben wie im Bestand (`lh` ergibt ԓ, `ng` und `ñ` ergeben ӈ). Die Quelle schreibt Ԓ und Ӈ; die Codepunkte der Quelle sind nicht geprüft.
 - K9 (bestätigt am 30.11.2026): `kca` bildet das Alphabet der Regeln von 2023 mit 29 Buchstaben ab. Die russischen Buchstaben des Grundschemas bleiben für Lehnwörter unverändert.
 - K10 (bestätigt am 30.11.2026, unverändert lassen): `ja`, `jo`, `ju`, `je` und `ya`, `yo`, `yu`, `ye` ergeben weiterhin я, ё, ю, е. Die Regeln schreiben für ursprünglich chantische Wörter й plus Vokal; wer das meint, schreibt `j\a`, `j\o`, `j\u` oder `j\e`. Das ist eine bewusste Abweichung des Bestands von der Norm.
+- K11 (bestätigt am 02.12.2026, Lesart des Nutzers „Ja, trag das so ein. ist bestätigt.“): `w` ergibt в, `W` ergibt В, wie `v`. Beleg: Die Regeln von 2023 kennen в mit dem Lautwert /w/ (F3); Vorbild im Bestand: `w` ergibt в bei `kjj` (`src/33a-cyrillic-v65.js`). Folge: `v` und `w` ergeben denselben Buchstaben; für `w` entfällt die Warnung „nicht umgewandelt“. Nicht gebaut: Eintrag in `kca` und Test.
 
 ## Ausgangslage (gelesen am 30.11.2026)
 
