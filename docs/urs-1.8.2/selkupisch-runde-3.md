@@ -1,6 +1,6 @@
 # Selkupisch (`sel`): Überarbeitung (Runde 3)
 
-Stand: 30.11.2026 | Status: Entwurf (S5 bis S15 bestätigt; Zeichenlisten am 30.11.2026 gegen Wikipedia en und den Spiegel der Wikipedia ru geprüft)
+Stand: 30.11.2026 | Status: Entwurf (S5 bis S16 bestätigt; Zeichenlisten am 30.11.2026 gegen Wikipedia en und den Spiegel der Wikipedia ru geprüft)
 
 Auftrag des Nutzers am 30.11.2026: Runde 3 ist Selkupisch (`sel`). Damit ist die in `TODO-1.8.2.md` offene „erste Region“ für Runde 3 ersetzt (Status: bestätigt durch den Auftrag). Eine weitere vorhandene kyrillische Sprache wird mitverbessert: Chantisch (`kca`), siehe S8.
 
@@ -26,6 +26,7 @@ Quellen:
 - S13 (bestätigt am 30.11.2026, Option C): Südselkupisch kommt erst nach Version 1.8.5. Runde 3 überarbeitet nur das Nordschema `sel` (Taz). Süd wird später eine Variante von `sel` (Umbau nach D7 und D10 in `TODO-1.8.5.md`). Der offene Punkt steht in `TODO-1.8.6.md` (S15).
 - S14 (bestätigt am 30.11.2026, Lesart des Nutzers „a“): Die erste Südvariante ist Schoschkupisch (Mittelob, 1999); die Antwort „a“ war mehrdeutig, gewählt wurde die zuerst genannte Variante. Ket (1998) und Narym folgen danach; Tjujkum (2023) erst, wenn das Alphabet genauer belegt ist (Annahme zur Reihenfolge). Die ID des Südschemas ist offen und wird erst vor dem Bauen auf Existenz geprüft.
 - S15 (bestätigt am 30.11.2026, Lesart des Nutzers „S15 todo 1.8.6“): Der offene Punkt für Südselkupisch steht in `TODO-1.8.6.md` (Commit `052eb34a`, Blob-SHA `4a8a754b098381a1380385292ebce9ee3136f2b7`). Annahme: Der Umfang von Version 1.8.6 neben N'Ko ist noch zu bestätigen. Der Punkt steht nur dort, nicht zusätzlich in `TODO.md` (T2).
+- S16 (bestätigt am 02.12.2026, Lesart des Nutzers „4 a“): Die Eingaben `ye=`, `je=`, `yo=`, `jo=`, `yu=`, `ju=`, `ya=`, `ja=` und `eh=` bleiben in `src/36a-selkup.js` (Blob-SHA `d243425`). Sie ergeben den jeweiligen Vokal mit kombinierendem Makron (U+0304), wie bei den Grundeingaben in S12. Damit ist die Annahme zu mehrbuchstabigen Eingaben in S12 für diese Einträge bestätigt. Quelle der Frage: #147.
 
 ## Ausgangslage (gelesen am 30.11.2026)
 
