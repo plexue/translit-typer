@@ -1,6 +1,6 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V6 (2026-12-02); alle anderen Punkte sind Entwurf.
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V6 (2026-12-02); V7 ist als Entwurf aufgenommen; alle anderen Punkte sind Entwurf.
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
@@ -56,11 +56,13 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 - Standard-Schlüsselwörter ("Closes #n") im PR, wenn das Issue ganz erledigt ist. Der Merge durch den Nutzer schließt es. Eine eigene Bestätigung entfällt dafür.
 
-## Bestätigungen (V7)
+## V7: Bestätigungen bündeln (Entwurf, 2026-12-02)
 
-- Eine Bestätigung deckt einen genannten Plan ab (zum Beispiel Branch, Datei, PR).
-- Einzeln bestätigt werden: Issue ändern oder schließen, Meilenstein oder Label anlegen, Löschen, Release.
-- Neue Issues: vorab Titel, Text, Label, Meilenstein nennen; vorher Titelsuche (Treffer melden). Nutzertext kommt wörtlich ins Issue. Nachher zurücklesen und melden.
+- Plan-Bestätigung (einmal je Plan): Branch anlegen, Dateien auf einem Branch pushen, PR anlegen. Perplexity nennt vorher Branch, Dateien, geänderte und wörtlich bleibende Abschnitte, PR-Titel und -Beschreibung. Das "ja" des Nutzers deckt den Plan ab. Ob der PR dazugehört, ist offen.
+- Einzelbestätigung: Issue ändern oder schließen, Meilenstein oder Label anlegen, Löschen, Release. Jeweils mit Titel, Text, Label, Meilenstein.
+- Nur der Nutzer: Merge, Tags, Releases, lokale Git-Befehle.
+- Neue Issues: vorab Titel, Text, Label, Meilenstein nennen; vorher Titelsuche (Treffer melden). Nutzertext kommt wörtlich ins Issue. Nachher zurücklesen und melden. Das bleibt, auch bei Plan-Bestätigung.
+- Technische Grenze: Der GitHub-Connector verlangt pro Schreibaufruf eine eigene Freigabe, gebunden an die genauen Argumente (`urs-pushes.md`, Abschnitt "Einschränkung (technisch)"). Die Plan-Bestätigung spart nur Rückfragen im Chat, nicht diese Freigabe. Welche Einstellungen der Connector bietet, ist nicht gelesen.
 
 ## V2: CHANGES.md und Release Notes (bestätigt 2026-12-02, Option B)
 
@@ -100,7 +102,8 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - V3: Ob der Nutzer den Branch-Schutz für `main` aktiviert.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
 - V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; Label-Liste für `release.yml`; Label `bug`.
-- V6: Ob `index.html` unter die Regel fällt (Entitäten außerhalb von `<script>`), ob `.css` dazukommt, wie viele Bestandsdateien verstößen (nicht gelesen), und ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo).
+- V6: Ob `index.html` unter die Regel fällt (Entitäten außerhalb von `<script>`), ob `.css` dazukommt, wie viele Bestandsdateien verstoßen (nicht gelesen), und ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo).
+- V7: Ob der PR zur Plan-Bestätigung gehört; ausdrückliche Bestätigung von V7 (bisher nur Entwurf); Connector-Einstellungen für Freigaben (nicht gelesen, vom Nutzer zu prüfen).
 
 ## Anhang: Testcode für V6 (Entwurf, nicht angelegt)
 
