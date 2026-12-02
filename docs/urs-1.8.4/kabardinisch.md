@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Dreiergruppen festgelegt. Gruppen 1 bis 8 sind besprochen (Status je Zeile in der Tabelle). Die Einträge ab Zeile 30 hat der Nutzer selbst eingetragen; sie sind nicht bestätigt (Status "—"). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
+Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 10 sind besprochen (ab Gruppe 10 mit sieben Konsonanten je Gruppe; Status je Zeile in der Tabelle). Die Einträge ab Zeile 42 hat der Nutzer selbst eingetragen; sie sind nicht bestätigt (Status "—"). Vokale, ъ, ь und die einzelne Palochka sind noch nicht besprochen.
 
 ## Entscheidungen
 
@@ -18,7 +18,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Dreiergruppen fe
 | K2 | Welche Schrift? | Kyrillisch, 59 Buchstaben nach der Tabelle unten | Annahme |
 | K3 | Welche Quellen? | Fandom (vom Nutzer genannt), Wikipedia, Omniglot; für Vokale zusätzlich wikipedia.ru | bestätigt (Auftrag 2026-12-02), wikipedia.ru nicht gelesen |
 | K4 | Wird Чӏ aufgenommen? | Ja, als dialektale Variante; Eingabe `ch'` | bestätigt (Nutzer 2026-12-02) |
-| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen; Vokale, ъ, ь und die einzelne Palochka folgen | in Arbeit |
+| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen (Gruppen 1 bis 9), ab Gruppe 10 in Gruppen zu sieben; Vokale, ъ, ь und die einzelne Palochka folgen | in Arbeit |
 | K6 | Gibt es weitere Schriften (Latein nach ADDER, Perso-Arabisch)? | Nicht Teil dieses Entwurfs | offen |
 | K7 | Dialektale Lautwerte von Кӏ und Дж | Betreffen die Aussprache, nicht die Schreibung; die Tabelle nennt beide | Annahme |
 | K8 | Zeichen im Code | Nicht-ASCII als `\uXXXX` (Palochka Ӏ U+04C0, ӏ U+04CF) nach der Zeichenregel | Annahme |
@@ -64,18 +64,18 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 27 | Л л | [ɮ] oder [l] | `l` | bestätigt | |
 | 28 | Лъ лъ | [ɬ] | `lh` | bestätigt | Kürzel |
 | 29 | Лӏ лӏ | [ɬʼ] | `l'` oder `lh'` | bestätigt | |
-| 30 | М м | [m] | `m` | — | |
-| 31 | Н н | [n] | `n` | — | |
+| 30 | М м | [m] | `m` | bestätigt | |
+| 31 | Н н | [n] | `n` | bestätigt | |
 | 32 | О о | [ɜw] / [wa] | — | — | Fandom: [aw/wa] |
-| 33 | П п | [p] | `p` | — | |
-| 34 | Пӏ пӏ | [pʼ] | `p` | — | |
-| 35 | Р р | [r] | `r` | — | |
-| 36 | С с | [s] | `s` | — | |
-| 37 | Т т | [t] | `t` | — | |
-| 38 | Тӏ тӏ | [tʼ] | `t'` | — | |
+| 33 | П п | [p] | `p` | bestätigt | |
+| 34 | Пӏ пӏ | [pʼ] | `p'` | bestätigt | |
+| 35 | Р р | [r] | `r` | bestätigt | |
+| 36 | С с | [s] | `s` | bestätigt | |
+| 37 | Т т | [t] | `t` | bestätigt | т+с als `t\s` |
+| 38 | Тӏ тӏ | [tʼ] | `t'` | bestätigt | |
 | 39 | У у | [w/əw] | — | — | |
-| 40 | Ф ф | [f] | `f` | — | |
-| 41 | Фӏ фӏ | [fʼ] | `f'` | — | |
+| 40 | Ф ф | [f] | `f` | bestätigt | |
+| 41 | Фӏ фӏ | [fʼ] | `f'` | bestätigt | |
 | 42 | Х х | [x] | x | — | |
 | 43 | Ху ху | [xʷ] | xu | — | |
 | 44 | Хъ хъ | [χ] | xh | — | |
