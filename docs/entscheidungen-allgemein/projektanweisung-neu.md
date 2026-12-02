@@ -12,7 +12,7 @@ Gelesen am 2026-12-01 (Blob-SHA auf `main`): `todo-struktur.md` (df934f43), `iss
 |-----|--------------------|------------|--------|
 | P1 | `TODO.md`: Perplexity pflegt Verweiszeilen und Tabelle „Versionen“ (`todo-struktur.md`, T2, T8, T9, T11) | `TODO.md` gehört nur dem Nutzer; Perplexity liest, schreibt nie hinein | Entwurf |
 | P2 | `TODO-x.x.x.md` als Plan-Datei je Version (`todo-struktur.md`, T2, T3, T6) | Umfang und Reihenfolge stehen in `docs/entscheidungen-x.y.z/umfang.md`; `TODO-x.x.x.md` wird nicht mehr gepflegt und aufgelöst | Entwurf |
-| P3 | `DONE.md` als Erledigt-Liste (`todo-struktur.md`, T1, T7) | `DONE.md` wird nicht mehr gepflegt und aufgelöst; Release-Einträge stehen in `CHANGES.md` | Entwurf |
+| P3 | `DONE.md` als Erledigt-Liste (`todo-struktur.md`, T1, T7) | `DONE.md` wird nicht mehr gepflegt und aufgelöst; Release-Einträge stehen in `CHANGES.md` | bestätigt (2026-12-02, `done-md-aufloesen.md`) |
 | P4 | Jedes Issue bekommt einen Meilenstein (`issues-fuer-grosse-punkte.md`, Abschnitt „Ablage“) | Eine Version mit Meilenstein wird erst angelegt, wenn sie mindestens zwei konkrete Issues hat | Entwurf |
 | P5 | Schwelle „größer“ für Issues (`issues-fuer-grosse-punkte.md`, Annahme) | Ein Issue ist die Detailfassung eines Punkts mit offenen Fragen, Quellen oder Diskussionsbedarf | Entwurf |
 | P6 | Issues anlegen nur nach Bestätigung im Einzelfall (`issues-fuer-grosse-punkte.md`) | Neue Issues darf Perplexity nach Vorabmeldung (Titel, Text, Label, Meilenstein) anlegen; Ändern, Schließen und Zuordnen brauchen eine eigene Bestätigung | Entwurf |
@@ -34,4 +34,3 @@ Gelesen am 2026-12-01 (Blob-SHA auf `main`): `todo-struktur.md` (df934f43), `iss
 - Ob das Label `bug` weiter genutzt wird (P7).
 - G2, G4, G5 in `entscheidungsdateien.md` sind seit 2026-11-29 unbestätigt.
 - Name und Ort des Archivs von `CHANGES.md` (Release 1.8.2).
-- Ob `DONE.md` vor der Auflösung nach `CHANGES.md` oder ins Archiv übernommen wird.
