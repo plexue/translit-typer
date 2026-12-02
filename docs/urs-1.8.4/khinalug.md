@@ -38,6 +38,7 @@ Auftrag des Nutzers (2026-12-02): zuerst „Wir verwenden das Alphabet von Deše
 | T9 | Weitere Sonderzeichen | `ş` → ш und `ı` → ы zusätzlich zu `sh` und `y` (Nutzer: „Ja. Machen wir so.“) | bestätigt | 2026-12-02 |
 | T10 | Ejektive (кӏ, пӏ, тӏ, цӏ, чӏ) | mit `'` hinter dem Konsonanten tippen (Nutzer: „Weiterhin will ich dass ejektive mit ' getippt werden.“); konkretisiert K5. Folge: `k'` ergibt кӏ, nicht кь; кь, хь und гь werden über `kj`, `xj` und `h` getippt | bestätigt (Prinzip), Einzelheiten offen | 2026-12-02 |
 | T11 | Tasten für гӏ und хӏ; Alias `\|` | гӏ über `g'`, `g\|` und `ʕ`; хӏ über `x'`, `x\|` und `hh`; `ʕ` und `hh` (Latein 2007) gelten zusätzlich (Nutzer: „Ja, nimm ʕ und hh als T11 auf“). `\|` bleibt neben `'` für alle Ejektive gültig (Nutzer: „1 beide Varianten sollen verfügbar sein. (Entschieden)“; Lesart: beide = `'` und `\|`) | bestätigt | 2026-12-02 |
+| T12 | Taste `'` und Kürzel (Frage 5) | `'` ergibt kein ь mehr (ersetzt K5, Satz „bleibt als ь erhalten“); es gilt nur als Ejektiv-Zeichen nach k, p, t, c, ts, ch, g, x (T10, T11), sonst unbelegt. аь, оь, уь nur über `ä`, `ö`, `ü` und `ae`, `oe`, `ue` (Nutzer: „аь, оь, уь sollen nur ä ö ü und ae oe ue sein. Bestätigt.“); `a'`, `o'`, `u'` entfallen. кь, гь, хь über `kj`, `h`, `xj`. Kürzel `gh`, `q`, `kj`, `xq`, `xj` und `"` → ъ bleiben (Nutzer: „B“; Lesart: die Kürzel bleiben) | bestätigt | 2026-12-02 |
 
 ## Beispieltext (Entwurf, nicht im Issue geändert)
 
@@ -61,7 +62,7 @@ Nicht geändert, offen: „джыьраь“ (ыь ist in keinem der Alphabete e
 
 ## Offene Punkte
 
-- Tasten: allgemeine Tasten, Fortis, Ejektive und Pharyngale entschieden (T1 bis T11); offen sind die Kürzel `gh`, `q`, `kj`, `xq`, `xj` (Frage 5).
+- Tasten: allgemeine Tasten, Fortis, Ejektive, Pharyngale, `'` und Kürzel entschieden (T1 bis T12); offen sind die Trefferpriorität der Engine (nicht gelesen) und das Verhalten von `'` an unbelegten Stellen (Annahme: bleibt als Zeichen `'` stehen).
 - Beispieltext: „джыьраь“, „Кхунакхенд“; Änderung im Issue #126 nur auf ausdrücklichen Auftrag.
 - B2 (Palochka-Codepoint, Groß-/Kleinschreibung): siehe `docs/urs-1.8.5/palochka.md` (Version 1.8.5, Issue #170).
 - Beispiele (EXAMPLES, NOTES) für kjj anpassen.
