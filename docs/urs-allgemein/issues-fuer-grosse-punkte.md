@@ -50,4 +50,4 @@ Es werden die vorhandenen Standardlabels des Repos genutzt: `enhancement` für F
 ## Folgeänderungen (nicht Teil dieser Datei)
 
 - Projektregel „Offene Punkte“ um die Ausnahme für Verweiszeilen ergänzen.
-- Verweis in `docs/entscheidungen-allgemein/todo-struktur.md`.
+- Verweis in `docs/urs-allgemein/todo-struktur.md`.

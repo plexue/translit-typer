@@ -2,8 +2,8 @@
 
 Stand: 2026-12-02. Status: bestätigt (Wahl b), Annahme (Folgen).
 Auftrag des Nutzers (2026-12-02): "Weg 2 wählen und B7 entscheiden" (Antwort auf die Frage, ob B7 vor Abschluss von Runde 1 entschieden wird, Weg 1: offen lassen, Weg 2: jetzt entscheiden) und "Wahl b für Issue 73 wählen" (Antwort auf die Wahl a bis c).
-Vorausgegangen: Am 2026-11-29 war Wahl c (offen lassen, bis Runde 1 abgeschlossen ist) bestätigt, siehe B7 in docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md; diese Datei bleibt unverändert. Das Issue ist #73.
-Gelesen am 2026-12-02: Issue #73 (Stand open, Meilenstein 1.8.3), docs/entscheidungen-1.8.2/pruefung-bestandsschriften.md (Blob aab04d7), docs/entscheidungen-1.8.3/runde-3.md (Blob ce2b613). Nicht gelesen: TODO-2.0.0.md, TODO-1.8.3.md.
+Vorausgegangen: Am 2026-11-29 war Wahl c (offen lassen, bis Runde 1 abgeschlossen ist) bestätigt, siehe B7 in docs/urs-1.8.2/pruefung-bestandsschriften.md; diese Datei bleibt unverändert. Das Issue ist #73.
+Gelesen am 2026-12-02: Issue #73 (Stand open, Meilenstein 1.8.3), docs/urs-1.8.2/pruefung-bestandsschriften.md (Blob aab04d7), docs/urs-1.8.3/runde-3.md (Blob ce2b613). Nicht gelesen: TODO-2.0.0.md, TODO-1.8.3.md.
 
 ## Entscheidung
 

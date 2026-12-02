@@ -31,6 +31,6 @@ Datum: 30.11.2026. Status je Punkt in der Zeile. Gelesen am 30.11.2026: `src/00-
 
 - Weitere Diphthonge (ωυ und andere): ob sie eigene Tasten bekommen, ist offen.
 - Ob B1 („jede weitere Runde eine Patch-Version“) wegen E12 angepasst wird.
-- Ob diese Datei dem Aufbau aus `docs/entscheidungen-allgemein/entscheidungsdateien.md` folgt: Annahme, dass sie als kleine Datei ohne eigene Fragen und Zeichenliste eine Datei bleibt (G2 dort ist selbst Annahme).
+- Ob diese Datei dem Aufbau aus `docs/urs-allgemein/urs-dateien.md` folgt: Annahme, dass sie als kleine Datei ohne eigene Fragen und Zeichenliste eine Datei bleibt (G2 dort ist selbst Annahme).
 - Die alten `el`-Einträge in `src/36-examples-a.js` und `src/37-notes-a.js` bleiben als überschriebene Altdaten stehen; Aufräumen steht offen.
 - `tests/ui-smoke.test.js` und `src/35x-cypriot.js` sind nicht gelesen (der Testlauf war grün).

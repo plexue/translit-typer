@@ -1,6 +1,6 @@
 # Entscheidung: Links zu Omniglot.com und Wikipedia je Schriftsystem, Version 1.9.9
 
-Datum: 30.11.2026. Status je Punkt in der Zeile. Aufbau nach dem Muster von `docs/entscheidungen-1.8.2/el-eingabe.md`; ob der neue Aufbau aus `entscheidungsdateien.md` (PR #25) etwas anderes verlangt, ist nicht gelesen. Nicht gelesen: `index.html`, `script.js`, `style.css`, `src/`.
+Datum: 30.11.2026. Status je Punkt in der Zeile. Aufbau nach dem Muster von `docs/urs-1.8.2/el-eingabe.md`; ob der neue Aufbau aus `urs-dateien.md` (PR #25) etwas anderes verlangt, ist nicht gelesen. Nicht gelesen: `index.html`, `script.js`, `style.css`, `src/`.
 
 ## Entscheidungen
 

@@ -1,6 +1,6 @@
 # Akzente im Altkirchenslavischen (`cu`), Zeichenliste Version 1.8.2
 
-Stand: 2026-11-29. Status: Annahme, nicht gegen UTN #41 Abschnitt 2.4 geprüft; die Codepoints und Namen sind mit Python `unicodedata` (Unicode 15.0.0) geprüft (siehe unten). Aufgeteilt am 2026-11-29 aus `docs/entscheidungen-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen, danach am 2026-11-29 mit der Prüfung aktualisiert. Die Entscheidungen E3, E6 und E7 zu dieser Liste stehen in `akzente-cu-e01-e10.md`.
+Stand: 2026-11-29. Status: Annahme, nicht gegen UTN #41 Abschnitt 2.4 geprüft; die Codepoints und Namen sind mit Python `unicodedata` (Unicode 15.0.0) geprüft (siehe unten). Aufgeteilt am 2026-11-29 aus `docs/urs-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen, danach am 2026-11-29 mit der Prüfung aktualisiert. Die Entscheidungen E3, E6 und E7 zu dieser Liste stehen in `akzente-cu-e01-e10.md`.
 
 ## Zeichenliste (Annahme, nicht gegen UTN #41 Abschnitt 2.4 geprüft)
 

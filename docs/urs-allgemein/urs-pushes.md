@@ -6,7 +6,7 @@ Datum: 30.11.2026. Status: bestätigt (Auftrag des Nutzers im Chat: „Ich möch
 
 ## Entscheidung
 
-- Pushes von Entscheidungsdateien (`docs/entscheidungen-*/`) und der dazugehörigen Nachträge in `TODO.md`, `DONE.md` und `TODO-x.x.x.md` erfolgen ohne Rückfrage im Chat, wenn der Nutzer die Entscheidung im Chat gegeben hat.
+- Pushes von Entscheidungsdateien (`docs/urs-*/`) und der dazugehörigen Nachträge in `TODO.md`, `DONE.md` und `TODO-x.x.x.md` erfolgen ohne Rückfrage im Chat, wenn der Nutzer die Entscheidung im Chat gegeben hat.
 - Vor dem Push nennt Perplexity, welche Abschnitte sich ändern und welche wörtlich bleiben. Nach dem Push meldet sie Datei, Branch und Commit-ID.
 - Ziel bleibt ein Branch; direkt auf `main` nur reine Nachträge in einer Datei (Regel aus den Projektanweisungen).
 
