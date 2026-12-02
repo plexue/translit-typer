@@ -1,6 +1,6 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V7 (2026-12-02). Offen bleiben der Branch-Schutz (V3), die Label-Liste (V5) und V8 (noch nicht besprochen).
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V7 (2026-12-02). Offen bleiben die Label-Liste (V5) und V8 (noch nicht besprochen).
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
@@ -28,11 +28,17 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Pro Eintrag Datum und Status (Entwurf, bestätigt, Annahme). "Bestätigt" erst nach ausdrücklicher Bestätigung.
 - Schriftsysteme: Wikipedia und Omniglot.com sind die Grundlage, dazu https://languages.fandom.com/.
 
-## V3: Kein Push auf main (bestätigt 2026-12-02)
+## V3: Kein Push auf main (bestätigt 2026-12-02, Ersatzlösung Option C)
 
 - Alles läuft über Branch und Pull Request, auch kleine Nachträge in einer Datei. Die bisherige Ausnahme "auf main nur reine Nachträge in einer Datei, nur mit Zustimmung" entfällt. Kein Push auf `main`.
 - Pushes von Entscheidungsdateien auf Branches ohne Rückfrage (`urs-pushes.md`) bleiben unberührt.
-- Branch-Schutz für `main`: Auf dem Konto des Nutzers nicht möglich (Nutzer, 2026-12-02). Laut GitHub-Dokumentation sind Branch-Schutz und Rulesets in privaten Repositories erst mit GitHub Pro, Team oder Enterprise verfügbar ([Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)). Eine Ersatzlösung wird gesucht (siehe Offene Punkte). Bis dahin gilt die Textregel: Perplexity schreibt nie auf `main` und führt keinen Merge aus.
+- Branch-Schutz für `main`: Auf dem Konto des Nutzers nicht möglich (Nutzer, 2026-12-02). Laut GitHub-Dokumentation sind Branch-Schutz und Rulesets in privaten Repositories erst mit GitHub Pro, Team oder Enterprise verfügbar ([Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)).
+- Ersatzlösung: Option C (Nutzer, 2026-12-02). Es gibt keine serverseitige Sperre. Sie besteht aus vier Teilen:
+- 1. Textregel: Perplexity schreibt nie auf `main` und führt keinen Merge aus.
+- 2. Lokaler `pre-push`-Hook für Pushes des Nutzers (`git config core.hooksPath .githooks`). Er wirkt nur lokal, ist mit `--no-verify` umgehbar und erreicht keine Pushes über den GitHub-Connector. Das Skript steht im Anhang 2; die Einrichtung macht der Nutzer.
+- 3. Kontrolle im Nachhinein: Auf Wunsch des Nutzers und bei der Release-Vorbereitung liest Perplexity die letzten Commits auf `main` und meldet jeden Commit ohne zugehörigen PR. Das verhindert nichts, es macht Verstöße nur sichtbar.
+- 4. Zusätzliche Hürde: Der Connector verlangt pro Schreibaufruf eine eigene Freigabe (V7).
+- Nicht gewählt: GitHub Pro (serverseitige Sperre im privaten Repository) und ein öffentliches Repository. Der Nutzer kann später wechseln; dann wird dieser Abschnitt angepasst.
 
 ## V4: Branches und Pushes (bestätigt 2026-12-02)
 
@@ -100,7 +106,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 ## Offene Punkte
 
 - V1: Inhalt der Plan-Dateien der Versionen größer als 1.8.3 ist nicht gelesen. Laut `TODO.md` stehen die Pläne in `TODO-x.x.x.md`, nur 2.5.0 hat `umfang.md`; die `TODO-x.x.x.md` werden nach `projektanweisung-neu.md` aufgelöst. Wie sie in Meilenstein und Issues überführt werden, ist offen.
-- V3: Ersatzlösung für den fehlenden Branch-Schutz (privates Repository, Konto ohne Pro). Optionen werden gesucht.
+- V3: Der Hook (Anhang 2) ist nicht getestet. Offen ist, ob die Hook-Datei als `.githooks/pre-push` ins Repository kommt (dann Branch und PR) oder nur lokal liegt. Ob das Repository privat ist, stammt aus der Angabe des Nutzers, nicht aus einer Abfrage.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
 - V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; die Label-Liste folgt im Anschluss; Label `bug`.
 - V6: Ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo). Der Bestand wird später gezählt und korrigiert.
@@ -180,4 +186,20 @@ test("ALTLASTEN: jeder Eintrag existiert und verstoesst noch", () => {
   }
   assert.deepEqual(errors, [], errors.join("\n"));
 });
+```
+
+## Anhang 2: Hook für V3 (Entwurf, nicht getestet)
+
+Ziel: `.githooks/pre-push`, Einrichtung einmal je Klon mit `git config core.hooksPath .githooks`. Der Aufbau folgt dem Beispiel aus einer Webquelle; geprüft wurde er nicht.
+
+```sh
+#!/bin/sh
+while read local_ref local_sha remote_ref remote_sha
+do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Push nach main gesperrt. Branch und Pull Request verwenden." >&2
+    exit 1
+  fi
+done
+exit 0
 ```
