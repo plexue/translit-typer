@@ -1,0 +1,5 @@
+/* ---------- Hinweis fuer N'Ko (nko), E21 (docs/urs-1.8.6/nko.md) ---------- */
+/* Ueberschreibt den kuerzeren Eintrag in 37-notes-a.js. Fremde Schriftzeichen stehen als \u-Escapes. */
+Object.assign(NOTES, {
+  nko: "Alphabet, rechts nach links, Vokale als eigene Buchstaben \u00B7 e \u2192 \u07CB \u00B7 \u025B \u2192 \u07CD \u00B7 o \u2192 \u07CF \u00B7 \u0254 \u2192 \u07D0 \u00B7 n vor Vokal \u2192 \u07E3, sonst \u07D2 (auch n' und \u014B) \u00B7 ny/\u0272 \u2192 \u07E2 \u00B7 gb/g \u2192 \u07DC \u00B7 ch/c \u2192 \u07D7 \u00B7 j \u2192 \u07D6 \u00B7 T\u00F6ne: \u00E1 \u2192 \u07EB \u00B7 \u00E0 \u2192 \u07EC \u00B7 \u01CE \u2192 \u07ED \u00B7 \u00E2 \u2192 \u07EE \u00B7 \u0101 \u2192 \u07EF \u00B7 ~ hinter Vokal oder Ziffer \u2192 \u07F2 \u00B7 \u00E4 \u00F6 \u00FC \u2192 \u07F3 \u00B7 + mit K\u00FCrzel f\u00FCr seltene Zeichen: +dg \u07D1 \u00B7 +nw \u07E0 \u00B7 +nyw \u07E7 \u00B7 +jj \u07E8 \u00B7 +jc \u07E9 \u00B7 +jr \u07EA (archaisch) \u00B7 +h \u07F4 \u00B7 +l \u07F5 \u00B7 +gbak \u07F7 \u00B7 +, +( +) +[ +] \u00B7 Ziffern \u2192 \u07C0\u2013\u07C9 \u00B7 , ! ? ; \u2192 \u07F8 \u07F9 \u061F \u061B \u00B7 Nicht von Muttersprachlern gepr\u00FCft."
+});
