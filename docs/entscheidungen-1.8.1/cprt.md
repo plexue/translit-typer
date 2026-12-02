@@ -12,7 +12,7 @@ Quellen: Unicode-Zeichendatenbank (Namen und Codepunkte, mit Python `unicodedata
 |-----|-------|-----------|--------|-------|
 | C1 | Eingabeform | Silbe für Silbe wie bei Linear B (`a-to-ro-po-se`); `-` und `\` werden nicht ausgegeben; Großbuchstaben gelten klein | bestätigt | 2026-11-29 |
 | C2 | Reihen mit Doppelwert (g, kh zu k; b, ph zu p; d, th zu t) | nur die Silben aus Tabelle 1 (ohne Aliase); Alternative: Aliase zusätzlich | bestätigt (ohne Aliase) | 2026-11-29 |
-| C3 | Silben ohne Zeichen | unverändert als lateinischer Text stehen lassen wie bei `linb` | bestätigt | 2026-11-29 |
+| C3 | Silben ohne Zeichen | Der Konsonant bleibt lateinisch, der Vokal wird zum Zeichen (`ze` ergibt `z` plus U+10801). Ursprünglich: unverändert als lateinischer Text stehen lassen wie bei `linb` | bestätigt, präzisiert | 2026-12-02 (ursprünglich 2026-11-29) |
 | C4 | Worttrenner | keiner; Leerzeichen bleibt, `\|` bleibt unverändert (anders als bei `linb`) | bestätigt | 2026-11-29 |
 | C5 | Schriftgruppe | „Antike und frühe Alphabete“ (`got ital glag linb`) | bestätigt | 2026-11-29 |
 | C6 | Beispiele und Hinweis | wie unten | bestätigt | 2026-11-29 |
@@ -24,7 +24,8 @@ Quellen: Unicode-Zeichendatenbank (Namen und Codepunkte, mit Python `unicodedata
 1. Die Eingabe wird NFC-normalisiert und in Kleinbuchstaben gewandelt.
 2. Von links nach rechts gilt die längste Übereinstimmung zuerst (alle Schlüssel in Tabelle 1 haben ein oder zwei Buchstaben).
 3. `-` und `\` werden übersprungen und nicht ausgegeben (`a-to` und `a\to` ergeben dasselbe).
-4. Alles andere (Silben ohne Zeichen, einzelne Konsonanten, Ziffern, Satzzeichen, Leerzeichen) bleibt unverändert.
+4. Silben ohne Zeichen (C3): Der Konsonant bleibt lateinisch, der Vokal wird zum Zeichen (`ze` ergibt `z` plus U+10801), weil nach Regel 2 der einzelne Vokal übereinstimmt.
+5. Alles andere (einzelne Konsonanten, Ziffern, Satzzeichen, Leerzeichen) bleibt unverändert.
 
 ## Tabelle 1: Alle 55 Zeichen
 
@@ -101,7 +102,7 @@ Die Doppelwerte stammen aus dem Wissen des Assistenten über die Schrift und sin
 
 - **C1 Eingabeform:** wie bei Linear B, also silbenweise mit Bindestrich. Ein Wort wie `a-to-ro-po-se` ergibt 𐠀 𐠰 𐠦 𐠡 𐠩 (ohne Leerzeichen geschrieben).
 - **C2 Aliase:** ohne Aliase, damit der Konverter so einfach bleibt wie `linb`. Die Alternative (Tabelle 2) ist verworfen; `da` bleibt also unverändert.
-- **C3 Silben ohne Zeichen:** unverändert lassen. Ein Test hält das fest (zum Beispiel `ze` bleibt `ze`).
+- **C3 Silben ohne Zeichen:** Der Konsonant bleibt lateinisch, der Vokal wird zum Zeichen (`ze` ergibt `z` plus U+10801). Ursprünglich (2026-11-29): unverändert lassen, ein Test halte das fest (`ze` bleibt `ze`). Präzisiert am 2026-12-02 (Issue #75) nach den Regeln 2 und 4 und dem Hinweis in `src/40h-texts-v181.js`. Auftrag des Nutzers (2026-12-02): „Ich akzeptiere deine Änderungsvorschläge. Bitte setze sie um.“ Ob ein Test zu `ze` besteht, ist nicht gelesen.
 - **C4 Worttrenner:** keiner. Der Block hat kein eigenes Trennzeichen; `linb` benutzt dafür das Zeichen U+10101 des ägäischen Zahlenblocks, das hier nicht übernommen wird.
 - **C5 Schriftgruppe:** „Antike und frühe Alphabete“, wo Linear B steht.
 - **C6 Beispiele:** wie unten.
@@ -114,7 +115,7 @@ Eigene Wörter und Ortsnamen, silbenweise nach der Regel geschrieben. Die Schrei
 - Zeile 2: `pa-po-se, ku-ri-o-ne, ta-ma-so-se, sa-la-mi-ne, ki-ti-o-ne`
 - Zeile 3: `a e i o u ja jo ka ke ki ko ku la le li lo lu ma me mi mo mu na ne ni no nu pa pe pi po pu ra re ri ro ru sa se si so su ta te ti to tu wa we wi wo xa xe za zo`
 
-Hinweis (höchstens 450 Zeichen): „Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Silben ohne Zeichen bleiben lateinisch. Nicht von Muttersprachlern geprüft.“
+Hinweis (höchstens 450 Zeichen): „Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Bei Silben ohne Zeichen (ze) bleibt der Konsonant lateinisch, der Vokal wird zum Zeichen (z𐠁). Nicht von Muttersprachlern geprüft.“
 
 ## Umsetzung (bestätigt)
 
