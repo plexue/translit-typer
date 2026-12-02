@@ -1,6 +1,6 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt ist nur V1 (2026-12-02); alle anderen Punkte sind Entwurf.
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind nur V1 und V2 (2026-12-02); alle anderen Punkte sind Entwurf.
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
@@ -37,7 +37,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 
 ## Vorlagen statt Textregeln (V5)
 
-- `.github/pull_request_template.md`: Neu, Geändert, Tests, Bekannte Einschränkungen, Nicht Teil dieses PR.
+- `.github/pull_request_template.md`: Neu, Geändert, Tests, Bekannte Einschränkungen, Nicht Teil dieses PR. (Datei existiert bereits; Inhalt nicht gelesen.)
 - `.github/ISSUE_TEMPLATE/`: Formulare setzen die Labels `perplexity` und `enhancement`.
 - Release-Checkliste als Issue-Vorlage (aus README.md, Abschnitt "Versionen und Releases").
 - PR-Titel: "Version x.y.z: Kurzbeschreibung" oder "Doku: Kurzbeschreibung".
@@ -52,12 +52,17 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Einzeln bestätigt werden: Issue ändern oder schließen, Meilenstein oder Label anlegen, Löschen, Release.
 - Neue Issues: vorab Titel, Text, Label, Meilenstein nennen; vorher Titelsuche (Treffer melden). Nutzertext kommt wörtlich ins Issue. Nachher zurücklesen und melden.
 
-## Release (V2)
+## V2: CHANGES.md und Release Notes (bestätigt 2026-12-02, Option B)
 
-- Release Notes werden aus PR-Titeln und Labels erzeugt (`.github/release.yml`). `CHANGES.md` übernimmt sie; der Entwurf geht per Branch und PR und wird gesichtet.
+- Die GitHub-Release-Notes werden aus PR-Titeln und Labels erzeugt (`.github/release.yml`, nach Labels gruppiert). Sie tragen die vollständige Liste der Issues und PRs.
+- `CHANGES.md` behält pro Version nur: eine Kurzbeschreibung (Neu, Geändert) mit Issue-Nummern, die Zählwerte (Schriften, Tests) und redaktionelle Hinweise.
+- Nicht mehr in `CHANGES.md`: Dateilisten, Diff-Zahlen (zum Beispiel Zeilen in `tests/golden.json`) und PR-Nummern. Sie stehen im Release oder im PR.
+- Issue-Nummern bleiben in `CHANGES.md`, damit die Datei ohne GitHub lesbar ist.
+- Regeln für `CHANGES.md` bleiben: nur an der vom Nutzer genannten Stelle anhängen, Bestehendes Zeichen für Zeichen, neue Versionen oben, immer Branch plus PR, nie `main`, vor dem Push Eintragstext und Blob-SHA nennen, Text braucht Bestätigung.
+- Prüfung nach dem Push: deletions 0. Die Prüfung "additions passt zum Eintrag" bleibt, nur ohne Diff-Zahlen im Text.
 - Meilenstein und Issues der Version schließen. Offene Reste einmal in die nächste Version verschieben, nicht kopieren.
 - Vor dem Build: Meilenstein und Issues der Version stimmen überein.
-- Mit Release 1.8.2 wird die bisherige `CHANGES.md` archiviert.
+- Die bisherige `CHANGES.md` wurde mit Release 1.8.2 archiviert (`CHANGES-archiv.md`).
 
 ## Zeichenregel (V6)
 
@@ -77,5 +82,5 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 ## Offene Punkte
 
 - V1: Welche Versionen als offen gelten und migriert werden. Gelesen ist bisher nur `docs/urs-2.5.0/umfang.md`.
-- Ob `CHANGES.md` aus den Release Notes erzeugt oder von Hand geführt wird (V2).
+- V2: Name und Ort des Archivs sind in `CHANGES.md` mit `CHANGES-archiv.md` genannt; ob die Datei im Wurzelverzeichnis liegt, ist nicht gelesen.
 - Ob der Branch-Schutz für `main` aktiviert wird (V3).
