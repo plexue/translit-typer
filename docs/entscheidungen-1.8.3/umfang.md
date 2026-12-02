@@ -10,7 +10,6 @@ Offen:
 
 - #65 Akzente im Altkirchenslavischen (`cu`)
 - #67 Runde 3: Selkupisch (`sel`)
-- #70 Makron bei Evenki und Ewenisch (`evn`, `eve`)
 - #73 B7: Verhältnis zu Version 2.0.0
 - #75 Kyprische Silbenschrift (`cprt`): Hinweis zu Silben ohne Zeichen präzisieren
 - #76 Kyprische Silbenschrift (`cprt`): Wikipedia-Artikel gegenlesen
@@ -26,6 +25,7 @@ Offen:
 
 Geschlossen:
 
+- #70 Makron bei Evenki und Ewenisch (`evn`, `eve`)
 - #72 Runde 3: Chantisch (`kca`)
 - #89 Schemata auftrennen: Griechisch, Georgisch und Armenisch aus 00-cyrillic-basis.js
 
