@@ -16,12 +16,12 @@ Auftrag des Nutzers (2026-12-02): zuerst „Wir verwenden das Alphabet von Deše
 |-----|-------|---------|--------|-------|
 | K0 | Welches kyrillische Alphabet? | Alxas 1991, 51 Buchstaben (ru-Wikipedia, Tabelle; Omniglot-Abbildung). Ersetzt Dešeriev | bestätigt | 2026-12-02 |
 | K1 | Was geschieht mit yo, yu, ya (Ё, Ю, Я)? | Sie entfallen (Antwort des Nutzers: „ja, sie sollen entfallen“); stehen auch nicht im Alphabet | bestätigt | 2026-12-02 |
-| K2 | Nasalvokale | entfallen, nicht im Alphabet (frühere Entscheidung zu `a~` und `ã` ist damit gegenstandslos) | Annahme | 2026-12-02 |
-| K3 | Аь und Ә | `ae`/`ä` → аь, `ə` → аь (Latein ə steht in 2007 und 2013 für Аь); ә entfällt; oe/ö → оь, ue/ü → уь | Annahme (`ə` → аь) | 2026-12-02 |
-| K4 | Nasalformen von Аь, Оь, Уь | entfällt mit K2 | Annahme | 2026-12-02 |
+| K2 | Nasalvokale | entfallen, nicht im Alphabet (frühere Entscheidung zu `a~` und `ã` ist damit gegenstandslos) | bestätigt (Nutzer: „K2, k4, k3 und b1 bestätigt.“) | 2026-12-02 |
+| K3 | Аь und Ә | `ae`/`ä` → аь, `ə` → аь (Latein ə steht in 2007 und 2013 für Аь); ә entfällt; oe/ö → оь, ue/ü → уь | bestätigt (Nutzer: „K2, k4, k3 und b1 bestätigt.“) | 2026-12-02 |
+| K4 | Nasalformen von Аь, Оь, Уь | entfällt mit K2 | bestätigt (Nutzer: „K2, k4, k3 und b1 bestätigt.“) | 2026-12-02 |
 | K5 | Taste `'` | bleibt als ь erhalten und gilt zusätzlich in Konsonantenkombinationen; Einzelheiten bei den Konsonanten | bestätigt (Einzelheiten offen) | 2026-12-02 |
-| B1 | Einzelnes Ӏ in „СаьӀаьлаьтир“ (Beispieltext) | Antwort des Nutzers: B, also „Саьгӏаьлаьтир“ (г ergänzt, ʕ nach Alxas). Das г ist geraten, Bedeutung des Wortes ungeklärt | bestätigt (Auswahl), Inhalt Annahme | 2026-12-02 |
-| B2 | Codepoint der Palochka | Vorschlag: U+04C0 (Ӏ) für Großbuchstaben, U+04CF (ӏ) für Kleinbuchstaben; Unicode nennt U+04CF als formalen Kleinbuchstaben | Entwurf | 2026-12-02 |
+| B1 | Einzelnes Ӏ in „СаьӀаьлаьтир“ (Beispieltext) | Antwort des Nutzers: B, also „Саьгӏаьлаьтир“ (г ergänzt, ʕ nach Alxas). Das г ist geraten, Bedeutung des Wortes ungeklärt | bestätigt (Nutzer: „K2, k4, k3 und b1 bestätigt.“) | 2026-12-02 |
+| B2 | Codepoint der Palochka | verschoben nach Version 1.8.5 (Nutzer: „B2 in Version 1.8.5“); Entscheidung in `docs/urs-1.8.5/palochka.md` | verschoben | 2026-12-02 |
 
 ## Beispieltext (Entwurf, nicht im Issue geändert)
 
@@ -47,5 +47,5 @@ Nicht geändert, offen: „джыьраь“ (ыь ist in keinem der Alphabete e
 
 - Konsonanten: Tastenbasis (bisherige Tasten von `kjj`, Latein 2007 oder 2013), Reihen mit Ӏ, Fortis, Pharyngale, Einzelheiten zu `'`.
 - Beispieltext: „джыьраь“, „Кхунакхенд“; Änderung im Issue #126 nur auf ausdrücklichen Auftrag.
-- B2 bestätigen; Verhalten der Engine bei Groß-/Kleinschreibung der Palochka prüfen. Dazu Issue #170 („Palochka: Checkbox Groß-Klein-Schreibung oder nur groß“).
+- B2 (Palochka-Codepoint, Groß-/Kleinschreibung): siehe `docs/urs-1.8.5/palochka.md` (Version 1.8.5, Issue #170).
 - Beispiele (EXAMPLES, NOTES) für kjj anpassen.
