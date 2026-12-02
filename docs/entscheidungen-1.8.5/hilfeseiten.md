@@ -62,6 +62,14 @@ Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.8.5. Pilot mit Hausa-Ajami, Mende
 - Status: bestätigt (Variante A)
 - Entscheidung: Die Hinweise der App liegen nur auf Deutsch vor. Die englische Seite übernimmt den deutschen Hinweistext unverändert und trägt oben den Vermerk "Notes available in German only".
 
+## 9. Prüfzeichenfolgen und Ziffern
+
+- Status: bestätigt
+- Entscheidung Lepcha: Cluster (`kl`, `gl`, `pl`, `fl`, `bl`, `ml`, `hl`) werden mit nachgestelltem `a` geprüft und stehen als `kla`, `gla` usw. in der Tabelle, weil die App sie nur vor einem Vokal als eigenes Zeichen schreibt.
+- Entscheidung Hausa Ajami: Konsonanten stehen blank in der Tabelle (ohne Fatha und ohne Sukun). Der Wert stammt aus der Map im Quellcode. Die Vokale stammen weiter aus der Umwandlung.
+- Entscheidung Ziffern: Eingaben, die nur aus Ziffern bestehen, stehen in einer eigenen Tabelle nach den Buchstaben.
+- Bezug: Diese Festlegungen ergänzen Entscheidung 2 und 5. Die Tabelle bleibt aus dem Quellcode abgeleitet, zeigt aber nicht in jeder Zeile die unmittelbare Ausgabe von `convert()` für die Eingabe allein.
+
 ## Offen
 
 - Keine.
