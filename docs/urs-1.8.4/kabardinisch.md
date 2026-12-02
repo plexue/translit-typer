@@ -28,6 +28,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K12 | Zweite Eingabe für die einzelne Palochka | Wird später festgelegt | offen |
 | K13 | Eingabe für ь | Der Backtick bedeutet ь (allgemeine Taste). In жь: ``zh` `` und `zj`; in щ: ``sh` `` und `shj`; ш+ь als ``sh\` `` | bestätigt (Nutzer 2026-12-02, Variante A) |
 | K14 | Kürzel als eigene Einträge | `gh`, `dj`, `q`, `kx`, `zj`, `lh` (Vorschlag); `kh` bleibt х nach der Basisbelegung; Annahme: bei der Eingabe gewinnt die längste Übereinstimmung, `engine.js` nicht gelesen | Annahme |
+| K15 | Palochka: Groß- und Kleinform | Standard: Jede einzelne Palochka ergibt Ӏ (U+04C0). Ein Button am Ausgabefeld, ähnlich wie bei Arabisch, schaltet auf den Umgebungsmodus um (Umsetzung im Repo nicht gelesen). Im Umgebungsmodus ergibt sie Ӏ, wenn direkt danach ein Großbuchstabe folgt, sonst ӏ (U+04CF). Leerzeichen, Satzzeichen und Ziffern zählen nicht als Großbuchstabe. Issue: #170 | bestätigt (Nutzer 2026-12-02) |
 
 ## Zeichentabelle (Entwurf)
 
