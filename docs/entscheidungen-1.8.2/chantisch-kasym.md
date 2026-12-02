@@ -34,6 +34,7 @@ Auftrag des Nutzers am 30.11.2026 (S8 in `selkupisch-runde-3.md`): Neben `sel` w
 - K9 (bestätigt am 30.11.2026): `kca` bildet das Alphabet der Regeln von 2023 mit 29 Buchstaben ab. Die russischen Buchstaben des Grundschemas bleiben für Lehnwörter unverändert.
 - K10 (bestätigt am 30.11.2026, unverändert lassen): `ja`, `jo`, `ju`, `je` und `ya`, `yo`, `yu`, `ye` ergeben weiterhin я, ё, ю, е. Die Regeln schreiben für ursprünglich chantische Wörter й plus Vokal; wer das meint, schreibt `j\a`, `j\o`, `j\u` oder `j\e`. Das ist eine bewusste Abweichung des Bestands von der Norm.
 - K11 (bestätigt am 02.12.2026, Lesart des Nutzers „Ja, trag das so ein. ist bestätigt.“): `w` ergibt в, `W` ergibt В, wie `v`. Beleg: Die Regeln von 2023 kennen в mit dem Lautwert /w/ (F3); Vorbild im Bestand: `w` ergibt в bei `kjj` (`src/33a-cyrillic-v65.js`). Folge: `v` und `w` ergeben denselben Buchstaben; für `w` entfällt die Warnung „nicht umgewandelt“. Nicht gebaut: Eintrag in `kca` und Test.
+- K12 (bestätigt am 02.12.2026, Lesart des Nutzers „Behalte die Norm von 2023.“ und „k12: zustimmung“): Beim Abgleich mit dem Alphabet der russischen Wikipedia (Alphabet für vier Dialekte, Quelle dort: Koshkareva 2013) bleibt die Norm von 2023 die Grundeinstellung von `kca`; K1 bis K11 bleiben unverändert. Die Buchstaben der Wikipedia, die in der Norm fehlen oder anders belegt sind, werden über Varianten abgedeckt (Issue #122). Der Abgleich beruht nur auf den Glyphen, die Codepunkte sind nicht geprüft; Omniglot ist nicht gelesen.
 
 ## Ausgangslage (gelesen am 30.11.2026)
 

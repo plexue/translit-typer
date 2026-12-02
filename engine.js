@@ -3822,6 +3822,12 @@ Object.assign(EXAMPLES, {
        "a i u ka ku ga gu xa ca ja ji ta tu da di du tha pa ba fa na nu ma mi mu ya va vi ra ru la sa za sha ssa ha"],
 });
 
+/* ---------- Selkupisch (sel): Eingabe nach S5 bis S12 (docs/entscheidungen-1.8.2/selkupisch-runde-3.md) ---------- */
+/* Ueberschreibt und ergaenzt die Zeile sel in src/33a-cyrillic-v65.js. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
+const SEL_NEW = { ng: '\u04c8', q: '\u04c4', '\u0259': '\u04d9', '\u00fc': '\u04f1', ue: '\u04f1', '\u00e4': '\u04d3', ae: '\u04d3', '\u00ef': '\u0456', 'i:': '\u0456', 'o:': '\u04e9' };
+const SEL_LONG = { a: '\u0430', '\u00e4': '\u04d3', ae: '\u04d3', e: '\u0435', ye: '\u0435', je: '\u0435', '\u0259': '\u04d9', yo: '\u0451', jo: '\u0451', i: '\u0438', '\u00ef': '\u0456', 'i:': '\u0456', o: '\u043e', 'o:': '\u04e9', '\u00f6': '\u04e7', oe: '\u04e7', u: '\u0443', '\u00fc': '\u04f1', ue: '\u04f1', y: '\u044b', eh: '\u044d', yu: '\u044e', ju: '\u044e', ya: '\u044f', ja: '\u044f' };
+for (const k of Object.keys(SEL_LONG)) SEL_NEW[k + '='] = SEL_LONG[k] + '\u0304';
+Object.assign(SCHEMES.sel.map, SEL_NEW);
 const INDIC_NOTE = "aa/ii/uu = lange Vokale · T Th D Dh N = retroflex · Sh = ष-Laut · sh = श-Laut · ^ = Virama";
 const NOTES = {
   ru: `c → ц · e → э am Wortanfang und nach Vokal, sonst е · ye/je → е bzw. ье · yje/yye → ые · ' → ь · " → ъ`,
@@ -4409,6 +4415,14 @@ Object.assign(EXAMPLES, {
 Object.assign(NOTES, {
   armi: "Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \\ trennt (s\\h). Nicht von Muttersprachlern geprüft.",
   cprt: "Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \\ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Bei Silben ohne Zeichen (ze) bleibt der Konsonant lateinisch, der Vokal wird zum Zeichen (z𐠁). Nicht von Muttersprachlern geprüft."
+});
+/* ---------- Selkupisch (sel): Beispiele und Hinweis, Runde 3 (#67) ---------- */
+/* Ueberschreibt EXAMPLES.sel aus 40a-examples-v65.js. Fremde Zeichen stehen als \u-Escapes. */
+Object.assign(EXAMPLES, {
+  sel: ["Sel'kup \u2014 Tomsk, Yamal.", "Tazovskij, Tomsk, Krasnosel'kup.", "ng \u00F1 q \u0259 \u00FC ue \u00E4 ae \u00EF i: o: \u00F6 oe a= ya="]
+});
+Object.assign(NOTES, {
+  sel: "Nordselkupisch (Taz): ng/\u00F1 \u2192 \u04C8 \u00B7 q \u2192 \u04C4 \u00B7 \u0259 \u2192 \u04D9 \u00B7 \u00F6/oe \u2192 \u04E7 \u00B7 o: \u2192 \u04E9 \u00B7 \u00FC/ue \u2192 \u04F1 \u00B7 \u00E4/ae \u2192 \u04D3 \u00B7 \u00EF/i: \u2192 \u0456 \u00B7 = hinter einem Vokal setzt den Makron f\u00FCr lange Vokale (a= \u2192 \u0430\u0304, o:= \u2192 \u04E9\u0304, ya= \u2192 \u044F\u0304) \u00B7 Doppelpunkt nach i oder o und = nach einem Vokal werden mitgewandelt, \\ davor l\u00E4sst sie stehen (o\\:, a\\=) \u00B7 ue ergibt \u04F1, f\u00FCr \u0443 + \u0435 schreibe u\\e \u00B7 S\u00FCdselkupisch fehlt \u00B7 Nicht von Muttersprachlern gepr\u00FCft."
 });
 /* ---------- Chantisch (kca): Beispiele und Hinweis, Runde 3 (#86) ---------- */
 /* Ueberschreibt EXAMPLES.kca aus 40a-examples-v65.js. Fremde Zeichen stehen als \u-Escapes. */
