@@ -19,7 +19,7 @@ Perso-arabische Schrift (Nastaliq, an Urdu angelehnt), rechts nach links.
 - Omniglot: https://www.omniglot.com/writing/brahui.htm
 - Wikipedia (de): https://de.wikipedia.org/wiki/Brahui_(Sprache)
 - Wikipedia (en): https://en.wikipedia.org/wiki/Brahvi_language
-- languages.fandom.com: nicht geprueft
+- languages.fandom.com: https://languages.fandom.com/wiki/Brahui (Seite existiert laut Suche, Abruf am 2026-12-03 fehlgeschlagen, Inhalt nicht gelesen)
 
 ## Zeichentabelle (Entwurf)
 
