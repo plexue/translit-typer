@@ -3405,6 +3405,8 @@ REGIONS.find((r) => r.name === 'Balkan und S\u00fcdeuropa').ids.push('aat');
 SCHEMES.aat.group = 'Balkan und S\u00fcdeuropa';
 SCRIPTGROUPS.find((g) => g.name === 'Griechisch').ids.push('aat');
 SCRIPT_OF.aat = 'Griechisch';
+/* ---------- Chantisch (kca): w ergibt in, wie v (K11 in docs/entscheidungen-1.8.2/chantisch-kasym.md, #86) ---------- */
+Object.assign(SCHEMES.kca.map, { w: '\u0432' });
 /* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/entscheidungen-1.8.3/pontisch.md) ---------- */
 /* Eingabe wie Neugriechisch (el) mit den Abweichungen P2, P4, P5. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
 const PNT_EXTRA = {
@@ -4421,6 +4423,14 @@ Object.assign(EXAMPLES, {
 });
 Object.assign(NOTES, {
   sel: "Nordselkupisch (Taz): ng/\u00F1 \u2192 \u04C8 \u00B7 q \u2192 \u04C4 \u00B7 \u0259 \u2192 \u04D9 \u00B7 \u00F6/oe \u2192 \u04E7 \u00B7 o: \u2192 \u04E9 \u00B7 \u00FC/ue \u2192 \u04F1 \u00B7 \u00E4/ae \u2192 \u04D3 \u00B7 \u00EF/i: \u2192 \u0456 \u00B7 = hinter einem Vokal setzt den Makron f\u00FCr lange Vokale (a= \u2192 \u0430\u0304, o:= \u2192 \u04E9\u0304, ya= \u2192 \u044F\u0304) \u00B7 Doppelpunkt nach i oder o und = nach einem Vokal werden mitgewandelt, \\ davor l\u00E4sst sie stehen (o\\:, a\\=) \u00B7 ue ergibt \u04F1, f\u00FCr \u0443 + \u0435 schreibe u\\e \u00B7 S\u00FCdselkupisch fehlt \u00B7 Nicht von Muttersprachlern gepr\u00FCft."
+});
+/* ---------- Chantisch (kca): Beispiele und Hinweis, Runde 3 (#86) ---------- */
+/* Ueberschreibt EXAMPLES.kca aus 40a-examples-v65.js. Fremde Zeichen stehen als \u-Escapes. */
+Object.assign(EXAMPLES, {
+  kca: ["Khanty \u2014 Khanty-Mansijsk.", "Salekhard, Surgut, Kazym.", "w ng \u00f1 oe \u00f6 ue \u00fc \u00ea tj \u0103 \u0259 lj nj lh"]
+});
+Object.assign(NOTES, {
+  kca: "Nordchantisch (Kasym): ng/\u00f1 \u2192 \u04c8 \u00b7 \u00f6/oe \u2192 \u04e9 \u00b7 \u00fc/ue \u2192 \u045e \u00b7 \u00ea \u2192 \u0454 \u00b7 \u0103 \u2192 \u04d1 \u00b7 \u0259 \u2192 \u04d9 \u00b7 tj \u2192 \u1c8a (Tje) \u00b7 lj \u2192 \u0459 \u00b7 nj \u2192 \u045a \u00b7 lh \u2192 \u0513 \u00b7 v/w \u2192 \u0432 \u00b7 ja jo ju je und ya yo yu ye ergeben \u044f \u0451 \u044e \u0435, f\u00fcr \u0439 + Vokal schreibe j\\a, j\\o, j\\u, j\\e \u00b7 f\u00fcr \u0442 + \u0439, \u043b + \u0439, \u043d + \u0439, \u0443 + \u0435 schreibe t\\j, l\\j, n\\j, u\\e \u00b7 Tje ist neu im Unicode (2024) und fehlt in manchen Schriften \u00b7 Nicht von Muttersprachlern gepr\u00fcft."
 });
 const VOWELS = "аеёиіоуыэюяәөүӣӯӕұӑӗӳӧӱӓӥ";
 
