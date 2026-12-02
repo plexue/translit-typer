@@ -9,6 +9,7 @@ Issue: #190 (arabische Schrift). Folgeissue: #191 (Lateinschrift Brolikva).
 | 2026-12-02 | Version 2.4.0 | bestaetigt |
 | 2026-12-02 | Brahui wird zunaechst nur in der arabischen Schrift aufgenommen | bestaetigt |
 | 2026-12-02 | Brolikva (Lateinschrift) wird nicht aufgenommen, sondern in #191 behandelt | bestaetigt |
+| 2026-12-03 | Zeicheninventar: die 39 Zeichen der Tabelle unten (Wikipedia en). Die 53 Buchstaben der Universitaetsquelle werden nicht uebernommen | bestaetigt |
 
 ## Schriftsystem
 
@@ -68,7 +69,7 @@ Stand 2026-12-02, Status: Entwurf. Grundlage ist die Buchstabentabelle der engli
 ## Offene Punkte
 
 - Abgleich mit der Omniglot-Tabelle (nicht als Text lesbar), Seite auf languages.fandom.com lesen.
-- Die Quellen weichen ab: Eine Universitaetsquelle (Balochistan Review 2013) nennt 53 Buchstaben (52 Urdu-Buchstaben plus ڷ), die englische Wikipedia-Tabelle nennt 39. Wiktionary nennt ڷ als 35. und letzten Buchstaben. Umfang des Zeicheninventars klaeren.
-- Ob ھ aufgenommen wird.
+- Die Universitaetsquelle (Balochistan Review 2013) nennt 53 Buchstaben (52 Urdu-Buchstaben plus ڷ), zaehlt sie aber nicht auf. Entschieden ist das Inventar mit 39 Zeichen (siehe Entscheidungen). Wiktionary nennt ڷ als 35. und letzten Buchstaben, abweichend von der Reihenfolge der Wikipedia-Tabelle.
+- Ob ء (Hamza) aufgenommen wird: Es steht im Urdu-Bestand (39 Buchstaben), nicht in der Wikipedia-Tabelle zu Brahui.
 - Vokalzeichen und Diakritika (Zabar, Zer, Pesh in den Omniglot-Beispieltexten) sind in dieser Tabelle nicht erfasst.
 - Tastenzuordnung festlegen.
