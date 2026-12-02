@@ -34,14 +34,34 @@ Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.8.5. Pilot mit Hausa-Ajami, Mende
 
 - Status: bestätigt (Variante B)
 - Entscheidung: Oberster Ordner ist die Sprache, darunter folgt die Region, darunter die Seite der Schrift. Beispiel: `docs/help/de/suedasien/lepcha.md` und `docs/help/en/suedasien/lepcha.md`.
-- Annahme (nicht bestätigt): Die Ordnernamen der Regionen werden ohne Umlaute geschrieben (z. B. `suedasien`). Die Regionen richten sich nach `REGIONS` im Quellcode.
+- Regionsordner (bestätigt): Die Ordnernamen sind kleingeschriebene ASCII-Namen mit Bindestrich und stehen im Skript als feste Zuordnung zu den Regionen in `REGIONS` (`src/34-regions.js`).
+
+| Region in der App | Ordnername |
+|---|---|
+| Osteuropa | `osteuropa` |
+| Wolga und Ural | `wolga-und-ural` |
+| Balkan und Südeuropa | `balkan-und-suedeuropa` |
+| Historisches Europa | `historisches-europa` |
+| Kaukasus | `kaukasus` |
+| Naher Osten | `naher-osten` |
+| Sibirien | `sibirien` |
+| Zentralasien | `zentralasien` |
+| Ostasien | `ostasien` |
+| Südasien | `suedasien` |
+| Südostasien | `suedostasien` |
+| Afrika | `afrika` |
+| Nordamerika | `nordamerika` |
 
 ## 7. Hinweise der App
 
 - Status: bestätigt
 - Entscheidung: Das Skript liest zusätzlich zur Tabelle die Hinweise (Notes) der App aus.
 
+## 8. Hinweise nur in einer Sprache
+
+- Status: bestätigt (Variante A)
+- Entscheidung: Die Hinweise der App liegen nur auf Deutsch vor. Die englische Seite übernimmt den deutschen Hinweistext unverändert und trägt oben den Vermerk "Notes available in German only".
+
 ## Offen
 
-- Genaue Schreibweise der Regionsordner (siehe Annahme in 6).
-- Wie das Skript mit Schriften umgeht, deren Hinweise nur in einer Sprache vorliegen.
+- Keine.
