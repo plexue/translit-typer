@@ -9,12 +9,14 @@ const IDS = "cnr cu rue rsk lez dar lbe agx rut tab nog crh cjs inh abq krc kum 
   .split(" ").filter((id) => SCHEMES[id]);
 const CYR = IDS.filter((id) => !["xmf", "sva"].includes(id));
 const CONTEXT = new Set(["e"]);
+const CU_MARK_START = /^[\u0300\u0301\u030F\u0311\u0483-\u0489\u20DD\u2DE0-\u2DFF\uA66F-\uA672\uA674-\uA67D\uA69E\uA69F\uFE2E\uFE2F]/u;
 
 test("Jeder Eingabeschlüssel ergibt allein getippt seinen Eintrag in der Tabelle", () => {
   const fails = [];
   for (const id of IDS) for (const [k, v] of Object.entries(SCHEMES[id].map)) {
     if (CONTEXT.has(k) || !/^[\x20-\x7e\u00c0-\u02ff]+$/.test(k)) continue;
-    if (SCHEMES[id].convert(k) !== v) fails.push(id + ": " + k);
+    const want = id === "cu" && CU_MARK_START.test(v) ? "\u25CC" + v : v;
+    if (SCHEMES[id].convert(k) !== want) fails.push(id + ": " + k);
   }
   assert.deepEqual(fails, []);
 });
