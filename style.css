@@ -466,3 +466,9 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 textarea:lang(sva), .md-out:lang(sva), #rules[data-lang="sva"] .rt-out { font-family: "Segoe UI", var(--serif); }
 @font-face { font-family: "Charis Tje"; src: url("fonts/charis/Charis-Regular.ttf") format("truetype"); unicode-range: U+1C89-1C8A; font-display: swap; }
 textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-family: "Charis Tje", var(--serif); }
+
+/* #182: Hinweistext im Desktoplayout 2 pt groesser (.8rem -> .97rem, Titel .7rem -> .87rem) */
+@media (min-width: 761px) {
+  .hint-wrap .hint, .ctx-notes { font-size: .97rem; }
+  .hint-title { font-size: .87rem; }
+}
