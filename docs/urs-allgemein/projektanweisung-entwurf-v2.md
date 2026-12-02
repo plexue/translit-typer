@@ -1,13 +1,13 @@
 # Projektanweisung, Entwurf v2 (Vereinfachung)
 
-Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V7 (2026-12-02). Offen bleiben die Label-Liste (V5) und V8 (noch nicht besprochen).
+Datum: 2026-12-02. Status: Entwurf. Bestätigt sind V1 bis V8 (2026-12-02). Offen bleibt die Label-Liste (V5).
 
 Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänzt `projektanweisung-neu.md` (bleibt unverändert). Jeder Abschnitt nennt den Vorschlag (V1 bis V8), der in der Besprechung einzeln bestätigt wird.
 
 ## Struktur
 
 - `TODO.md`: gehört nur dem Nutzer, Ideensammlung. Perplexity liest, schreibt nie hinein.
-- Angenommener offener Punkt: genau ein Ort mit Inhalt, ein Issue (optional in einem GitHub Project). Nie nur im Chat. (V8, nicht besprochen)
+- Angenommener offener Punkt: genau ein Ort mit Inhalt, ein Issue. Nie nur im Chat. (V8, bestätigt 2026-12-02)
 - Issue: Detailfassung eines Punkts mit offenen Fragen, Quellen oder Diskussionsbedarf. Label `enhancement` für neue Funktionen.
 - Version "x.y.z": erst anlegen, wenn sie mindestens zwei konkrete Issues hat. Dann nur der Meilenstein "x.y.z" mit einem Satz Ziel in der Beschreibung. Der Meilenstein ist der einzige Ort für den Umfang; `umfang.md` entfällt. (V1, bestätigt 2026-12-02)
 - Entscheidungen zur Version: `docs/urs-<version>/entscheidungen.md`.
@@ -35,7 +35,7 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Branch-Schutz für `main`: Auf dem Konto des Nutzers nicht möglich (Nutzer, 2026-12-02). Laut GitHub-Dokumentation sind Branch-Schutz und Rulesets in privaten Repositories erst mit GitHub Pro, Team oder Enterprise verfügbar ([Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)).
 - Ersatzlösung: Option C (Nutzer, 2026-12-02). Es gibt keine serverseitige Sperre. Sie besteht aus vier Teilen:
 - 1. Textregel: Perplexity schreibt nie auf `main` und führt keinen Merge aus.
-- 2. Lokaler `pre-push`-Hook für Pushes des Nutzers (`git config core.hooksPath .githooks`). Er wirkt nur lokal, ist mit `--no-verify` umgehbar und erreicht keine Pushes über den GitHub-Connector. Das Skript steht im Anhang 2; die Einrichtung macht der Nutzer.
+- 2. Lokaler `pre-push`-Hook für Pushes des Nutzers. Die Datei `.githooks/pre-push` kommt ins Repository (Nutzer, 2026-12-02); Branch und PR sind nötig. Er wirkt nur lokal, ist mit `--no-verify` umgehbar und erreicht keine Pushes über den GitHub-Connector. Das Skript steht im Anhang 2. Die Einrichtung je Klon macht der Nutzer: `git config core.hooksPath .githooks`.
 - 3. Kontrolle im Nachhinein: Auf Wunsch des Nutzers und bei der Release-Vorbereitung liest Perplexity die letzten Commits auf `main` und meldet jeden Commit ohne zugehörigen PR. Das verhindert nichts, es macht Verstöße nur sichtbar.
 - 4. Zusätzliche Hürde: Der Connector verlangt pro Schreibaufruf eine eigene Freigabe (V7).
 - Nicht gewählt: GitHub Pro (serverseitige Sperre im privaten Repository) und ein öffentliches Repository. Der Nutzer kann später wechseln; dann wird dieser Abschnitt angepasst.
@@ -70,6 +70,13 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 - Nur der Nutzer: Merge, Tags, Releases, lokale Git-Befehle.
 - Neue Issues: vorab Titel, Text, Label, Meilenstein nennen; vorher Titelsuche (Treffer melden). Nutzertext kommt wörtlich ins Issue. Nachher zurücklesen und melden. Das bleibt, auch bei Plan-Bestätigung.
 - Technische Grenze: Der GitHub-Connector verlangt pro Schreibaufruf eine eigene Freigabe, gebunden an die genauen Argumente (`urs-pushes.md`, Abschnitt "Einschränkung (technisch)"). Die Plan-Bestätigung spart nur Rückfragen im Chat, nicht diese Freigabe. Welche Einstellungen der Connector bietet, ist nicht gelesen.
+
+## V8: Offene Punkte nur als Issue (bestätigt 2026-12-02)
+
+- Jeder angenommene offene Punkt hat genau einen Ort mit Inhalt: ein GitHub-Issue. Nie nur im Chat.
+- Ein GitHub Project wird nicht verwendet. Es existiert nicht (Nutzer, 2026-12-02); Issues mit Meilenstein und Label genügen.
+- `TODO.md` bleibt die Ideensammlung des Nutzers ohne Verpflichtung. Ein Eintrag wird erst zum Issue, wenn der Nutzer ihn annimmt. Angenommene Punkte ohne Issue bekommen eines (Einzelbestätigung, V7).
+- Vorschläge von Perplexity dürfen im Chat stehen. Wird ein Vorschlag angenommen, wird er ein Issue.
 
 ## V2: CHANGES.md und Release Notes (bestätigt 2026-12-02, Option B)
 
@@ -106,12 +113,12 @@ Ziel: so wenig wie möglich doppelt führen, näher an GitHub-Standards. Ergänz
 ## Offene Punkte
 
 - V1: Inhalt der Plan-Dateien der Versionen größer als 1.8.3 ist nicht gelesen. Laut `TODO.md` stehen die Pläne in `TODO-x.x.x.md`, nur 2.5.0 hat `umfang.md`; die `TODO-x.x.x.md` werden nach `projektanweisung-neu.md` aufgelöst. Wie sie in Meilenstein und Issues überführt werden, ist offen.
-- V3: Der Hook (Anhang 2) ist nicht getestet. Offen ist, ob die Hook-Datei als `.githooks/pre-push` ins Repository kommt (dann Branch und PR) oder nur lokal liegt. Ob das Repository privat ist, stammt aus der Angabe des Nutzers, nicht aus einer Abfrage.
+- V3: Die Hook-Datei `.githooks/pre-push` ist noch nicht angelegt (Branch und PR). Der Hook ist nicht getestet; ob der Dateimodus "ausführbar" über die API gesetzt wird, ist nicht geprüft. Ob das Repository privat ist, stammt aus der Angabe des Nutzers, nicht aus einer Abfrage.
 - V4: `push-mehrere-dateien.md` (Blob-SHA `0e63b2b4`) bleibt unverändert; ihr Kopf soll auf die neue Regel verweisen, sobald der Entwurf in Kraft tritt.
-- V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; die Label-Liste folgt im Anschluss; Label `bug`.
+- V5: Anlegen von PR-Vorlage (Änderung), Issue-Formular, `.github/release.yml` und `README.md`-Schritt; die Label-Liste ist im Chat vorgeschlagen und noch nicht entschieden; Label `bug`.
 - V6: Ob `tests/` den Test automatisch aufnimmt (nur in einer Testumgebung geprüft, nicht im Repo). Der Bestand wird später gezählt und korrigiert.
 - V7: Ob der PR zur Plan-Bestätigung gehört; Connector-Einstellungen für Freigaben (nicht gelesen, vom Nutzer zu prüfen).
-- V8: Nicht besprochen. Ein GitHub Project existiert nicht (Nutzer, 2026-12-02). `TODO.md` (gelesen, Blob-SHA `900ced12`) enthält Versionstabelle, Zurückgestelltes, Ideen und Vorschläge von Perplexity; wie diese Punkte je einen Ort bekommen, ist offen.
+- V8: Welche Einträge in `TODO.md` als angenommen gelten, wird beim Überführen Eintrag für Eintrag geklärt. `TODO.md` (gelesen, Blob-SHA `900ced12`) enthält Versionstabelle, Zurückgestelltes, Ideen und Vorschläge von Perplexity.
 
 ## Anhang: Testcode für V6 (Entwurf, nicht angelegt)
 
@@ -190,7 +197,7 @@ test("ALTLASTEN: jeder Eintrag existiert und verstoesst noch", () => {
 
 ## Anhang 2: Hook für V3 (Entwurf, nicht getestet)
 
-Ziel: `.githooks/pre-push`, Einrichtung einmal je Klon mit `git config core.hooksPath .githooks`. Der Aufbau folgt dem Beispiel aus einer Webquelle; geprüft wurde er nicht.
+Ziel: `.githooks/pre-push` im Repository (Nutzer, 2026-12-02); Einrichtung einmal je Klon mit `git config core.hooksPath .githooks`. Der Aufbau folgt dem Beispiel aus einer Webquelle; geprüft wurde er nicht.
 
 ```sh
 #!/bin/sh
