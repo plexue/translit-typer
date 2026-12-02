@@ -22,7 +22,7 @@ Gelesen am 2026-12-01 (Blob-SHA auf `main`): `todo-struktur.md` (df934f43), `iss
 | P10 | Entscheidungspushes ohne Rückfrage auch für `TODO.md`, `DONE.md`, `TODO-x.x.x.md` (`entscheidungspushes.md`) | Gilt weiter für `docs/entscheidungen-*/`; für `TODO.md` entfällt es (P1), für `DONE.md` und `TODO-x.x.x.md` mit P2 und P3 | Entwurf |
 | P11 | `CHANGES.md`-Text braucht Bestätigung (`entscheidungspushes.md`) | Gilt weiter; zusätzlich immer Branch plus PR, nie `main` | Entwurf |
 | P12 | G5: offene Punkte nur in Hauptdatei und Plan-Datei (`entscheidungsdateien.md`) | „Plan-Datei“ wird zu `umfang.md` bzw. Issue; Regel „genau ein Ort mit Inhalt“ gilt für angenommene offene Punkte | Entwurf |
-| P13 | Ablage von Entscheidungen: jede Nutzerentscheidung kommt nach `docs/` (Abschnitt „Entscheidungen“ der Projektanweisung bis 2026-12-02) | Nur Entscheidungen zu Verhalten, Zuordnung, Umfang und Regeln kommen dauerhaft nach `docs/`; reine Umsetzungsdetails dürfen im Issue oder PR bleiben; im Zweifel `docs/`; Zeichentabellen immer in `docs/` (`entscheidungen-ablage.md`, A1 bis A4, bestätigt 2026-12-02) | Entwurf |
+| P13 | Ablage von Entscheidungen: jede Nutzerentscheidung kommt nach `docs/` (Abschnitt „Entscheidungen“ der Projektanweisung bis 2026-12-02) | Nur Entscheidungen zu Verhalten, Zuordnung, Umfang und Regeln kommen dauerhaft nach `docs/`; reine Umsetzungsdetails dürfen im Issue oder PR bleiben; im Zweifel `docs/`; Zeichentabellen immer in `docs/` (`entscheidungen-ablage.md`, A1 bis A4, bestätigt 2026-12-02) | bestätigt |
 
 ## Gilt unverändert weiter
 
