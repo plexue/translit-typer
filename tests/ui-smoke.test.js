@@ -146,3 +146,13 @@ test('Varianten-Schalter: nur bei Schemas mit Varianten, Wahl wird je Schrift ge
   ok(box.hidden === true, 'uk: Schalter wieder verborgen');
   run('delete SCHEMES.ru.variants; delete SCHEMES.ru.variantTitle');
 });
+test('Tastenleiste: kein Apostroph bei cprt, otk und todr, Trenner bleibt (T1)', async () => {
+  const lang = els['lang'], keys = els['keys'];
+  const keysFor = (id) => { keys.children.length = 0; lang.value = id; fire(lang, 'change'); return keys.children.map((b) => b.textContent); };
+  for (const id of ['cprt', 'otk', 'todr']) {
+    const k = keysFor(id);
+    ok(!k.includes("'"), id + ': kein Apostroph');
+    ok(k.includes('\\'), id + ': Trenner vorhanden');
+  }
+  ok(keysFor('ru').includes("'"), 'ru: Apostroph bleibt');
+});
