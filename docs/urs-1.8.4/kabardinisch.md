@@ -29,6 +29,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K13 | Eingabe für ь | Der Backtick bedeutet ь (allgemeine Taste). In жь: ``zh` `` und `zj`; in щ: ``sh` `` und `shj`; ш+ь als ``sh\` `` | bestätigt (Nutzer 2026-12-02, Variante A) |
 | K14 | Kürzel als eigene Einträge | `gh`, `dj`, `q`, `kx`, `zj`, `lh` (Vorschlag); `kh` bleibt х nach der Basisbelegung; Annahme: bei der Eingabe gewinnt die längste Übereinstimmung, `engine.js` nicht gelesen | Annahme |
 | K15 | Palochka: Groß- und Kleinform | Standard: Jede einzelne Palochka ergibt Ӏ (U+04C0). Ein Button am Ausgabefeld, ähnlich wie bei Arabisch, schaltet auf den Umgebungsmodus um (Umsetzung im Repo nicht gelesen). Im Umgebungsmodus ergibt sie Ӏ, wenn direkt danach ein Großbuchstabe folgt, sonst ӏ (U+04CF). Leerzeichen, Satzzeichen und Ziffern zählen nicht als Großbuchstabe. Issue: #170 | bestätigt (Nutzer 2026-12-02) |
+| K16 | Vokale ohne Trenner | О nur `o`; У `u` und `w`. `wa`, `ua`, `aw` (О) und `wy`, `yw`, `uy` (У) entfallen. Dadurch: `ua` und `wa` → уэ, `uaa` → уа, `aw` → эу, `yw` → ыу. Ändert die früheren Bestätigungen für О und У (Zeilen 32, 39); `y\aa` (ы+а) bleibt | bestätigt (Nutzer 2026-12-03) |
 
 ## Zeichentabelle (Entwurf)
 
@@ -67,14 +68,14 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 29 | Лӏ лӏ | [ɬʼ] | `l'` oder `lh'` | bestätigt | |
 | 30 | М м | [m] | `m` | bestätigt | |
 | 31 | Н н | [n] | `n` | bestätigt | |
-| 32 | О о | [ɜw] / [wa] | `wa`, `aw`, `ua`, `o` | bestätigt | Fandom: [aw/wa]; э+у als `a\w`, у+э als `w\a` oder `u\a` |
+| 32 | О о | [ɜw] / [wa] | `o` | bestätigt (K16) | Fandom: [aw/wa]; `wa`, `ua`, `aw` entfallen: sie ergeben у+э, у+э und э+у |
 | 33 | П п | [p] | `p` | bestätigt | |
 | 34 | Пӏ пӏ | [pʼ] | `p'` | bestätigt | |
 | 35 | Р р | [r] | `r` | bestätigt | |
 | 36 | С с | [s] | `s` | bestätigt | |
 | 37 | Т т | [t] | `t` | bestätigt | т+с als `t\s` |
 | 38 | Тӏ тӏ | [tʼ] | `t'` | bestätigt | |
-| 39 | У у | [w/əw] | `wy`, `yw`, `uy`, `w`, `u` | bestätigt | у+ы als `u\y`, ы+у als `y\u`; у+А als `w\aa` |
+| 39 | У у | [w/əw] | `u` und `w` | bestätigt (K16) | `wy`, `yw`, `uy` entfallen; у+ы als `uy` oder `wy`, ы+у als `yw`; у+А als `uaa` |
 | 40 | Ф ф | [f] | `f` | bestätigt | |
 | 41 | Фӏ фӏ | [fʼ] | `f'` | bestätigt | |
 | 42 | Х х | [x] | `x` | bestätigt | |
@@ -89,9 +90,9 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 51 | Щ щ | [ɕ] | ``sh` `` und `shj` | bestätigt | `shj` ist Kürzel; ш+ь als ``sh\` `` |
 | 52 | Щӏ щӏ | [ɕʼ] | `shj'` und `sh'` | bestätigt | |
 | 53 | Ъ ъ | [ˠ] | `"` | bestätigt (K11) | Basis; Modifikator; ъ-Buchstaben als `g"`, `k"`, `l"`, `x"` |
-| 54 | Ы ы | [ə] | `y`, `ı` und `ə` | bestätigt | `y` aus der Basis; `ı` (ADDER) und `ə` (wissenschaftlich) als Zusatz; im Code `\u0131` und `\u0259`; ы+Vokal als `y\a`, `y\aa`, `y\u` |
+| 54 | Ы ы | [ə] | `y`, `ı` und `ə` | bestätigt | `y` aus der Basis; `ı` (ADDER) und `ə` (wissenschaftlich) als Zusatz; im Code `\u0131` und `\u0259`; ы+э als `y\a`, ы+а als `y\aa`, ы+у als `yw` |
 | 55 | Ь ь | [ʲ] | `` ` `` | bestätigt (K13) | Modifikator |
-| 56 | Ю ю | [ju] | `yu` und `ju` | bestätigt | Basis; й+у als `j\u` oder `jw` |
+| 56 | Ю ю | [ju] | `yu` und `ju` | bestätigt | Basis; й+у als `j\u` oder `jw`; ы+у als `yw` |
 | 57 | Я я | [jaː] | `yaa` und `jaa` | bestätigt | ы+А als `y\aa`, й+А als `j\aa` |
 | 58 | Ӏ ӏ | [ʔ] | `'` und `|` | bestätigt (K12) | Palochka; Zeichen nach K15 |
 | 59 | Ӏу ӏу | [ʔʷ] | `'u` und `|u` | bestätigt (K12) | Folge aus Ӏ und у |
