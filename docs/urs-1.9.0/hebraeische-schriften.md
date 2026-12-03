@@ -8,29 +8,30 @@ Stand: 03.12.2026. Gilt für Issue #202 und den Branch `doku-hebraeische-schrift
 |---|---|---|---|
 | H1 | Erste Tabellen: Jiddisch (YIVO), Ladino und Judäo-Arabisch. Hebräisch (`he`), Judäo-Persisch und Bucharisch, Jüdisch-Aramäisch sowie Raschi und Solitreo folgen später. | Entwurf | 03.12.2026 |
 | H2 | Version: 1.9.0, vom Nutzer genannt. | bestätigt | 03.12.2026 |
-| H3 | Eingabeschema Jiddisch: YIVO-Romanisierung (Latein). | Annahme | 03.12.2026 |
+| H3 | Eingabeschema Jiddisch: YIVO-Romanisierung (Latein); Hebraismen siehe H6. | Annahme | 03.12.2026 |
 | H4 | Eingabeschema Ladino: Latein-Orthographie von Aki Yerushalayim. | Annahme | 03.12.2026 |
 | H5 | Eingabeschema Judäo-Arabisch: wissenschaftliche Umschrift der arabischen Buchstaben (offen: Buckwalter wie bei `ar`). | Annahme | 03.12.2026 |
+| H6 | Jiddisch, Hebraismen: Die Varianten, die nur in Wörtern hebräischer Herkunft vorkommen (בֿ ח כּ שׂ ת תּ), werden über Großbuchstaben eingegeben (`B H K W S T`), nach der Keyman-Tastatur „Yiddish Pasekh“ 2.0.3. Das Präfix `#` wird nicht verwendet. | bestätigt | 03.12.2026 |
 
 ## Jiddisch (YIVO): Zeichentabelle
 
-Quellen: YIVO Alef-beys für Zeichen, Namen und Romanisierung; IPA aus Wikipedia, Help:IPA/Yiddish (Standard-Jiddisch, YIVO). Alle Zeilen: Status Entwurf, Datum 03.12.2026.
+Quellen: YIVO Alef-beys für Zeichen, Namen und Romanisierung; IPA aus Wikipedia, Help:IPA/Yiddish (Standard-Jiddisch, YIVO); Eingabe der Hebraismen nach H6. Alle Zeilen: Status Entwurf, Datum 03.12.2026.
 
 | Zeichen | Name | Eingabe | IPA | Status |
 |---|---|---|---|---|
 | אַ | pasekh alef | a | a | Entwurf, 03.12.2026 |
 | אָ | komets alef | o | ɔ | Entwurf, 03.12.2026 |
 | ב | beys | b | b | Entwurf, 03.12.2026 |
-| בֿ | veys | v | v | Entwurf, 03.12.2026 |
+| בֿ | veys | B | v | Entwurf, 03.12.2026 |
 | ג | giml | g | ɡ | Entwurf, 03.12.2026 |
 | ד | daled | d | d | Entwurf, 03.12.2026 |
 | ה | hey | h | h | Entwurf, 03.12.2026 |
 | ו / וּ | vov / melupm vov | u | ʊ | Entwurf, 03.12.2026 |
 | ז | zayen | z | z | Entwurf, 03.12.2026 |
-| ח | khes | kh | χ | Entwurf, 03.12.2026 |
+| ח | khes | H | χ | Entwurf, 03.12.2026 |
 | ט | tes | t | t | Entwurf, 03.12.2026 |
 | י | yud | y oder i | j / ɪ | Entwurf, 03.12.2026 |
-| כּ | kof | k | k | Entwurf, 03.12.2026 |
+| כּ | kof | K | k | Entwurf, 03.12.2026 |
 | כ ך | khof / langer khof | kh | χ | Entwurf, 03.12.2026 |
 | ל | lamed | l | l | Entwurf, 03.12.2026 |
 | מ ם | mem / shlos mem | m | m | Entwurf, 03.12.2026 |
@@ -43,9 +44,9 @@ Quellen: YIVO Alef-beys für Zeichen, Namen und Romanisierung; IPA aus Wikipedia
 | ק | kuf | k | k | Entwurf, 03.12.2026 |
 | ר | reysh | r | r | Entwurf, 03.12.2026 |
 | ש | shin | sh | ʃ | Entwurf, 03.12.2026 |
-| שׂ | sin | s | s | Entwurf, 03.12.2026 |
-| תּ | tof | t | t | Entwurf, 03.12.2026 |
-| ת | sof | s | s | Entwurf, 03.12.2026 |
+| שׂ | sin | W | s | Entwurf, 03.12.2026 |
+| תּ | tof | T | t | Entwurf, 03.12.2026 |
+| ת | sof | S | s | Entwurf, 03.12.2026 |
 
 Buchstabenfolgen:
 
@@ -59,7 +60,7 @@ Buchstabenfolgen:
 | דזש | dzh | dʒ | Entwurf, 03.12.2026 |
 | טש | tsh | tʃ | Entwurf, 03.12.2026 |
 
-Hinweis aus Omniglot: veys, kof, tov, sov, khes und sin kommen nur in Wörtern hebräischer oder aramäischer Herkunft vor.
+Hinweis: Nach der Fußnote bei Wikipedia (Help:IPA/Yiddish) kommen בֿ, ח, כּ, שׂ, ת (ohne Dagesch) und תּ nur in Wörtern hebräischer Herkunft vor. Ihre Eingabe folgt H6.
 
 ## Ladino: Zeichentabelle
 
@@ -115,7 +116,8 @@ Quellen: Tabelle der LMU München (klassisches Judäo-Arabisch) und Kapitel „W
 
 - Ladino-Diagramm: Omniglot bietet es als Bild und als Excel-Download an. Vor „Entwurf“ gegen die Quelle prüfen.
 - Widerspruch bei ג׳: Der Omniglot-Beispieltext schreibt „derechos“ mit ג׳; eine andere Quelle nennt ג׳ für [dʒ] wie in „gente“. Ungeklärt.
-- Kollisionen im Jiddisch-Eingabeschema: `k` (כּ, ק), `s` (ס, שׂ, ת), `t` (ט, תּ), `u` (ו, וּ). Wie die Eingabe sie trennt, ist offen; die Varianten kommen nur in Wörtern hebräischer Herkunft vor.
+- Jiddisch, Eingabe: Die Kollisionen bei `k`, `s` und `t` sind durch H6 gelöst. Offen bleibt `u` (ו, וּ); die Keyman-Tastatur nutzt dafür `u` und `\U`.
+- Jiddisch, Keyman-Vorlage: Automatisches stummes Alef, automatische Endformen, die Ligaturen ײ und ױ (U+05F2, U+05F1), die Hiriq-Folgen (ייִ, יִי), Geresh, Maqqef und Anführungszeichen sind noch nicht entschieden. Die Lizenz der Tastatur ist nicht geprüft; nur die Zuordnungen dienen als Vorlage. Reduzierte Vokale (ə, l̩, n̩) und Allophone (ʎ, ŋ) sind ebenfalls noch offen.
 - Unicode: Punktierungszeichen sind Kombinationszeichen (U+05B7, U+05B8, U+05BC, U+05BF, U+05C2). `convertCmap` normalisiert mit NFC. Wirkung auf die Ligaturen U+05F0 bis U+05F2 nicht geprüft (Code zu Jiddisch nicht gelesen).
 - Beispieltexte: Omniglot hat für beide Sprachen Artikel 1 der Menschenrechtserklärung. Verwendung und Quellenangabe (`CHANGES.md`, `NOTICE.md`) offen.
 - languages.fandom.com und eurphon.info: nicht geprüft, keine Links vorhanden.
@@ -129,6 +131,7 @@ Quellen: Tabelle der LMU München (klassisches Judäo-Arabisch) und Kapitel „W
 
 - YIVO Alef-beys: https://www.yivo.org/yiddish-alphabet
 - Wikipedia (en): https://en.wikipedia.org/wiki/Help:IPA/Yiddish, https://en.wikipedia.org/wiki/Niqqud
+- Keyman, Yiddish Pasekh Keyboard Help 2.0.3: https://help.keyman.com/keyboard/yiddish_pasekh/2.0.3/yiddish_pasekh
 - Omniglot Jiddisch: https://www.omniglot.com/writing/yiddish.htm
 - Omniglot Ladino: https://www.omniglot.com/writing/ladino.htm
 - Omniglot Hebräisch: https://www.omniglot.com/writing/hebrew.htm
