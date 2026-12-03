@@ -22,7 +22,8 @@ Stand: 03.12.2026. Issue #205, Meilenstein 1.8.4. Status je Zeile: Entwurf, best
 | A4 | Ausgabeform der Ziffern: arabisch-indisch (٠١٢٣٤٥٦٧٨٩). | Annahme | 03.12.2026 |
 | A5 | Kurze Vokale (Harakat) setzt ein Schalter, wie bei Persisch. | bestätigt | 03.12.2026 |
 | A6 | Backslash `\` trennt, wenn Zeichen sonst zusammengezogen würden (z. B. `s\h` = س + ه). | Annahme | 03.12.2026 |
-| A7 | Buckwalter-Variante: Button oder eigener Schemaeintrag. | Entwurf (offen) | 03.12.2026 |
+| A7 | Buckwalter-Variante: Variantenbutton über dem Ausgabefeld. Die Umsetzung gehört in den Meilenstein 1.8.5 (Varianten-Schalter für Bestandsschriften). Die vorhandenen Variantenbuttons im Code sind nicht gelesen. | bestätigt | 03.12.2026 |
+| A8 | Judäo-Arabisch nimmt dieses Arabisch-Schema als Grundlage, die hebräischen Zeichen kommen als Ergänzung (siehe docs/urs-1.9.0/hebraeische-schriften.md, H5 und H22). | bestätigt | 03.12.2026 |
 
 ## B. Konsonanten
 
@@ -73,7 +74,7 @@ Andere persische, urduische oder paschtunische Zeichen aus dem bisherigen Eintra
 
 ## D. Vokale, Ta marbuta, Tanwin
 
-Alle Zeilen sind Annahmen und übernehmen die Regeln der persischen Schrift, soweit gelesen (Hilfetext in index.html, Datei src/29d-perso-vowels.js nicht vollständig gelesen).
+Alle Zeilen außer ى sind Annahmen und übernehmen die Regeln der persischen Schrift, soweit gelesen (Hilfetext in index.html, Datei src/29d-perso-vowels.js nicht vollständig gelesen).
 
 | Zeichen | Eingabe | IPA | Status |
 |---|---|---|---|
@@ -83,7 +84,7 @@ Alle Zeilen sind Annahmen und übernehmen die Regeln der persischen Schrift, sow
 | Fatha, Damma, Kasra | `a`, `u`, `i` (mit Schalter A5) | a, u, i | Annahme |
 | Schadda, Sukun | automatisch mit Schalter A5 | | Annahme |
 | ة | `at` am Wortende, Arabizi auch `h` | a(t) | Annahme |
-| ى | offen | aː | Entwurf (offen) |
+| ى | `á` (ALA-LC), ASCII `Y` (wie bei Buckwalter), z. B. `ʿalaY` = على | aː | bestätigt |
 | أ إ ؤ ئ, آ | Apostroph im Wort, Madda `â` | ʔ | Annahme |
 | Tanwin | `+an`, `+in`, `+un` am Wortende | an, in, un | Annahme |
 
@@ -104,8 +105,6 @@ Sonnenbuchstaben (14): ت ث د ذ ر ز س ش ص ض ط ظ ل ن.
 
 ## F. Offene Punkte
 
-- Umsetzung der Buckwalter-Variante (A7).
-- Alif maqsura ى.
-- Ob die Eingabe `3` zugleich als Ziffer erscheinen soll (A3 verlangt `#`).
-- Auswirkung auf Judäo-Arabisch (Issue #202, Datei docs/urs-1.9.0/hebraeische-schriften.md).
+- Meilenstein von Issue #205: derzeit 1.8.4, die Umsetzung der Variante (A7) gehört in 1.8.5. Änderung des Meilensteins braucht eine eigene Bestätigung.
 - Persisch: Arabizi (Issue #206).
+- Annahmen aus A4, A6, D, E7 und E8 sind noch nicht bestätigt.
