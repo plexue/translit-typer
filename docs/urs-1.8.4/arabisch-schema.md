@@ -1,6 +1,6 @@
 # Arabisch: Eingabeschema (Entwurf)
 
-Stand: 03.12.2026. Issue #205, Meilenstein 1.8.4. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
+Stand: 03.12.2026. Issue #205, Meilenstein 1.8.5. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
 
 ## Quellen
 
@@ -21,7 +21,7 @@ Stand: 03.12.2026. Issue #205, Meilenstein 1.8.4. Status je Zeile: Entwurf, best
 | A3 | Ziffern werden mit dem Präfix `#` eingegeben (`#0` bis `#9`), weil `2`, `3`, `5`, `6`, `7`, `9` Buchstaben sind. | bestätigt | 03.12.2026 |
 | A4 | Ausgabeform der Ziffern: arabisch-indisch (٠١٢٣٤٥٦٧٨٩). | Annahme | 03.12.2026 |
 | A5 | Kurze Vokale (Harakat) setzt ein Schalter, wie bei Persisch. | bestätigt | 03.12.2026 |
-| A6 | Backslash `\` trennt, wenn Zeichen sonst zusammengezogen würden (z. B. `s\h` = س + ه). | Annahme | 03.12.2026 |
+| A6 | Backslash `\\` trennt, wenn Zeichen sonst zusammengezogen würden (z. B. `s\\h` = س + ه). | Annahme | 03.12.2026 |
 | A7 | Buckwalter-Variante: Variantenbutton über dem Ausgabefeld. Die Umsetzung gehört in den Meilenstein 1.8.5 (Varianten-Schalter für Bestandsschriften). Die vorhandenen Variantenbuttons im Code sind nicht gelesen. | bestätigt | 03.12.2026 |
 | A8 | Judäo-Arabisch nimmt dieses Arabisch-Schema als Grundlage, die hebräischen Zeichen kommen als Ergänzung (siehe docs/urs-1.9.0/hebraeische-schriften.md, H5 und H22). | bestätigt | 03.12.2026 |
 
@@ -105,6 +105,6 @@ Sonnenbuchstaben (14): ت ث د ذ ر ز س ش ص ض ط ظ ل ن.
 
 ## F. Offene Punkte
 
-- Meilenstein von Issue #205: derzeit 1.8.4, die Umsetzung der Variante (A7) gehört in 1.8.5. Änderung des Meilensteins braucht eine eigene Bestätigung.
+- Meilenstein von Issue #205: 1.8.5 (am 03.12.2026 bestätigt, passt zu A7).
 - Persisch: Arabizi (Issue #206).
 - Annahmen aus A4, A6, D, E7 und E8 sind noch nicht bestätigt.
