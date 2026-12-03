@@ -38,9 +38,9 @@ Eingabevorschlag: ь = `'` nach dem Konsonanten; ә = `w` nach dem Konsonanten (
 | 20 | К к | U+043A | /kʼ/ | k | Annahme |
 | 21 | Кь кь | U+043A U+044C | /kʲʼ/ | k' | Entwurf |
 | 22 | Кә кә | U+043A U+04D9 | /kʷʼ/ | kw | Entwurf |
-| 23 | Қ қ | U+049B | /k/ | q* | Ist |
-| 24 | Қь қь | U+049B U+044C | /kʲ/ | q' | Entwurf |
-| 25 | Қә қә | U+049B U+04D9 | /kʷ/ | qw | Entwurf |
+| 23 | Қ қ | U+049B | /kʰ/ | q* | Ist |
+| 24 | Қь қь | U+049B U+044C | /kʲʰ/ | q' | Entwurf |
+| 25 | Қә қә | U+049B U+04D9 | /kʷʰ/ | qw | Entwurf |
 | 26 | Ҟ ҟ | U+049F | /qʼ/ | k:* | Ist |
 | 27 | Ҟь ҟь | U+049F U+044C | /qʲʼ/ | k:' | Entwurf |
 | 28 | Ҟә ҟә | U+049F U+04D9 | /qʷʼ/ | k:w | Entwurf |
@@ -78,8 +78,8 @@ Eingabevorschlag: ь = `'` nach dem Konsonanten; ә = `w` nach dem Konsonanten (
 | 60 | Ҩ ҩ | U+04A9 | /ɥ/ | o:* | Ist |
 | 61 | Џ џ | U+045F | /ɖ͡ʐ/ | j* | Ist |
 | 62 | Џь џь | U+045F U+044C | /d͡ʒ/ | j' | Entwurf |
-| 63 | Ь ь | U+044C | (Palatalisierung) | ' | Entwurf |
-| 64 | Ә ә | U+04D9 | (Labialisierung) | w* | Ist |
+| 63 | Ь ь | U+044C | /◌ʲ/ | ' | Entwurf |
+| 64 | Ә ә | U+04D9 | /◌ʷ/ | w* | Ist |
 
 ## Offene Fragen
 
@@ -88,10 +88,12 @@ Eingabevorschlag: ь = `'` nach dem Konsonanten; ә = `w` nach dem Konsonanten (
 3. Tippkonflikte (z. B. `s` + `h`, `k` + `w`); Trefferpriorität der Engine nicht gelesen.
 4. Zeichen `'`: hier ь; in Chinalugisch (T12) Ejektiv-Zeichen. Einheitliche Lösung gewollt?
 5. Prüftext: Omniglot-Beispielsatz (UDHR Art. 1) als Test für `ab`.
+6. IPA von И (Nr. 19), У (Nr. 41) und Е (Nr. 12): Die Quellen widersprechen sich. Vergleichstabelle der en-Wikipedia (Abkhaz alphabet): И /j(i), i(ː)/, У /u(ː), w(ɵ)/, Е /e/. Kapitel Schriftsystem (en-Wikipedia, Abkhaz language): И [i/jə/əj], У [u/wə/əw], Е [e̞/aj/ja]. Bis zu einer dritten Quelle bleiben /i/, /u/, /e/ stehen.
 
 ## Quellen und Lesestand
 
 - Omniglot, Abkhaz (https://www.omniglot.com/writing/abkhaz.htm): Text vollständig; Alphabet-Tabelle nur als Grafik, nicht lesbar.
 - Wikipedia de, Abchasische Sprache (https://de.wikipedia.org/wiki/Abchasische_Sprache): vollständig; nennt für Uslar 1862 37 Buchstaben.
 - Wikipedia en, Abkhaz alphabet (https://en.wikipedia.org/wiki/Abkhaz_alphabet): vollständig, mit Vergleichstabelle und IPA; nennt für Uslar 1862 55 Buchstaben (Widerspruch zu de, für die Tabelle ohne Belang).
-- Nicht gelesen: ru-Wikipedia, ab-Wikipedia, de-Wikipedia "Abchasisches Alphabet", languages.fandom.com.
+- IPA geprüft am 2026-12-03: Zeilen 23 bis 25 (қ, қь, қә) als aspirierte Laute /kʰ/, /kʲʰ/, /kʷʰ/. Die Vergleichstabelle der en-Wikipedia (Abkhaz alphabet) gibt /k/, /kʲ/, /kʷ/ an; dagegen nennen en-Wikipedia (Abkhaz language, Abkhaz phonology, Ka with descender nach Hewitt 2010, S. 18 bis 20), EURPhon (https://eurphon.info/languages/html?lang_id=63) und Phonology 2026, Bd. 43, e6 (Tabelle 1) kʰ, kʲʰ, kʷʰ. Zeilen 63 und 64: /◌ʲ/ und /◌ʷ/ nach en-Wikipedia (Abkhaz alphabet).
+- Nicht gelesen: ru-Wikipedia, ab-Wikipedia, de-Wikipedia "Abchasisches Alphabet", languages.fandom.com; Hewitt 2010 und Chirikba 2003 nur als Suchausschnitt.
