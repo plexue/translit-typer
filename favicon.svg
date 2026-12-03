@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<!-- Zeichen: georgisches Mari (U+10DB), Kontur aus DejaVu Sans Bold (Bitstream-Vera-Lizenz, DejaVu-Aenderungen gemeinfrei), auf 32x32 skaliert. Siehe docs/urs-1.8.4/favicon.md -->
+<style>
+.bg{fill:#14432a}.fg{fill:#faf7f2}
+@media (prefers-color-scheme:dark){.bg{fill:#6fcf9b}.fg{fill:#15120e}}
+</style>
+<rect class="bg" width="32" height="32" rx="7"/>
+<path class="fg" d="M17.57 15.72Q17 15.46 16.3 15.46Q15.43 15.48 14.98 16.3Q14.52 17.11 14.52 18.74Q14.52 22.28 16.21 22.28Q17.57 22.28 17.57 19.56ZM20.6 19.66Q20.6 24.5 16.18 24.5Q11.4 24.5 11.4 18.73Q11.4 13.26 16.27 13.26Q16.91 13.27 17.57 13.45V11.2Q17.57 9.72 16.38 9.72Q15.12 9.72 15.12 11.1V11.6H11.97V11.1Q11.97 7.5 16.38 7.5Q20.6 7.5 20.6 11.21Z"/>
+</svg>
