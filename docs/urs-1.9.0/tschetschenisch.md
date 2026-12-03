@@ -6,7 +6,7 @@ Gelesen am 2026-12-03: Die bisherige Umsetzung ist die Zeile `ce` in `src/04-cyr
 
 ## Stand
 
-Stand 2026-12-03: Gruppen 1 bis 3 (Nr. 1 bis 21) der kyrillischen Tabelle sind besprochen und bestätigt; die übrigen Zeilen sind Vorschläge (Status "Vorschlag", nichts bestätigt). Die arabische Tabelle hat noch keine Eingaben ("—").
+Stand 2026-12-03: Gruppen 1 bis 4 (Nr. 1 bis 28) der kyrillischen Tabelle sind besprochen und bestätigt; die übrigen Zeilen sind Vorschläge (Status "Vorschlag", nichts bestätigt). Die arabische Tabelle hat noch keine Eingaben ("—").
 
 ## Entscheidungen
 
@@ -19,7 +19,7 @@ Stand 2026-12-03: Gruppen 1 bis 3 (Nr. 1 bis 21) der kyrillischen Tabelle sind b
 | T5 | Wie werden Ю und Я eingegeben? | Bestand: `yu` → ю, `ya` → я, dagegen `ju` → йу, `ja` → йа. Im Kabardinischen (K17) ist es umgekehrt. Für Е und Ё gelten `ye`, `je` und `yo`, `jo` (Zeilen 8, 9) | Е und Ё bestätigt (Nutzer 2026-12-03); Ю und Я offen |
 | T6 | Gelten die Regeln des Kabardinischen (K9 bis K18) auch hier? | Offen; Bestand nutzt `\|` für die Palochka, `'` für ь | offen |
 | T7 | Lateinische (1925, 1992) und georgische Schrift | Nicht Teil dieses Entwurfs | offen |
-| T8 | Trennzeichen | `\` trennt Folgen, die sonst einen anderen Buchstaben ergäben: `a\e` (а+е), `o\e` (о+е), `u\e` (у+е), `z\h` (з+х), `g\h` (г+х), `j\e` (й+е), `j\o` (й+о), `q\'` (кх+Ӏ) | bestätigt (Nutzer 2026-12-03) für `a\e`, `o\e`, `u\e`, `z\h`, `q\'`; `g\h`, `j\e`, `j\o` folgen aus den Zeilen 6, 8, 9, Annahme |
+| T8 | Trennzeichen | `\` trennt Folgen, die sonst einen anderen Buchstaben ergäben: `a\e` (а+е), `o\e` (о+е), `u\e` (у+е), `z\h` (з+х), `g\h` (г+х), `j\e` (й+е), `j\o` (й+о), `q\'` (кх+Ӏ), `t\s` (т+с), `u\o` (у+о), `ue\oe` und `ü\ö` (уь+оь) | bestätigt (Nutzer 2026-12-03) für `a\e`, `o\e`, `u\e`, `z\h`, `q\'`, `t\s`; `g\h`, `j\e`, `j\o`, `u\o`, `ue\oe`, `ü\ö` folgen aus den Zeilen 6, 8, 9, 21, 22, Annahme |
 
 ## Zeichentabelle Kyrillisch (Entwurf)
 
@@ -49,14 +49,14 @@ Vorschlag (2026-12-03, nicht bestätigt): Palochka hinter Buchstaben als `'` (wi
 | 18 | Л л | /l/ | `l` | `l` | bestätigt | |
 | 19 | М м | /m/ | `m` | `m` | bestätigt | |
 | 20 | Н н | /n/, /ŋ/ | `n` | `n` | bestätigt | keine weitere Eingabe für /ŋ/ |
-| 21 | О о | /o/, /ɔː/, /wo/, /uo/ | `o` | `o` | bestätigt | о+е als `o\e` |
-| 22 | Оь оь | /ø/, /œː/, /ɥø/, /yø/ | `oe`, `ö` | `oe`, `ö` | Vorschlag | |
-| 23 | П п | /p/ | `p` | `p` | Vorschlag | |
-| 24 | ПӀ пӀ | /pʼ/ | `p\|` | `p'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
-| 25 | Р р | /r/ | `r` | `r` | Vorschlag | |
-| 26 | С с | /s/ | `s` | `s` | Vorschlag | |
-| 27 | Т т | /t/ | `t` | `t` | Vorschlag | |
-| 28 | ТӀ тӀ | /tʼ/ | `t\|` | `t'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 21 | О о | /o/, /ɔː/, /wo/, /uo/ | `o` | `o`, `uo` | bestätigt | о+е als `o\e`; у+о als `u\o`; Folge `uoe` mehrdeutig (о+е oder у+оь), Auflösung offen |
+| 22 | Оь оь | /ø/, /œː/, /ɥø/, /yø/ | `oe`, `ö` | `oe`, `ö`, `üö`, `ueoe` | bestätigt | уь+оь als `ue\oe` oder `ü\ö`; Nutzer nannte "Ueoe", eingetragen als `ueoe` |
+| 23 | П п | /p/ | `p` | `p` | bestätigt | |
+| 24 | ПӀ пӀ | /pʼ/ | `p\|` | `p'` | bestätigt | Bestand: kleines ӏ; kein eigener Eintrag; `p\|` entfällt; keine zweite Eingabe |
+| 25 | Р р | /r/ | `r` | `r` | bestätigt | |
+| 26 | С с | /s/ | `s` | `s` | bestätigt | |
+| 27 | Т т | /t/ | `t` | `t` | bestätigt | т+с als `t\s` |
+| 28 | ТӀ тӀ | /tʼ/ | `t\|` | `t'` | bestätigt | Bestand: kleines ӏ; kein eigener Eintrag; `t\|` entfällt; keine zweite Eingabe |
 | 29 | У у | /u/ | `u` | `u` | Vorschlag | |
 | 30 | Уь уь | /y/ | `ue`, `ü` | `ue`, `ü` | Vorschlag | |
 | 31 | Ф ф | /f/ | `f` | `f` | Vorschlag | |
