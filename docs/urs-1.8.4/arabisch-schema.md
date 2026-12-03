@@ -1,0 +1,111 @@
+# Arabisch: Eingabeschema (Entwurf)
+
+Stand: 03.12.2026. Issue #205, Meilenstein 1.8.4. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
+
+## Quellen
+
+- [Wikipedia: Umschrift der arabischen Schrift](https://de.wikipedia.org/wiki/Umschrift_der_arabischen_Schrift)
+- [Wikipedia: DIN 31635](https://de.wikipedia.org/wiki/DIN_31635)
+- [Wikipedia: Arabisches Chat-Alphabet](https://de.wikipedia.org/wiki/Arabisches_Chat-Alphabet) und [Arabizi (en)](https://en.wikipedia.org/wiki/Arabizi)
+- [Wikipedia: Sonnenbuchstabe](https://de.wikipedia.org/wiki/Sonnenbuchstabe)
+- [Omniglot: Arabic](https://omniglot.com/writing/arabic.htm)
+- [Wiktionary: Hilfe:DMG](https://de.wiktionary.org/wiki/Hilfe:DMG)
+- Links zu languages.fandom.com und eurphon.info: nicht geprüft.
+
+## A. Grundentscheidungen
+
+| Nr. | Entscheidung | Status | Datum |
+|---|---|---|---|
+| A1 | Primäre Eingabe: DMG/DIN 31635 mit ASCII-Kürzeln. Buckwalter nur noch sekundäre Variante (Issue #205). | bestätigt | 03.12.2026 |
+| A2 | Arabizi ist als Eingabe zulässig. | bestätigt | 03.12.2026 |
+| A3 | Ziffern werden mit dem Präfix `#` eingegeben (`#0` bis `#9`), weil `2`, `3`, `5`, `6`, `7`, `9` Buchstaben sind. | bestätigt | 03.12.2026 |
+| A4 | Ausgabeform der Ziffern: arabisch-indisch (٠١٢٣٤٥٦٧٨٩). | Annahme | 03.12.2026 |
+| A5 | Kurze Vokale (Harakat) setzt ein Schalter, wie bei Persisch. | bestätigt | 03.12.2026 |
+| A6 | Backslash `\` trennt, wenn Zeichen sonst zusammengezogen würden (z. B. `s\h` = س + ه). | Annahme | 03.12.2026 |
+| A7 | Buckwalter-Variante: Button oder eigener Schemaeintrag. | Entwurf (offen) | 03.12.2026 |
+
+## B. Konsonanten
+
+| Arabisch | DMG | Eingabe | Arabizi | IPA | Status |
+|---|---|---|---|---|---|
+| ء | ʾ | `'`, `ʾ` | `2` | ʔ | bestätigt |
+| ب | b | `b` | `b` | b | Entwurf |
+| ت | t | `t` | `t` | t | Entwurf |
+| ث | ṯ | `th`, `ṯ` | `th` | θ | bestätigt |
+| ج | ǧ | `j`, `ǧ` | `j` | dʒ ~ ɡ ~ ʒ | bestätigt |
+| ح | ḥ | `H`, `ḥ` | `7` | ħ | bestätigt |
+| خ | ḫ | `kh`, `ḫ` | `5`, `7'`, `kh` | x | bestätigt |
+| د | d | `d` | `d` | d | Entwurf |
+| ذ | ḏ | `dh`, `ḏ` | `dh` | ð | bestätigt |
+| ر | r | `r` | `r` | r | Entwurf |
+| ز | z | `z` | `z` | z | Entwurf |
+| س | s | `s` | `s` | s | Entwurf |
+| ش | š | `sh`, `š` | `sh` | ʃ | bestätigt |
+| ص | ṣ | `S`, `ṣ` | `9` | sˤ | bestätigt |
+| ض | ḍ | `D`, `ḍ` | `9'` | dˤ | bestätigt |
+| ط | ṭ | `T`, `ṭ` | `6` | tˤ | bestätigt |
+| ظ | ẓ | `Z`, `ẓ` | `6'` | ðˤ ~ zˤ | bestätigt |
+| ع | ʿ | `E`, `3`, `` ` ``, `ʿ` | `3` | ʕ | bestätigt |
+| غ | ġ | `gh`, `ġ` | `3'` | ɣ | bestätigt |
+| ف | f | `f` | `f` | f | Entwurf |
+| ق | q | `q` | `q` | q | Entwurf |
+| ك | k | `k` | `k` | k | Entwurf |
+| ل | l | `l` | `l` | l | Entwurf |
+| م | m | `m` | `m` | m | Entwurf |
+| ن | n | `n` | `n` | n | Entwurf |
+| ه | h | `h` | `h` | h | Entwurf |
+| و | w | `w` | `w` | w | Entwurf |
+| ي | y | `y` | `y` | j | Entwurf |
+
+Nicht aufgenommen: Arabizi `8` (ق oder غ je nach Region) und `4` (ش, selten). Auf Wunsch des Nutzers am 03.12.2026.
+
+## C. Zusatzzeichen (persisch, in Arabisch zulässig)
+
+| Arabisch | Eingabe | IPA | Status |
+|---|---|---|---|
+| پ | `p` | p | bestätigt |
+| چ | `ch` | tʃ | bestätigt |
+| ڤ | `v` | v | bestätigt |
+| گ | `g` | ɡ | bestätigt |
+| ژ | `zh` | ʒ | bestätigt |
+
+Andere persische, urduische oder paschtunische Zeichen aus dem bisherigen Eintrag bleiben bei Buckwalter. Das ist eine Annahme und noch zu prüfen.
+
+## D. Vokale, Ta marbuta, Tanwin
+
+Alle Zeilen sind Annahmen und übernehmen die Regeln der persischen Schrift, soweit gelesen (Hilfetext in index.html, Datei src/29d-perso-vowels.js nicht vollständig gelesen).
+
+| Zeichen | Eingabe | IPA | Status |
+|---|---|---|---|
+| ا (langes ā) | `aa`, `ā`, `â` | aː | Annahme |
+| و (langes ū) | `uu`, `ū`, Arabizi `oo` | uː | Annahme |
+| ي (langes ī) | `ii`, `ī`, Arabizi `ee` | iː | Annahme |
+| Fatha, Damma, Kasra | `a`, `u`, `i` (mit Schalter A5) | a, u, i | Annahme |
+| Schadda, Sukun | automatisch mit Schalter A5 | | Annahme |
+| ة | `at` am Wortende, Arabizi auch `h` | a(t) | Annahme |
+| ى | offen | aː | Entwurf (offen) |
+| أ إ ؤ ئ, آ | Apostroph im Wort, Madda `â` | ʔ | Annahme |
+| Tanwin | `+an`, `+in`, `+un` am Wortende | an, in, un | Annahme |
+
+## E. Artikel ال
+
+| Nr. | Regel | Status | Datum |
+|---|---|---|---|
+| E1 | Der Bindestrich ist der Marker für den Artikel: `al-`, `el-` und `a` + Sonnenbuchstabe + `-` ergeben ال. | bestätigt | 03.12.2026 |
+| E2 | `al-shams`, `ash-shams` und `aš-šams` ergeben dasselbe (الشمس). | bestätigt | 03.12.2026 |
+| E3 | Der Bindestrich erscheint nicht im Text, er ist nur Trennzeichen. | bestätigt | 03.12.2026 |
+| E4 | Ohne Bindestrich gibt es keine Artikelerkennung. | bestätigt | 03.12.2026 |
+| E5 | Mit Schalter A5: Schadda auf dem Sonnenbuchstaben, Sukun auf dem Lam vor Mondbuchstaben. Ohne Schalter keine Zusatzzeichen. | bestätigt | 03.12.2026 |
+| E6 | Nach Präfixen (`wa-`, `bi-`, `li-`, `ka-`, `fa-`) wird der Artikel mit Bindestrich angehängt, z. B. `wa-l-kitab`. Bei `li` entfällt das Alif (لل). | bestätigt | 03.12.2026 |
+| E7 | `a` + Sonnenbuchstabe + `-` wird immer als Artikel gelesen, der Backslash trennt. | Annahme | 03.12.2026 |
+| E8 | Mitten im Satz steht ein normales Alif, kein Wasl-Alif ٱ. | Annahme | 03.12.2026 |
+
+Sonnenbuchstaben (14): ت ث د ذ ر ز س ش ص ض ط ظ ل ن.
+
+## F. Offene Punkte
+
+- Umsetzung der Buckwalter-Variante (A7).
+- Alif maqsura ى.
+- Ob die Eingabe `3` zugleich als Ziffer erscheinen soll (A3 verlangt `#`).
+- Auswirkung auf Judäo-Arabisch (Issue #202, Datei docs/urs-1.9.0/hebraeische-schriften.md).
+- Persisch: Arabizi (Issue #206).
