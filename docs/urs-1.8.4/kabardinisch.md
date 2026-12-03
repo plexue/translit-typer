@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 14 sind besprochen; damit sind die Eingaben aller Konsonanten und aller Vokalbuchstaben (А, Э, Е, Ё, И, О, У, Ы, Ю, Я) festgelegt (ab Gruppe 10 mit sieben Buchstaben je Gruppe, Gruppe 14 mit zwei; Status je Zeile in der Tabelle). Ъ und die einzelne Palochka sind noch nicht besprochen.
+Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 14 sind besprochen; damit sind die Eingaben aller Konsonanten und aller Vokalbuchstaben (А, Э, Е, Ё, И, О, У, Ы, Ю, Я) festgelegt (ab Gruppe 10 mit sieben Buchstaben je Gruppe, Gruppe 14 mit zwei; Status je Zeile in der Tabelle). Auch Ъ und die einzelne Palochka sind festgelegt (K11, K12).
 
 ## Entscheidungen
 
@@ -18,14 +18,14 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K2 | Welche Schrift? | Kyrillisch, 59 Buchstaben nach der Tabelle unten | Annahme |
 | K3 | Welche Quellen? | Fandom (vom Nutzer genannt), Wikipedia, Omniglot; für Vokale zusätzlich wikipedia.ru | bestätigt (Auftrag 2026-12-02), wikipedia.ru nicht gelesen |
 | K4 | Wird Чӏ aufgenommen? | Ja, als dialektale Variante; Eingabe `ch'` | bestätigt (Nutzer 2026-12-02) |
-| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen (Gruppen 1 bis 9), ab Gruppe 10 in Gruppen zu sieben (Gruppe 13: Vokale А, Э, Е, Ё, И, О, У; Gruppe 14: Ы, Ю); ъ und die einzelne Palochka folgen | in Arbeit |
+| K5 | Wie wird eingegeben? | Konsonanten in Dreiergruppen (Gruppen 1 bis 9), ab Gruppe 10 in Gruppen zu sieben (Gruppe 13: Vokale А, Э, Е, Ё, И, О, У; Gruppe 14: Ы, Ю); ъ und die einzelne Palochka siehe K11 und K12 | in Arbeit |
 | K6 | Gibt es weitere Schriften (Latein nach ADDER, Perso-Arabisch)? | Nicht Teil dieses Entwurfs | offen |
 | K7 | Dialektale Lautwerte von Кӏ und Дж | Betreffen die Aussprache, nicht die Schreibung; die Tabelle nennt beide | Annahme |
 | K8 | Zeichen im Code | Nicht-ASCII als `\uXXXX` (Palochka Ӏ U+04C0, ӏ U+04CF) nach der Zeichenregel | Annahme |
 | K9 | Welche Taste steht für die Palochka in Buchstabenfolgen? | `'` (U+0027), also `k'`, `ch'`, `p'`, `t'`, `c'`, `f'`, `l'`, `shch'`; `\|` entfällt | bestätigt (Nutzer 2026-12-02) |
 | K10 | Trennzeichen | `\` trennt Folgen, die sonst einen anderen Buchstaben ergäben | bestätigt (Nutzer 2026-12-02, "wie immer"); Beispiele wie `z\j` und `k\x` sind Annahme |
-| K11 | Eingabe für ъ | Wird später festgelegt | offen |
-| K12 | Zweite Eingabe für die einzelne Palochka | Wird später festgelegt | offen |
+| K11 | Eingabe für ъ | `"` (U+0022), wie in der Basisbelegung. Die ъ-Buchstaben ergeben sich ohne eigenen Eintrag: `g"` → гъ, `k"` → къ, `l"` → лъ, `x"` → хъ. Wegen des Kürzels `kx` (Annahme: längste Übereinstimmung, K14) ergäbe `kx"` ein doppeltes ъ; кх+ъ als `k\x"` | bestätigt (Nutzer 2026-12-03) |
+| K12 | Eingaben für die einzelne Palochka | `'` (U+0027) und `|` (U+007C); in Buchstabenfolgen gilt `'` (K9); Ӏ oder ӏ bestimmt K15 | bestätigt (Nutzer 2026-12-03) |
 | K13 | Eingabe für ь | Der Backtick bedeutet ь (allgemeine Taste). In жь: ``zh` `` und `zj`; in щ: ``sh` `` und `shj`; ш+ь als ``sh\` `` | bestätigt (Nutzer 2026-12-02, Variante A) |
 | K14 | Kürzel als eigene Einträge | `gh`, `dj`, `q`, `kx`, `zj`, `lh` (Vorschlag); `kh` bleibt х nach der Basisbelegung; Annahme: bei der Eingabe gewinnt die längste Übereinstimmung, `engine.js` nicht gelesen | Annahme |
 | K15 | Palochka: Groß- und Kleinform | Standard: Jede einzelne Palochka ergibt Ӏ (U+04C0). Ein Button am Ausgabefeld, ähnlich wie bei Arabisch, schaltet auf den Umgebungsmodus um (Umsetzung im Repo nicht gelesen). Im Umgebungsmodus ergibt sie Ӏ, wenn direkt danach ein Großbuchstabe folgt, sonst ӏ (U+04CF). Leerzeichen, Satzzeichen und Ziffern zählen nicht als Großbuchstabe. Issue: #170 | bestätigt (Nutzer 2026-12-02) |
@@ -88,13 +88,13 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 50 | Ш ш | [ʃ] | `sh` | bestätigt | |
 | 51 | Щ щ | [ɕ] | ``sh` `` und `shj` | bestätigt | `shj` ist Kürzel; ш+ь als ``sh\` `` |
 | 52 | Щӏ щӏ | [ɕʼ] | `shj'` und `sh'` | bestätigt | |
-| 53 | Ъ ъ | [ˠ] | — | offen (K11) | Modifikator |
+| 53 | Ъ ъ | [ˠ] | `"` | bestätigt (K11) | Basis; Modifikator; ъ-Buchstaben als `g"`, `k"`, `l"`, `x"` |
 | 54 | Ы ы | [ə] | `y`, `ı` und `ə` | bestätigt | `y` aus der Basis; `ı` (ADDER) und `ə` (wissenschaftlich) als Zusatz; im Code `\u0131` und `\u0259`; ы+Vokal als `y\a`, `y\aa`, `y\u` |
 | 55 | Ь ь | [ʲ] | `` ` `` | bestätigt (K13) | Modifikator |
 | 56 | Ю ю | [ju] | `yu` und `ju` | bestätigt | Basis; й+у als `j\u` oder `jw` |
 | 57 | Я я | [jaː] | `yaa` und `jaa` | bestätigt | ы+А als `y\aa`, й+А als `j\aa` |
-| 58 | Ӏ ӏ | [ʔ] | `'` | offen (K12) | Palochka |
-| 59 | Ӏу ӏу | [ʔʷ] | `'u` | offen (K12) | |
+| 58 | Ӏ ӏ | [ʔ] | `'` und `|` | bestätigt (K12) | Palochka; Zeichen nach K15 |
+| 59 | Ӏу ӏу | [ʔʷ] | `'u` und `|u` | bestätigt (K12) | Folge aus Ӏ und у |
 | zusätzlich | Чӏ чӏ | [t͡ʃʼ] | `ch'` | bestätigt | dialektale Variante, nur bei Fandom (K4) |
 
 ## Quellen
