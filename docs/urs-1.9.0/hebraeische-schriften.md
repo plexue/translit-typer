@@ -1,4 +1,4 @@
-# Entscheidungen: Hebräische Schrift (Jiddisch und Ladino)
+# Entscheidungen: Hebräische Schrift (Jiddisch, Ladino und Judäo-Arabisch)
 
 Stand: 03.12.2026. Gilt für Issue #202 und den Branch `doku-hebraeische-schriften`. Status je Eintrag: Entwurf, bestätigt oder Annahme.
 
@@ -6,10 +6,11 @@ Stand: 03.12.2026. Gilt für Issue #202 und den Branch `doku-hebraeische-schrift
 
 | Nr. | Entscheidung | Status | Datum |
 |---|---|---|---|
-| H1 | Erste Tabelle: Jiddisch (YIVO) und Ladino. Hebräisch (`he`), Judäo-Arabisch, Judäo-Persisch und Bucharisch, Jüdisch-Aramäisch sowie Raschi und Solitreo folgen später. | Entwurf | 03.12.2026 |
+| H1 | Erste Tabellen: Jiddisch (YIVO), Ladino und Judäo-Arabisch. Hebräisch (`he`), Judäo-Persisch und Bucharisch, Jüdisch-Aramäisch sowie Raschi und Solitreo folgen später. | Entwurf | 03.12.2026 |
 | H2 | Version: 1.9.0, vom Nutzer genannt. | bestätigt | 03.12.2026 |
 | H3 | Eingabeschema Jiddisch: YIVO-Romanisierung (Latein). | Annahme | 03.12.2026 |
 | H4 | Eingabeschema Ladino: Latein-Orthographie von Aki Yerushalayim. | Annahme | 03.12.2026 |
+| H5 | Eingabeschema Judäo-Arabisch: wissenschaftliche Umschrift der arabischen Buchstaben (offen: Buckwalter wie bei `ar`). | Annahme | 03.12.2026 |
 
 ## Jiddisch (YIVO): Zeichentabelle
 
@@ -75,6 +76,41 @@ Quelle: Omniglot Ladino. Das Zeichendiagramm dort ist ein Bild und wurde nicht g
 | ny | ני / נײ | ɲ | Annahme, 03.12.2026 (Omniglot-Text schreibt „dinyidad“) |
 | a, e, i, o, u | א, י, י, ו, ו | a, e, i, o, u | Annahme, 03.12.2026 (Vokalträger nach Omniglot) |
 
+## Judäo-Arabisch: Zeichentabelle
+
+Quellen: Tabelle der LMU München (klassisches Judäo-Arabisch) und Kapitel „Writing Judaeo-Arabic“ (De Gruyter) für die Zuordnung; Omniglot Judeo-Arabic. Die Spalte „Umschrift“ ist die wissenschaftliche Umschrift der LMU-Tabelle. Die Spalte „IPA“ stammt nicht aus den Quellen, sondern ist nach Standardarabisch ergänzt (Annahme). Eine Standardisierung der Zeichen und Zuordnungen gab es nie. Langvokale werden nach Omniglot mit alef, waw oder yod geschrieben. Für Laute, die das Hebräische nicht hat, tragen sieben hebräische Buchstaben (ת צ כ ט ה ד ג) eine Variante mit oberem Punkt. Alle Zeilen: Status Entwurf, Datum 03.12.2026.
+
+| Arabisch | Hebräisch | Umschrift | IPA (Annahme) | Status |
+|---|---|---|---|---|
+| ا | א | ʾ / ā | ʔ / aː | Entwurf, 03.12.2026 |
+| ب | ב | b | b | Entwurf, 03.12.2026 |
+| ت | ת | t | t | Entwurf, 03.12.2026 |
+| ث | ת + oberer Punkt | ṯ | θ | Entwurf, 03.12.2026 |
+| ج | ג (nach LMU ohne Punkt, siehe Fragen) | ǧ | d͡ʒ | Entwurf, 03.12.2026 |
+| ح | ח | ḥ | ħ | Entwurf, 03.12.2026 |
+| خ | כ ך + oberer Punkt | ḫ | x | Entwurf, 03.12.2026 |
+| د | ד | d | d | Entwurf, 03.12.2026 |
+| ذ | ד + oberer Punkt | ḏ | ð | Entwurf, 03.12.2026 |
+| ر | ר | r | r | Entwurf, 03.12.2026 |
+| ز | ז | z | z | Entwurf, 03.12.2026 |
+| س | ס | s | s | Entwurf, 03.12.2026 |
+| ش | ש | š | ʃ | Entwurf, 03.12.2026 |
+| ص | צ ץ | ṣ | sˤ | Entwurf, 03.12.2026 |
+| ض | צ ץ + oberer Punkt | ḍ | dˤ | Entwurf, 03.12.2026 |
+| ط | ט | ṭ | tˤ | Entwurf, 03.12.2026 |
+| ظ | ט + oberer Punkt | ẓ | ðˤ | Entwurf, 03.12.2026 |
+| ع | ע | ʿ | ʕ | Entwurf, 03.12.2026 |
+| غ | ג + oberer Punkt (nach LMU) | ġ | ɣ | Entwurf, 03.12.2026 |
+| ف | פ ף | f | f | Entwurf, 03.12.2026 |
+| ق | ק | q | q | Entwurf, 03.12.2026 |
+| ك | כ ך | k | k | Entwurf, 03.12.2026 |
+| ل | ל | l | l | Entwurf, 03.12.2026 |
+| م | מ ם | m | m | Entwurf, 03.12.2026 |
+| ن | נ ן | n | n | Entwurf, 03.12.2026 |
+| ه | ה | h | h | Entwurf, 03.12.2026 |
+| و | ו | w / ū | w / uː | Entwurf, 03.12.2026 |
+| ي | י | y / ī | j / iː | Entwurf, 03.12.2026 |
+
 ## Offene Fragen
 
 - Ladino-Diagramm: Omniglot bietet es als Bild und als Excel-Download an. Vor „Entwurf“ gegen die Quelle prüfen.
@@ -83,6 +119,10 @@ Quelle: Omniglot Ladino. Das Zeichendiagramm dort ist ein Bild und wurde nicht g
 - Unicode: Punktierungszeichen sind Kombinationszeichen (U+05B7, U+05B8, U+05BC, U+05BF, U+05C2). `convertCmap` normalisiert mit NFC. Wirkung auf die Ligaturen U+05F0 bis U+05F2 nicht geprüft (Code zu Jiddisch nicht gelesen).
 - Beispieltexte: Omniglot hat für beide Sprachen Artikel 1 der Menschenrechtserklärung. Verwendung und Quellenangabe (`CHANGES.md`, `NOTICE.md`) offen.
 - languages.fandom.com und eurphon.info: nicht geprüft, keine Links vorhanden.
+- Judäo-Arabisch, Punkt bei ג: Die LMU-Tabelle ordnet ג dem ج und das gepunktete ג dem غ zu; das Kapitel „Writing Judaeo-Arabic“ sieht für die spätere Orthographie den Punkt bei ج. Die Quellen widersprechen sich; die Tabelle folgt vorläufig der LMU.
+- Judäo-Arabisch, Zeichen des oberen Punkts: Welches Unicode-Zeichen gemeint ist, ist nicht geprüft (Kandidaten U+05C4 und U+0597).
+- Judäo-Arabisch, Eingabeschema: wissenschaftliche Umschrift oder Buckwalter wie bei `ar` in `src/25-near-east.js`.
+- Judäo-Arabisch, Rückumsetzung nach Arabisch ist nicht eindeutig (zum Beispiel י für ي oder ى); der Gebrauch ist nicht normiert.
 - Code, Tests und Konfiguration brauchen eine eigene Bestätigung.
 
 ## Quellen
@@ -92,4 +132,7 @@ Quelle: Omniglot Ladino. Das Zeichendiagramm dort ist ein Bild und wurde nicht g
 - Omniglot Jiddisch: https://www.omniglot.com/writing/yiddish.htm
 - Omniglot Ladino: https://www.omniglot.com/writing/ladino.htm
 - Omniglot Hebräisch: https://www.omniglot.com/writing/hebrew.htm
+- Omniglot Judeo-Arabic: https://www.omniglot.com/writing/judeo-arabic.htm
+- LMU München, Arabic in Hebrew Letters: https://www.worldphilology.gwi.uni-muenchen.de/en/arabic-in-hebrew-letters-an-introduction-to-judaeo-arabic/3/
+- Writing Judaeo-Arabic (De Gruyter, Open Access): https://www.degruyterbrill.com/document/doi/10.1515/9783110639063-003/pdf?licenseType=open-access
 - Evidano, Ladino Solitreo: https://www.evidano.com/image-to-text/hebrew/ladino-solitreo-correspondence-and-records
