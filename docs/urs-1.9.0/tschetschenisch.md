@@ -6,7 +6,7 @@ Gelesen am 2026-12-03: Die bisherige Umsetzung ist die Zeile `ce` in `src/04-cyr
 
 ## Stand
 
-Stand 2026-12-03: Erster Entwurf der Tabellen. Eingaben sind noch nicht besprochen; die Spalte "Eingabe neu" ist leer ("—").
+Stand 2026-12-03: Erster Entwurf der Tabellen mit Vorschlägen in der Spalte "Eingabe neu" der kyrillischen Tabelle (Status "Vorschlag", nichts bestätigt). Die arabische Tabelle hat noch keine Eingaben ("—").
 
 ## Entscheidungen
 
@@ -24,57 +24,59 @@ Stand 2026-12-03: Erster Entwurf der Tabellen. Eingaben sind noch nicht besproch
 
 Grundlage: Wikipedia (en), Abschnitte Cyrillic script und Comparison chart; Lautwerte aus der Vergleichstabelle. "Bestand" nach `ce` (abgeleitet). "—" heißt: noch nicht besprochen. Щ, Ъ, Ы und Ь stehen bei Wikipedia als optional oder nur in russischen Wörtern.
 
+Vorschlag (2026-12-03, nicht bestätigt): Palochka hinter Buchstaben als `'` (wie Kabardinisch K9), einzelne Palochka `'` und `|` (K12), ь als Backtick (K13), ъ bleibt `"`, `\` trennt Folgen (K10). Ю, Я, Е und Ё bleiben bei `y`, anders als Kabardinisch K17, weil йа und йу regulär geschrieben werden. Das ändert den Bestand bei den Palochka-Zeilen und bei ь.
+
 | Nr. | Buchstabe | Lautwert | Bestand | Eingabe neu | Status | Hinweis |
 |-----|-----------|----------|---------|-------------|--------|---------|
-| 1 | А а | /ɑ/, /ɑː/ | `a` | — | — | |
-| 2 | Аь аь | /æ/, /æː/ | `ae`, `ä` | — | — | |
-| 3 | Б б | /b/ | `b` | — | — | |
-| 4 | В в | /v/ | `v` | — | — | |
-| 5 | Г г | /g/ | `g` | — | — | |
-| 6 | ГӀ гӀ | /ɣ/ | `g\|` | — | — | Bestand: kleines ӏ; kein eigener Eintrag |
-| 7 | Д д | /d/ | `d` | — | — | |
-| 8 | Е е | /e/, /ɛː/, /je/, /ie/ | `e`, `ye` | — | — | `je` ergibt йе |
-| 9 | Ё ё | /jo/ | `yo` | — | — | `jo` ergibt йо |
-| 10 | Ж ж | /ʒ/, /d͡ʒ/ | `zh` | — | — | |
-| 11 | З з | /z/, /d͡z/ | `z` | — | — | |
-| 12 | И и | /i/ | `i` | — | — | |
-| 13 | Й й | /j/ | `j` | — | — | |
-| 14 | К к | /k/ | `k` | — | — | |
-| 15 | Кх кх | /q/ | `qh` | — | — | |
-| 16 | Къ къ | /qʼ/ | `q` | — | — | |
-| 17 | КӀ кӀ | /kʼ/ | `k\|` | — | — | Bestand: kleines ӏ; kein eigener Eintrag |
-| 18 | Л л | /l/ | `l` | — | — | |
-| 19 | М м | /m/ | `m` | — | — | |
-| 20 | Н н | /n/, /ŋ/ | `n` | — | — | |
-| 21 | О о | /o/, /ɔː/, /wo/, /uo/ | `o` | — | — | |
-| 22 | Оь оь | /ø/, /œː/, /ɥø/, /yø/ | `oe`, `ö` | — | — | |
-| 23 | П п | /p/ | `p` | — | — | |
-| 24 | ПӀ пӀ | /pʼ/ | `p\|` | — | — | Bestand: kleines ӏ; kein eigener Eintrag |
-| 25 | Р р | /r/ | `r` | — | — | |
-| 26 | С с | /s/ | `s` | — | — | |
-| 27 | Т т | /t/ | `t` | — | — | |
-| 28 | ТӀ тӀ | /tʼ/ | `t\|` | — | — | Bestand: kleines ӏ; kein eigener Eintrag |
-| 29 | У у | /u/ | `u` | — | — | |
-| 30 | Уь уь | /y/ | `ue`, `ü` | — | — | |
-| 31 | Ф ф | /f/ | `f` | — | — | |
-| 32 | Х х | /x/ | `x`, `h`, `kh` | — | — | |
-| 33 | Хь хь | /ħ/ | `xh` | — | — | |
-| 34 | ХӀ хӀ | /h/ | `x\|`, `h\|`, `kh\|` | — | — | Bestand: kleines ӏ; kein eigener Eintrag |
-| 35 | Ц ц | /t͡s/ | `c`, `ts` | — | — | |
-| 36 | ЦӀ цӀ | /t͡sʼ/ | `c\|`, `ts\|` | — | — | Bestand: kleines ӏ; kein eigener Eintrag |
-| 37 | Ч ч | /t͡ʃ/ | `ch` | — | — | |
-| 38 | ЧӀ чӀ | /t͡ʃʼ/ | `ch\|` | — | — | Bestand: kleines ӏ; kein eigener Eintrag |
-| 39 | Ш ш | /ʃ/ | `sh` | — | — | |
-| 40 | Щ щ | — | `shch`, `sch` | — | — | nur Fremdwörter |
-| 41 | Ъ ъ | /ʔ/ (nur Fremdwörter) | `"` | — | — | |
-| 42 | Ы ы | — | `y` | — | — | nur Fremdwörter |
-| 43 | Ь ь | — | `'` | — | — | nur Fremdwörter |
-| 44 | Э э | /e/ | `eh` | — | — | |
-| 45 | Ю ю | /ju/ | `yu` | — | — | `ju` ergibt йу; seit 2022 nur Fremdwörter und Namen (T4) |
-| 46 | Юь юь | /jy/ | `yue`, `yü` | — | — | Aufnahme offen (T4) |
-| 47 | Я я | /ja/ | `ya` | — | — | `ja` ergibt йа; seit 2022 nur Fremdwörter und Namen (T4) |
-| 48 | Яь яь | /jæ/ | `yae`, `yä` | — | — | Aufnahme offen (T4) |
-| 49 | Ӏ ӏ | /ʕ/ | `\|` | — | — | Palochka; Zeichen nach T3 |
+| 1 | А а | /ɑ/, /ɑː/ | `a` | `a` | Vorschlag | |
+| 2 | Аь аь | /æ/, /æː/ | `ae`, `ä` | `ae`, `ä` | Vorschlag | |
+| 3 | Б б | /b/ | `b` | `b` | Vorschlag | |
+| 4 | В в | /v/ | `v` | `v` | Vorschlag | |
+| 5 | Г г | /g/ | `g` | `g` | Vorschlag | |
+| 6 | ГӀ гӀ | /ɣ/ | `g\|` | `g'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 7 | Д д | /d/ | `d` | `d` | Vorschlag | |
+| 8 | Е е | /e/, /ɛː/, /je/, /ie/ | `e`, `ye` | `e`, `ye` | Vorschlag | `je` ergibt йе |
+| 9 | Ё ё | /jo/ | `yo` | `yo` | Vorschlag | `jo` ergibt йо |
+| 10 | Ж ж | /ʒ/, /d͡ʒ/ | `zh` | `zh` | Vorschlag | |
+| 11 | З з | /z/, /d͡z/ | `z` | `z` | Vorschlag | |
+| 12 | И и | /i/ | `i` | `i` | Vorschlag | |
+| 13 | Й й | /j/ | `j` | `j` | Vorschlag | |
+| 14 | К к | /k/ | `k` | `k` | Vorschlag | |
+| 15 | Кх кх | /q/ | `qh` | `qh` | Vorschlag | |
+| 16 | Къ къ | /qʼ/ | `q` | `q` | Vorschlag | |
+| 17 | КӀ кӀ | /kʼ/ | `k\|` | `k'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 18 | Л л | /l/ | `l` | `l` | Vorschlag | |
+| 19 | М м | /m/ | `m` | `m` | Vorschlag | |
+| 20 | Н н | /n/, /ŋ/ | `n` | `n` | Vorschlag | |
+| 21 | О о | /o/, /ɔː/, /wo/, /uo/ | `o` | `o` | Vorschlag | |
+| 22 | Оь оь | /ø/, /œː/, /ɥø/, /yø/ | `oe`, `ö` | `oe`, `ö` | Vorschlag | |
+| 23 | П п | /p/ | `p` | `p` | Vorschlag | |
+| 24 | ПӀ пӀ | /pʼ/ | `p\|` | `p'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 25 | Р р | /r/ | `r` | `r` | Vorschlag | |
+| 26 | С с | /s/ | `s` | `s` | Vorschlag | |
+| 27 | Т т | /t/ | `t` | `t` | Vorschlag | |
+| 28 | ТӀ тӀ | /tʼ/ | `t\|` | `t'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 29 | У у | /u/ | `u` | `u` | Vorschlag | |
+| 30 | Уь уь | /y/ | `ue`, `ü` | `ue`, `ü` | Vorschlag | |
+| 31 | Ф ф | /f/ | `f` | `f` | Vorschlag | |
+| 32 | Х х | /x/ | `x`, `h`, `kh` | `x`, `h`, `kh` | Vorschlag | |
+| 33 | Хь хь | /ħ/ | `xh` | `xh` | Vorschlag | |
+| 34 | ХӀ хӀ | /h/ | `x\|`, `h\|`, `kh\|` | `x'`, `h'`, `kh'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 35 | Ц ц | /t͡s/ | `c`, `ts` | `c`, `ts` | Vorschlag | |
+| 36 | ЦӀ цӀ | /t͡sʼ/ | `c\|`, `ts\|` | `c'`, `ts'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 37 | Ч ч | /t͡ʃ/ | `ch` | `ch` | Vorschlag | |
+| 38 | ЧӀ чӀ | /t͡ʃʼ/ | `ch\|` | `ch'` | Vorschlag | Bestand: kleines ӏ; kein eigener Eintrag |
+| 39 | Ш ш | /ʃ/ | `sh` | `sh` | Vorschlag | |
+| 40 | Щ щ | — | `shch`, `sch` | `shch`, `sch` | Vorschlag | nur Fremdwörter |
+| 41 | Ъ ъ | /ʔ/ (nur Fremdwörter) | `"` | `"` | Vorschlag | |
+| 42 | Ы ы | — | `y` | `y` | Vorschlag | nur Fremdwörter |
+| 43 | Ь ь | — | `'` | `` ` `` | Vorschlag | nur Fremdwörter; Vorschlag ändert ь von `'` auf Backtick (K13) |
+| 44 | Э э | /e/ | `eh` | `eh` | Vorschlag | |
+| 45 | Ю ю | /ju/ | `yu` | `yu` | Vorschlag | `ju` ergibt йу; seit 2022 nur Fremdwörter und Namen (T4) |
+| 46 | Юь юь | /jy/ | `yue`, `yü` | `yue`, `yü` | Vorschlag | Aufnahme offen (T4) |
+| 47 | Я я | /ja/ | `ya` | `ya` | Vorschlag | `ja` ergibt йа; seit 2022 nur Fremdwörter und Namen (T4) |
+| 48 | Яь яь | /jæ/ | `yae`, `yä` | `yae`, `yä` | Vorschlag | Aufnahme offen (T4) |
+| 49 | Ӏ ӏ | /ʕ/ | `\|` | `'` und `\|` | Vorschlag | Palochka; Zeichen nach T3 |
 
 Buchstabenfolgen, die laut Wikipedia keine eigenen Buchstaben sind: ий, кк, ккх, ов, пп, рхӀ, сс, тт, ув, уьй.
 
