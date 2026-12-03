@@ -29,7 +29,8 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K13 | Eingabe für ь | Der Backtick bedeutet ь (allgemeine Taste). In жь: ``zh` `` und `zj`; in щ: ``sh` `` und `shj`; ш+ь als ``sh\` `` | bestätigt (Nutzer 2026-12-02, Variante A) |
 | K14 | Kürzel als eigene Einträge | `gh`, `dj`, `q`, `kx`, `zj`, `lh` (Vorschlag); `kh` bleibt х nach der Basisbelegung; Annahme: bei der Eingabe gewinnt die längste Übereinstimmung, `engine.js` nicht gelesen | Annahme |
 | K15 | Palochka: Groß- und Kleinform | Standard: Jede einzelne Palochka ergibt Ӏ (U+04C0). Ein Button am Ausgabefeld, ähnlich wie bei Arabisch, schaltet auf den Umgebungsmodus um (Umsetzung im Repo nicht gelesen). Im Umgebungsmodus ergibt sie Ӏ, wenn direkt danach ein Großbuchstabe folgt, sonst ӏ (U+04CF). Leerzeichen, Satzzeichen und Ziffern zählen nicht als Großbuchstabe. Issue: #170 | bestätigt (Nutzer 2026-12-02) |
-| K16 | Vokale ohne Trenner | О nur `o`; У `u` und `w`. `wa`, `ua`, `aw` (О) und `wy`, `yw`, `uy` (У) entfallen. Dadurch: `ua` und `wa` → уэ, `uaa` → уа, `aw` → эу, `yw` → ыу. Ändert die früheren Bestätigungen für О und У (Zeilen 32, 39); `y\aa` (ы+а) bleibt | bestätigt (Nutzer 2026-12-03) |
+| K16 | Vokale ohne Trenner | О nur `o`; У `u` und `w`. `wa`, `ua`, `aw` (О) und `wy`, `yw`, `uy` (У) entfallen. Dadurch: `ua` und `wa` → уэ, `uaa` → уа, `aw` → эу, `yw` → ыу. Ändert die früheren Bestätigungen für О und У (Zeilen 32, 39); zu `y` siehe K17 | bestätigt (Nutzer 2026-12-03) |
+| K17 | y nur noch ы | `y` ist nur noch ы: `ya` → ыэ, `yaa` → ыа, `yu` → ыу, `yo` → ыо, `ye` → ые. Е: `ja`, `je`, `e`; Ё: `jo`; Ю: `ju`; Я: `jaa`. Entfallen: `ya`, `ye` (Е), `yo` (Ё), `yu` (Ю), `yaa` (Я). й+э als `j\a`, й+а als `j\aa`, й+о als `j\o`, й+у als `jw`. Ändert die früheren Bestätigungen in den Zeilen 12, 13, 56, 57 | bestätigt (Nutzer 2026-12-03) |
 
 ## Zeichentabelle (Entwurf)
 
@@ -48,8 +49,8 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 9 | Д д | [d] | `d` | bestätigt | |
 | 10 | Дж дж | [d͡ʒ] oder [ɡʲ] | `dj` | bestätigt | dialektal; Kürzel |
 | 11 | Дз дз | [d͡z] | `dz` | bestätigt | |
-| 12 | Е е | [ja/aj] | `ya`, `ja`, `e`, `ye`, `je` | bestätigt | `e`, `ye`, `je` aus der Basis; е+э als `ya\a` |
-| 13 | Ё ё | [jo] | `yo` und `jo` | bestätigt | Basis |
+| 12 | Е е | [ja/aj] | `ja`, `e`, `je` | bestätigt (K17) | `e`, `je` aus der Basis; `ya` und `ye` entfallen (ы+э, ы+е); е+э als `ja\a` |
+| 13 | Ё ё | [jo] | `jo` | bestätigt (K17) | Basis; `yo` entfällt (ы+о); й+о als `j\o` |
 | 14 | Ж ж | [ʒ] | `zh` | bestätigt | |
 | 15 | Жь жь | [ʑ] | ``zh` `` und `zj` | bestätigt | `zj` ist Kürzel |
 | 16 | З з | [z] | `z` | bestätigt | |
@@ -90,10 +91,10 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 51 | Щ щ | [ɕ] | ``sh` `` und `shj` | bestätigt | `shj` ist Kürzel; ш+ь als ``sh\` `` |
 | 52 | Щӏ щӏ | [ɕʼ] | `shj'` und `sh'` | bestätigt | |
 | 53 | Ъ ъ | [ˠ] | `"` | bestätigt (K11) | Basis; Modifikator; ъ-Buchstaben als `g"`, `k"`, `l"`, `x"` |
-| 54 | Ы ы | [ə] | `y`, `ı` und `ə` | bestätigt | `y` aus der Basis; `ı` (ADDER) und `ə` (wissenschaftlich) als Zusatz; im Code `\u0131` und `\u0259`; ы+э als `y\a`, ы+а als `y\aa`, ы+у als `yw` |
+| 54 | Ы ы | [ə] | `y`, `ı` und `ə` | bestätigt | `y` aus der Basis; `ı` (ADDER) und `ə` (wissenschaftlich) als Zusatz; im Code `\u0131` und `\u0259`; ы+э als `ya`, ы+а als `yaa`, ы+е als `ye`, ы+о als `yo`, ы+у als `yu` oder `yw` (alle ohne Trenner, K17) |
 | 55 | Ь ь | [ʲ] | `` ` `` | bestätigt (K13) | Modifikator |
-| 56 | Ю ю | [ju] | `yu` und `ju` | bestätigt | Basis; й+у als `j\u` oder `jw`; ы+у als `yw` |
-| 57 | Я я | [jaː] | `yaa` und `jaa` | bestätigt | ы+А als `y\aa`, й+А als `j\aa` |
+| 56 | Ю ю | [ju] | `ju` | bestätigt (K17) | Basis; `yu` entfällt (ы+у); й+у als `jw` |
+| 57 | Я я | [jaː] | `jaa` | bestätigt (K17) | `yaa` entfällt (ы+а); й+а als `j\aa` |
 | 58 | Ӏ ӏ | [ʔ] | `'` und `|` | bestätigt (K12) | Palochka; Zeichen nach K15 |
 | 59 | Ӏу ӏу | [ʔʷ] | `'u` und `|u` | bestätigt (K12) | Folge aus Ӏ und у |
 | zusätzlich | Чӏ чӏ | [t͡ʃʼ] | `ch'` | bestätigt | dialektale Variante, nur bei Fandom (K4) |
