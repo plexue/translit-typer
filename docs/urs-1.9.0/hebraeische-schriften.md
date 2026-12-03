@@ -21,6 +21,12 @@ Stand: 03.12.2026. Gilt für Issue #202 und den Branch `doku-hebraeische-schrift
 | H13 | Jiddisch: Reduzierte Vokale (ə, l̩, n̩) und Allophone (ʎ, ŋ) stehen nur als Hinweiszeilen unter der Tabelle, nicht als Eingaben. | bestätigt | 03.12.2026 |
 | H14 | Jiddisch, Abkürzungen wie bei Keyman: `c` = `ts` (צ), `j` = `ey` (ײ), `w` = `sh` (ש), `x` = `kh` (כ). | bestätigt | 03.12.2026 |
 | H15 | Jiddisch, Geresh: `G` ergibt ׳ (U+05F3), ein zweites Geresh macht ein Gershayim (nach Keyman). | Annahme | 03.12.2026 |
+| H16 | Ladino, Standard ist die Trennung nach Wikipedia (Aki Yerushalayim): `v` ב׳, `f` פ׳, `p` פ, `j` ז׳, `dj` ג׳, `ch` ג׳׳ (U+05F4). Die Omniglot-Schreibung (`f` פ, `ch` ג׳) ist eine Variante, die ein Button über dem Ausgabefeld umschaltet. Die vorhandenen Variantenbuttons im Code sind nicht gelesen. | bestätigt | 03.12.2026 |
+| H17 | Ladino: Geresh (U+05F3) oder Rafe (U+05BF) ist eine weitere Variante, ebenfalls über einen Button über dem Ausgabefeld. Standard ist Geresh. | bestätigt (Standard Geresh: Annahme) | 03.12.2026 |
+| H18 | Ladino, stummes Alef: automatisch am Wortanfang vor Vokalen und zwischen Vokalen. Ein `y` allein als Wort ergibt אי. Folgt dem `y` ein Vokal, ist es der Konsonant /j/, ohne Alef davor. Am Wortende ergibt `a` ein ה. | bestätigt | 03.12.2026 |
+| H19 | Ladino, Hebraismen über Großbuchstaben (wie H6): `H` ח, `K` כ, `T` ת, `W` שׂ, `C` צ, `A` ע, `X` konsonantisches ה, `\u` וּ. Dagesch-Formen: `B` בּ, `P` פּ, `Q` כּ. | bestätigt (Dagesch-Formen: Annahme) | 03.12.2026 |
+| H20 | Ladino: `h` (/x/) ergibt ח, `s·h` ergibt ס + ח. Das ד mit Rafe (ד׳, /ð/) gibt es nur in einer Variante, nicht im Standard. | bestätigt | 03.12.2026 |
+| H21 | Ladino, Diphthonge: Die Entwürfe aus der Tabelle (siehe unten) sind übernommen. Die nicht belegten Diphthonge (`au`, `eu`, `ou`, `ai`, `ei`, `oi`, `uo`, `uu`) sind noch zu recherchieren. | Entwurf | 03.12.2026 |
 
 ## Jiddisch (YIVO): Zeichentabelle
 
@@ -93,18 +99,73 @@ Hinweiszeilen (H13, keine Eingaben): ə, l̩ und n̩ (reduzierte Vokale) sowie �
 
 ## Ladino: Zeichentabelle
 
-Quelle: Omniglot Ladino. Das Zeichendiagramm dort ist ein Bild und wurde nicht gelesen; alle Zuordnungen sind deshalb Annahme. Nach Omniglot steht in allen Wörtern außer Hebraismen eine Vokalbezeichnung: alef für /a/, yod für /e/ und /i/, vav für /o/ und /u/, alef plus yod für /ey/. Weitere Hinweise (nicht Omniglot): ג׳ und ז׳ für Laute, die das Hebräische nicht hat, und ein Rafe über ב, פ oder ד (Evidano, Solitreo-Seite).
+Quellen: Wikipedia „Judaeo-Spanish“ (Tabelle der hebräischen Orthographie, Aki Yerushalayim) für den Standard nach H16; Library of Congress, Ladino Romanization Table 2025, für Beispielwörter; Omniglot Ladino für die Variante und den Beispieltext; Evidano (Psalm 18, Wien 1852) zur Gegenprüfung. Das Zeichendiagramm bei Omniglot ist ein Bild und wurde nicht gelesen. Eingabe nach H4 und H16 bis H20. Spracheigene Wörter hier; Hebraismen siehe nächste Tabelle.
 
 | Eingabe | Zeichen | IPA | Status |
 |---|---|---|---|
-| b | ב | b | Annahme, 03.12.2026 |
-| v | ב׳ | v | Annahme, 03.12.2026 (Beispiel „deven“ im Omniglot-Text) |
-| f | פ | f | Annahme, 03.12.2026 |
-| p | פ | p | Annahme, 03.12.2026 (offen: wie p und f getrennt werden) |
-| dj / j | ג׳ | dʒ / ʒ | Annahme, 03.12.2026 (offen, siehe unten) |
-| ch | ג׳ oder צ׳ | tʃ | Annahme, 03.12.2026 (offen) |
-| ny | ני / נײ | ɲ | Annahme, 03.12.2026 (Omniglot-Text schreibt „dinyidad“) |
-| a, e, i, o, u | א, י, י, ו, ו | a, e, i, o, u | Annahme, 03.12.2026 (Vokalträger nach Omniglot) |
+| a | א (am Wortende ה) | a | Entwurf, 03.12.2026 |
+| b | ב | b | Entwurf, 03.12.2026 |
+| v | ב׳ (Variante: Rafe בֿ) | v | Entwurf, 03.12.2026 |
+| d | ד | d | Entwurf, 03.12.2026 |
+| d mit Rafe (nur Variante) | ד׳ | ð | Entwurf, 03.12.2026 |
+| dj | ג׳ | dʒ | Entwurf, 03.12.2026 |
+| ch | ג׳׳ (Omniglot-Variante: ג׳) | tʃ | Entwurf, 03.12.2026 |
+| e, i | י (vor Wortanfangsvokal mit stummem Alef) | e, i | Entwurf, 03.12.2026 |
+| f | פ׳ (Omniglot-Variante: פ) | f | Entwurf, 03.12.2026 |
+| g | ג | g | Entwurf, 03.12.2026 |
+| h | ח | x | Entwurf, 03.12.2026 |
+| s·h | ס + ח | sx | Entwurf, 03.12.2026 |
+| j | ז׳ | ʒ | Entwurf, 03.12.2026 |
+| k | ק | k | Entwurf, 03.12.2026 |
+| l | ל | l | Entwurf, 03.12.2026 |
+| m | מ ם | m | Entwurf, 03.12.2026 |
+| n | נ ן | n | Entwurf, 03.12.2026 |
+| ny vor י | ני | ɲ | Entwurf, 03.12.2026 |
+| ny sonst | ניי | ɲ | Entwurf, 03.12.2026 |
+| o, u | ו | o, u | Entwurf, 03.12.2026 |
+| p | פ | p | Entwurf, 03.12.2026 |
+| r | ר | ɾ | Entwurf, 03.12.2026 |
+| s | ס | s | Entwurf, 03.12.2026 |
+| sh | ש | ʃ | Entwurf, 03.12.2026 |
+| t | ט | t | Entwurf, 03.12.2026 |
+| z | ז | z | Entwurf, 03.12.2026 |
+| y allein als Wort | אי | i | Entwurf, 03.12.2026 |
+| y vor Vokal | י vor Vorderzungenvokal, sonst יי | j | Entwurf, 03.12.2026 |
+
+Hebraismen (H19):
+
+| Eingabe | Zeichen | IPA | Status |
+|---|---|---|---|
+| H | ח | ħ | Entwurf, 03.12.2026 |
+| K | כ | x | Entwurf, 03.12.2026 |
+| T | ת | t | Entwurf, 03.12.2026 |
+| W | שׂ | s | Entwurf, 03.12.2026 |
+| C | צ | t͡s | Entwurf, 03.12.2026 |
+| A | ע | stumm | Entwurf, 03.12.2026 |
+| X | ה (konsonantisch) | h | Entwurf, 03.12.2026 |
+| `\u` | וּ | u | Entwurf, 03.12.2026 |
+| B | בּ | b | Annahme, 03.12.2026 |
+| P | פּ | p | Annahme, 03.12.2026 |
+| Q | כּ | k | Annahme, 03.12.2026 |
+
+Diphthonge und Glides (H21). Quelle für die belegten Zeilen: Library of Congress, Ladino Romanization Table 2025; die Konsonanten stehen ohne Vokalzeichen.
+
+| Eingabe | Zeichen | Beleg | Status |
+|---|---|---|---|
+| ay | איי | LoC: ṭramvay | Entwurf, 03.12.2026 |
+| ey | יי | LoC: rey | Entwurf, 03.12.2026 |
+| oy | ויי | LoC: boy | Entwurf, 03.12.2026 |
+| uy | וּיי | LoC: muy | Entwurf, 03.12.2026 |
+| ue, we | ואי (am Wortanfang mit ג davor) | LoC: mwes, gwerṭah | Entwurf, 03.12.2026 |
+| ui, wi | ואי | LoC: swivar | Entwurf, 03.12.2026 |
+| ye, yi | יי | LoC: yevar, dyes | Entwurf, 03.12.2026 |
+| yo, yu | ייו | LoC: yo | Entwurf, 03.12.2026 |
+| ie | יי | Evidano, Psalm 18 | Entwurf, 03.12.2026 |
+| ya | ייא | aus der Regel bei Wikipedia abgeleitet | Annahme, 03.12.2026 |
+| ia, io | יא, ייו | abgeleitet; io nach Evidano | Annahme, 03.12.2026 |
+| ua | וא | abgeleitet aus LoC: agwah | Annahme, 03.12.2026 |
+
+Vermerk (H21): Nicht belegt und noch zu recherchieren sind `au`, `eu`, `ou`, `ai`, `ei`, `oi`, `uo` und `uu`. Widerspruch bei `ey`: Omniglot nennt א plus י, die LoC יי; die Tabelle folgt der LoC. Die Schreibungen von `e` und `i`, von `o` und `u` sind mehrdeutig (beide י oder ו); die Rückumsetzung ist daher nicht eindeutig.
 
 ## Judäo-Arabisch: Zeichentabelle
 
@@ -143,8 +204,12 @@ Quellen: Tabelle der LMU München (klassisches Judäo-Arabisch) und Kapitel „W
 
 ## Offene Fragen
 
-- Ladino-Diagramm: Omniglot bietet es als Bild und als Excel-Download an. Vor „Entwurf“ gegen die Quelle prüfen.
-- Widerspruch bei ג׳: Der Omniglot-Beispieltext schreibt „derechos“ mit ג׳; eine andere Quelle nennt ג׳ für [dʒ] wie in „gente“. Ungeklärt.
+- Ladino-Diagramm: Omniglot bietet es als Bild und als Excel-Download an. Gegen die Tabelle oben prüfen.
+- Ladino, nicht belegte Diphthonge (`au`, `eu`, `ou`, `ai`, `ei`, `oi`, `uo`, `uu`): recherchieren (H21).
+- Ladino, Endformen (ך ם ן ף ץ): noch nicht entschieden, ob wie bei Jiddisch automatisch.
+- Ladino, seltene Zeichen (`ö`, `ü`, `'h`, `x`, `rr`, `ts`): nicht im Kern, noch nicht entschieden.
+- Ladino, Dagesch-Eingabe `B`, `P`, `Q` (H19): Annahme.
+- Ladino, Variantenbuttons (H16, H17, H20): Verhalten festgelegt, Umsetzung im Code nicht gelesen.
 - Jiddisch, Schreibung `uy` (וּי) und Hiriq-Folgen: nicht gegen YIVO geprüft, nur nach Keyman und Nutzerentscheidung.
 - Jiddisch, Backslash als Unterdrücker des stummen Alefs (H7) und Eingabe `\m`, `\n`, `\f` (H8): Annahme, noch nicht bestätigt.
 - Jiddisch, Geresh `G` und Gershayim (H15): Annahme.
@@ -161,10 +226,11 @@ Quellen: Tabelle der LMU München (klassisches Judäo-Arabisch) und Kapitel „W
 ## Quellen
 
 - YIVO Alef-beys: https://www.yivo.org/yiddish-alphabet
-- Wikipedia (en): https://en.wikipedia.org/wiki/Help:IPA/Yiddish, https://en.wikipedia.org/wiki/Niqqud
+- Wikipedia (en): https://en.wikipedia.org/wiki/Help:IPA/Yiddish, https://en.wikipedia.org/wiki/Niqqud, https://en.wikipedia.org/wiki/Judaeo-Spanish
 - Keyman, Yiddish Pasekh Keyboard Help 2.0.3: https://help.keyman.com/keyboard/yiddish_pasekh/2.0.3/yiddish_pasekh
 - Omniglot Jiddisch: https://www.omniglot.com/writing/yiddish.htm
 - Omniglot Ladino: https://www.omniglot.com/writing/ladino.htm
+- Library of Congress, Ladino Romanization Table 2025: https://www.loc.gov/catdir/cpso/romanization/ladino.pdf
 - Omniglot Hebräisch: https://www.omniglot.com/writing/hebrew.htm
 - Omniglot Judeo-Arabic: https://www.omniglot.com/writing/judeo-arabic.htm
 - LMU München, Arabic in Hebrew Letters: https://www.worldphilology.gwi.uni-muenchen.de/en/arabic-in-hebrew-letters-an-introduction-to-judaeo-arabic/3/
