@@ -12,7 +12,10 @@ Datum: 2026-12-04. Status: Entwurf. Auftrag des Nutzers (2026-12-04) im Gespraec
 | T4 | Ausnahmen von T2 | X-SAMPA (`xs`): `+` und `\` sind dort eigene Zeichen (`_+`, `h\`). Hangul und Kana sind nicht Teil der Pruefung. | bestaetigt (X-SAMPA, Nutzer 2026-12-03), Hangul und Kana Annahme | 2026-12-04 |
 | T5 | Echtes Plus | `\+` oder `++` ergibt ein Pluszeichen. | Annahme (Nutzer nannte beides als moeglich) | 2026-12-04 |
 | T6 | Schemata, in denen `+` schon eine Aufgabe hat | Siehe Abschnitt "Belegung von +". Dort gilt `+` nicht als Trenner, bis eine Loesung entschieden ist; `\` bleibt Trenner. | Entwurf | 2026-12-04 |
-| T7 | Arabisch (Chat-Alphabet), Persisch mit Vokalen und Meetei Mayek | Offen, siehe Issue #216. | offen | 2026-12-04 |
+| T7 | Arabisch (Chat-Alphabet), Persisch mit Vokalen und Meetei Mayek | Entschieden in T8 und T9, siehe Issue #216. | bestaetigt (Nutzer) | 2026-12-04 |
+| T8 | Meetei Mayek (`mni`, 35h-meetei-mayek.js) | `+` bleibt Praefix (`+ii`, `+e` und weitere). Dort trennt nur `\`. | bestaetigt (Nutzer) | 2026-12-04 |
+| T9 | Arabisch (`arn`, 29e-arabic-b.js) und Persisch, Urdu, Paschto, Sorani (`fa`, `ur`, `ps`, `ckb`, 29d-perso-vowels.js) | Das Tanwin-Suffix `+an`, `+in`, `+un` am Wortende hat Vorrang. An jeder anderen Stelle trennt `+`. | bestaetigt (Nutzer) | 2026-12-04 |
+| T10 | Uebrige Schemata mit eigener Belegung von `+` | `nko`, `my`, `si`, `bo`, `mnt`, `mnc`, `sib`, `tod` und `xs` behalten ihre Rolle von `+`; dort trennt nur `\`. Khmer (`km`) ist keine Ausnahme, `+` ist dort frei (23-myanmar-khmer.js gelesen). | bestaetigt (Nutzer) fuer die Ausnahmen; Khmer Befund | 2026-12-04 |
 
 ## Belegung von `+` im Code
 
@@ -37,4 +40,4 @@ Dazu `cu` (Akzent-Praefix, docs/urs-1.8.2/akzente-cu-e11-e32.md, E11).
 - T3: Zusammenspiel mit der N'Ko-Eingabe; Kollisionen mit der bestehenden Eingabe sind nicht geprueft (#212).
 - Ob der Trenner selbst als Zeichen eingegeben werden kann (zum Beispiel `++`) ist nicht entschieden.
 - Ob die Regel in allen bestehenden Schriftsystemen gilt, ist nicht geprueft.
-- Schema-IDs und Verhalten der Konverter ausserhalb von Generic, Abugida und Syllabic: nicht gelesen.
+- Nicht gelesen: convertPerso (`sd`, `pnb`, `bsar`) und alle Konverter-Typen ausser Generic, Abugida, Syllabic, Myanmar, Khmer, Mongolisch, Tibetisch, Meetei, Arabisch B und Persisch mit Vokalen.
