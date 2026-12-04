@@ -16,6 +16,9 @@ Datum: 2026-12-04. Status: Entwurf. Auftrag des Nutzers (2026-12-04) im Gespraec
 | T8 | Meetei Mayek (`mni`, 35h-meetei-mayek.js) | `+` bleibt Praefix (`+ii`, `+e` und weitere). Dort trennt nur `\`. | bestaetigt (Nutzer) | 2026-12-04 |
 | T9 | Arabisch (`arn`, 29e-arabic-b.js) und Persisch, Urdu, Paschto, Sorani (`fa`, `ur`, `ps`, `ckb`, 29d-perso-vowels.js) | Das Tanwin-Suffix `+an`, `+in`, `+un` am Wortende hat Vorrang. An jeder anderen Stelle trennt `+`. | bestaetigt (Nutzer) | 2026-12-04 |
 | T10 | Uebrige Schemata mit eigener Belegung von `+` | `nko`, `my`, `si`, `bo`, `mnt`, `mnc`, `sib`, `tod` und `xs` behalten ihre Rolle von `+`; dort trennt nur `\`. Khmer (`km`) ist keine Ausnahme, `+` ist dort frei (23-myanmar-khmer.js gelesen). | bestaetigt (Nutzer) fuer die Ausnahmen; Khmer Befund | 2026-12-04 |
+| T11 | Alleinstehendes `+` | `+` trennt nur, wenn davor und danach ein Zeichen ohne Leerraum steht. Sonst bleibt es ein Pluszeichen (zum Beispiel "1 + 2", am Zeilenanfang oder am Zeilenende). | bestaetigt (Nutzer) | 2026-12-04 |
+| T12 | Trenner bei Abugida-Schemata | `+` wirkt wie `\`: Es unterbricht auch die Verbindung von Konsonant und Vokal (`k+a` ergibt Konsonant und selbstaendigen Vokal). | bestaetigt (Nutzer) | 2026-12-04 |
+| T13 | Hangul und Kana | Sie werden in die Regel und in die Tests einbezogen. Das ersetzt die Annahme in T4. | bestaetigt (Nutzer) | 2026-12-04 |
 
 ## Belegung von `+` im Code
 
