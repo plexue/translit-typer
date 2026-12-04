@@ -22,7 +22,7 @@ function convertMyanmar(text) {
   let out = "", i = 0, prev = false;
   while (i < t.length) {
     const c = t[i];
-    if (c === "\\") { i++; continue; }
+    if (c === "\\") { if (t[i + 1] === "+") { out += "+"; i += 2; prev = false; continue; } i++; continue; }
     if (src[i] === "M" && prev) { out += "\u1036"; i++; continue; }
     if (c === "'" && prev) { out += "\u1037"; i++; continue; }
     if (c === ":" && prev) { out += "\u1038"; i++; continue; }

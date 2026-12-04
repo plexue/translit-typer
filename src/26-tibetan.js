@@ -89,7 +89,7 @@ function tbSyllable(s) {
 }
 
 function convertTibetan(text) {
-  const src = text.normalize("NFC");
+  const src = text.normalize("NFC").replace(/\\\+/g, "\uE000");
   const parts = src.match(/[A-Za-z'+.]+|\/\/|\/|\s+|[0-9]|[@#_]|[\s\S]/g) || [];
   let out = "", prevSyl = false;
   for (let i = 0; i < parts.length; i++) {
@@ -106,6 +106,8 @@ function convertTibetan(text) {
     else if (p === "/") out += TB_DATA.shad;
     else if (/^[0-9]$/.test(p)) out += String.fromCharCode(TB_DATA.dig + Number(p));
     else if (TB_DATA.marks[p]) out += TB_DATA.marks[p];
+    else if (p === "\uE000") out += "+";
+    else if (p === "\\") continue;
     else out += p;
   }
   return out;

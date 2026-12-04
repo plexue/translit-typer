@@ -69,9 +69,9 @@ test("Tanwin: +an, +in, +un am Wortende", () => {
 });
 
 test("Tanwin: Nur mit Markierung am Wortende", () => {
-  assert.equal(on("fa", "ketab+ant"), on("fa", "ketab") + "+" + on("fa", "ant"));
+  assert.equal(on("fa", "ketab+ant"), on("fa", "ketab\\ant"));
   assert.equal(on("fa", "+an"), "+" + on("fa", "an"));
-  assert.equal(off("fa", "ketab+ant"), "\u06A9\u062A\u0628+\u0627\u0646\u062A");
+  assert.equal(off("fa", "ketab+ant"), off("fa", "ketab\\ant"));
   assert.equal(off("fa", "+an"), "+\u0627\u0646");
 });
 

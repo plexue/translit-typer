@@ -22,7 +22,7 @@ function convertMongolian(text, id) {
   let out = "", i = 0;
   while (i < t.length) {
     const c = t[i];
-    if (c === "\\") { i++; continue; }
+    if (c === "\\") { if (t[i + 1] === "+") { out += "+"; i += 2; continue; } i++; continue; }
     if (c === "~" && /[0-4]/.test(t[i + 1] || "")) { out += MNT_CTRL["~" + t[i + 1]]; i += 2; continue; }
     if (MNT_CTRL[c]) { out += MNT_CTRL[c]; i++; continue; }
     if (/[0-9]/.test(c)) { out += String.fromCharCode(0x1810 + Number(c)); i++; continue; }

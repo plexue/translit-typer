@@ -41,11 +41,28 @@ function convertGeneric(text, id) {
   return out;
 }
 
+/* Trenner +: Zwischen zwei Zeichen ohne Leerraum wirkt + wie \ (docs/urs-allgemein/trenner-plus.md, T2, T9 bis T11, T14, T15) */
+const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "xs", "mni"]);
+const TW_BEFORE = /[\p{L}\p{M}'`\\]/u;
+const TW_END = /^(?:an|in|un)(?![\p{L}\p{M}'`\\])/iu;
+const TW_END_ARN = /^(?:an|in|un)(?![\p{L}\p{M}\p{N}'`\u02BB\u02BC\u02BE\u02BF\\_-])/iu;
+const TANWIN_END = { fa: TW_END, ur: TW_END, ps: TW_END, ckb: TW_END, arn: TW_END_ARN };
+function plusToSeparator(text, id) {
+  if (text.indexOf("+") < 0 || PLUS_OWN.has(id)) return text;
+  const tw = TANWIN_END[id];
+  return text.replace(/\+/g, (m, i) => {
+    const prev = text[i - 1], next = text[i + 1];
+    if (prev === undefined || next === undefined || /\s/.test(prev) || /\s/.test(next) || prev === "+" || prev === "\\") return m;
+    if (tw && TW_BEFORE.test(prev) && tw.test(text.slice(i + 1))) return m;
+    return "\\";
+  });
+}
+
 function convertScheme(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
-  const r = fn(String(text == null ? "" : text), id, sc, opts || {});
+  const r = fn(plusToSeparator(String(text == null ? "" : text), id), id, sc, opts || {});
   const post = POSTPROCESS[id];
   return post ? post(r) : r;
 }

@@ -53,7 +53,7 @@ function xejSegment(s, tbl) {
 
 function xejWord(w, tbl) {
   const out = [];
-  for (const part of w.split(/['\-]+/)) {
+  for (const part of w.split(/['\-\\]+/)) {
     if (!part) continue;
     const low = part.normalize("NFD").replace(/[\u0300\u0301\u0304\u030C]/g, "").normalize("NFC")
       .replace(/[1-5]/g, "").toLowerCase().replace(/v/g, "\u00FC");
@@ -66,7 +66,7 @@ function xejWord(w, tbl) {
 function convertXej(text, opts) {
   const tbl = opts && opts.variant === "linxia" ? XEJ_LINXIA : XEJ;
   return String(text).replace(/[\u2018\u2019\u02BC]/g, "'")
-    .replace(/\[([^\]]*)\]|@(\S+)|([\p{L}\p{M}][\p{L}\p{M}'\-1-5]*)/gu, (m, br, at, word) => {
+    .replace(/\[([^\]]*)\]|@(\S+)|([\p{L}\p{M}][\p{L}\p{M}'\-1-5\\]*)/gu, (m, br, at, word) => {
       if (br !== undefined) return convert(br, "ar");
       if (at !== undefined) { const t = /^(.*?)([.,;:!?)]*)$/.exec(at); return convert(t[1], "ar") + t[2]; }
       return xejWord(word, tbl);

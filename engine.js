@@ -457,7 +457,7 @@ function hangulRun(run) {
 
 function convertHangul(text) {
   const t = text.replace(/[ʻʼ’‘]/g, "'").replace(/[A-Z]/g, c => c.toLowerCase());
-  return t.replace(/[a-z]+(?:['\\]+[a-z]+)*/g, hangulRun);
+  return t.replace(/\\\+|[a-z]+(?:['\\]+[a-z]+)*/g, (m) => (m === "\\+" ? "+" : hangulRun(m)));
 }
 
 /* ---------- Kana ---------- */
@@ -808,8 +808,8 @@ SCHEMES.egy = { group:"", label:"Ägyptische Hieroglyphen", type:"egypt",
 function convertEgypt(text) {
   return text.normalize("NFC").split(/(\s+)/).map(tok => {
     if (!tok || /^\s+$/.test(tok)) return tok;
-    return tok.split(/([-:*])/).map(p => {
-      if (p === "-" || p === ":" || p === "*") return "";
+    return tok.split(/([-:*\\])/).map(p => {
+      if (p === "-" || p === ":" || p === "*" || p === "\\") return "";
       /* Satzzeichen am Ende (X1:Q3, oder nb.) gehören nicht zum Code oder Wort */
       const pm = /^(.*?)([.,;!?]+)$/.exec(p), core = pm ? pm[1] : p, tail = pm ? pm[2] : "";
       if (EGY.words[core]) return EGY.words[core] + tail;
@@ -973,7 +973,7 @@ function convertMyanmar(text) {
   let out = "", i = 0, prev = false;
   while (i < t.length) {
     const c = t[i];
-    if (c === "\\") { i++; continue; }
+    if (c === "\\") { if (t[i + 1] === "+") { out += "+"; i += 2; prev = false; continue; } i++; continue; }
     if (src[i] === "M" && prev) { out += "\u1036"; i++; continue; }
     if (c === "'" && prev) { out += "\u1037"; i++; continue; }
     if (c === ":" && prev) { out += "\u1038"; i++; continue; }
@@ -1257,7 +1257,7 @@ function tbSyllable(s) {
 }
 
 function convertTibetan(text) {
-  const src = text.normalize("NFC");
+  const src = text.normalize("NFC").replace(/\\\+/g, "\uE000");
   const parts = src.match(/[A-Za-z'+.]+|\/\/|\/|\s+|[0-9]|[@#_]|[\s\S]/g) || [];
   let out = "", prevSyl = false;
   for (let i = 0; i < parts.length; i++) {
@@ -1274,6 +1274,8 @@ function convertTibetan(text) {
     else if (p === "/") out += TB_DATA.shad;
     else if (/^[0-9]$/.test(p)) out += String.fromCharCode(TB_DATA.dig + Number(p));
     else if (TB_DATA.marks[p]) out += TB_DATA.marks[p];
+    else if (p === "\uE000") out += "+";
+    else if (p === "\\") continue;
     else out += p;
   }
   return out;
@@ -1339,7 +1341,7 @@ function convertMongolian(text, id) {
   let out = "", i = 0;
   while (i < t.length) {
     const c = t[i];
-    if (c === "\\") { i++; continue; }
+    if (c === "\\") { if (t[i + 1] === "+") { out += "+"; i += 2; continue; } i++; continue; }
     if (c === "~" && /[0-4]/.test(t[i + 1] || "")) { out += MNT_CTRL["~" + t[i + 1]]; i += 2; continue; }
     if (MNT_CTRL[c]) { out += MNT_CTRL[c]; i++; continue; }
     if (/[0-9]/.test(c)) { out += String.fromCharCode(0x1810 + Number(c)); i++; continue; }
@@ -2052,7 +2054,7 @@ function convertMoldovan(text) {
     if (w[0] !== w[0].toLowerCase()) return s[0].toUpperCase() + s.slice(1);
     return s;
   };
-  return text.normalize("NFC").replace(/\p{Script=Latin}+/gu, word);
+  return text.normalize("NFC").replace(/\p{Script=Latin}+|\\/gu, (m) => (m === "\\" ? "" : word(m)));
 }
 
 
@@ -2807,7 +2809,7 @@ function xejSegment(s, tbl) {
 
 function xejWord(w, tbl) {
   const out = [];
-  for (const part of w.split(/['\-]+/)) {
+  for (const part of w.split(/['\-\\]+/)) {
     if (!part) continue;
     const low = part.normalize("NFD").replace(/[\u0300\u0301\u0304\u030C]/g, "").normalize("NFC")
       .replace(/[1-5]/g, "").toLowerCase().replace(/v/g, "\u00FC");
@@ -2820,7 +2822,7 @@ function xejWord(w, tbl) {
 function convertXej(text, opts) {
   const tbl = opts && opts.variant === "linxia" ? XEJ_LINXIA : XEJ;
   return String(text).replace(/[\u2018\u2019\u02BC]/g, "'")
-    .replace(/\[([^\]]*)\]|@(\S+)|([\p{L}\p{M}][\p{L}\p{M}'\-1-5]*)/gu, (m, br, at, word) => {
+    .replace(/\[([^\]]*)\]|@(\S+)|([\p{L}\p{M}][\p{L}\p{M}'\-1-5\\]*)/gu, (m, br, at, word) => {
       if (br !== undefined) return convert(br, "ar");
       if (at !== undefined) { const t = /^(.*?)([.,;:!?)]*)$/.exec(at); return convert(t[1], "ar") + t[2]; }
       return xejWord(word, tbl);
@@ -3343,7 +3345,7 @@ Object.keys(OTK_VOW).forEach((k) => { OTK_MAP[k] = otkCh(OTK_VOW[k][0]); });
 Object.keys(OTK_PAIR).forEach((k) => { OTK_MAP[k] = otkCh(OTK_PAIR[k][0]); });
 Object.keys(OTK_SINGLE).forEach((k) => { OTK_MAP[k] = otkCh(OTK_SINGLE[k]); });
 Object.keys(OTK_LIG).forEach((k) => { OTK_MAP[k] = otkCh(OTK_LIG[k][0]); });
-SCHEMES.otk = { group: "Zentralasien", label: "Alttürkisch (Orkhon)", type: "otk", rtl: true, map: OTK_MAP };
+SCHEMES.otk = { group: "Zentralasien", label: "Altt\u00fcrkisch (Orkhon)", type: "otk", rtl: true, map: OTK_MAP };
 REGIONS.find((r) => r.name === "Zentralasien").ids.push("otk");
 SCRIPTGROUPS.find((g) => g.name === "Runen und Ogham").ids.push("otk");
 SCRIPT_OF.otk = "Runen und Ogham";
@@ -4273,7 +4275,7 @@ Object.assign(NOTES, {
   "shaw": "Shavian (Shaw-Alphabet) für Englisch: Eingabe nach Lautwert in Latein, nicht nach der englischen Schreibung (brown, kwik, dh\u0259) · Laute mit r sind eigene Buchstaben (ar or air er \u0259r ear); ia ergibt Ian · \u0259 oder ax ergibt Ado · \\ trennt (a\\r statt ar) · Keine Groß- und Kleinschreibung; Eigennamen beginnen mit dem Namenpunkt (U+00B7, direkt eintippen) · the, of, and, to, for schreibt man mit dh, v, n, t, f · Quellen: Wikipedia, Unicode · nicht geprüft, pragmatische Lautschrift",
   "osge": "Osage: Eingabe in der lateinischen Osage-Schreibung · Nasalvokale mit Ogonek (\u0105 \u01EB \u012F) ergeben Vokal plus Nasalpunkt, a\u012F e\u012F o\u012F eigene Buchstaben; \u0259 steht für \u018F · Längenzeichen (Makron), Hochton (Akut) und Doppelakut bleiben als Kombinationszeichen stehen · \u010D ist CHA, ch die aspirierte Verbindung TSHA, c steht für ts; h\u010D hk hp ht hc voraspiriert, k' p' c' Ejektive · kx k\u0161 px p\u0161 tx sind Folgen aus zwei Buchstaben · sh zh dh gh ersetzen \u0161 \u017E \u00F0 \u0263 · Großbuchstaben ergeben die Großformen · Quellen: Wikipedia, Unicode · nicht geprüft"
 });
-/* ---------- Hinweis für Arabisch, Umschrift (1.6.0) ---------- */
+/* ---------- Hinweis f\u00fcr Arabisch, Umschrift (1.6.0) ---------- */
 /* Fremde Schriftzeichen stehen als \u-Escapes. */
 Object.assign(NOTES, {
   "arn": "Hocharabisch aus DIN 31635 mit ASCII-Ersatz und Arabizi \u00B7 Gro\u00DF-/Kleinschreibung z\u00E4hlt bei S T D Z H \u00B7 Kurze Vokale nur mit dem Schalter \u201EVokalzeichen setzen\u201C, ein doppelter Konsonant ist ein Buchstabe \u00B7 Vokal am Anfang = Hamza-Tr\u00E4ger (\u0623 \u0625), \u02BE\u0101 = \u0622 \u00B7 al- = \u0627\u0644, ash-shams mit Schadda; wa- bi- li- fa- ka- mit Bindestrich \u00B7 Wortende: \u00E2 \u00E1 \u00FD y_ = \u0649, \u1E97 t_ ah = \u0629 \u00B7 Arabizi nur im Wort (2 3 3' 5 6 6' 7 8 9 9') \u00B7 Tanwin: +an +in +un \u00B7 \\ trennt \u00B7 nicht gepr\u00FCft"
@@ -4717,13 +4719,13 @@ CONVERTERS.hausa = (t, id, sc) => convertHausa(t);
 /* ---------- Meetei Mayek: Konverter anmelden ---------- */
 CONVERTERS.meetei = (t, id, sc) => convertMeetei(t);
 /* ---------- Option vowels: Vokalzeichen ein oder aus ---------- */
-/* Madda und Hamza-Träger (nicht Sorani) gelten immer; Vokalzeichen, Schadda, Sukun und Tanwin nur mit der Option. */
+/* Madda und Hamza-Tr\u00e4ger (nicht Sorani) gelten immer; Vokalzeichen, Schadda, Sukun und Tanwin nur mit der Option. */
 CONVERTERS.perso = (t, id, sc, opts) => sc.vocalize ? convertPersoVowels(t, id, !!(opts && opts.vowels)) : convertPerso(t, id);
 for (const id of ["fa", "ur", "ps", "ckb"]) SCHEMES[id].vocalize = true;
 /* ---------- Osage: Konverter anmelden ---------- */
 CONVERTERS.osage = (t, id, sc) => convertOsage(t, id);
 /* ---------- Arabisch B: Konverter und Option vowels ---------- */
-/* Ohne die Option fehlen Fatha, Kasra, Damma, Sukun und Schadda; Tanwin, Hamza-Träger und Madda gelten immer. */
+/* Ohne die Option fehlen Fatha, Kasra, Damma, Sukun und Schadda; Tanwin, Hamza-Tr\u00e4ger und Madda gelten immer. */
 CONVERTERS.arabb = (t, id, sc, opts) => convertArabicB(t, !!(opts && opts.vowels));
 SCHEMES.arn.vocalize = true;
 /* ---------- Altungarisch: Konverter mit Ligaturen-Schutz und Zahlzeichen ---------- */
@@ -4832,11 +4834,28 @@ function convertGeneric(text, id) {
   return out;
 }
 
+/* Trenner +: Zwischen zwei Zeichen ohne Leerraum wirkt + wie \ (docs/urs-allgemein/trenner-plus.md, T2, T9 bis T11, T14, T15) */
+const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "xs", "mni"]);
+const TW_BEFORE = /[\p{L}\p{M}'`\\]/u;
+const TW_END = /^(?:an|in|un)(?![\p{L}\p{M}'`\\])/iu;
+const TW_END_ARN = /^(?:an|in|un)(?![\p{L}\p{M}\p{N}'`\u02BB\u02BC\u02BE\u02BF\\_-])/iu;
+const TANWIN_END = { fa: TW_END, ur: TW_END, ps: TW_END, ckb: TW_END, arn: TW_END_ARN };
+function plusToSeparator(text, id) {
+  if (text.indexOf("+") < 0 || PLUS_OWN.has(id)) return text;
+  const tw = TANWIN_END[id];
+  return text.replace(/\+/g, (m, i) => {
+    const prev = text[i - 1], next = text[i + 1];
+    if (prev === undefined || next === undefined || /\s/.test(prev) || /\s/.test(next) || prev === "+" || prev === "\\") return m;
+    if (tw && TW_BEFORE.test(prev) && tw.test(text.slice(i + 1))) return m;
+    return "\\";
+  });
+}
+
 function convertScheme(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
-  const r = fn(String(text == null ? "" : text), id, sc, opts || {});
+  const r = fn(plusToSeparator(String(text == null ? "" : text), id), id, sc, opts || {});
   const post = POSTPROCESS[id];
   return post ? post(r) : r;
 }
@@ -4858,7 +4877,7 @@ function convert(text, id, opts) {
   return sc.convert(text, opts);
 }
 
-/* ---------- Hilfsfunktion für den Live-Hinweis (auch im Web Worker genutzt) ---------- */
+/* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
   const list = [];
