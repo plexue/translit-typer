@@ -1,6 +1,6 @@
 # Fula: Zeichenliste Adlam und Ajami (Version 1.8.6)
 
-Stand: 04.12.2026. Status: Entwurf. Die Eingabe der Adlam-Buchstaben Nr. 1 bis 34, der Adlam-Diakritika (ohne Konsonantenmodifikator), der Ziffern und der Satzzeichen (ohne Komma, Semikolon und Tatweel) ist am 2026-12-04 bestätigt; die Arabisch-Spalten und der Konsonantenmodifikator sind noch Entwurf. Grundlage: Wikipedia-Tabelle [Adlam script](https://en.wikipedia.org/wiki/Adlam_script) (Spalten Capital, Minuscule, Latin, Arabic, Letter name, IPA), Issue #210. Ergänzt: Codepoints und Unicode-Namen, geprüft mit Python `unicodedata`. Ergänzend gelesen: [Wikipedia Fula language](https://en.wikipedia.org/wiki/Fula_language), [Omniglot Fula](https://omniglot.com/writing/fula.htm), [r12a Adlam/Fula](https://r12a.github.io/scripts/adlm/fuf.html), [Library of Congress, Fula in Adlam](https://www.loc.gov/catdir/cpso/romanization/romguide/ADLaM-rev2022.pdf). Nur als Suchauszug gelesen (Nyondal): [adlam.org Learn](https://adlam.org/learn/?lang=en), [Adlam Alphabet Learning Guide](https://tabalde.com/wp-content/uploads/2021/04/ADLAM-ALPHABET-LEARNING-GUIDE.pdf). Nicht gelesen: Omniglot Adlam, languages.fandom.com, eurphon.info. Ziel: zwei Eingabeschemata, Adlam und Fula-Ajami. Die Eingabe der übrigen Tabellen ist offen und wird im Gespräch in Sechsergruppen gefüllt.
+Stand: 04.12.2026. Status: Entwurf. Die Eingabe der Adlam-Buchstaben Nr. 1 bis 34, der Adlam-Diakritika (ohne Konsonantenmodifikator), der Ziffern und der Satzzeichen ist am 2026-12-04 bestätigt; die Arabisch-Spalten und der Konsonantenmodifikator sind noch Entwurf. Grundlage: Wikipedia-Tabelle [Adlam script](https://en.wikipedia.org/wiki/Adlam_script) (Spalten Capital, Minuscule, Latin, Arabic, Letter name, IPA), Issue #210. Ergänzt: Codepoints und Unicode-Namen, geprüft mit Python `unicodedata`. Ergänzend gelesen: [Wikipedia Fula language](https://en.wikipedia.org/wiki/Fula_language), [Omniglot Fula](https://omniglot.com/writing/fula.htm), [r12a Adlam/Fula](https://r12a.github.io/scripts/adlm/fuf.html), [Library of Congress, Fula in Adlam](https://www.loc.gov/catdir/cpso/romanization/romguide/ADLaM-rev2022.pdf). Nur als Suchauszug gelesen (Nyondal): [adlam.org Learn](https://adlam.org/learn/?lang=en), [Adlam Alphabet Learning Guide](https://tabalde.com/wp-content/uploads/2021/04/ADLAM-ALPHABET-LEARNING-GUIDE.pdf). Nicht gelesen: Omniglot Adlam, languages.fandom.com, eurphon.info. Ziel: zwei Eingabeschemata, Adlam und Fula-Ajami. Die Eingabe der übrigen Tabellen ist offen und wird im Gespräch in Sechsergruppen gefüllt.
 
 ## Buchstaben (Adlam und Arabisch)
 
@@ -121,15 +121,15 @@ Eingaberegel (bestätigt 2026-12-04): Die Adlam-Ziffern stehen mit `#`-Präfix: 
 
 ## Satzzeichen (Adlam)
 
-Eingaberegeln (bestätigt 2026-12-04): `?` und `!` direkt vor einem Buchstaben ergeben die Anfangsvariante (𞥟, 𞥞). In allen anderen Stellungen ergeben sie das Endzeichen (؟, `!`). Das automatische Setzen des Anfangszeichens ist nicht Teil dieser Regel und wird für Version 2.0.0 als Issue erfasst (noch nicht angelegt). Anführungszeichen sind nicht Teil des Schemas.
+Eingaberegeln (bestätigt 2026-12-04): `?` und `!` direkt vor einem Buchstaben ergeben die Anfangsvariante (𞥟, 𞥞). In allen anderen Stellungen ergeben sie das Endzeichen (؟, `!`). Das automatische Setzen des Anfangszeichens ist nicht Teil dieser Regel und als Issue #215 erfasst (Version 2.0.0, ohne Meilenstein). `,` und `;` ergeben die umgekehrten Zeichen, ohne Alias: das arabische Komma ، (U+060C) und Semikolon ؛ (U+061B) bleiben bei direkter Eingabe unverändert. Anführungszeichen sind nicht Teil des Schemas.
 
 | Adlam | Codepoint | Unicode-Name | Latein | Eingabe | Status |
 |---|---|---|---|---|---|
-| ⹁ | U+2E41 | REVERSED COMMA | , | `,` | Entwurf |
-| ⁏ | U+204F | REVERSED SEMICOLON | ; | `;` | Entwurf |
+| ⹁ | U+2E41 | REVERSED COMMA | , | `,` | bestätigt (2026-12-04), ohne Alias |
+| ⁏ | U+204F | REVERSED SEMICOLON | ; | `;` | bestätigt (2026-12-04), ohne Alias |
 | 𞥟 | U+1E95F | ADLAM INITIAL QUESTION MARK | ¿ (Anfang der Frage; am Ende ؟ U+061F ARABIC QUESTION MARK) | `?` direkt vor einem Buchstaben; am Ende `?` ergibt ؟ | bestätigt (2026-12-04) |
 | 𞥞 | U+1E95E | ADLAM INITIAL EXCLAMATION MARK | ¡ (Anfang des Ausrufs; am Ende ! U+0021) | `!` direkt vor einem Buchstaben; sonst `!` | bestätigt (2026-12-04) |
-| ـ | U+0640 | ARABIC TATWEEL | Streckstrich (früher Blocksatz) | `_` | Entwurf (Annahme, nicht bestätigt) |
+| ـ | U+0640 | ARABIC TATWEEL | Streckstrich (früher Blocksatz) | `_` | bestätigt (2026-12-04) |
 
 Punkt und Doppelpunkt stehen bei Wikipedia unverändert (`.` und `:`). Das Trennzeichen ist der Bindestrich. Es gibt einfache und doppelte Klammern; die Codepoints dazu sind nicht geprüft.
 
@@ -144,8 +144,8 @@ Punkt und Doppelpunkt stehen bei Wikipedia unverändert (`.` und `:`). Das Trenn
 
 ## Offen
 
-- Komma und Semikolon: Alias für das arabische Komma ، (U+060C) und Semikolon ؛ (U+061B) nicht entschieden (Erklärung 2026-12-04); `_` für den Tatweel bestätigen. Konsonantenmodifikator und Nukta bei ث und ز im Arabisch-Teil.
-- Automatisches Anfangszeichen für `?` und `!`: Issue für Version 2.0.0 noch nicht angelegt. Abgleich der `#`-Regel mit Issue #194.
+- Konsonantenmodifikator und Nukta bei ث und ز im Arabisch-Teil.
+- Abgleich der `#`-Regel mit Issue #194. Automatisches Anfangszeichen für `?` und `!`: Issue #215.
 - Eingabeschema Fula-Ajami; Orientierung an den anderen arabischen Schemata.
 - Welche Zeichen nur zu Adlam und welche nur zu Ajami gehören; Ajami hat bei Wikipedia keine eigene Tabelle.
 - Pular oder allgemeines Fula als Grundlage.
