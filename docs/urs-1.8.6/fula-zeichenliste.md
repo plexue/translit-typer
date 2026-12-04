@@ -1,6 +1,6 @@
 # Fula: Zeichenliste Adlam und Ajami (Version 1.8.6)
 
-Stand: 04.12.2026. Status: Entwurf. Die Eingabe der Adlam-Buchstaben Nr. 1 bis 34 ist am 2026-12-04 bestätigt; die Arabisch-Spalten, Diakritika, Ziffern und Satzzeichen sind noch Entwurf. Grundlage: Wikipedia-Tabelle [Adlam script](https://en.wikipedia.org/wiki/Adlam_script) (Spalten Capital, Minuscule, Latin, Arabic, Letter name, IPA), Issue #210. Ergänzt: Codepoints und Unicode-Namen, geprüft mit Python `unicodedata`. Ergänzend gelesen: [Wikipedia Fula language](https://en.wikipedia.org/wiki/Fula_language), [Omniglot Fula](https://omniglot.com/writing/fula.htm). Nicht gelesen: Omniglot Adlam, languages.fandom.com, eurphon.info, r12a. Ziel: zwei Eingabeschemata, Adlam und Fula-Ajami. Die Eingabe der übrigen Tabellen ist offen und wird im Gespräch in Sechsergruppen gefüllt.
+Stand: 04.12.2026. Status: Entwurf. Die Eingabe der Adlam-Buchstaben Nr. 1 bis 34 und der Adlam-Diakritika (ohne Konsonantenmodifikator) ist am 2026-12-04 bestätigt; die Arabisch-Spalten, der Konsonantenmodifikator, Ziffern und Satzzeichen sind noch Entwurf. Grundlage: Wikipedia-Tabelle [Adlam script](https://en.wikipedia.org/wiki/Adlam_script) (Spalten Capital, Minuscule, Latin, Arabic, Letter name, IPA), Issue #210. Ergänzt: Codepoints und Unicode-Namen, geprüft mit Python `unicodedata`. Ergänzend gelesen: [Wikipedia Fula language](https://en.wikipedia.org/wiki/Fula_language), [Omniglot Fula](https://omniglot.com/writing/fula.htm), [r12a Adlam/Fula](https://r12a.github.io/scripts/adlm/fuf.html), [Library of Congress, Fula in Adlam](https://www.loc.gov/catdir/cpso/romanization/romguide/ADLaM-rev2022.pdf). Nur als Suchauszug gelesen (Nyondal): [adlam.org Learn](https://adlam.org/learn/?lang=en), [Adlam Alphabet Learning Guide](https://tabalde.com/wp-content/uploads/2021/04/ADLAM-ALPHABET-LEARNING-GUIDE.pdf). Nicht gelesen: Omniglot Adlam, languages.fandom.com, eurphon.info. Ziel: zwei Eingabeschemata, Adlam und Fula-Ajami. Die Eingabe der übrigen Tabellen ist offen und wird im Gespräch in Sechsergruppen gefüllt.
 
 ## Buchstaben (Adlam und Arabisch)
 
@@ -10,7 +10,7 @@ Adlam wird von rechts nach links geschrieben und hat Groß- und Kleinbuchstaben.
 
 - Der lateinische Kleinbuchstabe ergibt den kleinen Adlam-Buchstaben, der Großbuchstabe den großen. Bei Digraphen wird der erste Buchstabe groß geschrieben (`Bh`).
 - Aliase: die Form mit Apostroph (`b'`) und die Direkteingabe des Zeichens mit einem passenden Tastaturlayout.
-- Kollisionen bei Digraphen löst der Trenner `+` oder der Backslash (`b+h`), global; siehe `docs/urs-allgemein/trenner-plus.md`. Das Zusammenspiel mit dem N'Ko-Präfix `+` ist offen (#212).
+- Kollisionen bei Digraphen löst der Trenner `+` oder der Backslash (`b+h`), global; siehe `docs/urs-allgemein/trenner-plus.md`. Das Zusammenspiel mit dem N'Ko-Präfix `+` ist offen (#212). Die N'Ko-Konventionen gelten nicht für Adlam; N'Ko wird separat überarbeitet.
 - Arabisch: Orientierung an den anderen arabischen Schemata im Repository (nicht gelesen).
 - Nicht entschieden: Ob bei Digraphen auch `GB`, `KP` und `SH` den Großbuchstaben ergeben.
 
@@ -53,16 +53,27 @@ Adlam wird von rechts nach links geschrieben und hat Groß- und Kleinbuchstaben.
 
 ## Zeichen (Diakritika, Adlam)
 
+### Eingaberegeln Diakritika (bestätigt 2026-12-04)
+
+- Länge: `aa` ergibt ◌𞥄 (Alif-Längenzeichen), `ee`, `ii`, `oo`, `uu` ergeben ◌𞥅. Der doppelte Vokal ergibt das Längenzeichen.
+- Hamza: `''` (zwei Apostrophe) nach dem Konsonanten ergibt ◌𞥇.
+- Gemination: Ein doppelter Konsonant ergibt das Geminationszeichen ◌𞥆 (`kk`). Der Trenner unterbindet das (`k+k` ergibt zwei Buchstaben ohne Zeichen). Von links wird paarweise zusammengefasst (`kkk` ergibt 𞤳𞥆 und dann 𞤳). `Kk` und `KK` ergeben den Großbuchstaben mit Zeichen; `kK` entspricht `kk`.
+- Gemination bei Digraph-Buchstaben: `ggb`, `kkp`, `ssh`, `kkh` sind der geminierte Digraph (Schreibung der Library of Congress). Die andere Lesart bekommt den Trenner (`ss+h`).
+- Gemination vor Pränasal: `nnd` ergibt 𞤲𞤣, ohne Geminationszeichen. Analog `mmb` ergibt 𞤲𞤦, `nnj` ergibt 𞤲𞤶, `nng` ergibt 𞤲𞤺. Die Folge n plus Pränasal wird `n+nd` eingegeben und ergibt 𞤲𞤲𞤣.
+- Modifizierte Konsonanten: Die Gemination steht als U+1E949, die Nukta wandert unter den Buchstaben (Arabisch-Teil, Details dort).
+- Nukta bei e und o: `e^` und `o^` (Alias ê und ô). Lange Formen: der lange Grundvokal zuerst, der Modifier danach (`ee^`, `oo^`). Intern steht die Nukta vor dem Längenzeichen.
+- Pränasale (Nyondal U+1E94B): `nd`, `mb`, `nj`, `ng` ergeben 𞤲 und den Konsonanten. Das Nyondal steht nur direkt nach einem kurzen Vokal (𞤸𞤭𞤲𞥋𞤣𞤵). Es entfällt am Wortanfang, nach einem Konsonanten (auch nach n) und nach einem langen Vokal. `n+d` ergibt nach kurzem Vokal 𞤲𞤣 ohne Nyondal. Kein eigenes Kürzel für U+1E94B.
+
 | Zeichen | Codepoint | Unicode-Name | Funktion laut Wikipedia | Eingabe | Status |
 |---|---|---|---|---|---|
-| ◌𞥄 | U+1E944 | ADLAM ALIF LENGTHENER | langes ā; über a oder über einem Konsonanten (dann entfällt das Alif) | offen | Entwurf |
-| ◌𞥅 | U+1E945 | ADLAM VOWEL LENGTHENER | langer Vokal (außer Alif) | offen | Entwurf |
-| ◌𞥆 | U+1E946 | ADLAM GEMINATION MARK | langer Konsonant (Gemination) | offen | Entwurf |
-| ◌𞥇 | U+1E947 | ADLAM HAMZA | Glottisverschluss zwischen Konsonant und folgendem Vokal | offen | Entwurf |
-| ◌𞥈 | U+1E948 | ADLAM CONSONANT MODIFIER | Konsonantenmodifikator (arabische Zusatzkonsonanten, siehe unten) | offen | Entwurf |
-| ◌𞥉 | U+1E949 | ADLAM GEMINATE CONSONANT MODIFIER | langer modifizierter Konsonant | offen | Entwurf |
-| ◌𞥊 | U+1E94A | ADLAM NUKTA | Punkt (siehe unten) | offen | Entwurf |
-| 𞥋 | U+1E94B | ADLAM NASALIZATION MARK | zwischen n und einem weiteren Konsonanten: pränasalierter Konsonant | offen | Entwurf |
+| ◌𞥄 | U+1E944 | ADLAM ALIF LENGTHENER | langes ā; über a oder über einem Konsonanten (dann entfällt das Alif) | `aa` | bestätigt (2026-12-04) |
+| ◌𞥅 | U+1E945 | ADLAM VOWEL LENGTHENER | langer Vokal (außer Alif) | `ee`, `ii`, `oo`, `uu` | bestätigt (2026-12-04) |
+| ◌𞥆 | U+1E946 | ADLAM GEMINATION MARK | langer Konsonant (Gemination) | doppelter Konsonant (`kk`); Trenner unterbindet | bestätigt (2026-12-04) |
+| ◌𞥇 | U+1E947 | ADLAM HAMZA | Glottisverschluss zwischen Konsonant und folgendem Vokal | `''` | bestätigt (2026-12-04) |
+| ◌𞥈 | U+1E948 | ADLAM CONSONANT MODIFIER | Konsonantenmodifikator (arabische Zusatzkonsonanten, siehe unten) | Arabisch-Teil | Entwurf; Verschiebung bestätigt (2026-12-04) |
+| ◌𞥉 | U+1E949 | ADLAM GEMINATE CONSONANT MODIFIER | langer modifizierter Konsonant | Arabisch-Teil; Gemination als U+1E949 | Entwurf; Regel bestätigt (2026-12-04) |
+| ◌𞥊 | U+1E94A | ADLAM NUKTA | Punkt (siehe unten) | `^` bei e und o; Alias ê, ô | bestätigt für e und o (2026-12-04); bei ث und ز Arabisch-Teil |
+| 𞥋 | U+1E94B | ADLAM NASALIZATION MARK | zwischen n und einem weiteren Konsonanten: pränasalierter Konsonant | Regel Pränasale (siehe oben), kein eigenes Kürzel | bestätigt (2026-12-04) |
 
 Wikipedia führt U+1E94B in der Diakritika-Tabelle als Zeichen zwischen n und Konsonant. Der Unicode-Name lautet NASALIZATION MARK.
 
@@ -70,24 +81,26 @@ Wikipedia führt U+1E94B in der Diakritika-Tabelle als Zeichen zwischen n und Ko
 
 | Adlam | Arabisch | Eingabe | Status |
 |---|---|---|---|
-| 𞤧𞥈 | ص | offen | Entwurf |
-| 𞤣𞥈 | ض | offen | Entwurf |
-| 𞤼𞥈 | ط | offen | Entwurf |
-| 𞤶𞥈 | ظ | offen | Entwurf |
-| 𞤢𞥈 | ع | offen | Entwurf |
-| 𞤺𞥈 | غ | offen | Entwurf |
-| 𞤸𞥈 | ح | offen | Entwurf |
+| 𞤧𞥈 | ص | offen | Entwurf; Eingabe im Arabisch-Teil |
+| 𞤣𞥈 | ض | offen | Entwurf; Eingabe im Arabisch-Teil |
+| 𞤼𞥈 | ط | offen | Entwurf; Eingabe im Arabisch-Teil |
+| 𞤶𞥈 | ظ | offen | Entwurf; Eingabe im Arabisch-Teil |
+| 𞤢𞥈 | ع | offen | Entwurf; Eingabe im Arabisch-Teil |
+| 𞤺𞥈 | غ | offen | Entwurf; Eingabe im Arabisch-Teil |
+| 𞤸𞥈 | ح | offen | Entwurf; Eingabe im Arabisch-Teil |
 
 ### Punkt / Nukta (U+1E94A)
 
-| Adlam | Entsprechung | Eingabe | Status |
-|---|---|---|---|
-| 𞤧𞥊 | Arabisch ث | offen | Entwurf |
-| 𞤶𞥊 | Arabisch ز | offen | Entwurf |
-| 𞤫𞥊 | e (im Gegensatz zu è oder ɛ), Punkt oben | offen | Entwurf |
-| 𞤫𞥊𞥅 | langes e, Punkt unten und Längenzeichen oben | offen | Entwurf |
-| 𞤮𞥊 | o (im Gegensatz zu ɔ) | offen | Entwurf |
-| 𞤮𞥊𞥅 | langes o, Punkt unten und Längenzeichen oben | offen | Entwurf |
+Bedeutung bei e und o: Die Library of Congress (Romanisierung mit Ɛ, Ɛ̄, Ɔ, Ɔ̄) und r12a lesen 𞤫𞥊 als ɛ und 𞤮𞥊 als ɔ; die Formen sind selten. Wikipedia nennt das Gegenteil (e im Gegensatz zu è oder ɛ). Die IPA-Werte unten folgen der Library of Congress und r12a und sind Entwurf.
+
+| Adlam | Entsprechung | IPA | Eingabe | Status |
+|---|---|---|---|---|
+| 𞤧𞥊 | Arabisch ث | /θ/ | offen (Arabisch-Teil) | Entwurf |
+| 𞤶𞥊 | Arabisch ز | /z/ | offen (Arabisch-Teil) | Entwurf |
+| 𞤫𞥊 | ɛ im Gegensatz zu e, Punkt oben | /ɛ/ | `e^`; Alias `ê` | Eingabe bestätigt (2026-12-04); IPA Entwurf |
+| 𞤫𞥊𞥅 | langes ɛ, Punkt unten und Längenzeichen oben | /ɛː/ | `ee^` | Eingabe bestätigt (2026-12-04); IPA Entwurf |
+| 𞤮𞥊 | ɔ im Gegensatz zu o | /ɔ/ | `o^`; Alias `ô` | Eingabe bestätigt (2026-12-04); IPA Entwurf |
+| 𞤮𞥊𞥅 | langes ɔ, Punkt unten und Längenzeichen oben | /ɔː/ | `oo^` | Eingabe bestätigt (2026-12-04); IPA Entwurf |
 
 ## Ziffern (Adlam)
 
@@ -126,10 +139,12 @@ Punkt und Doppelpunkt stehen bei Wikipedia unverändert (`.` und `:`). Das Trenn
 
 ## Offen
 
-- Eingabe der Adlam-Diakritika (einschließlich offener und geschlossener Vokale, o gegen ɔ und e gegen è), Ziffern und Satzzeichen.
+- Eingabe der Ziffern und Satzzeichen (Adlam); Konsonantenmodifikator und Nukta bei ث und ز im Arabisch-Teil.
 - Eingabeschema Fula-Ajami; Orientierung an den anderen arabischen Schemata.
 - Welche Zeichen nur zu Adlam und welche nur zu Ajami gehören; Ajami hat bei Wikipedia keine eigene Tabelle.
 - Pular oder allgemeines Fula als Grundlage.
 - Nr. 24 (ɠ): Zuordnung zu /q/ und Kürzel `q` später erneut recherchieren.
 - Großschreibung bei Digraphen mit zwei Großbuchstaben (`GB`, `KP`, `SH`).
-- Quellen: Omniglot Adlam, languages.fandom.com, eurphon.info, r12a prüfen.
+- Gemination der Buchstaben bh, dh, yh, ny, nh (`bhbh` oder anderes Kürzel) und Alias der langen Nukta-Formen sind nicht entschieden.
+- IPA: Nukta-Vokale ɛ und ɔ nach Library of Congress und r12a, Wikipedia widerspricht. IPA der Basisbuchstaben Nr. 10 und 13 (Wikipedia /e/ und /ɔ/, r12a e~ɛ und o~ɔ) später prüfen.
+- Quellen: Omniglot Adlam, languages.fandom.com, eurphon.info prüfen.
