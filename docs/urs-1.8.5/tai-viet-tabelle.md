@@ -1,26 +1,26 @@
-# Tai Viet (Tai Dam / Tai Don) - gemeinsame Tabelle
+# Tai Viet (Tai Dam / Tai Dón) - gemeinsame Tabelle
 
 Version 1.8.5 | Stand 2026-12-05 | Status der Datei: Entwurf
 
-Diese Datei enthaelt, was fuer beide Varianten gilt. Zeichen, IPA-Werte und Tasten je Variante stehen in tai-viet-dam.md (Schema blt) und tai-viet-don.md (Schema twh).
+Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tasten je Variante stehen in tai-viet-dam.md (Schema blt) und tai-viet-don.md (Schema twh).
 
 ## Quellen
 
 - Wikipedia (en): https://en.wikipedia.org/wiki/Tai_Viet_script
 - Wikipedia (en), Unicode-Block: https://en.wikipedia.org/wiki/Tai_Viet_(Unicode_block)
-- Wikipedia (en), Tai Don (Phonologie): https://en.wikipedia.org/wiki/Tai_D%C3%B3n_language
+- Wikipedia (en), Tai Dón (Phonologie): https://en.wikipedia.org/wiki/Tai_D%C3%B3n_language
 - Wikipedia (en), Tai Dam (Phonologie): https://en.wikipedia.org/wiki/Tai_Dam_language
 - Unicode 18.0 Namensliste: https://www.unicode.org/Public/18.0.0/charts/nameslist/aa80/
 - Unicode Standard, Kapitel 16.8 Tai Viet: https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/
 - W3C/r12a, Tai Dam orthography notes: https://r12a.github.io/scripts/tavt/blt.html
 - Omniglot (Schrift): https://www.omniglot.com/writing/taiviet.htm
 - Omniglot (Tai Dam): https://www.omniglot.com/writing/taidam.htm
-- Omniglot (Tai Don): https://www.omniglot.com/writing/taidon.htm (enthaelt keine Vokalangaben)
+- Omniglot (Tai Dón): https://www.omniglot.com/writing/taidon.htm (enthält keine Vokalangaben)
 - Brase 2007, L2/07-039R: https://www.unicode.org/L2/L2007/07039r-tay-viet.pdf
 - Brase 2007, N3220 (L2/07-099): https://www.unicode.org/L2/L2007/07099-n3220.pdf
-- Brase 2008, L2/08-217 (Tai Don): https://www.unicode.org/L2/L2008/08217-tai-don.pdf
+- Brase 2008, L2/08-217 (Tai Dón): https://www.unicode.org/L2/L2008/08217-tai-don.pdf
 - Brase 2020, L2/20-208 (Antwort zu Tai Khao): https://www.unicode.org/L2/L2020/20208-tai-khao-response.pdf
-- Jiang 2021, L2/22-098 (Jinping-Tai-Don, nur als Stuetze und Vorbild der Umschrift): https://www.unicode.org/L2/L2022/22098-tai-don.pdf
+- Jiang 2021, L2/22-098 (Jinping-Tai-Dón, nur als Stütze und Vorbild der Umschrift): https://www.unicode.org/L2/L2022/22098-tai-don.pdf
 - SEAsite, Tai Dam Phonology (Gedney): https://seasite.niu.edu/tai/TaiDam/phonology.htm
 - languages.fandom.com, eurphon.info: nicht gelesen, nicht belegt.
 
@@ -28,76 +28,80 @@ Diese Datei enthaelt, was fuer beide Varianten gilt. Zeichen, IPA-Werte und Tast
 
 | Nr | Entscheidung | Status | Datum |
 |--|--|--|--|
-| T1 | Variantenschalter: Tai Dam / Tai Don | bestaetigt (Nutzer) | 2026-12-04 |
-| T2 | Die fuenf Vorvokale (U+AAB5, AAB6, AAB9, AABB, AABC) stehen im Text vor dem Konsonanten. Eingabe: nach dem Konsonanten. | bestaetigt (Nutzer) | 2026-12-04 |
-| T3 | Sonderzeichen U+AADB bis AADF wie im Abschnitt Sonderzeichen. Die Unicode-Namensliste stuetzt die Zuordnung. | Annahme (Nutzer) | 2026-12-04 |
-| T4 | Tonzeichen: beide Systeme erlaubt (Vietnam: Leerzeichen-Zeichen U+AAC0/AAC2; Diaspora: Kombinationszeichen U+AABF/AAC1). Vietnam-System ist der Standard. | bestaetigt (Nutzer) | 2026-12-04 |
+| T1 | Variantenschalter: Tai Dam / Tai Dón | bestätigt (Nutzer) | 2026-12-04 |
+| T2 | Die fünf Vorvokale (U+AAB5, AAB6, AAB9, AABB, AABC) stehen im Text vor dem Konsonanten. Eingabe: nach dem Konsonanten. | bestätigt (Nutzer) | 2026-12-04 |
+| T3 | Sonderzeichen U+AADB bis AADF wie im Abschnitt Sonderzeichen. Die Unicode-Namensliste stützt die Zuordnung. | Annahme (Nutzer) | 2026-12-04 |
+| T4 | Tonzeichen: beide Systeme erlaubt (Vietnam: Leerzeichen-Zeichen U+AAC0/AAC2; Diaspora: Kombinationszeichen U+AABF/AAC1). Vietnam-System ist der Standard. | bestätigt (Nutzer) | 2026-12-04 |
 
 ### Aufspaltung
 
 | Nr | Entscheidung | Status | Datum |
 |--|--|--|--|
-| E1 | Aufspaltung in drei Dateien: diese gemeinsame Datei, tai-viet-dam.md und tai-viet-don.md | bestaetigt (Nutzer, Auftrag) | 2026-12-05 |
+| E1 | Aufspaltung in drei Dateien: diese gemeinsame Datei, tai-viet-dam.md und tai-viet-don.md | bestätigt (Nutzer, Auftrag) | 2026-12-05 |
 
 ### Eingabe
 
 | Nr | Entscheidung | Status | Datum |
 |--|--|--|--|
-| A1 | Schema-Kennungen nach ISO 639-3: blt (Tai Dam) und twh (Tai Don). Der Umschalter ist die Schemaauswahl. | bestaetigt (Nutzer) | 2026-12-05 |
-| A2 | Klasse des Anlauts ueber Gross- und Kleinschreibung: klein = niedrig, gross = hoch | bestaetigt (Nutzer) | 2026-12-05 |
-| A3 | Vokale werden nach dem Konsonanten getippt. Der Konverter setzt Vorvokale vor den ganzen Anlaut. | bestaetigt (Nutzer) | 2026-12-05 |
-| A4 | Auslaute klein nach dem Vokal getippt. Ein Konsonant ist Auslaut, wenn kein Vokal folgt. | bestaetigt (Nutzer) | 2026-12-05 |
+| A1 | Schema-Kennungen nach ISO 639-3: blt (Tai Dam) und twh (Tai Dón). Der Umschalter ist die Schemaauswahl. | bestätigt (Nutzer) | 2026-12-05 |
+| A2 | Klasse des Anlauts über Groß- und Kleinschreibung: klein = niedrig, groß = hoch | bestätigt (Nutzer) | 2026-12-05 |
+| A3 | Vokale werden nach dem Konsonanten getippt. Der Konverter setzt Vorvokale vor den ganzen Anlaut. | bestätigt (Nutzer) | 2026-12-05 |
+| A4 | Auslaute klein nach dem Vokal getippt. Ein Konsonant ist Auslaut, wenn kein Vokal folgt. | bestätigt (Nutzer) | 2026-12-05 |
 | B1 | Tonzeichen: ^ ergibt U+AAC0, ~ ergibt U+AAC2, am Silbenende (Vietnam-System). Die Diaspora-Zeichen U+AABF und U+AAC1 werden nicht in 1.8.5 gebaut, sondern als eigenes Issue vorgeschlagen. | Entwurf | 2026-12-05 |
 | B2 | Trenner \ beendet die Silbe und wird nicht ausgegeben. | Entwurf | 2026-12-05 |
-| B3 | Labialisierung ueber eigene Konsonantentasten kw, khw, ngw, xw (auch Kw, Khw, Ngw, Xw), Ausgabe Konsonant plus U+AAAB. kweh ergibt ꪵꪀꪫꪥ, kehw ergibt ꪵꪀꪫ (V15, V16). | Entwurf | 2026-12-05 |
+| B3 | Labialisierung über eigene Konsonantentasten kw, khw, ngw, xw (auch Kw, Khw, Ngw, Xw), Ausgabe Konsonant plus U+AAAB. kweh ergibt ꪵꪀꪫꪥ, kehw ergibt ꪵꪀꪫ (V15, V16). | Entwurf | 2026-12-05 |
 | B4 | Ein Vokal ohne Konsonant bekommt U+AAAE (/ʔ/, Taste q); Q davor ergibt U+AAAF. | Entwurf | 2026-12-05 |
+| C1 | Konsonanten-Tasten aus dem Zeichennamen (k, x, g, ng, c, ch, s, ny, d, t, th, n, b, p, ph, f, m, y, r, l, v, h, q); bei mehreren Buchstaben gilt die längste Übereinstimmung | bestätigt (Nutzer) | 2026-12-05 |
+| C2 | kh, ch und ph nur im Tai Dón; im Tai Dam bleiben sie Text | bestätigt (Nutzer) | 2026-12-05 |
+| C3 | Vokale mit längster Übereinstimmung (ue vor u, uea vor ue, aaw vor aa, ee vor e); an, am, ay, aue und ap sind eigene Vokaltasten, a + n oder a + m trennt man mit \ | bestätigt (Nutzer) | 2026-12-05 |
+| C4 | o: Tai Dam ◌ꪷ in offener, ◌ꪮ in geschlossener Silbe (V18); Tai Dón immer ◌ꪮ | bestätigt (Nutzer) | 2026-12-05 |
 
-Umschrift der Laute: ASCII-Digraphen (Tabellen in den Variantendateien). Die Tasten der Konsonanten und Vokale (Gruppe C) sind noch nicht durchgesprochen.
+Umschrift der Laute: ASCII-Digraphen (C1 bis C4).
 
 ### Konsonanten-Entscheidungen
 
 | Nr | Entscheidung | Status | Datum |
 |--|--|--|--|
-| K1 | go /ɡ/: nur Fremdwoerter und Namen, in beiden Varianten | bestaetigt (Nutzer) | 2026-12-05 |
-| K2 | khho: IPA /x/, Fussnote /kʰ/ (Deutung nach Gedney) | bestaetigt (Nutzer) | 2026-12-05 |
-| K3 | co und cho: IPA /tɕ/ und /tɕʰ/, Fussnote /t͡ɕ/ | Entwurf | 2026-12-05 |
+| K1 | go /ɡ/: nur Fremdwörter und Namen, in beiden Varianten | bestätigt (Nutzer) | 2026-12-05 |
+| K2 | khho: IPA /x/, Fußnote /kʰ/ (Deutung nach Gedney) | bestätigt (Nutzer) | 2026-12-05 |
+| K3 | co und cho: IPA /tɕ/ und /tɕʰ/, Fußnote /t͡ɕ/ | Entwurf | 2026-12-05 |
 | K4 | Abschnitt "Labialisierte Anlaute" in den Variantendateien | Entwurf | 2026-12-05 |
-| K5 | ro /r/: nur Fremdwoerter und Namen, in beiden Varianten (nicht in den Anlautlisten von Wikipedia, Tai Dam und Tai Don) | Entwurf | 2026-12-05 |
-| K6 | do /d/: Fussnote Tai Dam [ɗ] oder [l] | Entwurf | 2026-12-05 |
-| K7 | bo /b/: Fussnote Tai Dam [ɓ] | Entwurf | 2026-12-05 |
-| K8 | yo /j/: Fussnote [z] (beide Varianten) | Entwurf | 2026-12-05 |
-| K9 | vo /v/: Fussnote Tai Dam [b~ɓ]; Tai Don wahrscheinlich Sonorant, ergaenzt [w] im Auslaut | Entwurf | 2026-12-05 |
+| K5 | ro /r/: nur Fremdwörter und Namen, in beiden Varianten (nicht in den Anlautlisten von Wikipedia, Tai Dam und Tai Dón) | Entwurf | 2026-12-05 |
+| K6 | do /d/: Fußnote Tai Dam [ɗ] oder [l] | Entwurf | 2026-12-05 |
+| K7 | bo /b/: Fußnote Tai Dam [ɓ] | Entwurf | 2026-12-05 |
+| K8 | yo /j/: Fußnote [z] (beide Varianten) | Entwurf | 2026-12-05 |
+| K9 | vo /v/: Fußnote Tai Dam [b~ɓ]; Tai Dón wahrscheinlich Sonorant, ergänzt [w] im Auslaut | Entwurf | 2026-12-05 |
 
 ### Vokal-Entscheidungen (Durchsprache in Vierergruppen)
 
 | Nr | Entscheidung | Status | Datum |
 |--|--|--|--|
-| V1 | U+AAB3: IPA /ɨ/, Fussnote /ɯ/ als Variante | bestaetigt (Nutzer) | 2026-12-04 |
-| V2 | U+AAB0 /a/ und U+AAB1 /aː/ unveraendert | bestaetigt (Nutzer) | 2026-12-04 |
-| V3 | U+AAB5: Name "E (Unicode)", IPA /ɛ/ | bestaetigt (Nutzer) | 2026-12-04 |
-| V4 | Tai Don ◌ꪷ: IPA /ə/, Fussnote /ɤ/ | bestaetigt (Nutzer) | 2026-12-04 |
-| V5 | Tai Don ꪶ◌ꪉ /uŋ/ und ꪶ◌ꪣ /um/ bleiben als Schreibregel; bei /um/ liegt nur die Tabellenzeile als Beleg vor | bestaetigt (Nutzer) | 2026-12-04 |
-| V6 | Gleitvokale mit Halbvokal-Bogen: /iə̯/, /ɨə̯/, /uə̯/ | bestaetigt (Nutzer) | 2026-12-04 |
-| V7 | Tai Don: ꪹ◌ allein nicht verwendet | Annahme | 2026-12-04 |
-| V8 | Tai Don ꪻ◌: /aɰ/ bzw. /əw/ | Annahme | 2026-12-04 |
-| V9 | ◌ꪚꪾ /ap/ nur beim Tai Dam, beim Tai Don nicht belegt | bestaetigt (Nutzer) | 2026-12-04 |
-| V10 | Eingabe von /ap/: Konsonant, dann ꪚ, dann ꪾ | bestaetigt (Nutzer) | 2026-12-04 |
-| V11 | Tai Don ◌ꪝꪾ /am/ bleibt mit Vermerk "noch pruefen" | bestaetigt (Nutzer) | 2026-12-04 |
-| V12 | ꪹ◌ꪱ: IPA /aːw/ | bestaetigt (Nutzer) | 2026-12-04 |
-| V13 | ꪹ◌ꪷ: IPA /ə/, Fussnote /ɤ/ | bestaetigt (Nutzer) | 2026-12-04 |
-| V14 | Tai Don ꪹ◌ꪱ: nicht belegt | bestaetigt (Nutzer) | 2026-12-04 |
-| V15 | ꪵ◌ꪫ: IPA "/Cɛw/ (haeufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen" (C = k, kʰ, x, ŋ) | bestaetigt (Nutzer) | 2026-12-04 |
-| V16 | ꪵ◌ꪫꪥ: eindeutig /Cʷɛ/. Die Eingabe fuer labialisiertes /ɛ/ laeuft ueber diese Form | bestaetigt (Nutzer) | 2026-12-04 |
-| V17 | ꪵ◌ꪫ im Tai Don: belegt, gleiche Schreibung wie im Tai Dam | bestaetigt (Nutzer) | 2026-12-04 |
-| V18 | ◌ꪮ /ɔ/ im Tai Don in offener und geschlossener Silbe; Tai Dam: ◌ꪷ in offener, ◌ꪮ in geschlossener Silbe | bestaetigt (Nutzer) | 2026-12-04 |
+| V1 | U+AAB3: IPA /ɨ/, Fußnote /ɯ/ als Variante | bestätigt (Nutzer) | 2026-12-04 |
+| V2 | U+AAB0 /a/ und U+AAB1 /aː/ unverändert | bestätigt (Nutzer) | 2026-12-04 |
+| V3 | U+AAB5: Name "E (Unicode)", IPA /ɛ/ | bestätigt (Nutzer) | 2026-12-04 |
+| V4 | Tai Dón ◌ꪷ: IPA /ə/, Fußnote /ɤ/ | bestätigt (Nutzer) | 2026-12-04 |
+| V5 | Tai Dón ꪶ◌ꪉ /uŋ/ und ꪶ◌ꪣ /um/ bleiben als Schreibregel; bei /um/ liegt nur die Tabellenzeile als Beleg vor | bestätigt (Nutzer) | 2026-12-04 |
+| V6 | Gleitvokale mit Halbvokal-Bogen: /iə̯/, /ɨə̯/, /uə̯/ | bestätigt (Nutzer) | 2026-12-04 |
+| V7 | Tai Dón: ꪹ◌ allein nicht verwendet | Annahme | 2026-12-04 |
+| V8 | Tai Dón ꪻ◌: /aɰ/ bzw. /əw/ | Annahme | 2026-12-04 |
+| V9 | ◌ꪚꪾ /ap/ nur beim Tai Dam, beim Tai Dón nicht belegt | bestätigt (Nutzer) | 2026-12-04 |
+| V10 | Eingabe von /ap/: Konsonant, dann ꪚ, dann ꪾ | bestätigt (Nutzer) | 2026-12-04 |
+| V11 | Tai Dón ◌ꪝꪾ /am/ bleibt mit Vermerk "noch prüfen" | bestätigt (Nutzer) | 2026-12-04 |
+| V12 | ꪹ◌ꪱ: IPA /aːw/ | bestätigt (Nutzer) | 2026-12-04 |
+| V13 | ꪹ◌ꪷ: IPA /ə/, Fußnote /ɤ/ | bestätigt (Nutzer) | 2026-12-04 |
+| V14 | Tai Dón ꪹ◌ꪱ: nicht belegt | bestätigt (Nutzer) | 2026-12-04 |
+| V15 | ꪵ◌ꪫ: IPA "/Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen" (C = k, kʰ, x, ŋ) | bestätigt (Nutzer) | 2026-12-04 |
+| V16 | ꪵ◌ꪫꪥ: eindeutig /Cʷɛ/. Die Eingabe für labialisiertes /ɛ/ läuft über diese Form | bestätigt (Nutzer) | 2026-12-04 |
+| V17 | ꪵ◌ꪫ im Tai Dón: belegt, gleiche Schreibung wie im Tai Dam | bestätigt (Nutzer) | 2026-12-04 |
+| V18 | ◌ꪮ /ɔ/ im Tai Dón in offener und geschlossener Silbe; Tai Dam: ◌ꪷ in offener, ◌ꪮ in geschlossener Silbe | bestätigt (Nutzer) | 2026-12-04 |
 
 ## Aufbau
 
-Abugida, links nach rechts, Unicode-Block U+AA80 bis U+AADF. 24 Konsonanten in je einer niedrigen und hohen Form (48 Buchstaben), 14 Vokale. Kein inhaerenter Vokal. Unicode speichert die Vorvokale in visueller Reihenfolge, also vor dem Konsonanten. Der Vorvokal steht vor dem ganzen Anlaut, bei Labialisierung also vor beiden Konsonanten (Beispiel nach r12a: ꪵꪁꪫꪥ).
+Abugida, links nach rechts, Unicode-Block U+AA80 bis U+AADF. 24 Konsonanten in je einer niedrigen und hohen Form (48 Buchstaben), 14 Vokale. Kein inhärenter Vokal. Unicode speichert die Vorvokale in visueller Reihenfolge, also vor dem Konsonanten. Der Vorvokal steht vor dem ganzen Anlaut, bei Labialisierung also vor beiden Konsonanten (Beispiel nach r12a: ꪵꪁꪫꪥ).
 
-## Toene
+## Töne
 
-Status: Entwurf, 2026-12-04. Sechs Toene. Niedrige Anlautform: Toene 1-3. Hohe Anlautform: Toene 4-6. Zwei Tonzeichen genuegen, zusammen mit der Klasse des Anlauts.
+Status: Entwurf, 2026-12-04. Sechs Töne. Niedrige Anlautform: Töne 1-3. Hohe Anlautform: Töne 4-6. Zwei Tonzeichen genügen, zusammen mit der Klasse des Anlauts.
 
 | Klasse | Zeichen | Ton | IPA (Tai Dam, r12a) |
 |--|--|--|--|
@@ -108,7 +112,7 @@ Status: Entwurf, 2026-12-04. Sechs Toene. Niedrige Anlautform: Toene 1-3. Hohe A
 | hoch | 1. Zeichen | 5 | /˦/ |
 | hoch | 2. Zeichen | 6 | /˧˩/ |
 
-Zwei gleichwertige Systeme fuer die Tonzeichen (T4: beide erlaubt, Vietnam-System Standard):
+Zwei gleichwertige Systeme für die Tonzeichen (T4: beide erlaubt, Vietnam-System Standard):
 
 | Zeichen | U+ | Unicode-Name | Art | Entspricht | Ton |
 |--|--|--|--|--|--|
@@ -119,7 +123,7 @@ Zwei gleichwertige Systeme fuer die Tonzeichen (T4: beide erlaubt, Vietnam-Syste
 
 Stellung: Vietnam-System am Ende der Silbe nach allen anderen Elementen. Diaspora-System direkt nach dem Kombinationsvokal, sonst nach dem Anlaut (r12a). Beispiele laut r12a: ꪎꪲꫀ / ꪎꪲ꪿ (Ton 2), ꪐꪱꫂ / ꪐ꫁ꪱ (Ton 3).
 
-Hinweis: Das fruehe Proposal L2/06-041 nannte die Klassen umgekehrt (hoch = 1-3). Gueltig ist die Fassung des Unicode Standards (niedrig = 1-3). Brase 2008 erklaert den Unterschied: Linguisten bezeichnen Toene 1-3 als "hohe Serie", die Tai in Vietnam als "niedrig". Die Unicode-Namen folgen dem Sprachgebrauch der Tai.
+Hinweis: Das frühe Proposal L2/06-041 nannte die Klassen umgekehrt (hoch = 1-3). Gültig ist die Fassung des Unicode Standards (niedrig = 1-3). Brase 2008 erklärt den Unterschied: Linguisten bezeichnen Töne 1-3 als "hohe Serie", die Tai in Vietnam als "niedrig". Die Unicode-Namen folgen dem Sprachgebrauch der Tai.
 
 ## Auslaute
 
@@ -154,11 +158,11 @@ Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r
 
 ## Offene Punkte
 
-1. Eingabeschema: A1 bis A4 bestaetigt, B1 bis B4 Entwurf. Gruppe C (Tasten der Konsonanten und Vokale) ist nicht durchgesprochen. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) sind nicht gebaut (B1).
-2. Konsonanten: Gruppe 1 bestaetigt (K1, K2); Gruppe 2 teilweise (K3, K4 Entwurf); Gruppen 3 bis 6 liegen als Entwurf vor (K5 bis K9), die Bestaetigung steht aus.
-3. Schriftart fuer die Anzeige: nicht geprueft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
+1. Eingabeschema: A1 bis A4 und C1 bis C4 bestätigt, B1 bis B4 Entwurf. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) sind nicht gebaut (B1).
+2. Konsonanten: Gruppe 1 bestätigt (K1, K2); Gruppe 2 teilweise (K3, K4 Entwurf); Gruppen 3 bis 6 liegen als Entwurf vor (K5 bis K9), die Bestätigung steht aus.
+3. Schriftart für die Anzeige: nicht geprüft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
 4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
-5. Tai Don ◌ꪝꪾ /am/: mit Brase 2008, Abschnitt 2.13.4, abgleichen (im Abruf nicht lesbar).
-6. Brase 2008, Tabelle 2.13: Sonderformen fuer /ak/, /aʔ/ und /aŋ/ nicht gelesen.
-7. V7 und V8 sind Annahmen und brauchen einen Beleg oder eine Bestaetigung.
+5. Tai Dón ◌ꪝꪾ /am/: mit Brase 2008, Abschnitt 2.13.4, abgleichen (im Abruf nicht lesbar).
+6. Brase 2008, Tabelle 2.13: Sonderformen für /ak/, /aʔ/ und /aŋ/ nicht gelesen.
+7. V7 und V8 sind Annahmen und brauchen einen Beleg oder eine Bestätigung.
 8. Code, Tests und Registrierung des Konverters (neue Datei unter src/): nicht begonnen.
