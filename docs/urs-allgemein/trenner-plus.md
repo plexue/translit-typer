@@ -9,9 +9,32 @@ Datum: 2026-12-04. Status: Entwurf. Auftrag des Nutzers (2026-12-04) im Gespraec
 | T1 | Wie werden Kollisionen bei Digraphen aufgeloest? | Ein Trenner zwischen den Tasten verhindert die Digraph-Bildung. Beispiel: `b+h` oder `b\h` ergibt b und h einzeln, nicht das Zeichen fuer `bh`. | bestaetigt (Auftrag) | 2026-12-04 |
 | T2 | Welche Zeichen sind Trenner? | `+` und der Backslash, beide mit derselben Rolle. Die Regel gilt global, nicht nur fuer Fula. | bestaetigt (Auftrag) | 2026-12-04 |
 | T3 | Wie vertraegt sich der Trenner `+` mit dem Praefix `+` der N'Ko-Kuerzel (`+dg`, `+nw`, `+h`, `+l` und weitere)? | Offen. Siehe Issue #212 (Meilenstein 1.8.7). | offen | 2026-12-04 |
+| T4 | Ausnahmen von T2 | X-SAMPA (`xs`): `+` und `\` sind dort eigene Zeichen (`_+`, `h\`). Hangul und Kana sind nicht Teil der Pruefung. | bestaetigt (X-SAMPA, Nutzer 2026-12-03), Hangul und Kana Annahme | 2026-12-04 |
+| T5 | Echtes Plus | `\+` oder `++` ergibt ein Pluszeichen. | Annahme (Nutzer nannte beides als moeglich) | 2026-12-04 |
+| T6 | Schemata, in denen `+` schon eine Aufgabe hat | Siehe Abschnitt "Belegung von +". Dort gilt `+` nicht als Trenner, bis eine Loesung entschieden ist; `\` bleibt Trenner. | Entwurf | 2026-12-04 |
+| T7 | Arabisch (Chat-Alphabet), Persisch mit Vokalen und Meetei Mayek | Offen, siehe Issue #216. | offen | 2026-12-04 |
+
+## Belegung von `+` im Code
+
+Stand 2026-12-04, aus plus-treffer.txt und plus-treffer-2.txt des Nutzers. Gelesen sind nur 26-tibetan.js, 28-mongolian-yi.js und 35a-xsampa.js.
+
+| Datei | Rolle von `+` |
+|-------|---------------|
+| 09-nko.js | Praefix der Kuerzel (#212) |
+| 23-myanmar-khmer.js | Stapelzeichen U+1039 |
+| 26-tibetan.js | Stapel-Operator |
+| 27-sinhala.js | ZWJ U+200D |
+| 28-mongolian-yi.js | Steuerzeichen U+202F |
+| 29d-perso-vowels.js | Suffix `+an`, `+in`, `+un` |
+| 29e-arabic-b.js | Suffix `+an`, `+in`, `+un` und Praefix-Schluessel |
+| 35h-meetei-mayek.js | Praefix `+ii`, `+e` und weitere |
+| 35a-xsampa.js | `_+` Diakritikum |
+
+Dazu `cu` (Akzent-Praefix, docs/urs-1.8.2/akzente-cu-e11-e32.md, E11).
 
 ## Offene Punkte
 
 - T3: Zusammenspiel mit der N'Ko-Eingabe; Kollisionen mit der bestehenden Eingabe sind nicht geprueft (#212).
 - Ob der Trenner selbst als Zeichen eingegeben werden kann (zum Beispiel `++`) ist nicht entschieden.
 - Ob die Regel in allen bestehenden Schriftsystemen gilt, ist nicht geprueft.
+- Schema-IDs und Verhalten der Konverter ausserhalb von Generic, Abugida und Syllabic: nicht gelesen.
