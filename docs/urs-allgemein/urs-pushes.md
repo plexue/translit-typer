@@ -2,6 +2,8 @@
 
 Hinweis (2026-12-01): Teile dieser Regeln sind durch die neue Projektanweisung abgelöst, siehe projektanweisung-neu.md in diesem Ordner.
 
+Hinweis (2026-12-05): Die Ausnahme „direkt auf main nur reine Nachträge in einer Datei“ entfällt, es gibt keinen Push auf main (V3 in projektanweisung-entwurf-v2.md, bestätigt 2026-12-02). Entscheidungspushes ohne Rückfrage gelten weiter für docs/urs-*/ auf Branches. Für TODO.md, DONE.md und TODO-x.x.x.md entfallen sie (P10 in projektanweisung-neu.md, Entwurf). Bei Widerspruch gilt die Projektanweisung.
+
 Datum: 30.11.2026. Status: bestätigt (Auftrag des Nutzers im Chat: „Ich möchte entscheidungspushes in Zukunft nicht bestätigen“).
 
 ## Entscheidung
