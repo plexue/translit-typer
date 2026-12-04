@@ -106,6 +106,7 @@ function convertTibetan(text) {
     else if (p === "/") out += TB_DATA.shad;
     else if (/^[0-9]$/.test(p)) out += String.fromCharCode(TB_DATA.dig + Number(p));
     else if (TB_DATA.marks[p]) out += TB_DATA.marks[p];
+    else if (p === "\\") continue;
     else out += p;
   }
   return out;

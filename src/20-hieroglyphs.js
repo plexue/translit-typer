@@ -5,8 +5,8 @@ SCHEMES.egy = { group:"", label:"Ägyptische Hieroglyphen", type:"egypt",
 function convertEgypt(text) {
   return text.normalize("NFC").split(/(\s+)/).map(tok => {
     if (!tok || /^\s+$/.test(tok)) return tok;
-    return tok.split(/([-:*])/).map(p => {
-      if (p === "-" || p === ":" || p === "*") return "";
+    return tok.split(/([-:*\\])/).map(p => {
+      if (p === "-" || p === ":" || p === "*" || p === "\\") return "";
       /* Satzzeichen am Ende (X1:Q3, oder nb.) gehören nicht zum Code oder Wort */
       const pm = /^(.*?)([.,;!?]+)$/.exec(p), core = pm ? pm[1] : p, tail = pm ? pm[2] : "";
       if (EGY.words[core]) return EGY.words[core] + tail;

@@ -88,7 +88,7 @@ function convertMoldovan(text) {
     if (w[0] !== w[0].toLowerCase()) return s[0].toUpperCase() + s.slice(1);
     return s;
   };
-  return text.normalize("NFC").replace(/\p{Script=Latin}+/gu, word);
+  return text.normalize("NFC").replace(/\p{Script=Latin}+|\\/gu, (m) => (m === "\\" ? "" : word(m)));
 }
 
 
