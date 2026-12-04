@@ -19,6 +19,7 @@ Datum: 2026-12-04. Status: Entwurf. Auftrag des Nutzers (2026-12-04) im Gespraec
 | T11 | Alleinstehendes `+` | `+` trennt nur, wenn davor und danach ein Zeichen ohne Leerraum steht. Sonst bleibt es ein Pluszeichen (zum Beispiel "1 + 2", am Zeilenanfang oder am Zeilenende). | bestaetigt (Nutzer) | 2026-12-04 |
 | T12 | Trenner bei Abugida-Schemata | `+` wirkt wie `\`: Es unterbricht auch die Verbindung von Konsonant und Vokal (`k+a` ergibt Konsonant und selbstaendigen Vokal). | bestaetigt (Nutzer) | 2026-12-04 |
 | T13 | Hangul und Kana | Sie werden in die Regel und in die Tests einbezogen. Das ersetzt die Annahme in T4. | bestaetigt (Nutzer) | 2026-12-04 |
+| T14 | `++` zwischen zwei Zeichen | Das erste `+` trennt, das zweite bleibt ein Pluszeichen: `a++b` ergibt `a+b`. Praezisiert T5 fuer `++`; `\+` bleibt Annahme (T5). | bestaetigt (Nutzer) | 2026-12-04 |
 
 ## Belegung von `+` im Code
 
@@ -41,6 +42,6 @@ Dazu `cu` (Akzent-Praefix, docs/urs-1.8.2/akzente-cu-e11-e32.md, E11).
 ## Offene Punkte
 
 - T3: Zusammenspiel mit der N'Ko-Eingabe; Kollisionen mit der bestehenden Eingabe sind nicht geprueft (#212).
-- Ob der Trenner selbst als Zeichen eingegeben werden kann (zum Beispiel `++`) ist nicht entschieden.
+- Ob `\+` ein Pluszeichen ergibt, ist nicht bestaetigt (T5). `++` ist in T14 entschieden.
 - Ob die Regel in allen bestehenden Schriftsystemen gilt, ist nicht geprueft.
 - Nicht gelesen: convertPerso (`sd`, `pnb`, `bsar`) und alle Konverter-Typen ausser Generic, Abugida, Syllabic, Myanmar, Khmer, Mongolisch, Tibetisch, Meetei, Arabisch B und Persisch mit Vokalen.
