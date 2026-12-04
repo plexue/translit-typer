@@ -1,5 +1,7 @@
 # Entscheidung: Mehrere Dateien in einem Push
 
+Hinweis (2026-12-05): Teile dieser Regeln sind durch die Projektanweisung abgelöst, siehe projektanweisung-entwurf-v2.md in diesem Ordner (V3 und V4, bestätigt 2026-12-02). Die Grenze von 420 Zeichen und die Regel „ein Push pro Datei“ entfallen; mehrere Dateien desselben Themas dürfen auf einem Branch in einen Push. Die Ausnahme „auf main nur reine Nachträge in einer Datei“ entfällt, es gibt keinen Push auf main. Bei Widerspruch gilt die Projektanweisung.
+
 Datum: 2026-12-02. Status: bestätigt (Auftrag des Nutzers im Chat: „du darfst mehrere dateien in einen push legen, wenn die dateien nicht länger als 420 zeichen sind“).
 
 ## Entscheidung
