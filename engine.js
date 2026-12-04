@@ -457,7 +457,7 @@ function hangulRun(run) {
 
 function convertHangul(text) {
   const t = text.replace(/[ʻʼ’‘]/g, "'").replace(/[A-Z]/g, c => c.toLowerCase());
-  return t.replace(/[a-z]+(?:['\\]+[a-z]+)*/g, hangulRun);
+  return t.replace(/\\\+|[a-z]+(?:['\\]+[a-z]+)*/g, (m) => (m === "\\+" ? "+" : hangulRun(m)));
 }
 
 /* ---------- Kana ---------- */
@@ -973,7 +973,7 @@ function convertMyanmar(text) {
   let out = "", i = 0, prev = false;
   while (i < t.length) {
     const c = t[i];
-    if (c === "\\") { i++; continue; }
+    if (c === "\\") { if (t[i + 1] === "+") { out += "+"; i += 2; prev = false; continue; } i++; continue; }
     if (src[i] === "M" && prev) { out += "\u1036"; i++; continue; }
     if (c === "'" && prev) { out += "\u1037"; i++; continue; }
     if (c === ":" && prev) { out += "\u1038"; i++; continue; }
@@ -1257,7 +1257,7 @@ function tbSyllable(s) {
 }
 
 function convertTibetan(text) {
-  const src = text.normalize("NFC");
+  const src = text.normalize("NFC").replace(/\\\+/g, "\uE000");
   const parts = src.match(/[A-Za-z'+.]+|\/\/|\/|\s+|[0-9]|[@#_]|[\s\S]/g) || [];
   let out = "", prevSyl = false;
   for (let i = 0; i < parts.length; i++) {
@@ -1274,6 +1274,7 @@ function convertTibetan(text) {
     else if (p === "/") out += TB_DATA.shad;
     else if (/^[0-9]$/.test(p)) out += String.fromCharCode(TB_DATA.dig + Number(p));
     else if (TB_DATA.marks[p]) out += TB_DATA.marks[p];
+    else if (p === "\uE000") out += "+";
     else if (p === "\\") continue;
     else out += p;
   }
@@ -1340,7 +1341,7 @@ function convertMongolian(text, id) {
   let out = "", i = 0;
   while (i < t.length) {
     const c = t[i];
-    if (c === "\\") { i++; continue; }
+    if (c === "\\") { if (t[i + 1] === "+") { out += "+"; i += 2; continue; } i++; continue; }
     if (c === "~" && /[0-4]/.test(t[i + 1] || "")) { out += MNT_CTRL["~" + t[i + 1]]; i += 2; continue; }
     if (MNT_CTRL[c]) { out += MNT_CTRL[c]; i++; continue; }
     if (/[0-9]/.test(c)) { out += String.fromCharCode(0x1810 + Number(c)); i++; continue; }

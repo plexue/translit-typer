@@ -73,6 +73,6 @@ function hangulRun(run) {
 
 function convertHangul(text) {
   const t = text.replace(/[ʻʼ’‘]/g, "'").replace(/[A-Z]/g, c => c.toLowerCase());
-  return t.replace(/[a-z]+(?:['\\]+[a-z]+)*/g, hangulRun);
+  return t.replace(/\\\+|[a-z]+(?:['\\]+[a-z]+)*/g, (m) => (m === "\\+" ? "+" : hangulRun(m)));
 }
 

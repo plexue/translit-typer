@@ -75,3 +75,15 @@ test("T13: Hangul und Kana sind Teil der Regel", () => {
     assert.equal(conv(id, "a+b"), conv(id, "a\\b"), id + ": + wie Backslash");
   }
 });
+
+test("T15: \\+ ergibt in jedem Schema ein Pluszeichen (ausser X-SAMPA)", () => {
+  const fails = [];
+  for (const id of IDS) {
+    if (BACKSLASH_OWN.has(id)) continue;
+    for (const s of ["ka\\+ma", "a\\+b"]) {
+      const out = conv(id, s);
+      if (!out.includes("+") || out.includes("\\")) fails.push(id + " | " + JSON.stringify(s) + " -> " + JSON.stringify(out));
+    }
+  }
+  assert.deepEqual(fails, []);
+});
