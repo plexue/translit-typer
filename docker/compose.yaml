@@ -1,0 +1,65 @@
+name: gitsite
+
+services:
+  git-sync:
+    image: registry.k8s.io/git-sync/git-sync:v4.4.0   # Tag pruefen, besser per @sha256 pinnen
+    user: "65533:65533"
+    restart: unless-stopped
+    environment:
+      GITSYNC_REPO: ${GIT_REPO}
+      GITSYNC_REF: ${GIT_REF}
+      GITSYNC_PERIOD: ${SYNC_PERIOD}
+      GITSYNC_DEPTH: "1"
+      GITSYNC_ROOT: /git
+      GITSYNC_LINK: current
+      GITSYNC_SSH_KEY_FILE: /run/secrets/deploy_key
+      GITSYNC_SSH_KNOWN_HOSTS: "true"
+      GITSYNC_SSH_KNOWN_HOSTS_FILE: /run/secrets/known_hosts
+    secrets:
+      - deploy_key
+      - known_hosts
+    volumes:
+      - ./data:/git
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [backend]
+    mem_limit: 256m
+    pids_limit: 100
+
+  web:
+    image: nginxinc/nginx-unprivileged:alpine
+    restart: unless-stopped
+    depends_on: [git-sync]
+    ports:
+      - "${HTTP_BIND}:${HTTP_PORT}:8080"
+    volumes:
+      - ./data:/git:ro
+      - ./uploads:/git/uploads:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [frontend]
+    mem_limit: 128m
+    pids_limit: 100
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+
+secrets:
+  deploy_key:
+    file: ./secrets/deploy_key
+  known_hosts:
+    file: ./secrets/known_hosts
+
+networks:
+  frontend: {}
+  backend: {}
