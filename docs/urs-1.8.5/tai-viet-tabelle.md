@@ -33,14 +33,26 @@ Diese Datei enthaelt, was fuer beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | T3 | Sonderzeichen U+AADB bis AADF wie im Abschnitt Sonderzeichen. Die Unicode-Namensliste stuetzt die Zuordnung. | Annahme (Nutzer) | 2026-12-04 |
 | T4 | Tonzeichen: beide Systeme erlaubt (Vietnam: Leerzeichen-Zeichen U+AAC0/AAC2; Diaspora: Kombinationszeichen U+AABF/AAC1). Vietnam-System ist der Standard. | bestaetigt (Nutzer) | 2026-12-04 |
 
-### Aufspaltung und Eingabe
+### Aufspaltung
 
 | Nr | Entscheidung | Status | Datum |
 |--|--|--|--|
 | E1 | Aufspaltung in drei Dateien: diese gemeinsame Datei, tai-viet-dam.md und tai-viet-don.md | bestaetigt (Nutzer, Auftrag) | 2026-12-05 |
-| E2 | Schema-Kennungen nach ISO 639-3: blt (Tai Dam) und twh (Tai Don). Der Umschalter ist die Schemaauswahl. | Entwurf | 2026-12-05 |
-| E3 | Eingabe: Klasse ueber Gross- und Kleinschreibung (klein = niedrig, gross = hoch), Vokale nach dem Konsonanten, Auslaute klein nach dem Vokal, Tonzeichen ^ und ~ am Silbenende | Entwurf | 2026-12-05 |
-| E4 | Umschrift der Laute mit ASCII-Digraphen (Tabellen in den Variantendateien) | Entwurf | 2026-12-05 |
+
+### Eingabe
+
+| Nr | Entscheidung | Status | Datum |
+|--|--|--|--|
+| A1 | Schema-Kennungen nach ISO 639-3: blt (Tai Dam) und twh (Tai Don). Der Umschalter ist die Schemaauswahl. | bestaetigt (Nutzer) | 2026-12-05 |
+| A2 | Klasse des Anlauts ueber Gross- und Kleinschreibung: klein = niedrig, gross = hoch | bestaetigt (Nutzer) | 2026-12-05 |
+| A3 | Vokale werden nach dem Konsonanten getippt. Der Konverter setzt Vorvokale vor den ganzen Anlaut. | bestaetigt (Nutzer) | 2026-12-05 |
+| A4 | Auslaute klein nach dem Vokal getippt. Ein Konsonant ist Auslaut, wenn kein Vokal folgt. | bestaetigt (Nutzer) | 2026-12-05 |
+| B1 | Tonzeichen: ^ ergibt U+AAC0, ~ ergibt U+AAC2, am Silbenende (Vietnam-System). Die Diaspora-Zeichen U+AABF und U+AAC1 werden nicht in 1.8.5 gebaut, sondern als eigenes Issue vorgeschlagen. | Entwurf | 2026-12-05 |
+| B2 | Trenner \ beendet die Silbe und wird nicht ausgegeben. | Entwurf | 2026-12-05 |
+| B3 | Labialisierung ueber eigene Konsonantentasten kw, khw, ngw, xw (auch Kw, Khw, Ngw, Xw), Ausgabe Konsonant plus U+AAAB. kweh ergibt ꪵꪀꪫꪥ, kehw ergibt ꪵꪀꪫ (V15, V16). | Entwurf | 2026-12-05 |
+| B4 | Ein Vokal ohne Konsonant bekommt U+AAAE (/ʔ/, Taste q); Q davor ergibt U+AAAF. | Entwurf | 2026-12-05 |
+
+Umschrift der Laute: ASCII-Digraphen (Tabellen in den Variantendateien). Die Tasten der Konsonanten und Vokale (Gruppe C) sind noch nicht durchgesprochen.
 
 ### Konsonanten-Entscheidungen
 
@@ -50,6 +62,11 @@ Diese Datei enthaelt, was fuer beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | K2 | khho: IPA /x/, Fussnote /kʰ/ (Deutung nach Gedney) | bestaetigt (Nutzer) | 2026-12-05 |
 | K3 | co und cho: IPA /tɕ/ und /tɕʰ/, Fussnote /t͡ɕ/ | Entwurf | 2026-12-05 |
 | K4 | Abschnitt "Labialisierte Anlaute" in den Variantendateien | Entwurf | 2026-12-05 |
+| K5 | ro /r/: nur Fremdwoerter und Namen, in beiden Varianten (nicht in den Anlautlisten von Wikipedia, Tai Dam und Tai Don) | Entwurf | 2026-12-05 |
+| K6 | do /d/: Fussnote Tai Dam [ɗ] oder [l] | Entwurf | 2026-12-05 |
+| K7 | bo /b/: Fussnote Tai Dam [ɓ] | Entwurf | 2026-12-05 |
+| K8 | yo /j/: Fussnote [z] (beide Varianten) | Entwurf | 2026-12-05 |
+| K9 | vo /v/: Fussnote Tai Dam [b~ɓ]; Tai Don wahrscheinlich Sonorant, ergaenzt [w] im Auslaut | Entwurf | 2026-12-05 |
 
 ### Vokal-Entscheidungen (Durchsprache in Vierergruppen)
 
@@ -137,8 +154,8 @@ Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r
 
 ## Offene Punkte
 
-1. Eingabeschema: Entwurf in den Variantendateien, Bestaetigung der Tasten steht aus (E2 bis E4). Die Diaspora-Tonzeichen (U+AABF, U+AAC1) bekommen eine Option, die Tasten dafuer sind nicht entworfen.
-2. Konsonanten: Gruppe 1 bestaetigt (K1, K2); Gruppe 2 teilweise (K3, K4 Entwurf); die restlichen Gruppen sind nicht durchgesprochen.
+1. Eingabeschema: A1 bis A4 bestaetigt, B1 bis B4 Entwurf. Gruppe C (Tasten der Konsonanten und Vokale) ist nicht durchgesprochen. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) sind nicht gebaut (B1).
+2. Konsonanten: Gruppe 1 bestaetigt (K1, K2); Gruppe 2 teilweise (K3, K4 Entwurf); Gruppen 3 bis 6 liegen als Entwurf vor (K5 bis K9), die Bestaetigung steht aus.
 3. Schriftart fuer die Anzeige: nicht geprueft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
 4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
 5. Tai Don ◌ꪝꪾ /am/: mit Brase 2008, Abschnitt 2.13.4, abgleichen (im Abruf nicht lesbar).

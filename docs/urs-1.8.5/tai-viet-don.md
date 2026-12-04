@@ -6,7 +6,7 @@ Gemeinsames (Quellen, Entscheidungen, Aufbau, Toene, Auslaute, Sonderzeichen) st
 
 ## Konsonanten
 
-Status aller Zeilen: Entwurf, 2026-12-05. Tasten: klein = niedrige Form, gross = hohe Form (E3). kho, cho und pho gibt es nur im Tai Don.
+Status aller Zeilen: Entwurf, 2026-12-05. Tasten: klein = niedrige Form, gross = hohe Form (A2). kho, cho und pho gibt es nur im Tai Don.
 
 | Name | Niedrig | Hoch | U+ niedrig / hoch | IPA | Tasten niedrig / hoch |
 |--|--|--|--|--|--|
@@ -28,16 +28,16 @@ Status aller Zeilen: Entwurf, 2026-12-05. Tasten: klein = niedrige Form, gross =
 | pho | ꪞ | ꪟ | AA9E / AA9F | /pʰ/ | ph / Ph |
 | fo | ꪠ | ꪡ | AAA0 / AAA1 | /f/ | f / F |
 | mo | ꪢ | ꪣ | AAA2 / AAA3 | /m/ | m / M |
-| yo | ꪤ | ꪥ | AAA4 / AAA5 | /j/ | y / Y |
+| yo | ꪤ | ꪥ | AAA4 / AAA5 | /j/ (4) | y / Y |
 | ro | ꪦ | ꪧ | AAA6 / AAA7 | /r/ (2) | r / R |
 | lo | ꪨ | ꪩ | AAA8 / AAA9 | /l/ | l / L |
-| vo | ꪪ | ꪫ | AAAA / AAAB | /v/ | v / V |
+| vo | ꪪ | ꪫ | AAAA / AAAB | /v/ (5) | v / V |
 | ho | ꪬ | ꪭ | AAAC / AAAD | /h/ | h / H |
 | o | ꪮ | ꪯ | AAAE / AAAF | /ʔ/ | q / Q |
 
-(1) K2: auch /kʰ/ (Deutung nach Gedney, nur fuer das Tai Dam). (2) K1: nur Fremdwoerter und Namen. (3) K3: auch [t͡ɕ], [t͡ɕʰ].
+(1) K2: auch /kʰ/ (Deutung nach Gedney, nur fuer das Tai Dam). (2) K1, K5: go und ro nur Fremdwoerter und Namen. (3) K3: auch [t͡ɕ], [t͡ɕʰ]. (4) K8: oft [z] im Anlaut. (5) K9: wahrscheinlich Sonorant, ergaenzt [w] im Auslaut.
 
-Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2008. Im Tai Don stehen ro und go nicht in der Anlautliste (Brase 2008).
+Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2008. Im Tai Don stehen ro und go nicht in der Anlautliste (Brase 2008, Wikipedia nach Hudak 2008).
 
 ## Labialisierte Anlaute
 
@@ -81,8 +81,8 @@ Schreibregeln des Tai Don (Wikipedia, nach Brase 2008):
 |--|--|--|--|
 | ꪶ◌ꪉ | /uŋ/ | ung | bestaetigt (V5) |
 | ꪶ◌ꪣ | /um/ | um | bestaetigt (V5), nur Tabellenzeile als Beleg |
-| ꪵ◌ꪫ | /Cɛw/ (haeufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | ehw (nach Velar) | bestaetigt (V15, V17) |
-| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | w vor eh nach Velar | bestaetigt (V16, V17) |
+| ꪵ◌ꪫ | /Cɛw/ (haeufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | ehw, zum Beispiel kehw (B3) | bestaetigt (V15, V17) |
+| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | eh nach kw, khw, ngw oder xw, zum Beispiel kweh (B3) | bestaetigt (V16, V17) |
 
 Hinweise:
 - ◌ꪮ /ɔ/: Die Zeile "offene Silbe" in Wikipedia vergleicht nur den Fall, in dem sich die Varianten unterscheiden. In geschlossener Silbe schreiben beide Varianten ◌ꪮ (V18). Stuetze: Brase 2020, Jiang 2021.
@@ -90,4 +90,4 @@ Hinweise:
 
 ## Eingabe
 
-Status: Entwurf, 2026-12-05 (E2 bis E4). Schema-Kennung: twh. Die Regeln 1 bis 5 gelten wie in tai-viet-dam.md. Unterschiede zum Tai Dam: ee ergibt ◌ꪸ, e ergibt ◌ꪷ, oo ergibt ◌ꪺ, o ergibt immer ◌ꪮ; die Tasten ia, uea, ua, aaw und ap entfallen; ung und um ergeben ꪶ◌ꪉ und ꪶ◌ꪣ.
+Schema-Kennung: twh (A1). Status: A1 bis A4 bestaetigt, B1 bis B4 Entwurf, 2026-12-05. Die Tasten der Konsonanten und Vokale sind Entwurf (Gruppe C). Die Regeln 1 bis 6 gelten wie in tai-viet-dam.md. Unterschiede zum Tai Dam: ee ergibt ◌ꪸ, e ergibt ◌ꪷ, oo ergibt ◌ꪺ, o ergibt immer ◌ꪮ; die Tasten ia, uea, ua, aaw und ap entfallen; ung und um ergeben ꪶ◌ꪉ und ꪶ◌ꪣ.

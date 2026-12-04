@@ -6,7 +6,7 @@ Gemeinsames (Quellen, Entscheidungen, Aufbau, Toene, Auslaute, Sonderzeichen) st
 
 ## Konsonanten
 
-Status aller Zeilen: Entwurf, 2026-12-05. Tasten: klein = niedrige Form, gross = hohe Form (E3). kho, cho und pho gibt es im Tai Dam nicht.
+Status aller Zeilen: Entwurf, 2026-12-05. Tasten: klein = niedrige Form, gross = hohe Form (A2). kho, cho und pho gibt es im Tai Dam nicht.
 
 | Name | Niedrig | Hoch | U+ niedrig / hoch | IPA | Tasten niedrig / hoch |
 |--|--|--|--|--|--|
@@ -17,22 +17,22 @@ Status aller Zeilen: Entwurf, 2026-12-05. Tasten: klein = niedrige Form, gross =
 | co | ꪊ | ꪋ | AA8A / AA8B | /tɕ/ (3) | c / C |
 | so | ꪎ | ꪏ | AA8E / AA8F | /s/ | s / S |
 | nyo | ꪐ | ꪑ | AA90 / AA91 | /ɲ/ | ny / Ny |
-| do | ꪒ | ꪓ | AA92 / AA93 | /d/ | d / D |
+| do | ꪒ | ꪓ | AA92 / AA93 | /d/ (4) | d / D |
 | to | ꪔ | ꪕ | AA94 / AA95 | /t/ | t / T |
 | tho | ꪖ | ꪗ | AA96 / AA97 | /tʰ/ | th / Th |
 | no | ꪘ | ꪙ | AA98 / AA99 | /n/ | n / N |
-| bo | ꪚ | ꪛ | AA9A / AA9B | /b/ | b / B |
+| bo | ꪚ | ꪛ | AA9A / AA9B | /b/ (5) | b / B |
 | po | ꪜ | ꪝ | AA9C / AA9D | /p/ | p / P |
 | fo | ꪠ | ꪡ | AAA0 / AAA1 | /f/ | f / F |
 | mo | ꪢ | ꪣ | AAA2 / AAA3 | /m/ | m / M |
-| yo | ꪤ | ꪥ | AAA4 / AAA5 | /j/ | y / Y |
+| yo | ꪤ | ꪥ | AAA4 / AAA5 | /j/ (6) | y / Y |
 | ro | ꪦ | ꪧ | AAA6 / AAA7 | /r/ (2) | r / R |
 | lo | ꪨ | ꪩ | AAA8 / AAA9 | /l/ | l / L |
-| vo | ꪪ | ꪫ | AAAA / AAAB | /v/ | v / V |
+| vo | ꪪ | ꪫ | AAAA / AAAB | /v/ (7) | v / V |
 | ho | ꪬ | ꪭ | AAAC / AAAD | /h/ | h / H |
 | o | ꪮ | ꪯ | AAAE / AAAF | /ʔ/ | q / Q |
 
-(1) K2: auch /kʰ/ (Deutung nach Gedney). (2) K1: nur Fremdwoerter und Namen. (3) K3: auch [t͡ɕ].
+(1) K2: auch /kʰ/ (Deutung nach Gedney). (2) K1, K5: go und ro nur Fremdwoerter und Namen. (3) K3: auch [t͡ɕ]. (4) K6: auch [ɗ] oder [l]. (5) K7: auch [ɓ]. (6) K8: selten [z]. (7) K9: auch [b~ɓ].
 
 Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2008.
 
@@ -48,7 +48,7 @@ Status: Entwurf, 2026-12-05 (K4). Velar plus ꪫ (high vo, U+AAAB). Quelle: Wiki
 
 ## Vokale
 
-Status aller Zeilen: Entwurf, 2026-12-05. ◌ = Konsonant. Eingabe: Taste nach dem Konsonanten (T2). Ausgabe: Vorvokale vor dem Anlaut.
+Status aller Zeilen: Entwurf, 2026-12-05. ◌ = Konsonant. Eingabe: Taste nach dem Konsonanten (T2, A3). Ausgabe: Vorvokale vor dem Anlaut.
 
 | U+ | Zeichen | Name (Tabelle) | IPA | Stellung | Taste |
 |--|--|--|--|--|--|
@@ -78,8 +78,8 @@ Zusammengesetzte Vokale:
 | ꪹ◌ꪷ | /ə/ (2) | e |
 | ꪹ◌ꪱ | /aːw/ | aaw |
 | ◌ꪚꪾ | /ap/ | ap |
-| ꪵ◌ꪫ | /Cɛw/ (haeufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | ehw (nach Velar) |
-| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | w vor eh nach Velar, zum Beispiel kweh |
+| ꪵ◌ꪫ | /Cɛw/ (haeufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | ehw, zum Beispiel kehw (B3) |
+| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | eh nach kw, khw, ngw oder xw, zum Beispiel kweh (B3) |
 
 (2) auch [ɤ] (Wikipedia, Tai Dam).
 
@@ -87,12 +87,13 @@ Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2007 N3220. Die Tasten ee, e
 
 ## Eingabe
 
-Status: Entwurf, 2026-12-05 (E2 bis E4). Schema-Kennung: blt.
+Schema-Kennung: blt (A1). Status: A1 bis A4 bestaetigt, B1 bis B4 Entwurf, 2026-12-05. Die Tasten der Konsonanten und Vokale sind Entwurf (Gruppe C).
 
-1. Silbe: Konsonant (Gross- oder Kleinbuchstabe), Vokal, optional Auslaut, optional Tonzeichen. Der Konverter setzt Vorvokale vor den ganzen Anlaut.
-2. Auslaut: nach dem Vokal klein getippt: p, t, k, m, n, ng, y, w. Die Klasse folgt der Position (siehe Auslaute in tai-viet-tabelle.md).
-3. Tonzeichen: ^ ergibt U+AAC0, ~ ergibt U+AAC2, am Silbenende (Vietnam-System, T4).
-4. Labialisierung: w direkt nach einem Velar und vor dem Vokal ergibt ꪫ. Vor eh ergibt sie zusaetzlich ꪥ (V16).
-5. Trenner: \ trennt Tasten, die sonst zusammengezogen wuerden.
+1. Silbe: Konsonant (Gross- oder Kleinbuchstabe, A2), Vokal (A3), optional Auslaut (A4), optional Tonzeichen. Der Konverter setzt Vorvokale vor den ganzen Anlaut.
+2. Auslaut: nach dem Vokal klein getippt: p, t, k, m, n, ng, y, w. Ein Konsonant ist Auslaut, wenn kein Vokal folgt (A4). Die Klasse folgt der Position (siehe Auslaute in tai-viet-tabelle.md).
+3. Tonzeichen (B1): ^ ergibt U+AAC0, ~ ergibt U+AAC2, am Silbenende.
+4. Labialisierung (B3): kw, khw, ngw, xw (auch Gross) sind eigene Konsonantentasten und ergeben Konsonant plus ꪫ. Vor eh ergibt sich ꪵ◌ꪫꪥ (V16).
+5. Trenner (B2): \ beendet die Silbe und wird nicht ausgegeben.
+6. Vokal ohne Konsonant (B4): ergibt ꪮ davor, mit Q ꪯ.
 
 Beispiele aus Wikipedia (Tai Dam, Pronomen): ku ergibt ꪀꪴ, Mueng ergibt ꪣꪳꪉ, Sun ergibt ꪏꪴꪙ.
