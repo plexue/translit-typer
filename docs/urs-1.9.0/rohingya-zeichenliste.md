@@ -1,6 +1,6 @@
 # Rohingya: Zeichenliste, Hanifi und Arabisch parallel (Entwurf)
 
-Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepoints, Namen), Wikipedia en (Hanifi Rohingya script und Rohingya language) für die arabische Entsprechung, Rohingyalish und IPA. Eingabe nach R1 und R2 (Rohingyalish). Zeilen ohne Beleg stehen als „offen“.
+Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepoints, Namen), Wikipedia en (Hanifi Rohingya script und Rohingya language) für die arabische Entsprechung, Rohingyalish und IPA; r12a und Polytranslator für Diphthonge. Eingabe nach R1 und R2 (Rohingyalish). Zeilen ohne Beleg stehen als „offen“.
 
 ## A. Konsonanten
 
@@ -29,9 +29,9 @@ Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepo
 | 𐴔 | U+10D14 | LETTER MA | م | m | m | Entwurf |
 | 𐴕 | U+10D15 | LETTER NA | ن | n | n | Entwurf |
 | 𐴖 | U+10D16 | LETTER WA | و | w, v (R8) | ʋ, v | bestätigt (R8) |
-| 𐴗 | U+10D17 | LETTER KINNA WA | و | u (Cluster, Diphthong) | u̯ | Entwurf |
+| 𐴗 | U+10D17 | LETTER KINNA WA | و | u (Halbvokal im Diphthong; ou = O plus KINNA WA, R9) | u̯ | Entwurf |
 | 𐴘 | U+10D18 | LETTER YA | ي | y | j | Entwurf |
-| 𐴙 | U+10D19 | LETTER KINNA YA | ي | i (Cluster, Diphthong) | i̯ | Entwurf |
+| 𐴙 | U+10D19 | LETTER KINNA YA | ي | i (Halbvokal im Diphthong; oi = O plus KINNA YA, R9) | i̯ | Entwurf |
 | 𐴚 | U+10D1A | LETTER NGA (gan) | ڠ | ng | ŋ | Entwurf |
 | 𐴛 | U+10D1B | LETTER NYA (nayya) | ني | ny | ɲ | Entwurf |
 | 𐴜 | U+10D1C | LETTER VA (laut Unicode nicht mehr in Gebrauch) | — | offen | offen | Entwurf (R3) |
@@ -49,7 +49,17 @@ Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepo
 | 𐴞 | U+10D1E | VOWEL I (i-for) | ◌ِ | i | i | Entwurf |
 | 𐴟 | U+10D1F | VOWEL U (u-for) | ◌ُ | u | u | Entwurf |
 | 𐴠 | U+10D20 | VOWEL E (e-for) | ◌ࣦ | e | e | Entwurf |
-| 𐴡 | U+10D21 | VOWEL O (o-for) | ◌ࣤ, ◌ࣥ | o (siehe F5) | o | Entwurf |
+| 𐴡 | U+10D21 | VOWEL O (o-for) | ◌ࣤ (Zuordnung Annahme) | o (R9) | o | bestätigt (R9) |
+| — | — | offenes ɔ (alleinstehendes LETTER A, siehe F13) | ◌ࣥ oder offen | offen | ɔ | Entwurf (F13) |
+
+## B2. Diphthonge (R9)
+
+| Hanifi | Arabisch | Rohingyalish | IPA | Status |
+|---|---|---|---|---|
+| 𐴡𐴗 | ◌ࣥ (Annahme) | ou | o̯u̯ | bestätigt (R9, Variante A) |
+| 𐴡𐴙 | offen | oi | oi̯ | Annahme (R9) |
+
+Beleg: Polytranslator nennt 1𐴁𐴡𐴗 für bou und 𐴁𐴡𐴙 für boi; r12a beschreibt die Halbvokale als Gleitlaute neben dem Hauptvokal.
 
 ## C. Zeichen und Töne
 
@@ -66,4 +76,4 @@ Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepo
 
 | Hanifi | Codepoint | Arabisch | Eingabe | IPA | Status |
 |---|---|---|---|---|---|
-| 𐴰 bis 𐴹 | U+10D30 bis U+10D39 | offen (Ziffern im Rohingya-Arabisch nicht gelesen) | 0 bis 9 | — | Annahme (Schreibrichtung der Hanifi-Ziffern nicht belegt, nur Suchausschnitt) |
+| 𐴰 bis 𐴹 | U+10D30 bis U+10D39 | offen (Ziffern im Rohingya-Arabisch nicht gelesen) | 0 bis 9 | — | Annahme (Hanifi-Ziffern laufen von links nach rechts nach r12a) |
