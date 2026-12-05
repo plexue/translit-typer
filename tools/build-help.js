@@ -106,12 +106,22 @@ function loadData(id, sc) {
 const SUP = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079";
 const sup = (n) => String(n).split("").map((d) => SUP[+d]).join("");
 
-// H18: bei mehreren Werten steht hinter jedem Wert die Nummer seiner Quellen; ein Wert bleibt ohne Nummer
+// H18: bei mehreren Werten und mehreren Quellen auf der Seite steht hinter jedem Wert die Nummer seiner Quellen
 function ipaCell(e, data) {
   if (!e || !e.ipa || !e.ipa.length) return "";
-  const multi = e.ipa.length > 1;
+  const multi = e.ipa.length > 1 && data.usedKeys.length > 1;
   return e.ipa.map((v) => "[" + v.wert + "]" + (multi
     ? (v.quelle || []).map((q) => sup(data.usedKeys.indexOf(q) + 1)).join(",") : "")).join(" ");
+}
+
+// H18: Zeilen mit mehreren Eingaben (gleiches Zeichen): gleiche IPA-Werte einmal, verschiedene mit der Eingabe als Marke
+function rowCells(ins, data) {
+  const es = ins.map((k) => [k, data.eintraege[k.normalize("NFC")]]).filter(([, e]) => e);
+  const cells = es.map(([k, e]) => [k, ipaCell(e, data)]);
+  const uniq = [...new Set(cells.map(([, c]) => c))];
+  const ipa = uniq.length <= 1 ? (uniq[0] || "") : cells.map(([k, c]) => k + ": " + c).join(" ");
+  const hints = [...new Set(es.map(([, e]) => e.hinweis).filter(Boolean))];
+  return [ipa, hints.join(" \u00b7 ")];
 }
 
 function rows(id, sc, opts) {
@@ -151,8 +161,8 @@ function table(L, list, data) {
   }
   const out = ["| " + L.input + " | " + L.output + " | " + L.ipa + " | " + L.hint + " |", "|---|---|---|---|"];
   for (const [o, ins] of list) {
-    const e = ins.map((k) => data.eintraege[k.normalize("NFC")]).find(Boolean);
-    out.push("| " + ins.map(esc).join(", ") + " | " + esc(o) + " | " + esc(ipaCell(e, data)) + " | " + esc((e && e.hinweis) || "") + " |");
+    const [ipa, hint] = rowCells(ins, data);
+    out.push("| " + ins.map(esc).join(", ") + " | " + esc(o) + " | " + esc(ipa) + " | " + esc(hint) + " |");
   }
   return out;
 }
@@ -270,12 +280,12 @@ function htmlPage(lang, md) {
   return entities(html);
 }
 
-// H9, H19: ein gemeinsames CSS mit Theme (hell und dunkel), nur ASCII (Zeichen im CSS waeren als \XXXX zu schreiben).
+// H9, H19: ein gemeinsames CSS mit Theme (hell und dunkel, gruene Basis), nur ASCII (Zeichen im CSS waeren als \XXXX zu schreiben).
 // Alle Tabellen werden als Raster aus Karten gesetzt, zeilenweise geordnet (Eingabe, Zeichen, IPA, Hinweis).
 const MONO = "ui-monospace,Consolas,monospace";
 const CSS = [
-  ":root{--bg:#fff;--tint:#eef3fa;--fg:#1f2328;--muted:#5d6670;--line:#d8dce0;--card:#fff;--tile:#e8eef8;--accent:#3b6ea5;--warm:#c07a1a;--shadow:0 1px 2px rgba(20,30,50,.08)}",
-  "@media (prefers-color-scheme:dark){:root{--bg:#14161a;--tint:#1a2230;--fg:#d7dae0;--muted:#98a0ab;--line:#2d3138;--card:#1c1f24;--tile:#26354a;--accent:#7fa8d6;--warm:#e0a550;--shadow:none}}",
+  ":root{--bg:#fff;--tint:#edf6ef;--fg:#1f2328;--muted:#5d6670;--line:#d3e0d6;--card:#fff;--tile:#e1f0e5;--accent:#2f7d4f;--warm:#c07a1a;--shadow:0 1px 2px rgba(20,60,35,.08)}",
+  "@media (prefers-color-scheme:dark){:root{--bg:#121714;--tint:#17261c;--fg:#d9e2dc;--muted:#9db0a3;--line:#2a3a2f;--card:#19201b;--tile:#233a2b;--accent:#6fbf8a;--warm:#e0a550;--shadow:none}}",
   "body{margin:0;font:16px/1.55 system-ui,\"Noto Sans\",sans-serif;color:var(--fg);background:var(--bg) linear-gradient(var(--tint),var(--bg) 16rem) no-repeat}",
   "main{max-width:60rem;margin:0 auto;padding:1rem 1rem 3rem}",
   "h1{font-size:1.9rem;line-height:1.2;margin:1.2rem 0 .6rem}",
