@@ -30,6 +30,7 @@ Sonst "nicht belegt".
 ## Issues
 
 - Closes #n, nur wenn das Issue ganz erledigt ist
+- Bei Label bug: Fixes #n statt Closes #n
 
 ## Prüfliste
 
