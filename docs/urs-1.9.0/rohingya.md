@@ -17,6 +17,7 @@ Zeichentabellen: `rohingya-zeichenliste.md`. Fragen und Widersprüche: `rohingya
 | [Endangered Alphabets: Hanifi Rohingya](https://www.endangeredalphabets.net/alphabets/hanifi-rohingya/) | vollständig |
 | [Polytranslator: Hanifi Rohingya Alphabet](https://www.polytranslator.com/alphabet/hanifi-rohingya/) | vollständig (nicht bewertete Quelle) |
 | [Rohingyalish Book 1 (Rohingya Language Foundation)](https://www.rohingyalanguage.com/wp-content/uploads/2016/02/3-RohingyalishBook-1-April-2014-Rev-4-reduced-size.compressed-twice.pdf) | Ausschnitt (Alphabet- und Vokalseiten) |
+| [IOM Rohingya Dictionary: Einleitung (Rohingyalish, Hanifi, Fonna)](https://rohingyadictionary.org/intro) | Ausschnitt (Einleitung, Zuordnungstabelle und Verbtabelle gelesen; die Wörterbucheinträge selbst nicht gelesen; nicht bewertete Quelle) |
 | [abahziz0/rohingya-tools (GitHub)](https://github.com/abahziz0/rohingya-tools) | Ausschnitt (nur README; die Regeln im Ordner `converter/` nicht gelesen, Abruf fehlgeschlagen) |
 | Omniglot-PDF der Zeichentabelle, Wikipedia de: Rohingya, writingsystems.info, rohingyahub.org | nicht gelesen (Abruf fehlgeschlagen) |
 | languages.fandom.com | nicht gelesen (kein Treffer auf dieser Domain) |
