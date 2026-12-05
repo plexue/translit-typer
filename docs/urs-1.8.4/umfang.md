@@ -10,6 +10,7 @@ Stand: 2026-12-05. Status: Entwurf.
 | #129 | Akut und Gravis: Tasten ´ und Backtick prüfen | bestätigt | 2026-12-02 |
 | #131 | Akut und Gravis: Versionsnummer auf der Webseite anpassen | bestätigt | 2026-12-02 |
 | #232 | Meilensteine beschriften | bestätigt | 2026-12-05 |
+| #235 | Hilfedateien Pro Schift in docs | bestätigt | 2026-12-05 |
 
 ## Verschoben am 2026-12-05
 
