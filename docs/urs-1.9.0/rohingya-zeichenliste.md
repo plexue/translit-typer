@@ -57,7 +57,7 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 | 𐴤 | U+10D24 | Harbai | ◌࣪ / ◌࣭ | á (Akut) | á | /˥/ kurzer hoher Ton | R4; R14 (bestätigt): auch für ein einzelnes `á` |
 | 𐴥 | U+10D25 | Tela (Unicode: Tahala, F3) | ◌࣫ / ◌࣮ | áa (Akut am ersten) | áa | /˥˩/ langer fallender Ton | R4; R14; V6 |
 | 𐴦 | U+10D26 | Tana | ◌࣬ / ◌࣯ | aá (Akut am zweiten) | aá | /˨˦/ langer steigender Ton | R4; V6 |
-| 𐴧 | U+10D27 | Tassi | (nicht in der Tabelle; im Beispieltext Schadda ◌ّ) | (nicht in der Tabelle) | Doppelbuchstabe (V4) | Gemination | F9 |
+| 𐴧 | U+10D27 | Tassi | (nicht in der Tabelle; im Beispieltext Schadda ◌ّ) | (nicht in der Tabelle) | Doppelbuchstabe (V4) | Gemination | R18 (bestätigt, Variante A): Konsonant plus Tassi, Rückweg verdoppelter Buchstabe; Arabisch Schadda Annahme |
 
 ## D. Ziffern
 
@@ -87,7 +87,7 @@ In der Wikipedia-Tabelle fehlen die Zeichen ڤ, غ, ࢪ, ࢫ, ࢬ. Das Zeichen �
 | V1 | Eingabe `h` ergibt HA (𐴇), `kh` ergibt KHA (𐴈). Wikipedia nennt `h` für beide. | Eindeutige Eingabe; `h'` bleibt HA. | Vorschlag |
 | V2 | `ou` ergibt O (𐴡), im Arabischen ◌ࣥ; `o` ergibt O, im Arabischen ◌ࣤ; `oi` ergibt O plus KINNA YA (𐴡𐴙). Wikipedia nennt für O beide arabischen Zeichen und kein `ou`. | Folgt der Wikipedia-Tabelle und dem IOM-Wörterbuch; `ou` ist in Rohingyalish ein Vokal, kein Diphthong. Ändert R9 (Variante A, O plus KINNA WA). | bestätigt, siehe R16 |
 | V3 | Wo Wikipedia mehrere arabische Zeichen nennt (zum Beispiel ت, ط), gilt das erste als Standard bei der Ausgabe; die übrigen sind Zusatzzeichen. | Ohne Regel ist die Ausgabe nicht eindeutig. | Vorschlag |
-| V4 | Tassi: Doppelbuchstabe in der Eingabe (kk, tt, gg) ergibt Konsonant plus Tassi; im Arabischen die Schadda. | Beispieltext Wikipedia (beggun, Schadda im arabischen Text). | Vorschlag |
+| V4 | Tassi: Doppelbuchstabe in der Eingabe (kk, tt, gg) ergibt Konsonant plus Tassi; im Arabischen die Schadda. | Beispieltext Wikipedia (beggun, Schadda im arabischen Text). | bestätigt (Variante A), siehe R18; Arabisch Annahme |
 | V5 | Zahlnamen als Beispielwörter für die Beispiele (genau drei) nutzen. | Wikipedia liefert die Zahlnamen in drei Schriften. | Vorschlag |
 | V6 | Die Tonzeichen folgen Wikipedia (Tela: lang fallend, Tana: lang steigend). Der Unicode-Antrag (Pandey) nennt Tela steigend und Tana fallend. | R4 sagt „nach Wikipedia“. Widerspruch bleibt in F3 und wird dort notiert. | Vorschlag |
 | V7 | Das alleinstehende A (𐴀) steht nur als Träger (F12), nicht als Wert ɔ aus der Eingabe. | Der Unicode-Antrag sagt: A ist nur Träger. | bestätigt, siehe R17 |
