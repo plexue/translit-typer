@@ -9,6 +9,8 @@ Wikipedia: https://en.wikipedia.org/wiki/Arabi_Malayalam_script (vollständig ge
 Omniglot: https://www.omniglot.com/writing/malayalam.htm (vollständig gelesen; Abschnitt "Arabic script for Malayalam" nur mit Lehnwort-Notiz; Excel-Tabelle nicht gelesen).
 Wikipedia (Dialekt): https://en.wikipedia.org/wiki/Arabi_Malayalam (Ausschnitt).
 languages.fandom.com: Seite "Malayalam" als Suchauszug, keine Seite zur Schrift. eurphon.info: keine passende Seite gefunden.
+Malayalamozhi: https://malayalamozhi.github.io/en/arabi-malayalam/ (Ausschnitt, Suchauszug; Wikipedia-Beleg [10]).
+Unicode NamesList: https://www.unicode.org/Public/18.0.0/ucd/NamesList.txt (Ausschnitt, Suchauszug).
 
 ## Ist-Stand
 
@@ -22,6 +24,8 @@ Arabi Malayalam (auch Ponnani-Schrift) schreibt Malayalam in arabischer Schrift,
 | M2 | Ablage | docs/urs-1.8.6/ | bestätigt (Nutzer) | 2026-12-05 |
 | M3 | Meilenstein | 1.8.6 | bestätigt (Nutzer) | 2026-12-05 |
 | M4 | Zuordnung der Buchstaben | siehe arabi-malayalam-zeichenliste.md (Konsonanten Zeilen 1 bis 50, Vokale Zeilen 1 bis 19) | bestätigt (Nutzer), Annahmen in der Zeichenliste markiert | 2026-12-05 |
+| M5 | Vokalzeichen für e und ē (F3) | ◌٘ (U+0658) Hauptform; ◌ࣣ (U+08E3) belegte Variante | bestätigt (Nutzer) | 2026-12-05 |
+| M6 | Vokalzeichen für o und ō (F6) | ◌ٗ (U+0657) Hauptform; ◌ٝ (U+065D) Variante der Wikipedia-Tabelle | bestätigt (Nutzer) | 2026-12-05 |
 
 ## Offene Punkte
 
