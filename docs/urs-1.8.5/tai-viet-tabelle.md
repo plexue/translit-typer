@@ -48,15 +48,16 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | A3 | Vokale werden nach dem Konsonanten getippt. Der Konverter setzt Vorvokale vor den ganzen Anlaut. | bestätigt (Nutzer) | 2026-12-05 |
 | A4 | Auslaute klein nach dem Vokal getippt. Ein Konsonant ist Auslaut, wenn kein Vokal folgt. | bestätigt (Nutzer) | 2026-12-05 |
 | B1 | Tonzeichen: `'`, `1` oder Akut auf einem Buchstaben des Vokals ergibt das 1. Zeichen (Töne 2 / 5), `^`, `2` oder Zirkumflex das 2. Zeichen (Töne 3 / 6). `~` entfällt. Eine einzelne `1` oder `2`, die ohne Leerzeichen an Buchstaben einer Silbe hängt und nicht von weiteren Ziffern gefolgt wird, ist ein Tonzeichen; alle anderen Ziffern bleiben Text. Bei zwei Tonangaben in einer Silbe gilt die erste. Vietnam-System (Standard): U+AAC0 und U+AAC2 am Silbenende. Diaspora-System: U+AABF und U+AAC1 nach dem Anlaut und nach den kombinierenden Vokalzeichen, vor nachgestellten Vokalbuchstaben. Auswahl über die Variantenliste mit vier Einträgen: Tai Dam, Tai Dam (Diaspora-Töne), Tai Dón, Tai Dón (Diaspora-Töne). Diaspora-Töne beim Tai Dón: Annahme. | bestätigt (Nutzer) | 2026-12-05 |
-| B2 | Trenner \ beendet die Silbe und wird nicht ausgegeben. | Entwurf | 2026-12-05 |
-| B3 | Labialisierung über eigene Konsonantentasten kw, khw, ngw, xw (auch Kw, Khw, Ngw, Xw), Ausgabe Konsonant plus U+AAAB. kweh ergibt ꪵꪀꪫꪥ, kehw ergibt ꪵꪀꪫ (V15, V16). | Entwurf | 2026-12-05 |
+| B2 | Der Trenner `\` bricht die Suche nach der längsten Übereinstimmung ab und wird nicht ausgegeben. Er beendet die Silbe nicht. Silbengrenzen ergeben sich aus A4 und B4: Ein Konsonant ohne folgenden Vokal ist Auslaut, auch direkt nach `\`. Ein Vokal ohne Konsonant davor beginnt eine neue Silbe und erhält U+AAAE oder U+AAAF (B4). Ein Konsonant mit folgendem Vokal beginnt eine neue Silbe. Auch Konsonantentasten lassen sich trennen, zum Beispiel `n\g`. Beispiele: `kan` ergibt ꪀꪽ, `ka\n` ergibt ꪀꪰꪙ, `ka\a` ergibt ꪀꪰꪮꪰ, `ka\na` ergibt ꪀꪰꪘꪰ. | bestätigt (Nutzer) | 2026-12-05 |
+| B3 | Labialisierung über eigene Konsonantentasten kw, khw (nur Tai Dón), ngw, xw (auch Kw, Khw, Ngw, Xw), Ausgabe Konsonant plus U+AAAB. kaew ergibt ꪵꪀꪫ, kwae ergibt ꪵꪀꪫꪥ (V15, V16). Im Diaspora-System entfällt das ꪥ, wenn ein Tonzeichen folgt (das Zeichen steht nach dem ganzen Anlaut, B1); im Vietnam-System bleibt es. Für andere Anlaute gibt es keine Labialisierungstaste. | bestätigt (Nutzer) | 2026-12-05 |
 | B4 | Ein Vokal am Silbenanfang ohne Konsonant erhält U+AAAE (niedrig) oder U+AAAF (hoch). Kurzform: Die Schreibung des ersten Vokalbuchstabens bestimmt die Klasse (klein = niedrig, groß = hoch). Alternativ steht explizit `q` oder `Q` davor. Beide Formen sind gültig. Ein Großbuchstabe zählt nur am Silbenanfang. | bestätigt (Nutzer) | 2026-12-05 |
 | C1 | Konsonanten-Tasten aus dem Zeichennamen (k, x, g, ng, c, ch, s, ny, d, t, th, n, b, p, ph, f, m, y, r, l, v, h, q); bei mehreren Buchstaben gilt die längste Übereinstimmung | bestätigt (Nutzer) | 2026-12-05 |
 | C2 | kh, ch und ph nur im Tai Dón; im Tai Dam bleiben sie Text | bestätigt (Nutzer) | 2026-12-05 |
 | C3 | Vokale mit längster Übereinstimmung (ue vor u, uea vor ue, aaw vor aa, ee vor e); an, am, ay, aue und ap sind eigene Vokaltasten, a + n oder a + m trennt man mit \ | bestätigt (Nutzer) | 2026-12-05 |
 | C4 | o: Tai Dam ◌ꪷ in offener, ◌ꪮ in geschlossener Silbe (V18); Tai Dón immer ◌ꪮ | bestätigt (Nutzer) | 2026-12-05 |
+| C5 | Vokaltaste ae statt eh für ꪵ◌ (U+AAB5), Tai Dam und Tai Dón. ae steht vor a in der längsten Übereinstimmung (C3). | bestätigt (Nutzer) | 2026-12-05 |
 
-Umschrift der Laute: ASCII-Digraphen (C1 bis C4).
+Umschrift der Laute: ASCII-Digraphen (C1 bis C5).
 
 ### Konsonanten-Entscheidungen
 
@@ -165,7 +166,7 @@ Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r
 
 ## Offene Punkte
 
-1. Eingabeschema: A1 bis A4, B1, B4 und C1 bis C4 bestätigt, B2 und B3 Entwurf. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
+1. Eingabeschema: A1 bis A4, B1 bis B4 und C1 bis C5 bestätigt. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
 2. Konsonanten: K1 bis K9 bestätigt.
 3. Schriftart für die Anzeige: nicht geprüft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
 4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
@@ -174,3 +175,4 @@ Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r
 7. V7 und V8 sind Annahmen und brauchen einen Beleg oder eine Bestätigung.
 8. Code, Tests und Registrierung des Konverters (neue Datei unter src/): nicht begonnen.
 9. Kennungen der vier Einträge in der Variantenliste (B1): offen. Diaspora-Töne beim Tai Dón: Annahme.
+10. B3: kwaew (/kʷɛw/): Annahme, Ausgabe ꪵꪀꪫꪥꪫ, keine Quelle.

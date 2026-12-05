@@ -38,7 +38,7 @@ Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2008.
 
 ## Labialisierte Anlaute
 
-Status: Schreibung bestätigt (K4), Tasten Entwurf (B3), 2026-12-05. Velar plus ꪫ (high vo, U+AAAB). Quelle: Wikipedia (Tai Dam).
+Status: bestätigt (K4, B3), 2026-12-05. Velar plus ꪫ (high vo, U+AAAB). Quelle: Wikipedia (Tai Dam).
 
 | Anlaut | Schreibung niedrig / hoch | Tasten niedrig / hoch |
 |--|--|--|
@@ -48,7 +48,7 @@ Status: Schreibung bestätigt (K4), Tasten Entwurf (B3), 2026-12-05. Velar plus 
 
 ## Vokale
 
-Status aller Zeilen: Tasten bestätigt (C3, C4), übrige Spalten Entwurf, 2026-12-05. ◌ = Konsonant. Eingabe: Taste nach dem Konsonanten (T2, A3). Ausgabe: Vorvokale vor dem Anlaut.
+Status aller Zeilen: Tasten bestätigt (C3, C4, C5), übrige Spalten Entwurf, 2026-12-05. ◌ = Konsonant. Eingabe: Taste nach dem Konsonanten (T2, A3). Ausgabe: Vorvokale vor dem Anlaut.
 
 | U+ | Zeichen | Name (Tabelle) | IPA | Stellung | Taste |
 |--|--|--|--|--|--|
@@ -57,7 +57,7 @@ Status aller Zeilen: Tasten bestätigt (C3, C4), übrige Spalten Entwurf, 2026-1
 | AAB2 | ◌ꪲ | i | /i/ | nach | i |
 | AAB3 | ◌ꪳ | ue | /ɨ/ (1) | nach | ue |
 | AAB4 | ◌ꪴ | u | /u/ | nach | u |
-| AAB5 | ꪵ◌ | E (Unicode); Wikipedia: ee | /ɛ/ | vor | eh |
+| AAB5 | ꪵ◌ | E (Unicode); Wikipedia: ee | /ɛ/ | vor | ae |
 | AAB6 | ꪶ◌ | o | /o/ | vor | oo |
 | AAB7 | ◌ꪷ | mai khit | /ɔ/ | nach; nur offene Silbe, sonst ◌ꪮ (U+AAAE) | o |
 | AAB8 | ◌ꪸ | ia | /iə̯/ | nach | ia |
@@ -78,22 +78,22 @@ Zusammengesetzte Vokale:
 | ꪹ◌ꪷ | /ə/ (2) | e |
 | ꪹ◌ꪱ | /aːw/ | aaw |
 | ◌ꪚꪾ | /ap/ | ap |
-| ꪵ◌ꪫ | /Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | ehw, zum Beispiel kehw (B3) |
-| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | eh nach kw, khw, ngw oder xw, zum Beispiel kweh (B3) |
+| ꪵ◌ꪫ | /Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | aew, zum Beispiel kaew (B3) |
+| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | ae nach kw, khw, ngw oder xw, zum Beispiel kwae (B3) |
 
 (2) auch [ɤ] (Wikipedia, Tai Dam).
 
-Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2007 N3220. Die Tasten ee, eh, oo, o, e lehnen sich an die Umschrift von Jiang 2021 an, ue und uea an Wikipedia.
+Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2007 N3220. Die Tasten ee, oo, o, e lehnen sich an die Umschrift von Jiang 2021 an, ue und uea an Wikipedia, ae an die thailändische Umschrift (C5, keine Quelle gelesen).
 
 ## Eingabe
 
-Schema-Kennung: blt (A1). Status: A1 bis A4, B1, B4 und C1 bis C4 bestätigt, B2 und B3 Entwurf, 2026-12-05.
+Schema-Kennung: blt (A1). Status: A1 bis A4, B1 bis B4 und C1 bis C5 bestätigt, 2026-12-05.
 
 1. Silbe: Konsonant (Groß- oder Kleinbuchstabe, A2), Vokal (A3), optional Auslaut (A4), optional Tonzeichen. Der Konverter setzt Vorvokale vor den ganzen Anlaut.
 2. Auslaut: nach dem Vokal klein getippt: p, t, k, m, n, ng, y, w. Ein Konsonant ist Auslaut, wenn kein Vokal folgt (A4). Die Klasse folgt der Position (siehe Auslaute in tai-viet-tabelle.md).
 3. Tonzeichen (B1): `'`, `1` oder Akut auf einem Buchstaben des Vokals ergibt das 1. Zeichen, `^`, `2` oder Zirkumflex das 2. Zeichen. Vietnam-System (Standard): U+AAC0 und U+AAC2 am Silbenende. Diaspora-System: U+AABF und U+AAC1 nach dem Anlaut und den kombinierenden Vokalzeichen. Ziffernregel und Reihenfolge bei zwei Angaben: siehe B1 in tai-viet-tabelle.md.
-4. Labialisierung (B3): kw, khw, ngw, xw (auch groß) sind eigene Konsonantentasten und ergeben Konsonant plus ꪫ. Vor eh ergibt sich ꪵ◌ꪫꪥ (V16).
-5. Trenner (B2): \ beendet die Silbe und wird nicht ausgegeben.
+4. Labialisierung (B3): kw, ngw, xw (auch groß) sind eigene Konsonantentasten und ergeben Konsonant plus ꪫ. Vor ae ergibt sich ꪵ◌ꪫꪥ (V16). Im Diaspora-System entfällt das ꪥ, wenn ein Tonzeichen folgt.
+5. Trenner (B2): `\` bricht die Suche nach der längsten Übereinstimmung ab und wird nicht ausgegeben. Silbengrenzen ergeben sich aus A4 und B4.
 6. Vokal ohne Konsonant (B4): ergibt ꪮ davor, mit großem ersten Vokalbuchstaben oder Q ꪯ.
 7. Vokal-Tasten (C3): längste Übereinstimmung. Die Tasten an, am, ay, aue und ap sind eigene Vokaltasten. a + n oder a + m trennt man mit \.
 
