@@ -2,7 +2,7 @@
 
 Datum: 2026-12-02
 
-Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.8.5. Pilot mit Hausa-Ajami, Mende und Lepcha.
+Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.9.9. Pilot mit Hausa-Ajami, Mende und Lepcha.
 
 ## 1. Ablageort
 
