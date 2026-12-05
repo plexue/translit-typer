@@ -23,6 +23,8 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 - Jiang 2021, L2/22-098 (Jinping-Tai-Dón, nur als Stütze und Vorbild der Umschrift): https://www.unicode.org/L2/L2022/22098-tai-don.pdf
 - Jiang 2022, L2/22-210 (Final proposal, Jinping-Dai): https://www.unicode.org/L2/L2022/22210-tai-don-script.pdf
 - SEAsite, Tai Dam Phonology (Gedney): https://seasite.niu.edu/tai/TaiDam/phonology.htm
+- Google Fonts, Noto Sans Tai Viet: https://fonts.google.com/noto/specimen/Noto+Sans+Tai+Viet
+- SIL, Tai Heritage Pro (nicht gewählt, siehe Issue #237): https://software.sil.org/taiheritage/
 - languages.fandom.com, eurphon.info: nicht gelesen, nicht belegt.
 
 ## Entscheidungen
@@ -38,6 +40,7 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | T7 | Gruppen: nur blt steht in SCRIPTGROUPS (Festlandsüdostasien) und in REGIONS (Südostasien); bltd, twh und twhd stehen in keiner Liste (nach varianten.md D10) | bestätigt (Nutzer) | 2026-12-05 |
 | T8 | Beispiele: je Kennung ein eigenes Beispiel mit drei Zeilen, siehe Abschnitt Eintrag in der Sprachliste | bestätigt (Nutzer) | 2026-12-05 |
 | T9 | Hinweistext: ein Text mit 428 Zeichen am Elternschema blt, die anderen drei Kennungen zeigen denselben Text, siehe Abschnitt Eintrag in der Sprachliste | bestätigt (Nutzer) | 2026-12-05 |
+| T10 | Anzeigeschrift: Noto Sans Tai Viet. Die Alternative SIL Tai Heritage Pro steht im Issue #237. Lizenz (bisher nur von Drittseiten als SIL OFL 1.1 genannt) und Einbindung sind offen. | bestätigt (Nutzer) | 2026-12-05 |
 
 ### Aufspaltung
 
@@ -205,7 +208,7 @@ Tai Dón (twh, twhd):
 
 1. Eingabeschema: A1 bis A4, B1 bis B4, C1 bis C7 und T5 bis T9 bestätigt. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
 2. Konsonanten: K1 bis K9 bestätigt.
-3. Schriftart für die Anzeige: nicht geprüft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
+3. Schriftart für die Anzeige: Noto Sans Tai Viet (T10). Lizenz und Einbindung offen, siehe Issue #237.
 4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
 5. Brase 2008, Abschnitt 2.13.4 (zu ◌ꪝꪾ /am/ im Tai Dón): im Abruf nicht lesbar, nicht gelesen. Die Reihenfolge ist durch V11 entschieden.
 6. Brase 2008, Tabelle 2.13: Sonderformen für /ak/, /aʔ/ und /aŋ/ nicht gelesen.
