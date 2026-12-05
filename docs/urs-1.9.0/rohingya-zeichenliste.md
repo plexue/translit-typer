@@ -8,35 +8,35 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 
 | Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
 |---|---|---|---|---|---|---|---|
-| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, automatisch, siehe R15) | /ɔ/, /ʔ/ | R17 (bestätigt): nie nacktes 𐴀 aus der Eingabe; Rückweg ohne Vokalzeichen `o` (ɔ) |
+| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, automatisch, siehe R15); a' (ع) | /ɔ/, /ʔ/ | R17 (bestätigt): nie nacktes 𐴀 aus der Eingabe; Rückweg ohne Vokalzeichen `o` (ɔ); R33 (bestätigt): ع über `a'`, Hanifi F16 |
 | 𐴁 | U+10D01 | BA | ب | b | b | /b/ | |
 | 𐴂 | U+10D02 | PA | پ | p | p | /p/ | |
-| 𐴃 | U+10D03 | TA | ت, ط | t | t | /t/ | V3 |
+| 𐴃 | U+10D03 | TA | ت, ط | t | t, t' (ط) | /t/ | R33 (bestätigt): ط über `t'`; ث siehe Abschnitt E |
 | 𐴄 | U+10D04 | TTA | ٹ | th | th | /ʈ/ | |
 | 𐴅 | U+10D05 | JA | ج | j | j | /ɟ/ | |
 | 𐴆 | U+10D06 | CA | چ | ch | ch | /c/ | |
-| 𐴇 | U+10D07 | HA | ح, ه | h, h' | h, h' | /h/ | V1, V3 |
+| 𐴇 | U+10D07 | HA | ح, ه | h, h' | h, h' | /h/ | V1; R34 (bestätigt): Arabisch `h` ergibt ه, `h'` ergibt ح; Hanifi beide HA (R24) |
 | 𐴈 | U+10D08 | KHA | خ | h, kh | kh | /x/ | V1 |
 | 𐴉 | U+10D09 | FA | ف | f | f | /f/ | |
-| 𐴊 | U+10D0A | DA | د, ض | d | d | /d/ | V3 |
+| 𐴊 | U+10D0A | DA | د, ض | d | d, d' (ض) | /d/ | R33 (bestätigt): ض über `d'` |
 | 𐴋 | U+10D0B | DDA | ڈ | dh | dh | /ɖ/ | |
 | 𐴌 | U+10D0C | RA | ر | r | r | /ɾ/ | |
 | 𐴍 | U+10D0D | RRA | ڑ | ç | ç | /ɽ/ | |
-| 𐴎 | U+10D0E | ZA | ز, ذ, ظ | z | z | /z/ | V3 |
-| 𐴏 | U+10D0F | SA | س, ث, ص | s | s | /s/ | V3 |
+| 𐴎 | U+10D0E | ZA | ز, ذ, ظ | z | z, z' (ذ), z'' (ظ) | /z/ | R33 (bestätigt): ذ über `z'`, ظ über `z''` |
+| 𐴏 | U+10D0F | SA | س, ص | s | s, s' (ص) | /s/ | R33 (bestätigt): ص über `s'`; ث stand hier und steht nun in Abschnitt E (R35) |
 | 𐴐 | U+10D10 | SHA | ش | c | c, sh | /ʃ/ | R26 (bestätigt): `sh` ist Alias, Hauptform `c`; Rückweg `c` |
-| 𐴑 | U+10D11 | KA | ک, ق | k | k | /k/ | V3 |
-| 𐴒 | U+10D12 | GA | گ | g | g | /ɡ/ | |
+| 𐴑 | U+10D11 | KA | ک, ق | k | k, k' (ق) | /k/ | R36 (bestätigt): ق über `k'`, `q` ohne Zuordnung; R38 (bestätigt): ک Standard, ك wird nie erzeugt |
+| 𐴒 | U+10D12 | GA | گ, غ | g | g, g' (غ) | /ɡ/ | R33 (bestätigt): غ über `g'`; R31 |
 | 𐴓 | U+10D13 | LA | ل | l | l | /l/ | |
 | 𐴔 | U+10D14 | MA | م | m | m | /m/ | |
 | 𐴕 | U+10D15 | NA | ن | n | n | /n/ | |
 | 𐴖 | U+10D16 | WA | و | v | w, v | /ʋ/, /v/ | R8 (bestätigt): `w` Hauptform |
 | 𐴗 | U+10D17 | KINNA WA | و | u | `au`, `eu`, `iu` (R16) | /u̯/ (Cluster oder Diphthong) | R28: am Wortende WA (U+10D16) statt KINNA WA (Annahme) |
 | 𐴘 | U+10D18 | YA | ي | y | y | /j/ | |
-| 𐴙 | U+10D19 | KINNA YA | ي | i | `ai`, `ei`, `oi`, `ui` (R16) | /i̯/ (Cluster oder Diphthong) | R28 (bestätigt): am Wortende YA (U+10D18) statt KINNA YA; Rückweg YA ergibt `y` |
-| 𐴚 | U+10D1A | NGA (gan) | ڠ | ng | ng | /ŋ/ | F6 |
+| 𐴙 | U+10D19 | KINNA YA | ي | i | `ai`, `ei`, `oi`, `ui` (R16) | /i̯/ (Cluster oder Diphthong) | R28 (bestätigt): am Wortende YA (U+10D18) statt KINNA YA (U+10D19); Rückweg YA ergibt `y` |
+| 𐴚 | U+10D1A | NGA (gan) | ڠ | ng | ng | /ŋ/ | R30 (bestätigt): heimischer Buchstabe |
 | 𐴛 | U+10D1B | NYA (nayya) | ني | ny | ny | /ɲ/ | |
-| 𐴜 | U+10D1C | VA (U+10D1C) | — | — | `v'` (R19) | — | R19 (bestätigt, Variante B): Variante von WA; Rückweg VA ergibt `v'`. Wikipedia führt VA nicht in der Tabelle; Aufnahme nach R3 |
+| 𐴜 | U+10D1C | VA (U+10D1C) | ڤ | — | `v'` (R19) | — | R19 (bestätigt, Variante B): Variante von WA; Rückweg VA ergibt `v'`. Wikipedia führt VA nicht in der Tabelle; Aufnahme nach R3. R31 (bestätigt): Arabisch ڤ (Wikipedia, Arabisch-Seite) |
 
 ## B. Vokale
 
@@ -78,7 +78,16 @@ Ziffern im Arabischen: Wikipedia nennt nur die Zahlnamen, keine arabischen Ziffe
 
 ## E. Zusätzliche arabische Zeichen
 
-In der Wikipedia-Tabelle fehlen die Zeichen ڤ, غ, ࢪ, ࢫ, ࢬ. Das Zeichen ࢬ steht im Titelwort „Ruaingga“ (رُحَ࣪ڠۡگَ࣪ࢬ) der Wikipedia-Seite. Die Zuordnung ist offen (F7).
+Zeichen ohne eigene Zeile in Abschnitt A. Quelle: Wikipedia en: Rohingya Arabic alphabet (vollständig gelesen). Entscheidungen R30 bis R38 in `rohingya.md`.
+
+| Arabisch | Name (Wikipedia) | Hanifi | Latein (Wikipedia) | Eingabe | Hinweis |
+|---|---|---|---|---|---|
+| ث | tse | 𐴃𐴃 (zwei TA) | ts | `ts` | R35 (bestätigt): arabisches Lehnwort; Rückweg ث ergibt `ts`, 𐴃𐴃 ergibt `tt`; IPA /ts ~ θ/ |
+| غ | gen | 𐴒 (GA) | g | `g'` | R31, R33 (bestätigt): arabisches Lehnwort; IPA /g ~ ɣ/ |
+| ڤ | va | 𐴜 (VA) | v | `v'` | R19, R31 (bestätigt): europäisches Lehnwort; IPA /v/ |
+| ࢪ | bottya re | 𐴌 (RA) | r | `r'` | R31, R32 (bestätigt): Wikipedia-Tabelle nennt RA; nicht am Wortanfang; IPA /ɽ/ |
+| ࢫ | bottya vav | 𐴗 (KINNA WA) | w | `w'` | R31, R32 (bestätigt): Tabelle nennt WA (𐴖), Beispiel `tollwa` KINNA WA; IPA /w/ |
+| ࢬ | bottya ya | 𐴙 (KINNA YA) | y | `y'` | R31, R32 (bestätigt): Tabelle nennt YA (𐴘), Beispiel `Ruáingga` KINNA YA; nicht nach د ر و; IPA /j/ |
 
 ## F. Satzzeichen
 
@@ -100,7 +109,7 @@ Nach R25 (bestätigt, Variante A). Quelle: r12a. Browserdarstellung im rechtslä
 |---|---|---|---|
 | V1 | Eingabe `h` ergibt HA (𐴇), `kh` ergibt KHA (𐴈). Wikipedia nennt `h` für beide. | Eindeutige Eingabe; `h'` bleibt HA. | bestätigt, siehe R24 |
 | V2 | `ou` ergibt O (𐴡), im Arabischen ◌ࣥ; `o` ergibt O, im Arabischen ◌ࣤ; `oi` ergibt O plus KINNA YA (𐴡𐴙). Wikipedia nennt für O beide arabischen Zeichen und kein `ou`. | Folgt der Wikipedia-Tabelle und dem IOM-Wörterbuch; `ou` ist in Rohingyalish ein Vokal, kein Diphthong. Ändert R9 (Variante A, O plus KINNA WA). | bestätigt, siehe R16 |
-| V3 | Wo Wikipedia mehrere arabische Zeichen nennt (zum Beispiel ت, ط), gilt das erste als Standard bei der Ausgabe; die übrigen sind Zusatzzeichen. | Ohne Regel ist die Ausgabe nicht eindeutig. | Vorschlag |
+| V3 | Wo Wikipedia mehrere arabische Zeichen nennt (zum Beispiel ت, ط), gilt das erste als Standard bei der Ausgabe; die übrigen sind Zusatzzeichen. | Ohne Regel ist die Ausgabe nicht eindeutig. | ersetzt durch R33 bis R38 (bestätigt) |
 | V4 | Tassi: Doppelbuchstabe in der Eingabe (kk, tt, gg) ergibt Konsonant plus Tassi; im Arabischen die Schadda. | Beispieltext Wikipedia (beggun, Schadda im arabischen Text). | bestätigt (Variante A), siehe R18; Arabisch Annahme |
 | V5 | Zahlnamen als Beispielwörter für die Beispiele (genau drei) nutzen. | Wikipedia liefert die Zahlnamen in drei Schriften. | Vorschlag |
 | V6 | Die Tonzeichen folgen Wikipedia (Tela: lang fallend, Tana: lang steigend). Der Unicode-Antrag (Pandey) nennt Tela steigend und Tana fallend. | R4 sagt „nach Wikipedia“. Widerspruch bleibt in F3 und wird dort notiert. | bestätigt (Unicode-Tafel 18.0 und r12a: TAHALA lang fallend, TANA lang steigend; der Antrag ist nicht neu gelesen) |
