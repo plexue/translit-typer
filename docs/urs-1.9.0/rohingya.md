@@ -42,6 +42,7 @@ Zeichentabellen: `rohingya-zeichenliste.md`. Fragen und Widersprüche: `rohingya
 | R7 | Die Zeichentabelle zeigt Hanifi und Arabisch parallel, mit IPA. | bestätigt | 05.12.2026 |
 | R8 | F4: Die Eingaben `w` und `v` ergeben beide WA (U+10D16) und im Arabischen و. `w` gilt als Hauptform, `v` als zugelassene Eingabe (Lehnwörter). IPA /ʋ/ und /v/. | bestätigt (Variante A) | 05.12.2026 |
 | R9 | F5: Latein `o` ergibt O (U+10D21), `ou` ergibt O plus KINNA WA (U+10D17), `oi` ergibt O plus KINNA YA (U+10D19). Arabisch: `o` ◌ࣤ, `ou` ◌ࣥ. Das offene ɔ (alleinstehendes A) siehe F13. | bestätigt (Variante A); `oi` und die Zuordnung der arabischen Zeichen sind Annahme | 05.12.2026 |
+| R10 | Gewichtung der Quellen bei Widersprüchen, nach Art des Belegs: 1. Unicode-Tafel (nur Codepoints und Namen). 2. Belegte Texte von Schriftkundigen (IOM-Wörterbuch, Beispieltexte bei r12a und Wikipedia). 3. Beschreibende Fachquellen (r12a, Wikipedia, Omniglot, Endangered Alphabets). 4. Quellen ohne erkennbare Herkunft (Polytranslator): nur Hinweis, allein gilt eine Aussage als Annahme. 5. Automatisch erzeugte Daten (Mozilla-Lexikon, Konverter): kein Beleg. Für Arabisch gelten das IOM-Wörterbuch (Fonna) und Wikipedia, für Latein das Rohingyalish-Buch. Zwei unabhängige Texte schlagen eine Beschreibung. | Entwurf | 05.12.2026 |
 
 ## Offene Punkte
 
