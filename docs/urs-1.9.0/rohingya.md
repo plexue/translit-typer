@@ -74,6 +74,7 @@ Zeichentabellen: `rohingya-zeichenliste.md`. Fragen und Widersprüche: `rohingya
 | R36 | ق: `k'` ergibt ق, Rückweg ق ergibt `k'`. In Hanifi ergibt es KA (𐴑), siehe F16. `q` hat keine Zuordnung. Belege: Wikipedia, Rohingya Arabic alphabet (ق: Hanifi KA, Latein `k`, arabische Lehnwörter); Omniglot nennt `q` als Lehnwortbuchstaben im Latein, ohne Zuordnung. | bestätigt (Variante B) | 05.12.2026 |
 | R37 | `x`: keine Zuordnung, bleibt unverändert. Omniglot nennt `x` als Lehnwortbuchstaben im Latein, ohne Zuordnung. | bestätigt (Variante B) | 05.12.2026 |
 | R38 | KA (Arabisch): Standardzeichen ist ک (U+06A9). ك (U+0643) wird nie erzeugt; der Rückweg gibt ك und ک als `k` aus. Abweichung: Die Tabelle von Wikipedia, Rohingya Arabic alphabet, führt ك. | bestätigt (Variante B) | 05.12.2026 |
+| R39 | Das Eingabeschema der Zeichenliste (Abschnitte A bis F) gilt. Ausgenommen sind F15, F16 und die Ziffern in Arabisch. | bestätigt (Nutzer) | 05.12.2026 |
 
 ## Offene Punkte
 
