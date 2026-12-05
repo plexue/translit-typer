@@ -212,7 +212,7 @@ Tai Dón (twh, twhd):
 2. Konsonanten: K1 bis K9 bestätigt.
 3. Schriftart für die Anzeige: Noto Sans Tai Viet (T10). Lizenz und Einbindung offen, siehe Issue #237.
 4. Sonderzeichen AADE und AADF: Glyphen vorhanden (Unicode-Namensliste, Wikipedia). Ob Noto Sans Tai Viet sie enthält, ist nicht geprüft; Test zusammen mit Punkt 14.
-5. Brase 2008, Abschnitt 2.13.4 (zu ◌ꪝꪾ /am/ im Tai Dón): im Abruf nicht lesbar, nicht gelesen. Die Reihenfolge ist durch V11 entschieden.
+5. Brase 2008, Abschnitt 2.13.4 (zu ◌ꪝꪾ /am/ im Tai Dón): nur als Suchausschnitt gelesen. Danach darf im Tai Dón das /m/ (HIGH PO) in der Schreibung bleiben und im Tai Dam entfällt es; zur Reihenfolge steht im Ausschnitt nichts. Die Reihenfolge ist durch V11 entschieden.
 6. Brase 2008, Tabelle 2.13: Sonderformen für /ak/, /aʔ/ und /aŋ/ nicht gelesen.
 7. V7 und V8: am 2026-12-05 bestätigt (vorher Annahmen).
 8. Code, Tests und Registrierung des Konverters (neue Datei unter src/): nicht begonnen.
@@ -222,3 +222,4 @@ Tai Dón (twh, twhd):
 12. Jinping-Dai: eigenes Issue, Meilenstein 1.9.9.
 13. V9 und V14: am 2026-12-05 bestätigt. Brase 2008, Abbildung der Auslaute für Phong Thổ, Mộc Châu und Yên Châu ist ein Bild und im Text nicht lesbar. Chan 2022 (L2/22-272) und die SIL-Tabelle nach Lauten: nicht gelesen.
 14. ◌ꪚꪾ (/ap/, V9, V10) mit Noto Sans Tai Viet (T10) im Browser testen: Ob die Schrift die Folge ꪚꪾ richtig zusammensetzt, ist nicht geprüft. Die Schrifteinstellung vowp gehört zu Tai Heritage Pro (nicht gewählt, Issue #237); ob Noto sie kennt, ist nicht belegt.
+15. Tai Dón, hohes /m/: Brase 2008, Seite 14, nennt für alle Tai-Dón-Dialekte HIGH PO (ꪝ) statt HIGH MO (ꪣ). Ob das für die Konventionen von Son La (Grundlage dieser Tabelle) gilt, ist nicht geprüft; Tai-Dón-Tabelle und Auslaute-Tabelle bleiben unverändert.
