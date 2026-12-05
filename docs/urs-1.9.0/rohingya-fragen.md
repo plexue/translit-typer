@@ -13,7 +13,7 @@ Stand: 05.12.2026. Zu `rohingya.md` und `rohingya-zeichenliste.md`. Antworten ko
 ## Offene Fragen
 
 - F4 (erledigt am 05.12.2026, Variante A, siehe R8): Der Buchstabe WA (U+10D16) hat bei Wikipedia die Entsprechung v (/ʋ/, /v/). In Rohingyalish steht v laut Wikipedia nur in Lehnwörtern, und /w/ ist ein Laut des Systems. Welche Entsprechung gilt für die Eingabe: v, w oder beide? Entscheidung: beide, `w` als Hauptform. Bestätigt durch r12a: Der normale Buchstabe für w und v ist WA; VA ist nicht offiziell aufgenommen.
-- F5 (erledigt am 05.12.2026, Variante A, siehe R9): Der Buchstabe O (U+10D21) steht bei Wikipedia für /o/. Die Rohingyalish-Beschreibung unterscheidet o (/ɔ/) und ou (/o/). Wie soll die Eingabe lauten (o oder ou)? Entscheidung: `o` = O, `ou` = O plus KINNA WA, `oi` = O plus KINNA YA.
+- F5 (erledigt am 05.12.2026, Variante A, siehe R9): Der Buchstabe O (U+10D21) steht bei Wikipedia für /o/. Die Rohingyalish-Beschreibung unterscheidet o (/ɔ/) und ou (/o/). Wie soll die Eingabe lauten (o oder ou)? Entscheidung: `o` = O, `ou` = O plus KINNA WA, `oi` = O plus KINNA YA. `ou` geändert durch R16.
 - F6: Arabisch: Omniglot führt ڠ unter den Zeichen, die nur in Lehnwörtern stehen. Wikipedia nutzt ڠ für NGA. Welche Aussage gilt?
 - F7: Arabisch: Die Zeichen ࢪ, ࢫ, ࢬ, غ und ڤ haben in der Hanifi-Spalte der Wikipedia keine Entsprechung. Die Rohingyalish-Zuordnung ist offen.
 - F8: VA (U+10D1C): als eigene Eingabe oder als Variante (R3)? Befund: r12a und Polytranslator nennen VA nicht offiziell aufgenommen und nicht für modernes Rohingya.
