@@ -1,6 +1,6 @@
 # Abchasisch (ab), Kyrillisch (64 Buchstaben)
 
-Stand: 2026-12-03. Status: Entwurf. Zielversion 1.8.4. Kein Issue zugeordnet (Stand 2026-12-03: keine Titelsuche-Treffer).
+Stand: 2026-12-03. Status: Entwurf. Zielversion 1.8.8. Issue #199 (Meilenstein 1.8.8).
 
 ## Ist-Stand
 
