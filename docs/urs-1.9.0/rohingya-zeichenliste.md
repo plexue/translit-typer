@@ -8,7 +8,7 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 
 | Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
 |---|---|---|---|---|---|---|---|
-| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, automatisch, siehe R15) | /ɔ/, /ʔ/ | Wert ɔ strittig (F13) |
+| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, automatisch, siehe R15) | /ɔ/, /ʔ/ | R17 (bestätigt): nie nacktes 𐴀 aus der Eingabe; Rückweg ohne Vokalzeichen `o` (ɔ) |
 | 𐴁 | U+10D01 | BA | ب | b | b | /b/ | |
 | 𐴂 | U+10D02 | PA | پ | p | p | /p/ | |
 | 𐴃 | U+10D03 | TA | ت, ط | t | t | /t/ | V3 |
@@ -90,4 +90,4 @@ In der Wikipedia-Tabelle fehlen die Zeichen ڤ, غ, ࢪ, ࢫ, ࢬ. Das Zeichen �
 | V4 | Tassi: Doppelbuchstabe in der Eingabe (kk, tt, gg) ergibt Konsonant plus Tassi; im Arabischen die Schadda. | Beispieltext Wikipedia (beggun, Schadda im arabischen Text). | Vorschlag |
 | V5 | Zahlnamen als Beispielwörter für die Beispiele (genau drei) nutzen. | Wikipedia liefert die Zahlnamen in drei Schriften. | Vorschlag |
 | V6 | Die Tonzeichen folgen Wikipedia (Tela: lang fallend, Tana: lang steigend). Der Unicode-Antrag (Pandey) nennt Tela steigend und Tana fallend. | R4 sagt „nach Wikipedia“. Widerspruch bleibt in F3 und wird dort notiert. | Vorschlag |
-| V7 | Das alleinstehende A (𐴀) steht nur als Träger (F12), nicht als Wert ɔ aus der Eingabe. | Der Unicode-Antrag sagt: A ist nur Träger. | Vorschlag, F13 |
+| V7 | Das alleinstehende A (𐴀) steht nur als Träger (F12), nicht als Wert ɔ aus der Eingabe. | Der Unicode-Antrag sagt: A ist nur Träger. | bestätigt, siehe R17 |
