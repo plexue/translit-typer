@@ -12,8 +12,12 @@ Auftrag des Nutzers (2026-12-05): Die Buchstabentabellen in den URS sollen mit B
 | B4 | Herkunft der Beispiele | Zuerst aus der Quelle (Beispieltext, Wikipedia, Omniglot), sonst als "Annahme" markiert, nie unbelegt als Quelle ausgegeben. | Annahme | 2026-12-05 |
 | B5 | Menge | Ein Beispiel je Zeile, mehr bei Zeichen mit Stellungsregeln. | Annahme | 2026-12-05 |
 | B6 | Lücken | Zeilen ohne Beleg bleiben "-" und werden nicht aufgefüllt. | Annahme | 2026-12-05 |
+| B7 | Arbeitsweise | Ein Branch und ein PR je Region der Checkliste in Issue #268. Branch-Name: docs-urs-beispiele-<region>, flach und ohne Umlaute. | bestätigt (Nutzer) | 2026-12-05 |
+| B8 | PR und Issue | Der letzte PR enthält "Closes #268", die übrigen "Teil von #268". Nach jedem Merge werden die Ids der Region in der Checkliste abgehakt. | bestätigt (Nutzer) | 2026-12-05 |
+| B9 | Varianten | Varianten derselben Sprache werden zusammengefasst. Die Abgrenzung (was eine Variante ist) ist offen. | bestätigt (Nutzer) | 2026-12-05 |
 
 ## Offene Punkte
 
 - B4 bis B6 bestätigen oder anpassen.
 - Anwendung auf die bestehenden Zeichenlisten je Schrift (siehe Issue).
+- Reihenfolge der Regionen festlegen; Abgrenzung der Varianten (B9) festlegen.
