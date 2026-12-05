@@ -33,6 +33,10 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | T3 | Sonderzeichen U+AADB bis AADF wie im Abschnitt Sonderzeichen. Die Unicode-Namensliste stützt die Zuordnung. | Annahme (Nutzer) | 2026-12-04 |
 | T4 | Tonzeichen: beide Systeme erlaubt (Vietnam: Leerzeichen-Zeichen U+AAC0/AAC2; Diaspora: Kombinationszeichen U+AABF/AAC1). Vietnam-System ist der Standard. Umgesetzt über B1. | bestätigt (Nutzer) | 2026-12-04 |
 | T5 | Ein Eintrag "Tai Viet" in der Sprachliste mit Variantenumschalter "Sprache und Tonsystem" (nach varianten.md D7 und D10). Vier Varianten: blt = Tai Dam, Vietnam-System (Standard, Elternschema); bltd = Tai Dam, Diaspora-System; twh = Tai Dón, Vietnam-System; twhd = Tai Dón, Diaspora-System. Die drei Kindschemata tragen variantOf. Ergänzt A1. | bestätigt (Nutzer) | 2026-12-05 |
+| T6 | Sprach-Attribut (LANG_TAG) ohne Schrift-Subtag: blt = blt, bltd = blt, twh = twh, twhd = twh (Muster arn = ar) | bestätigt (Nutzer) | 2026-12-05 |
+| T7 | Gruppen: nur blt steht in SCRIPTGROUPS (Festlandsüdostasien) und in REGIONS (Südostasien); bltd, twh und twhd stehen in keiner Liste (nach varianten.md D10) | bestätigt (Nutzer) | 2026-12-05 |
+| T8 | Beispiele: je Kennung ein eigenes Beispiel mit drei Zeilen, siehe Abschnitt Eintrag in der Sprachliste | bestätigt (Nutzer) | 2026-12-05 |
+| T9 | Hinweistext: ein Text mit 428 Zeichen am Elternschema blt, die anderen drei Kennungen zeigen denselben Text, siehe Abschnitt Eintrag in der Sprachliste | bestätigt (Nutzer) | 2026-12-05 |
 
 ### Aufspaltung
 
@@ -169,9 +173,36 @@ Status: Annahme, 2026-12-04 (T3). Tasten bestätigt (C7), 2026-12-05. Quelle: Un
 
 Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r12a).
 
+## Eintrag in der Sprachliste
+
+Status: bestätigt (T5 bis T9), 2026-12-05. Gebaut ist nichts.
+
+| Kennung | Beschriftung im Umschalter | Sprach-Attribut (T6) | Liste (T7) |
+|--|--|--|--|
+| blt | Tai Dam, Vietnam-System (Standard) | blt | Festlandsüdostasien (SCRIPTGROUPS), Südostasien (REGIONS) |
+| bltd | Tai Dam, Diaspora-System | blt | keine |
+| twh | Tai Dón, Vietnam-System | twh | keine |
+| twhd | Tai Dón, Diaspora-System | twh | keine |
+
+Hinweistext (T9, 428 Zeichen, am Elternschema blt, die anderen drei zeigen denselben Text):
+
+> Tai Viet für Tai Dam und Tai Dón. Klein getippte Konsonanten ergeben die niedrige, groß getippte die hohe Form; zusammen mit dem Tonzeichen (' oder 1, ^ oder 2) bestimmt die Klasse den Ton. Vokale tippt man nach dem Konsonanten, Vorvokale werden davor gesetzt. Die Variante legt Sprache und Tonsystem fest: Vietnam-System (Zeichen am Silbenende) oder Diaspora-System (Zeichen über der Silbe). Nicht von Muttersprachlern geprüft.
+
+Beispiele (T8), je Kennung ein eigenes Beispiel mit drei Zeilen. Quelle der Zeilen 1 und 2: Wikipedia (Tai Dam, Pronomen; Tai Dón, Töne von /kaː/). bltd hat dieselben Eingaben wie blt, twhd dieselben wie twh; nur die Ausgabe der Tonzeichen unterscheidet sich.
+
+Tai Dam (blt, bltd):
+- Zeile 1: `ku Mueng Sun`
+- Zeile 2: `kaa kaa' kaa^ Kaa Kaa' Kaa^ 2026`
+- Zeile 3: `k x g ng c s ny d t th n b p f m y r l v h q, K X G Ng C S Ny D T Th N B P F M Y R L V H Q`
+
+Tai Dón (twh, twhd):
+- Zeile 1: `ku Mueng Sun`
+- Zeile 2: `kaa kaa' kaa^ Kaa Kaa' Kaa^ 2026`
+- Zeile 3: `k kh x g ng c ch s ny d t th n b p ph f m y r l v h q, K Kh X G Ng C Ch S Ny D T Th N B P Ph F M Y R L V H Q`
+
 ## Offene Punkte
 
-1. Eingabeschema: A1 bis A4, B1 bis B4, C1 bis C7 und T5 bestätigt. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
+1. Eingabeschema: A1 bis A4, B1 bis B4, C1 bis C7 und T5 bis T9 bestätigt. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
 2. Konsonanten: K1 bis K9 bestätigt.
 3. Schriftart für die Anzeige: nicht geprüft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
 4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
@@ -181,5 +212,5 @@ Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r
 8. Code, Tests und Registrierung des Konverters (neue Datei unter src/): nicht begonnen.
 9. Diaspora-Töne beim Tai Dón: Annahme, keine ausdrückliche Quelle gefunden (siehe Töne).
 10. B3: kwaew (/kʷɛw/): Annahme, Ausgabe ꪵꪀꪫꪥꪫ, keine Quelle.
-11. Sprach-Attribut (LANG_TAG), Gruppenzuordnung, Beispiele und Hinweistext der vier Einträge (T5): nicht geklärt.
+11. Umsetzung von T5 bis T9: nicht gelesen sind src/37-notes-a.js, index.html (data-for) und tests/notes.test.js; ob der Vollständigkeitstest die Kindschemata ohne Eintrag in den Listen akzeptiert, ist offen.
 12. Jinping-Dai: eigenes Issue, Meilenstein 1.9.9.
