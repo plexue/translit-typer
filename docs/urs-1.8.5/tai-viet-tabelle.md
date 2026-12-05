@@ -93,12 +93,12 @@ Umschrift der Laute: ASCII-Digraphen (C1 bis C5), dazu ä und ü (C6).
 | V6 | Gleitvokale mit Halbvokal-Bogen: /iə̯/, /ɨə̯/, /uə̯/ | bestätigt (Nutzer) | 2026-12-04 |
 | V7 | Tai Dón: ꪹ◌ allein nicht verwendet. Beleg: In Jiang 2022 (L2/23-023, Tabelle 2, Ausschnitt gelesen) gibt es keine Zeile für ꪹ◌ allein; Brase 2008 nennt für die Gleitvokale nur die Zeichen von /iᵊ/ und /uᵊ/ für /e/ und /o/ | bestätigt (Nutzer) | 2026-12-05 |
 | V8 | Tai Dón ꪻ◌: IPA /əw/, Fußnote /aɰ/. Belege: Wikipedia nach Hudak 2008 (ꪻꪚ /baɰ/ leaf), Brase 2008 Tabelle 2.13 (/əw/), Jiang 2022 Tabelle 2 (/əu/) | bestätigt (Nutzer) | 2026-12-05 |
-| V9 | ◌ꪚꪾ /ap/ nur beim Tai Dam; im vietnamesischen Tai Dón nicht belegt; im Jinping-Dai als Konsonant, ꪾ, ꪚ belegt (Jiang 2022, L2/22-210, A.2; Issue #231) | Entwurf | 2026-12-05 |
+| V9 | ◌ꪚꪾ /ap/ nur beim Tai Dam; im vietnamesischen Tai Dón nicht belegt; im Jinping-Dai als Konsonant, ꪾ, ꪚ belegt (Jiang 2022, L2/22-210, A.2; Issue #231) | bestätigt (Nutzer) | 2026-12-05 |
 | V10 | Eingabe von /ap/: Konsonant, dann ꪚ, dann ꪾ | bestätigt (Nutzer) | 2026-12-04 |
 | V11 | Tai Dón ◌ꪝꪾ /am/, Reihenfolge wie V10 (Auslaut vor ꪾ). Vermerk: Jiang 2022 (Tabelle 2) und der Beispieltext von r12a schreiben ꪾ vor dem Auslaut; Brase 2008 Abschnitt 2.13.4 nicht gelesen | bestätigt (Nutzer) | 2026-12-05 |
 | V12 | ꪹ◌ꪱ: IPA /aːw/ | bestätigt (Nutzer) | 2026-12-04 |
 | V13 | ꪹ◌ꪷ: IPA /ə/, Fußnote /ɤ/ | bestätigt (Nutzer) | 2026-12-04 |
-| V14 | Tai Dón ꪹ◌ꪱ: im vietnamesischen Tai Dón nicht belegt; Jinping-Dai: /au/ belegt, aber uneinheitlich geschrieben (ꪹ◌ꪹ in L2/22-210, A.2; ꪹ◌ꪱ in L2/23-023, Tabelle 2; Issue #231) | Entwurf | 2026-12-05 |
+| V14 | Tai Dón ꪹ◌ꪱ: im vietnamesischen Tai Dón nicht belegt; Jinping-Dai: /au/ belegt, aber uneinheitlich geschrieben (ꪹ◌ꪹ in L2/22-210, A.2; ꪹ◌ꪱ in L2/23-023, Tabelle 2; Issue #231) | bestätigt (Nutzer) | 2026-12-05 |
 | V15 | ꪵ◌ꪫ: IPA "/Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen" (C = k, kʰ, x, ŋ) | bestätigt (Nutzer) | 2026-12-04 |
 | V16 | ꪵ◌ꪫꪥ: eindeutig /Cʷɛ/. Die Eingabe für labialisiertes /ɛ/ läuft über diese Form | bestätigt (Nutzer) | 2026-12-04 |
 | V17 | ꪵ◌ꪫ im Tai Dón: belegt, gleiche Schreibung wie im Tai Dam | bestätigt (Nutzer) | 2026-12-04 |
@@ -215,5 +215,5 @@ Tai Dón (twh, twhd):
 10. B3: kwaew (/kʷɛw/): Annahme, Ausgabe ꪵꪀꪫꪥꪫ, keine Quelle.
 11. Umsetzung von T5 bis T9: nicht gelesen sind src/37-notes-a.js, index.html (data-for) und tests/notes.test.js; ob der Vollständigkeitstest die Kindschemata ohne Eintrag in den Listen akzeptiert, ist offen.
 12. Jinping-Dai: eigenes Issue, Meilenstein 1.9.9.
-13. V9 und V14 neu gefasst (2026-12-05), warten auf Bestätigung. Brase 2008, Abbildung der Auslaute für Phong Thổ, Mộc Châu und Yên Châu ist ein Bild und im Text nicht lesbar. Chan 2022 (L2/22-272) und die SIL-Tabelle nach Lauten: nicht gelesen.
+13. V9 und V14: am 2026-12-05 bestätigt. Brase 2008, Abbildung der Auslaute für Phong Thổ, Mộc Châu und Yên Châu ist ein Bild und im Text nicht lesbar. Chan 2022 (L2/22-272) und die SIL-Tabelle nach Lauten: nicht gelesen.
 14. Schrifteinstellung vowp (Tai Heritage Pro) für ꪚꪾ im Browser testen; die Angaben von r12a und SIL weichen im Wortlaut ab.
