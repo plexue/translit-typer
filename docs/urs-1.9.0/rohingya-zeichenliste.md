@@ -31,9 +31,9 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 | 𐴔 | U+10D14 | MA | م | m | m | /m/ | |
 | 𐴕 | U+10D15 | NA | ن | n | n | /n/ | |
 | 𐴖 | U+10D16 | WA | و | v | w, v | /ʋ/, /v/ | R8 (bestätigt): `w` Hauptform |
-| 𐴗 | U+10D17 | KINNA WA | و | u | (Diphthong, V2) | /u̯/ (Cluster oder Diphthong) | |
+| 𐴗 | U+10D17 | KINNA WA | و | u | (nur in `ou`, siehe R9) | /u̯/ (Cluster oder Diphthong) | |
 | 𐴘 | U+10D18 | YA | ي | y | y | /j/ | |
-| 𐴙 | U+10D19 | KINNA YA | ي | i | (Diphthong, V2) | /i̯/ (Cluster oder Diphthong) | |
+| 𐴙 | U+10D19 | KINNA YA | ي | i | (nur in `oi`, siehe R9) | /i̯/ (Cluster oder Diphthong) | |
 | 𐴚 | U+10D1A | NGA (gan) | ڠ | ng | ng | /ŋ/ | F6 |
 | 𐴛 | U+10D1B | NYA (nayya) | ني | ny | ny | /ɲ/ | |
 | 𐴜 | U+10D1C | VA (U+10D1C) | — | — | offen (R3, F8) | — | Wikipedia führt VA nicht in der Tabelle; Aufnahme nach R3 |
@@ -42,20 +42,20 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 
 | Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
 |---|---|---|---|---|---|---|---|
-| 𐴝 | U+10D1D | aa-for | ◌َ | a | a | /a/ | |
-| 𐴞 | U+10D1E | i-for | ◌ِ | i | i | /i/ | |
-| 𐴟 | U+10D1F | u-for | ◌ُ | u | u | /u/ | |
-| 𐴠 | U+10D20 | e-for | ◌ࣦ | e | e | /e/ | |
-| 𐴡 | U+10D21 | o-for | ◌ࣤ, ◌ࣥ | o | o (V2: auch ou) | /o/ | R9 siehe V2 |
+| 𐴝 | U+10D1D | aa-for | ◌َ | a | a | /a/ | R13: `aa` ergibt ein Zeichen |
+| 𐴞 | U+10D1E | i-for | ◌ِ | i | i | /i/ | R13: `ii` ergibt ein Zeichen |
+| 𐴟 | U+10D1F | u-for | ◌ُ | u | u | /u/ | R13: `uu` ergibt ein Zeichen |
+| 𐴠 | U+10D20 | e-for | ◌ࣦ | e | e | /e/ | R13: `ee` ergibt ein Zeichen |
+| 𐴡 | U+10D21 | o-for | ◌ࣤ, ◌ࣥ | o | o | /o/ | R9 (bestätigt, Variante A): `ou` = O plus KINNA WA; V2 schlägt etwas anderes vor, offen. R13: `oo` ergibt ein Zeichen |
 
 ## C. Zeichen und Töne
 
 | Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
 |---|---|---|---|---|---|---|---|
-| 𐴢 | U+10D22 | Sakin | ◌ۡ | none | (keine) | keine | Vokalunterdrückung |
+| 𐴢 | U+10D22 | Sakin | ◌ۡ | none | `^` nach Konsonant | keine | Vokalunterdrückung. R11 (bestätigt): nie automatisch, beim Rückweg ignoriert |
 | 𐴣 | U+10D23 | Na Khonna | ں, ◌ً, ◌ࣧ, ◌ٍ, ◌ࣩ, ◌ٌ, ◌ࣨ | ñ (volle Letter) | ñ | /◌̃/ | Nasalierung; V3. Gegenüber dem Stand vom 05.12.2026 korrigiert: ◌ٌ statt ◌ࣱ (so in Wikipedia) |
-| 𐴤 | U+10D24 | Harbai | ◌࣪ / ◌࣭ | á (Akut) | á | /˥/ kurzer hoher Ton | R4 |
-| 𐴥 | U+10D25 | Tela (Unicode: Tahala, F3) | ◌࣫ / ◌࣮ | áa (Akut am ersten) | áa | /˥˩/ langer fallender Ton | R4; V6 |
+| 𐴤 | U+10D24 | Harbai | ◌࣪ / ◌࣭ | á (Akut) | á | /˥/ kurzer hoher Ton | R4; R14 (bestätigt): auch für ein einzelnes `á` |
+| 𐴥 | U+10D25 | Tela (Unicode: Tahala, F3) | ◌࣫ / ◌࣮ | áa (Akut am ersten) | áa | /˥˩/ langer fallender Ton | R4; R14; V6 |
 | 𐴦 | U+10D26 | Tana | ◌࣬ / ◌࣯ | aá (Akut am zweiten) | aá | /˨˦/ langer steigender Ton | R4; V6 |
 | 𐴧 | U+10D27 | Tassi | (nicht in der Tabelle; im Beispieltext Schadda ◌ّ) | (nicht in der Tabelle) | Doppelbuchstabe (V4) | Gemination | F9 |
 

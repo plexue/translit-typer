@@ -22,6 +22,7 @@ Stand: 05.12.2026. Zu `rohingya.md` und `rohingya-zeichenliste.md`. Antworten ko
 - F11: Schriftart für die arabischen Zusatzzeichen (ࢪ, ࢫ, ࢬ und die Vokal- und Tonzeichen) im Browser prüfen. Noto Sans Arabic deckt sie möglicherweise nicht ab (TODO.md, Punkt zur Zeichenabdeckung). Hanifi: Noto Sans Hanifi Rohingya; r12a nennt auch Rohingya Noories One und rechnet damit, dass die Tonzeichen nach dem Konsonanten einzutippen sind, damit sie richtig stehen.
 - F12: Wie wird die Zeichenfolge Konsonant plus Vokalträger A dargestellt, und wann steht der Träger? Befund Hanifi (r12a): Ein Vokal am Wortanfang steht immer nach dem Träger A; ebenso folgen in einer Vokalfolge im Wort die nicht-ersten Vokale auf den Träger. Offen: Regel für die Eingabe (z. B. `a` am Wortanfang) und für Arabisch.
 - F13: Das offene ɔ: r12a schreibt es mit einem alleinstehenden A ohne folgenden Vokalbuchstaben. Polytranslator ordnet ɔ dem Vokalzeichen A zu. In den Beispieltexten (Wikipedia, r12a) steht Rohingyalish `o` in `hók` für O. Welche Zuordnung gilt für Latein `o` in einem Wort mit offenem ɔ?
+- F14 (erledigt am 05.12.2026, Variante A, siehe R14): Tonzeichen für ein einzelnes `á`. Wikipedia-Tabelle: Harbai (U+10D24); r12a und IOM-Wörterbuch schreiben oft Tela (U+10D25). Entscheidung: Harbai.
 
 ## Noch zu lesen
 
