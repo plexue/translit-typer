@@ -37,6 +37,7 @@ Zeichentabellen: `rohingya-zeichenliste.md`. Fragen und Widersprüche: `rohingya
 | R5 | Beide Schriften kommen in vorhandene Gruppen. | bestätigt | 05.12.2026 |
 | R6 | Hanifi: Schriftgruppe „Weitere Schriften“. Arabisch: Schriftgruppe „Arabische Schrift“. Beide: Region „Südasien“. | bestätigt (Vorschlag freigegeben) | 05.12.2026 |
 | R7 | Die Zeichentabelle zeigt Hanifi und Arabisch parallel, mit IPA. | bestätigt | 05.12.2026 |
+| R8 | F4: Die Eingaben `w` und `v` ergeben beide WA (U+10D16) und im Arabischen و. `w` gilt als Hauptform, `v` als zugelassene Eingabe (Lehnwörter). IPA /ʋ/ und /v/. | bestätigt (Variante A) | 05.12.2026 |
 
 ## Offene Punkte
 

@@ -28,7 +28,7 @@ Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepo
 | 𐴓 | U+10D13 | LETTER LA | ل | l | l | Entwurf |
 | 𐴔 | U+10D14 | LETTER MA | م | m | m | Entwurf |
 | 𐴕 | U+10D15 | LETTER NA | ن | n | n | Entwurf |
-| 𐴖 | U+10D16 | LETTER WA | و | v (siehe F4) | ʋ, v | Entwurf |
+| 𐴖 | U+10D16 | LETTER WA | و | w, v (R8) | ʋ, v | bestätigt (R8) |
 | 𐴗 | U+10D17 | LETTER KINNA WA | و | u (Cluster, Diphthong) | u̯ | Entwurf |
 | 𐴘 | U+10D18 | LETTER YA | ي | y | j | Entwurf |
 | 𐴙 | U+10D19 | LETTER KINNA YA | ي | i (Cluster, Diphthong) | i̯ | Entwurf |
