@@ -21,10 +21,11 @@ Arabi Malayalam (auch Ponnani-Schrift) schreibt Malayalam in arabischer Schrift,
 | M1 | Name der Schrift | Arabi Malayalam | bestätigt (Nutzer) | 2026-12-05 |
 | M2 | Ablage | docs/urs-1.8.6/ | bestätigt (Nutzer) | 2026-12-05 |
 | M3 | Meilenstein | 1.8.6 | bestätigt (Nutzer) | 2026-12-05 |
-| M4 | Zuordnung der Buchstaben | siehe arabi-malayalam-zeichenliste.md | Entwurf | 2026-12-05 |
+| M4 | Zuordnung der Buchstaben | siehe arabi-malayalam-zeichenliste.md (Konsonanten Zeilen 1 bis 50, Vokale Zeilen 1 bis 19) | bestätigt (Nutzer), Annahmen in der Zeichenliste markiert | 2026-12-05 |
 
 ## Offene Punkte
 
-- Fragen F1 bis F5 in arabi-malayalam-fragen.md beantworten.
+- Fragen F1 bis F9 in arabi-malayalam-fragen.md beantworten.
 - Zeichenliste gegen die Unicode-Code-Charts prüfen.
 - Omniglot-Excel-Tabelle lesen.
+- Layout der Tabelle im Browser testen (nach Abschluss der Tabelle).

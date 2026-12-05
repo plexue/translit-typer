@@ -9,3 +9,7 @@ Stand: 2026-12-05. Status: Entwurf.
 | F3 | Vokalzeichen für e: ◌٘ oder ◌ࣣ? | ◌٘ | offen |
 | F4 | Eingabekürzel für Zusatzbuchstaben und aspirierte Digraphe | offen | offen |
 | F5 | Sanskrit-Halbvokale ഋ, ൠ, ഌ, ൡ: aufnehmen oder weglassen? | offen | offen |
+| F6 | Vokalzeichen für ō: Die Tabelle der Quelle schreibt ◌ٝو, der Beispieltext ◌ٗو. Welches gilt? | Tabelle der Quelle | offen |
+| F7 | Buchstabe für y: Tabelle ی (U+06CC), Beispieltext mischt ی und ي (U+064A). Welcher gilt? | ی | offen |
+| F8 | Eingabe von r̥ und ṟ (beide ر): Wie unterscheidet die Eingabe? | offen | offen |
+| F9 | aṁ und aḥ stehen in der Vokal- und in der Konsonantentabelle (Zeilen 17 und 18 gegen 45 und 49). Einmal oder doppelt führen? Die Kopfzeile der Quelle vertauscht ഒ, ഓ, ഐ. | einmal führen | offen |
