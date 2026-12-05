@@ -5,7 +5,9 @@
     "build": "node tools/build-engine.js",
     "check": "node tools/build-engine.js --check",
     "test": "node --test tests/",
-    "golden": "node tools/make-golden.js"
+    "golden": "node tools/make-golden.js",
+    "help": "node tools/build-help.js",
+    "help:check": "node tools/build-help.js --check"
   },
   "version": "1.8.3",
   "license": "MIT",

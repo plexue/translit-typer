@@ -1,11 +1,13 @@
 "use strict";
-// Erzeugt die Hilfeseiten unter docs/help/<sprache>/<region>/<schrift>.md aus engine.js.
+// Erzeugt die Hilfeseiten aus engine.js:
+//   docs/help/<sprache>/<region>/<schrift>.md  (Quelle, #136)
+//   help/<sprache>/<region>/<schrift>.html     (HTML aus der Markdown-Datei, #235) und help/help.css
 // Aufruf: node tools/build-help.js [--check] [--engine=Pfad]
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const engineArg = process.argv.find((a) => a.startsWith("--engine="));
 const engineFile = engineArg ? path.resolve(engineArg.slice(9)) : path.join(root, "engine.js");
-const { SCHEMES, NOTES } = require(engineFile);
+const { SCHEMES, NOTES, REGIONS } = require(engineFile);
 const CHECK = process.argv.includes("--check");
 
 // Pilot (#136): Schema-ID -> Dateiname
@@ -49,6 +51,13 @@ const OUT = { hau: (k, sc) => (/^[aeiou]$/.test(k) ? sc.convert(k) : sc.map[k]) 
 const esc = (s) => String(s).replace(/\|/g, "\\|");
 const isDigitRow = (ins) => ins.every((k) => /^[0-9]+$/.test(k));
 
+// H15: Region aus sc.group, sonst aus REGIONS (nachtraeglich angehaengte IDs)
+function regionOf(id, sc) {
+  if (sc.group) return sc.group;
+  const r = (REGIONS || []).find((x) => x.ids.includes(id));
+  return r ? r.name : "";
+}
+
 function rows(id, sc) {
   const byOut = new Map();
   for (const k of Object.keys(sc.map || {})) {
@@ -73,31 +82,125 @@ function page(id, lang) {
   const digits = all.filter(([, ins]) => isDigitRow(ins));
   const out = ["# " + sc.label, ""];
   if (L.banner) out.push("> " + L.banner, "");
-  out.push("- " + L.region + ": " + sc.group, "- " + L.dir + ": " + (sc.rtl ? L.rtl : L.ltr), "");
+  out.push("- " + L.region + ": " + regionOf(id, sc), "- " + L.dir + ": " + (sc.rtl ? L.rtl : L.ltr), "");
   out.push("## " + L.table, "", ...table(L, letters), "");
   if (digits.length) out.push("## " + L.digits, "", ...table(L, digits), "");
   out.push("## " + L.notes, "", NOTES[id] || L.none, "", "<!-- " + L.gen + " -->", "");
   return out.join("\n");
 }
 
+// H2, H5: HTML aus der Markdown-Datei. Unterstuetzt nur, was page() schreibt:
+// Ueberschriften 1 bis 3, Listen, Tabellen, Zitat, Absaetze, `code`, Links, Kommentar.
+const hesc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const entities = (s) => s.replace(/[^\x00-\x7f]/gu, (c) => "&#x" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") + ";");
+
+function inline(s) {
+  return s.split(/(`[^`]+`)/).map((p) => (/^`[^`]+`$/.test(p)
+    ? "<code>" + hesc(p.slice(1, -1)) + "</code>"
+    : hesc(p).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>'))).join("");
+}
+
+const cells = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+const isTableSep = (l) => /^\|[\s|:-]+\|$/.test((l || "").trim());
+const isBlockStart = (l, next) => /^#{1,3} /.test(l) || /^- /.test(l) || /^> ?/.test(l) || /^<!--/.test(l) || (/^\|/.test(l) && isTableSep(next));
+
+function mdToHtml(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n"), out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = /^(#{1,3}) (.*)$/.exec(l))) { out.push("<h" + m[1].length + ">" + inline(m[2]) + "</h" + m[1].length + ">"); i++; continue; }
+    if (/^<!--.*-->\s*$/.test(l)) { out.push(l.trim()); i++; continue; }
+    if (/^> ?/.test(l)) {
+      const q = [];
+      while (i < lines.length && /^> ?/.test(lines[i])) q.push(lines[i++].replace(/^> ?/, ""));
+      out.push("<blockquote><p>" + inline(q.join(" ")) + "</p></blockquote>");
+      continue;
+    }
+    if (/^- /.test(l)) {
+      const items = [];
+      while (i < lines.length && /^- /.test(lines[i])) items.push("<li>" + inline(lines[i++].slice(2)) + "</li>");
+      out.push("<ul>", ...items, "</ul>");
+      continue;
+    }
+    if (/^\|/.test(l) && isTableSep(lines[i + 1])) {
+      const head = cells(l);
+      i += 2;
+      const body = [];
+      while (i < lines.length && /^\|/.test(lines[i])) body.push(cells(lines[i++]));
+      out.push("<table>", "<thead><tr>" + head.map((c) => "<th>" + inline(c) + "</th>").join("") + "</tr></thead>", "<tbody>");
+      for (const r of body) out.push("<tr>" + r.map((c) => "<td>" + inline(c) + "</td>").join("") + "</tr>");
+      out.push("</tbody>", "</table>");
+      continue;
+    }
+    const par = [];
+    while (i < lines.length && lines[i].trim() && !(par.length && isBlockStart(lines[i], lines[i + 1]))) par.push(lines[i++]);
+    out.push("<p>" + inline(par.join(" ")) + "</p>");
+  }
+  return out.join("\n");
+}
+
+function htmlPage(lang, md) {
+  const title = (/^# (.*)$/m.exec(md) || [, ""])[1];
+  const html = [
+    "<!DOCTYPE html>",
+    '<html lang="' + lang + '">',
+    "<head>",
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    "<title>" + hesc(title) + "</title>",
+    '<link rel="stylesheet" href="../../help.css">',
+    "</head>",
+    "<body>",
+    "<main>",
+    mdToHtml(md),
+    "</main>",
+    "</body>",
+    "</html>",
+    ""
+  ].join("\n");
+  return entities(html);
+}
+
+// H9: ein gemeinsames CSS, nur ASCII (Zeichen im CSS waeren als \XXXX zu schreiben)
+const CSS = [
+  "body{margin:0;font:16px/1.5 system-ui,\"Noto Sans\",sans-serif;color:#222;background:#fff}",
+  "main{max-width:46rem;margin:0 auto;padding:1rem}",
+  "table{border-collapse:collapse;width:100%}",
+  "th,td{border:1px solid #bbb;padding:.25rem .5rem;text-align:left;vertical-align:top}",
+  "th{background:#f0f0f0}",
+  "blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:4px solid #bbb;background:#f7f7f7}",
+  "blockquote p{margin:.25rem 0}",
+  "code{font-family:ui-monospace,Consolas,monospace}",
+  "@media print{main{max-width:none;padding:0}a{color:inherit}tr{break-inside:avoid}thead{display:table-header-group}}",
+  ""
+].join("\n");
+
 let diff = 0, count = 0;
+function sync(file, text) {
+  const cur = fs.existsSync(file) ? fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") : null;
+  count++;
+  if (cur === text) return;
+  diff++;
+  if (CHECK) { console.log("ABWEICHUNG: " + path.relative(root, file)); return; }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text, "utf8");
+  console.log("geschrieben: " + path.relative(root, file));
+}
+
 for (const id of Object.keys(PILOT)) {
   const sc = SCHEMES[id];
   if (!sc) { console.error("Schema fehlt: " + id); process.exit(2); }
-  const rd = REGION_DIR[sc.group];
-  if (!rd) { console.error("Region ohne Ordnername: " + sc.group + " (" + id + ")"); process.exit(2); }
+  const region = regionOf(id, sc), rd = REGION_DIR[region];
+  if (!rd) { console.error("Region ohne Ordnername: " + region + " (" + id + ")"); process.exit(2); }
   for (const lang of Object.keys(LANGS)) {
-    const file = path.join(root, "docs", "help", lang, rd, PILOT[id] + ".md");
-    const text = page(id, lang);
-    const cur = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-    count++;
-    if (cur === text) continue;
-    diff++;
-    if (CHECK) { console.log("ABWEICHUNG: " + path.relative(root, file)); continue; }
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, text, "utf8");
-    console.log("geschrieben: " + path.relative(root, file));
+    const md = page(id, lang);
+    sync(path.join(root, "docs", "help", lang, rd, PILOT[id] + ".md"), md);
+    sync(path.join(root, "help", lang, rd, PILOT[id] + ".html"), htmlPage(lang, md));
   }
 }
-if (CHECK) { console.log(diff ? diff + " von " + count + " Seiten weichen ab." : "OK: " + count + " Seiten entsprechen dem Quellcode."); process.exit(diff ? 1 : 0); }
-console.log(count + " Seiten geprueft, " + diff + " geschrieben.");
+sync(path.join(root, "help", "help.css"), CSS);
+if (CHECK) { console.log(diff ? diff + " von " + count + " Dateien weichen ab." : "OK: " + count + " Dateien entsprechen dem Quellcode."); process.exit(diff ? 1 : 0); }
+console.log(count + " Dateien geprueft, " + diff + " geschrieben.");
