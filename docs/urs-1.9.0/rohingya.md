@@ -1,0 +1,46 @@
+# Rohingya: Hanifi und arabische Schrift (Entwurf)
+
+Stand: 05.12.2026. Issues #253 (Hanifi) und #254 (Arabisch), Meilenstein 1.9.0. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
+
+Zeichentabellen: `rohingya-zeichenliste.md`. Fragen und Widersprüche: `rohingya-fragen.md`.
+
+## Quellen und Lesestand
+
+| Quelle | Lesestand |
+|---|---|
+| [Unicode-Tafel Hanifi Rohingya (Version 18.0)](https://www.unicode.org/charts/PDF/U10D00.pdf) | vollständig |
+| [Wikipedia en: Hanifi Rohingya script](https://en.wikipedia.org/wiki/Hanifi_Rohingya_script) | vollständig |
+| [Wikipedia en: Rohingya language](https://en.wikipedia.org/wiki/Rohingya_language) | vollständig |
+| [Omniglot: Hanifi Rohingya](https://www.omniglot.com/writing/hanifi.htm) | Ausschnitt (Text gelesen; Zeichentabelle als Excel und PDF nicht gelesen) |
+| [Omniglot: Rohingya](https://www.omniglot.com/writing/rohingya.htm) | Ausschnitt (Tabellen für Arabisch und Latein nicht im Text; nur die Hinweise gelesen) |
+| [Endangered Alphabets: Hanifi Rohingya](https://www.endangeredalphabets.net/alphabets/hanifi-rohingya/) | vollständig |
+| Wikipedia de: Rohingya | nicht gelesen (nur Suchausschnitt) |
+| languages.fandom.com | nicht gelesen (kein Treffer auf dieser Domain) |
+| eurphon.info | nicht gelesen (kein Treffer) |
+| r12a (Hanifi) und writingsystems.info (Arabisch-Anforderungen) | nicht gelesen (Abruf fehlgeschlagen) |
+| find.bible, rohingya.co | nur Suchausschnitt, nicht gelesen |
+
+## Ist-Stand
+
+- Eine Rohingya-Id wurde in `src/34-regions.js` (Grundliste) und `src/35-scriptgroups.js` nicht gefunden (beide Dateien gelesen). Die übrigen Dateien in `src/` sind nicht auf Inhalte durchsucht.
+- `docs/urs-1.8.5/arabisch-schema.md` (Stand 03.12.2026) ist gelesen und wird für Rohingya nicht als Grundlage verwendet (R2).
+- Schriftart Hanifi: Noto Sans Hanifi Rohingya (laut Omniglot und Wikipedia). Schriftart für die arabischen Zusatzzeichen: offen.
+
+## Entscheidungen
+
+| Nr. | Entscheidung | Status | Datum |
+|---|---|---|---|
+| R1 | Rohingyalish (Latein mit á, ç, ñ) ist die Grundlage der Eingabe für Hanifi. Einzelheiten klären wir beim Durchgehen der Tabelle. | bestätigt | 05.12.2026 |
+| R2 | Rohingya-Arabisch hat dieselbe Grundlage (Rohingyalish), nicht das Arabisch-Schema aus #205, weil die Sprache grundverschieden von Arabisch ist. | bestätigt | 05.12.2026 |
+| R3 | Der Buchstabe VA (U+10D1C, laut Unicode nicht mehr in Gebrauch) wird aufgenommen. Ob als Variante, klären wir bei der Tabelle. | bestätigt (Aufnahme), Variante offen | 05.12.2026 |
+| R4 | Tonzeichen wie bei Wikipedia: á, áa, aá. | bestätigt | 05.12.2026 |
+| R5 | Beide Schriften kommen in vorhandene Gruppen. | bestätigt | 05.12.2026 |
+| R6 | Hanifi: Schriftgruppe „Weitere Schriften“. Arabisch: Schriftgruppe „Arabische Schrift“. Beide: Region „Südasien“. | bestätigt (Vorschlag freigegeben) | 05.12.2026 |
+| R7 | Die Zeichentabelle zeigt Hanifi und Arabisch parallel, mit IPA. | bestätigt | 05.12.2026 |
+
+## Offene Punkte
+
+- Zeichentabelle durchgehen (Hanifi und Arabisch), danach Link zum Bearbeiten auf GitHub.
+- Widersprüche und Fragen: `rohingya-fragen.md`.
+- Ids, Schemadateien in `src/`, Beispiele (genau drei), Hinweise, Tests: erst nach bestätigter Tabelle. Code und Tests brauchen eine eigene Bestätigung.
+- Links (de/en, Omniglot) zu languages.fandom.com und eurphon.info: einfügen, wenn vorhanden.
