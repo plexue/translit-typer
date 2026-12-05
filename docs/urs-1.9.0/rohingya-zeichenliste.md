@@ -24,19 +24,19 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 | 𐴍 | U+10D0D | RRA | ڑ | ç | ç | /ɽ/ | |
 | 𐴎 | U+10D0E | ZA | ز, ذ, ظ | z | z | /z/ | V3 |
 | 𐴏 | U+10D0F | SA | س, ث, ص | s | s | /s/ | V3 |
-| 𐴐 | U+10D10 | SHA | ش | c | c | /ʃ/ | |
+| 𐴐 | U+10D10 | SHA | ش | c | c, sh | /ʃ/ | R26 (bestätigt): `sh` ist Alias, Hauptform `c`; Rückweg `c` |
 | 𐴑 | U+10D11 | KA | ک, ق | k | k | /k/ | V3 |
 | 𐴒 | U+10D12 | GA | گ | g | g | /ɡ/ | |
 | 𐴓 | U+10D13 | LA | ل | l | l | /l/ | |
 | 𐴔 | U+10D14 | MA | م | m | m | /m/ | |
 | 𐴕 | U+10D15 | NA | ن | n | n | /n/ | |
 | 𐴖 | U+10D16 | WA | و | v | w, v | /ʋ/, /v/ | R8 (bestätigt): `w` Hauptform |
-| 𐴗 | U+10D17 | KINNA WA | و | u | `au`, `eu`, `iu` (R16) | /u̯/ (Cluster oder Diphthong) | |
+| 𐴗 | U+10D17 | KINNA WA | و | u | `au`, `eu`, `iu` (R16) | /u̯/ (Cluster oder Diphthong) | R28: am Wortende WA (U+10D16) statt KINNA WA (Annahme) |
 | 𐴘 | U+10D18 | YA | ي | y | y | /j/ | |
-| 𐴙 | U+10D19 | KINNA YA | ي | i | `ai`, `ei`, `oi`, `ui` (R16) | /i̯/ (Cluster oder Diphthong) | |
+| 𐴙 | U+10D19 | KINNA YA | ي | i | `ai`, `ei`, `oi`, `ui` (R16) | /i̯/ (Cluster oder Diphthong) | R28 (bestätigt): am Wortende YA (U+10D18) statt KINNA YA; Rückweg YA ergibt `y` |
 | 𐴚 | U+10D1A | NGA (gan) | ڠ | ng | ng | /ŋ/ | F6 |
 | 𐴛 | U+10D1B | NYA (nayya) | ني | ny | ny | /ɲ/ | |
-| 𐴜 | U+10D1C | VA (U+10D1C) | — | — | offen (R3, F8) | — | Wikipedia führt VA nicht in der Tabelle; Aufnahme nach R3 |
+| 𐴜 | U+10D1C | VA (U+10D1C) | — | — | `v'` (R19) | — | R19 (bestätigt, Variante B): Variante von WA; Rückweg VA ergibt `v'`. Wikipedia führt VA nicht in der Tabelle; Aufnahme nach R3 |
 
 ## B. Vokale
 
@@ -53,10 +53,10 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 | Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
 |---|---|---|---|---|---|---|---|
 | 𐴢 | U+10D22 | Sakin | ◌ۡ | none | `^` nach Konsonant | keine | Vokalunterdrückung. R11 (bestätigt): nie automatisch, beim Rückweg ignoriert |
-| 𐴣 | U+10D23 | Na Khonna | ں, ◌ً, ◌ࣧ, ◌ٍ, ◌ࣩ, ◌ٌ, ◌ࣨ | ñ (volle Letter) | ñ | /◌̃/ | Nasalierung; V3. Gegenüber dem Stand vom 05.12.2026 korrigiert: ◌ٌ statt ◌ࣱ (so in Wikipedia) |
-| 𐴤 | U+10D24 | Harbai | ◌࣪ / ◌࣭ | á (Akut) | á | /˥/ kurzer hoher Ton | R4; R14 (bestätigt): auch für ein einzelnes `á` |
-| 𐴥 | U+10D25 | Tela (Unicode: Tahala, F3) | ◌࣫ / ◌࣮ | áa (Akut am ersten) | áa | /˥˩/ langer fallender Ton | R4; R14; V6 |
-| 𐴦 | U+10D26 | Tana | ◌࣬ / ◌࣯ | aá (Akut am zweiten) | aá | /˨˦/ langer steigender Ton | R4; V6 |
+| 𐴣 | U+10D23 | Na Khonna | ں, ◌ً, ◌ࣧ, ◌ٍ, ◌ࣩ, ◌ٌ, ◌ࣨ | ñ (volle Letter) | ñ, ~ | /◌̃/ | R23 (bestätigt, Variante B): nur nach Vokalzeichen, Rückweg `ñ`. Nasalierung; V3. Gegenüber dem Stand vom 05.12.2026 korrigiert: ◌ٌ statt ◌ࣱ (so in Wikipedia) |
+| 𐴤 | U+10D24 | HARBAHAY (Harbai) | ◌࣪ / ◌࣭ | á (Akut) | á | /˥/ kurzer hoher Ton | R4; R14 (bestätigt): auch für ein einzelnes `á`; R22 |
+| 𐴥 | U+10D25 | TAHALA (Tela) | ◌࣫ / ◌࣮ | áa (Akut am ersten) | áa | /˥˩/ langer fallender Ton | R4; R14; R22; V6 (bestätigt) |
+| 𐴦 | U+10D26 | TANA | ◌࣬ / ◌࣯ | aá (Akut am zweiten) | aá | /˨˦/ langer steigender Ton | R4; R22; V6 (bestätigt) |
 | 𐴧 | U+10D27 | Tassi | (nicht in der Tabelle; im Beispieltext Schadda ◌ّ) | (nicht in der Tabelle) | Doppelbuchstabe (V4) | Gemination | R18 (bestätigt, Variante A): Konsonant plus Tassi, Rückweg verdoppelter Buchstabe; Arabisch Schadda Annahme |
 
 ## D. Ziffern
@@ -74,20 +74,34 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 | 𐴸 (8) | U+10D38 | añctho | 𐴀𐴝𐴣𐴐𐴄𐴡 | اَنشۡٹࣤ |
 | 𐴹 (9) | U+10D39 | no | 𐴕𐴡 | نࣤ |
 
-Ziffern im Arabischen: Wikipedia nennt nur die Zahlnamen, keine arabischen Ziffernzeichen; offen (F10). Hanifi-Ziffern laufen von links nach rechts (Annahme nach r12a).
+Ziffern im Arabischen: Wikipedia nennt nur die Zahlnamen, keine arabischen Ziffernzeichen; offen (F10). Hanifi (R20, bestätigt, Variante A): ASCII `0` bis `9` ergeben 𐴰 bis 𐴹, Rückweg umgekehrt; die Hanifi-Ziffern laufen von links nach rechts (r12a). Browserdarstellung ungeprüft.
 
 ## E. Zusätzliche arabische Zeichen
 
 In der Wikipedia-Tabelle fehlen die Zeichen ڤ, غ, ࢪ, ࢫ, ࢬ. Das Zeichen ࢬ steht im Titelwort „Ruaingga“ (رُحَ࣪ڠۡگَ࣪ࢬ) der Wikipedia-Seite. Die Zuordnung ist offen (F7).
 
+## F. Satzzeichen
+
+Nach R25 (bestätigt, Variante A). Quelle: r12a. Browserdarstellung im rechtsläufigen Text ungeprüft.
+
+| Eingabe | Ausgabe | Hinweis |
+|---|---|---|
+| `,` | ، | Rückweg `,` |
+| `;` | ؛ | Rückweg `;` |
+| `?` | ؟ | Rückweg `?` |
+| `.` `!` `:` `(` `)` | unverändert (ASCII) | |
+| Anführungszeichen | unverändert | werden nicht gespiegelt (r12a) |
+| (keine) | ۔ | wird nie erzeugt; Rückweg `.` |
+| (keine) | ـ (Tatweel) | wird nie erzeugt; Rückweg ignoriert |
+
 ## Variantenvorschläge (Vorschlag, nicht beschlossen)
 
 | Nr. | Vorschlag | Begründung | Status |
 |---|---|---|---|
-| V1 | Eingabe `h` ergibt HA (𐴇), `kh` ergibt KHA (𐴈). Wikipedia nennt `h` für beide. | Eindeutige Eingabe; `h'` bleibt HA. | Vorschlag |
+| V1 | Eingabe `h` ergibt HA (𐴇), `kh` ergibt KHA (𐴈). Wikipedia nennt `h` für beide. | Eindeutige Eingabe; `h'` bleibt HA. | bestätigt, siehe R24 |
 | V2 | `ou` ergibt O (𐴡), im Arabischen ◌ࣥ; `o` ergibt O, im Arabischen ◌ࣤ; `oi` ergibt O plus KINNA YA (𐴡𐴙). Wikipedia nennt für O beide arabischen Zeichen und kein `ou`. | Folgt der Wikipedia-Tabelle und dem IOM-Wörterbuch; `ou` ist in Rohingyalish ein Vokal, kein Diphthong. Ändert R9 (Variante A, O plus KINNA WA). | bestätigt, siehe R16 |
 | V3 | Wo Wikipedia mehrere arabische Zeichen nennt (zum Beispiel ت, ط), gilt das erste als Standard bei der Ausgabe; die übrigen sind Zusatzzeichen. | Ohne Regel ist die Ausgabe nicht eindeutig. | Vorschlag |
 | V4 | Tassi: Doppelbuchstabe in der Eingabe (kk, tt, gg) ergibt Konsonant plus Tassi; im Arabischen die Schadda. | Beispieltext Wikipedia (beggun, Schadda im arabischen Text). | bestätigt (Variante A), siehe R18; Arabisch Annahme |
 | V5 | Zahlnamen als Beispielwörter für die Beispiele (genau drei) nutzen. | Wikipedia liefert die Zahlnamen in drei Schriften. | Vorschlag |
-| V6 | Die Tonzeichen folgen Wikipedia (Tela: lang fallend, Tana: lang steigend). Der Unicode-Antrag (Pandey) nennt Tela steigend und Tana fallend. | R4 sagt „nach Wikipedia“. Widerspruch bleibt in F3 und wird dort notiert. | Vorschlag |
+| V6 | Die Tonzeichen folgen Wikipedia (Tela: lang fallend, Tana: lang steigend). Der Unicode-Antrag (Pandey) nennt Tela steigend und Tana fallend. | R4 sagt „nach Wikipedia“. Widerspruch bleibt in F3 und wird dort notiert. | bestätigt (Unicode-Tafel 18.0 und r12a: TAHALA lang fallend, TANA lang steigend; der Antrag ist nicht neu gelesen) |
 | V7 | Das alleinstehende A (𐴀) steht nur als Träger (F12), nicht als Wert ɔ aus der Eingabe. | Der Unicode-Antrag sagt: A ist nur Träger. | bestätigt, siehe R17 |
