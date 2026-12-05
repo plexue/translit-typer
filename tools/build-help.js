@@ -258,6 +258,10 @@ function mdToHtml(md) {
   return out.join("\n");
 }
 
+// H20: Die Seiten liegen in help/<sprache>/<region>/, die App in der Wurzel; der relative Link ist eine Annahme
+// (Auslieferungsweg offen).
+const APP_LINK = "../../../index.html";
+
 function htmlPage(lang, md) {
   const title = (/^# (.*)$/m.exec(md) || [, ""])[1];
   const html = [
@@ -270,6 +274,7 @@ function htmlPage(lang, md) {
     '<link rel="stylesheet" href="../../help.css">',
     "</head>",
     "<body>",
+    '<header class="top"><a href="' + APP_LINK + '">Transliteration Converter</a></header>',
     "<main>",
     mdToHtml(md),
     "</main>",
@@ -280,37 +285,43 @@ function htmlPage(lang, md) {
   return entities(html);
 }
 
-// H9, H19: ein gemeinsames CSS mit Theme (hell und dunkel, gruene Basis), nur ASCII (Zeichen im CSS waeren als \XXXX zu schreiben).
-// Alle Tabellen werden als Raster aus Karten gesetzt, zeilenweise geordnet (Eingabe, Zeichen, IPA, Hinweis).
+// H9, H19, H20: ein gemeinsames CSS, kompakt, Palette und Schriften aus style.css (hell und dunkel).
+// Nur ASCII (Zeichen im CSS waeren als \XXXX zu schreiben). Tabellen ohne IPA laufen als dichtes Raster.
 const MONO = "ui-monospace,Consolas,monospace";
+const TW = "table.g:not(:has(th:nth-child(3)))";
 const CSS = [
-  ":root{--bg:#fff;--tint:#edf6ef;--fg:#1f2328;--muted:#5d6670;--line:#d3e0d6;--card:#fff;--tile:#e1f0e5;--accent:#2f7d4f;--warm:#c07a1a;--shadow:0 1px 2px rgba(20,60,35,.08)}",
-  "@media (prefers-color-scheme:dark){:root{--bg:#121714;--tint:#17261c;--fg:#d9e2dc;--muted:#9db0a3;--line:#2a3a2f;--card:#19201b;--tile:#233a2b;--accent:#6fbf8a;--warm:#e0a550;--shadow:none}}",
-  "body{margin:0;font:16px/1.55 system-ui,\"Noto Sans\",sans-serif;color:var(--fg);background:var(--bg) linear-gradient(var(--tint),var(--bg) 16rem) no-repeat}",
-  "main{max-width:60rem;margin:0 auto;padding:1rem 1rem 3rem}",
-  "h1{font-size:1.9rem;line-height:1.2;margin:1.2rem 0 .6rem}",
-  "h1+ul,blockquote+ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.5rem 0 1rem}",
-  "h1+ul li,blockquote+ul li{background:var(--tile);border-radius:999px;padding:.1rem .8rem;font-size:.9rem}",
-  "h2{display:flex;align-items:center;gap:.5rem;font-size:1.15rem;line-height:1.3;margin:2rem 0 .75rem}",
-  "h2:before{content:\"\";flex:none;width:.35rem;height:1.1em;border-radius:.2rem;background:var(--accent)}",
-  "h3{font-size:1.05rem;color:var(--accent)}",
-  "a{color:var(--accent)}",
-  "blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:4px solid var(--accent);background:var(--tile);border-radius:0 .4rem .4rem 0}",
-  "blockquote p{margin:.25rem 0}",
-  "code{font-family:" + MONO + "}",
-  "table.g{display:block;width:100%}",
-  "table.g thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
-  "table.g tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}",
-  "table.g tr{display:grid;grid-template-columns:3.4rem 1fr;align-items:center;gap:.1rem .7rem;padding:.55rem .7rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.6rem;box-shadow:var(--shadow)}",
-  "table.g tr:hover{outline:1px solid var(--accent)}",
-  "table.g tr:has(td:nth-child(4):not(:empty)){border-left-color:var(--warm)}",
-  "table.g td{border:0;padding:0}",
-  "table.g td:nth-child(1){grid-area:1/2;font-family:" + MONO + ";font-size:.85rem;color:var(--muted)}",
-  "table.g td:nth-child(2){grid-area:1/1/3/2;display:flex;align-items:center;justify-content:center;height:3.2rem;background:var(--tile);border-radius:.5rem;font-size:1.7rem;line-height:1;unicode-bidi:isolate}",
-  "table.g td:nth-child(3){grid-area:2/2;font-family:\"Charis SIL\",\"Gentium Plus\",\"Doulos SIL\",system-ui,serif;font-size:1.05rem}",
-  "table.g td:nth-child(4){grid-area:3/1/4/3;margin-top:.35rem;padding-top:.3rem;border-top:1px dashed var(--line);font-size:.85rem;color:var(--muted)}",
-  "table.g td:nth-child(3):empty,table.g td:nth-child(4):empty{display:none}",
-  "@media print{main{max-width:none;padding:0}a{color:inherit}table.g tr{break-inside:avoid;box-shadow:none}table.g tbody{grid-template-columns:repeat(3,1fr)}}",
+  ":root{--bg:#faf7f2;--panel:#fffdf9;--panel2:#f6efe6;--line:#e6ded0;--text:#231f1a;--muted:#6e675d;--green:#14432a;--amber:#c8841a;--ring:rgba(20,67,42,.22);--serif:\"Noto Serif\",Georgia,\"Times New Roman\",serif;--sans:\"Noto Sans\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}",
+  "@media (prefers-color-scheme:dark){:root{--bg:#15120e;--panel:#1c1914;--panel2:#241f18;--line:#3a3328;--text:#ece6db;--muted:#a69d8d;--green:#6fcf9b;--ring:rgba(111,207,155,.28)}}",
+  "body{margin:0;color:var(--text);font:15px/1.5 var(--serif);background:var(--bg)}",
+  ".top{max-width:1240px;margin:0 auto;padding:.9rem 1.25rem 0;font:700 1.05rem/1.2 var(--sans)}",
+  ".top a{color:var(--text);text-decoration:none}",
+  ".top a:hover{color:var(--green)}",
+  "main{max-width:1240px;margin:0 auto;padding:.2rem 1.25rem 2rem}",
+  "h1{font-size:1.5rem;line-height:1.15;letter-spacing:-.01em;margin:.8rem 0 .4rem}",
+  "h2{font-size:1.2rem;margin:1.5rem 0 .5rem;padding-top:1rem;border-top:1px solid var(--line)}",
+  "h3{font:700 1rem var(--sans);color:var(--green);margin:1rem 0 .4rem}",
+  "p{margin:.5rem 0}",
+  "a{color:var(--green)}",
+  "h1+ul,blockquote+ul{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0 0 .5rem}",
+  "h1+ul li,blockquote+ul li{font:.82rem var(--sans);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}",
+  "ul{padding-left:1.2rem;font:.9rem/1.5 var(--sans)}",
+  "blockquote{margin:.8rem 0;padding:.1rem .9rem;border-left:3px solid var(--amber);background:var(--panel2);border-radius:0 8px 8px 0;font:.88rem var(--sans)}",
+  "blockquote p{margin:.3rem 0}",
+  "code{font:.85em " + MONO + ";background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 .4em}",
+  "table.g{width:100%;border-collapse:collapse;background:var(--panel);font-size:.95rem}",
+  "table.g th{font:700 .68rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green);text-align:left;padding:.3rem .7rem;border-bottom:1px solid var(--line)}",
+  "table.g td{padding:.2rem .7rem;border-top:1px solid var(--line);vertical-align:baseline}",
+  "table.g td:nth-child(1){font:.85rem " + MONO + ";color:var(--muted);white-space:nowrap}",
+  "table.g td:nth-child(2){font-size:1.3rem;line-height:1.3;unicode-bidi:isolate}",
+  "table.g td:nth-child(3){font-family:\"Charis SIL\",\"Gentium Plus\",\"Doulos SIL\",var(--serif)}",
+  "table.g td:nth-child(4){font:.8rem var(--sans);color:var(--muted)}",
+  "table.g tbody tr:hover{background:var(--panel2)}",
+  TW + " thead{display:none}",
+  TW + " tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr))}",
+  TW + " tr{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;padding:.2rem .7rem;border-top:1px solid var(--line)}",
+  TW + " td{border:0;padding:0}",
+  "@media (max-width:640px){main,.top{padding-left:.9rem;padding-right:.9rem}table.g td:nth-child(4){display:block}}",
+  "@media print{.top{display:none}main{max-width:none;padding:0}a{color:inherit}table.g tr{break-inside:avoid}}",
   ""
 ].join("\n");
 
