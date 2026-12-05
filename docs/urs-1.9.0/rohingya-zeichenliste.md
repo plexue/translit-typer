@@ -8,7 +8,7 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 
 | Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
 |---|---|---|---|---|---|---|---|
-| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, siehe F12) | /ɔ/, /ʔ/ | Wert ɔ strittig (F13) |
+| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, automatisch, siehe R15) | /ɔ/, /ʔ/ | Wert ɔ strittig (F13) |
 | 𐴁 | U+10D01 | BA | ب | b | b | /b/ | |
 | 𐴂 | U+10D02 | PA | پ | p | p | /p/ | |
 | 𐴃 | U+10D03 | TA | ت, ط | t | t | /t/ | V3 |
@@ -31,9 +31,9 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 | 𐴔 | U+10D14 | MA | م | m | m | /m/ | |
 | 𐴕 | U+10D15 | NA | ن | n | n | /n/ | |
 | 𐴖 | U+10D16 | WA | و | v | w, v | /ʋ/, /v/ | R8 (bestätigt): `w` Hauptform |
-| 𐴗 | U+10D17 | KINNA WA | و | u | (nur in `ou`, siehe R9) | /u̯/ (Cluster oder Diphthong) | |
+| 𐴗 | U+10D17 | KINNA WA | و | u | `au`, `eu`, `iu` (R16) | /u̯/ (Cluster oder Diphthong) | |
 | 𐴘 | U+10D18 | YA | ي | y | y | /j/ | |
-| 𐴙 | U+10D19 | KINNA YA | ي | i | (nur in `oi`, siehe R9) | /i̯/ (Cluster oder Diphthong) | |
+| 𐴙 | U+10D19 | KINNA YA | ي | i | `ai`, `ei`, `oi`, `ui` (R16) | /i̯/ (Cluster oder Diphthong) | |
 | 𐴚 | U+10D1A | NGA (gan) | ڠ | ng | ng | /ŋ/ | F6 |
 | 𐴛 | U+10D1B | NYA (nayya) | ني | ny | ny | /ɲ/ | |
 | 𐴜 | U+10D1C | VA (U+10D1C) | — | — | offen (R3, F8) | — | Wikipedia führt VA nicht in der Tabelle; Aufnahme nach R3 |
@@ -46,7 +46,7 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 | 𐴞 | U+10D1E | i-for | ◌ِ | i | i | /i/ | R13: `ii` ergibt ein Zeichen |
 | 𐴟 | U+10D1F | u-for | ◌ُ | u | u | /u/ | R13: `uu` ergibt ein Zeichen |
 | 𐴠 | U+10D20 | e-for | ◌ࣦ | e | e | /e/ | R13: `ee` ergibt ein Zeichen |
-| 𐴡 | U+10D21 | o-for | ◌ࣤ, ◌ࣥ | o | o | /o/ | R9 (bestätigt, Variante A): `ou` = O plus KINNA WA; V2 schlägt etwas anderes vor, offen. R13: `oo` ergibt ein Zeichen |
+| 𐴡 | U+10D21 | o-for | ◌ࣤ, ◌ࣥ | o | o | /o/ | R16 (bestätigt): `ou` = O, fällt mit `o` zusammen. R13: `oo` ergibt ein Zeichen |
 
 ## C. Zeichen und Töne
 
@@ -85,7 +85,7 @@ In der Wikipedia-Tabelle fehlen die Zeichen ڤ, غ, ࢪ, ࢫ, ࢬ. Das Zeichen �
 | Nr. | Vorschlag | Begründung | Status |
 |---|---|---|---|
 | V1 | Eingabe `h` ergibt HA (𐴇), `kh` ergibt KHA (𐴈). Wikipedia nennt `h` für beide. | Eindeutige Eingabe; `h'` bleibt HA. | Vorschlag |
-| V2 | `ou` ergibt O (𐴡), im Arabischen ◌ࣥ; `o` ergibt O, im Arabischen ◌ࣤ; `oi` ergibt O plus KINNA YA (𐴡𐴙). Wikipedia nennt für O beide arabischen Zeichen und kein `ou`. | Folgt der Wikipedia-Tabelle und dem IOM-Wörterbuch; `ou` ist in Rohingyalish ein Vokal, kein Diphthong. Ändert R9 (Variante A, O plus KINNA WA). | Vorschlag, ändert R9 |
+| V2 | `ou` ergibt O (𐴡), im Arabischen ◌ࣥ; `o` ergibt O, im Arabischen ◌ࣤ; `oi` ergibt O plus KINNA YA (𐴡𐴙). Wikipedia nennt für O beide arabischen Zeichen und kein `ou`. | Folgt der Wikipedia-Tabelle und dem IOM-Wörterbuch; `ou` ist in Rohingyalish ein Vokal, kein Diphthong. Ändert R9 (Variante A, O plus KINNA WA). | bestätigt, siehe R16 |
 | V3 | Wo Wikipedia mehrere arabische Zeichen nennt (zum Beispiel ت, ط), gilt das erste als Standard bei der Ausgabe; die übrigen sind Zusatzzeichen. | Ohne Regel ist die Ausgabe nicht eindeutig. | Vorschlag |
 | V4 | Tassi: Doppelbuchstabe in der Eingabe (kk, tt, gg) ergibt Konsonant plus Tassi; im Arabischen die Schadda. | Beispieltext Wikipedia (beggun, Schadda im arabischen Text). | Vorschlag |
 | V5 | Zahlnamen als Beispielwörter für die Beispiele (genau drei) nutzen. | Wikipedia liefert die Zahlnamen in drei Schriften. | Vorschlag |
