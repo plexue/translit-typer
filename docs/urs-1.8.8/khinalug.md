@@ -1,6 +1,6 @@
 # Chinalugisch (kjj), Kyrillisch nach Alxas (1991)
 
-Stand: 2026-12-02. Status: Entwurf. Issue #126 (Meilenstein 1.8.4). Vorläufig nur die kyrillische Variante.
+Stand: 2026-12-02. Status: Entwurf. Issue #126 (Meilenstein 1.8.8). Vorläufig nur die kyrillische Variante.
 
 ## Auftrag und Ist-Stand
 
