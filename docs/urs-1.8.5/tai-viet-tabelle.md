@@ -83,6 +83,7 @@ Umschrift der Laute: ASCII-Digraphen (C1 bis C5), dazu ä und ü (C6).
 | K7 | bo /b/: Fußnote Tai Dam [ɓ] | bestätigt (Nutzer) | 2026-12-05 |
 | K8 | yo /j/: Fußnote Tai Dam selten [z], Tai Dón oft [z] im Anlaut | bestätigt (Nutzer) | 2026-12-05 |
 | K9 | vo /v/: Fußnote Tai Dam [b~ɓ]; Tai Dón wahrscheinlich Sonorant, ergänzt [w] im Auslaut | bestätigt (Nutzer) | 2026-12-05 |
+| K10 | Tai Dón, hohes /m/: ꪣ (HIGH MO) nach den Konventionen von Son La, wie in der Tabelle. Die klassische Schreibung nutzt für das hohe /m/ ꪝ (HIGH PO, Brase 2008, Seite 14); ꪝ steht in dieser Tabelle nur in ◌ꪝꪾ (V11). | bestätigt (Nutzer) | 2026-12-05 |
 
 ### Vokal-Entscheidungen (Durchsprache in Vierergruppen)
 
@@ -218,8 +219,8 @@ Tai Dón (twh, twhd):
 8. Code, Tests und Registrierung des Konverters (neue Datei unter src/): nicht begonnen.
 9. Diaspora-Töne beim Tai Dón: Annahme, keine ausdrückliche Quelle gefunden (siehe Töne).
 10. B3: kwaew (/kʷɛw/): Annahme, Ausgabe ꪵꪀꪫꪥꪫ, keine Quelle.
-11. Umsetzung von T5 bis T9: nicht gelesen sind src/37-notes-a.js, index.html (data-for) und tests/notes.test.js; ob der Vollständigkeitstest die Kindschemata ohne Eintrag in den Listen akzeptiert, ist offen.
+11. Test gelesen (tests/notes.test.js, vollständig): Kindschemata ohne Listeneintrag bestehen ihn; ein Hinweis nach T9 braucht data-for="blt bltd twh twhd". Offen: ob die Kindschemata in SCHEMES stehen und wie script.js Hinweise für Varianten findet. src/37-notes-a.js vollständig gelesen; index.html (abgeschnitten), core.js und script.js nur als Ausschnitt.
 12. Jinping-Dai: eigenes Issue, Meilenstein 1.9.9.
 13. V9 und V14: am 2026-12-05 bestätigt. Brase 2008, Abbildung der Auslaute für Phong Thổ, Mộc Châu und Yên Châu ist ein Bild und im Text nicht lesbar. Chan 2022 (L2/22-272) und die SIL-Tabelle nach Lauten: nicht gelesen.
 14. ◌ꪚꪾ (/ap/, V9, V10) mit Noto Sans Tai Viet (T10) im Browser testen: Ob die Schrift die Folge ꪚꪾ richtig zusammensetzt, ist nicht geprüft. Die Schrifteinstellung vowp gehört zu Tai Heritage Pro (nicht gewählt, Issue #237); ob Noto sie kennt, ist nicht belegt.
-15. Tai Dón, hohes /m/: Brase 2008, Seite 14, nennt für alle Tai-Dón-Dialekte HIGH PO (ꪝ) statt HIGH MO (ꪣ). Ob das für die Konventionen von Son La (Grundlage dieser Tabelle) gilt, ist nicht geprüft; Tai-Dón-Tabelle und Auslaute-Tabelle bleiben unverändert.
+15. Tai Dón, hohes /m/: entschieden (K10).

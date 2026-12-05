@@ -27,7 +27,7 @@ Status aller Zeilen: Tasten bestätigt (C1, C2), IPA und Fußnoten bestätigt (K
 | po | ꪜ | ꪝ | AA9C / AA9D | /p/ | p / P |
 | pho | ꪞ | ꪟ | AA9E / AA9F | /pʰ/ | ph / Ph |
 | fo | ꪠ | ꪡ | AAA0 / AAA1 | /f/ | f / F |
-| mo | ꪢ | ꪣ | AAA2 / AAA3 | /m/ | m / M |
+| mo | ꪢ | ꪣ | AAA2 / AAA3 | /m/ (6) | m / M |
 | yo | ꪤ | ꪥ | AAA4 / AAA5 | /j/ (4) | y / Y |
 | ro | ꪦ | ꪧ | AAA6 / AAA7 | /r/ (2) | r / R |
 | lo | ꪨ | ꪩ | AAA8 / AAA9 | /l/ | l / L |
@@ -35,7 +35,7 @@ Status aller Zeilen: Tasten bestätigt (C1, C2), IPA und Fußnoten bestätigt (K
 | ho | ꪬ | ꪭ | AAAC / AAAD | /h/ | h / H |
 | o | ꪮ | ꪯ | AAAE / AAAF | /ʔ/ | q / Q |
 
-(1) K2: auch /kʰ/ (Deutung nach Gedney, nur für das Tai Dam). (2) K1, K5: go und ro nur Fremdwörter und Namen. (3) K3: auch [t͡ɕ], [t͡ɕʰ]. (4) K8: oft [z] im Anlaut. (5) K9: wahrscheinlich Sonorant, ergänzt [w] im Auslaut.
+(1) K2: auch /kʰ/ (Deutung nach Gedney, nur für das Tai Dam). (2) K1, K5: go und ro nur Fremdwörter und Namen. (3) K3: auch [t͡ɕ], [t͡ɕʰ]. (4) K8: oft [z] im Anlaut. (5) K9: wahrscheinlich Sonorant, ergänzt [w] im Auslaut. (6) K10: Die klassische Schreibung nutzt für das hohe /m/ ꪝ (Brase 2008, Seite 14); diese Tabelle folgt den Konventionen von Son La.
 
 Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2008. Im Tai Dón stehen ro und go nicht in der Anlautliste (Brase 2008, Wikipedia nach Hudak 2008).
 
