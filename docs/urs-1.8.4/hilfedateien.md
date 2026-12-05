@@ -10,9 +10,11 @@ Auftrag des Nutzers (2026-12-05): "Nimm alle Entwuerfe an und leg die Dateien an
 
 ## Ist-Stand
 
-- Gelesen (Stand `main` 24cdf51 am 2026-12-05): `tools/build-help.js` (Blob `ebd03d8`, vollstaendig), `tests/ascii.test.js` (Blob `e1f73f7`, vollstaendig), `.htaccess` (vollstaendig), `docs/help/de/afrika/mende.md` (vollstaendig), Wurzelverzeichnis und die Verzeichnisse `docs/help/`, `docs/help/de/`, `docs/help/de/afrika/`, `docs/help/de/suedasien/` (Auflistung).
-- `tools/build-help.js` kennt nur drei Schemata in einer festen Zuordnung (`PILOT`), erzeugt nur Markdown und hat weder Varianten noch Erklaerungen noch Links.
-- Nicht gelesen: `engine.js`, `docs/help/en/` (nur Ordner), `sw.js`, `docker/`.
+- Gelesen (Stand `main` 24cdf51 am 2026-12-05): `tools/build-help.js` (Blob `ebd03d8`, vollstaendig), `tests/ascii.test.js` (Blob `e1f73f7`, vollstaendig), `.htaccess` (vollstaendig), `docs/help/de/afrika/mende.md` (vollstaendig), Wurzelverzeichnis, Verzeichnis `src/` (Auflistung) und die Verzeichnisse `docs/help/`, `docs/help/de/`, `docs/help/de/afrika/`, `docs/help/de/suedasien/` (Auflistung).
+- Ausschnitt (Codesuche, nicht ganze Dateien): `src/04-cyrillic-more.js` (ab, kbd), `src/25-near-east.js`, `src/29e-arabic-b.js` (arn), `src/35g-hausa-ajami.js`, `src/35f-wolofal.js`, `src/35m-xiaoerjing.js`, `src/35n-uyghur-arabic.js`, `src/35o-kazakh-arabic.js`, `src/35p-berber.js`, `src/35q-kashmiri.js`, `src/35r-swahili-ajami.js`.
+- `tools/build-help.js` kennt nur drei Schemata in einer festen Zuordnung (`PILOT`), erzeugt nur Markdown und hat weder Varianten noch Erklaerungen noch Links. Es bricht ab, wenn `sc.group` eines Schemas nicht in `REGION_DIR` steht.
+- Codesuche in `src/` ohne Treffer: Khinalug, Kaitag (Issues #125 und #126 tragen den Meilenstein 1.8.8). Armi-Zahlzeichen wurde nicht gesucht.
+- Nicht gelesen: `engine.js`, `src/34-regions.js`, `src/47l-variants.js`, `docs/help/en/` (nur Ordner), `sw.js`, `docker/`.
 
 ## Entscheidungen
 
@@ -28,7 +30,10 @@ Auftrag des Nutzers (2026-12-05): "Nimm alle Entwuerfe an und leg die Dateien an
 | H8 | Quellen und Links | Wikipedia und Omniglot; dazu Links zu languages.fandom.com und eurphon.info, wenn vorhanden; IPA, falls verfuegbar | bestaetigt | 2026-12-05 |
 | H9 | Dateigroesse | Ein gemeinsames CSS, keine Bilder, kein JavaScript; Ziel unter 20 KB pro Seite (nicht gemessen) | Annahme | 2026-12-05 |
 | H10 | Bereitstellung auf dem Server | Der Build schreibt die HTML-Seiten nach `help/<sprache>/<region>/<schrift>.html` im Wurzelverzeichnis (der Name `help` ist dort nicht vorhanden). Der ASCII-Test prueft diesen Ordner, deshalb gilt H5. `.htaccess` setzt fuer `.html` bereits `no-cache`. Ob der Server `docs/` ausliefert, ist nicht belegt. Der Pilot aus #136 (Entscheidung 4: kein Link aus der App) bleibt unberuehrt | Annahme | 2026-12-05 |
-| H11 | Pilotschriften | Mende Kikakui, Hausa Ajami, Lepcha, Arabisch, Abchasisch, Kabardinisch, Khinalug, Kaitag, Armi-Zahlzeichen, Slawisch kyrillisch (Akut/Gravis). Ob alle in `engine.js` vorhanden sind, ist nicht belegt | Annahme | 2026-12-05 |
+| H11 | Pilotschriften (ersetzt die erste Liste) | Zehn Schemata, die laut Codesuche in `src/` vorhanden sind und eine Region (`group`) tragen: Mende Kikakui (mnd), Hausa Ajami (hau), Lepcha (lep), Swahili Ajami (sw), Wolofal (wol), Berber Tashelhit arabisch (shi), Kaschmiri arabisch (ks), Uigurisch arabisch (ugar), Kasachisch China arabisch (kkar), Xiaoerjing (xej, mit den Varianten Moschee-System und Linxia). Abchasisch (ab), Kabardinisch (kbd) und Arabisch DIN 31635 (arn) haben im gesehenen Code `group: ""` und folgen nach Klaerung von F8. Khinalug, Kaitag und der Akzent-Eintrag (#128) folgen, sobald sie in der App vorhanden sind | Annahme | 2026-12-05 |
+| H12 | Umfang von 1.8.4 | `docs/urs-1.8.4/umfang.md` bleibt unveraendert (Projektanweisung: Dateien offener Versionen werden spaeter migriert und bleiben bis dahin unveraendert). Umfang ist der Meilenstein 1.8.4; #235 traegt ihn bereits | Annahme | 2026-12-05 |
+| H13 | Hinweise und Sprachen | #136 Entscheidung 8 gilt auch fuer die HTML-Seiten: Hinweise nur Deutsch, die englische Seite traegt den Vermerk "Notes available in German only" | Annahme | 2026-12-05 |
+| H14 | Varianten erkennen | Der Generator liest `variantTitle` und `variants` (Schluessel und Bezeichnung) aus dem Schema, belegt in `src/35m-xiaoerjing.js`. Je Variante eine Ueberschrift zweiter Ebene. Wie `convert()` die Variante erhaelt, ist nicht gelesen | Annahme | 2026-12-05 |
 
 ## Offene Punkte
 
