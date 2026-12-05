@@ -1,19 +1,22 @@
-# Montenegrinisch: Fragen und Widersprüche (Entwurf)
+# Montenegrinisch: Fragen und Widersprüche
 
-Stand: 05.12.2026. Zu `montenegrinisch.md` und `montenegrinisch-zeichenliste.md`. Antworten kommen beim Durchgehen der Tabelle.
+Stand: 05.12.2026. Zu `montenegrinisch.md` und `montenegrinisch-zeichenliste.md`.
 
-## Widersprüche zwischen den Quellen
+## Beantwortet
 
-| Nr. | Widerspruch | Quellen |
-|---|---|---|
-| F1 | Aliase: Das Schema kennt `ch`, `sh`, `zh` und `dzh`. Belegt ist nur `dj` (ASCII-Schreibung). `sh` und `dzh` nennt Wikipedia nur für informelles Makedonisch. Offen: bleiben die Aliase? | Wikipedia (Gaj's Latin alphabet), `src/00-cyrillic-basis.js` |
-| F4 | ASCII-Schreibung: Wikipedia beschreibt Serbisch ohne Diakritika (č, ć, š, ž werden zu c, c, s, z). Das Schema bildet `c`, `s`, `z` auf ц, с, з ab. Offen: Gilt das so? | Wikipedia (Gaj's Latin alphabet), `src/00-cyrillic-basis.js` |
+| Nr. | Frage | Antwort | Status | Datum |
+|---|---|---|---|---|
+| F1 | Aliase `ch`, `sh`, `zh`, `dzh`: Belegt ist nur `dj` (ASCII-Schreibung). `sh` und `dzh` nennt Wikipedia nur für informelles Makedonisch. Bleiben die Aliase? (Quellen: Wikipedia Gaj's Latin alphabet, `src/00-cyrillic-basis.js`) | Alle fünf Aliase bleiben (M7). | bestätigt | 05.12.2026 |
+| F2 | Digraphe `lj`, `nj`, `dž`: Wikipedia nennt `nadživjeti` (надживјети) als Beispiel für zwei einzelne Buchstaben. Welcher Trenner gilt? | `\` (M8). | bestätigt | 05.12.2026 |
+| F3 | Großschreibung der Digraphe: Wikipedia nennt `Nj` und `NJ`. | Digraph in jeder Großschreibung, auch in der Wortmitte (M9). Offen: F9. | bestätigt, Rest offen | 05.12.2026 |
+| F4 | ASCII-Schreibung: Wikipedia beschreibt Serbisch ohne Diakritika (č, ć, š, ž werden zu c, c, s, z). Das Schema bildet `c`, `s`, `z` auf ц, с, з ab. Gilt das so? | Ja (M10). | bestätigt | 05.12.2026 |
 
 ## Offene Fragen
 
-- F2: Digraphe `lj`, `nj`, `dž` ergeben immer љ, њ, џ. Wikipedia nennt `nadživjeti` (надживјети) als Beispiel für zwei einzelne Buchstaben. Offen: Welcher Trenner gilt bei `cnr` (`\`)? Siehe `akzent-slawisch.md` E7 für `\` bei den neuen Tasten.
-- F3: Großschreibung der Digraphe: Wikipedia nennt `Nj` (Titlecase) und `NJ` (Großbuchstaben). Offen: Verhalten der Engine, nicht gelesen.
 - F5: Omniglot-Alphabettabellen und Excel (Latein und Kyrillisch) nicht gelesen.
 - F6: languages.fandom.com und eurphon.info: nicht gelesen, Links einfügen, wenn vorhanden.
-- F7: Wikipedia (Montenegrin alphabet): ś und ź sind seit 2009 Standard, die traditionelle Schreibung ohne sie bleibt Standard (`sjutra` → сјутра). Das Schema entspricht dem. Kein Widerspruch.
+- F7: Wikipedia (Montenegrin alphabet): ś und ź sind seit 2009 Standard, die traditionelle Schreibung ohne sie bleibt Standard (`sjutra` → сјутра). Mit M6 und M8 entsteht сјутра nur noch mit `s\jutra`. Kein Widerspruch, aber eine Folge der Entscheidung.
 - F8: `ś` und `ź` stehen im Schema schon als с oder з plus U+0301. Die Kollision mit der Akut-Taste behandelt `akzent-slawisch.md` E5 nicht (bestätigt: tritt nicht auf).
+- F9: Digraph mit nur dem zweiten Buchstaben groß (`lJ`, `nJ`, `dŽ`): Verhalten offen.
+- F10: Die Regeln M9, M12 und M13 brauchen Kontext (Nachbarbuchstabe, ganzes Wort in Großbuchstaben). Ob die Engine das kann, ist nicht gelesen. Klärung beim Bau, eigene Bestätigung nötig.
+- F11: `tj` und `cj` (M6) treffen auch Wörter mit echtem тј oder цј (`cjelina`, geschrieben цјелина). Sie brauchen `\`. Ein Wörterbuch dazu ist nicht gelesen; die Entscheidung gilt bewusst so (05.12.2026).

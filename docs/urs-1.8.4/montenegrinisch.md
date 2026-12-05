@@ -1,4 +1,4 @@
-# Montenegrinisch: Zeichenliste und Schema (Entwurf)
+# Montenegrinisch: Zeichenliste und Schema
 
 Stand: 05.12.2026. Issue #271, Meilenstein 1.8.4. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
 
@@ -33,11 +33,23 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | M1 | Die Doku führt. Das Schema wird aus der Zeichenliste neu aufgebaut. Erst `docs/`, dann Code. | bestätigt | 05.12.2026 |
 | M2 | Ablage: `docs/urs-1.8.4/`, Issue #271, Meilenstein 1.8.4. | bestätigt | 05.12.2026 |
 | M3 | Zwei Branches: `docs-urs-beispiele-montenegrinisch` (Doku) und `code-schema-montenegrinisch` (Schema). | bestätigt | 05.12.2026 |
-| M4 | Die Zeichenliste hat die Abschnitte A (Buchstaben), B (Aliase), C (ohne Zuordnung) und D (Akut). Beispiele nach B2 bis B6. Das Eingabeschema darin ist Entwurf. | Entwurf | 05.12.2026 |
+| M4 | Die Zeichenliste hat die Abschnitte A (Buchstaben), B (Aliase), C (q, w, x, y), D (Akut) und E (Trenner und Großschreibung). Beispiele nach B2 bis B6. | bestätigt | 05.12.2026 |
+| M5 | Alle 32 Buchstaben der Zeichenliste (Eingabe, IPA, Beispiel), in Gruppen zu zehn Zeilen durchgegangen. | bestätigt | 05.12.2026 |
+| M6 | Zusätzliche Eingaben: `zj` für ź, `sj` für ś, `tj` und `cj` für ć. | bestätigt | 05.12.2026 |
+| M7 | Aliase `dj`, `zh`, `ch`, `dzh` und `sh` bleiben (F1). Belegt ist nur `dj`; die übrigen sind Entscheidung des Nutzers. | bestätigt | 05.12.2026 |
+| M8 | Der Trenner `\` verhindert Digraphe (`lj`, `nj`, `dž`) und die Eingaben aus M6 (F2). | bestätigt | 05.12.2026 |
+| M9 | Digraphe in jeder Großschreibung (`Lj`, `LJ`, `Nj`, `NJ`, `Dž`, `DŽ`), auch in der Wortmitte, ergeben Љ, Њ und Џ (F3). Offen: `lJ`, `nJ`, `dŽ` (F9). | bestätigt, Rest offen | 05.12.2026 |
+| M10 | `c`, `s` und `z` ergeben immer ц, с und з, auch bei ASCII-Schreibung (F4). | bestätigt | 05.12.2026 |
+| M11 | `qu` → кв (das `u` entfällt), `q` allein → кв, `w` → в, `x` → кс. | bestätigt | 05.12.2026 |
+| M12 | `y` → ј direkt vor einem Vokal (`a e i o u`), sonst и. | bestätigt | 05.12.2026 |
+| M13 | Großschreibung: `Q` und `Qu` → Кв, `QU` → КВ, `X` → Кс, `W` → В, `Y` → Ј oder И nach M12; in Wörtern aus lauter Großbuchstaben `Q` → КВ, `X` → КС. | bestätigt | 05.12.2026 |
+| M14 | Je Zeile zwei bis drei Beispiele (Entwurf der Regel B10 für `urs-beispiele.md`, gilt nur für neue und überarbeitete Tabellen; die Regel ist dort noch nicht eingetragen). | bestätigt, B10 Entwurf | 05.12.2026 |
 
 ## Offene Punkte
 
-- Zeichentabelle zuerst durchgehen, danach Link zum Bearbeiten auf GitHub und Vorschlag eines Layout-Tests im Browser.
-- Widersprüche und Fragen: `montenegrinisch-fragen.md`.
-- Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: erst nach bestätigter Tabelle. Code und Tests brauchen eine eigene Bestätigung.
+- Die Beispiele sind mit einer Nachbildung der Regeln berechnet, nicht mit der Engine; Ausnahmen sind in der Spalte als Omniglot oder Wikipedia belegt.
+- Fragen: `montenegrinisch-fragen.md` (F9 bis F11 offen, F5 und F6 offen).
+- Nächster Schritt: Link zum Bearbeiten der Tabelle auf GitHub, danach Vorschlag eines Layout-Tests im Browser.
+- Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: Code und Tests brauchen eine eigene Bestätigung.
+- Regel B10 in `docs/urs-allgemein/urs-beispiele.md`: eigener Branch und PR, die Datei wird vorher neu gelesen.
 - Links (de/en, Omniglot) zu languages.fandom.com und eurphon.info: einfügen, wenn vorhanden.
