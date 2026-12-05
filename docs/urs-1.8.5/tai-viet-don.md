@@ -52,21 +52,21 @@ Status: bestätigt (K4, B3), 2026-12-05. Velar plus ꪫ (high vo, U+AAAB). Quell
 
 ## Vokale
 
-Status aller Zeilen: Tasten bestätigt (C3, C4, C5), übrige Spalten Entwurf, 2026-12-05, weitere Ausnahmen siehe Spalte Status. Tai Dón hat zehn Vokale: i, ɨ, u, e, ə, o, ɛ, a, aː, ɔ. Die Gleitvokale /iə̯/, /ɨə̯/ und /uə̯/ des Tai Dam gibt es nicht. Sie werden zu /e/, /ə/ und /o/. Die Zeichen bleiben gleich und lesen sich anders.
+Status aller Zeilen: Tasten bestätigt (C3, C4, C5, C6), übrige Spalten Entwurf, 2026-12-05, weitere Ausnahmen siehe Spalte Status. Tai Dón hat zehn Vokale: i, ɨ, u, e, ə, o, ɛ, a, aː, ɔ. Die Gleitvokale /iə̯/, /ɨə̯/ und /uə̯/ des Tai Dam gibt es nicht. Sie werden zu /e/, /ə/ und /o/. Die Zeichen bleiben gleich und lesen sich anders.
 
 | U+ | Zeichen | IPA | Stellung | Taste | Status |
 |--|--|--|--|--|--|
 | AAB0 | ◌ꪰ | /a/ | nach | a | Entwurf |
 | AAB1 | ◌ꪱ | /aː/ | nach | aa | Entwurf |
 | AAB2 | ◌ꪲ | /i/ | nach | i | Entwurf |
-| AAB3 | ◌ꪳ | /ɨ/ (1) | nach | ue | bestätigt (V1) |
+| AAB3 | ◌ꪳ | /ɨ/ (1) | nach | ue oder ü | bestätigt (V1) |
 | AAB4 | ◌ꪴ | /u/ | nach | u | Entwurf |
-| AAB5 | ꪵ◌ | /ɛ/ | vor | ae | bestätigt (V3, C5) |
+| AAB5 | ꪵ◌ | /ɛ/ | vor | ae oder ä | bestätigt (V3, C5, C6) |
 | AAB8 | ◌ꪸ | /e/ | nach | ee | Entwurf |
 | AAB7 | ◌ꪷ | /ə/ (2) | nach | e | bestätigt (V4) |
 | AABA | ◌ꪺ | /o/ | nach | oo | Entwurf |
 | AAAE | ◌ꪮ | /ɔ/ (offene und geschlossene Silbe) | nach | o | bestätigt (V18) |
-| AABB | ꪻ◌ | /aɰ/ bzw. /əw/ | vor | aue | Annahme (V8) |
+| AABB | ꪻ◌ | /aɰ/ bzw. /əw/ | vor | aue oder aü | Annahme (V8) |
 | AABC | ꪼ◌ | /aj/ | vor | ay | Entwurf |
 | AABD | ◌ꪽ | /an/ | nach | an | Entwurf |
 | AABE | ◌ꪝꪾ | /am/ | nach | am | noch prüfen (V11) |
@@ -81,8 +81,8 @@ Schreibregeln des Tai Dón (Wikipedia, nach Brase 2008):
 |--|--|--|--|
 | ꪶ◌ꪉ | /uŋ/ | ung | bestätigt (V5) |
 | ꪶ◌ꪣ | /um/ | um | bestätigt (V5), nur Tabellenzeile als Beleg |
-| ꪵ◌ꪫ | /Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | aew, zum Beispiel kaew (B3) | bestätigt (V15, V17) |
-| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | ae nach kw, khw, ngw oder xw, zum Beispiel kwae (B3) | bestätigt (V16, V17) |
+| ꪵ◌ꪫ | /Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | aew oder äw, zum Beispiel kaew oder käw (B3) | bestätigt (V15, V17) |
+| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | ae oder ä nach kw, khw, ngw oder xw, zum Beispiel kwae oder kwä (B3) | bestätigt (V16, V17) |
 
 Hinweise:
 - ◌ꪮ /ɔ/: Die Zeile "offene Silbe" in Wikipedia vergleicht nur den Fall, in dem sich die Varianten unterscheiden. In geschlossener Silbe schreiben beide Varianten ◌ꪮ (V18). Stütze: Brase 2020, Jiang 2021.
@@ -90,4 +90,4 @@ Hinweise:
 
 ## Eingabe
 
-Schema-Kennung: twh (A1). Status: A1 bis A4, B1 bis B4 und C1 bis C5 bestätigt, 2026-12-05. Die Regeln 1 bis 7 gelten wie in tai-viet-dam.md (Tonzeichen B1 mit Diaspora-Zeichen beim Tai Dón als Annahme; Labialisierung B3 zusätzlich mit khw; Trenner B2). Unterschiede zum Tai Dam: ee ergibt ◌ꪸ, e ergibt ◌ꪷ, oo ergibt ◌ꪺ, o ergibt immer ◌ꪮ (C4); die Tasten ia, uea, ua, aaw und ap entfallen; ung und um ergeben ꪶ◌ꪉ und ꪶ◌ꪣ.
+Schema-Kennung: twh (A1, T5); die Variante mit Diaspora-Tonzeichen heißt twhd. Status: A1 bis A4, B1 bis B4, C1 bis C7 und T5 bestätigt, 2026-12-05. Die Regeln 1 bis 9 gelten wie in tai-viet-dam.md (Tonzeichen B1 mit Diaspora-Zeichen beim Tai Dón als Annahme; Labialisierung B3 zusätzlich mit khw; Trenner B2; Umlaute C6; Sonderzeichen C7). Unterschiede zum Tai Dam: ee ergibt ◌ꪸ, e ergibt ◌ꪷ, oo ergibt ◌ꪺ, o ergibt immer ◌ꪮ (C4); die Tasten ia, uea (üa), ua, aaw und ap entfallen; ung und um ergeben ꪶ◌ꪉ und ꪶ◌ꪣ.

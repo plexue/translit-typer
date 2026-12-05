@@ -48,22 +48,22 @@ Status: bestätigt (K4, B3), 2026-12-05. Velar plus ꪫ (high vo, U+AAAB). Quell
 
 ## Vokale
 
-Status aller Zeilen: Tasten bestätigt (C3, C4, C5), übrige Spalten Entwurf, 2026-12-05. ◌ = Konsonant. Eingabe: Taste nach dem Konsonanten (T2, A3). Ausgabe: Vorvokale vor dem Anlaut.
+Status aller Zeilen: Tasten bestätigt (C3, C4, C5, C6), übrige Spalten Entwurf, 2026-12-05. ◌ = Konsonant. Eingabe: Taste nach dem Konsonanten (T2, A3). Ausgabe: Vorvokale vor dem Anlaut.
 
 | U+ | Zeichen | Name (Tabelle) | IPA | Stellung | Taste |
 |--|--|--|--|--|--|
 | AAB0 | ◌ꪰ | mai kang | /a/ | nach | a |
 | AAB1 | ◌ꪱ | aa | /aː/ | nach | aa |
 | AAB2 | ◌ꪲ | i | /i/ | nach | i |
-| AAB3 | ◌ꪳ | ue | /ɨ/ (1) | nach | ue |
+| AAB3 | ◌ꪳ | ue | /ɨ/ (1) | nach | ue oder ü |
 | AAB4 | ◌ꪴ | u | /u/ | nach | u |
-| AAB5 | ꪵ◌ | E (Unicode); Wikipedia: ee | /ɛ/ | vor | ae |
+| AAB5 | ꪵ◌ | E (Unicode); Wikipedia: ee | /ɛ/ | vor | ae oder ä |
 | AAB6 | ꪶ◌ | o | /o/ | vor | oo |
 | AAB7 | ◌ꪷ | mai khit | /ɔ/ | nach; nur offene Silbe, sonst ◌ꪮ (U+AAAE) | o |
 | AAB8 | ◌ꪸ | ia | /iə̯/ | nach | ia |
-| AAB9 | ꪹ◌ | uea | /ɨə̯/ | vor | uea |
+| AAB9 | ꪹ◌ | uea | /ɨə̯/ | vor | uea oder üa |
 | AABA | ◌ꪺ | ua | /uə̯/ | nach | ua |
-| AABB | ꪻ◌ | aue | /əw/ | vor | aue |
+| AABB | ꪻ◌ | aue | /əw/ | vor | aue oder aü |
 | AABC | ꪼ◌ | ay | /aj/ | vor | ay |
 | AABD | ◌ꪽ | an | /an/ | nach | an |
 | AABE | ◌ꪾ | am | /am/ | nach | am |
@@ -78,16 +78,16 @@ Zusammengesetzte Vokale:
 | ꪹ◌ꪷ | /ə/ (2) | e |
 | ꪹ◌ꪱ | /aːw/ | aaw |
 | ◌ꪚꪾ | /ap/ | ap |
-| ꪵ◌ꪫ | /Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | aew, zum Beispiel kaew (B3) |
-| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | ae nach kw, khw, ngw oder xw, zum Beispiel kwae (B3) |
+| ꪵ◌ꪫ | /Cɛw/ (häufig) oder /Cʷɛ/ (selten), mehrdeutig ohne Tonzeichen | aew oder äw, zum Beispiel kaew oder käw (B3) |
+| ꪵ◌ꪫꪥ | /Cʷɛ/, eindeutig | ae oder ä nach kw, ngw oder xw, zum Beispiel kwae oder kwä (B3) |
 
 (2) auch [ɤ] (Wikipedia, Tai Dam).
 
-Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2007 N3220. Die Tasten ee, oo, o, e lehnen sich an die Umschrift von Jiang 2021 an, ue und uea an Wikipedia, ae an die thailändische Umschrift (C5, keine Quelle gelesen).
+Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2007 N3220. Die Tasten ee, oo, o, e lehnen sich an die Umschrift von Jiang 2021 an, ue und uea an Wikipedia, ae an die thailändische Umschrift (C5, persönlicher Wunsch des Nutzers, keine Quelle).
 
 ## Eingabe
 
-Schema-Kennung: blt (A1). Status: A1 bis A4, B1 bis B4 und C1 bis C5 bestätigt, 2026-12-05.
+Schema-Kennung: blt (A1, T5); die Variante mit Diaspora-Tonzeichen heißt bltd. Status: A1 bis A4, B1 bis B4, C1 bis C7 und T5 bestätigt, 2026-12-05.
 
 1. Silbe: Konsonant (Groß- oder Kleinbuchstabe, A2), Vokal (A3), optional Auslaut (A4), optional Tonzeichen. Der Konverter setzt Vorvokale vor den ganzen Anlaut.
 2. Auslaut: nach dem Vokal klein getippt: p, t, k, m, n, ng, y, w. Ein Konsonant ist Auslaut, wenn kein Vokal folgt (A4). Die Klasse folgt der Position (siehe Auslaute in tai-viet-tabelle.md).
@@ -96,5 +96,7 @@ Schema-Kennung: blt (A1). Status: A1 bis A4, B1 bis B4 und C1 bis C5 bestätigt,
 5. Trenner (B2): `\` bricht die Suche nach der längsten Übereinstimmung ab und wird nicht ausgegeben. Silbengrenzen ergeben sich aus A4 und B4.
 6. Vokal ohne Konsonant (B4): ergibt ꪮ davor, mit großem ersten Vokalbuchstaben oder Q ꪯ.
 7. Vokal-Tasten (C3): längste Übereinstimmung. Die Tasten an, am, ay, aue und ap sind eigene Vokaltasten. a + n oder a + m trennt man mit \.
+8. Umlaute (C6): ä steht für ae und ü für ue, auch in Kombinationen (üa = uea, aü = aue, äw = aew).
+9. Sonderzeichen (C7): siehe Abschnitt Sonderzeichen in tai-viet-tabelle.md.
 
 Beispiele aus Wikipedia (Tai Dam, Pronomen): ku ergibt ꪀꪴ, Mueng ergibt ꪣꪳꪉ, Sun ergibt ꪏꪴꪙ.

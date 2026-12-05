@@ -32,6 +32,7 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | T2 | Die fünf Vorvokale (U+AAB5, AAB6, AAB9, AABB, AABC) stehen im Text vor dem Konsonanten. Eingabe: nach dem Konsonanten. | bestätigt (Nutzer) | 2026-12-04 |
 | T3 | Sonderzeichen U+AADB bis AADF wie im Abschnitt Sonderzeichen. Die Unicode-Namensliste stützt die Zuordnung. | Annahme (Nutzer) | 2026-12-04 |
 | T4 | Tonzeichen: beide Systeme erlaubt (Vietnam: Leerzeichen-Zeichen U+AAC0/AAC2; Diaspora: Kombinationszeichen U+AABF/AAC1). Vietnam-System ist der Standard. Umgesetzt über B1. | bestätigt (Nutzer) | 2026-12-04 |
+| T5 | Ein Eintrag "Tai Viet" in der Sprachliste mit Variantenumschalter "Sprache und Tonsystem" (nach varianten.md D7 und D10). Vier Varianten: blt = Tai Dam, Vietnam-System (Standard, Elternschema); bltd = Tai Dam, Diaspora-System; twh = Tai Dón, Vietnam-System; twhd = Tai Dón, Diaspora-System. Die drei Kindschemata tragen variantOf. Ergänzt A1. | bestätigt (Nutzer) | 2026-12-05 |
 
 ### Aufspaltung
 
@@ -55,9 +56,11 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | C2 | kh, ch und ph nur im Tai Dón; im Tai Dam bleiben sie Text | bestätigt (Nutzer) | 2026-12-05 |
 | C3 | Vokale mit längster Übereinstimmung (ue vor u, uea vor ue, aaw vor aa, ee vor e); an, am, ay, aue und ap sind eigene Vokaltasten, a + n oder a + m trennt man mit \ | bestätigt (Nutzer) | 2026-12-05 |
 | C4 | o: Tai Dam ◌ꪷ in offener, ◌ꪮ in geschlossener Silbe (V18); Tai Dón immer ◌ꪮ | bestätigt (Nutzer) | 2026-12-05 |
-| C5 | Vokaltaste ae statt eh für ꪵ◌ (U+AAB5), Tai Dam und Tai Dón. ae steht vor a in der längsten Übereinstimmung (C3). | bestätigt (Nutzer) | 2026-12-05 |
+| C5 | Vokaltaste ae statt eh für ꪵ◌ (U+AAB5), Tai Dam und Tai Dón. ae steht vor a in der längsten Übereinstimmung (C3). Persönlicher Wunsch des Nutzers in Analogie zur thailändischen Umschrift, keine Quelle. | bestätigt (Nutzer) | 2026-12-05 |
+| C6 | ae und ue können auch als ä und ü eingegeben werden, auch in Kombinationen: üa = uea, aü = aue, äw = aew, kwä = kwae. Am Silbenanfang zählt Ä oder Ü wie ein großer erster Vokalbuchstabe (B4). Ein Tonakzent (Akut, Zirkumflex) darf zusätzlich auf ä oder ü stehen (B1). | bestätigt (Nutzer) | 2026-12-05 |
+| C7 | Sonderzeichen-Tasten (alle Aliase): U+AADB `{kon}` oder `:kon:`; U+AADC `{nueng}` oder `:nueng:`; U+AADD `{sam}` oder `:sam:`; U+AADE `{ho}`, `:ho:` oder `<<`; U+AADF `{koi}`, `:koi:` oder `>>`. Die Zuordnung der Zeichen bleibt T3. | bestätigt (Nutzer) | 2026-12-05 |
 
-Umschrift der Laute: ASCII-Digraphen (C1 bis C5).
+Umschrift der Laute: ASCII-Digraphen (C1 bis C5), dazu ä und ü (C6).
 
 ### Konsonanten-Entscheidungen
 
@@ -129,7 +132,9 @@ Zwei gleichwertige Systeme für die Tonzeichen (T4: beide erlaubt, Vietnam-Syste
 | ◌꪿ | AABF | MAI EK | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai nueng | 2 / 5 |
 | ◌꫁ | AAC1 | MAI THO | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai song | 3 / 6 |
 
-Stellung: Vietnam-System am Ende der Silbe nach allen anderen Elementen. Diaspora-System nach dem Anlaut und allen kombinierenden Vokalzeichen (ꪰ ꪲ ꪳ ꪴ ꪷ ꪸ ꪾ), vor nachgestellten Vokalbuchstaben (ꪱ ꪺ ꪽ) und vor dem Auslaut (r12a). Beispiele laut r12a: ꪎꪲꫀ / ꪎꪲ꪿ (Ton 2), ꪐꪱꫂ / ꪐ꫁ꪱ (Ton 3). Diaspora-Zeichen beim Tai Dón: Annahme, r12a beschreibt sie nur für Tai Dam und Thai Song.
+Stellung: Vietnam-System am Ende der Silbe nach allen anderen Elementen. Diaspora-System nach dem Anlaut und allen kombinierenden Vokalzeichen (ꪰ ꪲ ꪳ ꪴ ꪷ ꪸ ꪾ), vor nachgestellten Vokalbuchstaben (ꪱ ꪺ ꪽ) und vor dem Auslaut (r12a). Beispiele laut r12a: ꪎꪲꫀ / ꪎꪲ꪿ (Ton 2), ꪐꪱꫂ / ꪐ꫁ꪱ (Ton 3).
+
+Diaspora-Zeichen beim Tai Dón: Annahme. r12a beschreibt sie nur für Tai Dam und Thai Song. Recherche 2026-12-05: Brase 2008 (L2/08-217, Abschnitt 1.3, Ausschnitt gelesen) führt die Unterschiede bei den Tonzeichen auf die gewählten Quellen der Entlehnung zurück, nicht auf die Sprache. Die Wikipedia-Seite zum Tai Dón (vollständig gelesen) schreibt Wörter in beiden Systemen (zum Beispiel ꪝ꪿ꪮ mit U+AABF und ꪒꪮꪙꫀ mit U+AAC0), ohne Aussage zur Verbreitung. Eine Quelle, die das Diaspora-System beim Tai Dón ausdrücklich beschreibt, wurde nicht gefunden. Der Status bleibt Annahme. Das Jinping-Dai (andere Tonzeichen) ist ein eigenes Issue (Meilenstein 1.9.9).
 
 Hinweis: Das frühe Proposal L2/06-041 nannte die Klassen umgekehrt (hoch = 1-3). Gültig ist die Fassung des Unicode Standards (niedrig = 1-3). Brase 2008 erklärt den Unterschied: Linguisten bezeichnen Töne 1-3 als "hohe Serie", die Tai in Vietnam als "niedrig". Die Unicode-Namen folgen dem Sprachgebrauch der Tai.
 
@@ -152,21 +157,21 @@ Vokalzeichen mit eingebautem Auslaut: ꪽ (-an), ꪾ (-am), ꪚꪾ (-ap), ꪹ◌
 
 ## Sonderzeichen und Zahlen
 
-Status: Annahme, 2026-12-04 (T3). Quelle: Unicode-Namensliste.
+Status: Annahme, 2026-12-04 (T3). Tasten bestätigt (C7), 2026-12-05. Quelle: Unicode-Namensliste.
 
-| U+ | Zeichen | Unicode-Name | Bedeutung |
-|--|--|--|--|
-| AADB | ꫛ | SYMBOL KON | Person |
-| AADC | ꫜ | SYMBOL NUENG | eins |
-| AADD | ꫝ | SYMBOL SAM | Wiederholung |
-| AADE | (kein Glyph in der Quelle) | SYMBOL HO HOI | Textanfang in Liedern und Gedichten |
-| AADF | (kein Glyph in der Quelle) | SYMBOL KOI KOI | Textende in Liedern und Gedichten |
+| U+ | Zeichen | Unicode-Name | Bedeutung | Tasten (C7) |
+|--|--|--|--|--|
+| AADB | ꫛ | SYMBOL KON | Person | `{kon}`, `:kon:` |
+| AADC | ꫜ | SYMBOL NUENG | eins | `{nueng}`, `:nueng:` |
+| AADD | ꫝ | SYMBOL SAM | Wiederholung | `{sam}`, `:sam:` |
+| AADE | (kein Glyph in der Quelle) | SYMBOL HO HOI | Textanfang in Liedern und Gedichten | `{ho}`, `:ho:`, `<<` |
+| AADF | (kein Glyph in der Quelle) | SYMBOL KOI KOI | Textende in Liedern und Gedichten | `{koi}`, `:koi:`, `>>` |
 
 Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r12a).
 
 ## Offene Punkte
 
-1. Eingabeschema: A1 bis A4, B1 bis B4 und C1 bis C5 bestätigt. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
+1. Eingabeschema: A1 bis A4, B1 bis B4, C1 bis C7 und T5 bestätigt. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
 2. Konsonanten: K1 bis K9 bestätigt.
 3. Schriftart für die Anzeige: nicht geprüft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
 4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
@@ -174,5 +179,7 @@ Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r
 6. Brase 2008, Tabelle 2.13: Sonderformen für /ak/, /aʔ/ und /aŋ/ nicht gelesen.
 7. V7 und V8 sind Annahmen und brauchen einen Beleg oder eine Bestätigung.
 8. Code, Tests und Registrierung des Konverters (neue Datei unter src/): nicht begonnen.
-9. Kennungen der vier Einträge in der Variantenliste (B1): offen. Diaspora-Töne beim Tai Dón: Annahme.
+9. Diaspora-Töne beim Tai Dón: Annahme, keine ausdrückliche Quelle gefunden (siehe Töne).
 10. B3: kwaew (/kʷɛw/): Annahme, Ausgabe ꪵꪀꪫꪥꪫ, keine Quelle.
+11. Sprach-Attribut (LANG_TAG), Gruppenzuordnung, Beispiele und Hinweistext der vier Einträge (T5): nicht geklärt.
+12. Jinping-Dai: eigenes Issue, Meilenstein 1.9.9.
