@@ -66,14 +66,14 @@ Status aller Zeilen: Tasten bestätigt (C3, C4, C5, C6), übrige Spalten Entwurf
 | AAB7 | ◌ꪷ | /ə/ (2) | nach | e | bestätigt (V4) |
 | AABA | ◌ꪺ | /o/ | nach | oo | Entwurf |
 | AAAE | ◌ꪮ | /ɔ/ (offene und geschlossene Silbe) | nach | o | bestätigt (V18) |
-| AABB | ꪻ◌ | /aɰ/ bzw. /əw/ | vor | aue oder aü | Annahme (V8) |
+| AABB | ꪻ◌ | /əw/ (auch /aɰ/) | vor | aue oder aü | bestätigt (V8) |
 | AABC | ꪼ◌ | /aj/ | vor | ay | Entwurf |
 | AABD | ◌ꪽ | /an/ | nach | an | Entwurf |
-| AABE | ◌ꪝꪾ | /am/ | nach | am | noch prüfen (V11) |
+| AABE | ◌ꪝꪾ | /am/ | nach | am | bestätigt (V11) |
 
 (1) auch /ɯ/ (Wikipedia, Tai Dón). (2) auch /ɤ/ (Wikipedia, Tai Dón).
 
-Nicht im Tai Dón: ꪹ◌ allein (V7, Annahme), ꪹ◌ꪱ (V14), ◌ꪚꪾ (V9). Die Zeichen AAB6 (ꪶ◌) und AAB9 (ꪹ◌) kommen nur in den folgenden Regeln vor.
+Nicht im Tai Dón: ꪹ◌ allein (V7), ꪹ◌ꪱ (V14), ◌ꪚꪾ (V9). Die Zeichen AAB6 (ꪶ◌) und AAB9 (ꪹ◌) kommen nur in den folgenden Regeln vor.
 
 Schreibregeln des Tai Dón (Wikipedia, nach Brase 2008):
 
