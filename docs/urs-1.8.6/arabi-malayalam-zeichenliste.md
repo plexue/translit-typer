@@ -94,14 +94,14 @@ Stand: 2026-12-05. Status: bestätigt (Nutzer), Gruppe für Gruppe. Die Quelle n
 | 8 | ൠ, ൄ | rɨː | رّْ, ◌ْرّْ | `r̥̄` ergibt ر mit Schadda und Sukun. Beispiel: - |
 | 9 | ഌ, ൢ | lɨ | لْـ / لْ, ◌ْـلْـ / ◌ْـلْ | `l̥` ergibt ل mit Sukun. Aufnahme offen (F5). Beispiel: - |
 | 10 | ൡ, ൣ | lɨː | لّْـ / لّْ, ◌ْـلّْـ / ◌ْـلّْ | `l̥̄` ergibt ل mit Schadda und Sukun. Aufnahme offen (F5). Beispiel: - |
-| 11 | എ, െ | e (Annahme) | ا٘, ◌٘ | `e`. Beispiel: perumāṟuvānāṇ beginnt mit پ٘; bhrātr̥bhāvattōṭe endet mit ◌٘. |
-| 12 | ഏ, േ | eː | ا٘یـ, ◌٘یـ / ◌٘ی | `ē` oder `ee`. Beispiel: kalkkēṇṭatu enthält ◌٘ی. |
+| 11 | എ, െ | e (Annahme) | ا٘, ◌٘ (Variante: اࣣ, ◌ࣣ) | `e`. Beispiel: perumāṟuvānāṇ beginnt mit پ٘; bhrātr̥bhāvattōṭe endet mit ◌٘. Hauptform ◌٘ (M5). |
+| 12 | ഏ, േ | eː | ا٘یـ, ◌٘یـ / ◌٘ی (Variante: اࣣیـ, ◌ࣣیـ / ◌ࣣی) | `ē` oder `ee`. Beispiel: kalkkēṇṭatu enthält ◌٘ی. Hauptform ◌٘ (M5). |
 | 13 | ഐ, ൈ | ai̯ | اَیْـ / اَیْ, ◌َیْـ / ◌َیْ | `ai` ergibt Fatha + ی mit Sukun. Beispiel: - |
-| 14 | ഒ, ൊ | o (Annahme) | اٝ, ◌ٝ | `o`. Beispiel: - |
-| 15 | ഓ, ോ | oː | اٝو, ◌ٝو | `ō` oder `oo`. Beispiel: anyōnyaṁ enthält ō, im Beispieltext mit ◌ٗو (F6). |
+| 14 | ഒ, ൊ | o (Annahme) | اٗ, ◌ٗ (Variante: اٝ, ◌ٝ) | `o`. Beispiel: - Hauptform ◌ٗ (M6). |
+| 15 | ഓ, ോ | oː | اٗو, ◌ٗو (Variante: اٝو, ◌ٝو) | `ō` oder `oo`. Beispiel: anyōnyaṁ enthält ō als ◌ٗو. Hauptform ◌ٗ (M6); die Wikipedia-Tabelle schreibt ◌ٝو. |
 | 16 | ഔ, ൌ / ൗ | au̯ | اَوْ, ◌َوْ | `au` ergibt Fatha + و mit Sukun. Beispiel: - |
 | 17 | അം, ം | am | اَمْـ / اَمْ, ◌َمْـ / ◌َمْ | `aṁ` ergibt Fatha + م mit Sukun. Beispiel: manuṣyarellāvaruṁ endet mit مْ. Doppelt zu Zeile 45 (F9). |
 | 18 | അഃ, ഃ | ah | اَھْ, ◌َھْ | `aḥ` ergibt Fatha + ھ mit Sukun. Beispiel: - Doppelt zu Zeile 49 (F9). |
 | 19 | ് (Virama) | ∅ / ɨ (Annahme) | ◌ْ | `ŭ` oder Virama ergibt Sukun. Beispiel: kalkkēṇṭatu enthält das Sukun in كَلْ. |
 
-Hinweis zu e und ē: ◌٘ (Hauptform) oder ◌ࣣ (U+08E3, historisch). o und ō: ◌ٝ. Codepoints von ٘ und ٝ sind ungeprüft; U+08E3 ist nicht gegen die Code-Charts geprüft.
+Hinweis zu e und ē (M5): ◌٘ (U+0658, ARABIC MARK NOON GHUNNA) ist die Hauptform, ◌ࣣ (U+08E3, ARABIC TURNED DAMMA BELOW) eine belegte Variante. Unicode führt U+08E3 als "Extended vowel sign for Arwi". o und ō (M6): ◌ٗ (U+0657, ARABIC INVERTED DAMMA) ist die Hauptform (Beispieltext von Wikipedia, Malayalamozhi), ◌ٝ (U+065D, ARABIC REVERSED DAMMA) die Variante der Wikipedia-Tabelle. Die Codepoints sind aus dem Seitentext per Python bestimmt, nicht gegen die Code-Charts geprüft.
