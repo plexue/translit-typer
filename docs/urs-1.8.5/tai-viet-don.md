@@ -6,7 +6,7 @@ Gemeinsames (Quellen, Entscheidungen, Aufbau, Töne, Auslaute, Sonderzeichen) st
 
 ## Konsonanten
 
-Status aller Zeilen: Tasten bestätigt (C1, C2), IPA und Fußnoten Entwurf, 2026-12-05. Tasten: klein = niedrige Form, groß = hohe Form (A2). kho, cho und pho gibt es nur im Tai Dón.
+Status aller Zeilen: Tasten bestätigt (C1, C2), IPA und Fußnoten bestätigt (K1 bis K9), 2026-12-05. Tasten: klein = niedrige Form, groß = hohe Form (A2). kho, cho und pho gibt es nur im Tai Dón.
 
 | Name | Niedrig | Hoch | U+ niedrig / hoch | IPA | Tasten niedrig / hoch |
 |--|--|--|--|--|--|
@@ -41,7 +41,7 @@ Quelle: Wikipedia, Unicode-Namensliste, r12a, Brase 2008. Im Tai Dón stehen ro 
 
 ## Labialisierte Anlaute
 
-Status: Entwurf, 2026-12-05 (K4). Velar plus ꪫ (high vo, U+AAAB). Quelle: Wikipedia (Tai Dón).
+Status: Schreibung bestätigt (K4), Tasten Entwurf (B3), 2026-12-05. Velar plus ꪫ (high vo, U+AAAB). Quelle: Wikipedia (Tai Dón).
 
 | Anlaut | Schreibung niedrig / hoch | Tasten niedrig / hoch |
 |--|--|--|
@@ -90,4 +90,4 @@ Hinweise:
 
 ## Eingabe
 
-Schema-Kennung: twh (A1). Status: A1 bis A4 und C1 bis C4 bestätigt, B1 bis B4 Entwurf, 2026-12-05. Die Regeln 1 bis 7 gelten wie in tai-viet-dam.md. Unterschiede zum Tai Dam: ee ergibt ◌ꪸ, e ergibt ◌ꪷ, oo ergibt ◌ꪺ, o ergibt immer ◌ꪮ (C4); die Tasten ia, uea, ua, aaw und ap entfallen; ung und um ergeben ꪶ◌ꪉ und ꪶ◌ꪣ.
+Schema-Kennung: twh (A1). Status: A1 bis A4, B1, B4 und C1 bis C4 bestätigt, B2 und B3 Entwurf, 2026-12-05. Die Regeln 1 bis 7 gelten wie in tai-viet-dam.md (Tonzeichen B1 mit Diaspora-Zeichen beim Tai Dón als Annahme). Unterschiede zum Tai Dam: ee ergibt ◌ꪸ, e ergibt ◌ꪷ, oo ergibt ◌ꪺ, o ergibt immer ◌ꪮ (C4); die Tasten ia, uea, ua, aaw und ap entfallen; ung und um ergeben ꪶ◌ꪉ und ꪶ◌ꪣ.

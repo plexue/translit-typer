@@ -31,7 +31,7 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | T1 | Variantenschalter: Tai Dam / Tai Dón | bestätigt (Nutzer) | 2026-12-04 |
 | T2 | Die fünf Vorvokale (U+AAB5, AAB6, AAB9, AABB, AABC) stehen im Text vor dem Konsonanten. Eingabe: nach dem Konsonanten. | bestätigt (Nutzer) | 2026-12-04 |
 | T3 | Sonderzeichen U+AADB bis AADF wie im Abschnitt Sonderzeichen. Die Unicode-Namensliste stützt die Zuordnung. | Annahme (Nutzer) | 2026-12-04 |
-| T4 | Tonzeichen: beide Systeme erlaubt (Vietnam: Leerzeichen-Zeichen U+AAC0/AAC2; Diaspora: Kombinationszeichen U+AABF/AAC1). Vietnam-System ist der Standard. | bestätigt (Nutzer) | 2026-12-04 |
+| T4 | Tonzeichen: beide Systeme erlaubt (Vietnam: Leerzeichen-Zeichen U+AAC0/AAC2; Diaspora: Kombinationszeichen U+AABF/AAC1). Vietnam-System ist der Standard. Umgesetzt über B1. | bestätigt (Nutzer) | 2026-12-04 |
 
 ### Aufspaltung
 
@@ -47,10 +47,10 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | A2 | Klasse des Anlauts über Groß- und Kleinschreibung: klein = niedrig, groß = hoch | bestätigt (Nutzer) | 2026-12-05 |
 | A3 | Vokale werden nach dem Konsonanten getippt. Der Konverter setzt Vorvokale vor den ganzen Anlaut. | bestätigt (Nutzer) | 2026-12-05 |
 | A4 | Auslaute klein nach dem Vokal getippt. Ein Konsonant ist Auslaut, wenn kein Vokal folgt. | bestätigt (Nutzer) | 2026-12-05 |
-| B1 | Tonzeichen: ^ ergibt U+AAC0, ~ ergibt U+AAC2, am Silbenende (Vietnam-System). Die Diaspora-Zeichen U+AABF und U+AAC1 werden nicht in 1.8.5 gebaut, sondern als eigenes Issue vorgeschlagen. | Entwurf | 2026-12-05 |
+| B1 | Tonzeichen: `'`, `1` oder Akut auf einem Buchstaben des Vokals ergibt das 1. Zeichen (Töne 2 / 5), `^`, `2` oder Zirkumflex das 2. Zeichen (Töne 3 / 6). `~` entfällt. Eine einzelne `1` oder `2`, die ohne Leerzeichen an Buchstaben einer Silbe hängt und nicht von weiteren Ziffern gefolgt wird, ist ein Tonzeichen; alle anderen Ziffern bleiben Text. Bei zwei Tonangaben in einer Silbe gilt die erste. Vietnam-System (Standard): U+AAC0 und U+AAC2 am Silbenende. Diaspora-System: U+AABF und U+AAC1 nach dem Anlaut und nach den kombinierenden Vokalzeichen, vor nachgestellten Vokalbuchstaben. Auswahl über die Variantenliste mit vier Einträgen: Tai Dam, Tai Dam (Diaspora-Töne), Tai Dón, Tai Dón (Diaspora-Töne). Diaspora-Töne beim Tai Dón: Annahme. | bestätigt (Nutzer) | 2026-12-05 |
 | B2 | Trenner \ beendet die Silbe und wird nicht ausgegeben. | Entwurf | 2026-12-05 |
 | B3 | Labialisierung über eigene Konsonantentasten kw, khw, ngw, xw (auch Kw, Khw, Ngw, Xw), Ausgabe Konsonant plus U+AAAB. kweh ergibt ꪵꪀꪫꪥ, kehw ergibt ꪵꪀꪫ (V15, V16). | Entwurf | 2026-12-05 |
-| B4 | Ein Vokal ohne Konsonant bekommt U+AAAE (/ʔ/, Taste q); Q davor ergibt U+AAAF. | Entwurf | 2026-12-05 |
+| B4 | Ein Vokal am Silbenanfang ohne Konsonant erhält U+AAAE (niedrig) oder U+AAAF (hoch). Kurzform: Die Schreibung des ersten Vokalbuchstabens bestimmt die Klasse (klein = niedrig, groß = hoch). Alternativ steht explizit `q` oder `Q` davor. Beide Formen sind gültig. Ein Großbuchstabe zählt nur am Silbenanfang. | bestätigt (Nutzer) | 2026-12-05 |
 | C1 | Konsonanten-Tasten aus dem Zeichennamen (k, x, g, ng, c, ch, s, ny, d, t, th, n, b, p, ph, f, m, y, r, l, v, h, q); bei mehreren Buchstaben gilt die längste Übereinstimmung | bestätigt (Nutzer) | 2026-12-05 |
 | C2 | kh, ch und ph nur im Tai Dón; im Tai Dam bleiben sie Text | bestätigt (Nutzer) | 2026-12-05 |
 | C3 | Vokale mit längster Übereinstimmung (ue vor u, uea vor ue, aaw vor aa, ee vor e); an, am, ay, aue und ap sind eigene Vokaltasten, a + n oder a + m trennt man mit \ | bestätigt (Nutzer) | 2026-12-05 |
@@ -64,13 +64,13 @@ Umschrift der Laute: ASCII-Digraphen (C1 bis C4).
 |--|--|--|--|
 | K1 | go /ɡ/: nur Fremdwörter und Namen, in beiden Varianten | bestätigt (Nutzer) | 2026-12-05 |
 | K2 | khho: IPA /x/, Fußnote /kʰ/ (Deutung nach Gedney) | bestätigt (Nutzer) | 2026-12-05 |
-| K3 | co und cho: IPA /tɕ/ und /tɕʰ/, Fußnote /t͡ɕ/ | Entwurf | 2026-12-05 |
-| K4 | Abschnitt "Labialisierte Anlaute" in den Variantendateien | Entwurf | 2026-12-05 |
-| K5 | ro /r/: nur Fremdwörter und Namen, in beiden Varianten (nicht in den Anlautlisten von Wikipedia, Tai Dam und Tai Dón) | Entwurf | 2026-12-05 |
-| K6 | do /d/: Fußnote Tai Dam [ɗ] oder [l] | Entwurf | 2026-12-05 |
-| K7 | bo /b/: Fußnote Tai Dam [ɓ] | Entwurf | 2026-12-05 |
-| K8 | yo /j/: Fußnote [z] (beide Varianten) | Entwurf | 2026-12-05 |
-| K9 | vo /v/: Fußnote Tai Dam [b~ɓ]; Tai Dón wahrscheinlich Sonorant, ergänzt [w] im Auslaut | Entwurf | 2026-12-05 |
+| K3 | co und cho: IPA /tɕ/ und /tɕʰ/, Fußnote [t͡ɕ] und [t͡ɕʰ] (cho nur Tai Dón) | bestätigt (Nutzer) | 2026-12-05 |
+| K4 | Abschnitt "Labialisierte Anlaute" in den Variantendateien | bestätigt (Nutzer) | 2026-12-05 |
+| K5 | ro /r/: nur Fremdwörter und Namen, in beiden Varianten (nicht in den Anlautlisten von Wikipedia, Tai Dam und Tai Dón) | bestätigt (Nutzer) | 2026-12-05 |
+| K6 | do /d/: Fußnote Tai Dam [ɗ] oder [l] | bestätigt (Nutzer) | 2026-12-05 |
+| K7 | bo /b/: Fußnote Tai Dam [ɓ] | bestätigt (Nutzer) | 2026-12-05 |
+| K8 | yo /j/: Fußnote Tai Dam selten [z], Tai Dón oft [z] im Anlaut | bestätigt (Nutzer) | 2026-12-05 |
+| K9 | vo /v/: Fußnote Tai Dam [b~ɓ]; Tai Dón wahrscheinlich Sonorant, ergänzt [w] im Auslaut | bestätigt (Nutzer) | 2026-12-05 |
 
 ### Vokal-Entscheidungen (Durchsprache in Vierergruppen)
 
@@ -101,7 +101,7 @@ Abugida, links nach rechts, Unicode-Block U+AA80 bis U+AADF. 24 Konsonanten in j
 
 ## Töne
 
-Status: Entwurf, 2026-12-04. Sechs Töne. Niedrige Anlautform: Töne 1-3. Hohe Anlautform: Töne 4-6. Zwei Tonzeichen genügen, zusammen mit der Klasse des Anlauts.
+Status: Entwurf, 2026-12-04; Ergänzung geschlossene Silben und Stellung 2026-12-05. Sechs Töne. Niedrige Anlautform: Töne 1-3. Hohe Anlautform: Töne 4-6. Zwei Tonzeichen genügen, zusammen mit der Klasse des Anlauts. Die folgende Tabelle gilt für offene Silben.
 
 | Klasse | Zeichen | Ton | IPA (Tai Dam, r12a) |
 |--|--|--|--|
@@ -112,7 +112,14 @@ Status: Entwurf, 2026-12-04. Sechs Töne. Niedrige Anlautform: Töne 1-3. Hohe A
 | hoch | 1. Zeichen | 5 | /˦/ |
 | hoch | 2. Zeichen | 6 | /˧˩/ |
 
-Zwei gleichwertige Systeme für die Tonzeichen (T4: beide erlaubt, Vietnam-System Standard):
+In geschlossenen Silben (Auslaut p, t, k, ʔ) gilt ohne Zeichen (r12a):
+
+| Klasse | Zeichen | Ton | IPA (Tai Dam, r12a) |
+|--|--|--|--|
+| niedrig, geschlossene Silbe | kein | 2 | /˦˥/ |
+| hoch, geschlossene Silbe | kein | 5 | /˦/ |
+
+Zwei gleichwertige Systeme für die Tonzeichen (T4: beide erlaubt, Vietnam-System Standard; Eingabe und Auswahl siehe B1):
 
 | Zeichen | U+ | Unicode-Name | Art | Entspricht | Ton |
 |--|--|--|--|--|--|
@@ -121,7 +128,7 @@ Zwei gleichwertige Systeme für die Tonzeichen (T4: beide erlaubt, Vietnam-Syste
 | ◌꪿ | AABF | MAI EK | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai nueng | 2 / 5 |
 | ◌꫁ | AAC1 | MAI THO | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai song | 3 / 6 |
 
-Stellung: Vietnam-System am Ende der Silbe nach allen anderen Elementen. Diaspora-System direkt nach dem Kombinationsvokal, sonst nach dem Anlaut (r12a). Beispiele laut r12a: ꪎꪲꫀ / ꪎꪲ꪿ (Ton 2), ꪐꪱꫂ / ꪐ꫁ꪱ (Ton 3).
+Stellung: Vietnam-System am Ende der Silbe nach allen anderen Elementen. Diaspora-System nach dem Anlaut und allen kombinierenden Vokalzeichen (ꪰ ꪲ ꪳ ꪴ ꪷ ꪸ ꪾ), vor nachgestellten Vokalbuchstaben (ꪱ ꪺ ꪽ) und vor dem Auslaut (r12a). Beispiele laut r12a: ꪎꪲꫀ / ꪎꪲ꪿ (Ton 2), ꪐꪱꫂ / ꪐ꫁ꪱ (Ton 3). Diaspora-Zeichen beim Tai Dón: Annahme, r12a beschreibt sie nur für Tai Dam und Thai Song.
 
 Hinweis: Das frühe Proposal L2/06-041 nannte die Klassen umgekehrt (hoch = 1-3). Gültig ist die Fassung des Unicode Standards (niedrig = 1-3). Brase 2008 erklärt den Unterschied: Linguisten bezeichnen Töne 1-3 als "hohe Serie", die Tai in Vietnam als "niedrig". Die Unicode-Namen folgen dem Sprachgebrauch der Tai.
 
@@ -158,11 +165,12 @@ Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r
 
 ## Offene Punkte
 
-1. Eingabeschema: A1 bis A4 und C1 bis C4 bestätigt, B1 bis B4 Entwurf. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) sind nicht gebaut (B1).
-2. Konsonanten: Gruppe 1 bestätigt (K1, K2); Gruppe 2 teilweise (K3, K4 Entwurf); Gruppen 3 bis 6 liegen als Entwurf vor (K5 bis K9), die Bestätigung steht aus.
+1. Eingabeschema: A1 bis A4, B1, B4 und C1 bis C4 bestätigt, B2 und B3 Entwurf. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
+2. Konsonanten: K1 bis K9 bestätigt.
 3. Schriftart für die Anzeige: nicht geprüft (Omniglot und Wikipedia nennen die SIL Tai Heritage Pro).
 4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
 5. Tai Dón ◌ꪝꪾ /am/: mit Brase 2008, Abschnitt 2.13.4, abgleichen (im Abruf nicht lesbar).
 6. Brase 2008, Tabelle 2.13: Sonderformen für /ak/, /aʔ/ und /aŋ/ nicht gelesen.
 7. V7 und V8 sind Annahmen und brauchen einen Beleg oder eine Bestätigung.
 8. Code, Tests und Registrierung des Konverters (neue Datei unter src/): nicht begonnen.
+9. Kennungen der vier Einträge in der Variantenliste (B1): offen. Diaspora-Töne beim Tai Dón: Annahme.
