@@ -219,4 +219,4 @@ Tai Dón (twh, twhd):
 11. Umsetzung von T5 bis T9: nicht gelesen sind src/37-notes-a.js, index.html (data-for) und tests/notes.test.js; ob der Vollständigkeitstest die Kindschemata ohne Eintrag in den Listen akzeptiert, ist offen.
 12. Jinping-Dai: eigenes Issue, Meilenstein 1.9.9.
 13. V9 und V14: am 2026-12-05 bestätigt. Brase 2008, Abbildung der Auslaute für Phong Thổ, Mộc Châu und Yên Châu ist ein Bild und im Text nicht lesbar. Chan 2022 (L2/22-272) und die SIL-Tabelle nach Lauten: nicht gelesen.
-14. Schrifteinstellung vowp (Tai Heritage Pro) für ꪚꪾ im Browser testen; die Angaben von r12a und SIL weichen im Wortlaut ab.
+14. ◌ꪚꪾ (/ap/, V9, V10) mit Noto Sans Tai Viet (T10) im Browser testen: Ob die Schrift die Folge ꪚꪾ richtig zusammensetzt, ist nicht geprüft. Die Schrifteinstellung vowp gehört zu Tai Heritage Pro (nicht gewählt, Issue #237); ob Noto sie kennt, ist nicht belegt.
