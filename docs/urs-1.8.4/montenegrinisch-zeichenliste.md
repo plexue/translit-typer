@@ -2,7 +2,7 @@
 
 Stand: 05.12.2026. Grundlage sind [Wikipedia en: Montenegrin alphabet](https://en.wikipedia.org/wiki/Montenegrin_alphabet) (Buchstaben, vollständig gelesen) und [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) (IPA, vollständig gelesen). Die Zeilen 1 bis 32 in A sind am 05.12.2026 bestätigt, ebenso die Abschnitte B bis E (Entscheidungen M5 bis M13 in `montenegrinisch.md`).
 
-Die Spalte „Beispiel“ zeigt Eingabe → Ausgabe, je Zeile zwei bis drei (M14). „(Omniglot)“ und „(Wikipedia)“ bedeuten: Wort und kyrillische Schreibung stehen in der Quelle. „(Annahme)“ bedeutet: Das Wort stammt nicht aus einer gelesenen Quelle und die Ausgabe ist mit einer Nachbildung der Regeln berechnet, nicht mit der Engine. „-“ heißt: Das Schema ändert die Eingabe nicht.
+Die Spalte „Beispiel“ zeigt Eingabe → Ausgabe, je Zeile zwei bis drei (M14). „(Omniglot)“ heißt: Wort und kyrillische Schreibung stehen im Beispieltext auf der Omniglot-Seite (dort laut Omniglot aus ru.wikipedia übernommen). „(Wikipedia)“ heißt: Wort und kyrillische Schreibung stehen in der Wikipedia-Quelle. „(Annahme)“ bedeutet: Das Wort stammt nicht aus einer gelesenen Quelle und die Ausgabe ist mit einer Nachbildung der Regeln berechnet, nicht mit der Engine. „-“ heißt: Das Schema ändert die Eingabe nicht.
 
 ## A. Buchstaben
 

@@ -10,12 +10,13 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 |---|---|
 | [Wikipedia en: Montenegrin alphabet](https://en.wikipedia.org/wiki/Montenegrin_alphabet) | vollständig |
 | [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) | vollständig |
-| [Omniglot: Montenegrin](https://www.omniglot.com/writing/montenegrin.htm) | Ausschnitt (Beispieltext lateinisch und kyrillisch gelesen; Alphabettabellen und Excel nicht im Text) |
+| [Omniglot: Montenegrin](https://www.omniglot.com/writing/montenegrin.htm) | Ausschnitt (Seitentext gelesen; die Alphabettabellen fehlen im Text, das Excel ist nicht lesbar; der kyrillische Beispieltext stammt laut Omniglot aus ru.wikipedia; Tabellenquelle laut Omniglot: mylanguages.org) |
 | `src/00-cyrillic-basis.js` (`CORE`, `mk`, Karte `sr`) | vollständig |
 | `src/32-cyrillic-kartvelian.js` (Karte `cnr`) | Ausschnitt (nur Suchausschnitt) |
 | `docs/urs-1.8.5/varianten.md` | Ausschnitt (nur Suchausschnitt) |
 | `docs/urs-1.8.4/akzent-slawisch.md` | vollständig |
-| languages.fandom.com, eurphon.info | nicht gelesen |
+| [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; kein Eintrag für Montenegrinisch; Serbisch (Standard Ekavian) ist vorhanden) |
+| languages.fandom.com, Seite „Montenegrin“ | nicht gelesen (Abruf fehlgeschlagen, nur Suchausschnitt) |
 
 ## Ist-Stand
 
@@ -48,8 +49,8 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 ## Offene Punkte
 
 - Die Beispiele sind mit einer Nachbildung der Regeln berechnet, nicht mit der Engine; Ausnahmen sind in der Spalte als Omniglot oder Wikipedia belegt.
-- Fragen: `montenegrinisch-fragen.md` (F10 und F11 offen, F5 und F6 offen).
+- Fragen: `montenegrinisch-fragen.md` (F5, F6, F10 und F11 offen; F5 und F6 mit dem Befund vom 05.12.2026).
 - Nächster Schritt: Link zum Bearbeiten der Tabelle auf GitHub, danach Vorschlag eines Layout-Tests im Browser.
 - Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: Code und Tests brauchen eine eigene Bestätigung.
 - Regel B10 in `docs/urs-allgemein/urs-beispiele.md`: eigener Branch und PR, die Datei wird vorher neu gelesen.
-- Links (de/en, Omniglot) zu languages.fandom.com und eurphon.info: einfügen, wenn vorhanden.
+- Links (de/en, Omniglot): eurphon.info hat keinen Eintrag zu Montenegrinisch; ein Link auf die Fandom-Seite folgt nur auf Wunsch, die Seite ist nicht gelesen.
