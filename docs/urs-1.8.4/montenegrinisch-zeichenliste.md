@@ -86,6 +86,4 @@ Großschreibung (M13), alle Beispiele Annahme:
 | Regel | Eingabe | Ausgabe | Beispiele (Annahme, außer Wikipedia) |
 |---|---|---|---|
 | Trenner `\` (M8) | `nad\živjeti` | надживјети | Wikipedia (Wort); `z\jenica` → зјеница; `s\jutra` → сјутра; `t\jerati` → тјерати; `c\jelina` → цјелина |
-| Digraph mit Großbuchstaben (M9) | `Ljubav`, `LJUBAV` | Љубав, ЉУБАВ | `ProLjeće` → ПроЉеће; `NJIVA` → ЊИВА; `Džep` → Џеп; `DŽEP` → ЏЕП |
-
-Offen (F9): `lJ`, `nJ` und `dŽ` (nur der zweite Buchstabe groß).
+| Digraph mit Großbuchstaben (M9) | `Ljubav`, `LJUBAV` | Љубав, ЉУБАВ | `ProLjeće` → ПроЉеће; `NJIVA` → ЊИВА; `Džep` → Џеп; `DŽEP` → ЏЕП; `lJudi` → Људи; `nJiva` → Њива; `dŽep` → Џеп |

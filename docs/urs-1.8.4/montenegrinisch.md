@@ -38,7 +38,7 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | M6 | Zusätzliche Eingaben: `zj` für ź, `sj` für ś, `tj` und `cj` für ć. | bestätigt | 05.12.2026 |
 | M7 | Aliase `dj`, `zh`, `ch`, `dzh` und `sh` bleiben (F1). Belegt ist nur `dj`; die übrigen sind Entscheidung des Nutzers. | bestätigt | 05.12.2026 |
 | M8 | Der Trenner `\` verhindert Digraphe (`lj`, `nj`, `dž`) und die Eingaben aus M6 (F2). | bestätigt | 05.12.2026 |
-| M9 | Digraphe in jeder Großschreibung (`Lj`, `LJ`, `Nj`, `NJ`, `Dž`, `DŽ`), auch in der Wortmitte, ergeben Љ, Њ und Џ (F3). Offen: `lJ`, `nJ`, `dŽ` (F9). | bestätigt, Rest offen | 05.12.2026 |
+| M9 | Digraphe in jeder Großschreibung (`Lj`, `LJ`, `Nj`, `NJ`, `Dž`, `DŽ`), auch in der Wortmitte, ergeben Љ, Њ und Џ (F3). Auch `lJ`, `nJ` und `dŽ` (nur der zweite Buchstabe groß) ergeben Љ, Њ und Џ (F9). | bestätigt | 05.12.2026 |
 | M10 | `c`, `s` und `z` ergeben immer ц, с und з, auch bei ASCII-Schreibung (F4). | bestätigt | 05.12.2026 |
 | M11 | `qu` → кв (das `u` entfällt), `q` allein → кв, `w` → в, `x` → кс. | bestätigt | 05.12.2026 |
 | M12 | `y` → ј direkt vor einem Vokal (`a e i o u`), sonst и. | bestätigt | 05.12.2026 |
@@ -48,7 +48,7 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 ## Offene Punkte
 
 - Die Beispiele sind mit einer Nachbildung der Regeln berechnet, nicht mit der Engine; Ausnahmen sind in der Spalte als Omniglot oder Wikipedia belegt.
-- Fragen: `montenegrinisch-fragen.md` (F9 bis F11 offen, F5 und F6 offen).
+- Fragen: `montenegrinisch-fragen.md` (F10 und F11 offen, F5 und F6 offen).
 - Nächster Schritt: Link zum Bearbeiten der Tabelle auf GitHub, danach Vorschlag eines Layout-Tests im Browser.
 - Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: Code und Tests brauchen eine eigene Bestätigung.
 - Regel B10 in `docs/urs-allgemein/urs-beispiele.md`: eigener Branch und PR, die Datei wird vorher neu gelesen.
