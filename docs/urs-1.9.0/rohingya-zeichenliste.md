@@ -50,7 +50,7 @@ Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepo
 | 𐴟 | U+10D1F | VOWEL U (u-for) | ◌ُ | u | u | Entwurf |
 | 𐴠 | U+10D20 | VOWEL E (e-for) | ◌ࣦ | e | e | Entwurf |
 | 𐴡 | U+10D21 | VOWEL O (o-for) | ◌ࣤ (Zuordnung Annahme) | o (R9) | o | bestätigt (R9) |
-| — | — | offenes ɔ (alleinstehendes LETTER A, siehe F13) | ◌ࣥ oder offen | offen | ɔ | Entwurf (F13) |
+| — | — | offenes ɔ (alleinstehendes LETTER A, siehe F13) | offen | offen | ɔ | Entwurf (F13) |
 
 ## B2. Diphthonge (R9)
 
@@ -59,7 +59,7 @@ Stand: 05.12.2026. Status je Zeile: Entwurf. Quellen: Unicode-Tafel 18.0 (Codepo
 | 𐴡𐴗 | ◌ࣥ (Annahme) | ou | o̯u̯ | bestätigt (R9, Variante A) |
 | 𐴡𐴙 | offen | oi | oi̯ | Annahme (R9) |
 
-Beleg: Polytranslator nennt 1𐴁𐴡𐴗 für bou und 𐴁𐴡𐴙 für boi; r12a beschreibt die Halbvokale als Gleitlaute neben dem Hauptvokal.
+Beleg: Polytranslator nennt 𐴁𐴡𐴗 für bou und 𐴁𐴡𐴙 für boi; r12a beschreibt die Halbvokale als Gleitlaute neben dem Hauptvokal.
 
 ## C. Zeichen und Töne
 
