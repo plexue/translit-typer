@@ -38,4 +38,4 @@ Gelesen am 2026-11-29: `src/00-cyrillic-basis.js`, `src/04-cyrillic-more.js`, `s
 
 ## Offene Punkte
 
-- Die offenen Punkte dieser Version stehen als Issues: #128, #129, #130 und #131; der Umfang steht in `umfang.md`.
+- Die offenen Punkte dieser Version stehen als Issues; der Umfang steht im Meilenstein 1.8.4 (Stand 2026-12-05); Entscheidungen zum Umfang: `entscheidungen.md`.
