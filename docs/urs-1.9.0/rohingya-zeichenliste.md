@@ -1,0 +1,93 @@
+# Rohingya: Zeichenliste, Hanifi und Arabisch parallel (Entwurf)
+
+Stand: 05.12.2026. Grundlage ist die Tabelle in [Wikipedia en: Hanifi Rohingya script](https://en.wikipedia.org/wiki/Hanifi_Rohingya_script) (vollständig gelesen). Spalten „Arabisch“, „Latein (Wikipedia)“ und „IPA“ sind dort übernommen. Die Spalte „Eingabe“ ist die Rohingyalish-Eingabe nach R1 und R2; Abweichungen von Wikipedia stehen in der Spalte „Hinweis“. Codepoints und Namen: Unicode-Tafel 18.0. Quellengewichtung nach R10. Alle Zeilen: Entwurf, außer wo ein Beschluss genannt ist.
+
+Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Beschlüsse.
+
+## A. Konsonanten
+
+| Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
+|---|---|---|---|---|---|---|---|
+| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, siehe F12) | /ɔ/, /ʔ/ | Wert ɔ strittig (F13) |
+| 𐴁 | U+10D01 | BA | ب | b | b | /b/ | |
+| 𐴂 | U+10D02 | PA | پ | p | p | /p/ | |
+| 𐴃 | U+10D03 | TA | ت, ط | t | t | /t/ | V3 |
+| 𐴄 | U+10D04 | TTA | ٹ | th | th | /ʈ/ | |
+| 𐴅 | U+10D05 | JA | ج | j | j | /ɟ/ | |
+| 𐴆 | U+10D06 | CA | چ | ch | ch | /c/ | |
+| 𐴇 | U+10D07 | HA | ح, ه | h, h' | h, h' | /h/ | V1, V3 |
+| 𐴈 | U+10D08 | KHA | خ | h, kh | kh | /x/ | V1 |
+| 𐴉 | U+10D09 | FA | ف | f | f | /f/ | |
+| 𐴊 | U+10D0A | DA | د, ض | d | d | /d/ | V3 |
+| 𐴋 | U+10D0B | DDA | ڈ | dh | dh | /ɖ/ | |
+| 𐴌 | U+10D0C | RA | ر | r | r | /ɾ/ | |
+| 𐴍 | U+10D0D | RRA | ڑ | ç | ç | /ɽ/ | |
+| 𐴎 | U+10D0E | ZA | ز, ذ, ظ | z | z | /z/ | V3 |
+| 𐴏 | U+10D0F | SA | س, ث, ص | s | s | /s/ | V3 |
+| 𐴐 | U+10D10 | SHA | ش | c | c | /ʃ/ | |
+| 𐴑 | U+10D11 | KA | ک, ق | k | k | /k/ | V3 |
+| 𐴒 | U+10D12 | GA | گ | g | g | /ɡ/ | |
+| 𐴓 | U+10D13 | LA | ل | l | l | /l/ | |
+| 𐴔 | U+10D14 | MA | م | m | m | /m/ | |
+| 𐴕 | U+10D15 | NA | ن | n | n | /n/ | |
+| 𐴖 | U+10D16 | WA | و | v | w, v | /ʋ/, /v/ | R8 (bestätigt): `w` Hauptform |
+| 𐴗 | U+10D17 | KINNA WA | و | u | (Diphthong, V2) | /u̯/ (Cluster oder Diphthong) | |
+| 𐴘 | U+10D18 | YA | ي | y | y | /j/ | |
+| 𐴙 | U+10D19 | KINNA YA | ي | i | (Diphthong, V2) | /i̯/ (Cluster oder Diphthong) | |
+| 𐴚 | U+10D1A | NGA (gan) | ڠ | ng | ng | /ŋ/ | F6 |
+| 𐴛 | U+10D1B | NYA (nayya) | ني | ny | ny | /ɲ/ | |
+| 𐴜 | U+10D1C | VA (U+10D1C) | — | — | offen (R3, F8) | — | Wikipedia führt VA nicht in der Tabelle; Aufnahme nach R3 |
+
+## B. Vokale
+
+| Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
+|---|---|---|---|---|---|---|---|
+| 𐴝 | U+10D1D | aa-for | ◌َ | a | a | /a/ | |
+| 𐴞 | U+10D1E | i-for | ◌ِ | i | i | /i/ | |
+| 𐴟 | U+10D1F | u-for | ◌ُ | u | u | /u/ | |
+| 𐴠 | U+10D20 | e-for | ◌ࣦ | e | e | /e/ | |
+| 𐴡 | U+10D21 | o-for | ◌ࣤ, ◌ࣥ | o | o (V2: auch ou) | /o/ | R9 siehe V2 |
+
+## C. Zeichen und Töne
+
+| Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
+|---|---|---|---|---|---|---|---|
+| 𐴢 | U+10D22 | Sakin | ◌ۡ | none | (keine) | keine | Vokalunterdrückung |
+| 𐴣 | U+10D23 | Na Khonna | ں, ◌ً, ◌ࣧ, ◌ٍ, ◌ࣩ, ◌ٌ, ◌ࣨ | ñ (volle Letter) | ñ | /◌̃/ | Nasalierung; V3. Gegenüber dem Stand vom 05.12.2026 korrigiert: ◌ٌ statt ◌ࣱ (so in Wikipedia) |
+| 𐴤 | U+10D24 | Harbai | ◌࣪ / ◌࣭ | á (Akut) | á | /˥/ kurzer hoher Ton | R4 |
+| 𐴥 | U+10D25 | Tela (Unicode: Tahala, F3) | ◌࣫ / ◌࣮ | áa (Akut am ersten) | áa | /˥˩/ langer fallender Ton | R4; V6 |
+| 𐴦 | U+10D26 | Tana | ◌࣬ / ◌࣯ | aá (Akut am zweiten) | aá | /˨˦/ langer steigender Ton | R4; V6 |
+| 𐴧 | U+10D27 | Tassi | (nicht in der Tabelle; im Beispieltext Schadda ◌ّ) | (nicht in der Tabelle) | Doppelbuchstabe (V4) | Gemination | F9 |
+
+## D. Ziffern
+
+| Ziffer | Codepoint | Zahlname Latein (Wikipedia) | Zahlname Hanifi | Zahlname Arabisch |
+|---|---|---|---|---|
+| 𐴰 (0) | U+10D30 | sifír | 𐴏𐴞𐴉𐴞𐴥𐴌 | سِفِ࣭رۡ |
+| 𐴱 (1) | U+10D31 | ek | 𐴀𐴠𐴑 | اࣦكۡ |
+| 𐴲 (2) | U+10D32 | dui | 𐴊𐴟𐴘 | دُيۡ |
+| 𐴳 (3) | U+10D33 | tin | 𐴃𐴞𐴕 | تِنۡ |
+| 𐴴 (4) | U+10D34 | sair | 𐴏𐴝𐴙𐴌 | سَيۡرۡ |
+| 𐴵 (5) | U+10D35 | fañs | 𐴉𐴝𐴣𐴏𐴢 | فَنسۡ |
+| 𐴶 (6) | U+10D36 | só | 𐴏𐴡𐴥 | سࣤ࣪ |
+| 𐴷 (7) | U+10D37 | háñt | 𐴇𐴝𐴥𐴣𐴃𐴢 | حَ࣪نتۡ |
+| 𐴸 (8) | U+10D38 | añctho | 𐴀𐴝𐴣𐴐𐴄𐴡 | اَنشۡٹࣤ |
+| 𐴹 (9) | U+10D39 | no | 𐴕𐴡 | نࣤ |
+
+Ziffern im Arabischen: Wikipedia nennt nur die Zahlnamen, keine arabischen Ziffernzeichen; offen (F10). Hanifi-Ziffern laufen von links nach rechts (Annahme nach r12a).
+
+## E. Zusätzliche arabische Zeichen
+
+In der Wikipedia-Tabelle fehlen die Zeichen ڤ, غ, ࢪ, ࢫ, ࢬ. Das Zeichen ࢬ steht im Titelwort „Ruaingga“ (رُحَ࣪ڠۡگَ࣪ࢬ) der Wikipedia-Seite. Die Zuordnung ist offen (F7).
+
+## Variantenvorschläge (Vorschlag, nicht beschlossen)
+
+| Nr. | Vorschlag | Begründung | Status |
+|---|---|---|---|
+| V1 | Eingabe `h` ergibt HA (𐴇), `kh` ergibt KHA (𐴈). Wikipedia nennt `h` für beide. | Eindeutige Eingabe; `h'` bleibt HA. | Vorschlag |
+| V2 | `ou` ergibt O (𐴡), im Arabischen ◌ࣥ; `o` ergibt O, im Arabischen ◌ࣤ; `oi` ergibt O plus KINNA YA (𐴡𐴙). Wikipedia nennt für O beide arabischen Zeichen und kein `ou`. | Folgt der Wikipedia-Tabelle und dem IOM-Wörterbuch; `ou` ist in Rohingyalish ein Vokal, kein Diphthong. Ändert R9 (Variante A, O plus KINNA WA). | Vorschlag, ändert R9 |
+| V3 | Wo Wikipedia mehrere arabische Zeichen nennt (zum Beispiel ت, ط), gilt das erste als Standard bei der Ausgabe; die übrigen sind Zusatzzeichen. | Ohne Regel ist die Ausgabe nicht eindeutig. | Vorschlag |
+| V4 | Tassi: Doppelbuchstabe in der Eingabe (kk, tt, gg) ergibt Konsonant plus Tassi; im Arabischen die Schadda. | Beispieltext Wikipedia (beggun, Schadda im arabischen Text). | Vorschlag |
+| V5 | Zahlnamen als Beispielwörter für die Beispiele (genau drei) nutzen. | Wikipedia liefert die Zahlnamen in drei Schriften. | Vorschlag |
+| V6 | Die Tonzeichen folgen Wikipedia (Tela: lang fallend, Tana: lang steigend). Der Unicode-Antrag (Pandey) nennt Tela steigend und Tana fallend. | R4 sagt „nach Wikipedia“. Widerspruch bleibt in F3 und wird dort notiert. | Vorschlag |
+| V7 | Das alleinstehende A (𐴀) steht nur als Träger (F12), nicht als Wert ɔ aus der Eingabe. | Der Unicode-Antrag sagt: A ist nur Träger. | Vorschlag, F13 |

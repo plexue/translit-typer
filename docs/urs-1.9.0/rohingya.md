@@ -1,0 +1,56 @@
+# Rohingya: Hanifi und arabische Schrift (Entwurf)
+
+Stand: 05.12.2026. Issues #253 (Hanifi) und #254 (Arabisch), Meilenstein 1.9.0. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
+
+Zeichentabellen: `rohingya-zeichenliste.md`. Fragen und Widersprüche: `rohingya-fragen.md`.
+
+## Quellen und Lesestand
+
+| Quelle | Lesestand |
+|---|---|
+| [Unicode-Tafel Hanifi Rohingya (Version 18.0)](https://www.unicode.org/charts/PDF/U10D00.pdf) | vollständig |
+| [Wikipedia en: Hanifi Rohingya script](https://en.wikipedia.org/wiki/Hanifi_Rohingya_script) | vollständig |
+| [Wikipedia en: Rohingya language](https://en.wikipedia.org/wiki/Rohingya_language) | vollständig |
+| [r12a: Hanifi Rohingya orthography notes](https://r12a.github.io/scripts/rohg/rhg.html) (Stand 06.10.2026) | vollständig |
+| [Omniglot: Hanifi Rohingya](https://www.omniglot.com/writing/hanifi.htm) | Ausschnitt (Text gelesen; Zeichentabelle als Excel und PDF nicht gelesen) |
+| [Omniglot: Rohingya](https://www.omniglot.com/writing/rohingya.htm) | Ausschnitt (Tabellen für Arabisch und Latein nicht im Text; nur die Hinweise gelesen) |
+| [Endangered Alphabets: Hanifi Rohingya](https://www.endangeredalphabets.net/alphabets/hanifi-rohingya/) | vollständig |
+| [Polytranslator: Hanifi Rohingya Alphabet](https://www.polytranslator.com/alphabet/hanifi-rohingya/) | vollständig (nicht bewertete Quelle) |
+| [Rohingyalish Book 1 (Rohingya Language Foundation)](https://www.rohingyalanguage.com/wp-content/uploads/2016/02/3-RohingyalishBook-1-April-2014-Rev-4-reduced-size.compressed-twice.pdf) | Ausschnitt (Alphabet- und Vokalseiten) |
+| [IOM Rohingya Dictionary: Einleitung (Rohingyalish, Hanifi, Fonna)](https://rohingyadictionary.org/intro) | Ausschnitt (Einleitung, Zuordnungstabelle und Verbtabelle gelesen; die Wörterbucheinträge selbst nicht gelesen; nicht bewertete Quelle) |
+| [abahziz0/rohingya-tools (GitHub)](https://github.com/abahziz0/rohingya-tools) | Ausschnitt (nur README; die Regeln im Ordner `converter/` nicht gelesen, Abruf fehlgeschlagen) |
+| Omniglot-PDF der Zeichentabelle, Wikipedia de: Rohingya, writingsystems.info, rohingyahub.org | nicht gelesen (Abruf fehlgeschlagen) |
+| languages.fandom.com | nicht gelesen (kein Treffer auf dieser Domain) |
+| eurphon.info | nicht gelesen (kein Treffer) |
+| find.bible, rohingya.co | nur Suchausschnitt, nicht gelesen |
+
+## Ist-Stand
+
+- Eine Rohingya-Id wurde in `src/34-regions.js` (Grundliste) und `src/35-scriptgroups.js` nicht gefunden (beide Dateien gelesen). Die übrigen Dateien in `src/` sind nicht auf Inhalte durchsucht.
+- `docs/urs-1.8.5/arabisch-schema.md` (Stand 03.12.2026) ist gelesen und wird für Rohingya nicht als Grundlage verwendet (R2).
+- Schriftart Hanifi: Noto Sans Hanifi Rohingya (laut Omniglot, Wikipedia und r12a; r12a nennt zusätzlich Rohingya Noories One). Schriftart für die arabischen Zusatzzeichen: offen.
+
+## Entscheidungen
+
+| Nr. | Entscheidung | Status | Datum |
+|---|---|---|---|
+| R1 | Rohingyalish (Latein mit á, ç, ñ) ist die Grundlage der Eingabe für Hanifi. Einzelheiten klären wir beim Durchgehen der Tabelle. | bestätigt | 05.12.2026 |
+| R2 | Rohingya-Arabisch hat dieselbe Grundlage (Rohingyalish), nicht das Arabisch-Schema aus #205, weil die Sprache grundverschieden von Arabisch ist. | bestätigt | 05.12.2026 |
+| R3 | Der Buchstabe VA (U+10D1C, laut Unicode nicht mehr in Gebrauch) wird aufgenommen. Ob als Variante, klären wir bei der Tabelle. | bestätigt (Aufnahme), Variante offen | 05.12.2026 |
+| R4 | Tonzeichen wie bei Wikipedia: á, áa, aá. | bestätigt | 05.12.2026 |
+| R5 | Beide Schriften kommen in vorhandene Gruppen. | bestätigt | 05.12.2026 |
+| R6 | Hanifi: Schriftgruppe „Weitere Schriften“. Arabisch: Schriftgruppe „Arabische Schrift“. Beide: Region „Südasien“. | bestätigt (Vorschlag freigegeben) | 05.12.2026 |
+| R7 | Die Zeichentabelle zeigt Hanifi und Arabisch parallel, mit IPA. | bestätigt | 05.12.2026 |
+| R8 | F4: Die Eingaben `w` und `v` ergeben beide WA (U+10D16) und im Arabischen و. `w` gilt als Hauptform, `v` als zugelassene Eingabe (Lehnwörter). IPA /ʋ/ und /v/. | bestätigt (Variante A) | 05.12.2026 |
+| R9 | F5: Latein `o` ergibt O (U+10D21), `ou` ergibt O plus KINNA WA (U+10D17), `oi` ergibt O plus KINNA YA (U+10D19). Arabisch: `o` ◌ࣤ, `ou` ◌ࣥ. Das offene ɔ (alleinstehendes A) siehe F13. | bestätigt (Variante A); `oi` und die Zuordnung der arabischen Zeichen sind Annahme | 05.12.2026 |
+| R10 | Gewichtung der Quellen bei Widersprüchen, nach Art des Belegs: 1. Unicode-Tafel (nur Codepoints und Namen). 2. Belegte Texte von Schriftkundigen (IOM-Wörterbuch, Beispieltexte bei r12a und Wikipedia). 3. Beschreibende Fachquellen (r12a, Wikipedia, Omniglot, Endangered Alphabets). 4. Quellen ohne erkennbare Herkunft (Polytranslator): nur Hinweis, allein gilt eine Aussage als Annahme. 5. Automatisch erzeugte Daten (Mozilla-Lexikon, Konverter): kein Beleg. Für Arabisch gelten das IOM-Wörterbuch (Fonna) und Wikipedia, für Latein das Rohingyalish-Buch. Zwei unabhängige Texte schlagen eine Beschreibung. | Entwurf | 05.12.2026 |
+| R11 | Sakin (U+10D22, Vokalunterdrückung): Die Umwandlung erzeugt es nie automatisch. Die Eingabe `^` direkt nach einem Konsonanten setzt es (Beispiel `ot^` ergibt 𐴀𐴡𐴃𐴢). Beim Rückweg (Hanifi nach Latein) wird es ignoriert. Das arabische Sukun prüfen wir nach Abschluss von Hanifi. Ob die vorhandene Engine (`^` als Virama in den Brahmi-Schriften) für Hanifi taugt, ist nicht geprüft. | bestätigt (Variante A, Eingabe `^` gewünscht) | 05.12.2026 |
+| R12 | Hanifi hat keinen inhärenten Vokal: Konsonantenzeichen sind reine Konsonanten. Die Umwandlung fügt nie einen Vokal ein; ein Konsonant ohne Vokalbuchstaben in der Eingabe bleibt nackt. Jeder Vokalbuchstabe der Eingabe ergibt sein Vokalzeichen hinter dem Konsonanten. Beleg: Unicode-Antrag L2/16-311R (§ 3.1) und die Beispieltexte bei Wikipedia. Widerspruch: Die frühere Fassung des Antrags (L2/15-278R) nennt einen inhärenten Vokal /ɔ/. Offen bleiben der Träger A (F12), das alleinstehende A und ɔ (F13), `ou` (R9) und Doppelvokale. | bestätigt | 05.12.2026 |
+| R13 | Doppelvokale (Hanifi): Länge und Betonung stehen über die Tonzeichen, nicht über wiederholte Vokalzeichen. Waagerechte Länge ohne Akut (`aa`, `ee`, `ii`, `oo`, `uu`) ergibt ein einzelnes Vokalzeichen ohne Marke. `á` ergibt Vokal plus Harbai (U+10D24), `áa` Vokal plus Tela (U+10D25), `aá` Vokal plus Tana (U+10D26), gemäß der Wikipedia-Tabelle. Rückweg (Hanifi nach Latein): Es entsteht nie `aa`; der Unterschied zwischen `a` und `aa` geht verloren. Belege: Wikipedia (Tabelle und Sprachseite), Unicode-Antrag L2/16-311R (§ 4.3, § 4.6), r12a, IOM-Wörterbuch (`zaa` als 𐴎𐴝). Offen: F14, das Tonzeichen für ein einzelnes `á` (r12a und IOM-Wörterbuch schreiben U+10D25, die Wikipedia-Probe U+10D24), `oou` und `ou` (R9). Arabisch folgt nach Abschluss von Hanifi. | bestätigt (Variante A) | 05.12.2026 |
+
+## Offene Punkte
+
+- Zeichentabelle durchgehen (Hanifi und Arabisch), danach Link zum Bearbeiten auf GitHub.
+- Widersprüche und Fragen: `rohingya-fragen.md`.
+- Ids, Schemadateien in `src/`, Beispiele (genau drei), Hinweise, Tests: erst nach bestätigter Tabelle. Code und Tests brauchen eine eigene Bestätigung.
+- Links (de/en, Omniglot) zu languages.fandom.com und eurphon.info: einfügen, wenn vorhanden.
