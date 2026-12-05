@@ -172,8 +172,10 @@ Status: Annahme, 2026-12-04 (T3). Tasten bestätigt (C7), 2026-12-05. Quelle: Un
 | AADB | ꫛ | SYMBOL KON | Person | `{kon}`, `:kon:` |
 | AADC | ꫜ | SYMBOL NUENG | eins | `{nueng}`, `:nueng:` |
 | AADD | ꫝ | SYMBOL SAM | Wiederholung | `{sam}`, `:sam:` |
-| AADE | (kein Glyph in der Quelle) | SYMBOL HO HOI | Textanfang in Liedern und Gedichten | `{ho}`, `:ho:`, `<<` |
-| AADF | (kein Glyph in der Quelle) | SYMBOL KOI KOI | Textende in Liedern und Gedichten | `{koi}`, `:koi:`, `>>` |
+| AADE | ꫞ | SYMBOL HO HOI | Textanfang in Liedern und Gedichten | `{ho}`, `:ho:`, `<<` |
+| AADF | ꫟ | SYMBOL KOI KOI | Textende in Liedern und Gedichten | `{koi}`, `:koi:`, `>>` |
+
+Bedeutung von AADE und AADF nach Brase 2007 (N3220, Ausschnitt gelesen).
 
 Interpunktion: ASCII (Wikipedia, r12a). Ziffern: keine eigenen, ASCII-Ziffern (r12a).
 
@@ -209,7 +211,7 @@ Tai Dón (twh, twhd):
 1. Eingabeschema: A1 bis A4, B1 bis B4, C1 bis C7 und T5 bis T9 bestätigt. Die Diaspora-Tonzeichen (U+AABF, U+AAC1) werden über B1 gebaut.
 2. Konsonanten: K1 bis K9 bestätigt.
 3. Schriftart für die Anzeige: Noto Sans Tai Viet (T10). Lizenz und Einbindung offen, siehe Issue #237.
-4. Sonderzeichen AADE und AADF: kein Glyph in der Quelle.
+4. Sonderzeichen AADE und AADF: Glyphen vorhanden (Unicode-Namensliste, Wikipedia). Ob Noto Sans Tai Viet sie enthält, ist nicht geprüft; Test zusammen mit Punkt 14.
 5. Brase 2008, Abschnitt 2.13.4 (zu ◌ꪝꪾ /am/ im Tai Dón): im Abruf nicht lesbar, nicht gelesen. Die Reihenfolge ist durch V11 entschieden.
 6. Brase 2008, Tabelle 2.13: Sonderformen für /ak/, /aʔ/ und /aŋ/ nicht gelesen.
 7. V7 und V8: am 2026-12-05 bestätigt (vorher Annahmen).
