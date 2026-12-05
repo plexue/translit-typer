@@ -8,7 +8,7 @@ Variantenvorschläge V1 bis V7 stehen am Ende. Sie sind Vorschläge, keine Besch
 
 | Hanifi | Codepoint | Name | Arabisch (Wikipedia) | Latein (Wikipedia) | Eingabe | IPA (Wikipedia) | Hinweis |
 |---|---|---|---|---|---|---|---|
-| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, siehe F12) | /ɔ/, /ʔ/ | Wert ɔ strittig (F13) |
+| 𐴀 | U+10D00 | A | ا, ع | - | (Träger, automatisch, siehe R15) | /ɔ/, /ʔ/ | Wert ɔ strittig (F13) |
 | 𐴁 | U+10D01 | BA | ب | b | b | /b/ | |
 | 𐴂 | U+10D02 | PA | پ | p | p | /p/ | |
 | 𐴃 | U+10D03 | TA | ت, ط | t | t | /t/ | V3 |
