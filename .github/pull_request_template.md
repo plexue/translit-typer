@@ -27,10 +27,12 @@ Sonst "nicht belegt".
 
 -
 
+## Issues
+
+- Closes #n, nur wenn das Issue ganz erledigt ist
+
 ## Prüfliste
 
-- [ ] Offene Punkte stehen nur in der Plan-Datei (TODO-x.x.x.md), nicht zusätzlich in TODO.md
-- [ ] Tabellenzeile in TODO.md passt zur Plan-Datei
 - [ ] Entscheidungen sind in docs/urs-… mit Datum und Status abgelegt
 - [ ] CHANGES.md: nur angehängt, deletions = 0
 - [ ] Verweise in README.md, NOTICE.md, CHANGES.md, Code und Tests geprüft (bei Umbenennen, Verschieben oder Aufteilen)
