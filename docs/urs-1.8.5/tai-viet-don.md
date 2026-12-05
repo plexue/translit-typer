@@ -73,7 +73,7 @@ Status aller Zeilen: Tasten bestätigt (C3, C4, C5, C6), übrige Spalten Entwurf
 
 (1) auch /ɯ/ (Wikipedia, Tai Dón). (2) auch /ɤ/ (Wikipedia, Tai Dón).
 
-Nicht im Tai Dón: ꪹ◌ allein (V7), ꪹ◌ꪱ (V14), ◌ꪚꪾ (V9). Die Zeichen AAB6 (ꪶ◌) und AAB9 (ꪹ◌) kommen nur in den folgenden Regeln vor.
+Nicht im vietnamesischen Tai Dón: ꪹ◌ allein (V7), ꪹ◌ꪱ (V14), ◌ꪚꪾ (V9, im Jinping-Dai belegt, siehe #231). Die Zeichen AAB6 (ꪶ◌) und AAB9 (ꪹ◌) kommen nur in den folgenden Regeln vor.
 
 Schreibregeln des Tai Dón (Wikipedia, nach Brase 2008):
 
