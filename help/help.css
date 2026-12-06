@@ -1,0 +1,9 @@
+body{margin:0;font:16px/1.5 system-ui,"Noto Sans",sans-serif;color:#222;background:#fff}
+main{max-width:46rem;margin:0 auto;padding:1rem}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #bbb;padding:.25rem .5rem;text-align:left;vertical-align:top}
+th{background:#f0f0f0}
+blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:4px solid #bbb;background:#f7f7f7}
+blockquote p{margin:.25rem 0}
+code{font-family:ui-monospace,Consolas,monospace}
+@media print{main{max-width:none;padding:0}a{color:inherit}tr{break-inside:avoid}thead{display:table-header-group}}

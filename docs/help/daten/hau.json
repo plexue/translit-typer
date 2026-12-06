@@ -1,0 +1,40 @@
+{
+  "schema": "hau",
+  "quellen": {
+    "r12a-ha": { "titel": "r12a, Arabic (Hausa, Warsh Kano) orthography notes", "url": "https://r12a.github.io/scripts/arab/ha.html" }
+  },
+  "eintraege": {
+    "b": { "ipa": [ { "wert": "b", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "ɓ": { "ipa": [ { "wert": "ɓ", "quelle": ["r12a-ha"] } ], "hinweis": "Warsh-Form; Hafs nutzt ٻ", "status": "Entwurf", "datum": "2026-12-05" },
+    "t": { "ipa": [ { "wert": "t", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "d": { "ipa": [ { "wert": "d", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "ɗ": { "ipa": [ { "wert": "ɗ", "quelle": ["r12a-ha"] } ], "hinweis": "gelegentlich auch د", "status": "Entwurf", "datum": "2026-12-05" },
+    "c": { "ipa": [ { "wert": "t͡ʃ", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "j": { "ipa": [ { "wert": "d͡ʒ", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "k": { "ipa": [ { "wert": "k", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "ƙ": { "ipa": [ { "wert": "kʼ", "quelle": ["r12a-ha"] } ], "hinweis": "Warsh-Form; Hafs nutzt ق", "status": "Entwurf", "datum": "2026-12-05" },
+    "g": { "ipa": [ { "wert": "ɡ", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "ʼ": { "ipa": [ { "wert": "ʔ", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "f": { "ipa": [ { "wert": "f~ɸ", "quelle": ["r12a-ha"] } ], "hinweis": "Warsh-Form; Hafs nutzt ف", "status": "Entwurf", "datum": "2026-12-05" },
+    "s": { "ipa": [ { "wert": "s", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "z": { "ipa": [ { "wert": "z", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "h": { "ipa": [ { "wert": "h", "quelle": ["r12a-ha"] } ], "hinweis": "bei Koranischen Namen oft ه", "status": "Entwurf", "datum": "2026-12-05" },
+    "m": { "ipa": [ { "wert": "m", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "n": { "ipa": [ { "wert": "n", "quelle": ["r12a-ha"] } ], "hinweis": "Warsh-Form; Hafs nutzt ن", "status": "Entwurf", "datum": "2026-12-05" },
+    "w": { "ipa": [ { "wert": "w", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "r": { "ipa": [ { "wert": "ɾ", "quelle": ["r12a-ha"] }, { "wert": "ɽ", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "l": { "ipa": [ { "wert": "l", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "y": { "ipa": [ { "wert": "j", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "ƴ": { "ipa": [ { "wert": "ʔʲ", "quelle": ["r12a-ha"] } ], "hinweis": "IPA-Notation uneinheitlich (ʔʲ, j̰)", "status": "Entwurf", "datum": "2026-12-05" },
+    "sh": { "ipa": [ { "wert": "ʃ", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "ts": { "ipa": [ { "wert": "sʼ~t͡sʼ", "quelle": ["r12a-ha"] } ], "hinweis": "Kano-Dialekt t͡sʼ, sonst sʼ", "status": "Entwurf", "datum": "2026-12-05" },
+    "kw": { "ipa": [ { "wert": "kʷ", "quelle": ["r12a-ha"] }, { "wert": "kʲ", "quelle": ["r12a-ha"] } ], "hinweis": "Verwendung wenig belegt, meist ungeschrieben", "status": "Entwurf", "datum": "2026-12-05" },
+    "gw": { "ipa": [ { "wert": "ɡʷ", "quelle": ["r12a-ha"] }, { "wert": "ɡʲ", "quelle": ["r12a-ha"] } ], "hinweis": "Verwendung wenig belegt, meist ungeschrieben", "status": "Entwurf", "datum": "2026-12-05" },
+    "ƙw": { "ipa": [ { "wert": "kʷʼ", "quelle": ["r12a-ha"] }, { "wert": "kʲʼ", "quelle": ["r12a-ha"] } ], "hinweis": "Verwendung wenig belegt, meist ungeschrieben", "status": "Entwurf", "datum": "2026-12-05" },
+    "a": { "ipa": [ { "wert": "a~ɐ~ə", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "e": { "ipa": [ { "wert": "e", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "i": { "ipa": [ { "wert": "i~ɪ~ɨ", "quelle": ["r12a-ha"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "o": { "ipa": [ { "wert": "o", "quelle": ["r12a-ha"] } ], "hinweis": "gleiches Zeichen wie u", "status": "Entwurf", "datum": "2026-12-05" },
+    "u": { "ipa": [ { "wert": "u~ʊ~ʉ", "quelle": ["r12a-ha"] } ], "hinweis": "gleiches Zeichen wie o", "status": "Entwurf", "datum": "2026-12-05" }
+  }
+}

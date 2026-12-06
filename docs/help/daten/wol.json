@@ -1,0 +1,40 @@
+{
+  "schema": "wol",
+  "quellen": {
+    "wp-wolofal": { "titel": "Wikipedia, Wolofal alphabet", "url": "https://en.wikipedia.org/wiki/Wolofal" },
+    "wp-wolof": { "titel": "Wikipedia, Wolof language", "url": "https://en.wikipedia.org/wiki/Wolof_language" },
+    "r12a-wolof": { "titel": "r12a, Arabic (Wolofal) orthography notes", "url": "https://r12a.github.io/scripts/arab/wo.html" }
+  },
+  "eintraege": {
+    "b": { "ipa": [ { "wert": "b", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "c": { "ipa": [ { "wert": "c", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Buchstabe nicht im Arabischen (U+0756)", "status": "Entwurf", "datum": "2026-12-05" },
+    "d": { "ipa": [ { "wert": "d", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "f": { "ipa": [ { "wert": "ɸ", "quelle": ["wp-wolofal"] }, { "wert": "f", "quelle": ["wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "g": { "ipa": [ { "wert": "ɡ", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Buchstabe nicht im Arabischen", "status": "Entwurf", "datum": "2026-12-05" },
+    "h": { "ipa": [ { "wert": "h", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "j": { "ipa": [ { "wert": "ɟ", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "k": { "ipa": [ { "wert": "k", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "l": { "ipa": [ { "wert": "l", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "m": { "ipa": [ { "wert": "m", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "n": { "ipa": [ { "wert": "n", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "ñ": { "ipa": [ { "wert": "ɲ", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Buchstabe nicht im Arabischen (U+0767)", "status": "Entwurf", "datum": "2026-12-05" },
+    "ŋ": { "ipa": [ { "wert": "ŋ", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Buchstabe nicht im Arabischen (U+075D)", "status": "Entwurf", "datum": "2026-12-05" },
+    "p": { "ipa": [ { "wert": "p", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Buchstabe nicht im Arabischen (U+0752)", "status": "Entwurf", "datum": "2026-12-05" },
+    "q": { "ipa": [ { "wert": "q", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "r": { "ipa": [ { "wert": "r", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "s": { "ipa": [ { "wert": "s", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "t": { "ipa": [ { "wert": "t", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "w": { "ipa": [ { "wert": "w", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "zeigt auch die langen Vokale oo, óo und uu", "status": "Entwurf", "datum": "2026-12-05" },
+    "x": { "ipa": [ { "wert": "x", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] }, { "wert": "χ", "quelle": ["wp-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "y": { "ipa": [ { "wert": "j", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "zeigt auch die langen Vokale ee, ée und ii", "status": "Entwurf", "datum": "2026-12-05" },
+    "a": { "ipa": [ { "wert": "a", "quelle": ["wp-wolofal", "r12a-wolof"] }, { "wert": "ɐ", "quelle": ["wp-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "à": { "ipa": [ { "wert": "a", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Zeichen nicht im Arabischen; nur vor langem Konsonanten, kein langes à", "status": "Entwurf", "datum": "2026-12-05" },
+    "e": { "ipa": [ { "wert": "ɛ", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Zeichen nicht im Arabischen", "status": "Entwurf", "datum": "2026-12-05" },
+    "é": { "ipa": [ { "wert": "e", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Zeichen nicht im Arabischen", "status": "Entwurf", "datum": "2026-12-05" },
+    "ë": { "ipa": [ { "wert": "ə", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "langes ëe mit ع und ë-Zeichen", "status": "Entwurf", "datum": "2026-12-05" },
+    "i": { "ipa": [ { "wert": "i", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" },
+    "o": { "ipa": [ { "wert": "ɔ", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Zeichen nicht im Arabischen", "status": "Entwurf", "datum": "2026-12-05" },
+    "ó": { "ipa": [ { "wert": "o", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "hinweis": "Zeichen nicht im Arabischen", "status": "Entwurf", "datum": "2026-12-05" },
+    "u": { "ipa": [ { "wert": "u", "quelle": ["wp-wolofal", "wp-wolof", "r12a-wolof"] } ], "status": "Entwurf", "datum": "2026-12-05" }
+  }
+}
