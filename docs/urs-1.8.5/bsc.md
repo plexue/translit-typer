@@ -1,6 +1,6 @@
 # Bosnisch, Serbisch, Kroatisch (bsc): q, w, x, y und Digraph-Großschreibung
 
-Stand: 06.12.2026. Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; sie folgen aus M15 und M16 in `docs/urs-1.8.4/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: folgt.
+Stand: 06.12.2026. Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; sie folgen aus M15 und M16 in `docs/urs-1.8.4/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
 
 Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), `docs/urs-1.8.4/montenegrinisch.md` und `montenegrinisch-zeichenliste.md` (Abschnitte C und E).
 
