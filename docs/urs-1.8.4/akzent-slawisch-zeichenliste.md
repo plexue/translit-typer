@@ -41,7 +41,7 @@ Stand: 2026-12-06. Gilt für Groß- und Kleinbuchstaben. Quellen: `src/00-cyrill
 | `rue` | `а е ё є и і ї о у ы э ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
 | `rsk` | `а е є и ї о у ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
 | `bg` | `а е и о у ъ ю я` | bestätigt; `ъ` als Vokal ist Annahme |
-| `mk` | `а е и о у`, dazu `р` und `л` (immer) | bestätigt |
+| `mk` | `а е и о у`, dazu `р` und `л` (immer) | bestätigt; Gravis statt Akut (E23) |
 
 ## Russisch (`ru`)
 
@@ -107,3 +107,25 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
 
 Offen: Genaues Verhalten bei `yje´` und `y´je` (beide müssen möglich sein).
+
+## Makedonisch (`mk`)
+
+Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `у`, `r` zu `р`, `l` zu `л`, `j` zu `ј`. Gravis (U+0300) nach dem System von `bg`. Entscheidung: `akzent-slawisch.md`, E23.
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Vokal, `r` oder `l` + `` ` `` (U+0060) | Buchstabe + U+0300 | bestätigt |
+| Vokal, `r` oder `l` + `´` (U+00B4) | Buchstabe + U+0300 | bestätigt |
+| `à` U+00E0, `À` U+00C0 | `а`/`А` + U+0300 | bestätigt |
+| `è` U+00E8, `È` U+00C8 | `е`/`Е` + U+0300 | bestätigt |
+| `ì` U+00EC, `Ì` U+00CC | `и`/`И` + U+0300 (getrennt, E6) | bestätigt |
+| `ò` U+00F2, `Ò` U+00D2 | `о`/`О` + U+0300 | bestätigt |
+| `ù` U+00F9, `Ù` U+00D9 | `у`/`У` + U+0300 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | wie `à` | bestätigt |
+| `é` U+00E9, `É` U+00C9 | wie `è` | bestätigt |
+| `í` U+00ED, `Í` U+00CD | wie `ì` | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | wie `ò` | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | wie `ù` | bestätigt |
+| `ŕ` U+0155, `Ŕ` U+0154 | `р`/`Р` + U+0300 | bestätigt |
+| `ĺ` U+013A, `Ĺ` U+0139 | `л`/`Л` + U+0300 | bestätigt |
+| Nichtvokal (auch `ј`, `љ`, `њ`, `ѓ`, `ќ`, `ѕ`, `џ`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen | Annahme (aus E18 abgeleitet, nicht ausdrücklich bestätigt) |
