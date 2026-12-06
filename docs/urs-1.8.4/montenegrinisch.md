@@ -1,6 +1,6 @@
 # Montenegrinisch: Zeichenliste und Schema
 
-Stand: 05.12.2026. Issue #271, Meilenstein 1.8.4. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
+Stand: 06.12.2026. Issue #271, Meilenstein 1.8.4. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
 
 Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `montenegrinisch-fragen.md`. Zusammenhänge: `akzent-slawisch.md` (Akut bei `cnr`) und `docs/urs-allgemein/urs-beispiele.md` (Spalte „Beispiel“).
 
@@ -10,22 +10,26 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 |---|---|
 | [Wikipedia en: Montenegrin alphabet](https://en.wikipedia.org/wiki/Montenegrin_alphabet) | vollständig |
 | [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) | vollständig |
-| [Omniglot: Montenegrin](https://www.omniglot.com/writing/montenegrin.htm) | Ausschnitt (Seitentext gelesen; die Alphabettabellen fehlen im Text, das Excel ist nicht lesbar; der kyrillische Beispieltext stammt laut Omniglot aus ru.wikipedia; Tabellenquelle laut Omniglot: mylanguages.org) |
+| [Omniglot: Montenegrin](https://www.omniglot.com/writing/montenegrin.htm) | Ausschnitt (Seitentext gelesen; die Alphabettabellen fehlen im Text, das Excel ist nicht lesbar; der kyrillische Beispieltext stammt laut Omniglot aus ru.wikipedia) |
+| [mylanguages.org: Montenegrin Alphabet](https://mylanguages.org/montenegrin_alphabet.php) | vollständig (30 Buchstaben mit IPA, bestätigt M5; ś und ź fehlen dort) |
 | `src/00-cyrillic-basis.js` (`CORE`, `mk`, Karte `sr`) | vollständig |
+| `src/49-generic.js` (`convertGeneric`), `src/41-context.js` (`CTX`) | vollständig (Stand `main`, 06.12.2026) |
+| `src/43-keysof.js`, Stelle von `POSTPROCESS` | nicht gelesen |
 | `src/32-cyrillic-kartvelian.js` (Karte `cnr`) | Ausschnitt (nur Suchausschnitt) |
-| `docs/urs-1.8.5/varianten.md` | Ausschnitt (nur Suchausschnitt) |
+| `docs/urs-1.8.5/varianten.md` | vollständig (Stand `main`, 06.12.2026) |
 | `docs/urs-1.8.4/akzent-slawisch.md` | vollständig |
 | [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; kein Eintrag für Montenegrinisch; Serbisch (Standard Ekavian) ist vorhanden) |
-| languages.fandom.com, Seite „Montenegrin“ | nicht gelesen (Abruf fehlgeschlagen, nur Suchausschnitt) |
+| languages.fandom.com, worldlanguages.fandom.com (Seite „Montenegrin“) | nicht gelesen (Abruf fehlgeschlagen) |
 
 ## Ist-Stand
 
 - Eine URS zu Montenegrinisch gab es bisher nicht (Suche in `docs/` nach „Montenegrin“: nur `varianten.md`; Dateinamen nicht geprüft).
-- Das Schema `cnr` ist `SCHEMES.sr.map` plus `ś` → с und U+0301, `ź` → з und U+0301 (`src/32-cyrillic-kartvelian.js`). `sr` besteht aus `CORE` (a b v d e z k l m n o p r s t u f) und den Ergänzungen in `src/00-cyrillic-basis.js`.
-- `varianten.md`: Montenegrinisch ist getrennt von Serbisch (bestätigt).
+- Das Schema `cnr` ist `SCHEMES.sr.map` plus `ś` → с und U+0301, `ź` → з und U+0301 (`src/32-cyrillic-kartvelian.js`). `sr` besteht aus `CORE` (a b v d e z k l m n o p r s t u f) und den Ergänzungen in `src/00-cyrillic-basis.js`; `q`, `w`, `x`, `y` sind dort nicht abgebildet.
+- `varianten.md` D8: `sr` und `bs` werden in 1.8.5 durch `bsc` ersetzt, `cnr` bleibt getrennt und baut dann auf `bsc` auf.
+- `convertGeneric`: Kontextfunktionen (`CTX`) sehen nur das vorige Ausgabezeichen. Die Großschreibung prüft nur den ersten Buchstaben des Treffers, ein Wortbezug fehlt. Dadurch sind M9 (`lJ`, `nJ`, `dŽ`) und M13 (`Q`, `X` in Wörtern aus Großbuchstaben) ohne Änderung nicht umsetzbar; M11 und M12 gehen über feste Schlüssel (z. B. `ya`, `ye`).
 - `akzent-slawisch.md` nennt `cnr` in E2 (Akut), E5 (Kollision mit ś und ź wird nicht behandelt) und E10 (Taste ´). Ob der Akut gebaut ist, ist nicht gelesen.
-- Eine Nachbildung des Schemas gibt den kyrillischen Beispieltext von Omniglot Zeichen für Zeichen wieder. Die Eingabe-Engine ist nicht gelesen, die Nachbildung ist kein Test des Programms.
-- Nicht gelesen: Eingabe-Engine, Hinweise, App-Beispiele (`src/36-examples-a.js` nur als Suchausschnitt), Schriftart, Tests.
+- Eine Nachbildung des Schemas gibt den kyrillischen Beispieltext von Omniglot Zeichen für Zeichen wieder. Die Eingabe-Engine ist nur in `convertGeneric` und `CTX` gelesen, die Nachbildung ist kein Test des Programms.
+- Nicht gelesen: Hinweise, App-Beispiele (`src/36-examples-a.js` nur als Suchausschnitt), Schriftart, Tests.
 
 ## Entscheidungen
 
@@ -45,12 +49,14 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | M12 | `y` → ј direkt vor einem Vokal (`a e i o u`), sonst и. | bestätigt | 05.12.2026 |
 | M13 | Großschreibung: `Q` und `Qu` → Кв, `QU` → КВ, `X` → Кс, `W` → В, `Y` → Ј oder И nach M12; in Wörtern aus lauter Großbuchstaben `Q` → КВ, `X` → КС. | bestätigt | 05.12.2026 |
 | M14 | Je Zeile zwei bis drei Beispiele (Entwurf der Regel B10 für `urs-beispiele.md`, gilt nur für neue und überarbeitete Tabellen; die Regel ist dort noch nicht eingetragen). | bestätigt, B10 Entwurf | 05.12.2026 |
+| M15 | `convertGeneric` bekommt einen Schalter, der je Schema eingeschaltet wird. Er setzt M9 (auch `lJ`, `nJ`, `dŽ`) und die Großschreibung von `Q` und `X` in Wörtern aus Großbuchstaben (M13) um. Eingeschaltet für `cnr` und `bsc` (Serbisch, Bosnisch, Kroatisch); `bsc` bildet dann auch `q`, `w`, `x`, `y` nach M11 und M12 ab (Weg A). Andere Schemata bleiben unverändert. | bestätigt | 06.12.2026 |
+| M16 | Zeitpunkt (Option 2): In 1.8.4 bekommt `cnr` eine eigene Karte (`SCHEMES.sr.map` plus `q w x y` nach M11 und M12) und den Schalter; `sr` und `bs` bleiben in 1.8.4 unverändert. In 1.8.5 übernimmt `bsc` Karte und Schalter (`docs/urs-1.8.5/`), `cnr` baut dann auf `SCHEMES.bsc.map` auf. | bestätigt | 06.12.2026 |
 
 ## Offene Punkte
 
 - Die Beispiele sind mit einer Nachbildung der Regeln berechnet, nicht mit der Engine; Ausnahmen sind in der Spalte als Omniglot oder Wikipedia belegt.
-- Fragen: `montenegrinisch-fragen.md` (F5, F6, F10 und F11 offen; F5 und F6 mit dem Befund vom 05.12.2026).
+- Fragen: `montenegrinisch-fragen.md` (F7, F8 und F11 offen).
 - Nächster Schritt: Link zum Bearbeiten der Tabelle auf GitHub, danach Vorschlag eines Layout-Tests im Browser.
 - Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: Code und Tests brauchen eine eigene Bestätigung.
 - Regel B10 in `docs/urs-allgemein/urs-beispiele.md`: eigener Branch und PR, die Datei wird vorher neu gelesen.
-- Links (de/en, Omniglot): eurphon.info hat keinen Eintrag zu Montenegrinisch; ein Link auf die Fandom-Seite folgt nur auf Wunsch, die Seite ist nicht gelesen.
+- 1.8.5: Entscheidung zu `bsc` (M15, M16) kommt nach `docs/urs-1.8.5/` (D12 in `varianten.md`, neue Datei `bsc.md`) und in ein neues Issue.
