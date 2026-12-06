@@ -27,25 +27,27 @@ Auftrag des Nutzers (2026-12-06): Wortlaut siehe Issue #281.
 | L6 | Tabellenspalten | Vier Spalten als zwei Paare "Zeichen / Code", schmale Zeilen | bestätigt (Nutzer: "Ja") | 2026-12-06 |
 | L7 | Tabellenformat | Zielzeichen dezent hervorgehoben; Code zentriert und in Monospace | bestätigt | 2026-12-06 |
 | L8 | Zielschrift, Schriftgröße | In die Kopfzeile des Ausgabefelds | bestätigt (Nutzer: "Passt") | 2026-12-06 |
-| L9 | Unteres Drittel | Steuerzeile (Harakat falls vorhanden, Varianten, Markdown-Schalter, Kopieren, Beispiel, Leeren), darunter Sonderzeichen-Tasten und Eingabefeld | bestätigt (Nutzer: "Passt") | 2026-12-06 |
+| L9 | Unteres Drittel | Steuerzeile (Harakat falls vorhanden, Varianten, Markdown-Schalter, Kopieren, Beispiel, Leeren), darunter Sonderzeichen-Tasten und Eingabefeld | bestätigt (Nutzer: "Passt"); Sonderzeichen-Tasten ersetzt durch L28 | 2026-12-06 |
 | L10 | Breite | Das Desktop-Layout gilt ab 761 px; darunter bleibt das bisherige Layout | bestätigt (Nutzer: "Das passt so") | 2026-12-06 |
 | L11 | Verteilung der Zeichen | Spaltenweise auf die Paare (wie `splitColumns`) | bestätigt | 2026-12-06 |
 | L12 | Anzahl der Paare | Am Desktop immer zwei Paare "Zeichen / Code". `ruleColumnsFor` und sein Test bleiben unverändert; die Schwellen 560 und 980 px gelten mobil | bestätigt | 2026-12-06 |
 | L13 | Link "Eingabeschema" im Live-Hinweis | Öffnet am Desktop den Tab; mobil bleibt das bisherige Verhalten | bestätigt | 2026-12-06 |
 | L14 | Markdown | Optionen und Schalter in der Steuerzeile; die Vorschau belegt den Ausgabebereich | bestätigt | 2026-12-06 |
-| L15 | Sprachen, Beispiel, Leeren | "Sprachen" als Dropdown über dem Eingabefeld, zusammen mit den Sonderzeichentasten; das Overlay klappt nach oben über das Ausgabefeld. "Beispiel" und "Leeren" in der Steuerzeile | bestätigt | 2026-12-06 |
+| L15 | Sprachen, Beispiel, Leeren | "Sprachen" als Dropdown über dem Eingabefeld, zusammen mit den Sonderzeichentasten; das Overlay klappt nach oben über das Ausgabefeld. "Beispiel" und "Leeren" in der Steuerzeile | bestätigt; Sonderzeichentasten ersetzt durch L28 | 2026-12-06 |
 | L16 | Kopfzeilen | Die Kopfzeile der Seite bleibt unverändert. K-Schalter und Schriftgrößenleiste stehen in der Kopfzeile des Ausgabefelds neben "Zielschrift" | bestätigt | 2026-12-06 |
 | L17 | Bezeichnung, Zähler, Kopieren | "Eingabe (Latein)" und `inInfo` in der Leiste über dem Eingabefeld; `outInfo` in der Kopfzeile des Ausgabefelds; "Text/Markdown kopieren" und "HTML kopieren" in der Steuerzeile | bestätigt | 2026-12-06 |
 | L18 | Live-Hinweis "n Wörter nicht umgewandelt" | Eigene Zeile direkt unter dem Ausgabefeld, nur bei Bedarf | bestätigt | 2026-12-06 |
-| L19 | Hinweis unter den Feldern (`#hintWrap`) | Die Kurzfassung (zwei Zeilen) bleibt unter dem Ausgabefeld; "Mehr anzeigen" klappt sie auf. Sie wird aus `NOTES` erzeugt, nicht als zweite `<li data-for>`-Liste. Der volle Hinweis steht zusätzlich im Tab | bestätigt | 2026-12-06 |
+| L19 | Hinweis unter den Feldern (`#hintWrap`) | Die Kurzfassung (zwei Zeilen) bleibt unter dem Ausgabefeld; "Mehr anzeigen" klappt sie auf. Sie wird aus `NOTES` erzeugt, nicht als zweite `<li data-for>`-Liste. Der volle Hinweis steht zusätzlich im Tab | bestätigt; ersetzt durch L29 | 2026-12-06 |
 | L20 | Tabellenleiste | Kompakt: Filter, Zähler und "Alle n anzeigen" in einer Zeile; der Einleitungssatz entfällt | bestätigt | 2026-12-06 |
 | L21 | Breite der Tab-Spalte | Mindestens 400 px; die Hinweise stehen unter der Tabelle, ab etwa 1800 px daneben | bestätigt | 2026-12-06 |
 | L22 | `.info-grid` | Entfällt ab 761 px; mobil bleibt es | bestätigt | 2026-12-06 |
 | L23 | Umsetzung des Layouts | Neues HTML-Gerüst mit CSS-Raster: Beide Layouts (ab 761 px und darunter) entstehen nur per CSS, ohne Verschieben der Elemente per JS. Das mobile Layout entsteht im selben Gerüst (siehe L25) und kann später getrennt angepasst werden. Vor dem PR Test im Browser (mobil und Desktop) | bestätigt (Nutzer: "Schreibe den Doku-Commit für Variante b") | 2026-12-06 |
 | L24 | Höhe der rechten Spalte | Die rechte Spalte geht über die ganze Höhe der Karte; Steuerzeile und Eingabe liegen nur unter dem Ausgabefeld (etwa 2/3 der Breite) | bestätigt (Nutzer: "Lass die Spalte über die ganze Höhe gehen") | 2026-12-06 |
-| L25 | Mobile Anordnung (unter 761 px) | Einspaltiges Raster im selben Gerüst. Reihenfolge: Ausgabe, Live-Hinweis, Steuerzeile (Markdown, Kopieren, Beispiel, Leeren, Optionen), Eingabe mit "Sprachen", Kurzfassung der Hinweise, Seitenspalte (Eingabeschema, Hinweise). Gegenüber dem bisherigen Layout stehen die Schalter nicht mehr in den Fußzeilen der Felder. Der Umschaltpunkt 761 px aus L10 bleibt | bestätigt (Nutzer: "1. a") | 2026-12-06 |
+| L25 | Mobile Anordnung (unter 761 px) | Einspaltiges Raster im selben Gerüst. Reihenfolge: Ausgabe, Live-Hinweis, Steuerzeile (Markdown, Kopieren, Beispiel, Leeren, Optionen), Eingabe mit "Sprachen", Kurzfassung der Hinweise, Seitenspalte (Eingabeschema, Hinweise). Gegenüber dem bisherigen Layout stehen die Schalter nicht mehr in den Fußzeilen der Felder. Der Umschaltpunkt 761 px aus L10 bleibt | bestätigt (Nutzer: "1. a"); Kurzfassung der Hinweise ersetzt durch L29 | 2026-12-06 |
 | L26 | Umsetzung der Dateien | Die Änderungen an `index.html`, `style.css`, `script.js` und den Tests schreibt der Nutzer lokal; Perplexity liefert die Änderungen und prüft den Stand auf dem Branch | bestätigt (Nutzer: "das mache ich lokal") | 2026-12-06 |
 | L27 | Box "Bedienung und Hinweise" (`#allNotesBox`) | Startet am Desktop und mobil eingeklappt. Der Block in `script.js`, der sie ab 1000 px öffnet, entfällt | bestätigt (Nutzer: "Eingeklappt starten", "l27 ja") | 2026-12-06 |
+| L28 | Sonderzeichen-Tasten (`#keys`) | Entfallen überall (Desktop und mobil): Leiste, Code in `script.js`, CSS `.keys` und `.key`, Test "Tastenleiste" (#78, T1). Die Eingabe läuft über die normale Tastatur, der ASCII-Ersatz bleibt. Ersetzt die Tasten in L9 und L15 | bestätigt (Nutzer: "Überall weg") | 2026-12-06 |
+| L29 | Hinweisleiste unter dem Ausgabefeld (`#hintWrap`) | Entfällt: Titel, Kurzfassung, "Mehr anzeigen", `#ctxNotes`, Merker `translit.hintopen`. Der Hinweis zur Schrift steht in der Seitenspalte (`#sideHint`), die Notizen in `#allNotes`; mobil steht die Seitenspalte nach der Eingabe. Ersetzt L19 und die Kurzfassung in L25 | bestätigt (Nutzer: "Diese Hinweisleiste soll auch weg"); Geltung mobil: Annahme | 2026-12-06 |
 
 ## Erledigte Punkte
 
@@ -60,3 +62,4 @@ Die früheren offenen Punkte 1 bis 7 sind entschieden: 1 in L7, 2 in L11, 3 in L
 5. Meilenstein: Version 1.8.4 erst anlegen mit mindestens zwei konkreten Issues; bisher nur #281.
 6. Das mobile Layout soll später angepasst werden können (siehe L25).
 7. Form der Lieferung der Änderungen an den Nutzer (L26) ist noch zu klären.
+8. Tests anpassen (zu L28 und L29): Test "Tastenleiste" in `tests/ui-smoke.test.js` entfällt; Tests und Verweise zu `hintWrap`, `hintToggle` und `ctxNotes` prüfen; `README.md` Zeile 15 und der Satz in `index.html` Zeile 210 (Sonderzeichen) anpassen.
