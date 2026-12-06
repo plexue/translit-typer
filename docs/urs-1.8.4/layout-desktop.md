@@ -42,11 +42,11 @@ Auftrag des Nutzers (2026-12-06): Wortlaut siehe Issue #281.
 | L21 | Breite der Tab-Spalte | Mindestens 400 px; die Hinweise stehen unter der Tabelle, ab etwa 1800 px daneben | bestätigt | 2026-12-06 |
 | L22 | `.info-grid` | Entfällt ab 761 px; mobil bleibt es | bestätigt | 2026-12-06 |
 | L23 | Umsetzung des Layouts | Neues HTML-Gerüst mit CSS-Raster: Beide Layouts (ab 761 px und darunter) entstehen nur per CSS, ohne Verschieben der Elemente per JS. Das mobile Layout wird im neuen Gerüst wie bisher nachgebaut und kann später getrennt angepasst werden. Vor dem PR Test im Browser (mobil und Desktop) | bestätigt (Nutzer: "Schreibe den Doku-Commit für Variante b") | 2026-12-06 |
-| L24 | Höhe der rechten Spalte | Nur die obere Zone neben dem Ausgabefeld; Steuerzeile und Eingabe liegen darunter über die volle Breite | Annahme (Nutzer hat noch nicht geantwortet) | 2026-12-06 |
+| L24 | Höhe der rechten Spalte | Die rechte Spalte geht über die ganze Höhe der Karte; Steuerzeile und Eingabe liegen nur unter dem Ausgabefeld (etwa 2/3 der Breite) | bestätigt (Nutzer: "Lass die Spalte über die ganze Höhe gehen") | 2026-12-06 |
 
 ## Erledigte Punkte
 
-Die früheren offenen Punkte 1 bis 7 sind entschieden: 1 in L7, 2 in L11, 3 in L13, 4 in L14, 5 in L15, 6 in L4, 7 in L22. Punkt 8 (Wirkung auf Tests und `core.js`) ist unten unter 2 und 3 beschrieben.
+Die früheren offenen Punkte 1 bis 7 sind entschieden: 1 in L7, 2 in L11, 3 in L13, 4 in L14, 5 in L15, 6 in L4, 7 in L22. Punkt 8 (Wirkung auf Tests und `core.js`) ist unten unter 2 und 3 beschrieben. Der spätere Punkt zur Höhe der rechten Spalte ist in L24 entschieden.
 
 ## Offene Punkte
 
@@ -55,5 +55,4 @@ Die früheren offenen Punkte 1 bis 7 sind entschieden: 1 in L7, 2 in L11, 3 in L
 3. `tests/ascii.test.js`: Sinken die Nicht-ASCII-Zahlen von `index.html`, `script.js`, `style.css` oder `core.js`, wird die Zahl in ALTLASTEN im selben Commit gesenkt. Neuer Code nur mit Codepoints.
 4. `engine.js` und `worker.js` sind nicht gelesen.
 5. Meilenstein: Version 1.8.4 erst anlegen mit mindestens zwei konkreten Issues; bisher nur #281.
-6. L24 (Höhe der rechten Spalte) bestätigen oder ändern.
-7. Das mobile Layout soll später angepasst werden können; bis dahin bleibt es wie bisher.
+6. Das mobile Layout soll später angepasst werden können; bis dahin bleibt es wie bisher.
