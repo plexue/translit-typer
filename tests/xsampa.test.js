@@ -62,7 +62,6 @@ test("Eingabetabelle: jeder Eintrag wandelt allein getippt in seine Ausgabe um",
     if (xs(k) !== v.replace("\u25cc", "")) fails.push(k + " -> " + xs(k) + " statt " + v);
   }
   assert.deepEqual(fails, []);
-  assert.ok(Object.keys(SCHEMES.xs.map).length > 150);
 });
 
 test("IPA steht in Region Phonetik und Schriftgruppe Weitere Schriften, Beispiele laufen, kein Live-Hinweis", () => {

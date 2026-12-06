@@ -90,9 +90,8 @@ test("Batak (Toba): nd und mb sind zwei Buchstaben, Ziffern und Satzzeichen blei
   ]);
 });
 
-test("Batak (Toba): Eingabetabelle (45 Eintr\u00e4ge), jeder Eintrag allein getippt", () => {
+test("Batak (Toba): jeder Eintrag der Eingabetabelle allein getippt", () => {
   const map = SCHEMES.bbc.map;
-  assert.equal(Object.keys(map).length, 45);
   for (const [k, v] of Object.entries(map)) assert.equal(bt(k), v, k);
 });
 

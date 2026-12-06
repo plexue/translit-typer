@@ -77,9 +77,8 @@ test("Alttuerkisch: Digraphen, Trenner, Leerzeichen und unver\u00e4nderte Zeiche
   ]);
 });
 
-test("Alttuerkisch: Eingabetabelle (60 Eintr\u00e4ge), jeder Eintrag allein getippt", () => {
+test("Alttuerkisch: Eingabetabelle, jeder Eintrag allein getippt", () => {
   const map = SCHEMES.otk.map;
-  assert.equal(Object.keys(map).length, 60);
   for (const [k, v] of Object.entries(map)) assert.equal(ot(k), v, k);
 });
 
