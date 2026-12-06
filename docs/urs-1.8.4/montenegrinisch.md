@@ -14,7 +14,7 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | [mylanguages.org: Montenegrin Alphabet](https://mylanguages.org/montenegrin_alphabet.php) | vollständig (30 Buchstaben mit IPA, bestätigt M5; ś und ź fehlen dort) |
 | `src/00-cyrillic-basis.js` (`CORE`, `mk`, Karte `sr`) | vollständig |
 | `src/49-generic.js` (`convertGeneric`), `src/41-context.js` (`CTX`) | vollständig (Stand `main`, 06.12.2026) |
-| `src/43-keysof.js`, Stelle von `POSTPROCESS` | nicht gelesen |
+| `src/43-keysof.js` (Blob `2470fb3f`), `src/47-interface.js` (Blob `e9f3efbe`, Stelle von `POSTPROCESS`) | vollständig (06.12.2026) |
 | `src/32-cyrillic-kartvelian.js` (Karte `cnr`) | Ausschnitt (nur Suchausschnitt) |
 | `docs/urs-1.8.5/varianten.md` | vollständig (Stand `main`, 06.12.2026) |
 | `docs/urs-1.8.4/akzent-slawisch.md` | vollständig |
@@ -24,7 +24,7 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 ## Ist-Stand
 
 - Eine URS zu Montenegrinisch gab es bisher nicht (Suche in `docs/` nach „Montenegrin“: nur `varianten.md`; Dateinamen nicht geprüft).
-- Das Schema `cnr` ist `SCHEMES.sr.map` plus `ś` → с und U+0301, `ź` → з und U+0301 (`src/32-cyrillic-kartvelian.js`). `sr` besteht aus `CORE` (a b v d e z k l m n o p r s t u f) und den Ergänzungen in `src/00-cyrillic-basis.js`; `q`, `w`, `x`, `y` sind dort nicht abgebildet.
+- Das Schema `cnr` ist `SCHEMES.sr.map` plus `ś` → с und U+0301, `ź` → з und U+0301 (`src/32-cyrillic-kartvelian.js`). `sr` besteht aus `CORE` (a b v d e z k l m n o p r s t u f) und den Ergänzungen in `src/00-cyrillic-basis.js`; `q`, `w`, `x`, `y` sind dort nicht abgebildet. (Stand vor #282; seit #282 bilden `sr` und `bs` `q w x y`, `tj` und `cj` ab, siehe `serbisch.md`.)
 - `varianten.md` D8: `sr` und `bs` werden in 1.8.5 durch `bsc` ersetzt, `cnr` bleibt getrennt und baut dann auf `bsc` auf.
 - `convertGeneric`: Kontextfunktionen (`CTX`) sehen nur das vorige Ausgabezeichen. Die Großschreibung prüft nur den ersten Buchstaben des Treffers, ein Wortbezug fehlt. Dadurch sind M9 (`lJ`, `nJ`, `dŽ`) und M13 (`Q`, `X` in Wörtern aus Großbuchstaben) ohne Änderung nicht umsetzbar; M11 und M12 gehen über feste Schlüssel (z. B. `ya`, `ye`).
 - `akzent-slawisch.md` nennt `cnr` in E2 (Akut), E5 (Kollision mit ś und ź wird nicht behandelt) und E10 (Taste ´). Ob der Akut gebaut ist, ist nicht gelesen.
@@ -49,8 +49,8 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | M12 | `y` → ј direkt vor einem Vokal (`a e i o u`), sonst и. | bestätigt | 05.12.2026 |
 | M13 | Großschreibung: `Q` und `Qu` → Кв, `QU` → КВ, `X` → Кс, `W` → В, `Y` → Ј oder И nach M12; in Wörtern aus lauter Großbuchstaben `Q` → КВ, `X` → КС. | bestätigt | 05.12.2026 |
 | M14 | Je Zeile zwei bis drei Beispiele (Entwurf der Regel B10 für `urs-beispiele.md`, gilt nur für neue und überarbeitete Tabellen; die Regel ist dort noch nicht eingetragen). | bestätigt, B10 Entwurf | 05.12.2026 |
-| M15 | `convertGeneric` bekommt einen Schalter, der je Schema eingeschaltet wird. Er setzt M9 (auch `lJ`, `nJ`, `dŽ`) und die Großschreibung von `Q` und `X` in Wörtern aus Großbuchstaben (M13) um. Eingeschaltet für `cnr` und `bsc` (Serbisch, Bosnisch, Kroatisch); `bsc` bildet dann auch `q`, `w`, `x`, `y` nach M11 und M12 ab (Weg A). Andere Schemata bleiben unverändert. | bestätigt | 06.12.2026 |
-| M16 | Zeitpunkt (Option 2): In 1.8.4 bekommt `cnr` eine eigene Karte (`SCHEMES.sr.map` plus `q w x y` nach M11 und M12) und den Schalter; `sr` und `bs` bleiben in 1.8.4 unverändert. In 1.8.5 übernimmt `bsc` Karte und Schalter (`docs/urs-1.8.5/`), `cnr` baut dann auf `SCHEMES.bsc.map` auf. | bestätigt | 06.12.2026 |
+| M15 | `convertGeneric` bekommt einen Schalter, der je Schema eingeschaltet wird. Er setzt M9 (auch `lJ`, `nJ`, `dŽ`) und die Großschreibung von `Q` und `X` in Wörtern aus Großbuchstaben (M13) um. Eingeschaltet für `cnr` und `bsc` (Serbisch, Bosnisch, Kroatisch); `bsc` bildet dann auch `q`, `w`, `x`, `y` nach M11 und M12 ab (Weg A). Andere Schemata bleiben unverändert. | bestätigt; der Mechanismus „Schalter in `convertGeneric`“ ist nicht gebaut (`src/49-generic.js` ohne Schalter, gelesen 06.12.2026): `cnr` nutzt `CONVERTERS.cnr` und `POSTPROCESS.cnr` (`src/48a-montenegrin.js`), `sr`, `bs` und `mk` nutzen `CONVERTERS.slavsr` und `CONVERTERS.slavmk` sowie `POSTPROCESS` je Schema-Id (`src/48b-slavic-q.js`); das Verhalten nach M9 und M13 bleibt wie bestätigt | 06.12.2026 |
+| M16 | Zeitpunkt (Option 2): In 1.8.4 bekommt `cnr` eine eigene Karte (`SCHEMES.sr.map` plus `q w x y` nach M11 und M12) und den Schalter; `sr` und `bs` bleiben in 1.8.4 unverändert. In 1.8.5 übernimmt `bsc` Karte und Schalter (`docs/urs-1.8.5/`), `cnr` baut dann auf `SCHEMES.bsc.map` auf. | bestätigt; der Teil „`sr` und `bs` bleiben in 1.8.4 unverändert“ ist überholt durch S3 in `serbisch.md`: `sr` und `bs` bekommen `q w x y`, `tj`, `cj` und die Großschreibung in 1.8.4 (06.12.2026) | 06.12.2026 |
 | M17 | Folgen von M6 bekannt und gewollt: Für zwei einzelne Buchstaben statt ś, ź, ć braucht es den Trenner `\` (`s\jutra` → сјутра, `c\jelina` → цјелина; F7, F11). ś und ź über den Akut (`s´`) ergeben dieselbe Ausgabe wie `ś` (с plus U+0301), es gibt keine Kollision (F8). | bestätigt | 06.12.2026 |
 
 ## Offene Punkte
