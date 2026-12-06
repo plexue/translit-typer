@@ -2,7 +2,7 @@
 
 Stand: 2026-12-05. Status: siehe Tabelle.
 
-Bezug: Issue #235 "Hilfedateien Pro Schift in docs" (Titel seit 2026-12-05: "Hilfedateien pro Schrift in docs"), Meilenstein 1.8.4. Erweitert die Hilfeseiten aus #136. Der Pilot (Hausa Ajami, Mende, Lepcha) ist ueber PR #143 und #144 in `main`; #136 selbst ist offen (Meilenstein 1.9.9). Die Entscheidungen 1 bis 9 aus #136 (`docs/urs-1.8.5/hilfeseiten.md` auf `main`, Blob `07e13e6`) bleiben unveraendert gueltig; diese Datei enthaelt nur Neues.
+Bezug: Issue #235 "Hilfedateien Pro Schift in docs" (Titel seit 2026-12-05: "Hilfedateien pro Schrift in docs"), Meilenstein 1.8.4. Erweitert die Hilfeseiten aus #136. Der Pilot (Hausa Ajami, Mende, Lepcha) ist ueber PR #143 und #144 in `main`; #136 selbst ist offen (Meilenstein 1.9.9). Die Entscheidungen 1 bis 9 aus #136 (`docs/urs-1.9.9/hilfeseiten.md` auf `main`, verschoben am 2026-12-05 von `docs/urs-1.8.5/`; Blob vor der Verschiebung `07e13e6`) bleiben unveraendert gueltig; diese Datei enthaelt nur Neues.
 
 Auftrag des Nutzers (2026-12-05), Text von #235: Pro Schrift (aber inklusive ihrer Varianten) Eingabetabelle, Erklaerungen, Hinweise, Links. Vielleicht mit LaTeX > PDF. Moeglichst kleine Dateien. Sollen auf Server bereitstehen.
 

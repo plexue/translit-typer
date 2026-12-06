@@ -1,6 +1,6 @@
-# Palochka: Groß-/Kleinschreibung (Version 1.8.5)
+# Palochka: Groß-/Kleinschreibung (Version 1.8.8)
 
-Stand: 2026-12-02. Status: Entwurf. Issue #170 (Meilenstein: nicht gesetzt).
+Stand: 2026-12-02. Status: Entwurf. Issue #170 (Meilenstein 1.8.8). Verschoben am 2026-12-05 von `docs/urs-1.8.5/`.
 
 ## Auftrag und Ist-Stand
 
@@ -20,4 +20,4 @@ Befund (2026-12-02): Der Beispieltext in #126 nutzt an allen 17 Stellen Ӏ (U+04
 - Standardwert der Checkbox.
 - Liste aller Schemata mit Palochka erheben.
 - Verhalten der Engine bei Groß-/Kleinschreibung prüfen (nicht gelesen).
-- Meilenstein von #170 auf 1.8.5 setzen (eigene Bestätigung) und `docs/urs-1.8.5/umfang.md` prüfen (nicht vorhanden).
+- Erledigt: #170 hat den Meilenstein 1.8.8 (Stand 2026-12-05); für neue Versionen gibt es keine `umfang.md`.

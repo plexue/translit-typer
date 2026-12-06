@@ -1,6 +1,6 @@
 # Chinalugisch (kjj), Kyrillisch nach Alxas (1991)
 
-Stand: 2026-12-02. Status: Entwurf. Issue #126 (Meilenstein 1.8.4). Vorläufig nur die kyrillische Variante.
+Stand: 2026-12-02. Status: Entwurf. Issue #126 (Meilenstein 1.8.8). Vorläufig nur die kyrillische Variante.
 
 ## Auftrag und Ist-Stand
 
@@ -21,7 +21,7 @@ Auftrag des Nutzers (2026-12-02): zuerst „Wir verwenden das Alphabet von Deše
 | K4 | Nasalformen von Аь, Оь, Уь | entfällt mit K2 | bestätigt (Nutzer: „K2, k4, k3 und b1 bestätigt.“) | 2026-12-02 |
 | K5 | Taste `'` | bleibt als ь erhalten und gilt zusätzlich in Konsonantenkombinationen; Einzelheiten bei den Konsonanten | bestätigt (Einzelheiten offen) | 2026-12-02 |
 | B1 | Einzelnes Ӏ in „СаьӀаьлаьтир“ (Beispieltext) | Antwort des Nutzers: B, also „Саьгӏаьлаьтир“ (г ergänzt, ʕ nach Alxas). Das г ist geraten, Bedeutung des Wortes ungeklärt | bestätigt (Nutzer: „K2, k4, k3 und b1 bestätigt.“) | 2026-12-02 |
-| B2 | Codepoint der Palochka | verschoben nach Version 1.8.5 (Nutzer: „B2 in Version 1.8.5“); Entscheidung in `docs/urs-1.8.5/palochka.md` | verschoben | 2026-12-02 |
+| B2 | Codepoint der Palochka | verschoben nach Version 1.8.5 (Nutzer: „B2 in Version 1.8.5“); Entscheidung in `docs/urs-1.8.8/palochka.md` | verschoben | 2026-12-02 |
 
 ## Entscheidungen Tasten
 
@@ -64,5 +64,5 @@ Nicht geändert, offen: „джыьраь“ (ыь ist in keinem der Alphabete e
 
 - Tasten: allgemeine Tasten, Fortis, Ejektive, Pharyngale, `'` und Kürzel entschieden (T1 bis T12); offen sind die Trefferpriorität der Engine (nicht gelesen) und das Verhalten von `'` an unbelegten Stellen (Annahme: bleibt als Zeichen `'` stehen).
 - Beispieltext: „джыьраь“, „Кхунакхенд“; Änderung im Issue #126 nur auf ausdrücklichen Auftrag.
-- B2 (Palochka-Codepoint, Groß-/Kleinschreibung): siehe `docs/urs-1.8.5/palochka.md` (Version 1.8.5, Issue #170).
+- B2 (Palochka-Codepoint, Groß-/Kleinschreibung): siehe `docs/urs-1.8.8/palochka.md` (Version 1.8.5, Issue #170).
 - Beispiele (EXAMPLES, NOTES) für kjj anpassen.
