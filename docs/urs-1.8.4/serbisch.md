@@ -22,7 +22,8 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 | `src/49-generic.js` (Funktion `convertScheme`) | Ausschnitt (nur Suchtreffer) |
 | `tests/golden.json` (Blob `27932c09`, Stand vor dem Build) | Ausschnitt (Abruf abgeschnitten; Einträge `sr` und `mk` gelesen) plus Änderungen aus dem `git diff -U0` des Nutzers (Zeilen 46, 48, 56, 58, 1826, 1828) |
 | `src/33b-slavic-q.js`, `src/48b-slavic-q.js`, `tests/serbisch-makedonisch.test.js` (Branch, Commit `ebd49c4`) | vollständig (selbst geschrieben, aus dem PR-Diff gelesen) |
-| Hinweise, App-Beispiele zu `sr` und `bs` | nicht gelesen (Codesuche nach `data-for="sr"` ohne Treffer) |
+| `src/36-examples-a.js` (Blob `249316d1`, `sr`), `src/37-notes-a.js` (Blob `6676c480`, `sr`), `src/40a-examples-v65.js` (Blob `bed8c65e`, `bs`), `src/38-examples-b.js`, `src/39-notes-b.js`, `src/39p-notes-short.js`, `src/40-examples-extra.js`, `src/50a-examples-merged.js` (Hinweise und App-Beispiele zu `sr` und `bs`) | vollständig (06.12.2026) |
+| weitere Dateien mit Hinweisen oder Beispielen: `src/39a` bis `39o`, `39q` bis `39v`, `40b` bis `40k` | nicht gelesen |
 | [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; Einträge „Serbian (Standard Ekavian)“ und „Croatian“ vorhanden, keine Link-Adressen, deshalb kein Link) |
 
 ## Ist-Stand
@@ -31,7 +32,7 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 - Vor #282: `bs` (Label „Bosnisch (Kyrillisch)“) hat in `src/33a-cyrillic-v65.js` dieselben Schlüssel und Werte wie `sr`; `q`, `w`, `x`, `y`, `tj` und `cj` fehlen auch dort.
 - `cnr` steht laut Suchtreffer in `src/32-cyrillic-kartvelian.js` als `Object.assign({}, SCHEMES.sr.map, ...)` plus `ś` und `ź` (eine Kopie von `sr`). `src/32b-montenegrin.js` ergänzt `SCHEMES.cnr.map` danach um `sj zj tj cj qu q w x y ya ye yi yo yu` und setzt `SCHEMES.cnr.type = "cnr"`; `src/48a-montenegrin.js` setzt `CONVERTERS.cnr` und `POSTPROCESS.cnr`.
 - `varianten.md` D8: `sr` und `bs` werden in 1.8.5 durch `bsc` ersetzt; `bsc.md` (B1 bis B3) liegt nur auf dem Branch `docs-urs-bsc-qwxy`.
-- Nicht gelesen: Hinweise, App-Beispiele, Schriftart zu `sr` und `bs`.
+- Hinweis zu `sr` (`src/37-notes-a.js`): nennt `c → ц`, die Gajica oder `ch sh zh dj` sowie `lj nj dž/dzh`; nicht genannt sind `q w x y`, `tj`, `cj` und der Trenner `\`. Zu `bs` steht in den gelesenen Dateien kein Hinweis. App-Beispiele: je drei (`sr` in `src/36-examples-a.js`, `bs` in `src/40a-examples-v65.js`), ohne `q w x y`, `tj` und `cj` (beim Lesen geprüft, nicht berechnet); das dritte Beispiel von `sr` benutzt den Trenner (`in\jekcija`). Nicht gelesen: Schriftart zu `sr` und `bs`.
 - Seit Commit `ebd49c4` bilden `sr` und `bs` zusätzlich `tj`, `cj`, `q w x y` ab, `mk` `q w x y`, `ǵ` und `ḱ` (S6, S9). Konverter und Nachbearbeitung sind nach Typ und Schema-Id getrennt von `cnr`. Umsetzungsdetails stehen im PR #282. Lokal gemeldet: 332 von 332 Tests bestanden nach dem Merge von `main` (Commit `6853a9b`).
 
 ## Entscheidungen
@@ -40,7 +41,7 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 |---|---|---|---|
 | S1 | Ablage: `docs/urs-1.8.4/`, Issue #274, Meilenstein 1.8.4. Dateien: `serbisch.md`, `serbisch-zeichenliste.md`, `serbisch-fragen.md`. | bestätigt | 06.12.2026 |
 | S2 | Eine URS für `sr` und `bs` (gleiche Karte). | bestätigt | 06.12.2026 |
-| S3 | Zeitpunkt (Variante A): `sr` und `bs` bekommen `q w x y` und die Großschreibung jetzt in 1.8.4, wie `cnr`. `bsc` übernimmt die Karte in 1.8.5 mit dem Ersatz von `sr` und `bs`. Überholt den Teil von M16 („`sr` und `bs` bleiben in 1.8.4 unverändert“) und B3 in `bsc.md`; die Anpassung von `bsc.md` steht aus. | bestätigt | 06.12.2026 |
+| S3 | Zeitpunkt (Variante A): `sr` und `bs` bekommen `q w x y` und die Großschreibung jetzt in 1.8.4, wie `cnr`. `bsc` übernimmt die Karte in 1.8.5 mit dem Ersatz von `sr` und `bs`. Überholt den Teil von M16 („`sr` und `bs` bleiben in 1.8.4 unverändert“) und B3 in `bsc.md`; die Anpassung von `bsc.md` steht aus. | bestätigt; Anpassung von M16 und B3 als Statusvermerke erledigt (06.12.2026) | 06.12.2026 |
 | S4 | IPA: Gaj's Latin alphabet (breite Werte), wie bei Montenegrinisch. Abweichende Werte der Wikipedia-Seite und von mylanguages.org stehen im Kopf der Zeichenliste. | bestätigt | 06.12.2026 |
 | S5 | Ein Branch `serbisch-makedonisch` für Doku und Code, ein PR direkt nach `main`. Erst `docs/`, dann Code. | bestätigt | 06.12.2026 |
 | S6 | `q w x y` und die Großschreibung nach M11 bis M13 (B1 und B2 in `bsc.md`, bestätigt am 06.12.2026 für `bsc`; Übertragung auf `sr` und `bs` durch S3). | bestätigt | 06.12.2026 |
@@ -54,6 +55,6 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 
 - Vorschlag, das Layout der Tabelle im Browser zu testen (nach Abschluss der Tabelle, einmal).
 - Fragen: `serbisch-fragen.md` (offen: keine).
-- App-Beispiele zu `sr` und `bs`: nicht entschieden und nicht gelesen.
-- Anpassung von `bsc.md` (B3) auf dem Branch `docs-urs-bsc-qwxy` und von M16 in `montenegrinisch.md`; `bsc` übernimmt außerdem `tj` und `cj` (S9) in 1.8.5.
+- App-Beispiele zu `sr` und `bs`: bleiben unverändert (K12, Annahme); Hinweise: S10 (kein neuer Hinweis in 1.8.4).
+- Anpassung von M15 und M16 in `montenegrinisch.md` und von B2 und B3 in `bsc.md` (Branch `docs-urs-bsc-qwxy`) als Statusvermerke erledigt; `bsc` übernimmt außerdem `tj` und `cj` (S9) in 1.8.5.
 - Code und Tests: umgesetzt auf dem Branch (Commits `ebd49c4`, `6120144`); Abschluss mit dem PR.
