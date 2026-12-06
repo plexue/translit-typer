@@ -44,6 +44,7 @@ Regel für alle Phasen: Die Zahl der Testfälle sinkt nur durch bewusst entfernt
 | E1 | Gilt die ASCII-Regel in `tests/`? | Nein. `tests/` und `tools/` sind ausgenommen (`urs-ascii-test.md`). Klartext in Testdateien ist zulässig. | bestätigt (Nutzer, 2026-12-02, aus der Quelle übernommen) | 2026-12-06 |
 | E2 | Gibt es eine Benennungsregel für Testdateien? | Keine gefunden. `urs-benennung.md` und `urs-dateien.md` betreffen `docs/`. | Annahme (nach Lesen beider Dateien) | 2026-12-06 |
 | E3 | Wie wird konsolidiert? | Vier Phasen wie oben. | Entwurf | 2026-12-06 |
+| E4 | Wie werden die festen Tabellengrößen geführt (z. B. Batak 45, Xiao'erjing 400)? | Zentrale Tabelle (Schema-ID zu Größe) mit einem generischen Test. Keine Zahl mehr im Testtitel der Schriftdateien (Option 2). Reichweite für `hung`, `osge`, `shaw` und `xs` offen (Frage 9). | bestätigt (Nutzer, 2026-12-06: Option 2), Reichweite Annahme | 2026-12-06 |
 
 ## Noch zu lesende Quellen
 

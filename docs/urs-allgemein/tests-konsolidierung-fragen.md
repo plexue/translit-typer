@@ -11,7 +11,7 @@ Stand: 2026-12-06 | Status: offen
 
 ## Fragen
 
-1. Sind feste Größen wie 45 (Batak) oder 400 (Xiao'erjing) gewollte Vertragswerte? Vorschlag: ja, aber zentral in einer Tabelle statt in den Schriftdateien. Status: offen.
+1. Sind feste Größen wie 45 (Batak) oder 400 (Xiao'erjing) gewollte Vertragswerte? Status: bestätigt (Nutzer, 2026-12-06: Option 2, zentrale Tabelle mit generischem Test, siehe E4).
 2. Ist `golden.json` die Referenz für Beispielausgaben? Vorschlag: Regressionsanker des Ist-Zustands, kein Beweis der Korrektheit. Feste Beispielassertions bleiben dort, wo sie eine Quelle belegen (z. B. Wikipedia). Status: offen.
 3. Woher stammt die Regel "genau drei Beispiele je Schema"? Vorschlag: Quelle nennen oder die Regel in einer URS-Datei festhalten. Status: offen.
 4. Soll der Klartext in Tests vereinheitlicht werden? E1 erlaubt beides. Vorschlag: nein, nur bei Dateien, die ohnehin angefasst werden. Status: offen.
@@ -19,3 +19,4 @@ Stand: 2026-12-06 | Status: offen
 6. Sind Unterordner in `tests/` gewünscht? Vorschlag: nein, solange der Verzeichnislauf damit ungetestet ist. Prüfung per Probelauf auf eigenem Branch. Status: offen.
 7. Issue und Meilenstein? Vorschlag: Issue `technik` und `perplexity` ohne Meilenstein, bis mindestens zwei konkrete Issues vorliegen. Status: offen.
 8. Soll ein zentraler Test auch G1 aus `schema-grundsaetze.md` (jedes belegte Zeichen hat eine Eingabe) prüfen? Vorschlag: nein, G1 gilt ab Version 1.9.0 und die Prüfung der Bestandsschemata ist nicht erfolgt. Status: offen.
+9. Gilt die zentrale Tabelle auch für die Zeichenmengen im Unicode-Block (`hung` 48, `osge` 36, `shaw` 48) und die Untergrenze von `xs` (mehr als 150)? Vorschlag: Die Unicode-Block-Prüfungen bleiben in ihren Dateien, weil der Block die Zahl vorgibt. Für `xs` ein exakter Wert. Status: offen.
