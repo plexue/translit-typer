@@ -8,10 +8,12 @@ Auftrag des Nutzers (2026-12-06): Auf dem iPhone ist das Ausgabefeld bei offener
 
 ## Ist-Stand
 
-- Gelesen (2026-12-06): `index.html` (c871fcc), `script.js` (c920b42), `style.css` (c158e23), je als Ausschnitt (das Lesewerkzeug schneidet ab); `docs/urs-1.8.4/layout-desktop.md` (402cfe4) vollständig. Nicht gelesen: der Rest dieser drei Dateien, `engine.js`, `worker.js`, Tests.
-- Mobil (bis 760 px) ist `.card.desk` ein einspaltiges Grid mit den Bereichen out, live, ctl, in, side (nur als Suchfragment aus style.css gelesen, Index-Stand 7b0044d). Die Ausgabe steht oben, die Eingabe darunter.
+- Gelesen (2026-12-06): `script.js` (c920b42) und `style.css` (c158e23) vollständig, je aus mehreren Teilen (Lesewerkzeug und vom Nutzer eingefügte Auszüge, nicht gegen die Blobs abgeglichen); `tests/ui-smoke.test.js` (15d406c) und `docs/urs-1.8.4/layout-desktop.md` (402cfe4) vollständig. Als Ausschnitt gelesen: `index.html` (c871fcc), bis `#allNotes`. Nicht gelesen: `engine.js`, `worker.js`, übrige Tests.
+- Mobil (bis 760 px) ist `.card.desk` ein einspaltiges Grid mit den Bereichen out, live, ctl, in, side (`style.css`, Abschnitt "Desktop-Layout (#281)"). Die Ausgabe steht oben, die Eingabe darunter. Die Zeile "out" ist nur so hoch wie die Ausgabe; ein `position: sticky` am Grid-Item hätte darin keinen Raum zum Wandern.
+- Mobile Mindesthöhen (`style.css`, v68): Ausgabe `clamp(9rem, 32vh, 22rem)`, Eingabe `clamp(5rem, 14vh, 9rem)`.
 - Das Eingabefeld `#in` hat `autofocus`.
-- Im gelesenen Teil gibt es keinen Code für `visualViewport`, `scrollIntoView`, Fokus oder `resize` im Zusammenhang mit der Tastatur und keine Regel mit `position: sticky` für die Ausgabe.
+- Das Sprachmenü (`.lang-menu`) liegt im Kopf der Ausgabe und ist unter 641 px `position: fixed`.
+- In `script.js` und `style.css` gibt es keinen Code für `visualViewport` und keinen Fokus- oder `resize`-Handler im Zusammenhang mit der Tastatur. `position: sticky` kommt nur bei `.sl-title` und `.info-notes` vor, nicht bei der Ausgabe.
 - Vermutung, nicht geprüft: iOS scrollt beim Fokus zum Eingabefeld, und die Ausgabe wandert aus dem sichtbaren Bereich.
 
 ## Entscheidungen
@@ -29,5 +31,6 @@ Auftrag des Nutzers (2026-12-06): Auf dem iPhone ist das Ausgabefeld bei offener
 2. Verhalten der Schriftgrößenleiste und der Kopfzeile der Ausgabe im angehefteten Zustand.
 3. Test auf dem iPhone (Safari und als PWA, Hoch- und Querformat); Android und andere Browser nicht getestet.
 4. Wirkung von `autofocus` auf iOS (öffnet sich die Tastatur beim Laden?).
-5. Vollständiges Lesen von `index.html`, `script.js` und `style.css` (Grid-Regeln unter 761 px).
-6. Tests: Auswirkung auf `tests/ui-smoke.test.js` prüfen. Nicht-ASCII-Regel für neuen Code in `.js` und `.css` beachten.
+5. `index.html` ab `#allNotes` nicht gelesen; `script.js` und `style.css` sind gelesen.
+6. Tests: `tests/ui-smoke.test.js` gelesen. Der Test-Kontext hat kein `visualViewport`, der neue Block bricht dort vor jedem Zugriff ab (aus dem Quelltext abgeleitet, nicht ausgeführt). Neuer Test: `tests/mobil-ausgabe.test.js`. Nicht-ASCII-Regel für neuen Code in `.js` und `.css` beachten.
+7. Sprachmenü unter 641 px (`position: fixed`) bei offener Tastatur und angehefteter Ausgabe prüfen.
