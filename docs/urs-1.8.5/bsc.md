@@ -12,6 +12,8 @@ Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), 
 | `docs/urs-1.8.4/montenegrinisch.md` (M9, M11 bis M13, M15, M16) | vollständig (Branch `docs-urs-beispiele-montenegrinisch`) |
 | `src/00-cyrillic-basis.js` (Karte `sr`) | vollständig |
 | `src/49-generic.js`, `src/41-context.js` | vollständig |
+| `src/48a-montenegrin.js` (Blob `3d57a4ec`), `src/48b-slavic-q.js` (Blob `bd5598c7`) | vollständig (06.12.2026) |
+| `docs/urs-1.8.4/serbisch.md` (Blob `82a757fe`), `serbisch-fragen.md` (Blob `35621272`) | vollständig (Branch `serbisch-makedonisch`, 06.12.2026) |
 | `tests/golden.json`, Golden-Erzeuger | nicht gelesen |
 | Hinweise zu `sr` und `bs` (`src/37-notes-a.js`) | nicht gelesen |
 
@@ -19,7 +21,7 @@ Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), 
 
 - Vor #282 (Stand `main`): `sr` und `bs` haben dieselbe Karte (`varianten.md`, Tabelle 1). Sie bildet `q`, `w`, `x`, `y` nicht ab; diese Buchstaben bleiben in der Ausgabe lateinisch. Seit #282 bilden `sr` und `bs` `q w x y`, `tj` und `cj` ab (siehe `docs/urs-1.8.4/serbisch.md`).
 - `varianten.md` D8 (bestätigt am 29.11.2026): `sr` und `bs` werden in 1.8.5 durch `bsc` ersetzt (Beschriftung „Bosnisch, Serbisch, Kroatisch“, Karte von `sr`). `cnr` bleibt getrennt und baut auf `SCHEMES.bsc.map` auf.
-- `convertGeneric` (`src/49-generic.js`) kann die Großschreibung von `lJ`, `nJ`, `dŽ` und von `Q`, `X` in Wörtern aus Großbuchstaben nicht abbilden (siehe `montenegrinisch-fragen.md` F10).
+- `convertGeneric` (`src/49-generic.js`) kann die Großschreibung von `lJ`, `nJ`, `dŽ` und von `Q`, `X` in Wörtern aus Großbuchstaben nicht abbilden (siehe `montenegrinisch-fragen.md` F10). In #282 über Vor- und Nachbearbeitung je Schema umgesetzt (`src/48a-montenegrin.js`, `src/48b-slavic-q.js`); `convertGeneric` bleibt unverändert.
 
 ## Entscheidungen
 
@@ -42,13 +44,14 @@ Alle anderen Zeilen bleiben wie in der Karte von `sr`. Die Beispiele sind mit ei
 | `y` | ј | direkt vor `a e i o u` | `yoga` → јога; `yuan` → јуан; `Yemen` → Јемен |
 | `y` | и | sonst | `system` → систем; `hobby` → хобби; `gym` → гим |
 | `Qu`, `QU` | Кв, КВ | Großschreibung | `Quiz` → Квиз; `QUIZ` → КВИЗ |
-| `X` in Wort aus Großbuchstaben | КС | Schalter B2 | `XEROX` → КСЕРОКС; `TAXI` → ТАКСИ |
-| `Q` in Wort aus Großbuchstaben | КВ | Schalter B2 | `QATAR` → КВАТАР; `FAQ` → ФАКВ |
-| `lJ`, `nJ`, `dŽ` | Љ, Њ, Џ | Schalter B2 | `lJudi` → Људи; `nJiva` → Њива; `dŽep` → Џеп |
+| `X` in Wort aus Großbuchstaben | КС | B2 (Vor- und Nachbearbeitung) | `XEROX` → КСЕРОКС; `TAXI` → ТАКСИ |
+| `Q` in Wort aus Großbuchstaben | КВ | B2 (Vor- und Nachbearbeitung) | `QATAR` → КВАТАР; `FAQ` → ФАКВ |
+| `lJ`, `nJ`, `dŽ` | Љ, Њ, Џ | B2 (Vor- und Nachbearbeitung) | `lJudi` → Људи; `nJiva` → Њива; `dŽep` → Џеп |
+| `tj`, `cj` | ћ | ohne Trenner `\` dazwischen (S9) | `cjelina` → ћелина; `c\jelina` → цјелина |
 
 ## Offene Punkte
 
-- `tests/golden.json`: Die Zeilen von `bsc` ersetzen die von `sr` und `bs` (D3). Welche Eingaben `q w x y` oder Großbuchstaben-Digraphe enthalten und sich ändern, ist nicht gelesen.
-- Hinweistext für `bsc` (D5, D8): Er soll `q w x y` und den Trenner `\` nennen; nicht entschieden.
-- Kroatisch und Bosnisch teilen die Karte; ob Nutzer dort andere Zuordnungen von `q w x y` erwarten, ist nicht geprüft.
-- Reihenfolge beim Bau: Schalter in `convertGeneric` zuerst (1.8.4, `cnr`), `bsc` in 1.8.5.
+- `tests/golden.json`: Die Zeilen von `bsc` ersetzen die von `sr` und `bs` (D3). In #282 ändern sich bei `sr`, `bs` und `mk` je die 4. und 6. Beispielzeile (`serbisch-fragen.md` F6). Ob der Ersatz durch `bsc` weitere Zeilen ändert, ist nicht gelesen.
+- Hinweistext für `bsc` (D5, D8): kommt mit `bsc` in 1.8.5 (S10); ob er `q w x y` und den Trenner `\` nennt, ist nicht entschieden.
+- Kroatisch und Bosnisch teilen die Karte; eine abweichende Erwartung von Nutzern an `q w x y` ist nicht bekannt (S11, F7 in `serbisch-fragen.md`).
+- Reihenfolge beim Bau: `cnr` (`48a`) sowie `sr`, `bs` und `mk` (`48b`) in 1.8.4, danach übernimmt `bsc` in 1.8.5 Karte und Nachbearbeitung.
