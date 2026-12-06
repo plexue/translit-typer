@@ -1,4 +1,10 @@
 Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
+# 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
+- Hinweis: Dieser Eintrag beschreibt nur den Teil zu Serbisch, Bosnisch und Makedonisch; weitere Teile von 1.8.4 (zum Beispiel Montenegrinisch, #271): nicht belegt.
+- Neu: Serbisch (sr), Bosnisch (bs) und Makedonisch (mk): `q w x y` und die Großschreibung der Digraphe (`lJ`, `nJ`, `dŽ`; bei mk auch `gJ`, `kJ`, `dZ`) und von `Q` und `X` in Wörtern aus Großbuchstaben. sr und bs: `tj` und `cj` für ћ. mk: `ǵ` und `ḱ`, Hinweistext erweitert (#274, #279).
+- Geändert: Makedonisch heißt jetzt „Makedonisch“ statt „Mazedonisch“, „mazedonisch“ bleibt als Suchbegriff (#279). Die Beispielzeilen 4 und 6 von sr, bs und mk in tests/golden.json ändern sich absichtlich (`W` wird `В`, `y` wird `и`).
+- 332 Tests (vorher 310). Schriften: nicht belegt (der Teil zu Serbisch, Bosnisch und Makedonisch fügt keine hinzu).
+- Quellen: nicht belegt (Quellen stehen in den Entscheidungsdateien unter docs/urs-1.8.4/).
 # 1.8.3 (Basis 1.8.1; Arvanitisch, Pontisch, Chantisch, Selkupisch, Griechisch aufgeräumt)
 - Hinweis: Version 1.8.2 wurde übersprungen und nicht veröffentlicht; 1.8.3 deckt deren Umfang ab.
 - Neu: Arvanitisch (aat) und Pontisch (pnt), beide in der Schriftgruppe Griechisch (#113, #111; PR #118, PR #120). 212 Schriften (vorher 210).
