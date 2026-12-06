@@ -1,0 +1,53 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+// #302: Ausgabe bei offener Tastatur angeheftet (docs/urs-1.8.5/mobil-ausgabe-angeheftet.md).
+// Statische Pruefung des Quelltexts. Das Verhalten auf dem iPhone ist damit nicht getestet.
+
+const ROOT = path.resolve(__dirname, "..");
+const MARKER = "Mobil (#302)";
+
+function block(file) {
+  const text = fs.readFileSync(path.join(ROOT, file), "utf8");
+  const i = text.indexOf(MARKER);
+  assert.ok(i >= 0, file + ": Block fuer #302 fehlt");
+  const j = text.indexOf("/* ----------", i);
+  return text.slice(i, j < 0 ? undefined : j);
+}
+
+test("Mobil-Ausgabe (#302): script.js erkennt die Tastatur ueber visualViewport (M3)", () => {
+  const js = block("script.js");
+  assert.match(js, /visualViewport/);
+  assert.match(js, /if \(!vv\) return;/);
+  assert.match(js, /classList\.toggle\('kb-open'/);
+  assert.match(js, /setProperty\('--vv-h'/);
+  assert.match(js, /setProperty\('--vv-top'/);
+  assert.match(js, /\(max-width: 760px\)/);
+});
+
+test("Mobil-Ausgabe (#302): CSS wirkt nur bei body.kb-open und unter 761 px (M2)", () => {
+  const css = block("style.css");
+  assert.match(css, /@media \(max-width: 760px\)/);
+  const rules = css.split("\n").filter((l) => l.startsWith("  "));
+  assert.ok(rules.length > 0);
+  for (const l of rules) {
+    assert.ok(l.startsWith("  body.kb-open "), "Regel ohne body.kb-open: " + l.trim());
+  }
+});
+
+test("Mobil-Ausgabe (#302): angeheftet per sticky mit Viewport-Versatz, ohne transform (M1)", () => {
+  const css = block("style.css");
+  assert.match(css, /body\.kb-open \.card\.desk \{ display: block; \}/);
+  assert.match(css, /body\.kb-open \.zone-out \{ position: sticky; top: var\(--vv-top, 0px\);/);
+  assert.doesNotMatch(css, /transform/);
+});
+
+test("Mobil-Ausgabe (#302): Hoechsthoehe aus sichtbarer Hoehe, Querformat ohne Kopfzeile (M4)", () => {
+  const css = block("style.css");
+  assert.match(css, /max-height: clamp\(4\.5rem, calc\(var\(--vv-h, 100dvh\) \* \.3\), 14rem\)/);
+  assert.match(css, /orientation: landscape/);
+  assert.match(css, /\.panel-head \{ display: none; \}/);
+});
