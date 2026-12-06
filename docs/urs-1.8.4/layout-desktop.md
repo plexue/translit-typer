@@ -45,6 +45,7 @@ Auftrag des Nutzers (2026-12-06): Wortlaut siehe Issue #281.
 | L24 | Höhe der rechten Spalte | Die rechte Spalte geht über die ganze Höhe der Karte; Steuerzeile und Eingabe liegen nur unter dem Ausgabefeld (etwa 2/3 der Breite) | bestätigt (Nutzer: "Lass die Spalte über die ganze Höhe gehen") | 2026-12-06 |
 | L25 | Mobile Anordnung (unter 761 px) | Einspaltiges Raster im selben Gerüst. Reihenfolge: Ausgabe, Live-Hinweis, Steuerzeile (Markdown, Kopieren, Beispiel, Leeren, Optionen), Eingabe mit "Sprachen", Kurzfassung der Hinweise, Seitenspalte (Eingabeschema, Hinweise). Gegenüber dem bisherigen Layout stehen die Schalter nicht mehr in den Fußzeilen der Felder. Der Umschaltpunkt 761 px aus L10 bleibt | bestätigt (Nutzer: "1. a") | 2026-12-06 |
 | L26 | Umsetzung der Dateien | Die Änderungen an `index.html`, `style.css`, `script.js` und den Tests schreibt der Nutzer lokal; Perplexity liefert die Änderungen und prüft den Stand auf dem Branch | bestätigt (Nutzer: "das mache ich lokal") | 2026-12-06 |
+| L27 | Box "Bedienung und Hinweise" (`#allNotesBox`) | Startet am Desktop und mobil eingeklappt. Der Block in `script.js`, der sie ab 1000 px öffnet, entfällt | bestätigt (Nutzer: "Eingeklappt starten", "l27 ja") | 2026-12-06 |
 
 ## Erledigte Punkte
 
