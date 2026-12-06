@@ -1,6 +1,6 @@
 # Bosnisch, Serbisch, Kroatisch (bsc): q, w, x, y und Digraph-Großschreibung
 
-Stand: 06.12.2026. Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; sie folgen aus M15 und M16 in `docs/urs-1.8.4/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
+Stand: 06.12.2026. Meilenstein 1.8.5. Die Entscheidung B1 ist am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst (Entwurf) und folgen M15 und M16 in `docs/urs-1.8.4/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
 
 Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), `docs/urs-1.8.4/montenegrinisch.md` und `montenegrinisch-zeichenliste.md` (Abschnitte C und E).
 
@@ -15,7 +15,7 @@ Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), 
 | `src/48a-montenegrin.js` (Blob `3d57a4ec`), `src/48b-slavic-q.js` (Blob `bd5598c7`) | vollständig (06.12.2026) |
 | `docs/urs-1.8.4/serbisch.md` (Blob `82a757fe`), `serbisch-fragen.md` (Blob `35621272`) | vollständig (Branch `serbisch-makedonisch`, 06.12.2026) |
 | `tests/golden.json`, Golden-Erzeuger | nicht gelesen |
-| Hinweise zu `sr` und `bs` (`src/37-notes-a.js`) | nicht gelesen |
+| Hinweise zu `sr` und `bs` (`src/37-notes-a.js`, Blob `6676c480`) | vollständig (06.12.2026; `sr` hat einen Hinweis, zu `bs` steht in den gelesenen Dateien keiner) |
 
 ## Ist-Stand
 
@@ -28,8 +28,8 @@ Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), 
 | Nr. | Entscheidung | Status | Datum |
 |---|---|---|---|
 | B1 | `bsc` bildet `q`, `w`, `x`, `y` nach M11 und M12 ab: `qu` → кв (das `u` entfällt), `q` → кв, `w` → в, `x` → кс, `y` → ј direkt vor `a e i o u`, sonst и. | bestätigt | 06.12.2026 |
-| B2 | Der Schalter aus M15 ist für `bsc` eingeschaltet: Digraphe in jeder Großschreibung, auch `lJ`, `nJ`, `dŽ` (M9, F9), und `Q`, `X` in Wörtern aus Großbuchstaben (M13). | bestätigt; ein Schalter in `convertGeneric` ist nicht gebaut (siehe M15 in `docs/urs-1.8.4/montenegrinisch.md`); das Verhalten nach M9 und M13 gilt für `bsc` in 1.8.5 wie für `sr` und `bs` in 1.8.4 über Vor- und Nachbearbeitung (`src/48b-slavic-q.js`) | 06.12.2026 |
-| B3 | Zeitpunkt: mit dem Ersatz von `sr` und `bs` durch `bsc` in 1.8.5 (M16, Option 2). `cnr` wechselt dann auf `SCHEMES.bsc.map` und lässt die eigene `q w x y`-Ergänzung aus 1.8.4 fallen. | bestätigt; der Teil „mit dem Ersatz von `sr` und `bs` durch `bsc` in 1.8.5“ ist für `q w x y` überholt durch S3 in `docs/urs-1.8.4/serbisch.md`: `sr` und `bs` bilden `q w x y`, `tj`, `cj` und die Großschreibung schon in 1.8.4 ab (PR #282); `bsc` übernimmt diese Karte und Nachbearbeitung in 1.8.5 | 06.12.2026 |
+| B2 | Für `bsc` gilt dasselbe Verhalten wie für `sr` und `bs` nach M15: Digraphe in jeder Großschreibung, auch `lJ`, `nJ`, `dŽ` (M9, F9), und `Q`, `X` in Wörtern aus Großbuchstaben (M13), umgesetzt über Vorverarbeitung und Nachbearbeitung (kein Schalter in `convertGeneric`). | Wortlaut neu gefasst am 06.12.2026 (Entwurf, folgt M15); bisheriger Wortlaut („Der Schalter aus M15 ist für `bsc` eingeschaltet …“) in Commit `b75f528` | 06.12.2026 |
+| B3 | Zeitpunkt: `sr` und `bs` bilden `q w x y`, `tj`, `cj` und die Großschreibung schon in 1.8.4 ab (S3 in `docs/urs-1.8.4/serbisch.md`, M16). In 1.8.5 ersetzt `bsc` `sr` und `bs` und übernimmt deren Karte und Nachbearbeitung; `cnr` wechselt dann auf `SCHEMES.bsc.map` und lässt die eigene `q w x y`-Ergänzung aus 1.8.4 fallen. | Wortlaut neu gefasst am 06.12.2026 (Entwurf, folgt M16 und S3); bisheriger Wortlaut in Commit `b75f528` | 06.12.2026 |
 
 ## Zeichentabelle: geänderte Zeilen
 
