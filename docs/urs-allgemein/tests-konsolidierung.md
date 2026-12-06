@@ -27,6 +27,7 @@ Ziel: Die Tests in `tests/` zusammenfassen und vereinheitlichen, ohne Abdeckung 
 - B9: Dateinamen folgen weder durchgehend der Schema-ID noch einer Schreibweise (`rejang_lontara`, `south_asia` mit Unterstrich).
 - B10: Zeichenschreibweise uneinheitlich (`\uXXXX` und Klartext gemischt).
 - B11: `golden.json` enthält für alle 212 Schemata genau 8 Zeilen. Der Test vergleicht nach Position. Mit anderer Beispielzahl träfen die Zeilen nicht mehr zusammen (nicht ausprobiert). Die Beispielzahl 3 ist damit indirekt abgesichert, zusätzlich zu den Einzelprüfungen aus B1.
+- B12: Bei `hung` (59 Schlüssel, 48 Buchstaben), `osge` (44 gegen 36) und `shaw` (51 gegen 48) unterscheiden sich Schlüsselzahl und Buchstabenzahl durch Digraphe und Aliasse. Die Tests von `osge` und `shaw` prüfen die Buchstaben gegen den ganzen Unicode-Block. `hung` prüft nur gegen Spannen von je 51 Codepunkten bei 48 Buchstaben (Schlüsselzahlen gemessen 2026-12-06 auf `b16a385`).
 
 ## Entwurf Phasen (Status: Entwurf)
 
@@ -44,7 +45,7 @@ Regel für alle Phasen: Die Zahl der Testfälle sinkt nur durch bewusst entfernt
 | E1 | Gilt die ASCII-Regel in `tests/`? | Nein. `tests/` und `tools/` sind ausgenommen (`urs-ascii-test.md`). Klartext in Testdateien ist zulässig. | bestätigt (Nutzer, 2026-12-02, aus der Quelle übernommen) | 2026-12-06 |
 | E2 | Gibt es eine Benennungsregel für Testdateien? | Keine gefunden. `urs-benennung.md` und `urs-dateien.md` betreffen `docs/`. | Annahme (nach Lesen beider Dateien) | 2026-12-06 |
 | E3 | Wie wird konsolidiert? | Vier Phasen wie oben. | Entwurf | 2026-12-06 |
-| E4 | Wie werden die festen Tabellengrößen geführt (z. B. Batak 45, Xiao'erjing 400)? | Zentrale Tabelle (Schema-ID zu Größe) mit einem generischen Test. Keine Zahl mehr im Testtitel der Schriftdateien (Option 2). Reichweite für `hung`, `osge`, `shaw` und `xs` offen (Frage 9). | bestätigt (Nutzer, 2026-12-06: Option 2), Reichweite Annahme | 2026-12-06 |
+| E4 | Wie werden die festen Tabellengrößen geführt (z. B. Batak 45, Xiao'erjing 400)? | Zentrale Tabelle `tests/tabellengroessen.test.js` (Schema-ID zu Schlüsselzahl von `map`, bei `hung` und `osge` auch `upper`), ein Test je Schema, keine Zahl im Titel (Weg 1). Aufgenommen sind die 13 Schemata mit Tabellengröße im Test (`bbc` 45, `shi` 44, `ks` 57, `kkar` 43, `lep` 52, `new` 77, `otk` 60, `sw` 52, `todr` 57, `ugar` 36, `xej` 400, `armi` 22, `cprt` 55) und zusätzlich `hung` 59 (`upper` 59), `osge` 44 (`upper` 44), `shaw` 51 und `xs` 180 (exakt statt Untergrenze). Die Prüfungen gegen den Unicode-Block bleiben in den Dateien von `osge`, `shaw` und `hung`. | bestätigt (Nutzer, 2026-12-06: Option 2 und Auftrag "Schreibe den Code für Weg 1") | 2026-12-06 |
 
 ## Noch zu lesende Quellen
 
