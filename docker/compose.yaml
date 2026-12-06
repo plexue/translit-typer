@@ -2,7 +2,7 @@ name: gitsite
 
 services:
   git-sync:
-    image: registry.k8s.io/git-sync/git-sync:v4.4.0   # Tag pruefen, besser per @sha256 pinnen
+    image: registry.k8s.io/git-sync/git-sync:v4.8.1   # feste Version, kein :latest (existiert nicht); optional per @sha256 pinnen
     user: "65533:65533"
     restart: unless-stopped
     environment:
@@ -28,17 +28,19 @@ services:
       - no-new-privileges:true
     networks: [backend]
     mem_limit: 256m
-    pids_limit: 100
+    pids_limit: 100   # auf Synology wirkungslos (Kernel ohne PID-cgroup), Warnung ist harmlos
 
   web:
     image: nginxinc/nginx-unprivileged:alpine
     restart: unless-stopped
     depends_on: [git-sync]
     ports:
+      # Container-Port bleibt 8080, nur der Host-Port kommt aus .env
       - "${HTTP_BIND}:${HTTP_PORT}:8080"
     volumes:
       - ./data:/git:ro
-      - ./uploads:/git/uploads:ro
+      # Uploads ausserhalb von /git einhaengen (sonst Fehler: read-only file system)
+      - ./uploads:/srv/uploads:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     read_only: true
     tmpfs:
