@@ -504,3 +504,14 @@ textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-fa
 @media (min-width: 761px) {
   .card.desk { height: auto; min-height: max(44rem, calc(100vh - 5.5rem)); min-height: max(44rem, calc(100dvh - 5.5rem)); grid-template-rows: minmax(15rem, 1fr) auto auto auto; }
 }
+
+/* ---------- Mobil (#302): Ausgabe bei offener Tastatur angeheftet (M1 bis M4) ---------- */
+@media (max-width: 760px) {
+  body.kb-open .card.desk { display: block; }
+  body.kb-open .zone-out { position: sticky; top: var(--vv-top, 0px); z-index: 20; max-height: clamp(4.5rem, calc(var(--vv-h, 100dvh) * .3), 14rem); overflow: auto; }
+  body.kb-open .zone-out textarea, body.kb-open .zone-out .md-out { min-height: 3rem; }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  body.kb-open .zone-out { max-height: calc(var(--vv-h, 100dvh) * .35); }
+  body.kb-open .zone-out .panel-head { display: none; }
+}
