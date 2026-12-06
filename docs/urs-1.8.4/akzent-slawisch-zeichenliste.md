@@ -59,6 +59,7 @@ Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `
 | `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
 | `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | bestätigt |
 | `eh´` | `э`/`Э` + U+0301 | bestätigt |
+| `y´e` | `ы` + U+0301, dann `э` | bestätigt (E30) |
 | Nichtvokal + `´` | `´` bleibt loses Zeichen | bestätigt |
 
 ## Ukrainisch (`uk`)
@@ -104,7 +105,7 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `eh´` | `э` + U+0301 | bestätigt |
 | `yje´`, `yye´` | `ые`, Akut auf `е` | bestätigt (E24) |
 | `y´je` | `ы` + U+0301, dann `е` | bestätigt (E24) |
-| `y´e` | `ы` + U+0301, dann `е` | bestätigt (E24) |
+| `y´e` | `ы` + U+0301, dann `э` | bestätigt (E30) |
 | `i´o` | `і` + U+0301, dann `о` | bestätigt (E24) |
 | `ýje` | wie `y´je` | bestätigt (E24) |
 | `ў` (`w`, `ŭ`) + `´` | `´` bleibt loses Zeichen | bestätigt |
