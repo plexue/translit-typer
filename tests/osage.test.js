@@ -43,7 +43,6 @@ test("Osage: Alle 36 Buchstaben in Klein- und Gro\u00DFform sind erreichbar", ()
   for (let c = 0x104B0; c <= 0x104D3; c++) wantC.add(String.fromCodePoint(c));
   assert.deepEqual(small, wantS);
   assert.deepEqual(cap, wantC);
-  assert.equal(wantS.size, 36);
 });
 
 test("Osage: Jeder Eingabeschl\u00FCssel ergibt allein getippt (klein und mit Gro\u00DFbuchstabe) seinen Eintrag", () => {

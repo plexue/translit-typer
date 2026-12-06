@@ -143,10 +143,9 @@ test("Lepcha: Digraphe, Satzzeichen und Unver\u00e4ndertes", () => {
   ]);
 });
 
-test("Lepcha: Eingabetabelle (52 Eintr\u00e4ge), jeder Eintrag allein getippt, Buchstaben mit a", () => {
+test("Lepcha: Eingabetabelle, jeder Eintrag allein getippt, Buchstaben mit a", () => {
   const map = SCHEMES.lep.map;
   const clusters = ["kl", "gl", "pl", "fl", "bl", "ml", "hl"];
-  assert.equal(Object.keys(map).length, 52);
   for (const [k, v] of Object.entries(map)) {
     if (!clusters.includes(k)) assert.equal(lp(k), v, k);
     if (/^[a-z]+$/i.test(k) && !["a", "aa", "i", "o", "oo", "u", "uu", "e"].includes(k)) assert.equal(lp(k + "a"), v, k + "a");

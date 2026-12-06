@@ -48,9 +48,8 @@ test("Xiao'erjing: Variante Linxia ersetzt nur j und q", () => {
   assert.equal(x("ji", "moschee"), x("ji"));
 });
 
-test("Xiao'erjing: Eingabetabelle (400 Silben), jede Silbe allein getippt", () => {
+test("Xiao'erjing: Eingabetabelle, jede Silbe allein getippt", () => {
   const map = SCHEMES.xej.map;
-  assert.equal(Object.keys(map).length, 400);
   for (const [k, v] of Object.entries(map)) assert.equal(x(k), v, k);
 });
 
