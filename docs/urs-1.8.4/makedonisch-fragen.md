@@ -20,4 +20,4 @@ Stand: 06.12.2026. Zu `makedonisch.md` und `makedonisch-zeichenliste.md`.
 
 | Nr. | Frage | Status |
 |---|---|---|
-| F9 | Hinweistext, App-Beispiele und `tests/golden.json` zu `mk`: nicht gelesen. Wird im Code-Schritt gelesen und geklärt. | offen |
+| F9 | Hinweistext und App-Beispiele zu `mk`: nicht gelesen; `tests/golden.json` ist gelesen (Befund in `serbisch-fragen.md` F6). Wird im Code-Schritt geklärt. | offen |

@@ -18,18 +18,21 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 | `src/32-cyrillic-kartvelian.js` (Eintrag `cnr`) | Ausschnitt (nur Suchtreffer) |
 | `docs/urs-1.8.5/varianten.md`, `docs/urs-1.8.5/bsc.md` (Branch `docs-urs-bsc-qwxy`) | vollständig |
 | `docs/urs-1.8.4/montenegrinisch.md` (Branch `serbisch-makedonisch`, Blob `fa2ffb02`) | vollständig |
-| Ordner `tests/` (Dateiliste); `tests/golden.json` (Blob `27932c09`), `tests/montenegrinisch.test.js` (Blob `ea3994aa`) | Liste gelesen; beide Dateien nicht gelesen |
+| `src/47-interface.js` (Blob `e9f3efbe`), `src/43-keysof.js` (Blob `2470fb3f`), `tools/build-engine.js` (Blob `129278ee`), `tests/montenegrinisch.test.js` (Blob `ea3994aa`) | vollständig |
+| `src/49-generic.js` (Funktion `convertScheme`) | Ausschnitt (nur Suchtreffer) |
+| `tests/golden.json` (Blob `27932c09`, Stand vor dem Build) | Ausschnitt (Abruf abgeschnitten; Einträge `sr` und `mk` gelesen) plus Änderungen aus dem `git diff -U0` des Nutzers (Zeilen 46, 48, 56, 58, 1826, 1828) |
+| `src/33b-slavic-q.js`, `src/48b-slavic-q.js`, `tests/serbisch-makedonisch.test.js` (Branch, Commit `ebd49c4`) | vollständig (selbst geschrieben, aus dem PR-Diff gelesen) |
 | Hinweise, App-Beispiele zu `sr` und `bs` | nicht gelesen (Codesuche nach `data-for="sr"` ohne Treffer) |
-| `src/47-interface.js`, `src/43-keysof.js` | nicht gelesen |
 | [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; Einträge „Serbian (Standard Ekavian)“ und „Croatian“ vorhanden, keine Link-Adressen, deshalb kein Link) |
 
 ## Ist-Stand
 
-- Die Karte `sr` ist `CORE` (a b v d e z k l m n o p r s t u f) plus `g h i j c č ć š ž đ` und die Aliase `ch sh zh dj dž dzh lj nj` (`src/00-cyrillic-basis.js`). `q`, `w`, `x`, `y`, `tj` und `cj` sind nicht abgebildet.
-- `bs` (Label „Bosnisch (Kyrillisch)“) hat in `src/33a-cyrillic-v65.js` dieselben Schlüssel und Werte wie `sr`; `q`, `w`, `x`, `y`, `tj` und `cj` fehlen auch dort.
+- Vor #282 (Stand `main`): Die Karte `sr` ist `CORE` (a b v d e z k l m n o p r s t u f) plus `g h i j c č ć š ž đ` und die Aliase `ch sh zh dj dž dzh lj nj` (`src/00-cyrillic-basis.js`). `q`, `w`, `x`, `y`, `tj` und `cj` sind nicht abgebildet.
+- Vor #282: `bs` (Label „Bosnisch (Kyrillisch)“) hat in `src/33a-cyrillic-v65.js` dieselben Schlüssel und Werte wie `sr`; `q`, `w`, `x`, `y`, `tj` und `cj` fehlen auch dort.
 - `cnr` steht laut Suchtreffer in `src/32-cyrillic-kartvelian.js` als `Object.assign({}, SCHEMES.sr.map, ...)` plus `ś` und `ź` (eine Kopie von `sr`). `src/32b-montenegrin.js` ergänzt `SCHEMES.cnr.map` danach um `sj zj tj cj qu q w x y ya ye yi yo yu` und setzt `SCHEMES.cnr.type = "cnr"`; `src/48a-montenegrin.js` setzt `CONVERTERS.cnr` und `POSTPROCESS.cnr`.
 - `varianten.md` D8: `sr` und `bs` werden in 1.8.5 durch `bsc` ersetzt; `bsc.md` (B1 bis B3) liegt nur auf dem Branch `docs-urs-bsc-qwxy`.
-- Nicht gelesen: Hinweise, App-Beispiele, Schriftart, `tests/golden.json` und Testdateien zu `sr` und `bs`.
+- Nicht gelesen: Hinweise, App-Beispiele, Schriftart zu `sr` und `bs`.
+- Seit Commit `ebd49c4` bilden `sr` und `bs` zusätzlich `tj`, `cj`, `q w x y` ab, `mk` `q w x y`, `ǵ` und `ḱ` (S6, S9). Konverter und Nachbearbeitung sind nach Typ und Schema-Id getrennt von `cnr`. Umsetzungsdetails stehen im PR #282. Lokal gemeldet: 332 von 332 Tests bestanden nach dem Merge von `main` (Commit `6853a9b`).
 
 ## Entscheidungen
 
@@ -50,8 +53,7 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 ## Offene Punkte
 
 - Vorschlag, das Layout der Tabelle im Browser zu testen (nach Abschluss der Tabelle, einmal).
-- Fragen: `serbisch-fragen.md` (offen: F6).
-- Vor dem Code lesen: `src/47-interface.js`, `src/43-keysof.js`, `tests/golden.json`, `tests/montenegrinisch.test.js` (Umsetzungsdetails, F6 und F9).
+- Fragen: `serbisch-fragen.md` (offen: keine).
 - App-Beispiele zu `sr` und `bs`: nicht entschieden und nicht gelesen.
-- Anpassung von `bsc.md` (B3) auf dem Branch `docs-urs-bsc-qwxy`; `bsc` übernimmt außerdem `tj` und `cj` (S9) in 1.8.5.
-- Code und Tests: eigene Bestätigung.
+- Anpassung von `bsc.md` (B3) auf dem Branch `docs-urs-bsc-qwxy` und von M16 in `montenegrinisch.md`; `bsc` übernimmt außerdem `tj` und `cj` (S9) in 1.8.5.
+- Code und Tests: umgesetzt auf dem Branch (Commits `ebd49c4`, `6120144`); Abschluss mit dem PR.
