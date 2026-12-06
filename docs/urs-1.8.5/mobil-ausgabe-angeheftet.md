@@ -21,6 +21,7 @@ Auftrag des Nutzers (2026-12-06): Auf dem iPhone ist das Ausgabefeld bei offener
 | M1 | Verhalten der Ausgabe mobil | Die Ausgabe bleibt oben angeheftet | bestätigt (Nutzer: "Ausgabe bleibt oben angeheftet") | 2026-12-06 |
 | M2 | Zeitpunkt | Nur, solange die Tastatur offen ist; ohne Tastatur bleibt das Layout aus L25 unverändert | bestätigt (Nutzer: "Nur bei Tastatur") | 2026-12-06 |
 | M3 | Erkennung der Tastatur | Über die sichtbare Fläche des Viewports (visualViewport); Umsetzung offen | Annahme | 2026-12-06 |
+| M4 | Höchsthöhe der angehefteten Ausgabe | Hochformat: etwa 30 % der sichtbaren Höhe (`visualViewport.height`), mindestens etwa 4,5 rem, Inhalt scrollt im Feld. Querformat: etwa 35 %, Kopfzeile der Ausgabe eingeklappt. Markdown-Vorschau: gleiche Grenze, scrollt innen. Umsetzung mit `clamp()`. Werte sind eine Schätzung aus einem Screenshot und auf dem iPhone zu prüfen (offener Punkt 1 und 3) | Entwurf | 2026-12-06 |
 
 ## Offene Punkte
 
