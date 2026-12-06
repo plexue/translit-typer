@@ -101,12 +101,13 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `ya´`, `ja´`, `ia´` | `я` + U+0301 | bestätigt |
 | `ye´`, `je´`, `ie´` | `е` + U+0301 | bestätigt |
 | `eh´` | `э` + U+0301 | bestätigt |
-| `yje´`, `yye´` | `ые`, Akut auf `е` | Randfall, offen |
-| `y´je` | `ы` + U+0301, dann `е` | Randfall, offen |
+| `yje´`, `yye´` | `ые`, Akut auf `е` | bestätigt (E24) |
+| `y´je` | `ы` + U+0301, dann `е` | bestätigt (E24) |
+| `y´e` | `ы` + U+0301, dann `е` | bestätigt (E24) |
+| `i´o` | `і` + U+0301, dann `о` | bestätigt (E24) |
+| `ýje` | wie `y´je` | bestätigt (E24) |
 | `ў` (`w`, `ŭ`) + `´` | `´` bleibt loses Zeichen | bestätigt |
 | Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
-
-Offen: Genaues Verhalten bei `yje´` und `y´je` (beide müssen möglich sein).
 
 ## Makedonisch (`mk`)
 
