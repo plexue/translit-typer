@@ -120,72 +120,66 @@
     </div>
   </div>
 
-  <div class="card">
-    <div class="panels">
-      <section class="panel left">
-        <div class="panel-head">
-          <span class="panel-label" id="panelLabelIn">Eingabe (Latein)</span>
-          <button id="mdToggle" class="md-toggle" type="button" aria-pressed="false" title="Markdown-Modus: links Markdown eingeben, rechts gerendert ansehen">Markdown</button>
-        </div>
-        <div class="keys" id="keys" aria-label="Sonderzeichen einfügen"></div>
-        <textarea id="in" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" autofocus></textarea>
-        <div class="panel-foot">
-          <span id="inInfo"></span>
-          <div class="foot-actions">
-            <button id="example" class="link" type="button">Beispiel</button>
-            <button id="clear" class="link" type="button">Leeren</button>
-          </div>
-        </div>
-      </section>
+  <div class="card desk">
+    <section class="zone zone-out panel right">
+      <div class="panel-head">
+        <span class="panel-label">Zielschrift</span>
+        <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button>
+        <div id="langMenu" class="lang-menu" role="group" aria-label="Zielschrift" hidden></div>
+        <select id="lang" hidden aria-hidden="true" tabindex="-1"></select>
+        <span id="outInfo" class="zone-info"></span>
+      </div>
+      <textarea id="out" readonly></textarea>
+      <div id="mdOut" class="md-out" tabindex="0" aria-live="polite" aria-label="Markdown-Vorschau"></div>
+    </section>
 
-      <section class="panel right">
-        <div class="panel-head">
-          <span class="panel-label">Zielschrift</span>
-          <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button>
-          <div id="langMenu" class="lang-menu" role="group" aria-label="Zielschrift" hidden></div>
-          <select id="lang" hidden aria-hidden="true" tabindex="-1"></select>
-        </div>
-        <div id="vowelOpt" class="vowel-opt" hidden>
-          <label><input type="checkbox" id="vowelToggle"> Vokalzeichen (Harakat) setzen</label>
-        </div>
-		<div id="variantOpt" class="vowel-opt" hidden>
-          <label><span id="variantLabel"></span> <select id="variantSelect"></select></label>
-        </div>
-        <div id="mdOpts" class="md-opts" role="group" aria-label="Markdown-Optionen">
-          <label><input type="checkbox" id="mdText" checked> Text umwandeln</label>
-          <label><input type="checkbox" id="mdLinks" checked> Linktexte umwandeln</label>
-          <label><input type="checkbox" id="mdCode"> Code umwandeln</label>
-        </div>
-        <textarea id="out" readonly></textarea>
-        <div id="mdOut" class="md-out" tabindex="0" aria-live="polite" aria-label="Markdown-Vorschau"></div>
-        <div class="panel-foot">
-          <span id="outInfo"></span>
-          <div class="foot-actions"><button id="copyHtml" class="link" type="button">HTML kopieren</button><button id="copy" class="primary" type="button" title="Strg+Enter">Text kopieren</button></div>
-        </div>
-      </section>
-    </div>
     <div class="live-hint" id="liveHint" role="status" aria-live="polite" hidden></div>
-    <div class="hint-wrap collapsed" id="hintWrap" hidden>
-      <div class="hint-head"><span class="hint-title" id="hintTitle">Hinweise</span><button id="hintToggle" class="link" type="button" aria-expanded="false" hidden>Mehr anzeigen</button></div>
-      <div class="hint" id="hint"></div>
-      <ul class="ctx-notes" id="ctxNotes"></ul>
+
+    <div class="zone zone-ctl" role="group" aria-label="Steuerzeile">
+      <div id="vowelOpt" class="vowel-opt" hidden>
+        <label><input type="checkbox" id="vowelToggle"> Vokalzeichen (Harakat) setzen</label>
+      </div>
+      <div id="variantOpt" class="vowel-opt" hidden>
+        <label><span id="variantLabel"></span> <select id="variantSelect"></select></label>
+      </div>
+      <button id="mdToggle" class="md-toggle" type="button" aria-pressed="false" title="Markdown-Modus: Eingabe als Markdown, Ausgabe als gerenderte Vorschau">Markdown</button>
+      <div id="mdOpts" class="md-opts" role="group" aria-label="Markdown-Optionen">
+        <label><input type="checkbox" id="mdText" checked> Text umwandeln</label>
+        <label><input type="checkbox" id="mdLinks" checked> Linktexte umwandeln</label>
+        <label><input type="checkbox" id="mdCode"> Code umwandeln</label>
+      </div>
+      <button id="example" class="link" type="button">Beispiel</button>
+      <button id="clear" class="link" type="button">Leeren</button>
+      <button id="copyHtml" class="link" type="button">HTML kopieren</button>
+      <button id="copy" class="primary" type="button" title="Strg+Enter">Text kopieren</button>
     </div>
-  </div>
 
-  <div class="examples" id="examples">
-    <p class="eyebrow">Sprache und Beispiel wählen</p>
-  </div>
+    <section class="zone zone-in panel left">
+      <div class="in-bar">
+        <span class="panel-label" id="panelLabelIn">Eingabe (Latein)</span>
+        <span id="inInfo" class="zone-info"></span>
+        <div class="in-bar-actions" id="exSlot"></div>
+      </div>
+      <textarea id="in" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" autofocus></textarea>
+      <div class="examples" id="examples">
+        <p class="eyebrow">Sprache und Beispiel wählen</p>
+      </div>
+    </section>
 
-  <div class="info-grid">
-  <div class="section info-rules">
-    <h2>Eingabeschema</h2>
-    <p id="ruleIntro"></p>
-    <div class="rules" id="rules"></div>
-  </div>
 
-  <div class="section info-notes">
-    <details class="all-notes" id="allNotesBox"><summary>Bedienung und Hinweise</summary>
-    <ul class="notes" id="allNotes">
+    <aside class="zone zone-side" aria-label="Eingabeschema und Hinweise">
+      <div class="side-scroll">
+        <div class="section info-rules">
+          <h2>Eingabeschema</h2>
+          <div class="rules" id="rules"></div>
+        </div>
+        <div class="section info-notes">
+          <div class="side-hint" id="sideHint" hidden>
+            <h2 id="sideHintTitle"></h2>
+            <p id="sideHintText"></p>
+          </div>
+          <details class="all-notes" id="allNotesBox"><summary>Bedienung und Hinweise</summary>
+          <ul class="notes" id="allNotes">
       <li data-for="*">Mit <code>\</code> trennst du Kombinationen, z. B. <code>s\h</code> ergibt <code>сх</code> statt <code>ш</code>. Zwischen zwei Zeichen wirkt <code>+</code> genauso (<code>s+h</code>), au&#xDF;er in Schriften, in denen <code>+</code> eine eigene Aufgabe hat (z. B. Tibetisch, Myanmar, Mongolisch). Ein w&#xF6;rtliches Pluszeichen schreibst du als <code>\+</code>.</li>
       <li data-for="*">Nicht erkannte Zeichen (Ziffern, Satzzeichen) bleiben unverändert.</li>
       <li data-for="ru be uk bg sr mk">Bei den slawischen Sprachen steht <code>c</code> für <code>ц</code>; <code>ts</code> wird dort als <code>т</code> + <code>с</code> gelesen.</li>
@@ -207,7 +201,7 @@
       <li data-for="ui">Markdown-Modus: Der Schalter „Markdown“ über dem Eingabefeld macht aus dem Ausgabefeld eine gerenderte Vorschau. Unterstützt sind Überschriften (<code>#</code>), Absätze, Listen (auch verschachtelt), Zitate (<code>&gt;</code>), Code (<code>`</code> und <code>```</code>), <code>**fett**</code>, <code>*kursiv*</code>, <code>~~durchgestrichen~~</code>, Links, Bilder und Trennlinien. Tabellen und HTML in Markdown werden nicht ausgewertet; HTML erscheint als Text. Nur der sichtbare Text wird umgewandelt, nie die Markdown-Syntax; Code und Adressen bleiben standardmäßig unverändert. <code>_</code> ist nur dann Kursiv, wenn es an Wortgrenzen steht, damit Tasten wie <code>s_Rii</code> (Khmer) weiter funktionieren; mit <code>\*</code> oder <code>\_</code> erzwingst du das Zeichen. Senkrechte Schriften (Mongolisch, Mandschu, Sibe, Todo) erscheinen in der Vorschau waagerecht. „Markdown kopieren“ liefert das Markdown mit umgewandeltem Text, „HTML kopieren“ das gerenderte HTML.</li>
       <li data-for="ui">Nicht umgewandelte Wörter: Bleiben nach der Umwandlung lateinische Buchstaben übrig, zeigt eine Zeile unter den Feldern die betroffenen Wörter. Das ist meist ein Tippfehler oder eine Kombination, die das Eingabeschema nicht kennt. Vietnamesisch ist ausgenommen, weil dort lateinische Buchstaben das Ziel sind.</li>
       <li data-for="ui">Schriftgröße: A−, A+ und der Schieber im Kopf des Ausgabefelds (60 bis 300 %) gelten nur für die Ausgabe und die Markdown-Vorschau; das Eingabefeld behält seine Größe. Ein Klick auf die Prozentzahl setzt auf 100 % zurück. Die Einstellung bleibt gespeichert.</li>
-      <li data-for="ui">Layout und Kürzel: Das Ausgabefeld ist die größte Fläche der Seite; das Eingabefeld ist bewusst kleiner und lässt sich am unteren Rand größer ziehen. Die sprachspezifischen Sonderzeichen stehen direkt über der Eingabe. Auf dem Desktop steht die Eingabe links und die Ausgabe rechts; auf dem Handy steht die Ausgabe oben und die Eingabe unten, nah an der Tastatur. „Sprachen“ im Fuß des Eingabefelds öffnet die Regionen und Sprach-Chips. Strg+Enter (Mac: Cmd+Enter) kopiert die Ausgabe. Die Hinweise unter den Feldern passen zur gewählten Sprache; „Mehr anzeigen“ klappt sie auf.</li>
+      <li data-for="ui">Layout und Kürzel: Das Ausgabefeld ist die größte Fläche der Seite; das Eingabefeld ist bewusst kleiner und lässt sich am unteren Rand größer ziehen. Auf dem Desktop steht die Eingabe links und die Ausgabe rechts; auf dem Handy steht die Ausgabe oben und die Eingabe unten, nah an der Tastatur. „Sprachen“ im Fuß des Eingabefelds öffnet die Regionen und Sprach-Chips. Strg+Enter (Mac: Cmd+Enter) kopiert die Ausgabe. Die Hinweise unter den Feldern passen zur gewählten Sprache; „Mehr anzeigen“ klappt sie auf.</li>
       <li data-for="ui">App: Auf Chrome, Edge und Android erscheint oben „App installieren“; auf dem iPhone über Teilen → „Zum Home-Bildschirm“. Die Seite muss dafür über https oder localhost geöffnet werden, nicht als Datei.</li>
       <li data-for="tfng">Tifinagh: Emphatische Laute schreibst du als <code>ḍ ḥ ṛ ṣ ṭ ẓ</code> oder als Großbuchstaben <code>D H R S T Z</code> innerhalb eines Wortes.</li>
       <li data-for="nko adlm gara mnd mrc mrh ar fa ur ps ckb he syr sam man phn thaa">N'Ko, Adlam, Garay, Mende Kikakui, Meroitisch und die Schriften des Nahen Ostens werden von rechts nach links geschrieben; das Ausgabefeld schaltet automatisch die Schreibrichtung um. Ziffern werden in die jeweiligen Ziffernformen umgewandelt.</li>
@@ -221,14 +215,17 @@
       <li data-for="bo">Tibetisch: Eingabe in Wylie-Umschrift. Gestapelte Konsonanten erkennt der Konverter anhand der tibetischen Rechtschreibregeln (<code>bkra shis</code> → བཀྲ་ཤིས). Bei Fremdwörtern erzwingt <code>+</code> einen Stapel (<code>pad+me</code> → པདྨེ). Ein Leerzeichen zwischen Silben wird zur Tsheg (་), <code>/</code> zum Shad (།).</li>
       <li data-for="si">Singhalesisch: Kleinbuchstaben für Unaspirierte und Aspirierte (<code>k kh g gh</code>), Großbuchstaben für Retroflexe (<code>T Th D Dh N L</code>) und <code>Sh</code> für ෂ (<code>sh</code> ist ශ). Prenasalisierte schreibst du als <code>ng nd nD nj mb</code>, <code>M</code> ist der Anusvara (ං). Ein Konsonant ohne Vokal bekommt das Hal-Zeichen (්); vor <code>r</code> und <code>y</code> entstehen die Ligaturen Rakaransaya und Yansaya, <code>+</code> erzwingt eine Ligatur (<code>k+Sha</code> → ක්‍ෂ).</li>
       <li data-for="ui">Sprachauswahl: Das Menü hat ein Suchfeld (Name, Schrift oder Region), eine Regionsleiste und eine Liste der zuletzt benutzten Schriften. Mit den Pfeiltasten wählst du einen Eintrag, <code>Enter</code> nimmt den ersten Treffer, <code>Esc</code> leert die Suche und schließt das Menü.</li>
-      <li data-for="ui">Die Beispielsätze zeigen typische Besonderheiten der jeweiligen Schrift; manche Beispiele sind reine Zeichenreihen, um Sondertasten zu demonstrieren. Jede Schrift hat einheitlich drei Beispiele: Sätze, weitere Sätze und die Sondertasten der Schrift. Artikel 1 der Allgemeinen Erklärung der Menschenrechte gibt es bei Russisch, Belarussisch, Ukrainisch, Bulgarisch, Serbisch, Mazedonisch, Tatarisch und Baschkirisch; die übrigen Beispiele sind einfache Sätze, Ortsnamen und Zeichenreihen, die nicht von Muttersprachlern geprüft sind. Das Moldauische enthält vier Verse aus Eminescus „Luceafărul“ (gemeinfrei) mit der in Transnistrien üblichen Schreibung. Bei den kleineren Schriften sind einige davon aus bereits geprüften Wörtern neu zusammengesetzt.
+      <li data-for="ui">Die Beispielsätze zeigen typische Besonderheiten der jeweiligen Schrift; manche Beispiele sind reine Zeichenreihen, um Sondertasten zu demonstrieren. Jede Schrift hat einheitlich drei Beispiele: Sätze, weitere Sätze und die Sondertasten der Schrift. Artikel 1 der Allgemeinen Erklärung der Menschenrechte gibt es bei Russisch, Belarussisch, Ukrainisch, Bulgarisch, Serbisch, Makedonisch, Tatarisch und Baschkirisch; die übrigen Beispiele sind einfache Sätze, Ortsnamen und Zeichenreihen, die nicht von Muttersprachlern geprüft sind. Das Moldauische enthält vier Verse aus Eminescus „Luceafărul“ (gemeinfrei) mit der in Transnistrien üblichen Schreibung. Bei den kleineren Schriften sind einige davon aus bereits geprüften Wörtern neu zusammengesetzt.
 </li>
       <li data-for="ui">Ein Klick auf einen Sprach-Chip oder „Beispiel“ lädt einen Beispielsatz; ein weiterer Klick zeigt den nächsten.</li>
       <li data-for="ui">Eingabetext, Sprache und Farbschema werden lokal im Browser gespeichert.</li>
     </ul>
-    </details>
+          </details>
+        </div>
+      </div>
+    </aside>
   </div>
-  </div>
+
 </div>
 
 <script src="engine.js"></script>

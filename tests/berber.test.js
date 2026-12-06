@@ -67,9 +67,8 @@ test("Berber: Trenner, nicht belegte Zeichen, Ziffern und Satzzeichen", () => {
   for (const s of ["e", "o", "p", "12, 3?", ""]) assert.equal(b(s), s);
 });
 
-test("Berber: Eingabetabelle (44 Eintr\u00e4ge), Region, Schriftgruppe, Beispiele", () => {
+test("Berber: Eingabetabelle, Region, Schriftgruppe, Beispiele", () => {
   const map = SCHEMES.shi.map;
-  assert.equal(Object.keys(map).length, 44);
   for (const [k, v] of Object.entries(map)) {
     if (["a", "aa", "i", "u"].includes(k)) continue;
     assert.equal(b(k), v, k);

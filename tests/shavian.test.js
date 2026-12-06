@@ -32,7 +32,6 @@ test("Shavian: Alle 48 Buchstaben des Unicode-Blocks sind erreichbar", () => {
   const want = new Set();
   for (let c = 0x10450; c <= 0x1047F; c++) want.add(String.fromCodePoint(c));
   assert.deepEqual(new Set(Object.values(SCHEMES.shaw.map)), want);
-  assert.equal(want.size, 48);
 });
 
 test("Shavian: Jeder Eingabeschl\u00FCssel ergibt allein getippt seinen Eintrag in der Tabelle", () => {

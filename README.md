@@ -12,7 +12,7 @@
 
 - Live-Umwandlung: Du tippst in Latein, rechts erscheint die Zielschrift.
 - Über 200 Zielschriften, geordnet nach Region und nach Schriftsystem; Suche, zuletzt benutzte Schriften.
-- Pro Schrift ein Eingabeschema mit Sonderzeichen-Tasten, drei Beispielen und Hinweisen.
+- Pro Schrift ein Eingabeschema, drei Beispiele und Hinweise.
 - Markdown-Modus mit gerenderter Vorschau; nur der Text wird umgewandelt, nie die Syntax.
 - Hinweis auf nicht umgewandelte Wörter, Hell- und Dunkelmodus, einstellbare Schriftgröße.
 - Als App installierbar und offline nutzbar (Service Worker).

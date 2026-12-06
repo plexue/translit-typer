@@ -38,7 +38,7 @@ const SCHEMES = {
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","ć":"ћ","š":"ш","ž":"ж","đ":"ђ",
     ch:"ч",sh:"ш",zh:"ж",dj:"ђ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" })},
 
-  mk: { group:"", label:"Mazedonisch", map: mk({
+  mk: { group:"", label:"Makedonisch", map: mk({
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","š":"ш","ž":"ж",
     ch:"ч",sh:"ш",zh:"ж",gj:"ѓ",kj:"ќ",dz:"ѕ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" })},
 
@@ -2073,6 +2073,15 @@ Object.assign(SCHEMES, {
       "ə_":"ჷ\u0304","a_":"ა\u0304","e_":"ე\u0304","i_":"ი\u0304","o_":"ო\u0304","u_":"უ\u0304",
       "a~":"ა\u0308","o~":"ო\u0308","u~":"უ\u0308" }) }
 });
+/* Montenegrinisch (cnr): Ergaenzungen der Karte nach docs/urs-1.8.4/montenegrinisch.md (M6, M11, M12).
+   Die Karte in 32-cyrillic-kartvelian.js bleibt unveraendert; diese Datei ergaenzt sie vor dem Aufbau der
+   Schluesselliste (43-keysof.js). Nur ASCII, Zeichen als Codepoints. */
+Object.assign(SCHEMES.cnr.map, {
+  sj: "\u0441\u0301", zj: "\u0437\u0301", tj: "\u045b", cj: "\u045b",
+  qu: "\u043a\u0432", q: "\u043a\u0432", w: "\u0432", x: "\u043a\u0441",
+  y: "\u0438", ya: "\u0458\u0430", ye: "\u0458\u0435", yi: "\u0458\u0438", yo: "\u0458\u043e", yu: "\u0458\u0443"
+});
+SCHEMES.cnr.type = "cnr";
 /* ---------- Weitere südasiatische Sprachen (Devanagari-Familie und Assamesisch) ---------- */
 const DEVA_LANGS = {
   mr: "Marathi", ne: "Nepalesisch", sa: "Sanskrit (Devanagari)", mai: "Maithili", doi: "Dogri (Devanagari)",
@@ -2112,6 +2121,20 @@ Object.assign(SCHEMES, {
   "bs": { group:"", label:"Bosnisch (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"х","i":"и","j":"ј","c":"ц","č":"ч","ć":"ћ","š":"ш","ž":"ж","đ":"ђ","ch":"ч","sh":"ш","zh":"ж","dj":"ђ","dž":"џ","dzh":"џ","lj":"љ","nj":"њ"} }
 });
 
+/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Ergaenzungen der Karten nach docs/urs-1.8.4/serbisch.md (S6, S9)
+   und makedonisch.md (K5, K6). Die Datei laeuft nach 33a (dort entsteht bs) und vor dem Aufbau der
+   Schluesselliste (43-keysof.js). Die Karte von cnr (32-cyrillic-kartvelian.js) ist eine Kopie und bleibt unveraendert.
+   Nur ASCII, Zeichen als Codepoints. */
+const SLAV_QWXY = {
+  qu: "\u043a\u0432", q: "\u043a\u0432", w: "\u0432", x: "\u043a\u0441",
+  y: "\u0438", ya: "\u0458\u0430", ye: "\u0458\u0435", yi: "\u0458\u0438", yo: "\u0458\u043e", yu: "\u0458\u0443"
+};
+Object.assign(SCHEMES.sr.map, SLAV_QWXY, { tj: "\u045b", cj: "\u045b" });
+Object.assign(SCHEMES.bs.map, SLAV_QWXY, { tj: "\u045b", cj: "\u045b" });
+Object.assign(SCHEMES.mk.map, SLAV_QWXY, { "\u01f5": "\u0453", "\u1e31": "\u045c" });
+SCHEMES.sr.type = "slavsr";
+SCHEMES.bs.type = "slavsr";
+SCHEMES.mk.type = "slavmk";
 /* ---------- Regionen ---------- */
 const REGIONS = [
   { name:"Osteuropa",              ids:["ru","be","uk","rue","rsk","mol","crh","krl","sjd","gag"] },
@@ -4315,6 +4338,11 @@ Object.assign(NOTES, {
 Object.assign(NOTES, {
   nko: "Alphabet, rechts nach links, Vokale als eigene Buchstaben \u00B7 e \u2192 \u07CB \u00B7 \u025B \u2192 \u07CD \u00B7 o \u2192 \u07CF \u00B7 \u0254 \u2192 \u07D0 \u00B7 n vor Vokal \u2192 \u07E3, sonst \u07D2 (auch n' und \u014B) \u00B7 ny/\u0272 \u2192 \u07E2 \u00B7 gb/g \u2192 \u07DC \u00B7 ch/c \u2192 \u07D7 \u00B7 j \u2192 \u07D6 \u00B7 T\u00F6ne: \u00E1 \u2192 \u07EB \u00B7 \u00E0 \u2192 \u07EC \u00B7 \u01CE \u2192 \u07ED \u00B7 \u00E2 \u2192 \u07EE \u00B7 \u0101 \u2192 \u07EF \u00B7 ~ hinter Vokal oder Ziffer \u2192 \u07F2 \u00B7 \u00E4 \u00F6 \u00FC \u2192 \u07F3 \u00B7 + mit K\u00FCrzel f\u00FCr seltene Zeichen: +dg \u07D1 \u00B7 +nw \u07E0 \u00B7 +nyw \u07E7 \u00B7 +jj \u07E8 \u00B7 +jc \u07E9 \u00B7 +jr \u07EA (archaisch) \u00B7 +h \u07F4 \u00B7 +l \u07F5 \u00B7 +gbak \u07F7 \u00B7 +, +( +) +[ +] \u00B7 Ziffern \u2192 \u07C0\u2013\u07C9 \u00B7 , ! ? ; \u2192 \u07F8 \u07F9 \u061F \u061B \u00B7 Nicht von Muttersprachlern gepr\u00FCft."
 });
+/* Hinweis zu Makedonisch (mk): ueberschreibt den Eintrag in 37-notes-a.js (docs/urs-1.8.4/makedonisch.md, K12).
+   Nur ASCII, Zeichen als Codepoints. */
+Object.assign(NOTES, {
+  mk: `c \u2192 \u0446 \u00B7 gj/\u01F5 \u2192 \u0453 \u00B7 kj/\u1E31 \u2192 \u045C \u00B7 dz \u2192 \u0455 \u00B7 lj, nj, dzh \u00B7 q \u2192 \u043A\u0432 (qu \u2192 \u043A\u0432) \u00B7 w \u2192 \u0432 \u00B7 x \u2192 \u043A\u0441 \u00B7 y \u2192 \u0458 vor a e i o u, sonst \u0438 \u00B7 \\ trennt (l\\j)`
+});
 /* Zusätzliche Beispielsätze: seit v53 haben alle Schriften genau drei Beispiele, dieser Block ist leer */
 const EXTRA_EXAMPLES = {
 };
@@ -4791,6 +4819,32 @@ POSTPROCESS.el = (s) => s.replace(/(?<=\p{Lu})Ου|Ου(?=\p{Lu})/gu, "ΟΥ").re
 const dandaPunct = (s) => s.replace(/(?<![.\d])\.(?![.\d])/g, "\u0964");
 for (const id of ["hi", "bn", "pa", "or", "ne", "sa", "mai", "doi", "hne", "anp", "as"]) POSTPROCESS[id] = dandaPunct;
 
+/* Montenegrinisch (cnr), M9 (F9) und M13: Konverter und Nachbearbeitung (docs/urs-1.8.4/montenegrinisch.md).
+   lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron.
+   Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
+   Nur ASCII, Zeichen als Codepoints. */
+const CNR_PRE = [[/lJ/g, "Lj"], [/nJ/g, "Nj"], [/d\u017d/g, "D\u017e"]];
+CONVERTERS.cnr = (t, id) => convertGeneric(CNR_PRE.reduce((s, [re, to]) => s.replace(re, to), t), id);
+POSTPROCESS.cnr = (s) => s
+  .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
+  .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
+/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Konverter und Nachbearbeitung nach docs/urs-1.8.4/serbisch.md (S6)
+   und makedonisch.md (K5, K8). Die Konverter haengen am Typ (siehe 33b-slavic-q.js), die Nachbearbeitung an der Schema-Id.
+   lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron;
+   bei Makedonisch auch gJ, kJ und dZ zu Gj, Kj und Dz.
+   Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
+   Nur ASCII, Zeichen als Codepoints. */
+const SLAV_PRE = [[/lJ/g, "Lj"], [/nJ/g, "Nj"], [/d\u017d/g, "D\u017e"]];
+const SLAV_PRE_MK = SLAV_PRE.concat([[/gJ/g, "Gj"], [/kJ/g, "Kj"], [/dZ/g, "Dz"]]);
+const slavPre = (list, t) => list.reduce((s, [re, to]) => s.replace(re, to), t);
+CONVERTERS.slavsr = (t, id) => convertGeneric(slavPre(SLAV_PRE, t), id);
+CONVERTERS.slavmk = (t, id) => convertGeneric(slavPre(SLAV_PRE_MK, t), id);
+const SLAV_POST = (s) => s
+  .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
+  .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
+POSTPROCESS.sr = SLAV_POST;
+POSTPROCESS.bs = SLAV_POST;
+POSTPROCESS.mk = SLAV_POST;
 function convertGeneric(text, id) {
   const sc = SCHEMES[id];
   const { map, finalSigma, noCase, upper } = sc, keys = keysOf[id], ctx = CTX[id] || {};

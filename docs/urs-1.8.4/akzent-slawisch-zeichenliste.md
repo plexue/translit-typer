@@ -1,0 +1,133 @@
+# Zeichenliste Akzente, slawische kyrillische Schriften (1.8.4)
+
+Stand: 2026-12-06. Status: bestätigt. Quelle: `src/00-cyrillic-basis.js` (Blob `aeba6ef3`, Stand `main` 0bb79e2f). Entscheidungen: `akzent-slawisch.md` (E15 bis E17).
+
+## Bulgarisch (`bg`)
+
+Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `у`, `y` zu `ъ`.
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Buchstabe + `` ` `` (U+0060) | Buchstabe + U+0300 | bestätigt |
+| Buchstabe + `´` (U+00B4) | Buchstabe + U+0300 | bestätigt |
+| `à` U+00E0, `À` U+00C0 | `а`/`А` + U+0300 | bestätigt |
+| `è` U+00E8, `È` U+00C8 | `е`/`Е` + U+0300 | bestätigt |
+| `ì` U+00EC, `Ì` U+00CC | `и`/`И` + U+0300 (getrennt, E6) | bestätigt |
+| `ò` U+00F2, `Ò` U+00D2 | `о`/`О` + U+0300 | bestätigt |
+| `ù` U+00F9, `Ù` U+00D9 | `у`/`У` + U+0300 | bestätigt |
+| `ỳ` U+1EF3, `Ỳ` U+1EF2 | `ъ`/`Ъ` + U+0300 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | wie `à` | bestätigt |
+| `é` U+00E9, `É` U+00C9 | wie `è` | bestätigt |
+| `í` U+00ED, `Í` U+00CD | wie `ì` | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | wie `ò` | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | wie `ù` | bestätigt |
+| `ý` U+00FD, `Ý` U+00DD | wie `ỳ` | bestätigt |
+| `yu` + `` ` `` oder `´` | `ю` + U+0300 | bestätigt (E26) |
+| `ya` + `` ` `` oder `´` | `я` + U+0300 | bestätigt (E26) |
+| `'` (`ь`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen | bestätigt (E26) |
+
+Offen:
+
+- Prüfung der Tabellen von `bg` in `33a` (nicht gelesen).
+- Beispiele für `tests/golden.json`.
+
+## Vokale je Schrift
+
+Stand: 2026-12-06. Gilt für Groß- und Kleinbuchstaben. Quellen: `src/00-cyrillic-basis.js` (Blob `aeba6ef3`) und `src/32-cyrillic-kartvelian.js` (Blob `293a8391`), Stand `main` 0bb79e2f. Entscheidung: `akzent-slawisch.md`, E18.
+
+| Schrift | Vokale | Status |
+|---|---|---|
+| `ru` | `а е ё и о у ы э ю я` | bestätigt |
+| `be` | `а е ё і о у ы э ю я` | bestätigt |
+| `uk` | `а е є и і ї о у ю я` | bestätigt |
+| `rue` | `а е ё є и і ї о у ы э ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
+| `rsk` | `а е є и ї о у ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
+| `bg` | `а е и о у ъ ю я` | bestätigt |
+| `mk` | `а е и о у`, dazu `р` und `л` (immer) | bestätigt; Gravis statt Akut (E23) |
+
+## Russisch (`ru`)
+
+Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `у`, `y` zu `ы`, `eh` zu `э`. Entscheidung: `akzent-slawisch.md`, E19.
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Vokal + `´` (U+00B4) | Vokal + U+0301 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | `а`/`А` + U+0301 | bestätigt |
+| `é` U+00E9, `É` U+00C9 | `е`/`Е` + U+0301 | bestätigt |
+| `í` U+00ED, `Í` U+00CD | `и`/`И` + U+0301 | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
+| `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | bestätigt |
+| `eh´` | `э`/`Э` + U+0301 | bestätigt |
+| Nichtvokal + `´` | `´` bleibt loses Zeichen | bestätigt |
+
+## Ukrainisch (`uk`)
+
+Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `e` zu `е`, `i` zu `і`, `y` zu `и`, `o` zu `о`, `u` zu `у`, `ye` und `ie` zu `є`, `yi` und `ji` zu `ї`, `yu` und `ju` zu `ю`, `ya` und `ja` zu `я`. Entscheidung: `akzent-slawisch.md`, E21 (Regeln von `ru`, E19).
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Vokal + `´` (U+00B4) | Vokal + U+0301 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | `а`/`А` + U+0301 | bestätigt |
+| `é` U+00E9, `É` U+00C9 | `е`/`Е` + U+0301 (nicht `є`) | bestätigt |
+| `í` U+00ED, `Í` U+00CD | `і`/`І` + U+0301 | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
+| `ý` U+00FD, `Ý` U+00DD | `и`/`И` + U+0301 | bestätigt |
+| `ye´`, `ie´` | `є` + U+0301 | bestätigt |
+| `yi´`, `ji´` | `ї` + U+0301 | bestätigt |
+| `yu´`, `ju´` | `ю` + U+0301 | bestätigt |
+| `ya´`, `ja´` | `я` + U+0301 | bestätigt |
+| Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
+
+## Belarussisch (`be`)
+
+Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `e` zu `е`, `i` zu `і`, `y` zu `ы`, `o` zu `о`, `u` zu `у`, `eh` zu `э`, `ie`, `ye`, `je` zu `е`, `yo`, `jo`, `io` zu `ё`, `yu`, `ju`, `iu` zu `ю`, `ya`, `ja`, `ia` zu `я`, `yje` und `yye` zu `ые`. Entscheidung: `akzent-slawisch.md`, E22.
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Vokal + `´` (U+00B4) | Vokal + U+0301 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | `а`/`А` + U+0301 | bestätigt |
+| `é` U+00E9, `É` U+00C9 | `э`/`Э` + U+0301 (anders als `ru`) | bestätigt |
+| `ié`, `jé`, `yé` | `е` + U+0301, ohne Bedingung | bestätigt |
+| `í` U+00ED, `Í` U+00CD | `і`/`І` + U+0301 | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
+| `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | bestätigt |
+| `iá`, `já`, `yá` | `я` + U+0301 | bestätigt |
+| `iú`, `jú`, `yú` | `ю` + U+0301 | bestätigt |
+| `ió`, `jó`, `yó` | `ё` + U+0301 | bestätigt |
+| `yo´`, `jo´`, `io´` | `ё` + U+0301 | bestätigt |
+| `yu´`, `ju´`, `iu´` | `ю` + U+0301 | bestätigt |
+| `ya´`, `ja´`, `ia´` | `я` + U+0301 | bestätigt |
+| `ye´`, `je´`, `ie´` | `е` + U+0301 | bestätigt |
+| `eh´` | `э` + U+0301 | bestätigt |
+| `yje´`, `yye´` | `ые`, Akut auf `е` | bestätigt (E24) |
+| `y´je` | `ы` + U+0301, dann `е` | bestätigt (E24) |
+| `y´e` | `ы` + U+0301, dann `е` | bestätigt (E24) |
+| `i´o` | `і` + U+0301, dann `о` | bestätigt (E24) |
+| `ýje` | wie `y´je` | bestätigt (E24) |
+| `ў` (`w`, `ŭ`) + `´` | `´` bleibt loses Zeichen | bestätigt |
+| Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
+
+## Makedonisch (`mk`)
+
+Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `у`, `r` zu `р`, `l` zu `л`, `j` zu `ј`. Gravis (U+0300) nach dem System von `bg`. Entscheidung: `akzent-slawisch.md`, E23.
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Vokal, `r` oder `l` + `` ` `` (U+0060) | Buchstabe + U+0300 | bestätigt |
+| Vokal, `r` oder `l` + `´` (U+00B4) | Buchstabe + U+0300 | bestätigt |
+| `à` U+00E0, `À` U+00C0 | `а`/`А` + U+0300 | bestätigt |
+| `è` U+00E8, `È` U+00C8 | `е`/`Е` + U+0300 | bestätigt |
+| `ì` U+00EC, `Ì` U+00CC | `и`/`И` + U+0300 (getrennt, E6) | bestätigt |
+| `ò` U+00F2, `Ò` U+00D2 | `о`/`О` + U+0300 | bestätigt |
+| `ù` U+00F9, `Ù` U+00D9 | `у`/`У` + U+0300 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | wie `à` | bestätigt |
+| `é` U+00E9, `É` U+00C9 | wie `è` | bestätigt |
+| `í` U+00ED, `Í` U+00CD | wie `ì` | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | wie `ò` | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | wie `ù` | bestätigt |
+| `ŕ` U+0155, `Ŕ` U+0154 | `р`/`Р` + U+0300 | bestätigt |
+| `ĺ` U+013A, `Ĺ` U+0139 | `л`/`Л` + U+0300 | bestätigt |
+| Nichtvokal (auch `ј`, `љ`, `њ`, `ѓ`, `ќ`, `ѕ`, `џ`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen | bestätigt |

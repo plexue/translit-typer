@@ -38,7 +38,7 @@ const SCHEMES = {
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","ć":"ћ","š":"ш","ž":"ж","đ":"ђ",
     ch:"ч",sh:"ш",zh:"ж",dj:"ђ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" })},
 
-  mk: { group:"", label:"Mazedonisch", map: mk({
+  mk: { group:"", label:"Makedonisch", map: mk({
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","š":"ш","ž":"ж",
     ch:"ч",sh:"ш",zh:"ж",gj:"ѓ",kj:"ќ",dz:"ѕ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" })},
 

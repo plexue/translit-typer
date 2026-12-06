@@ -50,11 +50,14 @@ test("ruleColumnsFor richtet die Spaltenzahl nach der Containerbreite", () => {
   assert.equal(ruleColumnsFor(700), 2); assert.equal(ruleColumnsFor(979), 2); assert.equal(ruleColumnsFor(980), 3);
 });
 
-test("Layout: Eingabeschema und Hinweise liegen in einem Raster, das am Desktop zweispaltig ist", () => {
+test("Layout: Desktop-Raster mit Ausgabe, Steuerzeile, Eingabe und Seitenspalte", () => {
   const html = fs.readFileSync(latest("index", "html"), "utf8"), css = fs.readFileSync(latest("style", "css"), "utf8");
-  const grid = html.slice(html.indexOf('<div class="info-grid">'));
-  assert.ok(grid.indexOf("Eingabeschema") > 0 && grid.indexOf('id="allNotesBox"') > grid.indexOf("Eingabeschema"));
-  assert.ok(grid.indexOf('id="rules"') < grid.indexOf('id="allNotes"'));
+  const start = html.indexOf('<div class="card desk">');
+  assert.ok(start > 0, "Raster .card.desk fehlt");
+  const desk = html.slice(start), pos = (s) => desk.indexOf(s);
+  assert.ok(pos('zone zone-out ') > 0 && pos('zone zone-out ') < pos('zone zone-ctl"') && pos('zone zone-ctl"') < pos('zone zone-in ') && pos('zone zone-in ') < pos('class="side-scroll"'), "Reihenfolge der Zonen");
+  assert.ok(pos("info-rules") > 0 && pos("info-rules") < pos("info-notes") && pos('id="rules"') < pos('id="allNotes"'), "Schema vor Hinweisen");
   assert.equal((html.match(/<div\b/g) || []).length, (html.match(/<\/div>/g) || []).length, "div-Klammerung");
-  assert.match(css, /@media \(min-width: 1000px\)\s*\{[^}]*\.info-grid\s*\{[^}]*grid-template-columns/s);
+  assert.match(css, /\.card\.desk\s*\{[^}]*grid-template-areas:\s*"out side"/s);
+  assert.match(css, /\.side-scroll\s*\{[^}]*grid-template-columns/s);
 });

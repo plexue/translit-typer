@@ -13,6 +13,7 @@ services:
       GITSYNC_DEPTH: "1"
       GITSYNC_ROOT: /git
       GITSYNC_LINK: current
+      GITSYNC_SYNC_ON_SIGNAL: SIGHUP   # Sofort-Sync: docker kill --signal=SIGHUP typer-git
       GITSYNC_SSH_KEY_FILE: /run/secrets/deploy_key
       GITSYNC_SSH_KNOWN_HOSTS: "true"
       GITSYNC_SSH_KNOWN_HOSTS_FILE: /run/secrets/known_hosts

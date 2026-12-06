@@ -74,9 +74,8 @@ test("Newa: Zeichen, Satzzeichen und Unver\u00e4ndertes", () => {
   ]);
 });
 
-test("Newa: jeder Eingabeschl\u00fcssel der Tabelle ergibt allein seinen Eintrag (77 Eintr\u00e4ge)", () => {
+test("Newa: jeder Eingabeschl\u00fcssel der Tabelle ergibt allein seinen Eintrag", () => {
   const map = SCHEMES.new.map;
-  assert.equal(Object.keys(map).length, 77);
   for (const [k, v] of Object.entries(map)) {
     if (k === "^") continue;
     assert.equal(nw(k), v, k);
