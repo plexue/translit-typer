@@ -106,31 +106,10 @@ function buildExamples() {
   renderExamples();
 }
 
-function buildKeys() {
-  const s = SCHEMES[lang.value];
-  const chars = Object.keys(s.map)
-    .filter(k => k.length === 1 && k.charCodeAt(0) > 127 && /[\p{Script=Latin}]/u.test(k));
-  const base = s.type === "abugida" ? ["^"] : (s.type === "telex" || s.type === "rota" || ["syllabic", "hangul", "kana", "nko", "adlam", "vai", "bassa", "garay", "medef", "egypt", "phil", "nusa", "myanmar", "khmer", "ntl", "tham", "cmap", "thaana", "tibetan", "sinhala", "mongolian", "yi", "linb", "bopomofo", "cprt", "otk", "todhri"].includes(s.type)) ? [] : ["'"];
-  const list = [...new Set([...chars, ...base, "\\"])];
-  const box = $("keys");
-  box.innerHTML = "";
-  for (const c of list) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "key"; b.textContent = c;
-    b.addEventListener("click", () => insertAtCursor(c));
-    box.appendChild(b);
-  }
-}
-
-function insertAtCursor(c) {
-  const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s;
-  inp.value = inp.value.slice(0, s) + c + inp.value.slice(e);
-  inp.selectionStart = inp.selectionEnd = s + c.length;
-  inp.focus(); update();
-}
-
 /* ---------- Eingabeschema als kompakte Tabelle ---------- */
 const RULE_LIMIT = 120;
+const deskQuery = window.matchMedia("(min-width: 761px)");
+const ruleCols = () => (deskQuery.matches ? 2 : ruleColumnsFor($("rules").clientWidth));
 const showKey = (k) => String(k).replace(/ /g, "\u2423");
 let ruleGroups = [], ruleQuery = "", ruleAll = false, ruleShownRows = 0, ruleTimer = 0, ruleColCount = 1;
 let ruleWrap = null, ruleCount = null, ruleMore = null;
@@ -139,7 +118,7 @@ function buildRuleTable(rows) {
   const table = document.createElement("table");
   table.className = "rules-table";
   const head = document.createElement("thead"), hr = document.createElement("tr");
-  for (const label of ["Zeichen", "Eingabe"]) { const th = document.createElement("th"); th.scope = "col"; th.textContent = label; hr.appendChild(th); }
+  for (const label of ["Zeichen", "Code"]) { const th = document.createElement("th"); th.scope = "col"; th.textContent = label; hr.appendChild(th); }
   head.appendChild(hr); table.appendChild(head);
   const body = document.createElement("tbody");
   for (const g of rows) {
@@ -171,14 +150,14 @@ function paintRules() {
 }
 
 function measureRuleCols() {
-  const k = ruleColumnsFor($("rules").clientWidth);
+  const k = ruleCols();
   if (k !== ruleColCount) { ruleColCount = k; paintRules(); }
 }
 
 function renderRules() {
   const s = SCHEMES[lang.value], box = $("rules");
   ruleGroups = groupRules(s.map); ruleQuery = ""; ruleAll = false;
-  ruleColCount = ruleColumnsFor(box.clientWidth);
+  ruleColCount = ruleCols();
   box.className = "rules rules-tabular"; box.textContent = "";
   const bar = document.createElement("div"); bar.className = "rt-bar";
   const filter = document.createElement("input");
@@ -191,11 +170,11 @@ function renderRules() {
   bar.append(filter, ruleCount, ruleMore);
   ruleWrap = document.createElement("div"); ruleWrap.className = "rt-wrap";
   box.append(bar, ruleWrap);
-  $("ruleIntro").textContent = `${s.label}: Zeichen links, passende Eingaben rechts. Längere Kombinationen haben Vorrang.`;
   paintRules();
 }
 if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => measureRuleCols()).observe($("rules"));
 else window.addEventListener("resize", () => measureRuleCols());
+deskQuery.addEventListener("change", () => measureRuleCols());
 
 function applyOutput(job, out) {
   if (job.seq !== convSeq || mdOn) return;
@@ -229,7 +208,6 @@ const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl
 function onLangChange() {
   inp.placeholder = (EXAMPLE_TEXTS[lang.value] || "").split("\n")[0];
   syncExamples();
-  $("hint").textContent = NOTES[lang.value] || "";
   langBtn.textContent = SCHEMES[lang.value].label;
   outp.dir = SCHEMES[lang.value].rtl ? "rtl" : "ltr";
   outp.classList.toggle("vertical", !!SCHEMES[lang.value].vertical);
@@ -239,7 +217,7 @@ function onLangChange() {
   $("vowelOpt").hidden = !SCHEMES[lang.value].vocalize;
   $("vowelToggle").checked = vowelsFor(lang.value);
   buildVariantOpt();
-  buildKeys(); renderRules(); update();
+  renderRules(); update();
   bus.emit("langchange");
 }
 
@@ -899,7 +877,7 @@ function choose(id) {
     box.appendChild(document.createTextNode(" Es bleiben lateinische Buchstaben übrig. Prüfe das "));
     const a = document.createElement("a");
     a.href = "#rules"; a.textContent = "Eingabeschema";
-    a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("rules").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("rules").scrollIntoView({ behavior: "smooth", block: deskQuery.matches ? "nearest" : "start" }); });
     box.appendChild(a);
     box.appendChild(document.createTextNode("."));
     box.hidden = false;
@@ -908,37 +886,17 @@ function choose(id) {
   bus.on("render", later);
   later();
 
-  const wrap = document.getElementById("hintWrap"), hint = document.getElementById("hint");
-  const hTitle = document.getElementById("hintTitle"), hTog = document.getElementById("hintToggle");
-  const ctx = document.getElementById("ctxNotes");
   const allNotes = Array.from(document.querySelectorAll("#allNotes > li"));
-  const HKEY = "translit.hintopen";
-  let hOpen = false;
-  try { hOpen = localStorage.getItem(HKEY) === "1"; } catch (e) {}
   function refreshHint() {
     const id = lang.value;
     if (!SCHEMES[id]) return;
     for (const li of allNotes) li.hidden = !noteAppliesTo(li.dataset.for, id);
-    hTitle.textContent = "Hinweise zu " + SCHEMES[id].label;
-    ctx.textContent = "";
-    for (const li of allNotes) {
-      const f = (li.dataset.for || "").split(/\s+/);
-      if (f.includes("*") || f.includes(id)) { const c = li.cloneNode(true); c.removeAttribute("data-for"); ctx.appendChild(c); }
-    }
-    const hasHint = hint.textContent.trim() !== "", hasCtx = ctx.children.length > 0;
-    wrap.hidden = !hasHint && !hasCtx;
-    wrap.classList.add("collapsed");
-    const overflow = hint.scrollHeight > hint.clientHeight + 2;
-    const expandable = overflow || hasCtx;
-    hTog.hidden = !expandable;
-    wrap.classList.toggle("collapsed", !(hOpen && expandable));
-    hTog.textContent = hOpen ? "Weniger" : "Mehr anzeigen";
-    hTog.setAttribute("aria-expanded", String(hOpen && expandable));
+    const sideHint = document.getElementById("sideHint"), sideText = (NOTES[id] || "").trim();
+    sideHint.hidden = sideText === "";
+    document.getElementById("sideHintTitle").textContent = "Hinweise zu " + SCHEMES[id].label;
+    document.getElementById("sideHintText").textContent = sideText;
   }
-  hTog.addEventListener("click", () => { hOpen = !hOpen; store.set(HKEY, hOpen ? "1" : "0"); refreshHint(); });
   bus.on("langchange", refreshHint);
-  let hz = 0;
-  window.addEventListener("resize", () => { clearTimeout(hz); hz = setTimeout(refreshHint, 150); });
   refreshHint();
 
   const exBox = document.getElementById("examples"), exBtn = document.createElement("button");
@@ -948,8 +906,8 @@ function choose(id) {
   exBtn.type = "button"; exBtn.className = "link"; exBtn.id = "exToggle"; exBtn.title = "Sprache und Beispiel wählen";
   function applyEx() { exBox.classList.toggle("collapsed", !exOpen); exBtn.textContent = exOpen ? "Sprachen ▴" : "Sprachen ▾"; exBtn.setAttribute("aria-expanded", String(exOpen)); }
   exBtn.addEventListener("click", () => { exOpen = !exOpen; store.set(EKEY, exOpen ? "1" : "0"); applyEx(); });
-  const actions = document.querySelector(".panel.left .foot-actions");
-  if (actions) actions.insertBefore(exBtn, actions.firstChild);
+  const actions = document.getElementById("exSlot");
+  if (actions) actions.appendChild(exBtn);
   applyEx();
 
   document.addEventListener("keydown", (e) => {
@@ -1008,13 +966,4 @@ function choose(id) {
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
-})();
-
-/* ---------- Layout: Hinweise stehen am Desktop neben dem Eingabeschema und sind dort aufgeklappt ---------- */
-(function () {
-  const box = document.getElementById("allNotesBox"), mq = window.matchMedia("(min-width: 1000px)");
-  if (!box) return;
-  const apply = (m) => { box.open = !!m.matches; };
-  apply(mq);
-  mq.addEventListener("change", apply);
 })();

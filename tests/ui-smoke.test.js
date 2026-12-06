@@ -121,14 +121,34 @@ test('Eingabeschema als kompakte Tabelle: Spalten nach Containerbreite, Begrenzu
   ok(run('ruleShownRows') === 0 && els['rules'].children[1].children[0].className === 'rt-empty', 'Filter ohne Treffer zeigt Hinweis');
 });
 
-test('Layout: Hinweisbereich ist am Desktop aufgeklappt', () => {
-  const det = els['allNotesBox'], mq = mqs.find((m) => m.q.includes('1000'));
-  ok(det && mq, 'Details-Element und Breakpoint vorhanden');
-  ok(det.open === false, 'Schmal: eingeklappt');
-  mq.matches = true; mq._l.forEach((f) => f({ matches: true }));
-  ok(det.open === true, 'Ab 1000 px: aufgeklappt');
-  mq.matches = false; mq._l.forEach((f) => f({ matches: false }));
-  ok(det.open === false, 'Wieder schmal: eingeklappt');
+test('Layout: Hinweisbereich startet eingeklappt, kein Breakpoint-Umschalter mehr', () => {
+  const det = /<details[^>]*id="allNotesBox"[^>]*>/.exec(html);
+  ok(det && !/\bopen\b/.test(det[0]), 'Details-Element vorhanden, ohne open-Attribut');
+  ok(!mqs.some((m) => m.q.includes('1000')), 'Kein Umschalter bei 1000 px');
+});
+test('Eingabeschema am Desktop: immer zwei Paare mit Kopf Zeichen und Code', () => {
+  const lang = els['lang'], box = els['rules'], dq = mqs.find((m) => m.q.includes('761'));
+  ok(dq, 'Abfrage ab 761 px vorhanden');
+  box.clientWidth = 400; lang.value = 'be'; fire(lang, 'change');
+  const wrap = box.children[1];
+  ok(wrap.children.length === 1, 'Schmal und mobil: eine Tabelle');
+  dq.matches = true; dq._l.forEach((f) => f({ matches: true }));
+  ok(wrap.children.length === 2, 'Desktop bei 400 px: zwei Tabellen');
+  ok(wrap.children[0].children[0].children[0].children.map((th) => th.textContent).join(',') === 'Zeichen,Code', 'Kopf: Zeichen, Code');
+  const total = wrap.children.reduce((n, t) => n + t.children[1].children.length, 0);
+  ok(total === run('ruleGroups.length'), 'Zwei Paare verlieren keine Zeile');
+  dq.matches = false; dq._l.forEach((f) => f({ matches: false }));
+  ok(wrap.children.length === 1, 'Wieder mobil: eine Tabelle');
+});
+test('Hinweis zur Schrift steht auch in der Seitenspalte, Sprachen-Schalter im Slot', () => {
+  const lang = els['lang'], notes = run('NOTES');
+  const id = Object.keys(notes).find((k) => String(notes[k]).trim() && run('SCHEMES')[k]);
+  ok(id, 'Schrift mit Hinweis gefunden');
+  lang.value = id; fire(lang, 'change');
+  ok(els['sideHint'].hidden === false, 'sideHint sichtbar');
+  ok(els['sideHintText'].textContent === String(notes[id]).trim(), 'Text entspricht NOTES');
+  ok(els['sideHintTitle'].textContent.startsWith('Hinweise zu '), 'Titel beginnt mit Hinweise zu');
+  ok(els['exSlot'].children.some((c) => c.id === 'exToggle'), 'exToggle liegt in exSlot');
 });
 test('Varianten-Schalter: nur bei Schemas mit Varianten, Wahl wird je Schrift gespeichert', async () => {
   const lang = els['lang'], box = els['variantOpt'], select = els['variantSelect'];
@@ -145,14 +165,4 @@ test('Varianten-Schalter: nur bei Schemas mit Varianten, Wahl wird je Schrift ge
   lang.value = 'uk'; fire(lang, 'change');
   ok(box.hidden === true, 'uk: Schalter wieder verborgen');
   run('delete SCHEMES.ru.variants; delete SCHEMES.ru.variantTitle');
-});
-test('Tastenleiste: kein Apostroph bei cprt, otk und todr, Trenner bleibt (T1)', async () => {
-  const lang = els['lang'], keys = els['keys'];
-  const keysFor = (id) => { keys.children.length = 0; lang.value = id; fire(lang, 'change'); return keys.children.map((b) => b.textContent); };
-  for (const id of ['cprt', 'otk', 'todr']) {
-    const k = keysFor(id);
-    ok(!k.includes("'"), id + ': kein Apostroph');
-    ok(k.includes('\\'), id + ': Trenner vorhanden');
-  }
-  ok(keysFor('ru').includes("'"), 'ru: Apostroph bleibt');
 });
