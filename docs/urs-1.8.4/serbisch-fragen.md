@@ -9,7 +9,8 @@ Stand: 06.12.2026. Zu `serbisch.md` und `serbisch-zeichenliste.md`.
 | F1 | IPA: Die Wikipedia-Seite (Serbian Cyrillic alphabet) nennt /ʐ/, /t͡ʂ/, /d͡ʐ/, /ʂ/ und /v/, mylanguages.org /ʒ/, /tʃ/, /dʒ/, /ʃ/ und /ʋ/. Welche Werte? | Die Werte von Gaj's Latin alphabet wie bei Montenegrinisch (S4). | bestätigt | 06.12.2026 |
 | F2 | Zeitpunkt: M16 und B3 sagen, `sr` und `bs` bleiben in 1.8.4 unverändert. | Variante A: jetzt für `sr` und `bs` (S3). | bestätigt | 06.12.2026 |
 | F3 | Die Karte von `bs` (`src/33a-cyrillic-v65.js`): identisch mit `sr`? | Ja: dieselben Schlüssel und Werte, Label „Bosnisch (Kyrillisch)“ (Blob `63ee41d0` gelesen; `sr` aus `src/00-cyrillic-basis.js`, Stand früherer Lesung). | Befund | 06.12.2026 |
-| F4 | Aliase `ch`, `sh`, `zh`, `dzh`: in keiner gelesenen Quelle für Serbisch belegt, stehen aber in der Karte. Bleiben sie? | Ja, sie bleiben (S8). | bestätigt | 06.12.2026 |
+| F4 | Aliase `ch`, `sh`, `zh`, `dzh`: in keiner gelesenen Quelle für Serbisch belegt, stehen aber in der Karte. Bleiben sie? | Ja, sie bleiben (S8); `dj` ebenfalls bestätigt. | bestätigt | 06.12.2026 |
+| F10 | `tj` und `cj` für ћ (Wunsch des Nutzers zu Zeile 23): Gilt das für `sr` und `bs` gleichermaßen, obwohl bei Bosnisch Wörter mit echtem тј oder цј den Trenner `\` brauchen (M17, `cjelina`)? Wahl: A für `sr` und `bs`, B nur für `sr` (eigene Karte für `bs`, S2 ändert sich), C keine Eingabe. | Option A (S9). | bestätigt | 06.12.2026 |
 
 ## Offene Fragen
 

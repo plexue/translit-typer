@@ -1,6 +1,6 @@
 # Serbisch und Bosnisch: Zeichenliste
 
-Stand: 06.12.2026. Status: Entwurf (Zeilen noch durchzugehen). Gilt für `sr` und `bs` (gleiche Karte laut `varianten.md`, Karte von `bs` nicht neu gelesen). Grundlage sind [Wikipedia en: Serbian Cyrillic alphabet](https://en.wikipedia.org/wiki/Serbian_Cyrillic_alphabet) (30 Buchstaben, vollständig gelesen), [mylanguages.org: Serbian Alphabet](https://mylanguages.org/serbian_alphabet.php) (30 Buchstaben, vollständig gelesen) und [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) (IPA, zuletzt für Montenegrinisch vollständig gelesen).
+Stand: 06.12.2026. Status: bestätigt (Zeilen 1 bis 30 und Abschnitte B bis E am 06.12.2026 durchgegangen; Beispiele ohne Quellenangabe sind Annahmen). Gilt für `sr` und `bs` (gleiche Karte, siehe F3 in `serbisch-fragen.md`). Grundlage sind [Wikipedia en: Serbian Cyrillic alphabet](https://en.wikipedia.org/wiki/Serbian_Cyrillic_alphabet) (30 Buchstaben, vollständig gelesen), [mylanguages.org: Serbian Alphabet](https://mylanguages.org/serbian_alphabet.php) (30 Buchstaben, vollständig gelesen) und [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) (IPA, zuletzt für Montenegrinisch vollständig gelesen).
 
 Die Spalte „Beispiel“ zeigt Eingabe → Ausgabe, je Zeile zwei bis drei. „(Omniglot)“ heißt: Wort und kyrillische Schreibung stehen im Beispieltext der Omniglot-Seite (Serbisch; dort in Kyrillisch und Latein). „(Wikipedia)“ heißt: Wort und kyrillische Schreibung stehen in der Wikipedia-Quelle. „(Annahme)“ bedeutet: Das Wort stammt nicht aus einer gelesenen Quelle und die Ausgabe ist mit einer Nachbildung der Regeln berechnet, nicht mit der Engine. „-“ heißt: Das Schema ändert die Eingabe nicht.
 
@@ -32,7 +32,7 @@ IPA: Gaj's Latin alphabet (breite Werte), wie bei Montenegrinisch (Entscheidung 
 | р | r | r | /r/ |  | `prema` → према (Omniglot); `riba` → риба (Annahme); `rad` → рад (Annahme) |
 | с | s | s | /s/ |  | `su` → су (Omniglot); `sat` → сат (Annahme); `sin` → син (Annahme) |
 | т | t | t | /t/ |  | `treba` → треба (Omniglot); `tata` → тата (Annahme); `stol` → стол (Annahme) |
-| ћ | ć | ć | /t͡ɕ/ |  | `svešću` → свешћу (Omniglot); `ćup` → ћуп (Annahme); `noć` → ноћ (Annahme) |
+| ћ | ć | ć, tj, cj | /t͡ɕ/ | `tj` und `cj` siehe Abschnitt B; `\` trennt (S9) | `svešću` → свешћу (Omniglot); `ćup` → ћуп (Annahme); `tjup` → ћуп (Annahme); `notj` → ноћ (Annahme) |
 | у | u | u | /u/ |  | `duhu` → духу (Omniglot); `ulica` → улица (Annahme); `kruh` → крух (Annahme) |
 | ф | f | f | /f/ |  | `fakultet` → факултет (Annahme); `film` → филм (Annahme); `kafa` → кафа (Annahme) |
 | х | h | h | /x/ |  | `duhu` → духу (Omniglot); `hleb` → хлеб (Annahme); `orah` → орах (Annahme) |
@@ -41,19 +41,21 @@ IPA: Gaj's Latin alphabet (breite Werte), wie bei Montenegrinisch (Entscheidung 
 | џ | dž | dž, dzh | /d͡ʒ/ | Digraph; `\` trennt, Großschreibung siehe Abschnitt E; `dzh` siehe Abschnitt B | `džep` → џеп (Annahme); `džem` → џем (Annahme); `nad\živeti` → надживети (Annahme) |
 | ш | š | š, sh | /ʃ/ | `sh` siehe Abschnitt B | `svešću` → свешћу (Omniglot); `šuma` → шума (Annahme); `miš` → миш (Annahme) |
 
-## B. Aliase
+## B. Aliase und zusätzliche Eingaben
 
 | Eingabe | Ausgabe | Beleg | Status | Beispiele (Annahme) |
 |---|---|---|---|---|
-| `dj` | ђ | Eintrag der Karte `sr` (`src/00-cyrillic-basis.js`); Gaj's Latin alphabet nennt ASCII-Schreibung (zuletzt für Montenegrinisch gelesen) | Entwurf | `djak` → ђак; `djavo` → ђаво; `medju` → међу |
-| `ch` | ч | Karte `sr`; in keiner gelesenen Quelle belegt | Entwurf | `chovek` → човек; `chasha` → чаша; `mach` → мач |
-| `sh` | ш | Karte `sr`; in keiner gelesenen Quelle belegt | Entwurf | `shuma` → шума; `mish` → миш; `shapa` → шапа |
-| `zh` | ж | Karte `sr`; in keiner gelesenen Quelle belegt | Entwurf | `zhena` → жена; `zhivot` → живот; `ruzha` → ружа |
-| `dzh` | џ | Karte `sr`; in keiner gelesenen Quelle belegt | Entwurf | `dzhep` → џеп; `dzhem` → џем; `dzhungla` → џунгла |
+| `dj` | ђ | Eintrag der Karte `sr` (`src/00-cyrillic-basis.js`); Gaj's Latin alphabet nennt ASCII-Schreibung (zuletzt für Montenegrinisch gelesen) | bestätigt (06.12.2026) | `djak` → ђак; `djavo` → ђаво; `medju` → међу |
+| `ch` | ч | Karte `sr`; in keiner gelesenen Quelle belegt; bleibt (S8) | bestätigt (06.12.2026) | `chovek` → човек; `chasha` → чаша; `mach` → мач |
+| `sh` | ш | Karte `sr`; in keiner gelesenen Quelle belegt; bleibt (S8) | bestätigt (06.12.2026) | `shuma` → шума; `mish` → миш; `shapa` → шапа |
+| `zh` | ж | Karte `sr`; in keiner gelesenen Quelle belegt; bleibt (S8) | bestätigt (06.12.2026) | `zhena` → жена; `zhivot` → живот; `ruzha` → ружа |
+| `dzh` | џ | Karte `sr`; in keiner gelesenen Quelle belegt; bleibt (S8) | bestätigt (06.12.2026) | `dzhep` → џеп; `dzhem` → џем; `dzhungla` → џунгла |
+| `tj` | ћ | neu nach S9 (wie M6 bei Montenegrinisch); noch nicht in der Karte | bestätigt (06.12.2026) | `tjup` → ћуп; `notj` → ноћ; `Tjup` → Ћуп |
+| `cj` | ћ | neu nach S9 (wie M6 bei Montenegrinisch); noch nicht in der Karte | bestätigt (06.12.2026) | `cjup` → ћуп; `Cjup` → Ћуп; `CJUP` → ЋУП |
 
 ## C. q, w, x, y
 
-Entwurf: Regeln wie M11 und M12 in `montenegrinisch.md` (Entscheidung S6).
+Regeln wie M11 und M12 in `montenegrinisch.md` (Entscheidung S6, bestätigt).
 
 | Eingabe | Ausgabe | Bedingung | Beispiele (Annahme) |
 |---|---|---|---|
@@ -64,7 +66,7 @@ Entwurf: Regeln wie M11 und M12 in `montenegrinisch.md` (Entscheidung S6).
 | `y` | ј | direkt vor `a e i o u` | `yoga` → јога; `yuan` → јуан; `Yemen` → Јемен |
 | `y` | и | sonst | `system` → систем; `hobby` → хобби; `gym` → гим |
 
-Großschreibung (nur Entwurf, nach M13 von Montenegrinisch), alle Beispiele Annahme:
+Großschreibung (nach M13 von Montenegrinisch, bestätigt), alle Beispiele Annahme:
 
 | Eingabe | Ausgabe |
 |---|---|
@@ -79,5 +81,6 @@ Großschreibung (nur Entwurf, nach M13 von Montenegrinisch), alle Beispiele Anna
 
 | Regel | Eingabe | Ausgabe | Beispiele (Annahme) |
 |---|---|---|---|
-| Trenner `\` verhindert Digraphe | `nad\živeti` | надживети | `in\jekcija` → инјекција; `kon\junktiv` → конјунктив |
-| Digraph mit Großbuchstaben | `Ljubav`, `LJUBAV` | Љубав, ЉУБАВ | `NJIVA` → ЊИВА; `Džep` → Џеп; `DŽEP` → ЏЕП; `lJudi` → Људи; `nJiva` → Њива; `dŽep` → Џеп |
+| Trenner `\` verhindert Digraphe (M8) | `nad\živeti` | надживети | `in\jekcija` → инјекција; `kon\junktiv` → конјунктив |
+| Trenner `\` verhindert `tj` und `cj` (S9, M17) | `c\jelina` | цјелина | `t\jelo` → тјело; `cjelina` → ћелина (ohne Trenner) |
+| Digraph mit Großbuchstaben (M9) | `Ljubav`, `LJUBAV` | Љубав, ЉУБАВ | `NJIVA` → ЊИВА; `Džep` → Џеп; `DŽEP` → ЏЕП; `lJudi` → Људи; `nJiva` → Њива; `dŽep` → Џеп |
