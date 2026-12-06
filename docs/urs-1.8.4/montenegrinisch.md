@@ -51,12 +51,14 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | M14 | Je Zeile zwei bis drei Beispiele (Entwurf der Regel B10 für `urs-beispiele.md`, gilt nur für neue und überarbeitete Tabellen; die Regel ist dort noch nicht eingetragen). | bestätigt, B10 Entwurf | 05.12.2026 |
 | M15 | `convertGeneric` bekommt einen Schalter, der je Schema eingeschaltet wird. Er setzt M9 (auch `lJ`, `nJ`, `dŽ`) und die Großschreibung von `Q` und `X` in Wörtern aus Großbuchstaben (M13) um. Eingeschaltet für `cnr` und `bsc` (Serbisch, Bosnisch, Kroatisch); `bsc` bildet dann auch `q`, `w`, `x`, `y` nach M11 und M12 ab (Weg A). Andere Schemata bleiben unverändert. | bestätigt | 06.12.2026 |
 | M16 | Zeitpunkt (Option 2): In 1.8.4 bekommt `cnr` eine eigene Karte (`SCHEMES.sr.map` plus `q w x y` nach M11 und M12) und den Schalter; `sr` und `bs` bleiben in 1.8.4 unverändert. In 1.8.5 übernimmt `bsc` Karte und Schalter (`docs/urs-1.8.5/`), `cnr` baut dann auf `SCHEMES.bsc.map` auf. | bestätigt | 06.12.2026 |
+| M17 | Folgen von M6 bekannt und gewollt: Für zwei einzelne Buchstaben statt ś, ź, ć braucht es den Trenner `\` (`s\jutra` → сјутра, `c\jelina` → цјелина; F7, F11). ś und ź über den Akut (`s´`) ergeben dieselbe Ausgabe wie `ś` (с plus U+0301), es gibt keine Kollision (F8). | bestätigt | 06.12.2026 |
 
 ## Offene Punkte
 
 - Die Beispiele sind mit einer Nachbildung der Regeln berechnet, nicht mit der Engine; Ausnahmen sind in der Spalte als Omniglot oder Wikipedia belegt.
-- Fragen: `montenegrinisch-fragen.md` (F7, F8 und F11 offen).
+- Fragen: `montenegrinisch-fragen.md` (keine offen, Stand 06.12.2026).
 - Nächster Schritt: Link zum Bearbeiten der Tabelle auf GitHub, danach Vorschlag eines Layout-Tests im Browser.
 - Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: Code und Tests brauchen eine eigene Bestätigung.
 - Regel B10 in `docs/urs-allgemein/urs-beispiele.md`: eigener Branch und PR, die Datei wird vorher neu gelesen.
 - 1.8.5: Entscheidung zu `bsc` (M15, M16) kommt nach `docs/urs-1.8.5/` (D12 in `varianten.md`, neue Datei `bsc.md`) und in ein neues Issue.
+- Hinweistext der App zum Trenner `\` bei Montenegrinisch: nicht entschieden.
