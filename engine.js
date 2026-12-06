@@ -4545,6 +4545,19 @@ const keysOf = {};
     CTX[id] = ctx;
   }
 })();
+/* Bulgarisch: jo und yo nach einem Konsonanten ergeben \u044c\u043e (E33 in docs/urs-1.8.4/akzent-vor-vokal.md).
+   Die Datei laeuft nach 42-slawisch-akzent.js und vor 43-keysof.js. Am Wortanfang und nach einem Vokal gibt die
+   Kontextfunktion null zurueck, dann gelten die kuerzeren Schluessel j, y und o wie bisher. Nur ASCII, Zeichen als Codepoints. */
+(() => {
+  const VOKALE = "\u0430\u0435\u0438\u043e\u0443\u044a\u044e\u044f";
+  const nachKonsonant = (atStart, afterVowel, prev) =>
+    (prev && /\p{L}/u.test(prev) && !VOKALE.includes(prev.toLowerCase())) ? "\u044c\u043e" : null;
+  SCHEMES.bg.map = Object.assign({}, SCHEMES.bg.map, { jo: "\u044c\u043e", yo: "\u044c\u043e" });
+  const ctx = Object.assign({}, CTX.bg || {});
+  ctx.jo = nachKonsonant;
+  ctx.yo = nachKonsonant;
+  CTX.bg = ctx;
+})();
 for (const id in SCHEMES)
   keysOf[id] = Object.keys(SCHEMES[id].map).sort((a,b) => b.length - a.length);
 
@@ -4887,6 +4900,22 @@ const SLAV_POST = (s) => s
 POSTPROCESS.sr = SLAV_POST;
 POSTPROCESS.bs = SLAV_POST;
 POSTPROCESS.mk = SLAV_POST;
+/* Akzent vor dem Vokal bei bg und mk (E32 in docs/urs-1.8.4/akzent-vor-vokal.md).
+   Ein loses U+00B4 oder ein loses Backtick vor einem Vokal der Ausgabe wird zu Vokal plus U+0300.
+   Die Datei laeuft nach 48b-slavic-q.js (POSTPROCESS.mk) und verkettet mit dem vorhandenen Eintrag.
+   Nur ASCII, Zeichen als Codepoints. */
+(() => {
+  const VOR = {
+    bg: "\u0430\u0435\u0438\u043e\u0443\u044a\u044e\u044f",
+    mk: "\u0430\u0435\u0438\u043e\u0443\u0440\u043b"
+  };
+  for (const id of Object.keys(VOR)) {
+    const v = VOR[id];
+    const re = new RegExp("[\\u00b4`]([" + v + v.toUpperCase() + "])", "g");
+    const vorher = POSTPROCESS[id];
+    POSTPROCESS[id] = (s) => (vorher ? vorher(s) : s).replace(re, "$1\u0300");
+  }
+})();
 function convertGeneric(text, id) {
   const sc = SCHEMES[id];
   const { map, finalSigma, noCase, upper } = sc, keys = keysOf[id], ctx = CTX[id] || {};
