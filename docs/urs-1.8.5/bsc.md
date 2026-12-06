@@ -26,7 +26,7 @@ Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), 
 | Nr. | Entscheidung | Status | Datum |
 |---|---|---|---|
 | B1 | `bsc` bildet `q`, `w`, `x`, `y` nach M11 und M12 ab: `qu` → кв (das `u` entfällt), `q` → кв, `w` → в, `x` → кс, `y` → ј direkt vor `a e i o u`, sonst и. | bestätigt | 06.12.2026 |
-| B2 | Der Schalter aus M15 ist für `bsc` eingeschaltet: Digraphe in jeder Großschreibung, auch `lJ`, `nJ`, `dŽ` (M9, F9), und `Q`, `X` in Wörtern aus Großbuchstaben (M13). | bestätigt | 06.12.2026 |
+| B2 | Der Schalter aus M15 ist für `bsc` eingeschaltet: Digraphe in jeder Großschreibung, auch `lJ`, `nJ`, `dŽ` (M9, F9), und `Q`, `X` in Wörtern aus Großbuchstaben (M13). | bestätigt; ein Schalter in `convertGeneric` ist nicht gebaut (siehe M15 in `docs/urs-1.8.4/montenegrinisch.md`); das Verhalten nach M9 und M13 gilt für `bsc` in 1.8.5 wie für `sr` und `bs` in 1.8.4 über Vor- und Nachbearbeitung (`src/48b-slavic-q.js`) | 06.12.2026 |
 | B3 | Zeitpunkt: mit dem Ersatz von `sr` und `bs` durch `bsc` in 1.8.5 (M16, Option 2). `cnr` wechselt dann auf `SCHEMES.bsc.map` und lässt die eigene `q w x y`-Ergänzung aus 1.8.4 fallen. | bestätigt; der Teil „mit dem Ersatz von `sr` und `bs` durch `bsc` in 1.8.5“ ist für `q w x y` überholt durch S3 in `docs/urs-1.8.4/serbisch.md`: `sr` und `bs` bilden `q w x y`, `tj`, `cj` und die Großschreibung schon in 1.8.4 ab (PR #282); `bsc` übernimmt diese Karte und Nachbearbeitung in 1.8.5 | 06.12.2026 |
 
 ## Zeichentabelle: geänderte Zeilen
