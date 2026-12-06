@@ -57,7 +57,7 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 
 - Die Beispiele sind mit einer Nachbildung der Regeln berechnet, nicht mit der Engine; Ausnahmen sind in der Spalte als Omniglot oder Wikipedia belegt.
 - Fragen: `montenegrinisch-fragen.md` (keine offen, Stand 06.12.2026).
-- Nächster Schritt: Link zum Bearbeiten der Tabelle auf GitHub, danach Vorschlag eines Layout-Tests im Browser.
+- Link zum Bearbeiten der Tabelle auf GitHub: nicht belegt; Layout von Zeichenliste und App im Browser am 06.12.2026 geprüft und bestätigt.
 - Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: Code und Tests brauchen eine eigene Bestätigung.
 - Regel B10 in `docs/urs-allgemein/urs-beispiele.md`: eigener Branch und PR, die Datei wird vorher neu gelesen.
 - 1.8.5: Entscheidung zu `bsc` (M15, M16) kommt nach `docs/urs-1.8.5/` (D12 in `varianten.md`, neue Datei `bsc.md`) und in ein neues Issue.

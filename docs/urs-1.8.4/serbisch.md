@@ -53,7 +53,7 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 
 ## Offene Punkte
 
-- Vorschlag, das Layout der Tabelle im Browser zu testen (nach Abschluss der Tabelle, einmal).
+- Layout von Zeichenliste und App im Browser am 06.12.2026 geprüft und bestätigt.
 - Fragen: `serbisch-fragen.md` (offen: keine).
 - App-Beispiele zu `sr` und `bs`: bleiben unverändert (K12, Annahme); Hinweise: S10 (kein neuer Hinweis in 1.8.4).
 - Anpassung von M15 und M16 in `montenegrinisch.md` und von B2 und B3 in `bsc.md` (Branch `docs-urs-bsc-qwxy`) als Statusvermerke erledigt; `bsc` übernimmt außerdem `tj` und `cj` (S9) in 1.8.5.

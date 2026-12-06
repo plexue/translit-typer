@@ -43,12 +43,12 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 | K9 | Gravis ѐ und ѝ: keine eigene Eingabe in 1.8.4; Verweis auf `akzent-slawisch.md` (für Makedonisch nicht gelesen). | bestätigt | 06.12.2026 |
 | K10 | Der Alias „Mazedonisch“ (Suche) und die Beschriftung „Makedonisch“ werden im Code-Schritt umgesetzt, nach dem Lesen von `script.js` und `src/00-cyrillic-basis.js`. | bestätigt | 06.12.2026 |
 | K11 | IPA bei л: beide Werte /ɫ/ und /l/ bleiben in der Tabelle. | bestätigt | 06.12.2026 |
-| K12 | Hinweistext von `mk` (F9, Option B): Er nennt zusätzlich `ǵ` und `ḱ`, `q w x y` und den Trenner `\`. Wortlaut: `c → ц · gj/ǵ → ѓ · kj/ḱ → ќ · dz → ѕ · lj, nj, dzh · q → кв (qu → кв) · w → в · x → кс · y → ј vor a e i o u, sonst и · \ trennt (l\j)`. Die App-Beispiele von `sr`, `bs` und `mk` bleiben unverändert (je genau drei, ohne neue Eingaben). | Option bestätigt (06.12.2026), Wortlaut Entwurf, Beispiele Annahme | 06.12.2026 |
+| K12 | Hinweistext von `mk` (F9, Option B): Er nennt zusätzlich `ǵ` und `ḱ`, `q w x y` und den Trenner `\`. Wortlaut: `c → ц · gj/ǵ → ѓ · kj/ḱ → ќ · dz → ѕ · lj, nj, dzh · q → кв (qu → кв) · w → в · x → кс · y → ј vor a e i o u, sonst и · \ trennt (l\j)`. Die App-Beispiele von `sr`, `bs` und `mk` bleiben unverändert (je genau drei, ohne neue Eingaben). | bestätigt (06.12.2026; Wortlaut, Anzeige und Beispiele im Browser geprüft) | 06.12.2026 |
 
 ## Offene Punkte
 
-- Vorschlag, das Layout der Tabelle im Browser zu testen (nach Abschluss der Tabelle, einmal).
+- Layout von Zeichenliste und App im Browser am 06.12.2026 geprüft und bestätigt.
 - Fragen: `makedonisch-fragen.md` (keine offen, Stand 06.12.2026).
 - Die Eingaben `ǵ` und `ḱ` als `g` oder `k` plus U+0301 sind nicht geprüft.
-- Hinweistext zu `mk`: K12; Umsetzung im Code-Schritt.
+- Hinweistext zu `mk`: K12; umgesetzt in `src/39w-notes-mk.js` (#282), im Browser bestätigt.
 - Code und Tests: umgesetzt auf dem Branch (Commits `ebd49c4`, `6120144`, `5ca269a`).
