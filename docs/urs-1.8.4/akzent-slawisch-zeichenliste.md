@@ -38,8 +38,8 @@ Stand: 2026-12-06. Gilt für Groß- und Kleinbuchstaben. Quellen: `src/00-cyrill
 | `ru` | `а е ё и о у ы э ю я` | bestätigt |
 | `be` | `а е ё і о у ы э ю я` | bestätigt |
 | `uk` | `а е є и і ї о у ю я` | bestätigt |
-| `rue` | `а е ё є и і ї о у ы э ю я` | bestätigt |
-| `rsk` | `а е є и ї о у ю я` | bestätigt |
+| `rue` | `а е ё є и і ї о у ы э ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
+| `rsk` | `а е є и ї о у ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
 | `bg` | `а е и о у ъ ю я` | bestätigt; `ъ` als Vokal ist Annahme |
 | `mk` | `а е и о у`, dazu `р` und `л` (immer) | bestätigt |
 
@@ -59,3 +59,51 @@ Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `
 | Nichtvokal + `´` | `´` bleibt loses Zeichen | bestätigt |
 
 Offen: Ob die Doku ausdrücklich erwähnen soll, dass `eh´` zu `э` plus Akut führt, während `é` zu `е` plus Akut führt.
+
+## Ukrainisch (`uk`)
+
+Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `e` zu `е`, `i` zu `і`, `y` zu `и`, `o` zu `о`, `u` zu `у`, `ye` und `ie` zu `є`, `yi` und `ji` zu `ї`, `yu` und `ju` zu `ю`, `ya` und `ja` zu `я`. Entscheidung: `akzent-slawisch.md`, E21 (Regeln von `ru`, E19).
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Vokal + `´` (U+00B4) | Vokal + U+0301 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | `а`/`А` + U+0301 | bestätigt |
+| `é` U+00E9, `É` U+00C9 | `е`/`Е` + U+0301 (nicht `є`) | bestätigt |
+| `í` U+00ED, `Í` U+00CD | `і`/`І` + U+0301 | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
+| `ý` U+00FD, `Ý` U+00DD | `и`/`И` + U+0301 | Annahme |
+| `ye´`, `ie´` | `є` + U+0301 | bestätigt |
+| `yi´`, `ji´` | `ї` + U+0301 | bestätigt |
+| `yu´`, `ju´` | `ю` + U+0301 | bestätigt |
+| `ya´`, `ja´` | `я` + U+0301 | bestätigt |
+| Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
+
+## Belarussisch (`be`)
+
+Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `e` zu `е`, `i` zu `і`, `y` zu `ы`, `o` zu `о`, `u` zu `у`, `eh` zu `э`, `ie`, `ye`, `je` zu `е`, `yo`, `jo`, `io` zu `ё`, `yu`, `ju`, `iu` zu `ю`, `ya`, `ja`, `ia` zu `я`, `yje` und `yye` zu `ые`. Entscheidung: `akzent-slawisch.md`, E22.
+
+| Eingabe (Codepoint) | Ergebnis | Status |
+|---|---|---|
+| Vokal + `´` (U+00B4) | Vokal + U+0301 | bestätigt |
+| `á` U+00E1, `Á` U+00C1 | `а`/`А` + U+0301 | bestätigt |
+| `é` U+00E9, `É` U+00C9 | `э`/`Э` + U+0301 (anders als `ru`) | bestätigt |
+| `ié`, `jé`, `yé` | `е` + U+0301, ohne Bedingung | bestätigt |
+| `í` U+00ED, `Í` U+00CD | `і`/`І` + U+0301 | bestätigt |
+| `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
+| `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
+| `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | Annahme |
+| `iá`, `já`, `yá` | `я` + U+0301 | bestätigt |
+| `iú`, `jú`, `yú` | `ю` + U+0301 | bestätigt |
+| `ió`, `jó`, `yó` | `ё` + U+0301 | bestätigt |
+| `yo´`, `jo´`, `io´` | `ё` + U+0301 | bestätigt |
+| `yu´`, `ju´`, `iu´` | `ю` + U+0301 | bestätigt |
+| `ya´`, `ja´`, `ia´` | `я` + U+0301 | bestätigt |
+| `ye´`, `je´`, `ie´` | `е` + U+0301 | bestätigt |
+| `eh´` | `э` + U+0301 | bestätigt |
+| `yje´`, `yye´` | `ые`, Akut auf `е` | Randfall, offen |
+| `y´je` | `ы` + U+0301, dann `е` | Randfall, offen |
+| `ў` (`w`, `ŭ`) + `´` | `´` bleibt loses Zeichen | bestätigt |
+| Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
+
+Offen: Genaues Verhalten bei `yje´` und `y´je` (beide müssen möglich sein).
