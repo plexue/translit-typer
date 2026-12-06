@@ -16,7 +16,8 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 | `src/47-interface.js`, `src/43-keysof.js`, `tools/build-engine.js`, `tests/montenegrinisch.test.js` | vollständig |
 | `tests/golden.json` (Eintrag `mk`) | Ausschnitt (Abruf abgeschnitten) plus `git diff -U0` des Nutzers |
 | `script.js` (Blob `9fa3d65a`, Stand vor K10) | Ausschnitt (Abruf abgeschnitten; Sprachauswahl mit `addAlias` gelesen) plus `git grep` des Nutzers zu „mazedon\|makedon“ und zu `addAlias` mit `mk` |
-| Hinweise und App-Beispiele zu `mk` | nicht gelesen |
+| `src/36-examples-a.js` (Blob `249316d1`), `src/37-notes-a.js` (Blob `6676c480`), `src/38-examples-b.js`, `src/39-notes-b.js`, `src/39p-notes-short.js`, `src/40-examples-extra.js`, `src/40a-examples-v65.js`, `src/50a-examples-merged.js` (Hinweise und App-Beispiele zu `mk`, `sr`, `bs`) | vollständig (06.12.2026) |
+| weitere Dateien mit Hinweisen oder Beispielen: `src/39a` bis `39o`, `39q` bis `39v`, `40b` bis `40k` | nicht gelesen |
 | [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; Eintrag „Macedonian (Standard)“ vorhanden, keine Link-Adresse, deshalb kein Link) |
 
 ## Ist-Stand
@@ -24,7 +25,7 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 - Vor #282: Die Karte `mk` ist `CORE` (a b v d e z k l m n o p r s t u f) plus `g h i j c č š ž` und die Eingaben `ch sh zh gj kj dz dž dzh lj nj` (`src/00-cyrillic-basis.js`). `q`, `w`, `x`, `y`, `ǵ` und `ḱ` sind nicht abgebildet. Die Anzeigebeschriftung im Code lautet „Mazedonisch“.
 - Das Alphabet hat 31 Buchstaben; ѓ und ќ stehen in der Reihenfolge nach д und т, ѕ ist ein eigener Buchstabe und nicht gleich ДЗ (Wikipedia). ѐ und ѝ sind keine eigenen Buchstaben (Wikipedia).
 - Die Umschrift von Omniglot und mylanguages.org nutzt `gj`, `kj`, `dz`, `lj`, `nj`, `ch`, `sh`, `zh`, `dzh`.
-- Nicht gelesen: Hinweise, App-Beispiele, Schriftart zu `mk`.
+- Hinweis zu `mk` vor K12 (`src/37-notes-a.js`): nennt `c → ц`, `gj`, `kj`, `dz`, `lj`, `nj`, `dzh`; nicht genannt sind `ǵ`, `ḱ`, `q w x y` und der Trenner `\`. App-Beispiele: drei in `src/36-examples-a.js`, ohne `q w x y`, `ǵ` und `ḱ` (beim Lesen geprüft, nicht berechnet). Nicht gelesen: Schriftart zu `mk`.
 - Seit Commit `ebd49c4` bildet `mk` `q w x y`, `ǵ` und `ḱ` ab (K5, K6); Tests: `tests/serbisch-makedonisch.test.js`. Seit Commit `5ca269a` heißt das Label „Makedonisch“ (`src/00-cyrillic-basis.js`, Zeile 41), und `addAlias("mk", "mazedonisch")` in `script.js` hält die Suche nach „Mazedonisch“ offen (K10). Angepasst wurden außerdem der Tooltip der K-Taste in `script.js` und ein Hilfetext in `index.html` (Zeile 218).
 
 ## Entscheidungen
@@ -42,11 +43,12 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 | K9 | Gravis ѐ und ѝ: keine eigene Eingabe in 1.8.4; Verweis auf `akzent-slawisch.md` (für Makedonisch nicht gelesen). | bestätigt | 06.12.2026 |
 | K10 | Der Alias „Mazedonisch“ (Suche) und die Beschriftung „Makedonisch“ werden im Code-Schritt umgesetzt, nach dem Lesen von `script.js` und `src/00-cyrillic-basis.js`. | bestätigt | 06.12.2026 |
 | K11 | IPA bei л: beide Werte /ɫ/ und /l/ bleiben in der Tabelle. | bestätigt | 06.12.2026 |
+| K12 | Hinweistext von `mk` (F9, Option B): Er nennt zusätzlich `ǵ` und `ḱ`, `q w x y` und den Trenner `\`. Wortlaut: `c → ц · gj/ǵ → ѓ · kj/ḱ → ќ · dz → ѕ · lj, nj, dzh · q → кв (qu → кв) · w → в · x → кс · y → ј vor a e i o u, sonst и · \ trennt (l\j)`. Die App-Beispiele von `sr`, `bs` und `mk` bleiben unverändert (je genau drei, ohne neue Eingaben). | Option bestätigt (06.12.2026), Wortlaut Entwurf, Beispiele Annahme | 06.12.2026 |
 
 ## Offene Punkte
 
 - Vorschlag, das Layout der Tabelle im Browser zu testen (nach Abschluss der Tabelle, einmal).
-- Fragen: `makedonisch-fragen.md` (offen: F9).
+- Fragen: `makedonisch-fragen.md` (keine offen, Stand 06.12.2026).
 - Die Eingaben `ǵ` und `ḱ` als `g` oder `k` plus U+0301 sind nicht geprüft.
-- Hinweistext und App-Beispiele zu `mk`: nicht entschieden und nicht gelesen.
+- Hinweistext zu `mk`: K12; Umsetzung im Code-Schritt.
 - Code und Tests: umgesetzt auf dem Branch (Commits `ebd49c4`, `6120144`, `5ca269a`).
