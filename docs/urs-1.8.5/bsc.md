@@ -17,7 +17,7 @@ Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), 
 
 ## Ist-Stand
 
-- `sr` und `bs` haben dieselbe Karte (`varianten.md`, Tabelle 1). Sie bildet `q`, `w`, `x`, `y` nicht ab; diese Buchstaben bleiben in der Ausgabe lateinisch.
+- Vor #282 (Stand `main`): `sr` und `bs` haben dieselbe Karte (`varianten.md`, Tabelle 1). Sie bildet `q`, `w`, `x`, `y` nicht ab; diese Buchstaben bleiben in der Ausgabe lateinisch. Seit #282 bilden `sr` und `bs` `q w x y`, `tj` und `cj` ab (siehe `docs/urs-1.8.4/serbisch.md`).
 - `varianten.md` D8 (bestätigt am 29.11.2026): `sr` und `bs` werden in 1.8.5 durch `bsc` ersetzt (Beschriftung „Bosnisch, Serbisch, Kroatisch“, Karte von `sr`). `cnr` bleibt getrennt und baut auf `SCHEMES.bsc.map` auf.
 - `convertGeneric` (`src/49-generic.js`) kann die Großschreibung von `lJ`, `nJ`, `dŽ` und von `Q`, `X` in Wörtern aus Großbuchstaben nicht abbilden (siehe `montenegrinisch-fragen.md` F10).
 
@@ -27,7 +27,7 @@ Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), 
 |---|---|---|---|
 | B1 | `bsc` bildet `q`, `w`, `x`, `y` nach M11 und M12 ab: `qu` → кв (das `u` entfällt), `q` → кв, `w` → в, `x` → кс, `y` → ј direkt vor `a e i o u`, sonst и. | bestätigt | 06.12.2026 |
 | B2 | Der Schalter aus M15 ist für `bsc` eingeschaltet: Digraphe in jeder Großschreibung, auch `lJ`, `nJ`, `dŽ` (M9, F9), und `Q`, `X` in Wörtern aus Großbuchstaben (M13). | bestätigt | 06.12.2026 |
-| B3 | Zeitpunkt: mit dem Ersatz von `sr` und `bs` durch `bsc` in 1.8.5 (M16, Option 2). `cnr` wechselt dann auf `SCHEMES.bsc.map` und lässt die eigene `q w x y`-Ergänzung aus 1.8.4 fallen. | bestätigt | 06.12.2026 |
+| B3 | Zeitpunkt: mit dem Ersatz von `sr` und `bs` durch `bsc` in 1.8.5 (M16, Option 2). `cnr` wechselt dann auf `SCHEMES.bsc.map` und lässt die eigene `q w x y`-Ergänzung aus 1.8.4 fallen. | bestätigt; der Teil „mit dem Ersatz von `sr` und `bs` durch `bsc` in 1.8.5“ ist für `q w x y` überholt durch S3 in `docs/urs-1.8.4/serbisch.md`: `sr` und `bs` bilden `q w x y`, `tj`, `cj` und die Großschreibung schon in 1.8.4 ab (PR #282); `bsc` übernimmt diese Karte und Nachbearbeitung in 1.8.5 | 06.12.2026 |
 
 ## Zeichentabelle: geänderte Zeilen
 
