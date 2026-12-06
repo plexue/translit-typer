@@ -14,20 +14,22 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 | [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) | zuletzt für Montenegrinisch vollständig gelesen, nicht neu gelesen |
 | `src/00-cyrillic-basis.js` (Karte `sr`, Stand `main`) | vollständig |
 | `src/33a-cyrillic-v65.js` (Karte `bs`, Blob `63ee41d0`, Branch `serbisch-makedonisch`) | vollständig |
+| `src/32b-montenegrin.js` (Blob `72a110ec`), `src/48a-montenegrin.js` (Blob `3d57a4ec`) | vollständig |
+| `src/32-cyrillic-kartvelian.js` (Eintrag `cnr`) | Ausschnitt (nur Suchtreffer) |
 | `docs/urs-1.8.5/varianten.md`, `docs/urs-1.8.5/bsc.md` (Branch `docs-urs-bsc-qwxy`) | vollständig |
 | `docs/urs-1.8.4/montenegrinisch.md` (Branch `serbisch-makedonisch`, Blob `fa2ffb02`) | vollständig |
-| `src/48a-montenegrin.js`, `src/32-cyrillic-kartvelian.js` (Eintrag `cnr`) | Ausschnitt (nur Suchtreffer) |
-| Hinweise, App-Beispiele, `tests/golden.json` zu `sr` und `bs` | nicht gelesen (Codesuche nach `data-for="sr"` ohne Treffer; `tests/golden.json` nicht gefunden) |
-| [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; Einträge „Serbian (Standard Ekavian)“ und „Croatian“ vorhanden, Link-Adressen nicht ermittelt) |
-| languages.fandom.com | nicht gelesen |
+| Ordner `tests/` (Dateiliste); `tests/golden.json` (Blob `27932c09`), `tests/montenegrinisch.test.js` (Blob `ea3994aa`) | Liste gelesen; beide Dateien nicht gelesen |
+| Hinweise, App-Beispiele zu `sr` und `bs` | nicht gelesen (Codesuche nach `data-for="sr"` ohne Treffer) |
+| `src/47-interface.js`, `src/43-keysof.js` | nicht gelesen |
+| [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; Einträge „Serbian (Standard Ekavian)“ und „Croatian“ vorhanden, keine Link-Adressen, deshalb kein Link) |
 
 ## Ist-Stand
 
 - Die Karte `sr` ist `CORE` (a b v d e z k l m n o p r s t u f) plus `g h i j c č ć š ž đ` und die Aliase `ch sh zh dj dž dzh lj nj` (`src/00-cyrillic-basis.js`). `q`, `w`, `x`, `y`, `tj` und `cj` sind nicht abgebildet.
 - `bs` (Label „Bosnisch (Kyrillisch)“) hat in `src/33a-cyrillic-v65.js` dieselben Schlüssel und Werte wie `sr`; `q`, `w`, `x`, `y`, `tj` und `cj` fehlen auch dort.
-- Für `cnr` ist `q w x y` samt Großschreibung seit PR #278 in `main` (`src/32b-montenegrin.js`, `src/48a-montenegrin.js`, Konverter und Nachbearbeitung je Schema-Id). Laut Suchtreffer steht `cnr` zusätzlich in `src/32-cyrillic-kartvelian.js` als `SCHEMES.sr.map` plus `ś` und `ź`; ob `32b` diesen Eintrag überschreibt, ist nicht gelesen (Frage F9).
+- `cnr` steht laut Suchtreffer in `src/32-cyrillic-kartvelian.js` als `Object.assign({}, SCHEMES.sr.map, ...)` plus `ś` und `ź` (eine Kopie von `sr`). `src/32b-montenegrin.js` ergänzt `SCHEMES.cnr.map` danach um `sj zj tj cj qu q w x y ya ye yi yo yu` und setzt `SCHEMES.cnr.type = "cnr"`; `src/48a-montenegrin.js` setzt `CONVERTERS.cnr` und `POSTPROCESS.cnr`.
 - `varianten.md` D8: `sr` und `bs` werden in 1.8.5 durch `bsc` ersetzt; `bsc.md` (B1 bis B3) liegt nur auf dem Branch `docs-urs-bsc-qwxy`.
-- Nicht gelesen: Hinweise, App-Beispiele, Schriftart, Tests zu `sr` und `bs`.
+- Nicht gelesen: Hinweise, App-Beispiele, Schriftart, `tests/golden.json` und Testdateien zu `sr` und `bs`.
 
 ## Entscheidungen
 
@@ -42,11 +44,14 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 | S7 | Zeichenliste, Abschnitte A bis E: Eingaben aus der Karte, Beispiele aus Omniglot oder als Annahme. Zeilen 1 bis 30 und Abschnitte B bis E am 06.12.2026 durchgegangen und mit „Passt“ beziehungsweise „Ja“ bestätigt; die Beispiele ohne Quellenangabe bleiben Annahmen. | bestätigt | 06.12.2026 |
 | S8 | Die Aliase `dj`, `ch`, `sh`, `zh`, `dzh` bleiben (wie M7 bei Montenegrinisch). `ch`, `sh`, `zh`, `dzh` am 06.12.2026 bestätigt, `dj` (in Gaj's Latin alphabet belegt) am 06.12.2026 ausdrücklich bestätigt. | bestätigt | 06.12.2026 |
 | S9 | Zusätzliche Eingaben `tj` und `cj` für ћ, wie M6 bei Montenegrinisch (Option A, für `sr` und `bs`). Folge wie M17: Für zwei einzelne Buchstaben (zum Beispiel `c\jelina` → цјелина) braucht es den Trenner `\`; ohne Trenner ergibt `cjelina` das Wort ћелина. `sj` und `zj` entfallen, weil es kein ś und ź gibt. | bestätigt | 06.12.2026 |
+| S10 | Hinweistext: `sr` und `bs` bekommen in 1.8.4 keinen neuen Hinweis zu `q w x y` und zum Trenner `\`. Ein Hinweis kommt mit `bsc` in 1.8.5 (D8). | bestätigt | 06.12.2026 |
+| S11 | Eine abweichende Erwartung von Nutzern des Bosnischen oder Kroatischen an `q w x y` ist nicht bekannt; es gelten B1 und B2 aus `bsc.md` (S6). | bestätigt | 06.12.2026 |
 
 ## Offene Punkte
 
 - Vorschlag, das Layout der Tabelle im Browser zu testen (nach Abschluss der Tabelle, einmal).
-- Fragen: `serbisch-fragen.md` (offen: F5 bis F9).
-- Hinweistext von `sr` und `bs` (D5, D8), App-Beispiele, `tests/golden.json`: nicht entschieden und nicht gelesen.
+- Fragen: `serbisch-fragen.md` (offen: F6).
+- Vor dem Code lesen: `src/47-interface.js`, `src/43-keysof.js`, `tests/golden.json`, `tests/montenegrinisch.test.js` (Umsetzungsdetails, F6 und F9).
+- App-Beispiele zu `sr` und `bs`: nicht entschieden und nicht gelesen.
 - Anpassung von `bsc.md` (B3) auf dem Branch `docs-urs-bsc-qwxy`; `bsc` übernimmt außerdem `tj` und `cj` (S9) in 1.8.5.
 - Code und Tests: eigene Bestätigung.
