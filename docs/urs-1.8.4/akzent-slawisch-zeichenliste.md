@@ -1,6 +1,6 @@
 # Zeichenliste Akzente, slawische kyrillische Schriften (1.8.4)
 
-Stand: 2026-12-06. Status: Entwurf. Quelle: `src/00-cyrillic-basis.js` (Blob `aeba6ef3`, Stand `main` 0bb79e2f). Entscheidungen: `akzent-slawisch.md` (E15 bis E17).
+Stand: 2026-12-06. Status: bestätigt. Quelle: `src/00-cyrillic-basis.js` (Blob `aeba6ef3`, Stand `main` 0bb79e2f). Entscheidungen: `akzent-slawisch.md` (E15 bis E17).
 
 ## Bulgarisch (`bg`)
 
@@ -21,11 +21,13 @@ Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `
 | `í` U+00ED, `Í` U+00CD | wie `ì` | bestätigt |
 | `ó` U+00F3, `Ó` U+00D3 | wie `ò` | bestätigt |
 | `ú` U+00FA, `Ú` U+00DA | wie `ù` | bestätigt |
-| `ý` U+00FD, `Ý` U+00DD | wie `ỳ` | Annahme |
+| `ý` U+00FD, `Ý` U+00DD | wie `ỳ` | bestätigt |
+| `yu` + `` ` `` oder `´` | `ю` + U+0300 | bestätigt (E26) |
+| `ya` + `` ` `` oder `´` | `я` + U+0300 | bestätigt (E26) |
+| `'` (`ь`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen | bestätigt (E26) |
 
 Offen:
 
-- Eingabe `` ` `` oder `´` hinter `ъ`, `ю`, `я`, `ь`, `ѝ` (nicht geprüft).
 - Prüfung der Tabellen von `bg` in `33a` (nicht gelesen).
 - Beispiele für `tests/golden.json`.
 
@@ -40,7 +42,7 @@ Stand: 2026-12-06. Gilt für Groß- und Kleinbuchstaben. Quellen: `src/00-cyrill
 | `uk` | `а е є и і ї о у ю я` | bestätigt |
 | `rue` | `а е ё є и і ї о у ы э ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
 | `rsk` | `а е є и ї о у ю я` | bestätigt; zurückgestellt, vorläufig (E20) |
-| `bg` | `а е и о у ъ ю я` | bestätigt; `ъ` als Vokal ist Annahme |
+| `bg` | `а е и о у ъ ю я` | bestätigt |
 | `mk` | `а е и о у`, dazu `р` und `л` (immer) | bestätigt; Gravis statt Akut (E23) |
 
 ## Russisch (`ru`)
@@ -55,10 +57,9 @@ Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `
 | `í` U+00ED, `Í` U+00CD | `и`/`И` + U+0301 | bestätigt |
 | `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
 | `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
-| `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | Annahme |
+| `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | bestätigt |
+| `eh´` | `э`/`Э` + U+0301 | bestätigt |
 | Nichtvokal + `´` | `´` bleibt loses Zeichen | bestätigt |
-
-Offen: Ob die Doku ausdrücklich erwähnen soll, dass `eh´` zu `э` plus Akut führt, während `é` zu `е` plus Akut führt.
 
 ## Ukrainisch (`uk`)
 
@@ -72,7 +73,7 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `í` U+00ED, `Í` U+00CD | `і`/`І` + U+0301 | bestätigt |
 | `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
 | `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
-| `ý` U+00FD, `Ý` U+00DD | `и`/`И` + U+0301 | Annahme |
+| `ý` U+00FD, `Ý` U+00DD | `и`/`И` + U+0301 | bestätigt |
 | `ye´`, `ie´` | `є` + U+0301 | bestätigt |
 | `yi´`, `ji´` | `ї` + U+0301 | bestätigt |
 | `yu´`, `ju´` | `ю` + U+0301 | bestätigt |
@@ -92,7 +93,7 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `í` U+00ED, `Í` U+00CD | `і`/`І` + U+0301 | bestätigt |
 | `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
 | `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
-| `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | Annahme |
+| `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | bestätigt |
 | `iá`, `já`, `yá` | `я` + U+0301 | bestätigt |
 | `iú`, `jú`, `yú` | `ю` + U+0301 | bestätigt |
 | `ió`, `jó`, `yó` | `ё` + U+0301 | bestätigt |
@@ -129,4 +130,4 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `ú` U+00FA, `Ú` U+00DA | wie `ù` | bestätigt |
 | `ŕ` U+0155, `Ŕ` U+0154 | `р`/`Р` + U+0300 | bestätigt |
 | `ĺ` U+013A, `Ĺ` U+0139 | `л`/`Л` + U+0300 | bestätigt |
-| Nichtvokal (auch `ј`, `љ`, `њ`, `ѓ`, `ќ`, `ѕ`, `џ`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen | Annahme (aus E18 abgeleitet, nicht ausdrücklich bestätigt) |
+| Nichtvokal (auch `ј`, `љ`, `њ`, `ѓ`, `ќ`, `ѕ`, `џ`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen | bestätigt |
