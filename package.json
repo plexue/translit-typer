@@ -9,7 +9,7 @@
     "help": "node tools/build-help.js",
     "help:check": "node tools/build-help.js --check"
   },
-  "version": "1.8.3",
+  "version": "1.8.4",
   "license": "MIT",
   "description": "Live transliteration from Latin into more than 200 scripts"
 }
