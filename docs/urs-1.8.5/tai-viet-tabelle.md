@@ -1,6 +1,6 @@
 # Tai Viet (Tai Dam / Tai Dón) - gemeinsame Tabelle
 
-Version 1.8.5 | Stand 2026-12-05 | Status der Datei: Entwurf
+Version 1.8.5 | Stand 2026-12-06 | Status der Datei: Entwurf
 
 Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tasten je Variante stehen in tai-viet-dam.md (Schema blt) und tai-viet-don.md (Schema twh).
 
@@ -44,6 +44,7 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | T11 | Trenner `+`: Tai Viet (blt, bltd, twh, twhd) kommt nicht in `PLUS_OWN` (src/49-generic.js). `+` ist in der Eingabe frei und wirkt wie `\` nach docs/urs-allgemein/trenner-plus.md (T2, T11, T12, T14). | bestätigt (Nutzer) | 2026-12-05 |
 | T12 | Der Bau beginnt mit dem Umbau auf `variantOf` (TODO-1.8.5.md) als eigenem Schritt, vor den Tai-Viet-Einträgen. Tai Viet setzt ihn voraus (T5). | bestätigt (Nutzer) | 2026-12-05 |
 | T13 | Tastenleiste: Die Taste `'` und die Tasten `ä` und `ü` erscheinen nicht in der Tastenleiste. Die Eingabe über die normale Tastatur bleibt nach B1 und C6 gültig. | bestätigt (Nutzer) | 2026-12-05 |
+| T14 | Beispiel-Spalten in den Zeichenlisten von Tai Dam und Tai Dón und in den Tabellen Tonzeichen, Auslaute und Sonderzeichen dieser Datei, nach docs/urs-allgemein/urs-beispiele.md (B1 bis B6). Alle Beispiele sind aus den Regeln abgeleitet, außer den als Wikipedia gekennzeichneten. | Annahme | 2026-12-06 |
 
 ### Aufspaltung
 
@@ -137,12 +138,12 @@ In geschlossenen Silben (Auslaut p, t, k, ʔ) gilt ohne Zeichen (r12a):
 
 Zwei gleichwertige Systeme für die Tonzeichen (T4: beide erlaubt, Vietnam-System Standard; Eingabe und Auswahl siehe B1):
 
-| Zeichen | U+ | Unicode-Name | Art | Entspricht | Ton |
-|--|--|--|--|--|--|
-| ꫀ | AAC0 | MAI NUENG | Leerzeichen-Zeichen (Vietnam, Standard) | mai ek | 2 / 5 |
-| ꫂ | AAC2 | MAI SONG | Leerzeichen-Zeichen (Vietnam, Standard) | mai tho | 3 / 6 |
-| ◌꪿ | AABF | MAI EK | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai nueng | 2 / 5 |
-| ◌꫁ | AAC1 | MAI THO | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai song | 3 / 6 |
+| Zeichen | U+ | Unicode-Name | Art | Entspricht | Ton | Beispiel |
+|--|--|--|--|--|--|--|
+| ꫀ | AAC0 | MAI NUENG | Leerzeichen-Zeichen (Vietnam, Standard) | mai ek | 2 / 5 | `kaa'` ꪀꪱꫀ (blt, twh) |
+| ꫂ | AAC2 | MAI SONG | Leerzeichen-Zeichen (Vietnam, Standard) | mai tho | 3 / 6 | `kaa^` ꪀꪱꫂ (blt, twh) |
+| ◌꪿ | AABF | MAI EK | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai nueng | 2 / 5 | `kaa'` ꪀ꪿ꪱ (bltd, twhd) |
+| ◌꫁ | AAC1 | MAI THO | Kombinationszeichen (Lao-Entlehnung, Diaspora/Thai Song) | mai song | 3 / 6 | `kaa^` ꪀ꫁ꪱ (bltd, twhd) |
 
 Stellung: Vietnam-System am Ende der Silbe nach allen anderen Elementen. Diaspora-System nach dem Anlaut und allen kombinierenden Vokalzeichen (ꪰ ꪲ ꪳ ꪴ ꪷ ꪸ ꪾ), vor nachgestellten Vokalbuchstaben (ꪱ ꪺ ꪽ) und vor dem Auslaut (r12a). Beispiele laut r12a: ꪎꪲꫀ / ꪎꪲ꪿ (Ton 2), ꪐꪱꫂ / ꪐ꫁ꪱ (Ton 3).
 
@@ -152,32 +153,32 @@ Hinweis: Das frühe Proposal L2/06-041 nannte die Klassen umgekehrt (hoch = 1-3)
 
 ## Auslaute
 
-Status: Entwurf, 2026-12-04. Quelle: r12a, Wikipedia.
+Status: Entwurf, 2026-12-04. Quelle: r12a, Wikipedia. Beispiel-Spalte: Annahme, 2026-12-06 (T14).
 
-| Auslaut | Zeichen | U+ | Klasse |
-|--|--|--|--|
-| -p | ꪚ (low bo) | AA9A | niedrig |
-| -t | ꪒ (low do) | AA92 | niedrig |
-| -k, -ʔ | ꪀ (low ko) | AA80 | niedrig |
-| -m | ꪣ (high mo) | AAA3 | hoch |
-| -n | ꪙ (high no) | AA99 | hoch |
-| -ŋ | ꪉ (high ngo) | AA89 | hoch |
-| -j (-y) | ꪥ (high yo) | AAA5 | hoch |
-| -w | ꪫ (high vo) | AAAB | hoch |
+| Auslaut | Zeichen | U+ | Klasse | Beispiel |
+|--|--|--|--|--|
+| -p | ꪚ (low bo) | AA9A | niedrig | `kaap` ꪀꪱꪚ |
+| -t | ꪒ (low do) | AA92 | niedrig | `kaat` ꪀꪱꪒ |
+| -k, -ʔ | ꪀ (low ko) | AA80 | niedrig | `kaak` ꪀꪱꪀ |
+| -m | ꪣ (high mo) | AAA3 | hoch | `kaam` ꪀꪱꪣ |
+| -n | ꪙ (high no) | AA99 | hoch | `kaan` ꪀꪱꪙ |
+| -ŋ | ꪉ (high ngo) | AA89 | hoch | `kaang` ꪀꪱꪉ |
+| -j (-y) | ꪥ (high yo) | AAA5 | hoch | `kaay` ꪀꪱꪥ |
+| -w | ꪫ (high vo) | AAAB | hoch | `kiw` ꪀꪲꪫ |
 
 Vokalzeichen mit eingebautem Auslaut: ꪽ (-an), ꪾ (-am), ꪚꪾ (-ap), ꪹ◌ꪱ (-aːw), ꪼ◌ (-aj), ꪻ◌ (-əw).
 
 ## Sonderzeichen und Zahlen
 
-Status: Annahme, 2026-12-04 (T3). Tasten bestätigt (C7), 2026-12-05. Quelle: Unicode-Namensliste.
+Status: Annahme, 2026-12-04 (T3). Tasten bestätigt (C7), 2026-12-05. Quelle: Unicode-Namensliste. Beispiel-Spalte: Annahme, 2026-12-06 (T14).
 
-| U+ | Zeichen | Unicode-Name | Bedeutung | Tasten (C7) |
-|--|--|--|--|--|
-| AADB | ꫛ | SYMBOL KON | Person | `{kon}`, `:kon:` |
-| AADC | ꫜ | SYMBOL NUENG | eins | `{nueng}`, `:nueng:` |
-| AADD | ꫝ | SYMBOL SAM | Wiederholung | `{sam}`, `:sam:` |
-| AADE | ꫞ | SYMBOL HO HOI | Textanfang in Liedern und Gedichten | `{ho}`, `:ho:`, `<<` |
-| AADF | ꫟ | SYMBOL KOI KOI | Textende in Liedern und Gedichten | `{koi}`, `:koi:`, `>>` |
+| U+ | Zeichen | Unicode-Name | Bedeutung | Tasten (C7) | Beispiel |
+|--|--|--|--|--|--|
+| AADB | ꫛ | SYMBOL KON | Person | `{kon}`, `:kon:` | `{kon}` ꫛ; `:kon:` ꫛ |
+| AADC | ꫜ | SYMBOL NUENG | eins | `{nueng}`, `:nueng:` | `{nueng}` ꫜ; `:nueng:` ꫜ |
+| AADD | ꫝ | SYMBOL SAM | Wiederholung | `{sam}`, `:sam:` | `{sam}` ꫝ; `:sam:` ꫝ |
+| AADE | ꫞ | SYMBOL HO HOI | Textanfang in Liedern und Gedichten | `{ho}`, `:ho:`, `<<` | `{ho}` ꫞; `:ho:` ꫞; `<<` ꫞ |
+| AADF | ꫟ | SYMBOL KOI KOI | Textende in Liedern und Gedichten | `{koi}`, `:koi:`, `>>` | `{koi}` ꫟; `:koi:` ꫟; `>>` ꫟ |
 
 Bedeutung von AADE und AADF nach Brase 2007 (N3220, Ausschnitt gelesen).
 
