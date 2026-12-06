@@ -3,6 +3,7 @@ name: gitsite
 services:
   git-sync:
     image: registry.k8s.io/git-sync/git-sync:v4.8.1   # feste Version, kein :latest (existiert nicht); optional per @sha256 pinnen
+    container_name: typer-git
     user: "65533:65533"
     restart: unless-stopped
     environment:
@@ -32,6 +33,7 @@ services:
 
   web:
     image: nginxinc/nginx-unprivileged:alpine
+    container_name: typer-web
     restart: unless-stopped
     depends_on: [git-sync]
     ports:
