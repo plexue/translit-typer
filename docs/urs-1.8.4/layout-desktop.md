@@ -8,7 +8,7 @@ Auftrag des Nutzers (2026-12-06): Wortlaut siehe Issue #281.
 
 ## Ist-Stand
 
-- Gelesen, je vollständig: `script.js`, `index.html`, `style.css` (Stand `main` dea9367, 2026-12-06); auf Branch `darstellung-layout-desktop` (2026-12-06): `core.js` (214764f), `sw.js` (03016b8), `tests/ui-smoke.test.js` (248ee85), `tests/core.test.js` (027ff95), `tests/rules.test.js` (4176ab0), `tests/_helpers.js` (8dd6209), `tests/ascii.test.js` (e1f73f7), `tests/notes.test.js` (c567aab), `tests/notes-short.test.js` (6ec45a8). Nicht gelesen: `engine.js`, `worker.js`, übrige Tests.
+- Gelesen (2026-12-06), je vollständig: `core.js` (214764f), `sw.js` (03016b8), `tests/ui-smoke.test.js` (248ee85), `tests/core.test.js` (027ff95), `tests/rules.test.js` (4176ab0), `tests/_helpers.js` (8dd6209), `tests/ascii.test.js` (e1f73f7), `tests/notes.test.js` (c567aab), `tests/notes-short.test.js` (6ec45a8). Als Ausschnitt gelesen (das Lesewerkzeug schneidet ab) plus vom Nutzer eingefügtes Ende, nicht gegen die Quelle abgeglichen: `index.html` (35eaf07), `style.css` (e1c14b1), `script.js` (a5145f5). Nicht gelesen: `engine.js`, `worker.js`, übrige Tests.
 - Ab 761 px liegen Eingabe links und Ausgabe rechts nebeneinander (Spalten 1 : 1,6, Regel "v68" in `style.css`). Bis 760 px steht die Ausgabe oben, die Eingabe unten.
 - Das Eingabeschema (`#rules`) und die Hinweise stehen unter der Karte in `.info-grid`, ab 1000 px nebeneinander (Eingabeschema links 1,55 : 1). Die Hinweise unter den Feldern (`#hintWrap`) sind auf zwei Zeilen eingeklappt.
 - Die Tabelle gibt es schon: `buildRuleTable` baut zwei Spalten "Zeichen" und "Eingabe"; `splitColumns` und `ruleColumnsFor` (in `core.js`, gelesen) verteilen sie je nach Breite auf mehrere Tabellen nebeneinander (ab 560 px zwei, ab 980 px drei). Dazu Filter und Grenze `RULE_LIMIT` = 120.
@@ -41,6 +41,8 @@ Auftrag des Nutzers (2026-12-06): Wortlaut siehe Issue #281.
 | L20 | Tabellenleiste | Kompakt: Filter, Zähler und "Alle n anzeigen" in einer Zeile; der Einleitungssatz entfällt | bestätigt | 2026-12-06 |
 | L21 | Breite der Tab-Spalte | Mindestens 400 px; die Hinweise stehen unter der Tabelle, ab etwa 1800 px daneben | bestätigt | 2026-12-06 |
 | L22 | `.info-grid` | Entfällt ab 761 px; mobil bleibt es | bestätigt | 2026-12-06 |
+| L23 | Umsetzung des Layouts | Neues HTML-Gerüst mit CSS-Raster: Beide Layouts (ab 761 px und darunter) entstehen nur per CSS, ohne Verschieben der Elemente per JS. Das mobile Layout wird im neuen Gerüst wie bisher nachgebaut und kann später getrennt angepasst werden. Vor dem PR Test im Browser (mobil und Desktop) | bestätigt (Nutzer: "Schreibe den Doku-Commit für Variante b") | 2026-12-06 |
+| L24 | Höhe der rechten Spalte | Nur die obere Zone neben dem Ausgabefeld; Steuerzeile und Eingabe liegen darunter über die volle Breite | Annahme (Nutzer hat noch nicht geantwortet) | 2026-12-06 |
 
 ## Erledigte Punkte
 
@@ -53,3 +55,5 @@ Die früheren offenen Punkte 1 bis 7 sind entschieden: 1 in L7, 2 in L11, 3 in L
 3. `tests/ascii.test.js`: Sinken die Nicht-ASCII-Zahlen von `index.html`, `script.js`, `style.css` oder `core.js`, wird die Zahl in ALTLASTEN im selben Commit gesenkt. Neuer Code nur mit Codepoints.
 4. `engine.js` und `worker.js` sind nicht gelesen.
 5. Meilenstein: Version 1.8.4 erst anlegen mit mindestens zwei konkreten Issues; bisher nur #281.
+6. L24 (Höhe der rechten Spalte) bestätigen oder ändern.
+7. Das mobile Layout soll später angepasst werden können; bis dahin bleibt es wie bisher.
