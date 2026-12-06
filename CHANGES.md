@@ -2,6 +2,10 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
+- Neu: Akzent vor dem Vokal bei Bulgarisch (bg) und Makedonisch (mk): ´ oder der Backtick direkt vor einem Vokal ergibt Vokal plus Gravis (U+0300), sodass ´yg`yl und y`gy`l dasselbe ergeben (#299; E32 in docs/urs-1.8.4/akzent-vor-vokal.md).
+- Neu: Bulgarisch (bg): jo und yo nach einem Konsonanten ergeben ьо, zum Beispiel miljon wird мильон; am Wortanfang und nach einem Vokal bleibt alles wie bisher (#299, E33).
+- 11 Tests in tests/akzent-slawisch.test.js und tests/akzent-vor-vokal.test.js bestehen (Lauf vom 2026-12-06); Gesamtzahl nach #299: nicht belegt. Schriften: unverändert.
+- Hinweis: Der Hinweistext in index.html nennt den Akzent vor dem Vokal noch nicht.
 - 356 Tests (Lauf vom 2026-12-06), davon 1 fehlgeschlagen: Hilfeseiten-Test, schon vor den Akzenten (#296). Schriften: unverändert (keine neue Schrift).
 - Hinweis: Dieser Eintrag beschreibt nur den Teil zu Serbisch, Bosnisch und Makedonisch; weitere Teile von 1.8.4 (zum Beispiel Montenegrinisch, #271): nicht belegt.
 - Neu: Serbisch (sr), Bosnisch (bs) und Makedonisch (mk): `q w x y` und die Großschreibung der Digraphe (`lJ`, `nJ`, `dŽ`; bei mk auch `gJ`, `kJ`, `dZ`) und von `Q` und `X` in Wörtern aus Großbuchstaben. sr und bs: `tj` und `cj` für ћ. mk: `ǵ` und `ḱ`, Hinweistext erweitert (#274, #279).
