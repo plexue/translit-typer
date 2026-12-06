@@ -12,6 +12,7 @@ Ziel: Die Tests in `tests/` zusammenfassen und vereinheitlichen, ohne Abdeckung 
 - Basislinie auf `main` `b16a385`: 332 Tests, 332 bestanden, 0 fehlgeschlagen, 0 übersprungen, 4725 ms. Gemessen lokal mit `npm test` (`node --test tests/`), Node v26.14.0.
 - Der UI-Smoketest braucht 2690 ms der 4725 ms.
 - `core.test.js` gibt trotz Unterdrückungsversuch "Bus-Handler für x: Error: boom" mit Stacktrace aus (Ursache nicht untersucht).
+- `tests/golden.json`: 212 Schemata, je 8 Zeilen (3 Beispiele und 5 `PROBES`), deckungsgleich mit den 212 Schemata der Engine (gemessen 2026-12-06 auf `b16a385`).
 
 ## Befunde (2026-12-06, Status: Annahme, gelesen aus den Testdateien)
 
@@ -25,6 +26,7 @@ Ziel: Die Tests in `tests/` zusammenfassen und vereinheitlichen, ohne Abdeckung 
 - B8: `arebica` und `kitab` nutzen `node:assert` statt `node:assert/strict` und die Funktion `convert(text, id)`.
 - B9: Dateinamen folgen weder durchgehend der Schema-ID noch einer Schreibweise (`rejang_lontara`, `south_asia` mit Unterstrich).
 - B10: Zeichenschreibweise uneinheitlich (`\uXXXX` und Klartext gemischt).
+- B11: `golden.json` enthält für alle 212 Schemata genau 8 Zeilen. Der Test vergleicht nach Position. Mit anderer Beispielzahl träfen die Zeilen nicht mehr zusammen (nicht ausprobiert). Die Beispielzahl 3 ist damit indirekt abgesichert, zusätzlich zu den Einzelprüfungen aus B1.
 
 ## Entwurf Phasen (Status: Entwurf)
 
@@ -37,7 +39,18 @@ Regel für alle Phasen: Die Zahl der Testfälle sinkt nur durch bewusst entfernt
 
 ## Entscheidungen
 
-Noch keine bestätigt.
+| Nr. | Frage | Antwort | Status | Datum |
+|-----|-------|---------|--------|-------|
+| E1 | Gilt die ASCII-Regel in `tests/`? | Nein. `tests/` und `tools/` sind ausgenommen (`urs-ascii-test.md`). Klartext in Testdateien ist zulässig. | bestätigt (Nutzer, 2026-12-02, aus der Quelle übernommen) | 2026-12-06 |
+| E2 | Gibt es eine Benennungsregel für Testdateien? | Keine gefunden. `urs-benennung.md` und `urs-dateien.md` betreffen `docs/`. | Annahme (nach Lesen beider Dateien) | 2026-12-06 |
+| E3 | Wie wird konsolidiert? | Vier Phasen wie oben. | Entwurf | 2026-12-06 |
+
+## Noch zu lesende Quellen
+
+- `docs/urs-allgemein/projektanweisung-neu.md`
+- `tools/build-engine.js`
+- README.md, NOTICE.md und CHANGES.md
+- `tests/golden.json`: Struktur gemessen, Zeilen ab `glag` nicht gelesen
 
 ## Offene Punkte
 
