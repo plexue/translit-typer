@@ -15,7 +15,8 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 | `src/32b-montenegrin.js`, `src/48a-montenegrin.js` (Vorlage für `q w x y` und Großschreibung) | vollständig |
 | `src/47-interface.js`, `src/43-keysof.js`, `tools/build-engine.js`, `tests/montenegrinisch.test.js` | vollständig |
 | `tests/golden.json` (Eintrag `mk`) | Ausschnitt (Abruf abgeschnitten) plus `git diff -U0` des Nutzers |
-| Hinweise und App-Beispiele zu `mk`, `script.js` (Sucheinträge) | nicht gelesen (Codesuche „Mazedonisch“: Label in `src/00-cyrillic-basis.js`, Hilfetext in `index.html`, Kommentar in `script.js`) |
+| `script.js` (Blob `9fa3d65a`, Stand vor K10) | Ausschnitt (Abruf abgeschnitten; Sprachauswahl mit `addAlias` gelesen) plus `git grep` des Nutzers zu „mazedon\|makedon“ und zu `addAlias` mit `mk` |
+| Hinweise und App-Beispiele zu `mk` | nicht gelesen |
 | [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; Eintrag „Macedonian (Standard)“ vorhanden, keine Link-Adresse, deshalb kein Link) |
 
 ## Ist-Stand
@@ -24,7 +25,7 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 - Das Alphabet hat 31 Buchstaben; ѓ und ќ stehen in der Reihenfolge nach д und т, ѕ ist ein eigener Buchstabe und nicht gleich ДЗ (Wikipedia). ѐ und ѝ sind keine eigenen Buchstaben (Wikipedia).
 - Die Umschrift von Omniglot und mylanguages.org nutzt `gj`, `kj`, `dz`, `lj`, `nj`, `ch`, `sh`, `zh`, `dzh`.
 - Nicht gelesen: Hinweise, App-Beispiele, Schriftart zu `mk`.
-- Seit Commit `ebd49c4` bildet `mk` `q w x y`, `ǵ` und `ḱ` ab (K5, K6). Tests: `tests/serbisch-makedonisch.test.js`; der Alias und die Beschriftung (K10) fehlen noch.
+- Seit Commit `ebd49c4` bildet `mk` `q w x y`, `ǵ` und `ḱ` ab (K5, K6); Tests: `tests/serbisch-makedonisch.test.js`. Seit Commit `5ca269a` heißt das Label „Makedonisch“ (`src/00-cyrillic-basis.js`, Zeile 41), und `addAlias("mk", "mazedonisch")` in `script.js` hält die Suche nach „Mazedonisch“ offen (K10). Angepasst wurden außerdem der Tooltip der K-Taste in `script.js` und ein Hilfetext in `index.html` (Zeile 218).
 
 ## Entscheidungen
 
@@ -46,7 +47,6 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 
 - Vorschlag, das Layout der Tabelle im Browser zu testen (nach Abschluss der Tabelle, einmal).
 - Fragen: `makedonisch-fragen.md` (offen: F9).
-- K10 offen: Label „Mazedonisch“ in `src/00-cyrillic-basis.js` und Suchalias umsetzen; vorher `script.js` lesen und Verweise in `README.md`, `NOTICE.md`, `index.html` und Tests suchen (der Hilfetext in `index.html` nennt „Mazedonisch“).
 - Die Eingaben `ǵ` und `ḱ` als `g` oder `k` plus U+0301 sind nicht geprüft.
 - Hinweistext und App-Beispiele zu `mk`: nicht entschieden und nicht gelesen.
-- Code und Tests: umgesetzt auf dem Branch (Commits `ebd49c4`, `6120144`).
+- Code und Tests: umgesetzt auf dem Branch (Commits `ebd49c4`, `6120144`, `5ca269a`).
