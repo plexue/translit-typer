@@ -2073,6 +2073,15 @@ Object.assign(SCHEMES, {
       "ə_":"ჷ\u0304","a_":"ა\u0304","e_":"ე\u0304","i_":"ი\u0304","o_":"ო\u0304","u_":"უ\u0304",
       "a~":"ა\u0308","o~":"ო\u0308","u~":"უ\u0308" }) }
 });
+/* Montenegrinisch (cnr): Ergaenzungen der Karte nach docs/urs-1.8.4/montenegrinisch.md (M6, M11, M12).
+   Die Karte in 32-cyrillic-kartvelian.js bleibt unveraendert; diese Datei ergaenzt sie vor dem Aufbau der
+   Schluesselliste (43-keysof.js). Nur ASCII, Zeichen als Codepoints. */
+Object.assign(SCHEMES.cnr.map, {
+  sj: "\u0441\u0301", zj: "\u0437\u0301", tj: "\u045b", cj: "\u045b",
+  qu: "\u043a\u0432", q: "\u043a\u0432", w: "\u0432", x: "\u043a\u0441",
+  y: "\u0438", ya: "\u0458\u0430", ye: "\u0458\u0435", yi: "\u0458\u0438", yo: "\u0458\u043e", yu: "\u0458\u0443"
+});
+SCHEMES.cnr.type = "cnr";
 /* ---------- Weitere südasiatische Sprachen (Devanagari-Familie und Assamesisch) ---------- */
 const DEVA_LANGS = {
   mr: "Marathi", ne: "Nepalesisch", sa: "Sanskrit (Devanagari)", mai: "Maithili", doi: "Dogri (Devanagari)",
@@ -4791,6 +4800,15 @@ POSTPROCESS.el = (s) => s.replace(/(?<=\p{Lu})Ου|Ου(?=\p{Lu})/gu, "ΟΥ").re
 const dandaPunct = (s) => s.replace(/(?<![.\d])\.(?![.\d])/g, "\u0964");
 for (const id of ["hi", "bn", "pa", "or", "ne", "sa", "mai", "doi", "hne", "anp", "as"]) POSTPROCESS[id] = dandaPunct;
 
+/* Montenegrinisch (cnr), M9 (F9) und M13: Konverter und Nachbearbeitung (docs/urs-1.8.4/montenegrinisch.md).
+   lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron.
+   Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
+   Nur ASCII, Zeichen als Codepoints. */
+const CNR_PRE = [[/lJ/g, "Lj"], [/nJ/g, "Nj"], [/d\u017d/g, "D\u017e"]];
+CONVERTERS.cnr = (t, id) => convertGeneric(CNR_PRE.reduce((s, [re, to]) => s.replace(re, to), t), id);
+POSTPROCESS.cnr = (s) => s
+  .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
+  .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
 function convertGeneric(text, id) {
   const sc = SCHEMES[id];
   const { map, finalSigma, noCase, upper } = sc, keys = keysOf[id], ctx = CTX[id] || {};
