@@ -968,3 +968,34 @@ function choose(id) {
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
 })();
+
+/* ---------- Mobil (#302): Ausgabe bei offener Tastatur angeheftet (M3) ---------- */
+(function () {
+  var w = typeof window !== 'undefined' ? window : null;
+  var vv = w && w.visualViewport;
+  if (!vv) return;
+  function init() {
+    var inp = document.getElementById('in');
+    if (!inp) return;
+    var root = document.documentElement;
+    var KB_MIN = 150;
+    function update() {
+      var mobile = w.matchMedia('(max-width: 760px)').matches;
+      var open = mobile && document.activeElement === inp && (w.innerHeight - vv.height) > KB_MIN;
+      document.body.classList.toggle('kb-open', open);
+      if (open) {
+        root.style.setProperty('--vv-h', vv.height + 'px');
+        root.style.setProperty('--vv-top', vv.offsetTop + 'px');
+      } else {
+        root.style.removeProperty('--vv-h');
+        root.style.removeProperty('--vv-top');
+      }
+    }
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    inp.addEventListener('focus', update);
+    inp.addEventListener('blur', function () { setTimeout(update, 0); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
