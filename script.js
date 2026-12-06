@@ -474,6 +474,7 @@ onLangChange();
   const ALIAS = {};
   const addAlias = (ids, words) => ids.split(" ").forEach(id => { ALIAS[id] = (ALIAS[id] || "") + " " + words; });
   addAlias("ru be uk bg sr mk tt ba cv xal kv udm mhr ab ady ce os av kbd az sah bua tyv alt kjh uz kk ky tg tk kaa ug mn cnr cu rue rsk lez dar lbe agx rut tab nog crh cjs inh abq krc kum dng evn mrj myv mdf ckt kmr mol tkr ddd kjj ani udi ttt yrk kca mns sel eve gld itl dlg kpy alr niv neg ude tof ess krl sjd gag wbl bs", "kyrillisch kyrillische cyrillic");
+  addAlias("mk", "mazedonisch");
   addAlias("cnr", "montenegrinisch crnogorski montenegro serbokroatisch"); addAlias("cu", "altkirchenslawisch kirchenslawisch church slavonic ocs altbulgarisch");
   addAlias("rue rsk", "rusinisch ruthenisch rusyn karpatenrusinisch pannonisch vojvodina"); addAlias("lez", "lesgisch lezgi lezgin dagestan");
   addAlias("dar", "darginisch dargwa dargin dagestan"); addAlias("lbe", "lakisch lak dagestan"); addAlias("inh", "inguschisch ingush ingushetien nachisch");
@@ -927,7 +928,7 @@ function choose(id) {
   range.setAttribute("aria-label", "Schriftgröße der Ausgabe in Prozent");
   const val = document.createElement("button");
   val.type = "button"; val.className = "fs-val"; val.title = "Schriftgröße der Ausgabe auf 100 % zurücksetzen";
-  const ital = mk("K", "Ausgabe kursiv (zeigt serbische und mazedonische Kursivformen)");
+  const ital = mk("K", "Ausgabe kursiv (zeigt serbische und makedonische Kursivformen)");
   ital.style.fontStyle = "italic"; ital.setAttribute("aria-pressed", "false");
   ital.addEventListener("click", () => {
     const on = outp.style.fontStyle !== "italic";
