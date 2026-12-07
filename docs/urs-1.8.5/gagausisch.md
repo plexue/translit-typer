@@ -38,6 +38,7 @@ Kyrillisch (1957 bis 1993, 37 Buchstaben) und Latein (seit 1993, 31 Buchstaben, 
 | Wikipedia en, Gagauz language | Ausschnitt (Phonologie) |
 | Wikipedia de, Gagausische Sprache | vollständig |
 | Wikipedia ru, Гагаузский язык | vollständig |
+| Wikipedia ru, Гагаузская письменность https://ru.wikipedia.org/wiki/Гагаузская_письменность | vollständig |
 | eurphon.info https://eurphon.info/languages/html?lang_id=272 | vollständig |
 | languages.fandom.com | nicht gelesen (keine passende Seite gefunden) |
 | Russisch-gagausischer Sprachführer 2016 (glk.md) | Ausschnitt (Seiten 1 bis 30 von 185) |
@@ -46,9 +47,10 @@ Kyrillisch (1957 bis 1993, 37 Buchstaben) und Latein (seit 1993, 31 Buchstaben, 
 | Kuşoğlu, Oglan hem Mari Kız 2024 (Dergipark) | Ausschnitt |
 | Wikisource, Gagauz büülü masal | vollständig |
 | Özkan 2013 (Turkish Studies 8/9) | vollständig |
+| Studfile, Бытовая лексика гагаузского языка https://studfile.net/preview/5051808/page:7/ | Ausschnitt (Seite 7 von 10) |
 | gag.wikipedia.org (Gagauz dili, Gagauz Yeri, Komrat) | vollständig |
 | gagauz.online (Startseite) | Ausschnitt |
-| znayshov.com, laf.md, ACL-Anthology L18-1411, DBS-Bibel, KDU-PDF | nicht gelesen (Abruf fehlgeschlagen) |
+| znayshov.com, laf.md, ACL-Anthology L18-1411, DBS-Bibel, KDU-PDF, dokumen.pub (Regeln der Orthographie 2014) | nicht gelesen (Abruf fehlgeschlagen) |
 
 ## Offene Punkte
 
