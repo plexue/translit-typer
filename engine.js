@@ -4544,6 +4544,37 @@ const keysOf = {};
     if (z.backtick) ctx["`"] = onVowel;
     CTX[id] = ctx;
   }
+  /* Jotierte Vokale (#306, docs/urs-1.8.5/akzent-jotiert.md, J1 bis J4). Neue Schluessel ia, iu, io, ie (ru) und je, ia, iu (uk)
+     sowie vorkomponierte Akzentformen. Bei ru folgen ie und die Formen mit e dem Kontext je (ruYe). */
+  const PRE = { a: "\u00e1", e: "\u00e9", i: "\u00ed", o: "\u00f3", u: "\u00fa" };
+  const YA = "\u044f", YU = "\u044e", YE = "\u0435", YO = "\u0451", UE = "\u0454", UI = "\u0457";
+  const JOT = {
+    ru: {
+      plain: { ia: YA, iu: YU, io: YO, ie: YE },
+      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ia: YA, iu: YU, io: YO },
+      ye: true
+    },
+    uk: {
+      plain: { je: UE, ia: YA, iu: YU },
+      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ia: YA, iu: YU, ji: UI, yi: UI, je: UE, ye: UE, ie: UE }
+    }
+  };
+  for (const id of Object.keys(JOT)) {
+    const j = JOT[id];
+    const map = Object.assign({}, SCHEMES[id].map, j.plain);
+    const ctx = Object.assign({}, CTX[id] || {});
+    for (const k of Object.keys(j.acc)) map[k.slice(0, -1) + PRE[k.slice(-1)]] = j.acc[k] + ACUTE;
+    if (j.ye) {
+      const base = ctx.je;
+      ctx.ie = base;
+      for (const p of ["j", "y", "i"]) {
+        map[p + PRE.e] = YE + ACUTE;
+        ctx[p + PRE.e] = (atStart, afterVowel, prev) => base(atStart, afterVowel, prev) + ACUTE;
+      }
+    }
+    SCHEMES[id].map = map;
+    CTX[id] = ctx;
+  }
 })();
 /* Bulgarisch: jo und yo nach einem Konsonanten ergeben \u044c\u043e (E33 in docs/urs-1.8.4/akzent-vor-vokal.md).
    Die Datei laeuft nach 42-slawisch-akzent.js und vor 43-keysof.js. Am Wortanfang und nach einem Vokal gibt die
