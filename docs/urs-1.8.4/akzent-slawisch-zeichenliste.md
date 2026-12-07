@@ -60,11 +60,13 @@ Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `
 | `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | bestätigt |
 | `eh´` | `э`/`Э` + U+0301 | bestätigt |
 | `y´e` | `ы` + U+0301, dann `э` | bestätigt (E30) |
-| `ja´` oder `já` (U+00E1) | `я` + U+0301 | Annahme (J1) |
-| `ju´` oder `jú` (U+00FA) | `ю` + U+0301 | Annahme (J1) |
-| `je´` oder `jé` (U+00E9) | `е` + U+0301 | Annahme (J2) |
-| `ya´`, `yu´`, `ye´` und `yá`, `yú`, `yé` | wie `ja`, `ju`, `je` | Annahme (J4) |
-| `ji´`, `jí` | keine Regel, `ji` bleibt `й` + `и` | Annahme (J3) |
+| `ja´` oder `já` (U+00E1) | `я` + U+0301 | bestätigt (J1) |
+| `ju´` oder `jú` (U+00FA) | `ю` + U+0301 | bestätigt (J1) |
+| `je´` oder `jé` (U+00E9) | nach `ruYe`: `е` + U+0301 am Wortanfang, nach Vokal, `ь`, `ъ`; sonst `ье` mit U+0301 auf `е` | bestätigt (J2) |
+| `ya´`, `yu´`, `ye´` und `yá`, `yú`, `yé` | wie `ja`, `ju`, `je` | bestätigt (J4) |
+| `ia`, `iu`, `io`, `ie` | `я`, `ю`, `ё`, `ie` wie `je` (neue Schlüssel, auch ohne Akzent) | bestätigt (J4) |
+| `ia´`, `iu´`, `io´`, `ie´` und `iá`, `iú`, `ió`, `ié` | wie `ia`, `iu`, `io`, `ie` + U+0301 | bestätigt (J4) |
+| `ji´`, `jí` | keine Regel, `ji` bleibt `й` + `и` | bestätigt (J3) |
 | Nichtvokal + `´` | `´` bleibt loses Zeichen | bestätigt |
 
 ## Ukrainisch (`uk`)
@@ -84,12 +86,15 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `yi´`, `ji´` | `ї` + U+0301 | bestätigt |
 | `yu´`, `ju´` | `ю` + U+0301 | bestätigt |
 | `ya´`, `ja´` | `я` + U+0301 | bestätigt |
-| `je´` | `є` + U+0301 | Annahme (J2) |
-| `já` (U+00E1) | `я` + U+0301 | Annahme (J1) |
-| `jú` (U+00FA) | `ю` + U+0301 | Annahme (J1) |
-| `jé` (U+00E9) | `є` + U+0301 | Annahme (J2) |
-| `jí` (U+00ED) | `ї` + U+0301 | Annahme (J3) |
-| `yá`, `yú`, `yé`, `yí`, `ié` | wie `ya´`, `yu´`, `ye´`, `yi´`, `ie´` | Annahme (J4) |
+| `je` | `є` (neuer Schlüssel, auch ohne Akzent) | bestätigt (J2) |
+| `je´` | `є` + U+0301 | bestätigt (J2) |
+| `já` (U+00E1) | `я` + U+0301 | bestätigt (J1) |
+| `jú` (U+00FA) | `ю` + U+0301 | bestätigt (J1) |
+| `jé` (U+00E9) | `є` + U+0301 | bestätigt (J2) |
+| `jí` (U+00ED) | `ї` + U+0301 | bestätigt (J3) |
+| `ia`, `iu` | `я`, `ю` (neue Schlüssel, auch ohne Akzent) | bestätigt (J4) |
+| `ia´`, `iu´` und `iá`, `iú` | `я`, `ю` + U+0301 | bestätigt (J4) |
+| `yá`, `yú`, `yé`, `yí`, `ié` | wie `ya´`, `yu´`, `ye´`, `yi´`, `ie´` | bestätigt (J4) |
 | Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
 
 ## Belarussisch (`be`)
