@@ -1,5 +1,8 @@
 Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 # 1.8.5 (Basis 1.8.4; Akzent auf jotierten Vokalen bei Russisch und Ukrainisch)
+- Geändert (#313; J5 bis J10 in docs/urs-1.8.5/akzent-jotiert.md): Die Schlüssel ia, iu, io und die Akzentformen iá, iú, ió, ié aus dem Eintrag zu #306 gelten nicht mehr. ia, iu, io und ie bleiben bei Russisch (ru: иа, иу, ио, ие) und Ukrainisch (uk: іа, іу, іо, іе) getrennt. Das ändert das Verhalten ohne Akzent noch einmal; bei ru ergibt ie jetzt ие (vorher иэ).
+- Neu: ru und uk: ja/ya ergibt я, ju/yu ergibt ю; ru: jo/yo ergibt ё, йо nur mit Trenner (j+o oder j\o). uk: nur je/ye ergibt є; jo/yo ergibt йо am Wortanfang und nach Vokal, ьо nach Konsonant und nach ь nur о (miljon, mil'on und mil'jon ergeben мільон); ii ergibt ії (Ii ergibt Ії, II ergibt ІЇ); der Akzent steht bei jó, yó, jo´, yo´ immer auf dem о.
+- 373 Tests (Lauf vom 2026-12-07 auf code-jotierung-313), davon 1 fehlgeschlagen: Hilfeseiten-Test (#296). 8 Tests in tests/akzent-jotiert.test.js (vorher 5). Schriften: unverändert.
 - Hinweis: Dieser Eintrag beschreibt nur den Teil zu #306; weitere Teile von 1.8.5 (zum Beispiel Mobil-Ausgabe, #302): nicht belegt.
 - Neu: Akzent auf jotierten Vokalen bei Russisch (ru) und Ukrainisch (uk) (#306; J1 bis J4 in docs/urs-1.8.5/akzent-jotiert.md). Vorkomponierte Formen ergeben Buchstabe plus Akut (U+0301): já, jú, yá, yú, iá, iú (ru und uk), ió (ru), jé, yé, ié (ru nach der Kontextregel ruYe, uk є), jí, yí (uk).
 - Neu: Schlüssel, die auch ohne Akzent gelten: ru ia, iu, io, ie (ie wie je); uk je (є), ia, iu. Das ändert das Verhalten ohne Akzent.
