@@ -6,13 +6,13 @@ Stand: 07.12.2026. Grundlage: [Wikipedia en: Cham script](https://en.wikipedia.o
 
 - ASCII-Latein; die längste Übereinstimmung gilt, Digraphe haben Vorrang (F5 B). `+` erzwingt die Trennung (`than+da`, `n+d`, `m+b`, `p+p`, `a+o`).
 - Ein Konsonant ohne folgenden Vokal gilt überall als Auslaut (F5 B).
-- Der Apostroph steht für die besondere Form: `ng'` `ny'` `n'` `m'` (ꨊ ꨐ ꨗ ꨟ, inhärentes [ɨ]), `e'` (é), `a'` (ꨲ), `s'` (ꨦ), `o'` (ꨯꨱ). Varianten mit Akzent: `é`, `á` (F14).
-- Verdopplung der Einheit bedeutet Länge: `aa`, `ii`, `uu`, `ee`, `oo`, `e'e'` / `éé`, `a'a'` / `áá`.
+- Der Apostroph steht für die besondere Form: `ng'` `ny'` `n'` `m'` (ꨊ ꨐ ꨗ ꨟ, inhärentes [ɨ]; zusätzlich `ngâ` `nyâ` `nâ` `mâ`), `e'` (é), `a'` (ꨲ), `s'` (ꨦ), `o'` (ꨯꨱ). Varianten mit Akzent und Zirkumflex: `é`, `á`, `ê`, `â` (F14).
+- Verdopplung der Einheit bedeutet Länge: `aa`, `ii`, `uu`, `ee`, `oo`, `e'e'` / `éé` / `êê`, `a'a'` / `áá` / `ââ`.
 - `y`, `r`, `l`, `w` nach einem Konsonanten vor einem Vokal sind Medialen; `+` trennt (F9; `y`, `r` bestätigt, `l`, `w` Annahme).
 - Selbstständige Vokale stehen am Wortanfang und nach `+` (`ta+uk` → ꨓꨂꩀ). Anfangsvokale ohne eigenes Zeichen: ꨀ als Träger plus Vokalzeichen (Annahme).
-- Endmarker ꨩ (F15, Annahme, abschaltbar, Standard an): Ein Wort, dessen letzte Silbe offen auf a, u, e, é oder o endet, bekommt am Ende ꨩ (`mata` → ꨟꨓꨩ). Nicht nach ꨬ, ꨰ, ꨶ und nicht bei geschlossenen Silben. Ein ꨩ am Wortende wird zurück nicht als `aa` ausgegeben.
+- Endmarker ꨩ (F15, Annahme, abschaltbar, Standard an): Ein Wort, dessen letzte Silbe offen auf a, u, e, é oder o endet, bekommt am Ende ꨩ (`m'ta` → ꨟꨓꨩ). Nicht nach ꨬ, ꨰ, ꨶ und nicht bei geschlossenen Silben. Ein ꨩ am Wortende wird zurück nicht als `aa` ausgegeben. Beleg für -o und Einsilber: Wikipedia-Beispieltext (`payo` → ꨚꨢꨯꨩ, `ha` → ꨨꨩ).
 - Zahlen: `#` vor einer Ziffernfolge ergibt Cham-Ziffern (`#12` → ꩑꩒); `##` ergibt ein `#`. ASCII-Ziffern bleiben unverändert.
-- Rückrichtung: ꨦ und ꩋ als `s'`; ꨃ und ꨯꨮ als `é`, ꨯꨮꨩ als `éé` (am Wortende ohne Verdopplung); ꨯꨱ als `ao`; Cham-Ziffern als `#` plus ASCII-Ziffern.
+- Rückrichtung: ꨦ und ꩋ als `s'`; ꨃ und ꨯꨮ als `ê`, ꨯꨮꨩ als `êê` (am Wortende ohne Verdopplung); ꨲ als `â`, ꨲꨩ als `ââ`; ꨊ ꨐ ꨗ ꨟ als `ngâ`, `nyâ`, `nâ`, `mâ`; ꨯꨱ als `ao`; Cham-Ziffern als `#` plus ASCII-Ziffern.
 
 ## A. Anlautkonsonanten
 
@@ -22,20 +22,20 @@ Stand: 07.12.2026. Grundlage: [Wikipedia en: Cham script](https://en.wikipedia.o
 | ꨇ | U+AA07 | kha | /kʰ/ | kh | | `kha` → ꨇ | bestätigt |
 | ꨈ | U+AA08 | ga | /ɡ͡ɣ/ ~ /k/ | g | | `ga` → ꨈ | bestätigt |
 | ꨉ | U+AA09 | gha | /ɡʱ/ ~ /kʰ/ | gh | | `gha` → ꨉ | bestätigt |
-| ꨊ | U+AA0A | ngâ | /ŋ/ | ng' | Nasal mit inhärentem [ɨ] (F14) | `ng'` → ꨊ | bestätigt |
+| ꨊ | U+AA0A | ngâ | /ŋ/ | ng', ngâ | Nasal mit inhärentem [ɨ] (F14) | `ng'` → ꨊ | bestätigt |
 | ꨋ | U+AA0B | nga | /ŋ/ | ng | Nasal mit /a/ | `nga` → ꨋ | bestätigt |
 | ꨌ | U+AA0C | ca | /c/ | c | | `ca` → ꨌ | bestätigt |
 | ꨍ | U+AA0D | cha | /cʰ/ | ch | | `cha` → ꨍ | bestätigt |
 | ꨎ | U+AA0E | ja | /d͡ʑ/ ~ /c/ | j | beide IPA-Werte wie Wikipedia | `ja` → ꨎ | bestätigt |
 | ꨏ | U+AA0F | jha | /d͡ʑʱ/ ~ /cʰ/ | jh | beide IPA-Werte wie Wikipedia | `jha` → ꨏ | bestätigt |
-| ꨐ | U+AA10 | nyâ | /ɲ/ | ny' | Nasal mit inhärentem [ɨ] (F14) | `ny'` → ꨐ | bestätigt |
+| ꨐ | U+AA10 | nyâ | /ɲ/ | ny', nyâ | Nasal mit inhärentem [ɨ] (F14) | `ny'` → ꨐ | bestätigt |
 | ꨑ | U+AA11 | nya | /ɲ/ | ny | | `nya` → ꨑ | bestätigt |
 | ꨒ | U+AA12 | nja | /j/ und /ʄ/ gleichrangig | nj | Wikipedia /j/ (gleich ꨢ ya); Quelle für /ʄ/ noch nachzutragen (F6) | `nja` → ꨒ | Eingabe bestätigt, IPA-Quelle offen |
 | ꨓ | U+AA13 | ta | /t̪/ | t | | `ta` → ꨓ | bestätigt |
 | ꨔ | U+AA14 | tha | /t̪ʰ/ | th | | `tha` → ꨔ | bestätigt |
 | ꨕ | U+AA15 | da | /d̪/ ~ /t̪/ | d | dentaler Wert wie Wikipedia; r12a weicht ab | `da` → ꨕ | bestätigt |
 | ꨖ | U+AA16 | dha | /d̪ʱ/ ~ /t̪ʰ/ | dh | dentaler Wert wie Wikipedia; r12a weicht ab | `dha` → ꨖ | bestätigt |
-| ꨗ | U+AA17 | nâ | /n/ | n' | Nasal mit inhärentem [ɨ] (F14) | `n'` → ꨗ | bestätigt |
+| ꨗ | U+AA17 | nâ | /n/ | n', nâ | Nasal mit inhärentem [ɨ] (F14) | `n'` → ꨗ | bestätigt |
 | ꨘ | U+AA18 | na | /n/ | n | | `na` → ꨘ | bestätigt |
 | ꨙ | U+AA19 | nda | /ɗ/ | nd | Implosiv; `n+d` trennt | `nda` → ꨙ | bestätigt |
 | ꨚ | U+AA1A | pa | /p/ | p | | `pa` → ꨚ | bestätigt |
@@ -43,7 +43,7 @@ Stand: 07.12.2026. Grundlage: [Wikipedia en: Cham script](https://en.wikipedia.o
 | ꨜ | U+AA1C | pha | /pʰ/ | ph | | `pha` → ꨜ | bestätigt |
 | ꨝ | U+AA1D | ba | /b/ ~ /p/ | b | | `ba` → ꨝ | bestätigt |
 | ꨞ | U+AA1E | bha | /bʱ/ ~ /pʰ/ | bh | | `bha` → ꨞ | bestätigt |
-| ꨟ | U+AA1F | mâ | /m/ | m' | Nasal mit inhärentem [ɨ] (F14) | `m'` → ꨟ | bestätigt |
+| ꨟ | U+AA1F | mâ | /m/ | m', mâ | Nasal mit inhärentem [ɨ] (F14) | `m'` → ꨟ | bestätigt |
 | ꨠ | U+AA20 | ma | /m/ | m | | `ma` → ꨠ | bestätigt |
 | ꨡ | U+AA21 | mba | /ɓ/ | mb | Implosiv (Wikipedia, r12a, Wiktionary); Podam gibt /mb/ an; `m+b` trennt | `mba` → ꨡ | Eingabe bestätigt, IPA Entwurf |
 | ꨢ | U+AA22 | ya | /j/ | y | | `ya` → ꨢ | bestätigt |
@@ -63,7 +63,7 @@ IPA nur von Podam (Status Entwurf, Quelle nicht bewertet). Wortanfang und nach `
 | ꨀ | U+AA00 | a | /a/ | a | Träger für die übrigen Anfangsvokale | `a` → ꨀ | bestätigt |
 | ꨁ | U+AA01 | i | /i/ | i | | `i` → ꨁ | bestätigt |
 | ꨂ | U+AA02 | u | /u/ | u | | `u` → ꨂ | bestätigt |
-| ꨃ | U+AA03 | é | /e/ | e', é | | `e'` → ꨃ | bestätigt |
+| ꨃ | U+AA03 | é | /e/ | e', é, ê | | `e'` → ꨃ | bestätigt |
 | ꨄ | U+AA04 | ai | /ai/ | ai | `a+i` trennt | `ai` → ꨄ | bestätigt |
 | ꨅ | U+AA05 | o | /o/ | o | | `o` → ꨅ | bestätigt |
 
@@ -81,15 +81,15 @@ IPA nach r12a, alle Werte Status Annahme (F7 A).
 | ꨭꨩ | U+AA2D U+AA29 | -ū | /uː/ | uu (Wortende: u + Endmarker) | `kuu` → ꨆꨭꨩ | bestätigt |
 | ꨮ | U+AA2E | -e | /ə/ | e | `ke` → ꨆꨮ | bestätigt |
 | ꨮꨩ | U+AA2E U+AA29 | -ē | - | ee | `kee` → ꨆꨮꨩ | bestätigt (IPA leer) |
-| ꨯꨮ | U+AA2F U+AA2E | -é | /ɛ/ | e', é | `ke'` → ꨆꨯꨮ | bestätigt |
-| ꨯꨮꨩ | U+AA2F U+AA2E U+AA29 | -é (lang) | /ɛː/ | e'e', éé | `ke'e'` → ꨆꨯꨮꨩ | bestätigt |
+| ꨯꨮ | U+AA2F U+AA2E | -é | /ɛ/ | e', é, ê | `ke'` → ꨆꨯꨮ | bestätigt |
+| ꨯꨮꨩ | U+AA2F U+AA2E U+AA29 | -é (lang) | /ɛː/ | e'e', éé, êê | `ke'e'` → ꨆꨯꨮꨩ | bestätigt |
 | ꨯ | U+AA2F | -o | /o/ | o | `ko` → ꨆꨯ | bestätigt |
 | ꨯꨩ | U+AA2F U+AA29 | -ō | /oː/ | oo | `koo` → ꨆꨯꨩ | bestätigt |
 | ꨰ | U+AA30 | -ai | /aɪ/ | ai | `kai` → ꨆꨰ | bestätigt |
 | ꨯꨱ | U+AA2F U+AA31 | -ao | /ɔ/ | ao, o' | `kao`, `ko'` → ꨆꨯꨱ | bestätigt (Wikipedia schreibt -ao, r12a /ɔ/) |
 | ꨱ | U+AA31 | nicht bei Wikipedia | /əː/ | offen (F16) | - | Entwurf |
-| ꨲ | U+AA32 | -â | /ɨ/ | a', á | `ka'` → ꨆꨲ | bestätigt |
-| ꨲꨩ | U+AA32 U+AA29 | -â (lang) | /ɨː/ | a'a', áá | `ka'a'` → ꨆꨲꨩ | bestätigt |
+| ꨲ | U+AA32 | -â | /ɨ/ | a', á, â | `ka'` → ꨆꨲ | bestätigt |
+| ꨲꨩ | U+AA32 U+AA29 | -â (lang) | /ɨː/ | a'a', áá, ââ | `ka'a'` → ꨆꨲꨩ | bestätigt |
 | ꨮꨭ | U+AA2E U+AA2D | -au | /aʊ/ | au | `kau` → ꨆꨮꨭ | bestätigt |
 
 Der inhärente Vokal ist /a/ bei den meisten Buchstaben und [ɨ] bei den vier Nasalen ꨊ ꨐ ꨗ ꨟ (Wikipedia). ꨩ am Wortende ist Endmarker, nicht Länge (F15).
@@ -155,4 +155,14 @@ Status: bestätigt. `#` gilt für die ganze folgende Ziffernfolge; `##` ergibt e
 
 `:` und `?` bleiben ASCII.
 
-Homkar (Om, Wikipedia: U+AA00 U+AA2F U+AA31 U+AA4C, ꨀꨯꨱꩌ): keine eigene Eingabe; `aom` ergibt diese Folge, `om` ergibt ꨅꩌ (F10). Status: Annahme.
+Homkar (Om, Wikipedia: U+AA00 U+AA2F U+AA31 U+AA4C, ꨀꨯꨱꩌ): Eingabe `omm`. `aom` und `o'm` ergeben dieselbe Folge, `om` ergibt ꨅꩌ, `om'` ergibt ꨅꨟ (F10). Status: bestätigt (Abkürzung `omm`).
+
+## H. Beispiele (F10)
+
+Quelle: Wikipedia en, Beispieltext (Rumi und Cham). Status: bestätigt (Option A).
+
+| Eingabe | Cham | Rumi (Wikipedia) | Zeigt |
+|---|---|---|---|
+| `jyên` | ꨎꨳꨯꨮꩆ | jiên | Mediale ꨳ, é, Auslaut |
+| `payo` | ꨚꨢꨯꨩ | payô | Endmarker nach -o |
+| `am'êk` | ꨀꨟꨯꨮꩀ | Amêk | ꨟ mit Apostroph, é |

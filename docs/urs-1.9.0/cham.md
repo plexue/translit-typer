@@ -46,18 +46,20 @@ Zeichentabellen: `cham-zeichenliste.md`. Fragen und Widersprüche: `cham-fragen.
 | C10 | IPA: Anlaute Wikipedia; abweichende Quellen als Hinweis oder gleichrangig (nja /j/ und /ʄ/, ꨧ /s/ und /ʃ/); Vokalzeichen und Auslaute r12a (Annahme, F7 A); Anfangsvokale Podam (Entwurf); Auslaute mit Zusatz „unreleased“. | bestätigt (r12a-Werte: Annahme) | 06.12.2026 |
 | C11 | ꨦ: Eingabe `x` und `s'`; Rückrichtung immer `s'` (Ausnahme zu C6). Auslaut ꩋ: `x`, `s'`, `s` (`s`: Annahme). | bestätigt (Nutzer) | 06.12.2026 |
 | C12 | Selbstständige Vokale: Wortanfang und nach `+`; ꨀ als Träger plus Vokalzeichen für Anfangsvokale ohne eigenes Zeichen (Annahme). | bestätigt (Nutzer) | 06.12.2026 |
-| C13 | Endmarker ꨩ (F15): Wortende nach offenem Vokal; nicht nach ꨬ, ꨰ, ꨶ; Länge in der Wortmitte nur ausdrücklich (`aa`); abschaltbar. Quellen: LoC (Hinweis 1), iCham, Wiktionary-Stichprobe; keine vollständige Regel in einer Quelle belegt. | Annahme | 06.12.2026 |
-| C14 | Varianten `é` für `e'`, `éé` für `e'e'`, `á` für `a'`; Rückrichtung `é` bzw. `éé`. ꨯꨱ: `ao` und `o'`. | bestätigt (Nutzer) | 07.12.2026 |
+| C13 | Endmarker ꨩ (F15): Wortende nach offenem Vokal; nicht nach ꨬ, ꨰ, ꨶ; Länge in der Wortmitte nur ausdrücklich (`aa`); abschaltbar. Quellen: LoC (Hinweis 1), iCham, Wiktionary-Stichprobe; Beleg für -o und Einsilber im Wikipedia-Beispieltext (`payô`, `ha`); keine vollständige Regel in einer Quelle belegt. | Annahme | 06.12.2026 |
+| C14 | Varianten `é` für `e'`, `éé` für `e'e'`, `á` für `a'`; Rückrichtung `é` bzw. `éé`. ꨯꨱ: `ao` und `o'`. Rückrichtung überholt durch C19. | bestätigt (Nutzer) | 07.12.2026 |
 | C15 | Auslaute: ꩁ `g` (nur r12a, Annahme); ꩃ und ꩂ nach C9. | Annahme (ꩁ), sonst bestätigt | 06.12.2026 |
 | C16 | Ziffern und Zahlen: `#` als Präfix für die ganze Ziffernfolge; `##` = `#`; ASCII-Ziffern bleiben; Rückrichtung `#` plus ASCII. | bestätigt (Nutzer) | 07.12.2026 |
 | C17 | Neue Zeile ꨱ (U+AA31, /əː/ nach r12a); Eingabe offen (F16). | bestätigt (Zeile), Eingabe offen | 06.12.2026 |
-| C18 | Homkar: keine eigene Eingabe; `aom` ergibt ꨀꨯꨱꩌ (F10). | Annahme | 07.12.2026 |
+| C18 | Homkar: Eingabe `omm` (Option 2); `aom` und `o'm` ergeben dieselbe Folge, `om` ergibt ꨅꩌ, `om'` ergibt ꨅꨟ (F10). | bestätigt (Nutzer) | 07.12.2026 |
+| C19 | Varianten mit Zirkumflex: `ê` für `e'`, `êê` für `e'e'`, `â` für `a'`, `ââ` für `a'a'`; Nasale zusätzlich `ngâ`, `nyâ`, `nâ`, `mâ`. Rückrichtung: ꨃ und ꨯꨮ `ê`, ꨯꨮꨩ `êê`, ꨲ `â`, ꨲꨩ `ââ`, ꨊ ꨐ ꨗ ꨟ `ngâ`, `nyâ`, `nâ`, `mâ`; ꨦ und ꩋ `s'`. | bestätigt (Nutzer) | 07.12.2026 |
+| C20 | Beispiele (F10, Option A): `jyên`, `payo`, `am'êk` aus dem Wikipedia-Beispieltext. | bestätigt (Nutzer) | 07.12.2026 |
 
 ## Offene Punkte
 
-- Fragen F16 und Reste von F7, F10 bis F12 in `cham-fragen.md`.
+- Fragen F16, F11, F12 und Reste von F7 in `cham-fragen.md`.
 - Cham-Jawi (arabische Variante): Tabelle noch nicht begonnen.
 - Thurgood prüfen (F7); Quelle für /ʄ/ bei ꨒ nachtragen (F6).
 - Link zum Bearbeiten der Tabelle auf GitHub und danach gemeinsam durchsprechen; Layout-Test im Browser nach Abschluss der Tabelle vorschlagen.
 - Omniglot-Tabellen, Unicode-Tafel und Noto-Schrift prüfen; Links (de/en, Omniglot) zu languages.fandom.com und eurphon.info einfügen, wenn vorhanden.
-- Gruppe und Region (Vorschlag offen), Ids, Schemadateien, Beispiele (genau drei), Hinweise, Tests: erst nach bestätigter Tabelle. Code und Tests brauchen eine eigene Bestätigung.
+- Gruppe und Region (Vorschlag offen), Ids, Schemadateien, Hinweise, Tests: erst nach bestätigter Tabelle. Code und Tests brauchen eine eigene Bestätigung.
