@@ -60,6 +60,11 @@ Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `
 | `ý` U+00FD, `Ý` U+00DD | `ы`/`Ы` + U+0301 | bestätigt |
 | `eh´` | `э`/`Э` + U+0301 | bestätigt |
 | `y´e` | `ы` + U+0301, dann `э` | bestätigt (E30) |
+| `ja´` oder `já` (U+00E1) | `я` + U+0301 | Annahme (J1) |
+| `ju´` oder `jú` (U+00FA) | `ю` + U+0301 | Annahme (J1) |
+| `je´` oder `jé` (U+00E9) | `е` + U+0301 | Annahme (J2) |
+| `ya´`, `yu´`, `ye´` und `yá`, `yú`, `yé` | wie `ja`, `ju`, `je` | Annahme (J4) |
+| `ji´`, `jí` | keine Regel, `ji` bleibt `й` + `и` | Annahme (J3) |
 | Nichtvokal + `´` | `´` bleibt loses Zeichen | bestätigt |
 
 ## Ukrainisch (`uk`)
@@ -79,6 +84,12 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `yi´`, `ji´` | `ї` + U+0301 | bestätigt |
 | `yu´`, `ju´` | `ю` + U+0301 | bestätigt |
 | `ya´`, `ja´` | `я` + U+0301 | bestätigt |
+| `je´` | `є` + U+0301 | Annahme (J2) |
+| `já` (U+00E1) | `я` + U+0301 | Annahme (J1) |
+| `jú` (U+00FA) | `ю` + U+0301 | Annahme (J1) |
+| `jé` (U+00E9) | `є` + U+0301 | Annahme (J2) |
+| `jí` (U+00ED) | `ї` + U+0301 | Annahme (J3) |
+| `yá`, `yú`, `yé`, `yí`, `ié` | wie `ya´`, `yu´`, `ye´`, `yi´`, `ie´` | Annahme (J4) |
 | Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
 
 ## Belarussisch (`be`)
