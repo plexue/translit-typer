@@ -2,7 +2,7 @@
 
 Issue: #322. Hauptdatei: gagausisch.md. Stand: 2026-12-07. Status: Entwurf.
 
-Grundlage ist Wikipedia en (Gagauz alphabet), abgeglichen mit Omniglot, Wikipedia de und dem Sprachführer 2016 (Radova-Karanastas und Kuroglo, S. 3 f.: 1957er Kyrillisch und 1994er Latein mit Zuordnung). Die IPA-Werte der kyrillischen Buchstaben sind die der lateinischen Entsprechung aus Wikipedia en (Annahme). „Eingabe heute“ steht in der Begründung (Stand von `gag` in `src/33a-cyrillic-v65.js`). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf), in Klammern die Quelle des Wortes. Die Tastenzuordnung ist nicht abschließend.
+Grundlage ist Wikipedia en (Gagauz alphabet), abgeglichen mit Omniglot, Wikipedia de und dem Sprachführer 2016 (Radova-Karanastas und Kuroglo, S. 3 f.: 1957er Kyrillisch und 1994er Latein mit Zuordnung). Wikipedia ru (Gagauzskaja pismennost) nennt: Jotierte Laute wurden in einheimischen Wörtern mit йа, йо, йу, йы geschrieben; Ё, Щ, ъ, ь, Ю, Я standen nur in Lehnwörtern aus dem Russischen. Die IPA-Werte der kyrillischen Buchstaben sind die der lateinischen Entsprechung aus Wikipedia en (Annahme). „Eingabe heute“ steht in der Begründung (Stand von `gag` in `src/33a-cyrillic-v65.js`). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf), in Klammern die Quelle des Wortes. Die Tastenzuordnung ist nicht abschließend.
 
 ## Kyrillisch (1957 bis 1993), 37 Zeichen
 
@@ -14,8 +14,8 @@ Grundlage ist Wikipedia en (Gagauz alphabet), abgeglichen mit Omniglot, Wikipedi
 | 4 | В в | [v~ʋ] | V v | `v` | heute unverändert; Vv(в) | `verilmiş` → верилмиш (Omniglot) | Entwurf |
 | 5 | Г г | [g] | G g | `g` | heute unverändert; Gg(г); palatalisiert vor ä, е, и, ö, ӱ (Omniglot) | `uygun` → уйгун (Omniglot) | Entwurf |
 | 6 | Д д | [d] | D d | `d` | heute unverändert; Dd(д) | `davransınnar` → даврансыннар (Omniglot) | Entwurf |
-| 7 | Е е | [e] | E e | `e` (`ye`, `je`: F3 offen) | heute `e`, `ye`, `je`; Ee(е). Omniglot: е = [je] am Wortanfang; Sprachführer: „Екмек“ = ekmek ohne j | `ekmek` → екмек; `eni yıl` → ени йыл (Sprachführer) | Entwurf |
-| 8 | Ё ё | [jo] | - | `yo_` (F2) | heute `yo`, `jo`; nur Lehnwörter. Die Alphabettafel im Sprachführer zeigt „Ëë“ (Lesart unklar) | - (Beleg offen) | Entwurf |
+| 7 | Е е | [e] | E e | `e` (`ye`, `je`: F3 offen) | heute `e`, `ye`, `je`; Ee(е). Omniglot: е = [je] am Wortanfang; Sprachführer: „Екмек“ = ekmek ohne j. Wikipedia ru führt als Latein „Ee, Ye ye“ | `ekmek` → екмек; `eni yıl` → ени йыл (Sprachführer) | Entwurf |
+| 8 | Ё ё | [jo] | Yo yo (nur Lehnwörter) | `yo_` (F2) | heute `yo`, `jo`; nur Lehnwörter (Wikipedia ru). Die Alphabettafel im Sprachführer zeigt „Ëë“ (Lesart unklar) | `yo_lka` → ёлка (Annahme: russisches Lehnwort „ёлка“, kein Beleg in einer gagausischen Quelle) | Entwurf |
 | 9 | Ж ж | [ʒ] | J j | `j`, `zh` | heute nur `zh`; `j` bestätigt (F1, Antwort B); Jj(ж) | `jurnallar` → журналлар (Sprachführer) | Entwurf |
 | 10 | Ӂ ӂ | [dʒ] | C c | `c` (F5), `dj`, `dzh` | heute `dj`, `dzh`, und `c` ergibt ц; Cc(ӂ); 1968 ergänzt | `Cana yakın` → Ӂана йакын (Sprachführer) | Entwurf |
 | 11 | З з | [z] | Z z | `z` | heute unverändert; Zz(з) | `zarzavat` → зарзават (Sprachführer) | Entwurf |
@@ -38,13 +38,13 @@ Grundlage ist Wikipedia en (Gagauz alphabet), abgeglichen mit Omniglot, Wikipedi
 | 28 | Ц ц | [ts] | Ţ ţ | `ţ`, `ts` (F5) | heute `ts` und `c`; Ţţ(ц), nur Lehnwörter | `Ţıgara` → Цыгара (Sprachführer) | Entwurf |
 | 29 | Ч ч | [tʃ] | Ç ç | `ç`, `ch` | heute unverändert; Çç(ч) | `çıkış` → чыкыш (Sprachführer) | Entwurf |
 | 30 | Ш ш | [ʃ] | Ş ş | `ş`, `sh` | heute unverändert; Şş(ш) | `şamata` → шамата (Sprachführer) | Entwurf |
-| 31 | Щ щ | | - | `shch`, `sch` | heute unverändert; nur Lehnwörter (Omniglot) | - (Beleg offen) | Entwurf |
-| 32 | Ъ ъ | | - | `"` | heute unverändert; nur Lehnwörter | - (Beleg offen) | Entwurf |
+| 31 | Щ щ | | - | `shch`, `sch` | heute `shch`, `sch`; nur Lehnwörter (Omniglot, Wikipedia ru) | `plashchi` → плащи (Studfile: Lehnwort „плащи“, Ausschnitt) | Entwurf |
+| 32 | Ъ ъ | | - | `"` | heute `"`; nur Lehnwörter (Wikipedia ru) | `ob"ekt` → объект (Annahme: russisches Lehnwort, kein Beleg in einer gagausischen Quelle) | Entwurf |
 | 33 | Ы ы | [ɨ~ɯ] | I ı | `ı`, `y` ohne Vokalbuchstabe daneben (F4) | heute nur `y`; Iı(ы) | `akıl` → акыл; `kıymetindä` → кыйметиндӓ (Omniglot) | Entwurf |
-| 34 | Ь ь | | - | `'` | heute unverändert; nur Lehnwörter (Omniglot) | - (Beleg offen) | Entwurf |
+| 34 | Ь ь | | - | `'` | heute `'`; nur Lehnwörter (Omniglot, Wikipedia ru) | `shinel'` → шинель (Annahme: russisches Lehnwort; Studfile nennt „шинель“ als russische Form zu gagausisch „шинел“) | Entwurf |
 | 35 | Э э | [ə~ɤ] | Ê ê | `ê`, `eh` | heute nur `eh`; Êê(э) | `duuêrlar` → дууэрлар (Omniglot); `kebetayêrsın` → кебетайэрсын (Sprachführer) | Entwurf |
-| 36 | Ю ю | [ju] | - | `yu_` (F2) | heute `yu`, `ju`; nur Lehnwörter | - (Beleg offen) | Entwurf |
-| 37 | Я я | [ja] | - | `ya_` (F2) | heute `ya`, `ja`; nur Lehnwörter. Der Sprachführer ist uneinheitlich: „автономияныза“ (avtonomiyanıza) mit я, aber „Булгарийадан“ (Bulgariyadan) mit й plus а | `avtonomiya_nıza` → автономияныза (Sprachführer) | Entwurf |
+| 36 | Ю ю | [ju] | Yu yu (nur Lehnwörter) | `yu_` (F2) | heute `yu`, `ju`; nur Lehnwörter (Wikipedia ru). Studfile: gagausische Form „йубка“, Lehnwortschreibung „юбка“ | `yu_bka` → юбка; `yubka` → йубка (Studfile) | Entwurf |
+| 37 | Я я | [ja] | Ya ya (nur Lehnwörter) | `ya_` (F2) | heute `ya`, `ja`; nur Lehnwörter (Wikipedia ru). Der Sprachführer ist uneinheitlich: „автономияныза“ (avtonomiyanıza) mit я, aber „Булгарийадан“ (Bulgariyadan) mit й plus а | `avtonomiya_nıza` → автономияныза (Sprachführer) | Entwurf |
 
 ## Latein (seit 1993), 31 Buchstaben
 
