@@ -39,19 +39,21 @@
     if (z.backtick) ctx["`"] = onVowel;
     CTX[id] = ctx;
   }
-  /* Jotierte Vokale (#306, docs/urs-1.8.5/akzent-jotiert.md, J1 bis J4). Neue Schluessel ia, iu, io, ie (ru) und je, ia, iu (uk)
-     sowie vorkomponierte Akzentformen. Bei ru folgen ie und die Formen mit e dem Kontext je (ruYe). */
+  /* Jotierung bei ru und uk (#306, #313, docs/urs-1.8.5/akzent-jotiert.md, J1 bis J10).
+     ia, iu und io sind keine Schluessel mehr (J5). ru: ie ergibt i und e getrennt. uk: je ergibt das Zeichen fuer je,
+     ie ergibt i und e getrennt, ii ergibt i und das Zeichen fuer ji (J9). Die Formen mit Akzent (ja, ju, jo, je, ji)
+     werden vorkomponiert zerlegt; bei ru folgen je und ye dem Kontext je (ruYe). */
   const PRE = { a: "\u00e1", e: "\u00e9", i: "\u00ed", o: "\u00f3", u: "\u00fa" };
   const YA = "\u044f", YU = "\u044e", YE = "\u0435", YO = "\u0451", UE = "\u0454", UI = "\u0457";
   const JOT = {
     ru: {
-      plain: { ia: YA, iu: YU, io: YO, ie: YE },
-      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ia: YA, iu: YU, io: YO },
+      plain: { ie: "\u0438\u0435" },
+      acc: { ja: YA, ju: YU, ya: YA, yu: YU, jo: YO, yo: YO },
       ye: true
     },
     uk: {
-      plain: { je: UE, ia: YA, iu: YU },
-      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ia: YA, iu: YU, ji: UI, yi: UI, je: UE, ye: UE, ie: UE }
+      plain: { je: UE, ie: "\u0456\u0435", ii: "\u0456\u0457" },
+      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ji: UI, yi: UI, je: UE, ye: UE }
     }
   };
   for (const id of Object.keys(JOT)) {
@@ -61,8 +63,7 @@
     for (const k of Object.keys(j.acc)) map[k.slice(0, -1) + PRE[k.slice(-1)]] = j.acc[k] + ACUTE;
     if (j.ye) {
       const base = ctx.je;
-      ctx.ie = base;
-      for (const p of ["j", "y", "i"]) {
+      for (const p of ["j", "y"]) {
         map[p + PRE.e] = YE + ACUTE;
         ctx[p + PRE.e] = (atStart, afterVowel, prev) => base(atStart, afterVowel, prev) + ACUTE;
       }
@@ -70,4 +71,25 @@
     SCHEMES[id].map = map;
     CTX[id] = ctx;
   }
+  /* uk: jo und yo (J8, J10). Wortanfang und nach Vokal: j plus o. Nach dem Weichheitszeichen nur o. Nach einem anderen
+     Konsonanten: Weichheitszeichen plus o. Nach j-Zeichen, Hartzeichen und anderen Zeichen: j plus o. Mit Akzent steht
+     U+0301 immer hinter dem o. */
+  const UK_VOWELS = "\u0430\u0435\u0454\u0438\u0456\u0457\u043e\u0443\u044e\u044f";
+  const JO = "\u0439\u043e", SOFT_O = "\u044c\u043e", ONLY_O = "\u043e";
+  const ukJo = (atStart, afterVowel, prev) => {
+    const p = (prev || "").toLowerCase();
+    if (atStart || UK_VOWELS.includes(p)) return JO;
+    if (p === "\u044c") return ONLY_O;
+    return (/\p{L}/u.test(p) && p !== "\u0439" && p !== "\u044a") ? SOFT_O : JO;
+  };
+  const ukMap = Object.assign({}, SCHEMES.uk.map);
+  const ukCtx = Object.assign({}, CTX.uk);
+  for (const p of ["j", "y"]) {
+    ukMap[p + "o"] = JO;
+    ukCtx[p + "o"] = ukJo;
+    ukMap[p + PRE.o] = JO + ACUTE;
+    ukCtx[p + PRE.o] = (atStart, afterVowel, prev) => ukJo(atStart, afterVowel, prev) + ACUTE;
+  }
+  SCHEMES.uk.map = ukMap;
+  CTX.uk = ukCtx;
 })();

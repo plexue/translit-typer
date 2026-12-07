@@ -1,6 +1,7 @@
 # Zeichenliste Akzente, slawische kyrillische Schriften (1.8.4)
 
 Stand: 2026-12-06. Status: bestätigt. Quelle: `src/00-cyrillic-basis.js` (Blob `aeba6ef3`, Stand `main` 0bb79e2f). Entscheidungen: `akzent-slawisch.md` (E15 bis E17).
+Nachtrag 2026-12-07 (Issue #313, `docs/urs-1.8.5/akzent-jotiert.md`): Die Zeilen zu J4 bei `ru` und `uk` sind durch J5 bis J10 ersetzt. Die Zeile `ye´`, `ie´` bei `uk` ist getrennt.
 
 ## Bulgarisch (`bg`)
 
@@ -64,8 +65,10 @@ Basis laut Tabelle: `a` zu `а`, `e` zu `е`, `i` zu `и`, `o` zu `о`, `u` zu `
 | `ju´` oder `jú` (U+00FA) | `ю` + U+0301 | bestätigt (J1) |
 | `je´` oder `jé` (U+00E9) | nach `ruYe`: `е` + U+0301 am Wortanfang, nach Vokal, `ь`, `ъ`; sonst `ье` mit U+0301 auf `е` | bestätigt (J2) |
 | `ya´`, `yu´`, `ye´` und `yá`, `yú`, `yé` | wie `ja`, `ju`, `je` | bestätigt (J4) |
-| `ia`, `iu`, `io`, `ie` | `я`, `ю`, `ё`, `ie` wie `je` (neue Schlüssel, auch ohne Akzent) | bestätigt (J4) |
-| `ia´`, `iu´`, `io´`, `ie´` und `iá`, `iú`, `ió`, `ié` | wie `ia`, `iu`, `io`, `ie` + U+0301 | bestätigt (J4) |
+| `ia`, `iu`, `io`, `ie` | `иа`, `иу`, `ио`, `ие` (getrennt) | bestätigt (J5) |
+| `ja`, `ya` / `ju`, `yu` / `jo`, `yo` | `я` / `ю` / `ё` | bestätigt (J6) |
+| `jó`, `yó`, `jo´`, `yo´` | `ё` + U+0301 | bestätigt (J10) |
+| `j+o`, `j\o` | `й` + `о` | bestätigt (J6) |
 | `ji´`, `jí` | keine Regel, `ji` bleibt `й` + `и` | bestätigt (J3) |
 | Nichtvokal + `´` | `´` bleibt loses Zeichen | bestätigt |
 
@@ -82,7 +85,8 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `ó` U+00F3, `Ó` U+00D3 | `о`/`О` + U+0301 | bestätigt |
 | `ú` U+00FA, `Ú` U+00DA | `у`/`У` + U+0301 | bestätigt |
 | `ý` U+00FD, `Ý` U+00DD | `и`/`И` + U+0301 | bestätigt |
-| `ye´`, `ie´` | `є` + U+0301 | bestätigt |
+| `ye´` | `є` + U+0301 | bestätigt |
+| `ie´` | `і` + `е` + U+0301 | bestätigt (J5) |
 | `yi´`, `ji´` | `ї` + U+0301 | bestätigt |
 | `yu´`, `ju´` | `ю` + U+0301 | bestätigt |
 | `ya´`, `ja´` | `я` + U+0301 | bestätigt |
@@ -92,9 +96,13 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `jú` (U+00FA) | `ю` + U+0301 | bestätigt (J1) |
 | `jé` (U+00E9) | `є` + U+0301 | bestätigt (J2) |
 | `jí` (U+00ED) | `ї` + U+0301 | bestätigt (J3) |
-| `ia`, `iu` | `я`, `ю` (neue Schlüssel, auch ohne Akzent) | bestätigt (J4) |
-| `ia´`, `iu´` und `iá`, `iú` | `я`, `ю` + U+0301 | bestätigt (J4) |
-| `yá`, `yú`, `yé`, `yí`, `ié` | wie `ya´`, `yu´`, `ye´`, `yi´`, `ie´` | bestätigt (J4) |
+| `ia`, `iu`, `io`, `ie` | `іа`, `іу`, `іо`, `іе` (getrennt) | bestätigt (J5) |
+| `ii`, `Ii`, `II` | `ії`, `Ії`, `ІЇ` | bestätigt (J9) |
+| `i+i`, `i\i` | `і` + `і` | bestätigt (J9), Trenner Annahme |
+| `jo`, `yo` | `йо` am Wortanfang und nach Vokal, `ьо` nach Konsonant, `о` nach `ь` | bestätigt (J8) |
+| `j+o` | `й` + `о` | bestätigt (J7) |
+| `jó`, `yó`, `jo´`, `yo´` | wie `jo`, `yo`, U+0301 auf dem `о` | bestätigt (J10) |
+| `yá`, `yú`, `yé`, `yí` | wie `ya´`, `yu´`, `ye´`, `yi´` | bestätigt (J4) |
 | Nichtvokal + `´` (auch `ь`, `’`) | `´` bleibt loses Zeichen | bestätigt |
 
 ## Belarussisch (`be`)
