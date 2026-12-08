@@ -60,7 +60,7 @@ Die Ausgaben bei „Beispiel“ hat Perplexity mit einem Nachbau von `ksWord` be
 | 43 | ا | [aː] | `aa` | heute `aa` → ا U+0627, am Wortanfang آ U+0622; r12a, wp-ks | `zaaman` → زامَن (wp-ks) | Entwurf (2026-12-08) |
 | 44 | ◌ِ | [i] | `i` | heute `i` → U+0650, am Wortanfang اِ; r12a, wp-ks | `firin'` → فِرِنؠ (wp-ks) | Entwurf (2026-12-08) |
 | 45 | یٖ | [iː] | `ii` | heute `ii` → ی + U+0656, am Wortende ی; am Anfang ایٖ; r12a, wp-ks | `Daaemiin` → ضٲمیٖن (wp-ks) | Entwurf (2026-12-08) |
-| 46 | ◌ٕ | [ɨ] | `y` (nicht vor Vokal) | heute `y` → U+0655, am Wortanfang إ; r12a, wp-ks | `maryg` → مَرٕگ (r12a, `مَرٕگ` als Annahme aus der Schreibung) | Entwurf (2026-12-08) |
+| 46 | ◌ٕ | [ɨ] | `y` (nicht vor Vokal) | heute `y` → U+0655, am Wortanfang إ; r12a, wp-ks | `maryg` → مَرٕگ (wp-ks) | Entwurf (2026-12-08) |
 | 47 | ◌ٟ | [ɨː] | `yy` | heute `yy` → U+065F, am Wortanfang اٟ; r12a, wp-ks | `tyyr` → تٟر (wp-ks) | Entwurf (2026-12-08) |
 | 48 | ◌ُ | [u] | `u` | heute `u` → U+064F, am Wortanfang اُ; r12a, wp-ks | `puj` → پُج (wp-ks) | Entwurf (2026-12-08) |
 | 49 | وٗ | [uː] | `uu` | heute `uu` → و + U+0657; r12a, wp-ks | `puut` → پوٗت (wp-ks) | Entwurf (2026-12-08) |
