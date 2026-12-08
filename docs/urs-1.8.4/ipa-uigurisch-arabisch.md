@@ -18,9 +18,12 @@ Bezug: Issue #235, Entscheidung H18 in `hilfedateien.md`. Auftrag des Nutzers (2
 | E1 | Wo stehen die Werte? | Eingabe des Generators bleibt `ugar.json`; die Zeichenliste ist eine Abschrift davon | Annahme | 2026-12-05 |
 | E2 | Status der Werte | Alle Einträge sind Entwurf (H18) | bestätigt | 2026-12-05 |
 | E3 | Schreibweise | IPA in eckigen Klammern; mehrere getrennte Werte stehen nebeneinander | Annahme | 2026-12-05 |
+| E4 | Zeile 35 der Zeichenliste: Satzzeichen | Das Schema erzeugt ، ؛ ؟ aus `,` `;` `?` | bestätigt | 2026-12-08 |
+| E5 | Zeile 37 der Zeichenliste: Anführungszeichen | « » bleiben als Zeichen der Schrift ohne Eingabe im Schema | bestätigt | 2026-12-08 |
 
 ## Offene Punkte
 
 - Fragen F1 bis F6 in `ipa-uigurisch-arabisch-fragen.md`.
 - Zeichenliste und JSON-Datei können auseinanderlaufen (E1).
 - Die Quelle ist nicht gelesen; die Werte sind von Perplexity nicht geprüft.
+- Der Trenner `\` bei `,` `;` `?` (ob `\,` das lateinische Komma ergibt): nicht entschieden.
