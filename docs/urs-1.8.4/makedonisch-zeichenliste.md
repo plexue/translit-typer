@@ -6,41 +6,43 @@ Die Spalte „Beispiel“ zeigt Eingabe → Ausgabe, je Zeile zwei bis drei. „
 
 IPA: Wikipedia en, Macedonian alphabet (Entscheidung K2). Bei л nennt die Quelle /ɫ/ und /l/; beide Werte bleiben (K11).
 
+Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Z1 bis Z7, Issue #323). „heute“ in der Begründung gibt den Stand der Karte `mk` in `src/00-cyrillic-basis.js` (Blob `aeba6ef3`, `main` ecb6666) an.
+
 ## A. Buchstaben
 
-| Kyrillisch | Latein | Eingabe | IPA | Hinweis | Beispiele |
-|---|---|---|---|---|---|
-| а | a | a | /a/ |  | `prava` → права (Omniglot); `da` → да (Omniglot); `na` → на (Omniglot) |
-| б | b | b | /b/ |  | `slobodni` → слободни (Omniglot); `obdareni` → обдарени (Omniglot); `treba` → треба (Omniglot) |
-| в | v | v | /v/ |  | `sovest` → совест (Omniglot); `vo` → во (Omniglot); `prava` → права (Omniglot) |
-| г | g | g | /ɡ/ |  | `drug` → друг (Omniglot); `grad` → град (Annahme); `gora` → гора (Annahme) |
-| д | d | d | /d/ |  | `da` → да (Omniglot); `slobodni` → слободни (Omniglot); `eden` → еден (Omniglot) |
-| ѓ | gj | gj, ǵ | /ɟ/ | In einigen Dialekten /dʑ/ (Wikipedia); `ǵ` siehe Abschnitt B; `\` trennt (K7); Großschreibung siehe Abschnitt E | `ragjaat` → раѓаат (Omniglot); `gjubre` → ѓубре (Annahme); `megju` → меѓу (Annahme) |
-| е | e | e | /ɛ/ |  | `se` → се (Omniglot); `eden` → еден (Omniglot); `treba` → треба (Omniglot) |
-| ж | ž | ž, zh | /ʒ/ | `zh` siehe Abschnitt B | `žena` → жена (Annahme); `život` → живот (Annahme); `zhena` → жена (Annahme) |
-| з | z | z | /z/ |  | `razum` → разум (Omniglot); `zima` → зима (Annahme); `voz` → воз (Annahme) |
-| ѕ | dz | dz | /d͡z/ | Eigener Buchstabe, nicht gleich д plus з (Wikipedia); `\` trennt (K7); Großschreibung siehe Abschnitt E | `dzver` → ѕвер (Annahme); `dzvezda` → ѕвезда (Annahme); `dzvono` → ѕвоно (Annahme) |
-| и | i | i | /i/ |  | `i` → и (Omniglot); `tie` → тие (Omniglot); `dostoinstvo` → достоинство (Omniglot) |
-| ј | j | j | /j/ |  | `jazik` → јазик (Annahme); `maj` → мај (Annahme); `jabolko` → јаболко (Annahme) |
-| к | k | k | /k/ |  | `kon` → кон (Omniglot); `ednakvi` → еднакви (Omniglot); `kafe` → кафе (Annahme) |
-| л | l | l | /ɫ/, /l/ | Zwei Werte nach Wikipedia, beide bleiben (K11) | `slobodni` → слободни (Omniglot); `lipa` → липа (Annahme); `sol` → сол (Annahme) |
-| љ | lj | lj | /ʎ/ | Digraph; `\` trennt (K7); Großschreibung siehe Abschnitt E | `ljubov` → љубов (Annahme); `ljubezen` → љубезен (Annahme); `pol\jak` → полјак (Annahme) |
-| м | m | m | /m/ |  | `razum` → разум (Omniglot); `mama` → мама (Annahme); `more` → море (Annahme) |
-| н | n | n | /n/ |  | `na` → на (Omniglot); `eden` → еден (Omniglot); `kon` → кон (Omniglot) |
-| њ | nj | nj | /ɲ/ | Digraph; `\` trennt (K7); Großschreibung siehe Abschnitt E | `njiva` → њива (Annahme); `konj` → коњ (Annahme); `in\jekcija` → инјекција (Annahme) |
-| о | o | o | /ɔ/ |  | `po` → по (Omniglot); `so` → со (Omniglot); `kon` → кон (Omniglot) |
-| п | p | p | /p/ |  | `po` → по (Omniglot); `prava` → права (Omniglot); `pripadnost` → припадност (Omniglot) |
-| р | r | r | /r/ |  | `drug` → друг (Omniglot); `razum` → разум (Omniglot); `treba` → треба (Omniglot) |
-| с | s | s | /s/ |  | `se` → се (Omniglot); `so` → со (Omniglot); `site` → сите (Omniglot) |
-| т | t | t | /t/ |  | `tie` → тие (Omniglot); `treba` → треба (Omniglot); `sovest` → совест (Omniglot) |
-| ќ | kj | kj, ḱ | /c/ | In einigen Dialekten /tɕ/ (Wikipedia); `ḱ` siehe Abschnitt B; `\` trennt (K7); Großschreibung siehe Abschnitt E | `kjerka` → ќерка (Annahme); `shekjer` → шеќер (Wikipedia); `nokj` → ноќ (Annahme) |
-| у | u | u | /u/ |  | `duhot` → духот (Omniglot); `sushtestva` → суштества (Omniglot); `drug` → друг (Omniglot) |
-| ф | f | f | /f/ |  | `fakultet` → факултет (Annahme); `film` → филм (Annahme); `kafe` → кафе (Annahme) |
-| х | h | h | /x/ |  | `duhot` → духот (Omniglot); `hrana` → храна (Annahme); `hartija` → хартија (Annahme) |
-| ц | c | c | /t͡s/ |  | `cvet` → цвет (Annahme); `lice` → лице (Annahme); `sonce` → сонце (Annahme) |
-| ч | č | č, ch | /t͡ʃ/ | `ch` siehe Abschnitt B | `čovek` → човек (Annahme); `chovechki` → човечки (Omniglot); `mach` → мач (Annahme) |
-| џ | dž | dž, dzh | /d͡ʒ/ | Digraph; `\` trennt (K7); Großschreibung siehe Abschnitt E; `dzh` siehe Abschnitt B | `džeb` → џеб (Annahme); `dzhem` → џем (Annahme); `dzhudo` → џудо (Annahme) |
-| ш | š | š, sh | /ʃ/ | `sh` siehe Abschnitt B | `sushtestva` → суштества (Omniglot); `opshto` → општо (Omniglot); `šuma` → шума (Annahme) |
+| Nr. | Kyrillisch | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | А а | /a/ | A a | `a` | heute `a`, unverändert | `prava` → права (Omniglot); `da` → да (Omniglot); `na` → на (Omniglot) | bestätigt (06.12.2026) |
+| 2 | Б б | /b/ | B b | `b` | heute `b`, unverändert | `slobodni` → слободни (Omniglot); `obdareni` → обдарени (Omniglot); `treba` → треба (Omniglot) | bestätigt (06.12.2026) |
+| 3 | В в | /v/ | V v | `v` | heute `v`, unverändert | `sovest` → совест (Omniglot); `vo` → во (Omniglot); `prava` → права (Omniglot) | bestätigt (06.12.2026) |
+| 4 | Г г | /ɡ/ | G g | `g` | heute `g`, unverändert | `drug` → друг (Omniglot); `grad` → град (Annahme); `gora` → гора (Annahme) | bestätigt (06.12.2026) |
+| 5 | Д д | /d/ | D d | `d` | heute `d`, unverändert | `da` → да (Omniglot); `slobodni` → слободни (Omniglot); `eden` → еден (Omniglot) | bestätigt (06.12.2026) |
+| 6 | Ѓ ѓ | /ɟ/ | Gj gj | `gj`, `ǵ` | heute nur `gj`; `ǵ` neu nach K6, siehe Abschnitt B; in einigen Dialekten /dʑ/ (Wikipedia); `\` trennt (K7); Großschreibung siehe Abschnitt E | `ragjaat` → раѓаат (Omniglot); `gjubre` → ѓубре (Annahme); `megju` → меѓу (Annahme) | bestätigt (06.12.2026) |
+| 7 | Е е | /ɛ/ | E e | `e` | heute `e`, unverändert | `se` → се (Omniglot); `eden` → еден (Omniglot); `treba` → треба (Omniglot) | bestätigt (06.12.2026) |
+| 8 | Ж ж | /ʒ/ | Ž ž | `ž`, `zh` | heute `ž`, `zh`, unverändert; `zh` siehe Abschnitt B | `žena` → жена (Annahme); `život` → живот (Annahme); `zhena` → жена (Annahme) | bestätigt (06.12.2026) |
+| 9 | З з | /z/ | Z z | `z` | heute `z`, unverändert | `razum` → разум (Omniglot); `zima` → зима (Annahme); `voz` → воз (Annahme) | bestätigt (06.12.2026) |
+| 10 | Ѕ ѕ | /d͡z/ | Dz dz | `dz` | heute `dz`, unverändert; eigener Buchstabe, nicht gleich д plus з (Wikipedia); `\` trennt (K7); Großschreibung siehe Abschnitt E | `dzver` → ѕвер (Annahme); `dzvezda` → ѕвезда (Annahme); `dzvono` → ѕвоно (Annahme) | bestätigt (06.12.2026) |
+| 11 | И и | /i/ | I i | `i` | heute `i`, unverändert | `i` → и (Omniglot); `tie` → тие (Omniglot); `dostoinstvo` → достоинство (Omniglot) | bestätigt (06.12.2026) |
+| 12 | Ј ј | /j/ | J j | `j` | heute `j`, unverändert | `jazik` → јазик (Annahme); `maj` → мај (Annahme); `jabolko` → јаболко (Annahme) | bestätigt (06.12.2026) |
+| 13 | К к | /k/ | K k | `k` | heute `k`, unverändert | `kon` → кон (Omniglot); `ednakvi` → еднакви (Omniglot); `kafe` → кафе (Annahme) | bestätigt (06.12.2026) |
+| 14 | Л л | /ɫ/, /l/ | L l | `l` | heute `l`, unverändert; zwei Werte nach Wikipedia, beide bleiben (K11) | `slobodni` → слободни (Omniglot); `lipa` → липа (Annahme); `sol` → сол (Annahme) | bestätigt (06.12.2026) |
+| 15 | Љ љ | /ʎ/ | Lj lj | `lj` | heute `lj`, unverändert; Digraph; `\` trennt (K7); Großschreibung siehe Abschnitt E | `ljubov` → љубов (Annahme); `ljubezen` → љубезен (Annahme); `pol\jak` → полјак (Annahme) | bestätigt (06.12.2026) |
+| 16 | М м | /m/ | M m | `m` | heute `m`, unverändert | `razum` → разум (Omniglot); `mama` → мама (Annahme); `more` → море (Annahme) | bestätigt (06.12.2026) |
+| 17 | Н н | /n/ | N n | `n` | heute `n`, unverändert | `na` → на (Omniglot); `eden` → еден (Omniglot); `kon` → кон (Omniglot) | bestätigt (06.12.2026) |
+| 18 | Њ њ | /ɲ/ | Nj nj | `nj` | heute `nj`, unverändert; Digraph; `\` trennt (K7); Großschreibung siehe Abschnitt E | `njiva` → њива (Annahme); `konj` → коњ (Annahme); `in\jekcija` → инјекција (Annahme) | bestätigt (06.12.2026) |
+| 19 | О о | /ɔ/ | O o | `o` | heute `o`, unverändert | `po` → по (Omniglot); `so` → со (Omniglot); `kon` → кон (Omniglot) | bestätigt (06.12.2026) |
+| 20 | П п | /p/ | P p | `p` | heute `p`, unverändert | `po` → по (Omniglot); `prava` → права (Omniglot); `pripadnost` → припадност (Omniglot) | bestätigt (06.12.2026) |
+| 21 | Р р | /r/ | R r | `r` | heute `r`, unverändert | `drug` → друг (Omniglot); `razum` → разум (Omniglot); `treba` → треба (Omniglot) | bestätigt (06.12.2026) |
+| 22 | С с | /s/ | S s | `s` | heute `s`, unverändert | `se` → се (Omniglot); `so` → со (Omniglot); `site` → сите (Omniglot) | bestätigt (06.12.2026) |
+| 23 | Т т | /t/ | T t | `t` | heute `t`, unverändert | `tie` → тие (Omniglot); `treba` → треба (Omniglot); `sovest` → совест (Omniglot) | bestätigt (06.12.2026) |
+| 24 | Ќ ќ | /c/ | Kj kj | `kj`, `ḱ` | heute nur `kj`; `ḱ` neu nach K6, siehe Abschnitt B; in einigen Dialekten /tɕ/ (Wikipedia); `\` trennt (K7); Großschreibung siehe Abschnitt E | `kjerka` → ќерка (Annahme); `shekjer` → шеќер (Wikipedia); `nokj` → ноќ (Annahme) | bestätigt (06.12.2026) |
+| 25 | У у | /u/ | U u | `u` | heute `u`, unverändert | `duhot` → духот (Omniglot); `sushtestva` → суштества (Omniglot); `drug` → друг (Omniglot) | bestätigt (06.12.2026) |
+| 26 | Ф ф | /f/ | F f | `f` | heute `f`, unverändert | `fakultet` → факултет (Annahme); `film` → филм (Annahme); `kafe` → кафе (Annahme) | bestätigt (06.12.2026) |
+| 27 | Х х | /x/ | H h | `h` | heute `h`, unverändert | `duhot` → духот (Omniglot); `hrana` → храна (Annahme); `hartija` → хартија (Annahme) | bestätigt (06.12.2026) |
+| 28 | Ц ц | /t͡s/ | C c | `c` | heute `c`, unverändert | `cvet` → цвет (Annahme); `lice` → лице (Annahme); `sonce` → сонце (Annahme) | bestätigt (06.12.2026) |
+| 29 | Ч ч | /t͡ʃ/ | Č č | `č`, `ch` | heute `č`, `ch`, unverändert; `ch` siehe Abschnitt B | `čovek` → човек (Annahme); `chovechki` → човечки (Omniglot); `mach` → мач (Annahme) | bestätigt (06.12.2026) |
+| 30 | Џ џ | /d͡ʒ/ | Dž dž | `dž`, `dzh` | heute `dž`, `dzh`, unverändert; Digraph; `\` trennt (K7); Großschreibung siehe Abschnitt E; `dzh` siehe Abschnitt B | `džeb` → џеб (Annahme); `dzhem` → џем (Annahme); `dzhudo` → џудо (Annahme) | bestätigt (06.12.2026) |
+| 31 | Ш ш | /ʃ/ | Š š | `š`, `sh` | heute `š`, `sh`, unverändert; `sh` siehe Abschnitt B | `sushtestva` → суштества (Omniglot); `opshto` → општо (Omniglot); `šuma` → шума (Annahme) | bestätigt (06.12.2026) |
 
 ## B. Aliase und zusätzliche Eingaben
 
@@ -84,3 +86,4 @@ Großschreibung (nach M13 von Montenegrinisch, bestätigt), alle Beispiele Annah
 | Trenner `\` verhindert Digraphe und `gj`, `kj`, `dz` (K7) | `pol\jak` | полјак | `in\jekcija` → инјекција; `kon\junktiv` → конјунктив; `g\jubre` → гјубре (ohne Trenner ѓубре) |
 | Digraph mit Großbuchstaben: `lj`, `nj`, `dž` (K5, wie M9) | `Ljubov`, `LJUBOV` | Љубов, ЉУБОВ | `lJudi` → Људи; `nJiva` → Њива; `NJIVA` → ЊИВА; `Džeb` → Џеб; `DŽEB` → ЏЕБ; `dŽeb` → Џеб |
 | Digraph mit Großbuchstaben: `gj`, `kj`, `dz` (K8) | `Gjubre`, `GJUBRE` | Ѓубре, ЃУБРЕ | `gJubre` → Ѓубре; `Kjerka` → Ќерка; `KJERKA` → ЌЕРКА; `kJerka` → Ќерка; `Dzver` → Ѕвер; `DZVER` → ЅВЕР; `dZver` → Ѕвер |
+| Digraph mit Großbuchstaben: `gj`, `kj`, `dz` (K8) | `Gjubre`, `GJUBRE` | Ѓубре, ЃУБРЕ | PLACEHOLDER |
