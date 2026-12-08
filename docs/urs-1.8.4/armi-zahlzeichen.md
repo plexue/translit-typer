@@ -1,7 +1,7 @@
 # Imperial Aramaic (`armi`): Zahlzeichen und Abschnittszeichen, Zuordnung zu Version 1.8.4
 
 Stand: 2026-12-02. Status: bestätigt (Zuordnung), Annahme (Folgen).
-Issue: #77. Bezug: `docs/urs-1.8.1/armi.md` (A3 und A4, unverändert).
+Issue: #77. Bezug: `docs/urs/imperial-aramaic/imperial-aramaic.md` (A3 und A4, unverändert).
 Gelesen am 2026-12-02: Issue #77 (vorher Meilenstein 1.8.3, nachher 1.8.4, von GitHub zurückgelesen), `docs/urs-1.8.1/armi.md` (Blob 0bf40a5), `src/35w-imperial-aramaic.js` (Blob c19a59a), `docs/urs-1.8.4/umfang.md` (Blob 8a93f3c), `docs/urs-1.8.3/umfang.md` (Blob 07462b7).
 
 Nachtrag 2026-12-05 (Status: bestätigt): Die Zuordnung zu 1.8.4 ist überholt. Das Issue #77 hat laut GitHub (gelesen am 2026-12-05) keinen Meilenstein und steht im Backlog. Entscheidung des Nutzers am 2026-12-05 (Weg A): Die Datei bleibt bis zur Zuordnung zu einer Version in `docs/urs-1.8.4/` und wird dann mit dieser Version verschoben.

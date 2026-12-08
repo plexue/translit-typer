@@ -83,6 +83,8 @@ T13 (2026-12-01): umgesetzt auf dem Branch `doku/todo-1-8-1-aufloesen`; `TODO-1.
 
 T13, Nachtrag (2026-12-01, Branch `doku/todo-1-8-1-verweise`): Die Verweise auf `TODO-1.8.1.md` in `TODO-1.8.5.md`, `TODO-1.9.0.md` und `docs/urs-1.8.1/cprt.md` sind durch „die frühere Plan-Datei von Version 1.8.1“ ersetzt (Auftrag des Nutzers im Chat). In diesem Protokoll bleibt der Dateiname als Bezeichnung der damaligen Datei stehen (T6, Zielstruktur, Tabelle von PR #22, T13).
 
+T13, Nachtrag (2026-12-08, Branch `doku-urs-umzug-1-8-1`, Issue #352): `docs/urs-1.8.1/armi.md` und `docs/urs-1.8.1/cprt.md` liegen jetzt in `docs/urs/imperial-aramaic/imperial-aramaic.md` und `docs/urs/kyprisch/kyprisch.md` (Inhalt wörtlich übernommen, Auftrag des Nutzers im Chat). In diesem Protokoll bleiben die alten Pfade als Bezeichnung der damaligen Dateien stehen (T13).
+
 ## Offene Punkte
 
 - Verweise auf `TODO-1.8.1.md`: Die Fundstellen in `TODO-1.8.5.md`, `TODO-1.9.0.md` und `docs/urs-1.8.1/cprt.md` sind ersetzt (Nachtrag zu T13). In `TODO-2.0.0.md` entfällt der Verweis mit PR #81 (Stand beim Schreiben: offen).
