@@ -15,7 +15,8 @@ Auftrag des Nutzers (2026-12-07): „Übernimm die tabellenueberschriften in die
 | Z5 | Wo gilt das? | Alle Zeichenlisten in offenen Versionen (größer als 1.8.3). Neue Dateien von Anfang an, bestehende beim nächsten Gebrauch (wie B1 in `urs-beispiele.md` und G3 in `urs-dateien.md`) (erweitert durch Z7) | bestätigt (Nutzer) | 2026-12-07 |
 | Z6 | Was steht in „Latein“, wenn die Quellschrift nicht Latein ist (zum Beispiel Perso-Arabisch)? | Die Spalte heißt dann so wie die Quellschrift | bestätigt (Nutzer) | 2026-12-07 |
 | Z7 | Werden vorhandene Zeichenlisten angepasst? | Ja, alle Zeichenlisten, auch in abgeschlossenen Versionen (Nachbereitung). Reihenfolge nach Version aufsteigend, Beginn 1.8.4. Die Zeichenspalte zeigt Groß- und Kleinbuchstaben, wenn verfügbar | bestätigt (Nutzer) | 2026-12-08 |
+| Z8 | Gilt die Spalte „Latein“ auch bei IPA-Listen, deren Eingabe schon lateinisch ist (Hausa, Kaschmiri, Uigurisch, Wolofal)? | Nein. Die Spalte Latein entfällt. Spalten: Nr. · Zeichen der Zielschrift (die Überschrift nennt die Schrift, zum Beispiel „Arabisch“) · IPA · Eingabevorschlag · Begründung · Beispiel · Status; Status und Datum stehen in einer Zelle („Entwurf (2026-12-05)“). Gilt für die vier Listen unter `docs/urs-1.8.4/` (`ipa-*-zeichenliste.md`) | bestätigt (Nutzer: „Ja, die Spaltenfolge gilt für alle vier Listen“) | 2026-12-08 |
 
 ## Offene Punkte
 
-- Z8: Gilt die Spalte „Latein“ auch bei IPA-Listen, deren Eingabe schon lateinisch ist (zum Beispiel `docs/urs-1.8.4/ipa-hausa-ajami-zeichenliste.md`)? Vorschlag: Spalte entfällt, die Zielschrift steht in der Zeichenspalte. Ort: Issue #323.
+Keine.
