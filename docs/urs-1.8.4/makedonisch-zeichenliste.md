@@ -6,7 +6,7 @@ Die Spalte „Beispiel“ zeigt Eingabe → Ausgabe, je Zeile zwei bis drei. „
 
 IPA: Wikipedia en, Macedonian alphabet (Entscheidung K2). Bei л nennt die Quelle /ɫ/ und /l/; beide Werte bleiben (K11).
 
-Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Z1 bis Z7, Issue #323). „heute“ in der Begründung gibt den Stand der Karte `mk` an: `src/00-cyrillic-basis.js` (Blob `fca42519`) plus die Ergänzungen in `src/33b-slavic-q.js` (Blob `d924ba36`), `main` de9e75d (08.12.2026).
+Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Z1 bis Z7, Issue #323). „heute“ in der Begründung gibt den Stand der Karte `mk` an: `src/00-cyrillic-basis.js` (Blob `fca42519`) plus die Ergänzungen in `src/33b-slavic-q.js` (Blob `d924ba36`), `main` `de9e75d8` (08.12.2026).
 
 ## A. Buchstaben
 
