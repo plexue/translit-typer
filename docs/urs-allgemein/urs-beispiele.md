@@ -16,6 +16,9 @@ Auftrag des Nutzers (2026-12-05): Die Buchstabentabellen in den URS sollen mit B
 | B8 | PR und Issue | Der letzte PR enthält "Closes #268", die übrigen "Teil von #268". Nach jedem Merge werden die Ids der Region in der Checkliste abgehakt. | bestätigt (Nutzer) | 2026-12-05 |
 | B9 | Varianten | Varianten derselben Sprache werden zusammengefasst. Die Abgrenzung (was eine Variante ist) ist offen. | bestätigt (Nutzer) | 2026-12-05 |
 | B10 | Menge (ersetzt B5) | Je Zeile zwei bis drei Beispiele in der Spalte "Beispiel", getrennt durch ein Semikolon in derselben Zelle. Gibt das Schema das Zeichen je nach Stellung anders aus (Wortanfang, Wortmitte, Wortende), zeigen die Beispiele diese Stellungen. Herkunft nach B4, Lücken nach B6, unveränderte Zeichen "-" nach B2. Gilt für neue und überarbeitete Tabellen (B1). | bestätigt (Nutzer) | 2026-12-08 |
+| B11 | Ablage der Beispieltexte | Die Beispieltexte (Beispielsätze) einer Schrift stehen in der Haupt-URS `docs/urs/<thema>/<thema>.md`, im Abschnitt "Beispieltexte". Nicht in `EXAMPLES.<region>/<schrift>.md` (Issue #324) und nicht in der Zeichenliste. Ersetzt den Vorschlag in Issue #324. | bestätigt (Nutzer) | 2026-12-08 |
+| B12 | Aufbau des Abschnitts "Beispieltexte" | Eine Tabelle mit den Spalten Nr., Text (Eingabe), Quelle, Status. Je Schrift drei Zeilen wie bisher in `EXAMPLES`: ein Text oder Satz, ein Satz über die Sprache, eine Zeile mit Zeichen oder Wörtern. Quelle nach B4; fehlt sie, steht "Annahme". | Annahme | 2026-12-08 |
+| B13 | Übergang | Bis zur Umsetzung im Code (eigenes Issue) bleibt `src/` (`EXAMPLES`) maßgeblich. Die Texte einer Schrift wandern in die Haupt-URS, wenn die Schrift das nächste Mal als Arbeitsgrundlage dient (wie B1), zum Beispiel im Region-PR zu #268. Abgeschlossene Versionen bleiben unverändert. | Annahme | 2026-12-08 |
 
 ## Offene Punkte
 
