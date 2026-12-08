@@ -2,7 +2,7 @@
 
 Issue: #322 (Gagausisch (Kyrillisch) überarbeiten), Label bestandssystem, Meilenstein 1.8.5. Zeichenliste: gagausisch-zeichenliste.md. Fragen: gagausisch-fragen.md.
 
-Stand: 2026-12-07. Status: Entwurf.
+Stand: 2026-12-08. Status: Entwurf (Zeichenliste Kyrillisch bestätigt, Code und Tests offen).
 
 ## Entscheidungen
 
@@ -11,8 +11,16 @@ Stand: 2026-12-07. Status: Entwurf.
 | 2026-12-07 | Version 1.8.5 | bestätigt |
 | 2026-12-07 | Branch docs-urs-gagausisch | bestätigt |
 | 2026-12-07 | `j` ergibt ж (Antwort B auf F1) | bestätigt |
-| 2026-12-07 | `ı` ergibt immer ы. `y` ergibt й, außer ohne Vokalbuchstaben davor und danach (dann ы). Beleg: Lehrbuch 6. Klasse (y' ist Konsonant, ı ist Vokal), Sprachführer 2016 (Y y = й, I ı = ы), alle gelesenen Texte | Entwurf |
-| 2026-12-07 | `ya`, `yu`, `yo` ergeben йа, йу, йо; я, ю, ё über `ya_`, `yu_`, `yo_` (F2) | Entwurf |
+| 2026-12-07 | `ı` ergibt immer ы. `y` ergibt й, außer ohne Vokalbuchstaben davor und danach (dann ы). Beleg: Lehrbuch 6. Klasse (y' ist Konsonant, ı ist Vokal), Sprachführer 2016 (Y y = й, I ı = ы), alle gelesenen Texte | bestätigt (2026-12-08; Regel für `yy` und `yyy` in der Zeichenliste, Abschnitt B) |
+| 2026-12-07 | `ya`, `yu`, `yo` ergeben йа, йу, йо; я, ю, ё über `ya_`, `yu_`, `yo_` (F2) | bestätigt (2026-12-08) |
+| 2026-12-08 | `ye` ergibt е (F3, Option B). `je`, `ja`, `ju`, `jo` entfallen als Eingaben für е, я, ю, ё (Folge von F1) | bestätigt |
+| 2026-12-08 | `c` ergibt ӂ (F5); ц über `ţ`, `ț` und `tz`; `ts` entfällt; `dj` und `dzh` bleiben für ӂ | bestätigt |
+| 2026-12-08 | Ţ ţ (U+0162, U+0163) und Ț ț (U+021A, U+021B) gelten beide, ebenso Ş ş (U+015E, U+015F) und Ș ș (U+0218, U+0219) | bestätigt |
+| 2026-12-08 | х nur über `h`; `x` und `kh` entfallen. `w` ergibt в (zusätzlich zu `v`). `qu` ergibt кв, `q` allein ergibt к, `x` ergibt кс; Großschreibung nach M13, angepasst an `q` = к (Zeichenliste, Abschnitt C) | bestätigt |
+| 2026-12-08 | щ über `shch`, `şç`, `șç` (`sch` entfällt; ш plus ч über `ş\ç`). э über `ê` und `e_` (`eh` entfällt). `"` ergibt ъ und `'` ergibt ь | bestätigt |
+| 2026-12-08 | `I` und `İ` ergeben И; `ı` nur als Kleinbuchstabe. Ы groß nur über `Y` oder Escape; Wörter in Großbuchstaben (`AKIL`) ergeben АКИЛ (bekannte Einschränkung) | bestätigt |
+| 2026-12-08 | `ae`, `oe`, `ue`, `ch`, `sh`, `zh`, `tz` und `şç` bleiben Digraphe; der Trenner `\` verhindert sie | bestätigt |
+| 2026-12-08 | Zeichenliste Kyrillisch, Zeilen 1 bis 37 (Eingabe, IPA, Beispiel), in sieben Gruppen durchgegangen | bestätigt |
 
 ## Ist-Stand
 
