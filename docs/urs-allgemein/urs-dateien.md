@@ -20,7 +20,7 @@ Gelesen am 2026-11-29: `docs/urs-allgemein/todo-struktur.md` (Blob `a268ffa`), d
 
 ## Noch nicht aufgeteilt (Stand 2026-11-29)
 
-- `docs/urs-1.8.1/` und `docs/urs-1.8.5/varianten.md`: nicht gelesen, Zustand unbekannt; werden nach G3 aufgeteilt, wenn sie das nächste Mal verwendet werden.
+- `docs/urs-1.8.5/varianten.md`: nicht gelesen, Zustand unbekannt; wird nach G3 aufgeteilt, wenn sie das nächste Mal verwendet wird.
 - `docs/urs-1.8.4/akzent-slawisch.md` (Branch `docs/todo-1-8-4-akzente`): enthält Entscheidungen und Fragen in einer Datei; wird nach G3 aufgeteilt, wenn sie das nächste Mal verwendet wird.
 - `docs/urs-allgemein/todo-struktur.md`: enthält nur Entscheidungen, Zielstruktur und Umsetzung (6453 Byte); bleibt nach G2 eine Datei.
 
