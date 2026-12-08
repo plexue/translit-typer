@@ -12,7 +12,7 @@ const cyr = (extra) => Object.assign({}, CYR, extra);
 /* Das Feld "group" wird unten durch REGIONS überschrieben. */
 const SCHEMES = {
   ru: { group:"", label:"Russisch", map: mk({
-    c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ы",x:"кс",
+    c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ы",x:"кс",w:"\u0432",
     zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
     yo:"ё",yu:"ю",ya:"я",jo:"ё",ju:"ю",ja:"я",eh:"э","'":"ь",'"':"ъ",
     ye:"е",je:"е",yje:"ые",yye:"ые" })},
@@ -25,7 +25,7 @@ const SCHEMES = {
     ia:"я",io:"ё",iu:"ю" })},
 
   uk: { group:"", label:"Ukrainisch", map: mk({
-    c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",
+    c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",w:"\u0432",
     zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
     ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь","''":"’" })},
 
