@@ -86,4 +86,3 @@ Großschreibung (nach M13 von Montenegrinisch, bestätigt), alle Beispiele Annah
 | Trenner `\` verhindert Digraphe und `gj`, `kj`, `dz` (K7) | `pol\jak` | полјак | `in\jekcija` → инјекција; `kon\junktiv` → конјунктив; `g\jubre` → гјубре (ohne Trenner ѓубре) |
 | Digraph mit Großbuchstaben: `lj`, `nj`, `dž` (K5, wie M9) | `Ljubov`, `LJUBOV` | Љубов, ЉУБОВ | `lJudi` → Људи; `nJiva` → Њива; `NJIVA` → ЊИВА; `Džeb` → Џеб; `DŽEB` → ЏЕБ; `dŽeb` → Џеб |
 | Digraph mit Großbuchstaben: `gj`, `kj`, `dz` (K8) | `Gjubre`, `GJUBRE` | Ѓубре, ЃУБРЕ | `gJubre` → Ѓубре; `Kjerka` → Ќерка; `KJERKA` → ЌЕРКА; `kJerka` → Ќерка; `Dzver` → Ѕвер; `DZVER` → ЅВЕР; `dZver` → Ѕвер |
-| Digraph mit Großbuchstaben: `gj`, `kj`, `dz` (K8) | `Gjubre`, `GJUBRE` | Ѓубре, ЃУБРЕ | PLACEHOLDER |
