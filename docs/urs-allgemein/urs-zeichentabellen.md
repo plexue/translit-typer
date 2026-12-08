@@ -1,0 +1,21 @@
+# Spalten der Zeichentabellen, Entscheidungen
+
+Stand: 2026-12-07. Issue: #323. Status: siehe Tabelle.
+
+Auftrag des Nutzers (2026-12-07): „Übernimm die tabellenueberschriften in die urs Anweisungen für zeichentabellen“. Vorbild: `docs/urs-1.8.5/gagausisch-zeichenliste.md` (Issue #322). Ergänzt `urs-beispiele.md` (B3: eigene Spalte „Beispiel“); diese Datei ändert sie nicht.
+
+## Entscheidungen
+
+| Nr. | Frage | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| Z1 | Welche Spalten hat die Haupttabelle einer Zeichenliste? | Nr. · Zeichen (die Überschrift nennt die Schrift, zum Beispiel „Kyrillisch“) · IPA · Latein · Eingabevorschlag · Begründung · Beispiel · Status | bestätigt (Nutzer: „Ja, passt“) | 2026-12-07 |
+| Z2 | Was steht in den Spalten? | IPA: Lautwert. Latein: Entsprechung im lateinischen Alphabet der Sprache, „-“ wenn keine. Eingabevorschlag: Tasten im Schema. Begründung: Beleg und „heute: …“ für den Stand im Bestand. Beispiel: nach B3 bis B6 in `urs-beispiele.md`. Status: Entwurf, bestätigt oder Annahme | bestätigt (Nutzer) | 2026-12-07 |
+| Z3 | Welche Beispiele haben Lehnwortbuchstaben? | Lehnwörter, belegt aus einer Quelle; ohne Beleg als Annahme markiert | bestätigt (Nutzer) | 2026-12-07 |
+| Z4 | IPA ohne eigene Quelle? | IPA der lateinischen Entsprechung, als Annahme markiert | bestätigt (Nutzer) | 2026-12-07 |
+| Z5 | Wo gilt das? | Alle Zeichenlisten in offenen Versionen (größer als 1.8.3). Neue Dateien von Anfang an, bestehende beim nächsten Gebrauch (wie B1 in `urs-beispiele.md` und G3 in `urs-dateien.md`) (erweitert durch Z7) | bestätigt (Nutzer) | 2026-12-07 |
+| Z6 | Was steht in „Latein“, wenn die Quellschrift nicht Latein ist (zum Beispiel Perso-Arabisch)? | Die Spalte heißt dann so wie die Quellschrift | bestätigt (Nutzer) | 2026-12-07 |
+| Z7 | Werden vorhandene Zeichenlisten angepasst? | Ja, alle Zeichenlisten, auch in abgeschlossenen Versionen (Nachbereitung). Reihenfolge nach Version aufsteigend, Beginn 1.8.4. Die Zeichenspalte zeigt Groß- und Kleinbuchstaben, wenn verfügbar | bestätigt (Nutzer) | 2026-12-08 |
+
+## Offene Punkte
+
+- Z8: Gilt die Spalte „Latein“ auch bei IPA-Listen, deren Eingabe schon lateinisch ist (zum Beispiel `docs/urs-1.8.4/ipa-hausa-ajami-zeichenliste.md`)? Vorschlag: Spalte entfällt, die Zielschrift steht in der Zeichenspalte. Ort: Issue #323.
