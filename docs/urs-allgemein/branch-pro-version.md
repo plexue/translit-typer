@@ -2,6 +2,7 @@
 
 - Datum: 2026-12-02
 - Status: bestätigt
+- Hinweis (2026-12-08): Regel 3 nennt `docs/urs-x.y.z/`. Diese Ordner werden aufgelöst; die URS liegt künftig in `docs/urs/<thema>/` (siehe `urs-ordner.md`, O1). Der Rest der Regel bleibt.
 
 ## Regel
 1. Pro Version gibt es genau einen Branch `version/x.y.z` (erste Anwendung: `version/1.8.3`), abgezweigt von `main`.
