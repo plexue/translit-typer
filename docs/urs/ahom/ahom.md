@@ -1,6 +1,6 @@
 # Ahom (Tai-Ahom-Schrift)
 
-Datum: 2026-12-08. Issue: #355. Meilenstein: 1.8.6. Schema-ID: offen. Status: siehe Tabelle.
+Datum: 2026-12-08. Issue: #355. Meilenstein: 1.9.9 (verschoben von 1.8.6, siehe E12). Schema-ID: offen. Status: siehe Tabelle.
 
 Auftrag des Nutzers (2026-12-08): "Ahom als neue Schrift", Meilenstein 1.8.6.
 
@@ -18,6 +18,14 @@ Auftrag des Nutzers (2026-12-08): "Ahom als neue Schrift", Meilenstein 1.8.6.
 | E2 | Aufbau | Drei Dateien: `ahom.md`, `ahom-zeichenliste.md`, `ahom-fragen.md` | Annahme (nach `urs-ordner.md` O1) | 2026-12-08 |
 | E3 | Spalten der Zeichenliste | Nr., Zeichen, IPA, Latein, Eingabevorschlag, Begruendung, Beispiel, Status (Z1 in `urs-zeichentabellen.md`) | Annahme | 2026-12-08 |
 | E4 | Zuordnung Zeichen zu Latein und IPA | Entwurf nach en.wikipedia.org (Ahom script); Abgleich mit Omniglot (SEAlang-Chart) steht aus | Entwurf | 2026-12-08 |
+| E5 | Quelle fuer IPA und Latein (F2) | Wikipedia genuegt vorerst; Abgleich mit dem Omniglot-Chart (SEAlang) spaeter | bestaetigt (Nutzer: "Wikipedia genuegt erstmal") | 2026-12-08 |
+| E6 | Eingabeprinzip | Die Eingabe ist die Transliteration der Spalte "Latein" (zum Beispiel `ka`, `kha`, `cha`); gilt fuer Konsonanten ohne Sonderzeichen | bestaetigt (Nutzer, Gruppe K3); fuer Gruppe K2 nach diesem Prinzip abgeleitet (Annahme) | 2026-12-08 |
+| E7 | Inhaerentes a und bloszer Konsonant | Jeder Konsonant traegt ein inhaerentes a: `ta` ergibt 𑜄. Ein bloszer Konsonant ohne a bekommt den Killer 𑜫 (U+1172B, Unicode: AHOM SIGN KILLER; Wikipedia: Virama): `t` ergibt 𑜄 + 𑜫. Eine eigene Eingabe des Killers ist nicht festgelegt | bestaetigt (Nutzer), Einzelheiten offen | 2026-12-08 |
+| E8 | Varianten (F3) | 𑜄/𑜅, 𑜕/𑜖 und 𑜈/𑜚 sind einfache Varianten. Die Zweitform bekommt das Suffix `_` direkt hinter dem Konsonantenbuchstaben: `t_a` ergibt 𑜅, `g_a` ergibt 𑜖, `b_a` ergibt 𑜚. Ohne a (bloszer Konsonant): `t_`, `g_`, `b_` ergeben die Zweitform mit Killer | bestaetigt (Nutzer) | 2026-12-08 |
+| E9 | Nullkonsonant 𑜒 (U+11712) | Eingabe `a` am Wortanfang und nach Vokal | bestaetigt (Nutzer) | 2026-12-08 |
+| E10 | Vokalzeichen A 𑜠 (U+11720) | Eingabe `a_`. Die Quellen nennen keine belastbare Regel, wann 𑜠 statt des inhaerenten a steht (Ishida: unklar) | bestaetigt (Nutzer), Verwendung offen | 2026-12-08 |
+| E11 | Retroflexe (Nr. 29 bis 34) | Eingabe mit Grossbuchstaben: `Ta`, `Tha`, `Da`, `Dha`, `Na`, `La`. Voraussetzung: das Schema unterscheidet Gross- und Kleinschreibung bei der Eingabe (nicht geprueft) | Entwurf (Nutzer: Option 1; Gruppen K6 und K7 nicht bestaetigt) | 2026-12-08 |
+| E12 | Umfang und Zeitpunkt | Das Thema Ahom wird nach 1.9.9 geschoben (Issue #355, Meilenstein 1.9.9) | bestaetigt (Nutzer: "Wir schieben das ganze Thema nach 1.9.9") | 2026-12-08 |
 
 ## Hinweise
 
