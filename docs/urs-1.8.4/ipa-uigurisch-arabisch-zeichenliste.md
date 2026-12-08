@@ -1,6 +1,6 @@
 # Zeichenliste IPA Uigurisch arabisch (#235)
 
-Stand: 2026-12-08. Status: Entwurf (alle Zeilen). Die Spalte „Eingabevorschlag“ und die Angaben „heute“ geben den Stand der Karte `ugar` in `src/35n-uyghur-arabic.js` (Blob `ac68bd0b`) wieder. Die IPA-Werte folgen der Wikipedia-Konvention (Nutzer, 2026-12-08, eckige Klammern) und weichen bei ئە, ئى, ۋ, ئۇ, ئۈ und ھ von `docs/help/daten/ugar.json` (Blob `ae1e26f`) ab; die JSON-Datei ist nicht angepasst (E1, offen). Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Issue #323); die Spalte Latein entfällt (Z8, Entscheidung des Nutzers vom 2026-12-08). Die Zeilen 1 bis 32 folgen der Reihenfolge der Wikipedia, Zeile 33 (ئ) ist ein Zusatz.
+Stand: 2026-12-08. Status: Entwurf (alle Zeilen). Die Spalte „Eingabevorschlag“ und die Angaben „heute“ geben den Stand der Karte `ugar` in `src/35n-uyghur-arabic.js` (Blob `ac68bd0b`) wieder. Die IPA-Werte folgen der Wikipedia-Konvention (Nutzer, 2026-12-08, eckige Klammern) und weichen bei ئە, ئى, ۋ, ئۇ, ئۈ und ھ von `docs/help/daten/ugar.json` (Blob `ae1e26f`) ab; die JSON-Datei ist nicht angepasst (E1, offen). Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Issue #323); die Spalte Latein entfällt (Z8, Entscheidung des Nutzers vom 2026-12-08). Die Zeilen 1 bis 32 folgen der Reihenfolge der Wikipedia, Zeile 33 (ئ) ist ein Zusatz, die Zeilen 34 bis 37 sind Zeichen, die das Schema nicht erzeugt (Z9).
 
 ## Quellen
 
@@ -50,3 +50,7 @@ Die Ausgaben bei „Beispiel“ hat Perplexity mit einem Nachbau von `ugWord` be
 | 31 | ى | [ɪ~ɯ] | `i` | heute `i` → ى; Wikipedia 31 (ئى); r12a [i] [ɪ] | `pichaq` → پىچاق (Wikipedia) | Entwurf (2026-12-08) |
 | 32 | ي | [j] | `y` | heute `y` → ي; Wikipedia 32 | `Yüsüp` → يۈسۈپ (Wikipedia) | Entwurf (2026-12-08) |
 | 33 | ئ | [ʔ] | automatisch vor Vokal am Wortanfang und nach Vokal; `\` unterdrückt es | heute `a` am Wortanfang → ئا; Wikipedia (Anmerkung zu ئ), r12a (Hamza auf Zahn) | `irade` → ئىرادە (r12a-ug) | Entwurf (2026-12-08) |
+| 34 | 0 bis 9 | - | - | heute nicht im Schema, Ziffern bleiben unverändert; r12a: Uigurisch verwendet ASCII-Ziffern | - | Entwurf (2026-12-08) |
+| 35 | ، ؛ ؟ | - | - | heute nicht im Schema, `,` `;` `?` bleiben unverändert; r12a nennt ، ؛ ؟ als Satzzeichen; ob das Schema sie erzeugen soll, ist offen | - | Entwurf (2026-12-08) |
+| 36 | . ! : ( ) | - | - | heute nicht im Schema, bleiben unverändert; r12a nennt diese ASCII-Zeichen als Satzzeichen der Schrift | - | Entwurf (2026-12-08) |
+| 37 | « » | - | - | heute nicht im Schema; r12a nennt « » als Anführungszeichen (mit Vorbehalt, ASCII-Anführungszeichen möglich) | - | Annahme (2026-12-08) |
