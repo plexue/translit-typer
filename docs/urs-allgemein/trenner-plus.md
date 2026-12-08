@@ -20,6 +20,7 @@ Datum: 2026-12-04. Status: Entwurf. Auftrag des Nutzers (2026-12-04) im Gespraec
 | T12 | Trenner bei Abugida-Schemata | `+` wirkt wie `\`: Es unterbricht auch die Verbindung von Konsonant und Vokal (`k+a` ergibt Konsonant und selbstaendigen Vokal). | bestaetigt (Nutzer) | 2026-12-04 |
 | T13 | Hangul und Kana | Sie werden in die Regel und in die Tests einbezogen. Das ersetzt die Annahme in T4. | bestaetigt (Nutzer) | 2026-12-04 |
 | T14 | Woertliches Pluszeichen | `\+` ergibt in allen Schemata ausser `xs` ein sichtbares `+`. Das gilt auch in den Schemata mit eigener Belegung von `+` (`ko`, `my`, `bo`, `mnt`, `mnc`, `sib`, `tod`). `++` ist nur dort zugesichert, wo `+` Trenner ist; in `bo` ergibt `ka++ma` einen Stapel ohne Plus. Das ergaenzt T5. In `xs` bleibt der Backslash Teil der X-SAMPA-Notation (`h\`), dort gibt es kein `\+`. | Browsertest bestaetigt (my, bo, Mongolisch, ko; Nutzer 2026-12-04); xs-Ausnahme Annahme | 2026-12-04 |
+| T16 | Trennt der Apostroph `'` in `ugar`, `shi` und `kkar`? | Nein. In `ugar` (Uigurisch, arabisch), `shi` (Berber, Tashelhit, arabisch) und `kkar` (Kasachisch China, arabisch) trennen nur `+` und der Backslash (T2). Der Apostroph ist dort kein Trenner mehr. Er wird wie ein Satzzeichen behandelt, also unveraendert ausgegeben. Code und Tests folgen in einem eigenen Issue. Siehe Issue #330. | bestaetigt (Nutzer: "Als Trenner sollen nur \ und + agieren, wie ueberall"; alle drei Schemata; "wie Satzzeichen") | 2026-12-08 |
 
 ## Belegung von `+` im Code
 
