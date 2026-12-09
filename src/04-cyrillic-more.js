@@ -36,8 +36,11 @@ Object.assign(SCHEMES, {
   mhr: { group:"", label:"Mari (Wiesenmari)", map: cyrj({
     ae:"ӓ","ä":"ӓ",oe:"ӧ","ö":"ӧ",ue:"ӱ","ü":"ӱ",ng:"ҥ","ñ":"ҥ",y:"ы",j:"й" })},
   sah: { group:"", label:"Jakutisch (Sacha)", map: cyrj({
-    e:"э",ye:"е",gh:"ҕ",ng:"ҥ","ñ":"ҥ",oe:"ө","ö":"ө",ue:"ү","ü":"ү",
-    h:"һ","ı":"ы",y:"ы",j:"й" })},
+    e:"\u044d",ye:"\u044b\u044d",ya:"\u044b\u0430",yu:"\u044b\u0443",yo:"\u044b\u043e",
+    je:"\u0439\u044d",eh:"\u044d\u04bb",dj:"\u0434\u044c",nj:"\u043d\u044c",
+    "ja_":"\u044f","ju_":"\u044e","jo_":"\u0451","je_":"\u0435",
+    gh:"\u0495",ng:"\u04a5","\u00f1":"\u04a5",oe:"\u04e9","\u00f6":"\u04e9",
+    ue:"\u04af","\u00fc":"\u04af",h:"\u04bb","\u0131":"\u044b",y:"\u044b",j:"\u0439" })},
   bua: { group:"", label:"Burjatisch", map: cyrj({
     e:"э",ye:"е",oe:"ө","ö":"ө",ue:"ү","ü":"ү",h:"һ",y:"ы",j:"й" })},
   tyv: { group:"", label:"Tuwinisch", map: cyrj({

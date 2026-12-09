@@ -22,7 +22,7 @@ const ALTLASTEN = {
   "src/01-indic.js": 195,
   "src/02-vietnamese.js": 16,
   "src/03-thai-lao.js": 137,
-  "src/04-cyrillic-more.js": 414,
+  "src/04-cyrillic-more.js": 397,
   "src/05-syllabic.js": 914,
   "src/06-hangul.js": 48,
   "src/07-kana.js": 249,
