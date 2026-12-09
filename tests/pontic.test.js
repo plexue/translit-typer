@@ -7,12 +7,13 @@ const pnt = (t) => SCHEMES.pnt.convert(t);
 const cps = (s) => [...s].map((c) => c.codePointAt(0));
 const nfc = (s) => s.normalize("NFC");
 
-test("Pontisch: Haceck-Zeichen sind Buchstabe plus U+030C (P2, P3)", () => {
+test("Pontisch: Haceck-Zeichen sind Buchstabe plus U+030C, tsh allein am Wortende mit \u03c2 (P2, P3, P11)", () => {
   assert.deepEqual(cps(pnt("sh")), [0x3c7, 0x30c]);
-  assert.deepEqual(cps(pnt("tsh")), [0x3c4, 0x3c3, 0x30c]);
+  assert.deepEqual(cps(pnt("tsh")), [0x3c4, 0x3c2, 0x30c]);
+  assert.deepEqual(cps(pnt("tsha")), [0x3c4, 0x3c3, 0x30c, 0x3b1]);
   assert.deepEqual(cps(pnt("tzh")), [0x3c4, 0x3b6, 0x30c]);
   assert.deepEqual(cps(pnt("Sh")), [0x3a7, 0x30c]);
-  assert.deepEqual(cps(pnt("Tsh")), [0x3a4, 0x3c3, 0x30c]);
+  assert.deepEqual(cps(pnt("Tsh")), [0x3a4, 0x3c2, 0x30c]);
   assert.deepEqual(cps(pnt("Tzh")), [0x3a4, 0x3b6, 0x30c]);
 });
 
@@ -37,11 +38,12 @@ test("Pontisch: Schluss-Sigma auch vor dem Haceck, nicht vor Apostroph (P11, S1,
   assert.deepEqual(cps(pnt("katsh'")), [0x3ba, 0x3b1, 0x3c4, 0x3c3, 0x30c, 0x27]);
 });
 
-test("Pontisch: jeder Eintrag der Eingabetabelle ergibt allein getippt sein Zeichen", () => {
+test("Pontisch: jeder Eintrag der Eingabetabelle ergibt allein getippt sein Zeichen, \u03c3 vor dem Haceck am Wortende als \u03c2 (P11)", () => {
   const fails = [];
   for (const [k, v] of Object.entries(SCHEMES.pnt.map)) {
     const got = pnt(k);
-    if (nfc(got) !== nfc(v)) fails.push(k + " -> " + got + " statt " + v);
+    const want = nfc(v).replace(/\u03c3(?=\u030c$)/, "\u03c2");
+    if (nfc(got) !== want) fails.push(k + " -> " + got + " statt " + want);
   }
   assert.deepEqual(fails, []);
 });
