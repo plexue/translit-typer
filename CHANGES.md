@@ -1,4 +1,12 @@
 Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
+# 1.8.7 (Basis 1.8.5; Schluss-Sigma bei Neugriechisch, Pontisch und Tsakonisch)
+- Geändert (#368; S1 bis S3 in docs/urs-allgemein/schluss-sigma.md): el, pnt, tsa und tsc: Ein σ unmittelbar vor einem Apostroph bleibt σ (dw's' to ergibt δώσ' το). ς steht nur am echten Wortende, auch vor einem Bindestrich (kas-kas ergibt κας-κας). aat bleibt unverändert.
+- Geändert (#368 S4, #168 P11): Kombinationszeichen werden beim Wortende übersprungen. Ein σ vor einem Kombinationszeichen am Wortende wird ς, vor einem Buchstaben oder Apostroph bleibt es σ. Bei pnt ergibt tsh allein jetzt τς̌ (vorher τσ̌), katsh ergibt κατς̌, katsha bleibt κατσ̌α. Bei tsc ergibt kash jetzt κας̌ (vorher κασ̌), kasha bleibt κασ̌α.
+- Geändert: Hinweistext zu Pontisch (Schluss-Sigma auch vor dem Haček, vor einem Apostroph bleibt σ).
+- Hinweis: engine.js und tests/golden.json wurden mit diesem Stand neu erzeugt und enthalten dabei die Nachführung zu #317 (w bei ru und uk wie v). Die Probe "Hello World 123" ändert sich bei ru, uk, rue, rsk, myv und mdf absichtlich (W wird В); bei pnt ändert sich die erste Beispielzeile (τσ̌ wird τς̌).
+- 376 Tests (Lauf vom 2026-12-09 auf version/1.8.7, Stand 5fbcb80), davon 1 fehlgeschlagen: Hilfeseiten-Test, schon auf main (#296). Neu: 1 Test für Neugriechisch (Schluss-Sigma vor Apostroph, Bindestrich und Kombinationszeichen); die Schluss-Sigma-Tests zu Pontisch und Tsakonisch sind geändert. Vorherige Gesamtzahl: nicht belegt. Schriften: unverändert (keine neue Schrift).
+- Hinweis: Dieser Eintrag beschreibt nur den Teil zu #368 und #168; weitere Teile von 1.8.7: nicht belegt. P10 (#168) bleibt Entwurf.
+- Quellen: Tsakonisch: nicht belegt (Regel aus dem Neugriechischen übernommen, Annahme). Entscheidungen in docs/urs-allgemein/schluss-sigma.md und docs/urs-1.8.3/pontisch.md.
 # 1.8.5 (Basis 1.8.4; Akzent auf jotierten Vokalen bei Russisch und Ukrainisch)
 - Neu (#317; W1 bis W3 in docs/urs-1.8.5/w-wie-v.md): ru und uk: w ergibt в und W ergibt В, wie v; nur als einzelner Buchstabe, kein Akzent. Neu: tests/w-wie-v.test.js. Gesamtzahl der Tests und Lauf: nicht belegt.
 - Geändert (#313; J5 bis J10 in docs/urs-1.8.5/akzent-jotiert.md): Die Schlüssel ia, iu, io und die Akzentformen iá, iú, ió, ié aus dem Eintrag zu #306 gelten nicht mehr. ia, iu, io und ie bleiben bei Russisch (ru: иа, иу, ио, ие) und Ukrainisch (uk: іа, іу, іо, іе) getrennt. Das ändert das Verhalten ohne Akzent noch einmal; bei ru ergibt ie jetzt ие (vorher иэ).
