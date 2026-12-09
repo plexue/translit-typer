@@ -7,7 +7,7 @@ Datum: 2026-12-09. Status: Entwurf. Auftrag des Nutzers (2026-12-09) im Gespräc
 | Nr. | Frage | Entscheidung | Status | Datum |
 |-----|-------|--------------|--------|-------|
 | S1 | Wann bleibt ein σ vor einem Apostroph σ? | Ein kleines σ unmittelbar vor einem Apostroph bleibt σ, unabhängig vom folgenden Zeichen. Beispiele: Elision "μέσ' από", Apokopé "δώσ' το", "κόψ' το", "σ' αγαπώ". | bestätigt (Nutzer, 2026-12-09: "s1 bestätigt") | 2026-12-09 |
-| S2 | Wann gilt ς? | Nur am echten Wortende ohne Apostroph. Auch vor einem Bindestrich entsteht die Endform ς. Beispiele: "καλός", "μες στο" (Apokopé von "μέσα", ohne Apostroph). | Entwurf (Befund der Quellen; Nutzer 2026-12-09: "bei bindestrich sollte die endform entstehen") | 2026-12-09 |
+| S2 | Wann gilt ς? | Nur am echten Wortende ohne Apostroph. Auch vor einem Bindestrich entsteht die Endform ς. Beispiele: "καλός", "μες στο" (Apokopé von "μέσα", ohne Apostroph). | bestätigt (Nutzer, 2026-12-09: "Yes"; Bindestrich: "bei bindestrich sollte die endform entstehen") | 2026-12-09 |
 | S3 | Für welche Schemata? | `el` und `pnt`. Ob `tsa`, `tsc` und `aat` folgen, ist offen. | Entwurf (Nutzer: "für el und pnt") | 2026-12-09 |
 | S4 | Kombinationszeichen | Unberührt. Bei `pnt` gilt weiter P11 in docs/urs-1.8.3/pontisch.md: kein ς vor einem Kombinationszeichen (Haček). | Entwurf | 2026-12-09 |
 
