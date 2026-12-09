@@ -37,7 +37,7 @@ function convertGeneric(text, id) {
     i += hit.length;
   }
 
-  if (finalSigma) out = out.replace(/(?<=\p{L})σ(?!\p{L})/gu, "ς");
+  if (finalSigma) out = out.replace(/(?<=[\p{L}\p{M}])\u03c3(?!\p{M}*['\p{L}])/gu, "\u03c2");
   return out;
 }
 
