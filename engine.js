@@ -12,7 +12,7 @@ const cyr = (extra) => Object.assign({}, CYR, extra);
 /* Das Feld "group" wird unten durch REGIONS überschrieben. */
 const SCHEMES = {
   ru: { group:"", label:"Russisch", map: mk({
-    c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ы",x:"кс",
+    c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ы",x:"кс",w:"\u0432",
     zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
     yo:"ё",yu:"ю",ya:"я",jo:"ё",ju:"ю",ja:"я",eh:"э","'":"ь",'"':"ъ",
     ye:"е",je:"е",yje:"ые",yye:"ые" })},
@@ -25,7 +25,7 @@ const SCHEMES = {
     ia:"я",io:"ё",iu:"ю" })},
 
   uk: { group:"", label:"Ukrainisch", map: mk({
-    c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",
+    c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",w:"\u0432",
     zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
     ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь","''":"’" })},
 
@@ -4331,7 +4331,7 @@ Object.assign(EXAMPLES, {
   pnt: ["a b g d e z th i k l m n o p r s t u f ch ps sh tsh tzh ia io x w", "pontiaka', rwmai'ika, kala'tsheman, ganeu'w, do'nti", "the'kw, ospito'pon, cha'son, e'morfa, ega'pesa"]
 });
 Object.assign(NOTES, {
-  pnt: `Pontisch in griechischer Schrift, Eingabe wie Neugriechisch. Kurztasten: sh \u03c7\u030c, tsh \u03c4\u03c3\u030c, tzh \u03c4\u03b6\u030c, ia \u03b9\u03b1, io \u03b9\u03bf, u \u03c5 (u' \u03cd), ou \u03bf\u03c5 \u00b7 Das Ha\u010dek ist das kombinierende Zeichen U+030C \u00b7 Schluss-Sigma: \u03c3 am Wortende wird \u03c2, nicht vor dem Ha\u010dek (\u03c4\u03c3\u030c) \u00b7 Die Quelle ist Wikipedia (Pontic Greek) \u00b7 Nicht von Muttersprachlern gepr\u00fcft`
+  pnt: `Pontisch in griechischer Schrift, Eingabe wie Neugriechisch. Kurztasten: sh \u03c7\u030c, tsh \u03c4\u03c3\u030c, tzh \u03c4\u03b6\u030c, ia \u03b9\u03b1, io \u03b9\u03bf, u \u03c5 (u' \u03cd), ou \u03bf\u03c5 \u00b7 Das Ha\u010dek ist das kombinierende Zeichen U+030C \u00b7 Schluss-Sigma: \u03c3 am Wortende wird \u03c2, auch vor dem Ha\u010dek (\u03c4\u03c2\u030c); vor einem Apostroph bleibt \u03c3 \u00b7 Die Quelle ist Wikipedia (Pontic Greek) \u00b7 Nicht von Muttersprachlern gepr\u00fcft`
 });
 /* ---------- Hinweis fuer N'Ko (nko), E21 (docs/urs-1.8.6/nko.md) ---------- */
 /* Ueberschreibt den kuerzeren Eintrag in 37-notes-a.js. Fremde Schriftzeichen stehen als \u-Escapes. */
@@ -4843,8 +4843,8 @@ CONVERTERS.xsampa = (t, id, sc) => convertXsampa(t);
 /* ---------- Ottomanisch: Konverter anmelden ---------- */
 CONVERTERS.ottoman = (t, id, sc) => convertOttoman(t, id);
 
-/* ---------- Tsakonisch: Konverter anmelden (Schluss-Sigma auch nach Zeichen mit Akzent) ---------- */
-CONVERTERS.tsakonian = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).replace(/(?<=[\p{L}\p{M}])σ(?![\p{L}\p{M}])/gu, 'ς');
+/* ---------- Tsakonisch: Konverter anmelden (Schluss-Sigma nach S1 bis S4 in docs/urs-allgemein/schluss-sigma.md) ---------- */
+CONVERTERS.tsakonian = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).replace(/(?<=[\p{L}\p{M}])\u03c3(?!\p{M}*['\p{L}])/gu, '\u03c2');
 
 /* ---------- Jawi und Pegon: Konverter anmelden ---------- */
 CONVERTERS.jawipegon = (t, id, sc) => convertJawiPegon(t, id);
@@ -4900,8 +4900,8 @@ CONVERTERS.cprt = (t, id, sc) => convertCypriot(t);
 /* Eingabe nach NFC (A31), Ausgabe nicht. Kleines sigma (U+03C3) wird zu U+03C2, wenn im selben Wort davor ein Buchstabe steht (A34) und danach, nach den Kombinationszeichen U+0307, U+0308, U+0330, kein Buchstabe und kein weiteres Kombinationszeichen folgt (A33, A35). Das grosse Sigma bleibt. */
 CONVERTERS.arvanitic = (t, id, sc, opts) => convertGeneric(String(t).normalize('NFC'), id, sc, opts)
   .replace(/(?<=[\p{L}\p{M}])\u03c3(?=[\u0307\u0308\u0330]*(?:[^\p{L}\p{M}]|$))/gu, '\u03c2');
-/* ---------- Pontisch: Konverter anmelden (Schluss-Sigma wie bei Tsakonisch, P9) ---------- */
-CONVERTERS.pontic = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).replace(/(?<=[\p{L}\p{M}])\u03c3(?![\p{L}\p{M}])/gu, '\u03c2');
+/* ---------- Pontisch: Konverter anmelden (Schluss-Sigma nach S1 bis S4 in docs/urs-allgemein/schluss-sigma.md, P11) ---------- */
+CONVERTERS.pontic = (t, id, sc, opts) => convertGeneric(t, id, sc, opts).replace(/(?<=[\p{L}\p{M}])\u03c3(?!\p{M}*['\p{L}])/gu, '\u03c2');
 /* ---------- Sprachspezifische Satzzeichen (Nachbearbeitung der fertigen Ausgabe) ---------- */
 /* Armenisch: ՞ (?) und ՜ (!) sitzen auf dem letzten Vokal des Wortes vor dem Zeichen, nicht am Satzende.
    Wer die Betonung woanders will, tippt das Zeichen direkt hinter den Vokal (inchpe?s). Punkt = ։, "…" = « ». */
@@ -5008,7 +5008,7 @@ function convertGeneric(text, id) {
     i += hit.length;
   }
 
-  if (finalSigma) out = out.replace(/(?<=\p{L})σ(?!\p{L})/gu, "ς");
+  if (finalSigma) out = out.replace(/(?<=[\p{L}\p{M}])\u03c3(?!\p{M}*['\p{L}])/gu, "\u03c2");
   return out;
 }
 
