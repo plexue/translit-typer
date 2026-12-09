@@ -25,12 +25,16 @@ test("Pontisch: ia, io, u und ou (P4, P5, P8)", () => {
   assert.equal(pnt("y"), "\u03c5");
 });
 
-test("Pontisch: Schluss-Sigma, nicht vor dem Haceck", () => {
+test("Pontisch: Schluss-Sigma auch vor dem Haceck, nicht vor Apostroph (P11, S1, S2, S4)", () => {
   assert.equal(pnt("kas"), "\u03ba\u03b1\u03c2");
   assert.equal(pnt("kasa"), "\u03ba\u03b1\u03c3\u03b1");
   assert.equal(pnt("s"), "\u03c3");
   assert.equal(pnt("KAS"), "\u039a\u0391\u03a3");
-  assert.deepEqual(cps(pnt("katsh")), [0x3ba, 0x3b1, 0x3c4, 0x3c3, 0x30c]);
+  assert.equal(pnt("kas'"), "\u03ba\u03b1\u03c3'");
+  assert.equal(pnt("kas-kas"), "\u03ba\u03b1\u03c2-\u03ba\u03b1\u03c2");
+  assert.deepEqual(cps(pnt("katsh")), [0x3ba, 0x3b1, 0x3c4, 0x3c2, 0x30c]);
+  assert.deepEqual(cps(pnt("katsha")), [0x3ba, 0x3b1, 0x3c4, 0x3c3, 0x30c, 0x3b1]);
+  assert.deepEqual(cps(pnt("katsh'")), [0x3ba, 0x3b1, 0x3c4, 0x3c3, 0x30c, 0x27]);
 });
 
 test("Pontisch: jeder Eintrag der Eingabetabelle ergibt allein getippt sein Zeichen", () => {
