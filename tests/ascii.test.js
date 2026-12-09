@@ -113,9 +113,8 @@ const ALTLASTEN = {
   "src/45-telex-engine.js": 30,
   "src/46-malayalam.js": 15,
   "src/47-interface.js": 4,
-  "src/47c-tsakonian-register.js": 2,
   "src/48-punctuation.js": 41,
-  "src/49-generic.js": 7,
+  "src/49-generic.js": 5,
   "src/50a-examples-merged.js": 3,
   "style.css": 5,
 };
