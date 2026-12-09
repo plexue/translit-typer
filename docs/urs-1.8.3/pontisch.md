@@ -15,6 +15,8 @@ Quellen: Wikipedia (en) „Pontic Greek“; ISO 639-3 (SIL): Pontic [pnt]. Die O
 - P7: Kürzel `pnt` (ISO 639-3), Schemaname „Pontisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
 - P8: `ou` → ου bleibt bei `pnt` erhalten (aus `el` geerbt). Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
 - P9: Eigenes Register `CONVERTERS.pontic` statt Wiederverwendung von `tsakonian`, um Konflikte zu vermeiden. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
+- P10: `u'` ergibt ύ (υ mit Akut, U+03CD). Entscheidung des Nutzers am 2026-12-09 (Chat). Status: Entwurf.
+- P11: Für das Schluss-Sigma gilt das Muster von `aat` (A25): Kombinationszeichen werden beim Wortende übersprungen. Ein σ am Wortende vor einem Kombinationszeichen wird zu ς (zum Beispiel ς̌); ein σ vor einem Buchstaben bleibt σ (zum Beispiel σ̌ in τσ̌α). Ersetzt die Fassung vom selben Tag, nach der vor einem Kombinationszeichen σ stand. Regel zu Apostroph und Bindestrich: `docs/urs-allgemein/schluss-sigma.md` (S1, S2). Entscheidung des Nutzers am 2026-12-09 (Chat). Status: bestätigt am 2026-12-09.
 
 ## Alphabet
 
