@@ -1,7 +1,7 @@
 # Thai, Zeichenliste Paiboon (Stand 2026-12-09, Entwurf)
 
 Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingaben sind Vorschläge. Issue #366, Meilenstein 1.8.7.
-Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen und nicht verwendet; die Paiboon-Werte stammen aus Wiktionary (thai.md E18). Ob das Wiktionary-Feld dem älteren System oder Paiboon+ folgt, ist nicht belegt (thai-fragen.md, Frage 13). Die Reihenfolge beim Durchzählen der Anlaute ist eine Annahme (geschätzte Häufigkeit, nicht belegt); die der Auslaute k, t, p, n, m, ng, j ist gemessen (thai.md E16). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
+Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen und nicht verwendet; die Paiboon-Werte stammen aus Wiktionary (thai.md E18). Das Wiktionary-Feld Paiboon ist eine Mischform aus Paiboon und Paiboon+ (Annahme, thai.md E20, thai-fragen.md Frage 13). Die Reihenfolge beim Durchzählen der Anlaute ist eine Annahme (geschätzte Häufigkeit, nicht belegt); die der Auslaute k, t, p, n, m, ng, j ist gemessen (thai.md E16). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
 
 ## Durchzählen
 Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zum nächsten weiter. Zählzeichen: # (bestätigt 2026-12-10, thai.md E13). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben. Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
@@ -98,4 +98,4 @@ Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen W
 
 ## Offene Punkte
 - Abgleich von ็ mit den Silbenregeln des Prototyps (thai.md E16).
-- Wiktionary-Feld Paiboon: älteres System oder Paiboon+ (thai-fragen.md, Frage 13).
+- E20 (Wiktionary-Feld Paiboon als Mischform) bestätigen; Status Annahme (thai.md E20).
