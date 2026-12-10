@@ -58,7 +58,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Klassen, Paiboon
 
 Anlaut อ (mittel, im Anlaut stumm): wird bei vokalischem Silbenanfang automatisch gesetzt. ฤ, ฦ, ฤๅ, ฦๅ: `reu#`, `reeu#`, `leu#`, `leeu#`; ohne # gelten sie als รึ, รือ, ลึ, ลือ (E11, bestätigt 2026-12-10, thai.md).
 
-## Vokale (Z8, thai.md E22, E24, E25)
+## Vokale (Z8, thai.md E22, E24, E25, E27)
 Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), vollständig; Wiktionary "Appendix:Thai script" (IPA), vollständig; Wikipedia "Thai script", Vokaltabelle vollständig; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Vokaltabelle gelesen; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig. IPA nach Wikipedia und EURPhon: ai, am, ao als [aj], [am], [aw] (der Appendix schreibt [ɑj], [ɑm]); ia, ɯa, ua ohne Längenzeichen (der Appendix schreibt [iːa], [ɯːa]). ASCII-Eingabe und Umlaute: thai.md E9 und E19. Beispiele: alle aus den Regeln abgeleitet (Annahme), keines ist im Appendix mit Paiboon belegt. Offen steht für die Form ohne Endkonsonant, geschlossen für die Form mit Endkonsonant; die Spalte Thai nennt beide mit "/".
 
 | Nr. | Thai (offen / geschlossen) | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
@@ -91,29 +91,52 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), 
 | 26 | ไ◌ | [aj] | `ai` | Paiboon ai (E24) | `fai` → ไฟ, `bpai` → ไป, `wai` → ไว (Annahme) | Entwurf (2026-12-10) |
 | 27 | ใ◌ | [aj] | `ai#` | Paiboon ai; nur etwa 20 Wörter (E24) | `jai#` → ใจ, `nai#` → ใน (Annahme) | Entwurf (2026-12-10) |
 | 28 | เ◌า | [aw] | `ao` | Paiboon ao | `rao` → เรา, `dtao2` → เต่า, `Kao` → เขา (Annahme) | Entwurf (2026-12-10) |
+| 29 | ◌รร | [an] / [a] | `a#` | Paiboon a; Ro han, Schreibung von /a/ in Sanskritwörtern; nur geschlossen; bei Auslaut `n` ist das น mitgemeint (E27) | `ga#m` → กรรม, `t##a#m` → ธรรม, `pa#k#` → พรรค, `sa#n` → สรร (Annahme) | Entwurf (2026-12-10) |
 
 Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
-## Auslaute (E5 bestätigt 2026-12-09, E16 bestätigt 2026-12-10, thai.md)
-| Paiboon | Anzahl | 1 | # | ## | ### |
-|---|---|---|---|---|---|
-| l | 2 | ล klingend | ฬ klingend | | |
-| f | 1 | ฟ hart | | | |
-| ch | 3 | ช hart | ฉ hart | ฌ hart | |
-| s | 4 | ส hart | ซ hart | ศ hart | ษ hart |
+## Auslaute (Z8, thai.md E5, E16, E22, E26)
+Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte, Auslaute), vollständig; Wiktionary "Appendix:Thai script" (IPA), vollständig; Wikipedia "Thai script", Ausschnitt; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Ausschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig. IPA: [k̚], [t̚], [p̚] sind nicht gelöste Verschlusslaute. Hart heißt tote, klingend lebende Silbe. Die Eingabe folgt E5 und E16, das Durchzählen E23. Beispiele: alle aus den Regeln abgeleitet (Annahme); Zeilen ohne belegtes Wort stehen allein mit dem Buchstaben. Abweichungen der Quellen: Wikipedia nennt ฉ als Auslaut nie belegt, Wiktionary setzt den Wert in Klammern (nur theoretisch); die Zeile 30 bleibt wegen E5 und E16. Wikipedia nennt bei ล neben [n] auch [w].
+
+| Nr. | Thai | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ก | [k̚] | `k` | hart | `bpaak` → ปาก, `yaak` → ยาก, `luuk` → ลูก (Annahme) | Entwurf (2026-12-10) |
+| 2 | ค | [k̚] | `k#` | hart | `chook#` → โชค (Annahme) | Entwurf (2026-12-10) |
+| 3 | ข | [k̚] | `k##` | hart | `suk##` → สุข, `muk##` → มุข (Annahme) | Entwurf (2026-12-10) |
+| 4 | ฆ | [k̚] | `k###` | hart | `meek###` → เมฆ (Annahme) | Entwurf (2026-12-10) |
+| 5 | ด | [t̚] | `t` | hart | `jut` → จุด, `Kut` → ขุด, `rat` → รัด (Annahme) | Entwurf (2026-12-10) |
+| 6 | ต | [t̚] | `t#` | hart | `jit#` → จิต (Annahme) | Entwurf (2026-12-10) |
+| 7 | ท | [t̚] | `t##` | hart | `waat##` → วาท (Annahme) | Entwurf (2026-12-10) |
+| 8 | ฐ | [t̚] | `t###` | hart | `rat###` → รัฐ (Annahme) | Entwurf (2026-12-10) |
+| 9 | ธ | [t̚] | `t####` | hart | `put####` → พุธ (Annahme) | Entwurf (2026-12-10) |
+| 10 | ถ | [t̚] | `t#####` | hart | `rot#####` → รถ (Annahme) | Entwurf (2026-12-10) |
+| 11 | ฏ | [t̚] | `t######` | hart | `bpraa-got######` → ปรากฏ (Annahme) | Entwurf (2026-12-10) |
+| 12 | ฒ | [t̚] | `t#######` | hart, selten | `t#######` → ฒ (Annahme, kein Wort) | Entwurf (2026-12-10) |
+| 13 | ฎ | [t̚] | `t########` | hart | `got########` → กฎ (Annahme) | Entwurf (2026-12-10) |
+| 14 | ฑ | [t̚] | `t#########` | hart, selten | `t#########` → ฑ (Annahme, kein Wort) | Entwurf (2026-12-10) |
+| 15 | บ | [p̚] | `p` | hart | `rop` → รบ, `gop` → กบ (Annahme) | Entwurf (2026-12-10) |
+| 16 | ป | [p̚] | `p#` | hart | `baap#` → บาป, `ruup#` → รูป (Annahme) | Entwurf (2026-12-10) |
+| 17 | พ | [p̚] | `p##` | hart | `p##aap##` → ภาพ, `teep##` → เทพ (Annahme) | Entwurf (2026-12-10) |
+| 18 | ภ | [p̚] | `p###` | hart | `laap###` → ลาภ, `loop###` → โลภ (Annahme) | Entwurf (2026-12-10) |
+| 19 | น | [n] | `n` | klingend | `kon` → คน, `gin` → กิน, `bin` → บิน (Annahme) | Entwurf (2026-12-10) |
+| 20 | ร | [n] | `n#` | klingend; nach ɔɔ als ◌ร ohne อ (E26) | `gaan#` → การ, `t##aan#` → ธาร, `joorn#` → จร (Annahme) | Entwurf (2026-12-10) |
+| 21 | ญ | [n] | `n##` | klingend | `bun##` → บุญ (Annahme) | Entwurf (2026-12-10) |
+| 22 | ณ | [n] | `n###` | klingend | `kun###` → คุณ (Annahme) | Entwurf (2026-12-10) |
+| 23 | ม | [m] | `m` | klingend | `jom` → จม, `lom` → ลม, `nom` → นม (Annahme) | Entwurf (2026-12-10) |
+| 24 | ง | [ŋ] | `ng` | klingend | `rang` → รัง, `gaang` → กาง (Annahme) | Entwurf (2026-12-10) |
+| 25 | จ | [t̚] | `j` | hart | `nij` → นิจ (Annahme) | Entwurf (2026-12-10) |
+| 26 | ล | [n] | `l` | klingend; Wikipedia nennt auch [w] | `meel` → เมล, `gaal` → กาล, `s###eel` → เซล (Annahme) | Entwurf (2026-12-10) |
+| 27 | ฬ | [n] | `l#` | klingend | `gaal#` → กาฬ (Annahme) | Entwurf (2026-12-10) |
+| 28 | ฟ | [p̚] | `f` | hart | `eef` → เอฟ (Annahme) | Entwurf (2026-12-10) |
+| 29 | ช | [t̚] | `ch` | hart | `raach` → ราช, `deech` → เดช (Annahme) | Entwurf (2026-12-10) |
+| 30 | ฉ | [t̚] | `ch#` | hart; als Auslaut nicht belegt (Wikipedia) | `raach#` → ราฉ (Annahme, kein Wort) | Entwurf (2026-12-10) |
+| 31 | ฌ | [t̚] | `ch##` | hart, selten | `raach##` → ราฌ (Annahme, kein Wort) | Entwurf (2026-12-10) |
+| 32 | ส | [t̚] | `s` | hart | `ros` → รส (Annahme) | Entwurf (2026-12-10) |
+| 33 | ซ | [t̚] | `s#` | hart | `gaas#` → กาซ, `gaas#4` → ก๊าซ (Annahme) | Entwurf (2026-12-10) |
+| 34 | ศ | [t̚] | `s##` | hart | `pees##` → เพศ, `bpra-tees##` → ประเทศ (Annahme) | Entwurf (2026-12-10) |
+| 35 | ษ | [t̚] | `s###` | hart | `wi-s#ees###` → วิเศษ, `pi-s#ees###` → พิเศษ (Annahme) | Entwurf (2026-12-10) |
 
 Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eingabe mit #. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) lösen die Regeln nicht; sie bleiben dem Wörterbuch.
-
-### Auslaute k, t, p, n, m, ng, j (E16, bestätigt 2026-12-10)
-| Paiboon | Anzahl | 1 | # | ## | ### | #### und weiter | Art |
-|---|---|---|---|---|---|---|---|
-| k | 4 | ก | ค | ข | ฆ | | hart |
-| t | 10 | ด | ต | ท | ฐ | ธ ถ ฏ ฒ ฎ ฑ | hart |
-| p | 4 | บ | ป | พ | ภ | | hart |
-| n | 4 | น | ร | ญ | ณ | | klingend |
-| m | 1 | ม | | | | | klingend |
-| ng | 1 | ง | | | | | klingend |
-| j | 1 | จ | | | | | hart |
 
 Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, thai.md E17). Mehrsilbige Wörter sind nicht gemessen. ็ entfällt nur vor l, f und ch; in den Daten steht es nur vor k, t, p, n, m und ng.
 
