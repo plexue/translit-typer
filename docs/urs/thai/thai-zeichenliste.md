@@ -58,37 +58,39 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Klassen, Paiboon
 
 Anlaut อ (mittel, im Anlaut stumm): wird bei vokalischem Silbenanfang automatisch gesetzt. ฤ, ฦ, ฤๅ, ฦๅ: `reu#`, `reeu#`, `leu#`, `leeu#`; ohne # gelten sie als รึ, รือ, ลึ, ลือ (E11, bestätigt 2026-12-10, thai.md).
 
-## Vokale (Paiboon-Wert aus Wiktionary, ASCII-Eingabe und Umlaute siehe thai.md E9 und E19)
-| Nr. | Offen | Geschlossen | Paiboon |
-|---|---|---|---|
-| 1 | ◌ะ | ◌ั | a |
-| 2 | ◌า | ◌า | aa |
-| 3 | ◌ิ | ◌ิ | i |
-| 4 | ◌ี | ◌ี | ii |
-| 5 | ◌ึ | ◌ึ | ʉ |
-| 6 | ◌ือ | ◌ื | ʉʉ |
-| 7 | ◌ุ | ◌ุ | u |
-| 8 | ◌ู | ◌ู | uu |
-| 9 | เ◌ะ | เ◌็ | e |
-| 10 | เ◌ | เ◌ | ee |
-| 11 | แ◌ะ | แ◌็ | ɛ |
-| 12 | แ◌ | แ◌ | ɛɛ |
-| 13 | โ◌ะ | (ohne Zeichen) | o |
-| 14 | โ◌ | โ◌ | oo |
-| 15 | เ◌าะ | ◌อ (mit # ◌็อ; bestätigt 2026-12-09, thai.md E2) | ɔ |
-| 16 | ◌อ | ◌อ | ɔɔ |
-| 17 | เ◌อะ | เ◌ิ | ə |
-| 18 | เ◌อ | เ◌ิ | əə |
-| 19 | เ◌ียะ | เ◌ีย | ia |
-| 20 | เ◌ีย | เ◌ีย | iia |
-| 21 | เ◌ือะ | เ◌ือ | ʉa |
-| 22 | เ◌ือ | เ◌ือ | ʉʉa |
-| 23 | ◌ัวะ | ◌ว | ua |
-| 24 | ◌ัว | ◌ว | uua |
-| 25 | – | ◌ำ | am |
-| 26 | ไ◌ | – | ai |
-| 27 | ใ◌ | – | ai |
-| 28 | เ◌า | – | ao |
+## Vokale (Z8, thai.md E22, E24, E25)
+Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), vollständig; Wiktionary "Appendix:Thai script" (IPA), vollständig; Wikipedia "Thai script", Vokaltabelle vollständig; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Vokaltabelle gelesen; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig. IPA nach Wikipedia und EURPhon: ai, am, ao als [aj], [am], [aw] (der Appendix schreibt [ɑj], [ɑm]); ia, ɯa, ua ohne Längenzeichen (der Appendix schreibt [iːa], [ɯːa]). ASCII-Eingabe und Umlaute: thai.md E9 und E19. Beispiele: alle aus den Regeln abgeleitet (Annahme), keines ist im Appendix mit Paiboon belegt. Offen steht für die Form ohne Endkonsonant, geschlossen für die Form mit Endkonsonant; die Spalte Thai nennt beide mit "/".
+
+| Nr. | Thai (offen / geschlossen) | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ◌ะ / ◌ั | [aʔ] / [a] | `a` | Paiboon a | `ga` → กะ, `gan` → กัน, `jak` → จัก (Annahme) | Entwurf (2026-12-10) |
+| 2 | ◌า | [aː] | `aa` | Paiboon aa | `maa` → มา, `baan3` → บ้าน, `jaan` → จาน (Annahme) | Entwurf (2026-12-10) |
+| 3 | ◌ิ | [i] | `i` | Paiboon i | `gin` → กิน, `bin` → บิน (Annahme) | Entwurf (2026-12-10) |
+| 4 | ◌ี | [iː] | `ii` | Paiboon ii | `dii` → ดี, `mii` → มี, `sii` → สี (Annahme) | Entwurf (2026-12-10) |
+| 5 | ◌ึ | [ɯ] | `eu` oder `ü` | Paiboon ʉ (E9, E19) | `deung` → ดึง, `dteuk` → ตึก, `Neung2` → หนึ่ง (Annahme) | Entwurf (2026-12-10) |
+| 6 | ◌ือ / ◌ื | [ɯː] | `eeu` oder `üü` | Paiboon ʉʉ | `meeu` → มือ, `keeun` → คืน, `leeum` → ลืม (Annahme) | Entwurf (2026-12-10) |
+| 7 | ◌ุ | [u] | `u` | Paiboon u | `Kun` → ขุน, `bun##` → บุญ, `s###up` → ซุป (Annahme) | Entwurf (2026-12-10) |
+| 8 | ◌ู | [uː] | `uu` | Paiboon uu | `duu` → ดู, `nguu` → งู, `Nuu` → หนู (Annahme) | Entwurf (2026-12-10) |
+| 9 | เ◌ะ / เ◌็ | [eʔ] / [e] | `e` | Paiboon e | `dte` → เตะ, `dek` → เด็ก, `bpen` → เป็น (Annahme) | Entwurf (2026-12-10) |
+| 10 | เ◌ | [eː] | `ee` | Paiboon ee | `leen3` → เล่น, `een` → เอน (Annahme) | Entwurf (2026-12-10) |
+| 11 | แ◌ะ / แ◌็ | [ɛʔ] / [ɛ] | `ae` oder `ä` | Paiboon ɛ (E9, E19) | `pae` → แพะ, `Kaeng` → แข็ง (Annahme) | Entwurf (2026-12-10) |
+| 12 | แ◌ | [ɛː] | `aae` oder `ää` | Paiboon ɛɛ | `Wään` → แหวน, `Kääk` → แขก, `mää3` → แม่ (Annahme) | Entwurf (2026-12-10) |
+| 13 | โ◌ะ / (ohne Zeichen) | [oʔ] / [o] | `o` | Paiboon o | `dto4` → โต๊ะ, `bon` → บน, `jon` → จน (Annahme) | Entwurf (2026-12-10) |
+| 14 | โ◌ | [oː] | `oo` | Paiboon oo | `dtoo` → โต, `s###oo3` → โซ่ (Annahme) | Entwurf (2026-12-10) |
+| 15 | เ◌าะ / ◌อ, mit `#` ◌็อ | [ɔʔ] / [ɔ] | `or` oder `O` | Paiboon ɔ (E2, E9) | `ngor4` → เงาะ, `gor#` → ก็ (Annahme) | Entwurf (2026-12-10) |
+| 16 | ◌อ | [ɔː] | `oor` oder `OO` | Paiboon ɔɔ | `noorn` → นอน, `Koor` → ขอ, `toorng4` → ท้อง (Annahme) | Entwurf (2026-12-10) |
+| 17 | เ◌อะ / เ◌ิ | [ɤʔ] / [ɤ] | `er`, `oe` oder `ö` | Paiboon ə (E9, E19) | `jer` → เจอะ, `ler4` → เลอะ (Annahme) | Entwurf (2026-12-10) |
+| 18 | เ◌อ / เ◌ิ | [ɤː] | `eer`, `ooe` oder `öö` | Paiboon əə | `jeer` → เจอ, `t##eer` → เธอ, `geern` → เกิน (Annahme) | Entwurf (2026-12-10) |
+| 19 | เ◌ียะ / เ◌ีย | [iaʔ] / [ia] | `ia` | Paiboon ia; ohne Wort mit kurzer Form die lange Form (E25) | `gia4` → เกี๊ยะ (Annahme) | Entwurf (2026-12-10) |
+| 20 | เ◌ีย | [ia] | `iia` | Paiboon iia (E20) | `miia` → เมีย, `riian` → เรียน, `siiang` → เสียง (Annahme) | Entwurf (2026-12-10) |
+| 21 | เ◌ือะ / เ◌ือ | [ɯaʔ] / [ɯa] | `eua` | Paiboon ʉa; ohne Wort mit kurzer Form die lange Form (E25) | `peua` → เพือะ (Annahme, kein Wort belegt) | Entwurf (2026-12-10) |
+| 22 | เ◌ือ | [ɯa] | `eeua` | Paiboon ʉʉa (E20) | `seeua` → เสือ, `reeua` → เรือ, `meeuang` → เมือง (Annahme) | Entwurf (2026-12-10) |
+| 23 | ◌ัวะ / ◌ว | [uaʔ] / [ua] | `ua` | Paiboon ua; ohne Wort mit kurzer Form die lange Form (E25) | `p#ua` → ผัวะ (Annahme, Lautmalerei) | Entwurf (2026-12-10) |
+| 24 | ◌ัว / ◌ว | [ua] | `uua` | Paiboon uua (E20) | `wuua` → วัว, `dtuua` → ตัว, `suuan` → สวน (Annahme) | Entwurf (2026-12-10) |
+| 25 | ◌ำ | [am] | `am` | Paiboon am | `dam` → ดำ, `tam` → ทำ, `nam4` → น้ำ (Annahme) | Entwurf (2026-12-10) |
+| 26 | ไ◌ | [aj] | `ai` | Paiboon ai (E24) | `fai` → ไฟ, `bpai` → ไป, `wai` → ไว (Annahme) | Entwurf (2026-12-10) |
+| 27 | ใ◌ | [aj] | `ai#` | Paiboon ai; nur etwa 20 Wörter (E24) | `jai#` → ใจ, `nai#` → ใน (Annahme) | Entwurf (2026-12-10) |
+| 28 | เ◌า | [aw] | `ao` | Paiboon ao | `rao` → เรา, `dtao2` → เต่า, `Kao` → เขา (Annahme) | Entwurf (2026-12-10) |
 
 Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
