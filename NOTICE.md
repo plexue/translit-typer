@@ -1,8 +1,8 @@
 # Hinweise zu Rechten Dritter / Third-party notices
 
-Die MIT-Lizenz in `LICENSE` gilt für den Code und die Daten dieses Projekts (Eingabetabellen, Konverter, Tests, Oberfläche). Sie gilt nicht für die unten genannten Inhalte Dritter.
+Die MIT-Lizenz in `LICENSE` gilt für den Code und die Daten dieses Projekts (Eingabetabellen, Konverter, Tests, Oberfläche). Sie gilt nicht für die unten genannten Inhalte Dritter. Das geplante Thai-Wörterbuch (Paiboon) fällt, sobald es im Repository liegt, nicht unter die MIT-Lizenz, sondern steht als eigene Datei unter CC BY-SA 4.0; der Abschnitt dazu folgt mit der Datei.
 
-The MIT License in `LICENSE` covers this project's code and data (input tables, converters, tests, user interface). It does not cover the third-party material listed below.
+The MIT License in `LICENSE` covers this project's code and data (input tables, converters, tests, user interface). It does not cover the third-party material listed below. The planned Thai dictionary (Paiboon) will not be covered by the MIT License once it is in the repository; it will be a separate file under CC BY-SA 4.0, and the section on it will be added together with the file.
 
 ## Schriftarten / Fonts
 
