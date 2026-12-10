@@ -76,18 +76,18 @@ Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย 
 
 Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eingabe mit #. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) lösen die Regeln nicht; sie bleiben dem Wörterbuch.
 
-### Auslaute k, t, p, n, m, ng, j (E16, Reihenfolge ausstehend)
-| Paiboon | Anzahl | Buchstaben (Reihenfolge ausstehend) | Art |
-|---|---|---|---|
-| k | 4 | ก ค ข ฆ | hart |
-| t | 10 | ด ต ท ถ ธ ฑ ฒ ฎ ฏ ฐ | hart |
-| p | 4 | ป พ บ ภ | hart |
-| n | 4 | น ณ ร ญ | klingend |
-| m | 1 | ม | klingend |
-| ng | 1 | ง | klingend |
-| j | 1 | จ | hart |
+### Auslaute k, t, p, n, m, ng, j (E16, bestätigt 2026-12-10)
+| Paiboon | Anzahl | 1 | # | ## | ### | #### und weiter | Art |
+|---|---|---|---|---|---|---|---|
+| k | 4 | ก | ค | ข | ฆ | | hart |
+| t | 10 | ด | ต | ท | ฐ | ธ ถ ฏ ฒ ฎ ฑ | hart |
+| p | 4 | บ | ป | พ | ภ | | hart |
+| n | 4 | น | ร | ญ | ณ | | klingend |
+| m | 1 | ม | | | | | klingend |
+| ng | 1 | ง | | | | | klingend |
+| j | 1 | จ | | | | | hart |
 
-Die Reihenfolge innerhalb jeder Zeile ist ein Platzhalter. Die Wörterbuchanalyse legt sie fest, auch für ร und ญ bei n. ็ entfällt nur vor l, f und ch; die Analyse gleicht das mit dem Wörterbuch ab.
+Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, thai.md E17). Mehrsilbige Wörter sind nicht gemessen. ็ entfällt nur vor l, f und ch; in den Daten steht es nur vor k, t, p, n, m und ng.
 
 ## Töne (Tonzeichen aus Klasse und Silbentyp)
 | Klasse | ohne Zeichen, lebend | ohne Zeichen, kurz tot | ohne Zeichen, lang tot | ◌่ | ◌้ | ◌๊ | ◌๋ |
@@ -97,5 +97,5 @@ Die Reihenfolge innerhalb jeder Zeile ist ein Platzhalter. Die Wörterbuchanalys
 | tief | mittel | hoch | fallend | fallend | hoch | – | – |
 
 ## Offene Punkte
-- Reihenfolge der Auslaute k, t, p, n, m, ng, j (Wörterbuchanalyse, thai-fragen.md, Frage 12).
+- Abgleich von ็ mit den Silbenregeln des Prototyps (thai.md E16).
 - Primärquelle Paiboon Publishing lesen.
