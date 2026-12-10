@@ -6,29 +6,55 @@ Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle),
 ## Durchzählen
 Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zum nächsten weiter. Zählzeichen: # (bestätigt 2026-12-10, thai.md E13). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben. Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
 
-## Konsonanten im Anlaut
-| Paiboon | Anzahl | 1 | # | ## | ### | #### | ##### |
-|---|---|---|---|---|---|---|---|
-| g | 1 | ก mittel | | | | | |
-| ng | 1 | ง tief | | | | | |
-| j | 1 | จ mittel | | | | | |
-| b | 1 | บ mittel | | | | | |
-| bp | 1 | ป mittel | | | | | |
-| m | 1 | ม tief | | | | | |
-| r | 1 | ร tief | | | | | |
-| w | 1 | ว tief | | | | | |
-| d | 2 | ด mittel | ฎ mittel | | | | |
-| dt | 2 | ต mittel | ฏ mittel | | | | |
-| n | 2 | น tief | ณ tief | | | | |
-| y | 2 | ย tief | ญ tief | | | | |
-| l | 2 | ล tief | ฬ tief | | | | |
-| f | 2 | ฟ tief | ฝ hoch | | | | |
-| h | 2 | ห hoch | ฮ tief | | | | |
-| ch | 3 | ช tief | ฉ hoch | ฌ tief | | | |
-| p | 3 | พ tief | ผ hoch | ภ tief | | | |
-| s | 4 | ส hoch | ศ hoch | ษ hoch | ซ tief | | |
-| k | 5 | ค tief | ข hoch | ฆ tief | ฅ tief (veraltet) | ฃ hoch (veraltet) | |
-| t | 6 | ท tief | ถ hoch | ธ tief | ฑ tief | ฐ hoch | ฒ tief |
+## Konsonanten im Anlaut (Z8, thai.md E22)
+Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Klassen, Paiboon-Werte), vollständig; Wiktionary "Appendix:Thai script" (IPA, Buchstabennamen), vollständig; Wikipedia "Thai script", Ausschnitt; Omniglot, vollständig; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Ausschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), nur Kopfzeile. Beispiele: "Name" = Wort aus dem Namen des Buchstabens im Appendix, "Annahme" = aus den Regeln abgeleitet, nicht aus einer Quelle belegt. Eingabe: Die hohe Klasse wählt wahlweise ein Großbuchstabe (E6) oder die Zählung mit #; die Zählung nach einem Großbuchstaben ist bei ฃ und ฐ eine Annahme. Die Reihenfolge beim Durchzählen (Annahme, siehe oben) gilt unverändert.
+
+| Nr. | Thai | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ก | k | `g` | mittel; Paiboon g | `gai2` → ไก่ (Name); `gaa` → กา, `gin` → กิน (Annahme) | Entwurf (2026-12-10) |
+| 2 | ข | kʰ | `K` oder `k#` | hoch; Paiboon k | `Kai2` → ไข่ (Name); `Kaao` → ขาว (Annahme) | Entwurf (2026-12-10) |
+| 3 | ฃ | kʰ | `K#` oder `k####` | hoch, veraltet; Paiboon k; Zählung nach Großbuchstabe: Annahme | `k####` → ฃ (Annahme, kein Wort) | Entwurf (2026-12-10) |
+| 4 | ค | kʰ | `k` | tief; Paiboon k | `kon` → คน (Wort aus dem Namen von ฅ); `kaa` → คา (Annahme) | Entwurf (2026-12-10) |
+| 5 | ฅ | kʰ | `k###` | tief, veraltet; Paiboon k | `k###` → ฅ (Annahme, kein Wort) | Entwurf (2026-12-10) |
+| 6 | ฆ | kʰ | `k##` | tief; Paiboon k | `ra-k##ang` → ระฆัง (Name); `k##aa3` → ฆ่า (Annahme) | Entwurf (2026-12-10) |
+| 7 | ง | ŋ | `ng` | tief; Paiboon ng | `nguu` → งู (Name); `ngaan` → งาน, `ngaai3` → ง่าย (Annahme) | Entwurf (2026-12-10) |
+| 8 | จ | tɕ | `j` | mittel; Paiboon j | `jaan` → จาน (Name); `jon` → จน, `jin` → จิน (Annahme) | Entwurf (2026-12-10) |
+| 9 | ฉ | tɕʰ | `Ch` oder `ch#` | hoch; Paiboon ch | `ch#ing2` → ฉิ่ง (Name); `ch#an` → ฉัน (Annahme) | Entwurf (2026-12-10) |
+| 10 | ช | tɕʰ | `ch` | tief; Paiboon ch | `chaang4` → ช้าง (Name); `chaai` → ชาย, `chon` → ชน (Annahme) | Entwurf (2026-12-10) |
+| 11 | ซ | s | `s###` | tief; Paiboon s | `s###oo3` → โซ่ (Name); `s###ii` → ซี, `s###up` → ซุป (Annahme) | Entwurf (2026-12-10) |
+| 12 | ฌ | tɕʰ | `ch##` | tief; Paiboon ch | `ch##eer` → เฌอ (Name) | Entwurf (2026-12-10) |
+| 13 | ญ | j | `y#` | tief; Paiboon y; mit ห davor `Y#` (E6) | `Y#ing` → หญิง (Name); `Y#aa3` → หญ้า (Annahme) | Entwurf (2026-12-10) |
+| 14 | ฎ | d | `d#` | mittel; Paiboon d | `cha-d#aa` → ชฎา (Name); `d#ii-gaa` → ฎีกา (Annahme) | Entwurf (2026-12-10) |
+| 15 | ฏ | t | `dt#` | mittel; Paiboon dt | `bpa-dt#ak` → ปฏัก (Name); `bpa-dt#i-tin` → ปฏิทิน (Annahme) | Entwurf (2026-12-10) |
+| 16 | ฐ | tʰ | `T#` oder `t####` | hoch; Paiboon t; Zählung nach Großbuchstabe: Annahme | `t####aan` → ฐาน (Name); `t####aa-na` → ฐานะ (Annahme) | Entwurf (2026-12-10) |
+| 17 | ฑ | tʰ | `t###` | tief; Paiboon t; Quellen uneinig, Wikipedia und eine Fandom-Seite nennen auch [d] | `mon###-t###oo` → มณโฑ (Name, Eingabe Annahme); `t###` → ฑ (Annahme) | Entwurf (2026-12-10) |
+| 18 | ฒ | tʰ | `t#####` | tief; Paiboon t | `p#uu3-t#####ao3` → ผู้เฒ่า (Name, Eingabe Annahme); `t#####ao3` → เฒ่า (Annahme) | Entwurf (2026-12-10) |
+| 19 | ณ | n | `n#` | tief; Paiboon n | `n#een#` → เณร (Name, Eingabe Annahme); `n#a` → ณ (Annahme) | Entwurf (2026-12-10) |
+| 20 | ด | d | `d` | mittel; Paiboon d | `dek` → เด็ก (Name); `daa` → ดา, `dii` → ดี (Annahme) | Entwurf (2026-12-10) |
+| 21 | ต | t | `dt` | mittel; Paiboon dt | `dtao2` → เต่า (Name); `dtaa` → ตา, `dtii` → ตี (Annahme) | Entwurf (2026-12-10) |
+| 22 | ถ | tʰ | `T` oder `t#` | hoch; Paiboon t | `t#ung` → ถุง (Name); `t#ai` → ไถ (Annahme) | Entwurf (2026-12-10) |
+| 23 | ท | tʰ | `t` | tief; Paiboon t | `taan` → ทาน, `tii` → ที, `taa` → ทา (Annahme) | Entwurf (2026-12-10) |
+| 24 | ธ | tʰ | `t##` | tief; Paiboon t | `t##ong` → ธง (Name) | Entwurf (2026-12-10) |
+| 25 | น | n | `n` | tief; Paiboon n; mit ห davor `N` (E6) | `Nuu` → หนู (Name); `naa` → นา, `nam4` → น้ำ (Annahme) | Entwurf (2026-12-10) |
+| 26 | บ | b | `b` | mittel; Paiboon b | `baan3` → บ้าน, `bin` → บิน, `bun##` → บุญ (Annahme) | Entwurf (2026-12-10) |
+| 27 | ป | p | `bp` | mittel; Paiboon bp | `bpai` → ไป, `bpaa2` → ป่า, `bpii` → ปี (Annahme) | Entwurf (2026-12-10) |
+| 28 | ผ | pʰ | `P` oder `p#` | hoch; Paiboon p | `p#eung3` → ผึ้ง (Name); `p#aa3` → ผ้า, `p#ai2` → ไผ่ (Annahme) | Entwurf (2026-12-10) |
+| 29 | ฝ | f | `F` oder `f#` | hoch; Paiboon f | `f#aa` → ฝา (Name); `f#on` → ฝน, `f#aai` → ฝาย (Annahme) | Entwurf (2026-12-10) |
+| 30 | พ | pʰ | `p` | tief; Paiboon p | `paan` → พาน (Name); `pii3` → พี่, `pan` → พัน (Annahme) | Entwurf (2026-12-10) |
+| 31 | ฟ | f | `f` | tief; Paiboon f | `fan` → ฟัน (Name); `fai` → ไฟ (Annahme) | Entwurf (2026-12-10) |
+| 32 | ภ | pʰ | `p##` | tief; Paiboon p | `Sam-p##ao` → สำเภา (Name); `p##aa-s##aa` → ภาษา (Annahme) | Entwurf (2026-12-10) |
+| 33 | ม | m | `m` | tief; Paiboon m; mit ห davor `M` (E6) | `maa4` → ม้า (Name); `maa` → มา, `mii` → มี (Annahme) | Entwurf (2026-12-10) |
+| 34 | ย | j | `y` | tief; Paiboon y; mit ห davor `Y` (E6) | `yaa` → ยา, `yaak` → ยาก, `yaai` → ยาย (Annahme) | Entwurf (2026-12-10) |
+| 35 | ร | r | `r` | tief; Paiboon r; mit ห davor `R` (E6) | `reeua` → เรือ (Name); `riian` → เรียน, `raan4` → ร้าน (Annahme) | Entwurf (2026-12-10) |
+| 36 | ล | l | `l` | tief; Paiboon l; mit ห davor `L` (E6) | `ling` → ลิง (Name); `laa` → ลา, `lek` → เล็ก (Annahme) | Entwurf (2026-12-10) |
+| 37 | ว | w | `w` | tief; Paiboon w; mit ห davor `W` (E6) | `Wään` → แหวน (Name); `wan` → วัน, `wai` → ไว (Annahme) | Entwurf (2026-12-10) |
+| 38 | ศ | s | `S#` oder `s#` | hoch; Paiboon s; gleiche Zählung wie klein | `s#aa-laa` → ศาลา (Name); `s#oork` → ศอก (Annahme) | Entwurf (2026-12-10) |
+| 39 | ษ | s | `S##` oder `s##` | hoch; Paiboon s; gleiche Zählung wie klein | `reeu#-s##ii` → ฤๅษี (Name); `p##aa-s##aa` → ภาษา (Annahme) | Entwurf (2026-12-10) |
+| 40 | ส | s | `S` oder `s` | hoch; Paiboon s | `seeua` → เสือ (Name); `sii` → สี, `saam` → สาม (Annahme) | Entwurf (2026-12-10) |
+| 41 | ห | h | `H` oder `h` | hoch; Paiboon h | `hiip` → หีบ (Name); `haa` → หา, `hok` → หก (Annahme) | Entwurf (2026-12-10) |
+| 42 | ฬ | l | `l#` | tief; Paiboon l | `ju-l#aa` → จุฬา (Name); `gii-l#aa` → กีฬา (Annahme) | Entwurf (2026-12-10) |
+| 43 | อ | ʔ | automatisch bei vokalischem Anlaut (E11) | mittel, im Anlaut stumm | `aang2` → อ่าง (Name); `aa` → อา, `an` → อัน (Annahme) | Entwurf (2026-12-10) |
+| 44 | ฮ | h | `h#` | tief; Paiboon h | `nok-h#uuk` → นกฮูก (Name); `h#oor` → ฮอ (Annahme) | Entwurf (2026-12-10) |
 
 Anlaut อ (mittel, im Anlaut stumm): wird bei vokalischem Silbenanfang automatisch gesetzt. ฤ, ฦ, ฤๅ, ฦๅ: `reu#`, `reeu#`, `leu#`, `leeu#`; ohne # gelten sie als รึ, รือ, ลึ, ลือ (E11, bestätigt 2026-12-10, thai.md).
 
