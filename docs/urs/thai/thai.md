@@ -54,3 +54,9 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - Silbenregeln allein: 8.026 exakt (43,2 %); 17 Paare mit fehlenden Vokalen.
 - Schlüssel mit Ton: 91,8 % der Wort-Schlüssel-Paare eindeutig (16.895/18.412); ohne Ton: 82,6 % (15.072/18.253). Wörter mit mehreren Aussprachen: 1.064/17.267.
 - Varianten: 17.352 Wörter mit Paiboon; 720 Schreibvarianten, 263 veraltet oder selten, 43 Einzelbuchstaben. Ohne Varianten sind 95,3 % (mit Ton) bzw. 85,7 % (ohne Ton) eindeutig.
+
+## Messwerte Häufigkeit (Stand 2026-12-10, Phupha wordfreq.csv, 62.262 Zeilen gelesen)
+- Wörterbuchwörter mit Paiboon: 17.534; davon mit Häufigkeit 13.475 (76,9 %), ohne 4.059 (davon 54 mit Leerzeichen). Ohne Häufigkeit stehen vor allem Sonderzeichen, Zahlen und Zusammensetzungen.
+- Homophon-Gruppen (gleicher Paiboon-Schlüssel mit Ton, mindestens zwei Wörter): 673. Alle Wörter mit Häufigkeit: 365 (54,2 %); teils: 247 (36,7 %); keines: 61 (9,1 %).
+- Folge: Die Rangfolge nach E14 wirkt in 612 von 673 Gruppen (90,9 %); in 61 Gruppen entscheidet nur der Rückfall nach W4 (Hauptwort vor Variante, dann alphabetisch).
+- Quelle: Messskript außerhalb des Repositorys; Zahlen aus der Ausgabe des Nutzers.
