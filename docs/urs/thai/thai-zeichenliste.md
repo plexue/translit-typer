@@ -4,7 +4,7 @@ Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingab
 Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen. Die Reihenfolge beim Durchzählen ist eine Annahme (geschätzte Häufigkeit, nicht belegt). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
 
 ## Durchzählen
-Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zum nächsten weiter. Vorläufiges Zählzeichen: # (Favorit des Nutzers, nicht abschließend entschieden). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben.
+Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zum nächsten weiter. Vorläufiges Zählzeichen: # (Favorit des Nutzers, nicht abschließend entschieden). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben. Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
 
 ## Konsonanten im Anlaut
 | Paiboon | Anzahl | 1 | # | ## | ### | #### | ##### |
