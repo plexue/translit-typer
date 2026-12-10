@@ -23,6 +23,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E13 | Das Zählzeichen ist `#`. | 2026-12-10 | bestätigt |
 | E14 | Quelle der Rangfolge bei Homophonen ist Phupha (Thai Word Frequency Dataset, Common Crawl, Lizenz CC0). Hinweis in NOTICE.md, sobald die Wörterbuchdatei gebaut wird. | 2026-12-10 | bestätigt |
 | E15 | Die Regelausgabe ist keine Stichwahl bei mehrdeutigen Schlüsseln. Sie dient nur als Rückfall (W5). | 2026-12-10 | bestätigt |
+| E16 | Auslaute `k` (ก ข ค ฆ), `t` (ด ต ท ถ ธ ฑ ฒ ฎ ฏ ฐ), `p` (ป พ บ ภ), `n` (น ณ ร ญ), `m` (ม), `ng` (ง) und `j` (จ) sind zusätzlich zu E5 eingebbar. `k`, `t`, `p`, `j` hart; `n`, `m`, `ng` klingend. Die Reihenfolge des Durchzählens bestimmt die Wörterbuchanalyse, auch für ร und ญ bei `n`. ็ entfällt nur vor `l`, `f`, `ch`; Abgleich mit dem Wörterbuch, Abweichungen werden gemeldet, bevor sich etwas ändert. | 2026-12-10 | bestätigt, Reihenfolge ausstehend |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.

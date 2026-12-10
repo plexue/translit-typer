@@ -66,7 +66,7 @@ Anlaut อ (mittel, im Anlaut stumm): wird bei vokalischem Silbenanfang automati
 
 Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
-## Auslaute (E5 bestätigt 2026-12-09, thai.md)
+## Auslaute (E5 bestätigt 2026-12-09, E16 bestätigt 2026-12-10, thai.md)
 | Paiboon | Anzahl | 1 | # | ## | ### |
 |---|---|---|---|---|---|
 | l | 2 | ล klingend | ฬ klingend | | |
@@ -74,7 +74,20 @@ Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย 
 | ch | 3 | ช hart | ฉ hart | ฌ hart | |
 | s | 4 | ส hart | ซ hart | ศ hart | ษ hart |
 
-Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eingabe mit #. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) lösen die Regeln nicht; sie bleiben dem Wörterbuch. Die Zuordnung der Auslaute k, t, p, n, m, ng ist noch nicht entschieden.
+Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eingabe mit #. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) lösen die Regeln nicht; sie bleiben dem Wörterbuch.
+
+### Auslaute k, t, p, n, m, ng, j (E16, Reihenfolge ausstehend)
+| Paiboon | Anzahl | Buchstaben (Reihenfolge ausstehend) | Art |
+|---|---|---|---|
+| k | 4 | ก ค ข ฆ | hart |
+| t | 10 | ด ต ท ถ ธ ฑ ฒ ฎ ฏ ฐ | hart |
+| p | 4 | ป พ บ ภ | hart |
+| n | 4 | น ณ ร ญ | klingend |
+| m | 1 | ม | klingend |
+| ng | 1 | ง | klingend |
+| j | 1 | จ | hart |
+
+Die Reihenfolge innerhalb jeder Zeile ist ein Platzhalter. Die Wörterbuchanalyse legt sie fest, auch für ร und ญ bei n. ็ entfällt nur vor l, f und ch; die Analyse gleicht das mit dem Wörterbuch ab.
 
 ## Töne (Tonzeichen aus Klasse und Silbentyp)
 | Klasse | ohne Zeichen, lebend | ohne Zeichen, kurz tot | ohne Zeichen, lang tot | ◌่ | ◌้ | ◌๊ | ◌๋ |
@@ -84,5 +97,5 @@ Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eing
 | tief | mittel | hoch | fallend | fallend | hoch | – | – |
 
 ## Offene Punkte
-- Auslaute k, t, p, n, m, ng (thai-fragen.md, Frage 12).
+- Reihenfolge der Auslaute k, t, p, n, m, ng, j (Wörterbuchanalyse, thai-fragen.md, Frage 12).
 - Primärquelle Paiboon Publishing lesen.
