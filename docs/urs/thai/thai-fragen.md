@@ -2,7 +2,7 @@
 
 Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 
-8. Der kaikki-Download ist als veraltet markiert; Alternative nötig?
+8. entschieden, siehe thai.md E17.
 9. Lizenz der abgeleiteten Wörterbuchdatei: Rechtsfrage, nicht geklärt.
 10. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) nur über das Wörterbuch.
 11. Primärquelle Paiboon Publishing: nicht gelesen.

@@ -24,6 +24,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E14 | Quelle der Rangfolge bei Homophonen ist Phupha (Thai Word Frequency Dataset, Common Crawl, Lizenz CC0). Hinweis in NOTICE.md, sobald die Wörterbuchdatei gebaut wird. | 2026-12-10 | bestätigt |
 | E15 | Die Regelausgabe ist keine Stichwahl bei mehrdeutigen Schlüsseln. Sie dient nur als Rückfall (W5). | 2026-12-10 | bestätigt |
 | E16 | Auslaute `k` (ก ข ค ฆ), `t` (ด ต ท ถ ธ ฑ ฒ ฎ ฏ ฐ), `p` (ป พ บ ภ), `n` (น ณ ร ญ), `m` (ม), `ng` (ง) und `j` (จ) sind zusätzlich zu E5 eingebbar. `k`, `t`, `p`, `j` hart; `n`, `m`, `ng` klingend. Die Reihenfolge des Durchzählens bestimmt die Wörterbuchanalyse, auch für ร und ญ bei `n`. ็ entfällt nur vor `l`, `f`, `ch`; Abgleich mit dem Wörterbuch, Abweichungen werden gemeldet, bevor sich etwas ändert. | 2026-12-10 | bestätigt, Reihenfolge ausstehend |
+| E17 | Quelle des Wörterbuchs ist die Rohdatei `raw-wiktextract-data.jsonl.gz` von kaikki.org (Dump vom 2026-10-01 laut Rohdaten-Seite). Ein Skript unter `tools/` filtert `lang_code` = `th` und liest Paiboon aus `sounds[].roman` mit `raw_tags` = `Paiboon`. Das Datum des Dumps steht im Kopf der erzeugten Datei. Der nachbearbeitete Thai-Download (als veraltet markiert) entfällt als Quelle. Geprüft am 2026-12-10: 21.085 Thai-Zeilen, 17.684 Wörter, 20.926 Zeilen und 17.534 Wörter mit Paiboon. | 2026-12-10 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
@@ -36,13 +37,13 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 ## Wörterbuch, Stufe 2 (Entwurf)
 | Nr. | Entwurf |
 |---|---|
-| W1 | Quelle: englisches Wiktionary über kaikki.org, Feld Paiboon. |
+| W1 | Quelle: englisches Wiktionary über die kaikki.org-Rohdaten, Paiboon aus `sounds[].roman` mit `raw_tags` = `Paiboon` (E17). |
 | W2 | Schlüssel: Paiboon in Kleinbuchstaben, Silben mit `-`, ohne Bindestrich am Rand; einmal mit, einmal ohne Ton. |
 | W3 | Wörter mit `#` werden nicht nachgeschlagen. Großbuchstaben filtern die Treffer nach Klasse (E6, E7). |
 | W4 | Mehrere Treffer: Hauptwort vor Variante (W8), danach absteigende Häufigkeit (E14), danach alphabetisch nach Thai-Schreibung; Wörter ohne Häufigkeit am Ende. Die Regelausgabe entscheidet nicht (E15). |
 | W5 | Ohne Treffer gelten die Silbenregeln. |
 | W6 | Eigene Datei außerhalb von `src/`, eigene Lizenzdatei, Eintrag in NOTICE.md. Wiktionary-Text steht unter CC BY-SA 4.0 und GFDL. |
-| W7 | Erzeugung durch ein Skript unter `tools/`. |
+| W7 | Erzeugung durch ein Skript unter `tools/`, das die komprimierte Rohdatei zeilenweise liest und nur Thai-Einträge verarbeitet (E17). |
 | W8 | Schreibvarianten und veraltete Formen bleiben im Wörterbuch, stehen aber hinter dem Hauptwort. |
 | W9 | Die Datei enthält je Silbe die Klasse des Anlauts, abgeleitet aus der Thai-Schreibung beim Erzeugen. |
 
