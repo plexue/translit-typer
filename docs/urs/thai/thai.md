@@ -15,13 +15,21 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E5 | Auslaute `l` (ล, `#` ฬ), `f` (ฟ), `ch` (ช, `#` ฉ, ฌ), `s` (ส, `#` ซ ศ ษ). `l` klingend, `f`, `ch`, `s` hart. Vor `l`, `f`, `ch` entfällt ็. | 2026-12-09 | bestätigt |
 | E6 | Groß- und Kleinschreibung am Silbenanfang ist optional. Kleinschreibung trifft keine Aussage (erster Buchstabe der Tabelle oder `#`). Ein Großbuchstabe wählt die hohe Klasse, bei tiefen Sonoranten mit ห davor. Er wirkt nur, wo es zum Anlaut eine hohe Variante gibt (k, ch, p, s, t, f, h und die tiefen Sonoranten); bei g, j, b, bp, d, dt bleibt er wirkungslos. | 2026-12-09 | bestätigt |
 | E7 | Der Großbuchstabe wirkt je Silbe; ein Treffer muss in allen Silben passen. Ein Großbuchstabe mitten in einer Silbe zählt wie ein Kleinbuchstabe. Bleibt nach dem Filter kein Treffer, laufen die Silbenregeln für das ganze Wort; die Großbuchstaben wirken dort weiter. | 2026-12-09 | bestätigt |
+| E8 | `ɔi` und `ɔɔi` ergeben ◌อย, mit `#` ◌็อย. | 2026-12-10 | bestätigt |
+| E9 | ASCII-Eingabe: `ʉ` = `eu`, `ɛ` = `ae`, `ɔ` = `or` oder `O`, `ə` = `er` oder `oe`. Länge durch Verdopplung des ersten Buchstabens. `O` in Vokalposition bedeutet immer `ɔ`. | 2026-12-10 | bestätigt |
+| E10 | Akzentformen und Ziffern sind gleichwertig: 1 mittel, 2 tief, 3 fallend, 4 hoch, 5 steigend. Akzentzeichen `` ` `` tief, `^` fallend, `'` hoch, `~` steigend. | 2026-12-10 | bestätigt |
+| E11 | Ein vokalischer Silbenanlaut erhält automatisch อ. `reu#` ergibt ฤ, `reeu#` ฤๅ, `leu#` ฦ, `leeu#` ฦๅ. Ohne `#` ergeben sich รึ, รือ, ลึ, ลือ. | 2026-12-10 | bestätigt |
+| E12 | Ziffern außerhalb der direkten Tonposition werden Thai-Ziffern. `+` ergibt ๆ, `*` ergibt ฯ, `$` ergibt ฿. | 2026-12-10 | bestätigt |
+| E13 | Das Zählzeichen ist `#`. | 2026-12-10 | bestätigt |
+| E14 | Quelle der Rangfolge bei Homophonen ist Phupha (Thai Word Frequency Dataset, Common Crawl, Lizenz CC0). Hinweis in NOTICE.md, sobald die Wörterbuchdatei gebaut wird. | 2026-12-10 | bestätigt |
+| E15 | Die Regelausgabe ist keine Stichwahl bei mehrdeutigen Schlüsseln. Sie dient nur als Rückfall (W5). | 2026-12-10 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
-- A1: Durchzählen mit `#`, Reihenfolge der Zeichenliste.
+- A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
 - A2: entfällt, siehe E6.
-- A3: Tonzeichen optional: `` ` `` tief, `^` fallend, `'` hoch, `~` steigend; mittlerer Ton unmarkiert; Akzentformen wie `mâi` werden erkannt.
+- A3: entfällt, siehe E10.
 - A4: `y##` wählt อย (อย่า, อยู่, อยาก).
-- A5: `ɔi` ergibt ◌อย (Zeichenliste bisher ◌็อย).
+- A5: entfällt, siehe E8.
 - A6: Unbekannte Zeichen bleiben unverändert.
 
 ## Wörterbuch, Stufe 2 (Entwurf)
@@ -30,7 +38,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | W1 | Quelle: englisches Wiktionary über kaikki.org, Feld Paiboon. |
 | W2 | Schlüssel: Paiboon in Kleinbuchstaben, Silben mit `-`, ohne Bindestrich am Rand; einmal mit, einmal ohne Ton. |
 | W3 | Wörter mit `#` werden nicht nachgeschlagen. Großbuchstaben filtern die Treffer nach Klasse (E6, E7). |
-| W4 | Mehrere Treffer: Hauptwort vor Variante, danach weitere Rangfolge offen (thai-fragen.md). |
+| W4 | Mehrere Treffer: Hauptwort vor Variante (W8), danach absteigende Häufigkeit (E14), danach alphabetisch nach Thai-Schreibung; Wörter ohne Häufigkeit am Ende. Die Regelausgabe entscheidet nicht (E15). |
 | W5 | Ohne Treffer gelten die Silbenregeln. |
 | W6 | Eigene Datei außerhalb von `src/`, eigene Lizenzdatei, Eintrag in NOTICE.md. Wiktionary-Text steht unter CC BY-SA 4.0 und GFDL. |
 | W7 | Erzeugung durch ein Skript unter `tools/`. |

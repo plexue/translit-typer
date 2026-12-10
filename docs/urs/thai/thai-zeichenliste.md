@@ -4,7 +4,7 @@ Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingab
 Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen. Die Reihenfolge beim Durchzählen ist eine Annahme (geschätzte Häufigkeit, nicht belegt). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
 
 ## Durchzählen
-Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zum nächsten weiter. Vorläufiges Zählzeichen: # (Favorit des Nutzers, nicht abschließend entschieden). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben. Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
+Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zum nächsten weiter. Zählzeichen: # (bestätigt 2026-12-10, thai.md E13). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben. Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
 
 ## Konsonanten im Anlaut
 | Paiboon | Anzahl | 1 | # | ## | ### | #### | ##### |
@@ -30,9 +30,9 @@ Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der ers
 | k | 5 | ค tief | ข hoch | ฆ tief | ฅ tief (veraltet) | ฃ hoch (veraltet) | |
 | t | 6 | ท tief | ถ hoch | ธ tief | ฑ tief | ฐ hoch | ฒ tief |
 
-Nicht zugeordnet: อ (mittel, im Anlaut stumm), Eingabe offen. ฤ, ฦ, ฤๅ, ฦๅ gelten als รึ, รือ, ลึ, ลือ.
+Anlaut อ (mittel, im Anlaut stumm): wird bei vokalischem Silbenanfang automatisch gesetzt. ฤ, ฦ, ฤๅ, ฦๅ: `reu#`, `reeu#`, `leu#`, `leeu#`; ohne # gelten sie als รึ, รือ, ลึ, ลือ (E11, bestätigt 2026-12-10, thai.md).
 
-## Vokale (Paiboon-Wert aus Wiktionary, Eingabe offen)
+## Vokale (Paiboon-Wert aus Wiktionary, ASCII-Eingabe siehe thai.md E9)
 | Nr. | Offen | Geschlossen | Paiboon |
 |---|---|---|---|
 | 1 | ◌ะ | ◌ั | a |
@@ -64,7 +64,7 @@ Nicht zugeordnet: อ (mittel, im Anlaut stumm), Eingabe offen. ฤ, ฦ, ฤๅ
 | 27 | ใ◌ | – | ai |
 | 28 | เ◌า | – | ao |
 
-Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌็อย ɔi (Entwurf, offen: Prototyp ◌อย, siehe thai-fragen.md), ◌อย ɔɔi, เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
+Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
 ## Auslaute (E5 bestätigt 2026-12-09, thai.md)
 | Paiboon | Anzahl | 1 | # | ## | ### |
@@ -84,8 +84,5 @@ Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eing
 | tief | mittel | hoch | fallend | fallend | hoch | – | – |
 
 ## Offene Punkte
-- Zählzeichen (# ist Favorit).
-- Eingabe für ʉ, ɛ, ɔ, ə und für die Tonzeichen (ASCII).
-- Eingabe für den stummen Anlaut อ.
-- ฤ, ฦ, Ziffern, Sonderzeichen.
+- Auslaute k, t, p, n, m, ng (thai-fragen.md, Frage 12).
 - Primärquelle Paiboon Publishing lesen.
