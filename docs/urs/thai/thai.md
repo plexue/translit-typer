@@ -33,6 +33,8 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E23 | Das Zählzeichen `#` hinter einem Konsonanten schaltet dessen Varianten im Kreis durch, am Silbenanfang und am Silbenende. Ein Kleinbuchstabe dreht durch alle Varianten der Gruppe in der Reihenfolge der Zeichenliste. Ein Großbuchstabe am Silbenanfang dreht nur durch die Varianten der hohen Klasse (E6). Nach der letzten Variante folgt wieder die erste, zum Beispiel `h##` = ห, `K##` = ข und bei `t` im Auslaut die elfte Eingabe wieder ด. Die Bedeutung von `#` hinter Vokalen (E2, E8, E11) bleibt unverändert. | 2026-12-10 | bestätigt |
 | E24 | Das Zeichen ใ wird mit `ai#` eingegeben, ไ mit `ai`. Das `#` hinter dem Vokal ist ein Umschalter wie bei ◌็อ (E2). Die Drehung nach E23 gilt nur für Konsonanten. | 2026-12-10 | bestätigt |
 | E25 | `ia`, `ʉa` und `ua` ohne Doppelung wählen die lange Form (เ◌ีย, เ◌ือ, ◌ัว), wenn das Wörterbuch kein Wort mit der kurzen Form (เ◌ียะ, เ◌ือะ, ◌ัวะ) kennt. Die kurze Form gilt nur, wenn ein Wort sie belegt. Die doppelte Schreibung `iia`, `ʉʉa`, `uua` (E20) wählt immer die lange Form. | 2026-12-10 | bestätigt |
+| E26 | Nach `oor` ergibt `n#` die Form ◌ร ohne อ (`joorn#` = จร, `goorn#` = กร). `oorn` ohne `#` bleibt ◌อน. Die Regel gilt nur für ɔɔ. | 2026-12-10 | bestätigt |
+| E27 | Ro han (ร หัน) wird mit `a#` direkt hinter dem Vokal eingegeben, nur in geschlossener Silbe: `ga#m` = กรรม, `t##a#m` = ธรรม, `pa#k#` = พรรค. Bei Auslaut `n` ist das น mitgemeint: `sa#n` ergibt สรร, nicht สรรน. Ohne Endkonsonant gilt ◌ั. Die Drehung nach E23 gilt nur für Konsonanten (wie E24). | 2026-12-10 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
