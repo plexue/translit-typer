@@ -1,6 +1,6 @@
 # Akzente im Altkirchenslavischen (`cu`), Fragen Version 1.8.2
 
-Stand: 2026-11-29. Aufgeteilt am 2026-11-29 aus `docs/urs-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen. Die Entscheidungen E1 bis E10 stehen in `akzente-cu-e01-e10.md`, die Entscheidungen E11 bis E32 in `akzente-cu-e11-e32.md`, die Entscheidungen ab E33 in `akzente-cu.md`, die Zeichenliste in `akzente-cu-zeichenliste.md`.
+Stand: 2026-11-29. Aufgeteilt am 2026-11-29 aus `docs/urs/altkirchenslawisch/altkirchenslawisch.md`; Inhalt wörtlich übernommen. Die Entscheidungen E1 bis E10 stehen in `altkirchenslawisch-e01-e10.md`, die Entscheidungen E11 bis E32 in `altkirchenslawisch-e11-e32.md`, die Entscheidungen ab E33 in `altkirchenslawisch.md`, die Zeichenliste in `altkirchenslawisch-zeichenliste.md`.
 
 ## Fragen (vor dem Bauen vorlegen)
 
