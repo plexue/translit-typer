@@ -56,6 +56,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E46 | Rangfolge bei mehreren Wörterbuchtreffern: Hauptwort vor Variante (W8), danach absteigende Häufigkeit (E14), danach der Treffer, dessen Thai-Schreibung der Regelausgabe der Silbenregeln entspricht, danach alphabetisch nach der Thai-Schreibung. Die Regelausgabe überstimmt weder den Hauptwort-Vorrang noch die Häufigkeit. Ohne Treffer bleibt sie der Rückfall (W5). Ersetzt E15. Grundlage: Messung 2026-12-11 (Abschnitt Messwerte Rangfolge). | 2026-12-11 | bestätigt |
 | E47 | Einträge aus nur einem Thai-Zeichen (Buchstabennamen wie ก, น, ด) kommen nicht ins Wörterbuch. Ihre Häufigkeit ist die des Zeichens im Text und stellt sie vor das Wort (น vor นอ bei `noor`). Das Erzeugungsskript (W7) lässt sie aus. Ein Wort aus einem Buchstaben mit Vokal- oder Tonzeichen (zum Beispiel ก็) zählt zwei Zeichen und bleibt. | 2026-12-11 | bestätigt |
 | E48 | Hat bei mehreren Wörterbuchtreffern das Hauptwort keine Häufigkeit und eine Variante eine, steht die Variante vor dem Hauptwort (Ausnahme zu W8; sonst gilt E46). Hat das Hauptwort eine Häufigkeit, bleibt es vor der Variante, auch wenn diese häufiger ist, weil sonst Kurzformen und Wortteile wie ธุร und ชีว vorn stünden. Grundlage: Messung 2026-12-11 (Abschnitt Messwerte W8), betroffen sind 13 Gruppen je Modus. | 2026-12-11 | bestätigt |
+| E49 | Ro han (`a#` mit Endkonsonant, E27) schreibt kein Tonzeichen. Ein gesetzter Ton wird wie bei nicht schreibbarem Ton (E28) ignoriert: `ga#m1` ergibt กรรม. Ohne Endkonsonant gilt ◌ั (E27) und der Ton wie bei jeder Silbe. Grundlage: Messung 2026-12-11 (Abschnitt Messwerte Ro han). | 2026-12-11 | Entwurf |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
@@ -105,3 +106,9 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - Beispiele, in denen die Variante üblich ist: เชอร์รี่ gegen เชอร์รี, เนคไท gegen เน็กไท, ตุ๊กตุ๊ก gegen ตุ๊ก ๆ, น้ำมนต์ gegen น้ำมนตร์. Beispiele für Kurzform oder Wortteil: ธุร gegen ธุระ, ชีว gegen ชีวะ, อัศว gegen อัศวะ (Einschätzung, nicht gemessen).
 - Die übrigen Gruppen mit Umkehrung sind nicht einzeln durchgesehen (Liste thai-w8.tsv, außerhalb des Repositorys).
 - Quelle: Messskript außerhalb des Repositorys; Zahlen aus der Ausgabe des Nutzers.
+
+## Messwerte Ro han (Stand 2026-12-11, Rohdaten kaikki.org, 21.085 Thai-Zeilen)
+- Wörter mit รร: 391, davon 390 mit Paiboon; mit Tonzeichen 68 (alle mit Paiboon).
+- Stellung des Tonzeichens: zwischen erstem Konsonanten und รร 0, direkt nach รร 10, sonstige 58.
+- Die 10 Wörter „nach รร“ sind zwei getrennte Silben (ร am Ende der einen, ร am Anfang der nächsten), zum Beispiel การร้อน (`gaan-rɔ́ɔn`), keine Ro han. In den 25 durchgesehenen Wörtern der Gruppe „sonstige“ steht das Tonzeichen auf einer anderen Silbe als der Ro-han-Silbe (zum Beispiel ไม้บรรทัด, ผู้รับพินัยกรรม); die übrigen 33 sind nicht einzeln durchgesehen.
+- Quelle: Messskript außerhalb des Repositorys; Liste thai-rorhan.tsv; Zahlen aus der Ausgabe des Nutzers.
