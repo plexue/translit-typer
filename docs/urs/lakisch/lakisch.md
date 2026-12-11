@@ -19,7 +19,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | LBE1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, Palochka `\|`. Neu: `ae` und `ä` für Аь, `oe` und `ö` für Оь nach Tschetschenisch T4. Offen: F1 | Annahme (2026-12-11) |
 | LBE2 | Welche Zeichen stehen in der Zeichenliste? | Die 48 Buchstaben der Wikipedia-Tabelle und die sechs Doppelbuchstaben Кк, Сс, Тт, Хьхь, Цц und Чч aus der Vergleichstabelle (48 + 6 = 54, von Hand gezählt; Пп steht schon in den 48). Wikipedia nennt "48 Buchstaben, später 54" | Annahme (2026-12-11) |
 | LBE3 | Doppelbuchstaben? | Eigene Zeilen, Eingabe als Folge der Einzelbuchstaben (`kk`, `pp`, `ss`, `tt`, `xjxj`, `cc`, `chch`). Offen: F2 | Annahme (2026-12-11) |
-| LBE4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| LBE4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | LBE5 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | LBE6 | Welche Schriften? | Nur Kyrillisch. Die Lateinschrift der 1930er Jahre und die arabische Schrift sind nicht Teil dieser URS | Annahme (2026-12-11) |
 | LBE7 | Verhältnis zu Darginisch | `lbe` bekommt eine eigene Tabelle und ist nicht mehr zeichengleich mit `dar`. Offen: F3 | Annahme (2026-12-11) |
@@ -33,7 +33,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 25 Zeilen ohne Beispiel, die übrigen mit ein bis zwei (B10).
 - IPA für Ф, Х und Хъ nachtragen.
 - Fragen F1 bis F4 in `lakisch-fragen.md`.

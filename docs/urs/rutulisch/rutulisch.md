@@ -19,7 +19,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | RUT1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, `dj` für Дж, `dz` für Дз, `ue` und `ü` für Уь, Palochka `\|`. Offen: F1 | Annahme (2026-12-11) |
 | RUT2 | Welche Zeichen stehen in der Zeichenliste? | Die 51 Buchstaben der kyrillischen Alphabetliste der Wikipedia (von Hand gezählt) und als Zusatzzeile Аь (siehe RUT3) | Annahme (2026-12-11) |
 | RUT3 | Аь | Die Alphabetliste der Wikipedia hat kein Аь, die Vergleichstabelle derselben Seite führt Аь [æ] mit lateinischem Ә. Die Zeichenliste führt Аь als Zusatzzeile mit der Eingabe `ae`, `ä` (Muster Tabasaranisch im Code). Offen: F2 | Annahme (2026-12-11) |
-| RUT4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| RUT4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | RUT5 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | RUT6 | Welche Schriften? | Nur Kyrillisch. Das lateinische Rutulisch in Aserbaidschan ist nicht Teil dieser URS | Annahme (2026-12-11) |
 
@@ -32,7 +32,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 34 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
 - Fragen F1 bis F3 in `rutulisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "rutulisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
