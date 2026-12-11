@@ -25,7 +25,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 
 ## Hinweise
 
-- Die IPA-Schreibweise der Wikipedia-Tabelle ist uneinheitlich (zum Beispiel Kъ [q:], Kь [qʼ], Ё [ɵ]); sie ist in der Zeichenliste unverändert übernommen.
+- Die IPA-Schreibweise der Wikipedia-Tabelle ist uneinheitlich (zum Beispiel Къ [q:], Кь [qʼ], Ё [ɵ]); sie ist in der Zeichenliste unverändert übernommen.
 - Die Spalte "Latein" der Zeichenliste entfällt (Abweichung von Z1): Es wurde keine Latein-Quelle für die Eingabe festgelegt.
 - Darginisch kennt weitere Dialekte und Varianten (Wikipedia: Dargin languages). Die URS gilt für das Alphabet der Schriftsprache.
 
