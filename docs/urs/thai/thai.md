@@ -41,12 +41,18 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E31 | Bei nicht schreibbarem Ton (E28) kommen die Kandidaten in der Reihenfolge der Häufigkeit des Buchstabens, nicht in der Reihenfolge der Zeichenliste. Grundlage ist die ThaiStat-Rangliste der Universität Chulalongkorn (wiedergegeben von gorgai.net): ข vor ฃ, ถ vor ฐ. Eine Messung an den Wörterbuchdaten ersetzt die Reihenfolge, sobald es sie gibt. Beispiele: `taa5` ergibt ถา, `kaa5` ergibt ขา. | 2026-12-11 | bestätigt, Reihenfolge Annahme |
 | E32 | Cluster: Ein Anlaut und `r`, `l` oder `w` direkt hintereinander ergeben einen Cluster. Kernwörter: `gr` กร, `gl` กล, `gw` กว, `kr` คร, `Kr` ขร, `kl` คล, `Kl` ขล, `kw` คว, `Kw` ขว, `bpr` ปร, `bpl` ปล, `dtr` ตร, `pr` พร, `pl` พล, `Pl` ผล. Fremdwörter: `fr` ฟร, `fl` ฟล, `br` บร, `bl` บล, `dr` ดร, `tr` ทร (Annahme). Der Ton richtet sich nach der Klasse des ersten Buchstabens. `-` trennt (`g-r` ist kein Cluster). `#` wirkt im Cluster nicht. Der Tonwechsel nach E28 gilt nur, wenn der Cluster mit dem anderen Buchstaben existiert (คร zu ขร, คล zu ขล, คว zu ขว, พล zu ผล); sonst bleibt der Buchstabe und das Wort ohne Tonzeichen. Das Wörterbuch hat Vorrang. Falsche Cluster (จร, ทร, สร, ศร) und ทร in ทราบ und โทร kommen aus dem Wörterbuch. | 2026-12-11 | bestätigt, `tr` Annahme |
 | E33 | Die Paiboon-Eingabe ist ein eigenes Schema mit der ID `thp` und dem Label "Thai (Paiboon)". `th` bleibt die Rota-Belegung. | 2026-12-11 | bestätigt |
+| E34 | `y` dreht durch ย, ญ, อย und wieder ย (`y` ย, `y#` ญ, `y##` อย). Damit ist A4 bestätigt. อย hat die Klasse mittel (Annahme). Im Wörterbuch kommt อ bei den vier Wörtern อย่า, อยู่, อย่าง und อยาก automatisch (Schlüssel `yaa2`, `yuu2`, `yaang2`, `yaak`, Rangfolge nach W4); in den Silbenregeln gibt es das อ nur mit `y##`. | 2026-12-11 | bestätigt, Klasse Annahme |
+| E35 | Ein Großbuchstabe bei den tiefen Sonoranten dreht nur durch Varianten, für die es ห davor gibt: `Y` หย, `Y#` หญ, `Y##` wieder หย; `N` หน, `M` หม, `Ng` หง, `R` หร, `L` หล, `W` หว. Für ณ und ฬ gibt es kein ห davor, daher bleiben `N#` bei หน und `L#` bei หล. | 2026-12-11 | bestätigt |
+| E36 | Lebend sind Silben auf klingenden Auslaut (`n`, `m`, `ng`), auf lange offene Vokale und auf Vokale mit Gleitlaut: ไ◌, ใ◌, เ◌า, ◌ำ, ◌ัย sowie alle Diphthonge auf `y` oder `w`. Tot sind Silben auf harten Auslaut (`k`, `t`, `p`, `f`, `ch`, `s`, `j`) und kurze offene Vokale. | 2026-12-11 | bestätigt |
+| E37 | Ohne Tonziffer und ohne Akzent entsteht kein Tonzeichen, und E28 greift nicht. | 2026-12-11 | bestätigt |
+| E38 | Bei gesetztem Tonzeichen entfällt ็ auch bei เ◌็ und แ◌็ (erweitert E2). | 2026-12-11 | bestätigt |
+| E39 | ◌ัย wird mit `ay` eingegeben; ไ bleibt `ai`, ใ bleibt `ai#` (E24). | 2026-12-11 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
 - A2: entfällt, siehe E6.
 - A3: entfällt, siehe E10.
-- A4: `y##` wählt อย (อย่า, อยู่, อยาก).
+- A4: entfällt, siehe E34.
 - A5: entfällt, siehe E8.
 - A6: Unbekannte Zeichen bleiben unverändert; für Satzzeichen gilt E30.
 

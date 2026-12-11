@@ -55,6 +55,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Klassen, Paiboon
 | 42 | ฬ | l | `l#` | tief; Paiboon l | `ju-l#aa` → จุฬา (Name); `gii-l#aa` → กีฬา (Annahme) | Entwurf (2026-12-10) |
 | 43 | อ | ʔ | automatisch bei vokalischem Anlaut (E11) | mittel, im Anlaut stumm | `aang2` → อ่าง (Name); `aa` → อา, `an` → อัน (Annahme) | Entwurf (2026-12-10) |
 | 44 | ฮ | h | `h#` | tief; Paiboon h | `nok-h#uuk` → นกฮูก (Name); `h#oor` → ฮอ (Annahme) | Entwurf (2026-12-10) |
+| 45 | อย | j | `y##` | mittel (อ นำ, E34); Paiboon y | `y##aa2` → อย่า, `y##uu2` → อยู่, `y##aak` → อยาก (Annahme, Wörter aus A4) | Entwurf (2026-12-11) |
 
 Anlaut อ (mittel, im Anlaut stumm): wird bei vokalischem Silbenanfang automatisch gesetzt. ฤ, ฦ, ฤๅ, ฦๅ: `reu#`, `reeu#`, `leu#`, `leeu#`; ohne # gelten sie als รึ, รือ, ลึ, ลือ (E11, bestätigt 2026-12-10, thai.md).
 
@@ -92,8 +93,9 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), 
 | 27 | ใ◌ | [aj] | `ai#` | Paiboon ai; nur etwa 20 Wörter (E24) | `jai#` → ใจ, `nai#` → ใน (Annahme) | Entwurf (2026-12-10) |
 | 28 | เ◌า | [aw] | `ao` | Paiboon ao | `rao` → เรา, `dtao2` → เต่า, `Kao` → เขา (Annahme) | Entwurf (2026-12-10) |
 | 29 | ◌รร | [an] / [a] | `a#` | Paiboon a; Ro han, Schreibung von /a/ in Sanskritwörtern; nur geschlossen; bei Auslaut `n` ist das น mitgemeint (E27) | `ga#m` → กรรม, `t##a#m` → ธรรม, `pa#k#` → พรรค, `sa#n` → สรร (Annahme) | Entwurf (2026-12-10) |
+| 30 | ◌ัย | [aj] | `ay` | Paiboon ai; ไ◌ bleibt `ai` (E24, E39) | `p##ay` → ภัย, `chay` → ชัย (Annahme) | Entwurf (2026-12-11) |
 
-Diphthonge: ◌ัย ai, ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
+Diphthonge: ◌ัย ay (E39), ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
 ## Auslaute (Z8, thai.md E5, E16, E22, E26)
 Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte, Auslaute), vollständig; Wiktionary "Appendix:Thai script" (IPA), vollständig; Wikipedia "Thai script", Ausschnitt; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Ausschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig. IPA: [k̚], [t̚], [p̚] sind nicht gelöste Verschlusslaute. Hart heißt tote, klingend lebende Silbe. Die Eingabe folgt E5 und E16, das Durchzählen E23. Beispiele: alle aus den Regeln abgeleitet (Annahme); Zeilen ohne belegtes Wort stehen allein mit dem Buchstaben. Abweichungen der Quellen: Wikipedia nennt ฉ als Auslaut nie belegt, Wiktionary setzt den Wert in Klammern (nur theoretisch); die Zeile 30 bleibt wegen E5 und E16. Wikipedia nennt bei ล neben [n] auch [w].
@@ -207,6 +209,8 @@ Bei ห davor (ห นำ) steht das Tonzeichen auf dem tiefen Buchstaben (Wikip
 | hoch | steigend | tief | tief | tief | fallend | – | – |
 | mittel | mittel | tief | tief | tief | fallend | hoch | steigend |
 | tief | mittel | hoch | fallend | fallend | hoch | – | – |
+
+Lebend und tot (E36): lebend sind Silben auf n, m, ng, auf lange offene Vokale und auf Vokale mit Gleitlaut (ไ◌, ใ◌, เ◌า, ◌ำ, ◌ัย, Diphthonge auf y oder w); tot sind Silben auf k, t, p, f, ch, s, j und kurze offene Vokale. Ohne Tonziffer und ohne Akzent steht kein Tonzeichen (E37). Bei gesetztem Tonzeichen entfällt ็ auch bei เ◌็ und แ◌็ (E38).
 
 ## Offene Punkte
 - Abgleich von ็ mit den Silbenregeln: Test in #373 (thai.md E16).
