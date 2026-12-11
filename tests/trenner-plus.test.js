@@ -7,7 +7,7 @@ const { SCHEMES, EXAMPLES } = require(latest("engine"));
 
 const IDS = Object.keys(SCHEMES);
 const BACKSLASH_OWN = new Set(["xs"]);
-const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "xs", "mni"]);
+const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "xs", "mni", "thp"]);
 const PAIRS = ["k+t", "s+h", "a+b", "n+g"];
 
 const conv = (id, s) => SCHEMES[id].convert(s);

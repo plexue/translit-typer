@@ -42,7 +42,7 @@ function convertGeneric(text, id) {
 }
 
 /* Trenner +: Zwischen zwei Zeichen ohne Leerraum wirkt + wie \ (docs/urs-allgemein/trenner-plus.md, T2, T9 bis T11, T14, T15) */
-const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "xs", "mni"]);
+const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "xs", "mni", "thp"]);
 const TW_BEFORE = /[\p{L}\p{M}'`\\]/u;
 const TW_END = /^(?:an|in|un)(?![\p{L}\p{M}'`\\])/iu;
 const TW_END_ARN = /^(?:an|in|un)(?![\p{L}\p{M}\p{N}'`\u02BB\u02BC\u02BE\u02BF\\_-])/iu;
