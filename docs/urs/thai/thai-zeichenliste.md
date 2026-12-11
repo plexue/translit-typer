@@ -4,7 +4,7 @@ Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingab
 Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen und nicht verwendet; die Paiboon-Werte stammen aus Wiktionary (thai.md E18). Das Wiktionary-Feld Paiboon ist eine Mischform aus Paiboon und Paiboon+ (bestätigt, thai.md E20, thai-fragen.md Frage 13). Die Reihenfolge beim Durchzählen der Anlaute ist eine Annahme (geschätzte Häufigkeit, nicht belegt); die der Auslaute k, t, p, n, m, ng, j ist gemessen (thai.md E16). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
 
 ## Durchzählen
-Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zur nächsten Variante weiter, nach der letzten wieder zur ersten (bestätigt 2026-12-10, thai.md E23); ein Kleinbuchstabe dreht durch alle Varianten, ein Großbuchstabe durch die der hohen Klasse. Zählzeichen: # (bestätigt 2026-12-10, thai.md E13). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben. Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
+Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zur nächsten Variante weiter, nach der letzten wieder zur ersten (bestätigt 2026-12-10, thai.md E23); ein Kleinbuchstabe dreht durch alle Varianten, ein Großbuchstabe durch die der hohen Klasse. Zählzeichen: # (bestätigt 2026-12-10, thai.md E13). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben; ein Kleinbuchstabe ohne # kann bei nicht schreibbarem Ton die Klasse wechseln (E28). Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
 
 ## Konsonanten im Anlaut (Z8, thai.md E22)
 Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Klassen, Paiboon-Werte), vollständig; Wiktionary "Appendix:Thai script" (IPA, Buchstabennamen), vollständig; Wikipedia "Thai script", Ausschnitt; Omniglot, vollständig; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Ausschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), nur Kopfzeile. Beispiele: "Name" = Wort aus dem Namen des Buchstabens im Appendix, "Annahme" = aus den Regeln abgeleitet, nicht aus einer Quelle belegt. Eingabe: Die hohe Klasse wählt wahlweise ein Großbuchstabe (E6) oder die Zählung mit #; die Zählung nach einem Großbuchstaben ist bei ฃ und ฐ eine Annahme. Die Reihenfolge beim Durchzählen (Annahme, siehe oben) gilt unverändert.
@@ -139,6 +139,30 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte, A
 Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eingabe mit #. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) lösen die Regeln nicht; sie bleiben dem Wörterbuch.
 
 Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, thai.md E17). Mehrsilbige Wörter sind nicht gemessen. ็ entfällt nur vor l, f und ch; in den Daten steht es nur vor k, t, p, n, m und ng.
+
+## Leerzeichen und Satzzeichen (Z8, thai.md E29, E30)
+Quellen (Lesestand 2026-12-11): Unicode-Spezifikation (Format Characters), Ausschnitt; Issue #385. IPA entfällt (Eintrag "–"). Beispiele: aus den Regeln abgeleitet (Annahme). ‹ZWSP› steht für U+200B.
+
+| Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ZWSP (U+200B) | – | erstes Leerzeichen | Wortgrenze (E29) | `gin Kaao3` → กิน‹ZWSP›ข้าว (Annahme) | Entwurf (2026-12-11) |
+| 2 | Leerzeichen | – | jedes weitere Leerzeichen | E29 | `Pom5  gin` (zwei Leerzeichen) → ผม‹ZWSP›‹Leerzeichen›กิน (Annahme) | Entwurf (2026-12-11) |
+| 3 | `. , ! ? : ; ( ) [ ]` | – | gleiche Zeichen | unverändert (E30) | `Pom5 gin.` → ผม‹ZWSP›กิน. (Annahme) | Entwurf (2026-12-11) |
+| 4 | `"` | – | `"` | Anführungszeichen (E30) | `"Pom5"` → "ผม" (Annahme) | Entwurf (2026-12-11) |
+| 5 | `'` | – | `'` | nur hinter Silbenende Tonzeichen für hoch, sonst unverändert (E10, E30) | `bpaa'` → ป๊า; `'Pom5` → 'ผม (Annahme) | Entwurf (2026-12-11) |
+
+## Tonzeichen (Z8, thai.md E10, E22, E28)
+Quellen (Lesestand 2026-12-10): Wikipedia "Thai script", Ausschnitt (der Abschnitt "Tone" ist vollständig); Wiktionary "Thai romanization", vollständig; Wiktionary "Appendix:Thai script", vollständig (ohne Tonregeln); Omniglot, Text vollständig (die Regelübersicht ist ein Bild); [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), kein Tonabschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig (Konturen ohne Namen). Die Zuordnung der Konturen 55, 33, 11, 15, 51 zu den Namen ist eine Annahme. Beispiele: aus den Regeln abgeleitet (Annahme).
+
+| Nr. | Thai | IPA (Kontur) | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | (kein Zeichen) | 33, 11, 55, 51 oder 15 | `1` bis `5` oder Akzent | Ton aus Klasse, Länge und Silbentyp; nur, wenn die Tontabelle für die Kombination kein Zeichen braucht | `maa` → มา, `Kaao5` → ขาว, `luuk3` → ลูก (Annahme) | Entwurf (2026-12-10) |
+| 2 | ◌่ (mai ek) | 11 (hoch, mittel) / 51 (tief) | `2` oder `` ` `` bei hoher und mittlerer Klasse; `3` oder `^` bei tiefer Klasse | alle Klassen und Silbentypen | `bpaa2` → ป่า, `Kai2` → ไข่, `ngaai3` → ง่าย (Annahme) | Entwurf (2026-12-10) |
+| 3 | ◌้ (mai tho) | 51 (hoch, mittel) / 55 (tief) | `3` oder `^` bei hoher und mittlerer Klasse; `4` oder `'` bei tiefer Klasse | alle Klassen und Silbentypen | `baan3` → บ้าน, `maa4` → ม้า, `nam4` → น้ำ (Annahme) | Entwurf (2026-12-10) |
+| 4 | ◌๊ (mai tri) | 55 | `4` oder `'` | nur mittlere Klasse | `dto4` → โต๊ะ, `bpaa4` → ป๊า (Annahme) | Entwurf (2026-12-10) |
+| 5 | ◌๋ (mai chattawa) | 15 | `5` oder `~` | nur mittlere Klasse | `jaa5` → จ๋า, `bpaa5` → ป๋า (Annahme) | Entwurf (2026-12-10) |
+
+Bei ห davor (ห นำ) steht das Tonzeichen auf dem tiefen Buchstaben (Wikipedia). Wechsel nach E28 (Beispiele, Annahme): `kaa5` → ขา (ค ist nicht steigend schreibbar, ข ohne Zeichen schon), `naa2` → หน่า.
 
 ## Töne (Tonzeichen aus Klasse und Silbentyp)
 | Klasse | ohne Zeichen, lebend | ohne Zeichen, kurz tot | ohne Zeichen, lang tot | ◌่ | ◌้ | ◌๊ | ◌๋ |

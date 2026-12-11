@@ -1,6 +1,6 @@
 # Thai, Eingabe Paiboon (Stand 2026-12-09, Entwurf)
 
-Issue #366, Meilenstein 1.8.7. Die Rota-Belegung (`th`, "Thai (Rota, QWERTY Farang)") bleibt unverändert. Die Paiboon-Eingabe ist zusätzlich. Zeichen: thai-zeichenliste.md. Offene Fragen: thai-fragen.md.
+Issue #366, Meilenstein 1.8.7. Die Rota-Belegung (`th`, "Thai (Rota, QWERTY Farang)") bleibt unverändert, außer E29 und E30. Die Paiboon-Eingabe ist zusätzlich. Zeichen: thai-zeichenliste.md. Offene Fragen: thai-fragen.md.
 
 ## Ist-Stand
 Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenregeln, optionale Töne; die Messskripte sind nicht mehr vorhanden. Nichts davon ist im Repository.
@@ -35,6 +35,9 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E25 | `ia`, `ʉa` und `ua` ohne Doppelung wählen die lange Form (เ◌ีย, เ◌ือ, ◌ัว), wenn das Wörterbuch kein Wort mit der kurzen Form (เ◌ียะ, เ◌ือะ, ◌ัวะ) kennt. Die kurze Form gilt nur, wenn ein Wort sie belegt. Die doppelte Schreibung `iia`, `ʉʉa`, `uua` (E20) wählt immer die lange Form. | 2026-12-10 | bestätigt |
 | E26 | Nach `oor` ergibt `n#` die Form ◌ร ohne อ (`joorn#` = จร, `goorn#` = กร). `oorn` ohne `#` bleibt ◌อน. Die Regel gilt nur für ɔɔ. | 2026-12-10 | bestätigt |
 | E27 | Ro han (ร หัน) wird mit `a#` direkt hinter dem Vokal eingegeben, nur in geschlossener Silbe: `ga#m` = กรรม, `t##a#m` = ธรรม, `pa#k#` = พรรค. Bei Auslaut `n` ist das น mitgemeint: `sa#n` ergibt สรร, nicht สรรน. Ohne Endkonsonant gilt ◌ั. Die Drehung nach E23 gilt nur für Konsonanten (wie E24). | 2026-12-10 | bestätigt |
+| E28 | Ist der gewählte Ton für die Klasse des Anlauts nicht schreibbar (Tontabelle in `thai-zeichenliste.md`), wechselt die Silbenregel zu einem Buchstaben mit derselben Aussprache aus einer anderen Klasse, mit dem der Ton schreibbar ist; bei den tiefen Sonoranten (ng, y, n, m, r, l, w, ญ) ist das ห davor (ห นำ). Der Wechsel gilt nur für einen Kleinbuchstaben ohne `#`; ein Großbuchstabe (E6) oder ein Zählschritt mit `#` (E23) ist eine ausdrückliche Wahl und bleibt. Die Kandidaten kommen in der Reihenfolge der Zeichenliste, der erste schreibbare gilt. Findet das Wörterbuch das Wort (W3, W4), gilt dessen Schreibung; E28 wirkt nur im Rückfall (W5, E15). Gibt es keinen solchen Buchstaben, bleiben der Buchstabe und das Wort ohne Tonzeichen; das gilt auch für den mittleren Ton in toter Silbe, der in keiner Klasse schreibbar ist. | 2026-12-10 | bestätigt |
+| E29 | In der Thai-Eingabe (Paiboon und Rota) ergibt das erste Leerzeichen ein ZWSP (U+200B), jedes weitere Leerzeichen ein Leerzeichen. Im Wörterbuch bleiben die Leerzeichen. Im Code steht das ZWSP als \u200B. ZWSP und Leerzeichen begrenzen beide ein Wort für die Suche im Wörterbuch. Beim Abgleich mit mehrteiligen Wörterbucheinträgen zählt ein ZWSP wie ein Leerzeichen (Annahme). | 2026-12-11 | bestätigt, Abgleich Annahme |
+| E30 | Die Satzzeichen `. , ! ? : ; " ( ) [ ]` bleiben unverändert und werden nicht in Thai-Zeichen umgewandelt. Sie begrenzen ein Wort für die Wörterbuchsuche, erzeugen aber kein ZWSP. Ein Leerzeichen vor oder nach einem Satzzeichen folgt E29. `-` bleibt Silbentrenner (E1), mit Leerzeichen auf beiden Seiten steht es unverändert. `'` ist nur hinter einem Silbenende das Tonzeichen für hoch (E10) und steht sonst unverändert; als Anführungszeichen gilt `"`. | 2026-12-11 | Entwurf |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
@@ -42,7 +45,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - A3: entfällt, siehe E10.
 - A4: `y##` wählt อย (อย่า, อยู่, อยาก).
 - A5: entfällt, siehe E8.
-- A6: Unbekannte Zeichen bleiben unverändert.
+- A6: Unbekannte Zeichen bleiben unverändert; für Satzzeichen gilt E30.
 
 ## Wörterbuch, Stufe 2 (Entwurf)
 | Nr. | Entwurf |
