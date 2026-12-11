@@ -57,6 +57,9 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E47 | Einträge aus nur einem Thai-Zeichen (Buchstabennamen wie ก, น, ด) kommen nicht ins Wörterbuch. Ihre Häufigkeit ist die des Zeichens im Text und stellt sie vor das Wort (น vor นอ bei `noor`). Das Erzeugungsskript (W7) lässt sie aus. Ein Wort aus einem Buchstaben mit Vokal- oder Tonzeichen (zum Beispiel ก็) zählt zwei Zeichen und bleibt. | 2026-12-11 | bestätigt |
 | E48 | Hat bei mehreren Wörterbuchtreffern das Hauptwort keine Häufigkeit und eine Variante eine, steht die Variante vor dem Hauptwort (Ausnahme zu W8; sonst gilt E46). Hat das Hauptwort eine Häufigkeit, bleibt es vor der Variante, auch wenn diese häufiger ist, weil sonst Kurzformen und Wortteile wie ธุร und ชีว vorn stünden. Grundlage: Messung 2026-12-11 (Abschnitt Messwerte W8), betroffen sind 13 Gruppen je Modus. | 2026-12-11 | bestätigt |
 | E49 | Ro han (`a#` mit Endkonsonant, E27) schreibt kein Tonzeichen. Ein gesetzter Ton wird wie bei nicht schreibbarem Ton (E28) ignoriert: `ga#m1` ergibt กรรม. Ohne Endkonsonant gilt ◌ั (E27) und der Ton wie bei jeder Silbe. Grundlage: Messung 2026-12-11 (Abschnitt Messwerte Ro han). | 2026-12-11 | bestätigt |
+| E50 | Wörterbuchschlüssel und Ton: Der Schlüssel eines Wortes trägt je Silbe die Tonziffer 1 bis 5 (1 mittel, E10). Eine Silbe ohne Tonangabe in der Eingabe passt zu jedem Ton dieser Silbe, eine Silbe mit Tonangabe nur zu demselben Ton. Ein zweiter Schlüssel ohne Ton entfällt. | 2026-12-11 | bestätigt |
+| E51 | Trenner beim Abgleich: Beim Abgleich mit dem Wörterbuch bleiben Bindestriche in der Eingabe und im Schlüssel unberücksichtigt; `saawatdii` und `saa-wat-dii` finden dasselbe Wort. Die Silbenregeln brauchen den Trenner weiter (E1). | 2026-12-11 | bestätigt |
+| E52 | Laden: Die Wörterbuchdatei wird erst beim ersten Gebrauch von `thp` geladen (E21). Die Umwandlung wartet nicht auf die Datei: Bis sie geladen ist, gelten die Silbenregeln (W5), danach wird der Text neu umgewandelt. Schlägt das Laden fehl, gelten die Silbenregeln. | 2026-12-11 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
@@ -71,7 +74,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | Nr. | Entwurf |
 |---|---|
 | W1 | Quelle: englisches Wiktionary über die kaikki.org-Rohdaten, Paiboon aus `sounds[].roman` mit `raw_tags` = `Paiboon` (E17). |
-| W2 | Schlüssel: Paiboon in Kleinbuchstaben, Silben mit `-`, ohne Bindestrich am Rand; einmal mit, einmal ohne Ton. |
+| W2 | Schlüssel: Paiboon in Kleinbuchstaben, je Silbe mit Tonziffer (E50), Silben mit `-`, ohne Bindestrich am Rand; beim Abgleich zählen Bindestriche nicht (E51). |
 | W3 | Wörter mit `#` werden nicht nachgeschlagen. Großbuchstaben filtern die Treffer nach Klasse (E6, E7). |
 | W4 | Mehrere Treffer: Rangfolge nach E46 (Hauptwort vor Variante (W8), danach absteigende Häufigkeit (E14), danach der Treffer gleich der Regelausgabe, danach alphabetisch nach Thai-Schreibung); Wörter ohne Häufigkeit am Ende. |
 | W5 | Ohne Treffer gelten die Silbenregeln. |
