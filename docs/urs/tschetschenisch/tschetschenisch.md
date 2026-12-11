@@ -10,7 +10,7 @@ Gelesen am 2026-12-03: Die bisherige Umsetzung ist die Zeile `ce` in `src/04-cyr
 
 ## Stand
 
-Stand 2026-12-03: Die Entscheidungen T1 bis T16 sind getroffen. Offen: die Eingabe- und Ausgabelogik der arabischen Schrift im Typer (Zuordnung der übrigen Buchstaben, Doppelbuchstaben, Zeichen wie ر̤) und die Prüfung gegen `engine.js`. Alle Zuordnungen sind Dokumentationsentscheidungen, nicht gegen die Engine geprüft.
+Stand 2026-12-03: Die Entscheidungen T1 bis T17 sind getroffen. Offen: die Eingabe- und Ausgabelogik der arabischen Schrift im Typer (Zuordnung der übrigen Buchstaben, Doppelbuchstaben, Zeichen wie ر̤) und die Prüfung gegen `engine.js`. Alle Zuordnungen sind Dokumentationsentscheidungen, nicht gegen die Engine geprüft.
 
 ## Entscheidungen
 
@@ -24,7 +24,7 @@ Stand 2026-12-03: Die Entscheidungen T1 bis T16 sind getroffen. Offen: die Einga
 | T6 | И hat I i, Ы hat i. Was ergibt `i`? | `i` ergibt И. Ы bekommt `ı` (i ohne Punkt, U+0131). Ы kommt nur in Lehnwörtern vor | bestätigt (Nutzer 2026-12-03) |
 | T7 | Y steht für Й. Wie werden й plus Vokal und die Buchstaben Е, Ё, Ю, Я, Яь, Юь geschrieben? | Die getrennte Form ist Standard: `ya`, `yu`, `yo`, `ye`, `yae`, `yue` (auch `yä`, `yü`) ergeben йа, йу, йо, йе, йаь, йуь. Я, Ю, Ё, Яь, Юь stehen über `ya_`, `yu_`, `yo_`, `yae_`, `yue_` (auch `yä_`, `yü_`), wie bei Gagausisch F2. Е bleibt über `e` (T5) und `ie`. `+` und `\` bleiben als Trenner möglich (trenner-plus.md, T2). Ersetzt die früheren Fassungen mit `\` und mit `+` als Trenner für й plus Vokal | bestätigt (Nutzer 2026-12-11) |
 | T8 | Kh, Ph, Th, Ç, Ş, Ƶ, Ġ, Ẋ enden auf `h`. Wie wird Buchstabe plus ХӀ (`h`) getrennt? | `\` trennt: `k\h`, `p\h`, `t\h`, `c\h`, `s\h`, `z\h`, `g\h`, `x\h`. Р+ХӀ (`rh`) braucht keinen Trenner | bestätigt (Nutzer 2026-12-03) |
-| T9 | Palochka und Ausgabe | Ӏ hat J j. Ausgabe: Standard Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um (wie K15 im Kabardinischen, Issue #170) | bestätigt (Nutzer 2026-12-03) |
+| T9 | Palochka und Ausgabe | Ӏ hat J j. Ausgabe: Standard Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um (K15 im Kabardinischen, `docs/urs-1.8.8/palochka.md` B3). Der Button steht für alle Schriften mit Palochka bereit | bestätigt (Nutzer 2026-12-03; Zusatz Nutzer 2026-12-11) |
 | T10 | Ə ə (bei А) und Ŋ ŋ (bei Н) | Nicht eingebbar. `a` und `n` genügen. Beide Zeichen stehen nur in der Spalte "Latein" als Quellenangabe | bestätigt (Nutzer 2026-12-03) |
 | T11 | Eingabe für Ejektive, Ь und Ъ | Ejektive bleiben `q'`, `c'`, `ch'`. Ь ist `` ` `` (Backtick), Ъ ist ``` `` ``` (doppelter Backtick) | bestätigt (Nutzer 2026-12-03) |
 | T12 | Werden Юь und Яь aufgenommen? | Ja, mit dem Hinweis: Seit der Rechtschreibreform 2022 werden ю, я, юь, яь in einheimischen Wörtern durch йу, йа, йуь, йаь ersetzt (ru.wikipedia; die Quellen widersprechen sich teilweise, siehe Quellen) | bestätigt (Nutzer 2026-12-03) |
@@ -32,6 +32,7 @@ Stand 2026-12-03: Die Entscheidungen T1 bis T16 sind getroffen. Offen: die Einga
 | T14 | Wie werden die arabischen Vokale nach Position geschrieben? | Nach der Positionstabelle der Wikipedia-Quelle: am Wortanfang die Anlautform mit Alif-Träger, sonst die Form für Mitte und Ende (Tabelle in tschetschenisch-zeichenliste.md). Die Madda-Varianten bei А in Mitte und Ende entfallen | bestätigt (Nutzer 2026-12-03) |
 | T15 | Was geschieht mit Щ, Ы und Ь im arabischen Modus? | Sie haben keine arabische Form und werden nicht konvertiert. Die Eingabe bleibt als Latein-Zeichen stehen | bestätigt (Nutzer 2026-12-03) |
 | T16 | Welche arabischen Formen gelten, wenn die Quellen abweichen? | Die Vorlage (Vergleichstabelle der Wikipedia). Gleiche Formen bei verschiedenen Buchstaben (П und Ф, У und Уь, О und Оь, Ю und Юь, Я und Яь) bleiben so. Die Abweichungen stehen im Abschnitt "Abweichungen der arabischen Quellen" in tschetschenisch-zeichenliste.md | bestätigt (Nutzer 2026-12-03) |
+| T17 | Wie wird и+й eingegeben? | `ii` ergibt ий (Buchstabenfolge Ий). `iy` bleibt gleichwertig. Bei `iii` gilt die Zuordnung von links: `ii` plus `i` ergibt ийи | bestätigt (Nutzer 2026-12-11); `iii` Annahme |
 
 ## Quellen
 
