@@ -38,7 +38,7 @@ Stand 2026-12-04, aus plus-treffer.txt und plus-treffer-2.txt des Nutzers. Geles
 | 35h-meetei-mayek.js | Praefix `+ii`, `+e` und weitere |
 | 35a-xsampa.js | `_+` Diakritikum |
 
-Dazu `cu` (Akzent-Praefix, docs/urs-1.8.2/akzente-cu-e11-e32.md, E11).
+Dazu `cu` (Akzent-Praefix, docs/urs/altkirchenslawisch/altkirchenslawisch-e11-e32.md, E11).
 
 ## Offene Punkte
 

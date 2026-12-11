@@ -1,6 +1,6 @@
 # Akzente im Altkirchenslavischen (`cu`), Zeichenliste Version 1.8.2
 
-Stand: 2026-11-29. Status: Annahme, nicht gegen UTN #41 Abschnitt 2.4 geprüft; die Codepoints und Namen sind mit Python `unicodedata` (Unicode 15.0.0) geprüft (siehe unten). Aufgeteilt am 2026-11-29 aus `docs/urs-1.8.2/akzente-cu.md`; Inhalt wörtlich übernommen, danach am 2026-11-29 mit der Prüfung aktualisiert. Die Entscheidungen E3, E6 und E7 zu dieser Liste stehen in `akzente-cu-e01-e10.md`.
+Stand: 2026-11-29. Status: Annahme, nicht gegen UTN #41 Abschnitt 2.4 geprüft; die Codepoints und Namen sind mit Python `unicodedata` (Unicode 15.0.0) geprüft (siehe unten). Aufgeteilt am 2026-11-29 aus `docs/urs/altkirchenslawisch/altkirchenslawisch.md`; Inhalt wörtlich übernommen, danach am 2026-11-29 mit der Prüfung aktualisiert. Die Entscheidungen E3, E6 und E7 zu dieser Liste stehen in `altkirchenslawisch-e01-e10.md`.
 
 ## Zeichenliste (Annahme, nicht gegen UTN #41 Abschnitt 2.4 geprüft)
 
@@ -16,7 +16,7 @@ Gruppe 1: Akzente und Hauchzeichen
 | Psili | U+0486 | steht über dem Anfangsvokal |
 | Dasia | U+0485 | in einer Quelle als selten bezeichnet |
 | Kendema | U+030F | nur für den Buchstaben `ѷ`; nur in einer Tastaturbeschreibung gefunden, nicht in UTN #41 |
-| Kendema über `і` | U+0308 | UTN #41 Tabelle 13 (nur über eine Scribd-Kopie gelesen, nicht das Original); ergibt `ї`; nur über Namen, siehe E51 in `akzente-cu.md` |
+| Kendema über `і` | U+0308 | UTN #41 Tabelle 13 (nur über eine Scribd-Kopie gelesen, nicht das Original); ergibt `ї`; nur über Namen, siehe E51 in `altkirchenslawisch.md` |
 | Iso | U+0486 plus U+0301 | Reihenfolge: Psili, dann Akzent |
 | Apostrof | U+0486 plus U+0300 | wie Iso |
 | Großer Apostrof | U+0486 plus U+0311 | wie Iso |
