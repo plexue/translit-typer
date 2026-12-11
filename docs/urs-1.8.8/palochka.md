@@ -13,11 +13,11 @@ Befund (2026-12-02): Der Beispieltext in #126 nutzt an allen 17 Stellen Ӏ (U+04
 | Nr. | Frage | Antwort | Status | Datum |
 |-----|-------|---------|--------|-------|
 | B2 | Codepoint und Schreibung der Palochka | Vorschlag: U+04C0 (Ӏ) für Großbuchstaben, U+04CF (ӏ) für Kleinbuchstaben | Entwurf | 2026-12-02 |
-| B3 | Checkbox je Alphabet mit Palochka | „Groß-Klein-Schreibung oder nur groß“ (Wortlaut des Nutzers in #170); Standardwert und betroffene Schemata offen | Entwurf | 2026-12-02 |
+| B3 | Schalter je Alphabet mit Palochka | Ein Button (in #170 „Checkbox“ genannt) schaltet zwischen Standard (jede einzelne Palochka ergibt Ӏ, U+04C0) und Umgebungsmodus um (Ӏ, wenn direkt danach ein Großbuchstabe folgt, sonst ӏ, U+04CF; Regeln wie Kabardinisch K15). Der Button steht für alle Schriften mit Palochka bereit. Betroffene Schemata: Liste noch zu erheben | Button und Geltung für alle Schriften: bestätigt (Nutzer 2026-12-11); Standardwert bei den übrigen Schriften: Annahme | 2026-12-11 |
 
 ## Offene Punkte
 
-- Standardwert der Checkbox.
+- Standardwert bei den übrigen Schriften mit Palochka bestätigen (Annahme: wie K15 und T9).
 - Liste aller Schemata mit Palochka erheben.
 - Verhalten der Engine bei Groß-/Kleinschreibung prüfen (nicht gelesen).
 - Erledigt: #170 hat den Meilenstein 1.8.8 (Stand 2026-12-05); für neue Versionen gibt es keine `umfang.md`.

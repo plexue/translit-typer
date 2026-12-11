@@ -19,7 +19,7 @@ Kyrillisch, Latein, Arabisch und IPA aus der Wikipedia-Tabelle. In Klammern: lau
 | 9 | Ё ё | Yo yo | `yo_` | — | یوٓ | /jo/ | bestätigt (T7) | й+о als `yo` (T7) |
 | 10 | Ж ж | Ƶ ƶ | `zh`, `ƶ` | Ž ž | ج | /ʒ/, /d͡ʒ/ | bestätigt (T4) | з+хӀ als `z\h` (T8) |
 | 11 | З з | Z z | `z` | Z z | ز | /z/, /d͡z/ | bestätigt (T2) | |
-| 12 | И и | I i | `i` | I i | ای | /i/ | bestätigt (T6) | |
+| 12 | И и | I i | `i` | I i | ای | /i/ | bestätigt (T6, T17) | и+й als `ii` (T17) |
 | 13 | Й й | Y y | `y` | J j | ی | /j/ | bestätigt (T2) | |
 | 14 | К к | K k | `k` | K k | ک | /k/ | bestätigt (T2) | |
 | 15 | Кх кх | Q q | `q` | Q q | ق | /q/ | bestätigt (T2) | `qq` ergibt ккх (T13) |
@@ -93,7 +93,7 @@ Diese Folgen zählen laut Wikipedia nicht als eigene Buchstaben. Latein ist die 
 
 | Kyrillisch | Latein | Arabisch (vor 1925) | IPA | Eingabe |
 |------------|--------|---------------------|-----|---------|
-| Ий ий | Iy iy | یی | /iː/ | `iy`, ergibt sich aus и und й |
+| Ий ий | Iy iy | یی | /iː/ | `ii` (T17) und `iy`, ergibt sich aus и und й |
 | Кк кк | Kk kk | کک | /kː/ | `kk`, ergibt sich aus к und к |
 | Ккх ккх | Qq qq | قق | /qː/ | `qq`, eigener Eintrag (bestätigt T13): sonst wäre es кх plus кх |
 | Ккъ ккъ | — | — | /qʼː/ (aus T13 abgeleitet) | `qq'`, eigener Eintrag (bestätigt T13). Die BGN/PCGN-Tabelle nennt q̇ in ккъ, Wikipedia nicht |
