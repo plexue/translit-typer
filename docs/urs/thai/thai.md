@@ -1,0 +1,75 @@
+# Thai, Eingabe Paiboon (Stand 2026-12-09, Entwurf)
+
+Issue #366, Meilenstein 1.8.7. Die Rota-Belegung (`th`, "Thai (Rota, QWERTY Farang)") bleibt unverändert, außer E29 und E30. Die Paiboon-Eingabe ist zusätzlich. Zeichen: thai-zeichenliste.md. Offene Fragen: thai-fragen.md.
+
+## Ist-Stand
+Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenregeln, optionale Töne; die Messskripte sind nicht mehr vorhanden. Nichts davon ist im Repository.
+
+## Entscheidungen
+| Nr. | Entscheidung | Datum | Status |
+|---|---|---|---|
+| E1 | Silbentrenner ist `-` (nicht `\`). | 2026-12-09 | bestätigt |
+| E2 | Kurzes `ɔ` in geschlossener Silbe ergibt ◌อ, mit `#` ◌็อ. Bei gesetztem Tonzeichen entfällt ็. | 2026-12-09 | bestätigt |
+| E3 | Standardnamen `ʉai`, `iao`, `uai`; `ʉʉai`, `iiao`, `uuai` gleichwertig; `əi` und `əəi` ergeben beide เ◌ย. | 2026-12-09 | bestätigt |
+| E4 | `ɛo` und `ɛɛo` ergeben beide แ◌ว. แ◌็ว entfällt, bis ein Wort sie belegt. | 2026-12-09 | bestätigt |
+| E5 | Auslaute `l` (ล, `#` ฬ), `f` (ฟ), `ch` (ช, `#` ฉ, ฌ), `s` (ส, `#` ซ ศ ษ). `l` klingend, `f`, `ch`, `s` hart. Vor `l`, `f`, `ch` entfällt ็. | 2026-12-09 | bestätigt |
+| E6 | Groß- und Kleinschreibung am Silbenanfang ist optional. Kleinschreibung trifft keine Aussage (erster Buchstabe der Tabelle oder `#`). Ein Großbuchstabe wählt die hohe Klasse, bei tiefen Sonoranten mit ห davor. Er wirkt nur, wo es zum Anlaut eine hohe Variante gibt (k, ch, p, s, t, f, h und die tiefen Sonoranten); bei g, j, b, bp, d, dt bleibt er wirkungslos. | 2026-12-09 | bestätigt |
+| E7 | Der Großbuchstabe wirkt je Silbe; ein Treffer muss in allen Silben passen. Ein Großbuchstabe mitten in einer Silbe zählt wie ein Kleinbuchstabe. Bleibt nach dem Filter kein Treffer, laufen die Silbenregeln für das ganze Wort; die Großbuchstaben wirken dort weiter. | 2026-12-09 | bestätigt |
+| E8 | `ɔi` und `ɔɔi` ergeben ◌อย, mit `#` ◌็อย. | 2026-12-10 | bestätigt |
+| E9 | ASCII-Eingabe: `ʉ` = `eu`, `ɛ` = `ae`, `ɔ` = `or` oder `O`, `ə` = `er` oder `oe`. Länge durch Verdopplung des ersten Buchstabens. `O` in Vokalposition bedeutet immer `ɔ`. | 2026-12-10 | bestätigt |
+| E10 | Akzentformen und Ziffern sind gleichwertig: 1 mittel, 2 tief, 3 fallend, 4 hoch, 5 steigend. Akzentzeichen `` ` `` tief, `^` fallend, `'` hoch, `~` steigend. | 2026-12-10 | bestätigt |
+| E11 | Ein vokalischer Silbenanlaut erhält automatisch อ. `reu#` ergibt ฤ, `reeu#` ฤๅ, `leu#` ฦ, `leeu#` ฦๅ. Ohne `#` ergeben sich รึ, รือ, ลึ, ลือ. | 2026-12-10 | bestätigt |
+| E12 | Ziffern außerhalb der direkten Tonposition werden Thai-Ziffern. `+` ergibt ๆ, `*` ergibt ฯ, `$` ergibt ฿. | 2026-12-10 | bestätigt |
+| E13 | Das Zählzeichen ist `#`. | 2026-12-10 | bestätigt |
+| E14 | Quelle der Rangfolge bei Homophonen ist Phupha (Thai Word Frequency Dataset, Common Crawl, Lizenz CC0). Hinweis in NOTICE.md, sobald die Wörterbuchdatei gebaut wird. | 2026-12-10 | bestätigt |
+| E15 | Die Regelausgabe ist keine Stichwahl bei mehrdeutigen Schlüsseln. Sie dient nur als Rückfall (W5). | 2026-12-10 | bestätigt |
+| E16 | Auslaute `k` (ก ค ข ฆ), `t` (ด ต ท ฐ ธ ถ ฏ ฒ ฎ ฑ), `p` (บ ป พ ภ), `n` (น ร ญ ณ), `m` (ม), `ng` (ง) und `j` (จ) sind zusätzlich zu E5 eingebbar. `k`, `t`, `p`, `j` hart; `n`, `m`, `ng` klingend. Die Reihenfolge des Durchzählens folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, E17); ร und ญ stehen bei `n` vor ณ. ็ entfällt nur vor `l`, `f`, `ch`; die Messung zeigt ็ nur vor k, t, p, n, m, ng. Der Abgleich mit den Silbenregeln erfolgt als Test in #373 (Regelausgabe gegen die Thai-Schreibung des Wörterbuchs, Abweichungen getrennt nach E2, E4, E5 und E16 und Vokaltabelle); Abweichungen werden gemeldet, bevor sich etwas ändert. | 2026-12-10 | bestätigt |
+| E17 | Quelle des Wörterbuchs ist die Rohdatei `raw-wiktextract-data.jsonl.gz` von kaikki.org (Dump vom 2026-10-01 laut Rohdaten-Seite). Ein Skript unter `tools/` filtert `lang_code` = `th` und liest Paiboon aus `sounds[].roman` mit `raw_tags` = `Paiboon`. Das Datum des Dumps steht im Kopf der erzeugten Datei. Der nachbearbeitete Thai-Download (als veraltet markiert) entfällt als Quelle. Geprüft am 2026-12-10: 21.085 Thai-Zeilen, 17.684 Wörter, 20.926 Zeilen und 17.534 Wörter mit Paiboon. | 2026-12-10 | bestätigt |
+| E18 | Die Wörterbuchdatei steht unter CC BY-SA 4.0 (eigene Datei, eigene Lizenzdatei, W6). Die Lizenzdatei nennt die Wiktionary-Mitarbeitenden als Urheber mit Link zur Lizenz und zu Wiktionary, die Änderungen (auf Thai gefiltert, in Schlüssel umgewandelt), kaikki.org und wiktextract mit dem Zitat Ylonen (LREC 2022) und das Datum des Dumps. NOTICE.md erhält Einträge für Wiktionary und kaikki.org (CC BY-SA 4.0, GFDL) und für Phupha (CC0). Die Hilfeseite nennt "Paiboon" als Namen des Systems und weist darauf hin, dass das Projekt nicht mit Paiboon Publishing verbunden ist. Paiboon-Werte stammen nur aus Wiktionary, nicht aus Büchern von Paiboon Publishing. Ob das Programm, das die Datei lädt, selbst unter ShareAlike fällt, ist eine Rechtsfrage und bleibt ungeklärt. | 2026-12-10 | bestätigt |
+| E19 | Zusätzlich zu E9 sind die Umlaute Eingabe für Vokalnamen: `ä` = `ɛ` (wie `ae`), `ö` = `ə` (wie `er` und `oe`), `ü` = `ʉ` (wie `eu`). Länge durch Verdopplung: `ää` = `ɛɛ`, `öö` = `əə`, `üü` = `ʉʉ`. Großbuchstaben `Ä`, `Ö`, `Ü` zählen wie Kleinbuchstaben, außer am Silbenanfang nach E6 (dort steht ohnehin ein Konsonant). Umlaute und ASCII-Formen sind gleichwertig und mischbar. Im Code stehen die Umlaute als Codepoints (\u00E4, \u00F6, \u00FC), nicht als Zeichen. | 2026-12-10 | bestätigt |
+| E20 | Die Wörterbuchdaten des Wiktionary-Feldes Paiboon sind eine Mischform (Messung 2026-12-10 an 20.926 Zeilen mit Paiboon und 22.398 Fundstellen, gezählt als Silbenkerne): Lange `ia`, `ua`, `ʉa` stehen als `iia` (929), `uua` (1.073), `ʉʉa` (783), kurze als `ia` (6), `ua` (3), `ʉa` (1). `iao` (170), `uai` (151) und `ʉai` (34) stehen einfach; `iiao`, `uuai` und `ʉʉai` kommen nicht vor. Das Zeichen `~` kommt nicht vor. Die Eingabe bleibt wie in E3 und E9; ein langes `ia`, `ua`, `ʉa` wird mit Doppelung eingegeben. Die Hilfeseite nennt das System "Paiboon (Wiktionary-Fassung)" und weist darauf hin, dass es in den Vokalen teils Paiboon+ folgt. | 2026-12-10 | bestätigt |
+| E21 | Die Projektlizenz bleibt MIT (`LICENSE`, unverändert). Die Wörterbuchdatei ist eine eigene Datei außerhalb von `src/`; sie wird nicht in eine Code-Datei eingebettet oder mit ihr zusammengeführt. Der Code lädt sie erst beim Gebrauch der Thai-Paiboon-Eingabe. Die Lizenzdatei liegt neben ihr (W6). NOTICE.md nimmt die Datei vom MIT-Satz aus. Ob das ladende Programm unter ShareAlike fällt, bleibt eine Rechtsfrage (E18). | 2026-12-10 | bestätigt |
+| E22 | Die Zeichenliste folgt dem Spaltenformat Z8 aus `docs/urs-allgemein/urs-zeichentabellen.md`: Nr. · Thai · IPA · Eingabevorschlag · Begründung · Beispiel · Status. Die Spalte "Latein" entfällt, weil die Eingabe (Paiboon) schon lateinisch ist. Status und Datum stehen in einer Zelle ("Entwurf (2026-12-10)"). Z8 nennt bisher nur die vier IPA-Listen unter `docs/urs-1.8.4/`; für Thai gilt es durch diese Entscheidung. Beispiele nach B3, B4, B6 und B10 (`docs/urs-allgemein/urs-beispiele.md`): zwei bis drei je Zeile, Eingabe → Thai, belegt aus der Quelle, sonst als Annahme markiert. | 2026-12-10 | bestätigt |
+| E23 | Das Zählzeichen `#` hinter einem Konsonanten schaltet dessen Varianten im Kreis durch, am Silbenanfang und am Silbenende. Ein Kleinbuchstabe dreht durch alle Varianten der Gruppe in der Reihenfolge der Zeichenliste. Ein Großbuchstabe am Silbenanfang dreht nur durch die Varianten der hohen Klasse (E6). Nach der letzten Variante folgt wieder die erste, zum Beispiel `h##` = ห, `K##` = ข und bei `t` im Auslaut die elfte Eingabe wieder ด. Die Bedeutung von `#` hinter Vokalen (E2, E8, E11) bleibt unverändert. | 2026-12-10 | bestätigt |
+| E24 | Das Zeichen ใ wird mit `ai#` eingegeben, ไ mit `ai`. Das `#` hinter dem Vokal ist ein Umschalter wie bei ◌็อ (E2). Die Drehung nach E23 gilt nur für Konsonanten. | 2026-12-10 | bestätigt |
+| E25 | `ia`, `ʉa` und `ua` ohne Doppelung wählen die lange Form (เ◌ีย, เ◌ือ, ◌ัว), wenn das Wörterbuch kein Wort mit der kurzen Form (เ◌ียะ, เ◌ือะ, ◌ัวะ) kennt. Die kurze Form gilt nur, wenn ein Wort sie belegt. Die doppelte Schreibung `iia`, `ʉʉa`, `uua` (E20) wählt immer die lange Form. | 2026-12-10 | bestätigt |
+| E26 | Nach `oor` ergibt `n#` die Form ◌ร ohne อ (`joorn#` = จร, `goorn#` = กร). `oorn` ohne `#` bleibt ◌อน. Die Regel gilt nur für ɔɔ. | 2026-12-10 | bestätigt |
+| E27 | Ro han (ร หัน) wird mit `a#` direkt hinter dem Vokal eingegeben, nur in geschlossener Silbe: `ga#m` = กรรม, `t##a#m` = ธรรม, `pa#k#` = พรรค. Bei Auslaut `n` ist das น mitgemeint: `sa#n` ergibt สรร, nicht สรรน. Ohne Endkonsonant gilt ◌ั. Die Drehung nach E23 gilt nur für Konsonanten (wie E24). | 2026-12-10 | bestätigt |
+| E28 | Ist der gewählte Ton für die Klasse des Anlauts nicht schreibbar (Tontabelle in `thai-zeichenliste.md`), wechselt die Silbenregel zu einem Buchstaben mit derselben Aussprache aus einer anderen Klasse, mit dem der Ton schreibbar ist; bei den tiefen Sonoranten (ng, y, n, m, r, l, w, ญ) ist das ห davor (ห นำ). Der Wechsel gilt nur für einen Kleinbuchstaben ohne `#`; ein Großbuchstabe (E6) oder ein Zählschritt mit `#` (E23) ist eine ausdrückliche Wahl und bleibt. Die Kandidaten kommen in der Reihenfolge nach E31, der erste schreibbare gilt. Findet das Wörterbuch das Wort (W3, W4), gilt dessen Schreibung; E28 wirkt nur im Rückfall (W5, E15). Gibt es keinen solchen Buchstaben, bleiben der Buchstabe und das Wort ohne Tonzeichen; das gilt auch für den mittleren Ton in toter Silbe, der in keiner Klasse schreibbar ist. | 2026-12-10 | bestätigt |
+| E29 | In der Thai-Eingabe (Paiboon und Rota) ergibt das erste Leerzeichen je Folge aufeinanderfolgender Leerzeichen ein ZWSP (U+200B), jedes weitere Leerzeichen der Folge ein Leerzeichen. Im Wörterbuch bleiben die Leerzeichen. Im Code steht das ZWSP als \u200B. ZWSP und Leerzeichen begrenzen beide ein Wort für die Suche im Wörterbuch. Beim Abgleich mit mehrteiligen Wörterbucheinträgen zählt ein ZWSP wie ein Leerzeichen (Annahme). | 2026-12-11 | bestätigt, Abgleich Annahme |
+| E30 | Die Satzzeichen `. , ! ? : ; " ( ) [ ]` bleiben unverändert und werden nicht in Thai-Zeichen umgewandelt. Sie begrenzen ein Wort für die Wörterbuchsuche, erzeugen aber kein ZWSP. Ein Leerzeichen vor oder nach einem Satzzeichen folgt E29. `-` bleibt Silbentrenner (E1), mit Leerzeichen auf beiden Seiten steht es unverändert. `'` ist nur hinter einem Silbenende das Tonzeichen für hoch (E10) und steht sonst unverändert; als Anführungszeichen gilt `"`. | 2026-12-11 | bestätigt |
+| E31 | Bei nicht schreibbarem Ton (E28) kommen die Kandidaten in der Reihenfolge der Häufigkeit des Buchstabens, nicht in der Reihenfolge der Zeichenliste. Grundlage ist die ThaiStat-Rangliste der Universität Chulalongkorn (wiedergegeben von gorgai.net): ข vor ฃ, ถ vor ฐ. Eine Messung an den Wörterbuchdaten ersetzt die Reihenfolge, sobald es sie gibt. Beispiele: `taa5` ergibt ถา, `kaa5` ergibt ขา. | 2026-12-11 | bestätigt, Reihenfolge Annahme |
+| E32 | Cluster: Ein Anlaut und `r`, `l` oder `w` direkt hintereinander ergeben einen Cluster. Kernwörter: `gr` กร, `gl` กล, `gw` กว, `kr` คร, `Kr` ขร, `kl` คล, `Kl` ขล, `kw` คว, `Kw` ขว, `bpr` ปร, `bpl` ปล, `dtr` ตร, `pr` พร, `pl` พล, `Pl` ผล. Fremdwörter: `fr` ฟร, `fl` ฟล, `br` บร, `bl` บล, `dr` ดร, `tr` ทร (Annahme). Der Ton richtet sich nach der Klasse des ersten Buchstabens. `-` trennt (`g-r` ist kein Cluster). `#` wirkt im Cluster nicht. Der Tonwechsel nach E28 gilt nur, wenn der Cluster mit dem anderen Buchstaben existiert (คร zu ขร, คล zu ขล, คว zu ขว, พล zu ผล); sonst bleibt der Buchstabe und das Wort ohne Tonzeichen. Das Wörterbuch hat Vorrang. Falsche Cluster (จร, ทร, สร, ศร) und ทร in ทราบ und โทร kommen aus dem Wörterbuch. | 2026-12-11 | bestätigt, `tr` Annahme |
+| E33 | Die Paiboon-Eingabe ist ein eigenes Schema mit der ID `thp` und dem Label "Thai (Paiboon)". `th` bleibt die Rota-Belegung. | 2026-12-11 | bestätigt |
+
+## Annahmen (nicht bestätigt)
+- A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
+- A2: entfällt, siehe E6.
+- A3: entfällt, siehe E10.
+- A4: `y##` wählt อย (อย่า, อยู่, อยาก).
+- A5: entfällt, siehe E8.
+- A6: Unbekannte Zeichen bleiben unverändert; für Satzzeichen gilt E30.
+
+## Wörterbuch, Stufe 2 (Entwurf)
+| Nr. | Entwurf |
+|---|---|
+| W1 | Quelle: englisches Wiktionary über die kaikki.org-Rohdaten, Paiboon aus `sounds[].roman` mit `raw_tags` = `Paiboon` (E17). |
+| W2 | Schlüssel: Paiboon in Kleinbuchstaben, Silben mit `-`, ohne Bindestrich am Rand; einmal mit, einmal ohne Ton. |
+| W3 | Wörter mit `#` werden nicht nachgeschlagen. Großbuchstaben filtern die Treffer nach Klasse (E6, E7). |
+| W4 | Mehrere Treffer: Hauptwort vor Variante (W8), danach absteigende Häufigkeit (E14), danach alphabetisch nach Thai-Schreibung; Wörter ohne Häufigkeit am Ende. Die Regelausgabe entscheidet nicht (E15). |
+| W5 | Ohne Treffer gelten die Silbenregeln. |
+| W6 | Eigene Datei außerhalb von `src/`, eigene Lizenzdatei, Eintrag in NOTICE.md. Wiktionary-Text steht unter CC BY-SA 4.0 und GFDL. |
+| W7 | Erzeugung durch ein Skript unter `tools/`, das die komprimierte Rohdatei zeilenweise liest und nur Thai-Einträge verarbeitet (E17). |
+| W8 | Schreibvarianten und veraltete Formen bleiben im Wörterbuch, stehen aber hinter dem Hauptwort. |
+| W9 | Die Datei enthält je Silbe die Klasse des Anlauts, abgeleitet aus der Thai-Schreibung beim Erzeugen. |
+
+## Messwerte (Stand 2026-12-09, 21.085 JSONL-Zeilen, 18.589 geprüfte Paiboon-Wortpaare)
+- Silbenregeln allein: 8.026 exakt (43,2 %); 17 Paare mit fehlenden Vokalen.
+- Schlüssel mit Ton: 91,8 % der Wort-Schlüssel-Paare eindeutig (16.895/18.412); ohne Ton: 82,6 % (15.072/18.253). Wörter mit mehreren Aussprachen: 1.064/17.267.
+- Varianten: 17.352 Wörter mit Paiboon; 720 Schreibvarianten, 263 veraltet oder selten, 43 Einzelbuchstaben. Ohne Varianten sind 95,3 % (mit Ton) bzw. 85,7 % (ohne Ton) eindeutig.
+
+## Messwerte Häufigkeit (Stand 2026-12-10, Phupha wordfreq.csv, 62.262 Zeilen gelesen)
+- Wörterbuchwörter mit Paiboon: 17.534; davon mit Häufigkeit 13.475 (76,9 %), ohne 4.059 (davon 54 mit Leerzeichen). Ohne Häufigkeit stehen vor allem Sonderzeichen, Zahlen und Zusammensetzungen.
+- Homophon-Gruppen (gleicher Paiboon-Schlüssel mit Ton, mindestens zwei Wörter): 673. Alle Wörter mit Häufigkeit: 365 (54,2 %); teils: 247 (36,7 %); keines: 61 (9,1 %).
+- Folge: Die Rangfolge nach E14 wirkt in 612 von 673 Gruppen (90,9 %); in 61 Gruppen entscheidet nur der Rückfall nach W4 (Hauptwort vor Variante, dann alphabetisch).
+- Quelle: Messskript außerhalb des Repositorys; Zahlen aus der Ausgabe des Nutzers.

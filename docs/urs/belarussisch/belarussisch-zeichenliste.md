@@ -1,0 +1,39 @@
+# Belarussisch (Kyrillisch), Zeichenliste
+
+Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Belarusian alphabet (Ausschnitt; IPA aus der Buchstabentabelle). Eingabe: Schema `be` ("heute"). Latein "-", Beispiele fehlen ("-"). Alle Zeilen: Entwurf (2026-12-11).
+
+| Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | А а | a | - | a | heute: a | - | Entwurf |
+| 2 | Б б | b | - | b | heute: b | - | Entwurf |
+| 3 | В в | v | - | v | heute: v | - | Entwurf |
+| 4 | Г г | ɣ | - | h | heute: h (g ergibt ґ) | - | Entwurf |
+| 5 | Д д | d | - | d | heute: d | - | Entwurf |
+| 6 | Е е | jɛ, ʲɛ | - | e, ie, ye, je | heute: e, ie, ye, je | - | Entwurf |
+| 7 | Ё ё | jɔ, ʲɔ | - | yo, jo, io | heute: yo, jo, io | - | Entwurf |
+| 8 | Ж ж | ʐ | - | zh | heute: zh | - | Entwurf |
+| 9 | З з | z | - | z | heute: z | - | Entwurf |
+| 10 | І і | i, ʲi, ji | - | i | heute: i | - | Entwurf |
+| 11 | Й й | j | - | j | heute: j | - | Entwurf |
+| 12 | К к | k | - | k | heute: k | - | Entwurf |
+| 13 | Л л | l | - | l | heute: l | - | Entwurf |
+| 14 | М м | m | - | m | heute: m | - | Entwurf |
+| 15 | Н н | n | - | n | heute: n | - | Entwurf |
+| 16 | О о | ɔ | - | o | heute: o | - | Entwurf |
+| 17 | П п | p | - | p | heute: p | - | Entwurf |
+| 18 | Р р | r | - | r | heute: r | - | Entwurf |
+| 19 | С с | s | - | s | heute: s | - | Entwurf |
+| 20 | Т т | t | - | t | heute: t | - | Entwurf |
+| 21 | У у | u | - | u | heute: u | - | Entwurf |
+| 22 | Ў ў | w | - | w, ŭ | heute: w, ŭ | - | Entwurf |
+| 23 | Ф ф | f | - | f | heute: f | - | Entwurf |
+| 24 | Х х | x | - | kh | heute: kh (h ergibt г) | - | Entwurf |
+| 25 | Ц ц | t͡s | - | c | heute: c (ts hat keine Taste) | - | Entwurf |
+| 26 | Ч ч | t͡ʂ | - | ch | heute: ch | - | Entwurf |
+| 27 | Ш ш | ʂ | - | sh | heute: sh | - | Entwurf |
+| 28 | Ы ы | ɨ | - | y | heute: y | - | Entwurf |
+| 29 | Ь ь | ʲ | - | ' | heute: ' | - | Entwurf |
+| 30 | Э э | ɛ | - | eh | heute: eh | - | Entwurf |
+| 31 | Ю ю | ju, ʲu | - | yu, ju, iu | heute: yu, ju, iu | - | Entwurf |
+| 32 | Я я | ja, ʲa | - | ya, ja, ia | heute: ya, ja, ia | - | Entwurf |
+| 33 | ’ | - | - | '' | heute: '' (Apostroph, kein Buchstabe) | - | Entwurf |
