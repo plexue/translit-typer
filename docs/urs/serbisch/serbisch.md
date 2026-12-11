@@ -50,6 +50,8 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 | S9 | Zusätzliche Eingaben `tj` und `cj` für ћ, wie M6 bei Montenegrinisch (Option A, für `sr` und `bs`). Folge wie M17: Für zwei einzelne Buchstaben (zum Beispiel `c\jelina` → цјелина) braucht es den Trenner `\`; ohne Trenner ergibt `cjelina` das Wort ћелина. `sj` und `zj` entfallen, weil es kein ś und ź gibt. | bestätigt | 06.12.2026 |
 | S10 | Hinweistext: `sr` und `bs` bekommen in 1.8.4 keinen neuen Hinweis zu `q w x y` und zum Trenner `\`. Ein Hinweis kommt mit `bsc` in 1.8.5 (D8). | bestätigt | 06.12.2026 |
 | S11 | Eine abweichende Erwartung von Nutzern des Bosnischen oder Kroatischen an `q w x y` ist nicht bekannt; es gelten B1 und B2 aus `bsc.md` (S6). | bestätigt | 06.12.2026 |
+| S12 | `sr` und `bs` werden zu `bsc` zusammengefasst (Bosnisch, Serbisch, Kroatisch). `bs` bekommt keine eigene URS. Bestätigt zugleich D8 in `docs/urs-1.8.5/varianten.md` (29.11.2026). Umsetzung: Issue #479. | bestätigt | 11.12.2026 |
+| S13 | Ist `bsc` umgesetzt, liegt die URS unter `docs/urs/bsc/bsc.md` (mit Zeichenliste und Fragen), nicht mehr unter `docs/urs/serbisch/`. Bis dahin bleibt sie hier. | bestätigt | 11.12.2026 |
 
 ## Offene Punkte
 
@@ -58,3 +60,4 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 - App-Beispiele zu `sr` und `bs`: bleiben unverändert (K12, Annahme); Hinweise: S10 (kein neuer Hinweis in 1.8.4).
 - Anpassung von M15 und M16 in `montenegrinisch.md` und von B2 und B3 in `bsc.md` (Branch `docs-urs-bsc-qwxy`) als Statusvermerke erledigt; `bsc` übernimmt außerdem `tj` und `cj` (S9) in 1.8.5.
 - Code und Tests: umgesetzt auf dem Branch (Commits `ebd49c4`, `6120144`); Abschluss mit dem PR.
+- Umzug nach `docs/urs/bsc/bsc.md` nach S13, sobald `bsc` umgesetzt ist (Issue #479); dazu `docs/urs-1.8.5/bsc.md` einarbeiten.
