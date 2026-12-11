@@ -96,7 +96,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - Stufe A (Regelausgabe zuerst): Von 128 (mit Ton) und 230 (ohne Ton) Gruppen, in denen beide Treffer eine Häufigkeit haben, hat Rang 1 eine 10- bis 100-fache Häufigkeit in 42 und 70 Gruppen, eine über 100-fache in 20 und 21 (zum Beispiel ใจ gegen ไจ, ได้ gegen ด้าย, ให้ gegen ไห้, อย่า gegen หย่า).
 - Stufe B (Regelausgabe nur bei Gleichstand): 3 Gruppen mit Ton und 3 ohne Ton (Näherung ohne Variantenstatus, das Skript zählt 0 und 1).
 - Einzelzeichen als Rang 1: 29 Gruppen mit Ton, 27 ohne Ton (zum Beispiel น vor นอ).
-- Treffer häufiger als Rang 1: 3 Gruppen mit Ton, 11 ohne Ton; W8 nicht geprüft.
+- Treffer häufiger als Rang 1: 3 Gruppen mit Ton, 11 ohne Ton; W8 ist im Abschnitt Messwerte W8 gemessen (E48).
 - Quelle: Messskript außerhalb des Repositorys (thai-messung-stufe-a.js); Zahlen aus der Ausgabe des Nutzers.
 
 ## Messwerte W8 (Stand 2026-12-11, 17.534 Wörter mit Paiboon, 62.262 Häufigkeiten)
