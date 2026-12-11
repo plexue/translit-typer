@@ -230,7 +230,7 @@ const rotaMap = (rota, ng) => {
   return m;
 };
 Object.assign(SCHEMES, {
-  th: { group:"", label:"Thai (Rota, QWERTY Farang)", type:"rota",
+  th: { group:"", label:"Thai (Rota, QWERTY Farang)", type:"rota", zwsp:true,
         rota:ROTA_TH, ng:"ง", map:rotaMap(ROTA_TH, "ง") },
   lo: { group:"", label:"Laotisch (Rota)", type:"rota",
         rota:ROTA_LO, ng:"ງ", map:rotaMap(ROTA_LO, "ງ") }
@@ -238,8 +238,11 @@ Object.assign(SCHEMES, {
 
 function convertRota(text, s) {
   const toks = [];
+  let run = false;
   for (const c of text) {
     const lc = c.toLowerCase();
+    if (c === " " && s.zwsp) { toks.push({ key:null, str:run ? " " : "\u200B" }); run = true; continue; }
+    run = false;
     if (c === "\\") { toks.push({ key:null, str:"" }); continue; }
     const last = toks[toks.length - 1];
     if (lc === "g" && last && last.key === "n" && last.idx === 0) {
@@ -3414,7 +3417,7 @@ SCHEMES.cprt = { group: "Historisches Europa", label: "Kyprische Silbenschrift",
 REGIONS.find((r) => r.name === "Historisches Europa").ids.push("cprt");
 SCRIPTGROUPS.find((g) => g.name === "Antike und frühe Alphabete").ids.push("cprt");
 SCRIPT_OF.cprt = "Antike und frühe Alphabete";
-/* ---------- Arvanitisch (aat): griechische Schrift, Eingabe nach der albanischen Rechtschreibung (Entscheidungen A1 bis A35 in docs/urs-1.8.3/arvanitisch.md) ---------- */
+/* ---------- Arvanitisch (aat): griechische Schrift, Eingabe nach der albanischen Rechtschreibung (Entscheidungen A1 bis A35 in docs/urs/arvanitisch/arvanitisch.md) ---------- */
 /* Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes (A32). b und d sind lateinische Buchstaben (U+0062, U+0042, U+0064, U+0044), nicht griechisch. */
 const AAT_MAP = {
   a: '\u03b1', b: 'b', c: '\u03c4\u03c3', '\u00e7': '\u03c4\u03c3\u0308', d: 'd', dh: '\u03b4',
