@@ -15,7 +15,7 @@ function convertGeneric(text, id) {
     for (const k of keys) {
       if (text.substr(i, k.length).toLowerCase() !== k) continue;
       if (ctx[k]) {
-        const r = ctx[k](atStart, afterVowel, prev);
+        const r = ctx[k](atStart, afterVowel, prev, text, i);
         if (r === null) continue;
         res = r;
       } else {

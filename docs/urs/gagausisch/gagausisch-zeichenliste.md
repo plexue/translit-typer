@@ -1,6 +1,6 @@
 # Gagausisch, Zeichenliste (Version 1.8.5)
 
-Issue: #322. Hauptdatei: gagausisch.md. Stand: 2026-12-08. Status: Kyrillisch bestätigt (alle 37 Zeilen, 2026-12-08), Latein Entwurf.
+Issue: #322. Hauptdatei: gagausisch.md. Stand: 2026-12-11. Status: Kyrillisch bestätigt (alle 37 Zeilen, 2026-12-08), Latein Referenz ohne Schema (F6, 2026-12-11).
 
 Grundlage ist Wikipedia en (Gagauz alphabet), abgeglichen mit Omniglot, Wikipedia de und dem Sprachführer 2016 (Radova-Karanastas und Kuroglo, S. 3 f.: 1957er Kyrillisch und 1994er Latein mit Zuordnung). Wikipedia ru (Gagauzskaja pismennost) nennt: Jotierte Laute wurden in einheimischen Wörtern mit йа, йо, йу, йы geschrieben; Ё, Щ, ъ, ь, Ю, Я standen nur in Lehnwörtern aus dem Russischen. Die IPA-Werte der kyrillischen Buchstaben sind die der lateinischen Entsprechung aus Wikipedia en (Annahme). „Eingabe heute“ steht in der Begründung (Stand von `gag` in `src/33a-cyrillic-v65.js`). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf), in Klammern die Quelle des Wortes. Die Tastenzuordnung ist nicht abschließend. Der Trenner `\` verhindert Digraphe und Zusammenziehungen (zum Beispiel `ae`, `oe`, `ue`, `ch`, `sh`, `zh`, `tz`, `şç`; Entscheidung 2026-12-08).
 
@@ -85,7 +85,7 @@ Beispiele: `Quiz` → Квиз; `QUIZ` → КВИЗ; `Qatar` → Катар; `QA
 
 ## Latein (seit 1993), 31 Buchstaben
 
-Es gibt noch kein Schema (F6). IPA nach Wikipedia en. Das Alphabet hat kein q, w, x und kein ğ.
+Es gibt kein Schema (F6, Antwort A, bestätigt 2026-12-11); die Tabelle dient als Referenz. IPA nach Wikipedia en. Das Alphabet hat kein q, w, x und kein ğ.
 
 | Nr. | Buchstabe | IPA | Anmerkung | Status |
 |---|---|---|---|---|

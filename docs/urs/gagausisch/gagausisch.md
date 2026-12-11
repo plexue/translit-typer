@@ -2,7 +2,7 @@
 
 Issue: #322 (Gagausisch (Kyrillisch) überarbeiten), Label bestandssystem, Meilenstein 1.8.5. Zeichenliste: gagausisch-zeichenliste.md. Fragen: gagausisch-fragen.md.
 
-Stand: 2026-12-08. Status: Entwurf (Zeichenliste Kyrillisch bestätigt, Code und Tests offen).
+Stand: 2026-12-11. Status: Entwurf (Zeichenliste Kyrillisch bestätigt, F6 entschieden; Code, Tests und Build auf code-schema-gagausisch, Merge offen).
 
 ## Entscheidungen
 
@@ -21,6 +21,7 @@ Stand: 2026-12-08. Status: Entwurf (Zeichenliste Kyrillisch bestätigt, Code und
 | 2026-12-08 | `I` und `İ` ergeben И; `ı` nur als Kleinbuchstabe. Ы groß nur über `Y` oder Escape; Wörter in Großbuchstaben (`AKIL`) ergeben АКИЛ (bekannte Einschränkung) | bestätigt |
 | 2026-12-08 | `ae`, `oe`, `ue`, `ch`, `sh`, `zh`, `tz` und `şç` bleiben Digraphe; der Trenner `\` verhindert sie | bestätigt |
 | 2026-12-08 | Zeichenliste Kyrillisch, Zeilen 1 bis 37 (Eingabe, IPA, Beispiel), in sieben Gruppen durchgegangen | bestätigt |
+| 2026-12-11 | Kein eigenes Schema für Gagausisch-Latein (Antwort A auf F6); die Latein-Tabelle bleibt in der Zeichenliste als Referenz | bestätigt |
 
 ## Ist-Stand
 
@@ -29,9 +30,10 @@ Gelesen am 2026-12-07 auf main (Commit ecb6666).
 - Schema `gag`, Label „Gagausisch (Kyrillisch)“, in `src/33a-cyrillic-v65.js` (Blob 63ee41d0), 52 Zuordnungen.
 - Eintrag in `REGIONS` (Osteuropa, `src/34-regions.js`) und `SCRIPTGROUPS` (Kyrillisch, `src/35-scriptgroups.js`).
 - Beispiel in `src/40a-examples-v65.js`: `ä ö ü dj dzh ç ş zh y j`. Eintrag `gag` in `tests/golden.json` (nicht vollständig gelesen).
-- Kein Schema für die lateinische Schrift.
+- Kein Schema für die lateinische Schrift (bewusst, F6).
 - Es fehlen Eingaben für `ı`, `ê` und `ţ`.
 - Abweichend von den Quellen: `j` ergibt й (Quellen: ж), `y` ergibt ы (Quellen: й), `c` ergibt ц (Quellen: ӂ), `ya`, `yu`, `yo` ergeben я, ю, ё (einheimische Wörter: й plus Vokal).
+- Umsetzung (Stand 2026-12-11, Branch code-schema-gagausisch): `src/42b-gagausisch.js`, `src/48d-gagausisch.js` und der Hook in `src/49-generic.js`; die Aufzählung darüber beschreibt den Stand vor der Umsetzung.
 
 ## Schriftsystem
 
