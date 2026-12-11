@@ -15,8 +15,8 @@ Kyrillisch, Latein, Arabisch und IPA aus der Wikipedia-Tabelle. In Klammern: lau
 | 5 | Г г | G g | `g` | G g | گ | /g/ | bestätigt (T2) | |
 | 6 | ГӀ гӀ | Ġ ġ | `gh`, `ġ` | Gh gh | غ | /ɣ/ | bestätigt (T4) | г+хӀ als `g\h` (T8) |
 | 7 | Д д | D d | `d` | D d | د | /d/ | bestätigt (T2) | |
-| 8 | Е е | E e, Ie ie, Ye ye | `e` (nach Konsonant, Й, Ъ, Ь), `ie`, `ye` | E e, Je je | ە | /e/, /ɛː/, /je/, /ie/ | bestätigt (T5) | й+е als `y\e` (T7); и+э als `i\e` (T13) |
-| 9 | Ё ё | Yo yo | `yo` | — | یوٓ | /jo/ | bestätigt (T2) | й+о als `y\o` (T7) |
+| 8 | Е е | E e, Ie ie, Ye ye | `e` (nach Konsonant, Й, Ъ, Ь), `ie` | E e, Je je | ە | /e/, /ɛː/, /je/, /ie/ | bestätigt (T5, T7) | й+е als `ye` (T7); и+э als `i\e` (T13) |
+| 9 | Ё ё | Yo yo | `yo_` | — | یوٓ | /jo/ | bestätigt (T7) | й+о als `yo` (T7) |
 | 10 | Ж ж | Ƶ ƶ | `zh`, `ƶ` | Ž ž | ج | /ʒ/, /d͡ʒ/ | bestätigt (T4) | з+хӀ als `z\h` (T8) |
 | 11 | З з | Z z | `z` | Z z | ز | /z/, /d͡z/ | bestätigt (T2) | |
 | 12 | И и | I i | `i` | I i | ای | /i/ | bestätigt (T6) | |
@@ -52,10 +52,10 @@ Kyrillisch, Latein, Arabisch und IPA aus der Wikipedia-Tabelle. In Klammern: lau
 | 42 | (Ы ы) | i | `ı` | — | — | — | bestätigt (T6) | nur Lehnwörter; arabisch nicht konvertiert (T15) |
 | 43 | (Ь ь) | — | `` ` `` | — | — | — | bestätigt (T11) | nur Lehnwörter; Latein-Spalte der Quelle leer; arabisch nicht konvertiert (T15) |
 | 44 | Э э | E e | `e` (am Wortanfang, nach Vokal, nach Nicht-Buchstabe) | E e | اە | /e/ | bestätigt (T5) | |
-| 45 | Ю ю | Yu yu | `yu` | Ju ju | یو | /ju/ | bestätigt (T2) | й+у als `y\u` (T7) |
-| 46 | Юь юь | Yü yü | `yue`, `yü` | Jü jü | یو | /jy/ | bestätigt (T4, T12) | seit 2022 in einheimischen Wörtern durch йуь ersetzt (`y\ue`); й+уь als `y\ue` (T7) |
-| 47 | Я я | Ya ya | `ya` | Ja ja | یا | /ja/ | bestätigt (T2) | й+а als `y\a` (T7) |
-| 48 | Яь яь | Yä yä | `yae`, `yä` | Jä jä | یا | /jæ/ | bestätigt (T4, T12) | seit 2022 in einheimischen Wörtern durch йаь ersetzt (`y\ae`) |
+| 45 | Ю ю | Yu yu | `yu_` | Ju ju | یو | /ju/ | bestätigt (T7) | й+у als `yu` (T7) |
+| 46 | Юь юь | Yü yü | `yue_`, `yü_` | Jü jü | یو | /jy/ | bestätigt (T4, T7, T12) | seit 2022 in einheimischen Wörtern durch йуь ersetzt (`yue`); й+уь als `yue` (T7) |
+| 47 | Я я | Ya ya | `ya_` | Ja ja | یا | /ja/ | bestätigt (T7) | й+а als `ya` (T7) |
+| 48 | Яь яь | Yä yä | `yae_`, `yä_` | Jä jä | یا | /jæ/ | bestätigt (T4, T7, T12) | seit 2022 in einheimischen Wörtern durch йаь ersetzt (`yae`); й+аь als `yae` (T7) |
 | 49 | Ӏ ӏ | J j | `j` | Y y | ع | /ʕ/ | bestätigt (T2, T9) | Palochka; Ausgabe nach T9 |
 
 ## Arabische Vokale nach Position (T14)
