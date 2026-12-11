@@ -12,7 +12,7 @@ const cyr = (extra) => Object.assign({}, CYR, extra);
 /* Das Feld "group" wird unten durch REGIONS überschrieben. */
 const SCHEMES = {
   ru: { group:"", label:"Russisch", map: mk({
-    c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ы",x:"кс",
+    c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ы",x:"кс",w:"\u0432",
     zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
     yo:"ё",yu:"ю",ya:"я",jo:"ё",ju:"ю",ja:"я",eh:"э","'":"ь",'"':"ъ",
     ye:"е",je:"е",yje:"ые",yye:"ые" })},
@@ -25,7 +25,7 @@ const SCHEMES = {
     ia:"я",io:"ё",iu:"ю" })},
 
   uk: { group:"", label:"Ukrainisch", map: mk({
-    c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",
+    c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",w:"\u0432",
     zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
     ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь","''":"’" })},
 
@@ -3414,7 +3414,7 @@ SCHEMES.cprt = { group: "Historisches Europa", label: "Kyprische Silbenschrift",
 REGIONS.find((r) => r.name === "Historisches Europa").ids.push("cprt");
 SCRIPTGROUPS.find((g) => g.name === "Antike und frühe Alphabete").ids.push("cprt");
 SCRIPT_OF.cprt = "Antike und frühe Alphabete";
-/* ---------- Arvanitisch (aat): griechische Schrift, Eingabe nach der albanischen Rechtschreibung (Entscheidungen A1 bis A35 in docs/urs-1.8.3/arvanitisch.md) ---------- */
+/* ---------- Arvanitisch (aat): griechische Schrift, Eingabe nach der albanischen Rechtschreibung (Entscheidungen A1 bis A35 in docs/urs/arvanitisch/arvanitisch.md) ---------- */
 /* Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes (A32). b und d sind lateinische Buchstaben (U+0062, U+0042, U+0064, U+0044), nicht griechisch. */
 const AAT_MAP = {
   a: '\u03b1', b: 'b', c: '\u03c4\u03c3', '\u00e7': '\u03c4\u03c3\u0308', d: 'd', dh: '\u03b4',
@@ -4611,6 +4611,37 @@ const keysOf = {};
   ctx.yo = nachKonsonant;
   CTX.bg = ctx;
 })();
+/* Gagausisch (gag, Kyrillisch): Karte und Kontext nach docs/urs/gagausisch/ (F1 bis F5, Abschnitte B und C, Version 1.8.5).
+   Die alte Karte in 33a-cyrillic-v65.js bleibt unveraendert; diese Datei ersetzt sie nach 41-context.js (CTX)
+   und vor dem Aufbau der Schluesselliste (43-keysof.js). Konverter und Nachbearbeitung: 48d-gagausisch.js.
+   y (F4): j-Laut (U+0439), wenn ein Vokalbuchstabe davor oder danach steht, sonst U+044B; yy am Wortanfang oder nach Vokal = U+0439 U+044B,
+   nach Konsonant = U+044B U+0439. Nur ASCII, Zeichen als Codepoints. */
+SCHEMES.gag.map = {
+  "a": "\u0430", "b": "\u0431", "v": "\u0432", "d": "\u0434",
+  "e": "\u0435", "z": "\u0437", "k": "\u043a", "l": "\u043b",
+  "m": "\u043c", "n": "\u043d", "o": "\u043e", "p": "\u043f",
+  "r": "\u0440", "s": "\u0441", "t": "\u0442", "u": "\u0443",
+  "f": "\u0444", "g": "\u0433", "h": "\u0445", "i": "\u0438",
+  "j": "\u0436", "zh": "\u0436", "\u0131": "\u044b", "y": "\u0439",
+  "yy": "\u0439\u044b", "ya": "\u0439\u0430", "yu": "\u0439\u0443", "yo": "\u0439\u043e",
+  "ya_": "\u044f", "yu_": "\u044e", "yo_": "\u0451", "ye": "\u0435",
+  "\u00e4": "\u04d3", "ae": "\u04d3", "\u00f6": "\u04e7", "oe": "\u04e7",
+  "\u00fc": "\u04f1", "ue": "\u04f1", "c": "\u04c2", "dj": "\u04c2",
+  "dzh": "\u04c2", "\u00e7": "\u0447", "ch": "\u0447", "\u015f": "\u0448",
+  "\u0219": "\u0448", "sh": "\u0448", "shch": "\u0449", "\u015f\u00e7": "\u0449",
+  "\u0219\u00e7": "\u0449", "\u0163": "\u0446", "\u021b": "\u0446", "tz": "\u0446",
+  "\u00ea": "\u044d", "e_": "\u044d", "\"": "\u044a", "'": "\u044c",
+  "w": "\u0432", "q": "\u043a", "qu": "\u043a\u0432", "x": "\u043a\u0441"
+};
+SCHEMES.gag.type = "gag";
+(() => {
+  const VOKAL_NACH = /[aeiou\u0131\u0130\u00e4\u00f6\u00fc\u00ea]/i;
+  CTX.gag = {
+    y: (atStart, afterVowel, prev, text, i) =>
+      (afterVowel || VOKAL_NACH.test((text || "").charAt((i || 0) + 1))) ? "\u0439" : "\u044b",
+    yy: (atStart, afterVowel) => (atStart || afterVowel) ? "\u0439\u044b" : "\u044b\u0439"
+  };
+})();
 for (const id in SCHEMES)
   keysOf[id] = Object.keys(SCHEMES[id].map).sort((a,b) => b.length - a.length);
 
@@ -4969,6 +5000,14 @@ POSTPROCESS.mk = SLAV_POST;
     POSTPROCESS[id] = (s) => (vorher ? vorher(s) : s).replace(re, "$1\u0300");
   }
 })();
+/* Gagausisch (gag), F4, Abschnitt C: Konverter und Nachbearbeitung (docs/urs/gagausisch/).
+   Grosses I mit Punkt (U+0130) wird vor der Umwandlung zu I (ergibt wie i den Buchstaben U+0418).
+   Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
+   Nur ASCII, Zeichen als Codepoints. */
+CONVERTERS.gag = (t, id) => convertGeneric(t.replace(/\u0130/g, "I"), id);
+POSTPROCESS.gag = (s) => s
+  .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
+  .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
 function convertGeneric(text, id) {
   const sc = SCHEMES[id];
   const { map, finalSigma, noCase, upper } = sc, keys = keysOf[id], ctx = CTX[id] || {};
@@ -4986,7 +5025,7 @@ function convertGeneric(text, id) {
     for (const k of keys) {
       if (text.substr(i, k.length).toLowerCase() !== k) continue;
       if (ctx[k]) {
-        const r = ctx[k](atStart, afterVowel, prev);
+        const r = ctx[k](atStart, afterVowel, prev, text, i);
         if (r === null) continue;
         res = r;
       } else {
