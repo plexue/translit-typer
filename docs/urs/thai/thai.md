@@ -60,6 +60,8 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E50 | Wörterbuchschlüssel und Ton: Der Schlüssel eines Wortes trägt je Silbe die Tonziffer 1 bis 5 (1 mittel, E10). Eine Silbe ohne Tonangabe in der Eingabe passt zu jedem Ton dieser Silbe, eine Silbe mit Tonangabe nur zu demselben Ton. Ein zweiter Schlüssel ohne Ton entfällt. | 2026-12-11 | bestätigt |
 | E51 | Trenner beim Abgleich: Beim Abgleich mit dem Wörterbuch bleiben Bindestriche in der Eingabe und im Schlüssel unberücksichtigt; `saawatdii` und `saa-wat-dii` finden dasselbe Wort. Die Silbenregeln brauchen den Trenner weiter (E1). | 2026-12-11 | bestätigt |
 | E52 | Laden: Die Wörterbuchdatei wird erst beim ersten Gebrauch von `thp` geladen (E21). Die Umwandlung wartet nicht auf die Datei: Bis sie geladen ist, gelten die Silbenregeln (W5), danach wird der Text neu umgewandelt. Schlägt das Laden fehl, gelten die Silbenregeln. | 2026-12-11 | bestätigt |
+| E53 | Ein Zähler 0 in der Häufigkeitsdatei zählt wie ein fehlendes Wort: keine Häufigkeit. Das gilt für W4, E46 und E48; die Wörterbuchdatei trägt dann keine Häufigkeit. Die Messwerte oben (Stand 2026-12-11) zählen den Zähler 0 noch als Häufigkeit. | 2026-12-12 | bestätigt |
+| E54 | Die Klasse je Silbe (W9) bestimmt das Erzeugungsskript aus der Thai-Schreibung, soweit sich die Silben eindeutig den Thai-Buchstaben zuordnen lassen. Es misst vorher, bei wie vielen Wörtern das der Fall ist, und meldet die Zahl. Ein Eintrag ohne eindeutige Klasse trifft bei einem Großbuchstaben in der Eingabe nicht; nach E7 gelten dann die Silbenregeln für das ganze Wort. | 2026-12-12 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
