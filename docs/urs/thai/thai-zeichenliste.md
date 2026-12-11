@@ -140,6 +140,17 @@ Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eing
 
 Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, thai.md E17). Mehrsilbige Wörter sind nicht gemessen. ็ entfällt nur vor l, f und ch; in den Daten steht es nur vor k, t, p, n, m und ng.
 
+## Leerzeichen und Satzzeichen (Z8, thai.md E29, E30)
+Quellen (Lesestand 2026-12-11): Unicode-Spezifikation (Format Characters), Ausschnitt; Issue #385. IPA entfällt (Eintrag "–"). Beispiele: aus den Regeln abgeleitet (Annahme). ‹ZWSP› steht für U+200B.
+
+| Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ZWSP (U+200B) | – | erstes Leerzeichen | Wortgrenze (E29) | `gin Kaao3` → กิน‹ZWSP›ข้าว (Annahme) | Entwurf (2026-12-11) |
+| 2 | Leerzeichen | – | jedes weitere Leerzeichen | E29 | `Pom5  gin` (zwei Leerzeichen) → ผม‹ZWSP›‹Leerzeichen›กิน (Annahme) | Entwurf (2026-12-11) |
+| 3 | `. , ! ? : ; ( ) [ ]` | – | gleiche Zeichen | unverändert (E30) | `Pom5 gin.` → ผม‹ZWSP›กิน. (Annahme) | Entwurf (2026-12-11) |
+| 4 | `"` | – | `"` | Anführungszeichen (E30) | `"Pom5"` → "ผม" (Annahme) | Entwurf (2026-12-11) |
+| 5 | `'` | – | `'` | nur hinter Silbenende Tonzeichen für hoch, sonst unverändert (E10, E30) | `bpaa'` → ป๊า; `'Pom5` → 'ผม (Annahme) | Entwurf (2026-12-11) |
+
 ## Tonzeichen (Z8, thai.md E10, E22, E28)
 Quellen (Lesestand 2026-12-10): Wikipedia "Thai script", Ausschnitt (der Abschnitt "Tone" ist vollständig); Wiktionary "Thai romanization", vollständig; Wiktionary "Appendix:Thai script", vollständig (ohne Tonregeln); Omniglot, Text vollständig (die Regelübersicht ist ein Bild); [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), kein Tonabschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig (Konturen ohne Namen). Die Zuordnung der Konturen 55, 33, 11, 15, 51 zu den Namen ist eine Annahme. Beispiele: aus den Regeln abgeleitet (Annahme).
 
