@@ -18,21 +18,21 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 |-----|-------|--------------|--------|
 | DAR1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, Palochka `\|`. Offen: F1 | Annahme (2026-12-11) |
 | DAR2 | Welche Zeichen stehen in der Zeichenliste? | Die 46 Buchstaben der Wikipedia-Tabelle (von Hand gezählt) | Annahme (2026-12-11) |
-| DAR3 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| DAR3 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | DAR4 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | DAR5 | Welche Schriften? | Nur Kyrillisch. Die Lateinschrift um 1930 und die arabische Schrift sind nicht Teil dieser URS | Annahme (2026-12-11) |
 | DAR6 | Verhältnis zu Lakisch | `dar` bekommt eine eigene Tabelle und ist nicht mehr zeichengleich mit `lbe`. Offen: F3 | Annahme (2026-12-11) |
 
 ## Hinweise
 
-- Die IPA-Schreibweise der Wikipedia-Tabelle ist uneinheitlich (zum Beispiel Къ [q:], Кь [qʼ], Ё [ɵ]); sie ist in der Zeichenliste unverändert übernommen.
+- Die IPA-Schreibweise der Wikipedia-Tabelle ist uneinheitlich (zum Beispiel Kъ [q:], Kь [qʼ], Ё [ɵ]); sie ist in der Zeichenliste unverändert übernommen.
 - Die Spalte "Latein" der Zeichenliste entfällt (Abweichung von Z1): Es wurde keine Latein-Quelle für die Eingabe festgelegt.
 - Darginisch kennt weitere Dialekte und Varianten (Wikipedia: Dargin languages). Die URS gilt für das Alphabet der Schriftsprache.
 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 18 Zeilen ohne Beispiel, die übrigen mit ein bis zwei (B10).
 - Fragen F1 bis F4 in `darginisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "darginisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

@@ -18,7 +18,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 |-----|-------|--------------|--------|
 | TKR1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, `dj` für Дж, Palochka `\|`. Offen: F1 | Annahme (2026-12-11) |
 | TKR2 | Welche Zeichen stehen in der Zeichenliste? | Die 50 Buchstaben des in Russland verwendeten kyrillischen Alphabets (Wikipedia, von Hand gezählt) | Annahme (2026-12-11) |
-| TKR3 | Palochka-Buchstaben | АӀ, ГӀ, ОӀ, УӀ und ЫӀ entstehen aus Buchstabe plus `\|` (`a\|`, `g\|`, `o\|`, `u\|`, `y\|`). Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170 | Annahme (2026-12-11) |
+| TKR3 | Palochka-Buchstaben | АӀ, ГӀ, ОӀ, УӀ und ЫӀ entstehen aus Buchstabe plus `\|` (`a\|`, `g\|`, `o\|`, `u\|`, `y\|`). Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen | Annahme (2026-12-11) |
 | TKR4 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | TKR5 | Welche Schriften? | Nur Kyrillisch in Russland. Die lateinischen Alphabete (1930er Jahre, 1996, Aserbaidschan seit 2010er Jahren) sind nicht Teil dieser URS | Annahme (2026-12-11) |
 | TKR6 | `kh` | `kh` ergibt heute х (aus der Basis). Ob `kh` als Eingabe für х bleibt oder `x` allein gilt, ist offen (F2) | Annahme (2026-12-11) |
@@ -32,7 +32,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
 - IPA für die fehlenden Buchstaben aus einer zweiten Quelle nachtragen.
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 41 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
 - Fragen F1 bis F3 in `tsachurisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "tsachurisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

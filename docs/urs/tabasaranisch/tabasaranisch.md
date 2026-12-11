@@ -19,7 +19,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | TAB1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, `ae` und `ä` für Аь, `ue` und `ü` für Уь, Palochka `\|`. Neu gegenüber dem Code: `kj` und `ue`/`ü`. Offen: F1 | Annahme (2026-12-11) |
 | TAB2 | Welche Zeichen stehen in der Zeichenliste? | Die 55 Buchstaben der Wikipedia-Tabelle (von Hand gezählt) | Annahme (2026-12-11) |
 | TAB3 | Doppelbuchstaben und Digraphen mit в | Eigene Zeilen: Гг, Жв, Чв, Шв und die Doppelbuchstaben Кк, Пп, Тт, Цц, Чч. Eingabe als Folge der Einzelbuchstaben (`gg`, `zhv`, `chv`, `shv`, `kk`, `pp`, `tt`, `cc`, `chch`). Die Quelle schreibt ПП und пп; hier gilt Пп nach dem Muster der anderen Doppelbuchstaben. Offen: F2 | Annahme (2026-12-11) |
-| TAB4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| TAB4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | TAB5 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й, `g\g` für г+г statt Гг (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | TAB6 | Welche Schriften? | Nur Kyrillisch (seit 1938). Die Lateinschrift (1931 bis 1938) und das Alphabet von Peter von Uslar (19. Jahrhundert) sind nicht Teil dieser URS | Annahme (2026-12-11) |
 
@@ -31,7 +31,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 48 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
 - Fragen F1 bis F3 in `tabasaranisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "tabasaranisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
