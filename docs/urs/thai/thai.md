@@ -55,6 +55,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E45 | `or#` und `O#` ohne Endkonsonant sind nicht lesbar: die Silbe bleibt lateinisch (E42), weil ◌็อ nur in geschlossener Silbe vorkommt (E2). ก็ (`goor3`) ist ein Wörterbuchwort (Stufe 2); die Silbenregeln liefern dafür ก้อ. | 2026-12-11 | bestätigt |
 | E46 | Rangfolge bei mehreren Wörterbuchtreffern: Hauptwort vor Variante (W8), danach absteigende Häufigkeit (E14), danach der Treffer, dessen Thai-Schreibung der Regelausgabe der Silbenregeln entspricht, danach alphabetisch nach der Thai-Schreibung. Die Regelausgabe überstimmt weder den Hauptwort-Vorrang noch die Häufigkeit. Ohne Treffer bleibt sie der Rückfall (W5). Ersetzt E15. Grundlage: Messung 2026-12-11 (Abschnitt Messwerte Rangfolge). | 2026-12-11 | bestätigt |
 | E47 | Einträge aus nur einem Thai-Zeichen (Buchstabennamen wie ก, น, ด) kommen nicht ins Wörterbuch. Ihre Häufigkeit ist die des Zeichens im Text und stellt sie vor das Wort (น vor นอ bei `noor`). Das Erzeugungsskript (W7) lässt sie aus. Ein Wort aus einem Buchstaben mit Vokal- oder Tonzeichen (zum Beispiel ก็) zählt zwei Zeichen und bleibt. | 2026-12-11 | bestätigt |
+| E48 | Hat bei mehreren Wörterbuchtreffern das Hauptwort keine Häufigkeit und eine Variante eine, steht die Variante vor dem Hauptwort (Ausnahme zu W8; sonst gilt E46). Hat das Hauptwort eine Häufigkeit, bleibt es vor der Variante, auch wenn diese häufiger ist, weil sonst Kurzformen und Wortteile wie ธุร und ชีว vorn stünden. Grundlage: Messung 2026-12-11 (Abschnitt Messwerte W8), betroffen sind 13 Gruppen je Modus. | 2026-12-11 | Entwurf |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
@@ -63,6 +64,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - A4: entfällt, siehe E34.
 - A5: entfällt, siehe E8.
 - A6: Unbekannte Zeichen bleiben unverändert; für Satzzeichen gilt E30.
+- A7: Variante im Sinne von W8 und E48 ist ein Wort, dessen Einträge in allen Bedeutungen `alt_of` oder eines der Tags `obsolete`, `archaic`, `dated`, `rare`, `misspelling`, `nonstandard`, `proscribed` oder `alt-of` tragen (Annahme des Messskripts). Ob das Tag `alternative` (445) dazugehört, ist offen.
 
 ## Wörterbuch, Stufe 2 (Entwurf)
 | Nr. | Entwurf |
@@ -74,7 +76,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | W5 | Ohne Treffer gelten die Silbenregeln. |
 | W6 | Eigene Datei außerhalb von `src/`, eigene Lizenzdatei, Eintrag in NOTICE.md. Wiktionary-Text steht unter CC BY-SA 4.0 und GFDL. |
 | W7 | Erzeugung durch ein Skript unter `tools/`, das die komprimierte Rohdatei zeilenweise liest und nur Thai-Einträge verarbeitet (E17). Einträge aus nur einem Zeichen lässt das Skript aus (E47). |
-| W8 | Schreibvarianten und veraltete Formen bleiben im Wörterbuch, stehen aber hinter dem Hauptwort. |
+| W8 | Schreibvarianten und veraltete Formen bleiben im Wörterbuch, stehen aber hinter dem Hauptwort. Ausnahme E48. |
 | W9 | Die Datei enthält je Silbe die Klasse des Anlauts, abgeleitet aus der Thai-Schreibung beim Erzeugen. |
 
 ## Messwerte (Stand 2026-12-09, 21.085 JSONL-Zeilen, 18.589 geprüfte Paiboon-Wortpaare)
@@ -96,3 +98,10 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - Einzelzeichen als Rang 1: 29 Gruppen mit Ton, 27 ohne Ton (zum Beispiel น vor นอ).
 - Treffer häufiger als Rang 1: 3 Gruppen mit Ton, 11 ohne Ton; W8 nicht geprüft.
 - Quelle: Messskript außerhalb des Repositorys (thai-messung-stufe-a.js); Zahlen aus der Ausgabe des Nutzers.
+
+## Messwerte W8 (Stand 2026-12-11, 17.534 Wörter mit Paiboon, 62.262 Häufigkeiten)
+- Gruppen mit mindestens zwei Wörtern (Einzelzeichen ausgenommen, E47): 693 mit Ton, 1.288 ohne Ton. Der Schlüssel stammt aus den Rohdaten, daher weichen die Zahlen leicht von den vorigen ab. Mit Hauptwort und Variante: 345 und 392.
+- Variante häufiger als das beste Hauptwort: 58 und 67 Gruppen, davon Hauptwort ohne Häufigkeit 13 und 13; Faktor ab 10: 27 und 29; ab 100: 14 und 15.
+- Beispiele, in denen die Variante üblich ist: เชอร์รี่ gegen เชอร์รี, เนคไท gegen เน็กไท, ตุ๊กตุ๊ก gegen ตุ๊ก ๆ, น้ำมนต์ gegen น้ำมนตร์. Beispiele für Kurzform oder Wortteil: ธุร gegen ธุระ, ชีว gegen ชีวะ, อัศว gegen อัศวะ (Einschätzung, nicht gemessen).
+- Die übrigen Gruppen mit Umkehrung sind nicht einzeln durchgesehen (Liste thai-w8.tsv, außerhalb des Repositorys).
+- Quelle: Messskript außerhalb des Repositorys; Zahlen aus der Ausgabe des Nutzers.
