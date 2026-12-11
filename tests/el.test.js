@@ -71,3 +71,15 @@ test("Neugriechisch: Beispielsatz", () => {
     el("Kal\u0113me'ra! Ei'mai apo' t\u0113n Ella'da kai agapw' t\u0113 filosofi'a."),
     "Καλημέρα! Είμαι από την Ελλάδα και αγαπώ τη φιλοσοφία.");
 });
+
+test("Neugriechisch: Schluss-Sigma vor Apostroph, Bindestrich und Kombinationszeichen (S1 bis S4)", () => {
+  assert.equal(el("dw's' to"), "δώσ' το");
+  assert.equal(el("mes' apo'"), "μεσ' από");
+  assert.equal(el("s' agapw'"), "σ' αγαπώ");
+  assert.equal(el("kalo's"), "καλός");
+  assert.equal(el("mes sto"), "μες στο");
+  assert.equal(el("kas-kas"), "κας-κας");
+  assert.equal(el("kas\u030c"), "κας\u030c");
+  assert.equal(el("kas\u030ca"), "κασ\u030cα");
+  assert.equal(el("kas\u030c'"), "κασ\u030c'");
+});

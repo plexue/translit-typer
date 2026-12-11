@@ -28,14 +28,17 @@ test("Tsakonisch (Costakis): Kombinationszeichen", () => {
   assert.equal(c("n\\n"), "νν");
 });
 
-test("Tsakonisch: Schluss-Sigma auch nach Kombinationszeichen", () => {
+test("Tsakonisch: Schluss-Sigma auch nach und vor Kombinationszeichen, nicht vor Apostroph (S1, S2, S4)", () => {
   for (const f of [a, c]) {
     assert.equal(f("kas"), "κας");
     assert.equal(f("kasa"), "κασα");
     assert.equal(f("s"), "σ");
+    assert.equal(f("kas'"), "κασ'");
+    assert.equal(f("kas-kas"), "κας-κας");
   }
-  assert.equal(c("kash"), "κασ\u030C");
+  assert.equal(c("kash"), "κας\u030C");
   assert.equal(c("kasha"), "κασ\u030Cα");
+  assert.equal(c("kash'"), "κασ\u030C'");
   assert.equal(a("kash"), "κασχ");
 });
 

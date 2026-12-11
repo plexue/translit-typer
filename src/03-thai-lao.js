@@ -23,7 +23,7 @@ const rotaMap = (rota, ng) => {
   return m;
 };
 Object.assign(SCHEMES, {
-  th: { group:"", label:"Thai (Rota, QWERTY Farang)", type:"rota",
+  th: { group:"", label:"Thai (Rota, QWERTY Farang)", type:"rota", zwsp:true,
         rota:ROTA_TH, ng:"ง", map:rotaMap(ROTA_TH, "ง") },
   lo: { group:"", label:"Laotisch (Rota)", type:"rota",
         rota:ROTA_LO, ng:"ງ", map:rotaMap(ROTA_LO, "ງ") }
@@ -31,8 +31,11 @@ Object.assign(SCHEMES, {
 
 function convertRota(text, s) {
   const toks = [];
+  let run = false;
   for (const c of text) {
     const lc = c.toLowerCase();
+    if (c === " " && s.zwsp) { toks.push({ key:null, str:run ? " " : "\u200B" }); run = true; continue; }
+    run = false;
     if (c === "\\") { toks.push({ key:null, str:"" }); continue; }
     const last = toks[toks.length - 1];
     if (lc === "g" && last && last.key === "n" && last.idx === 0) {
