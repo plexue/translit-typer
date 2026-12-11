@@ -151,6 +151,43 @@ Quellen (Lesestand 2026-12-11): Unicode-Spezifikation (Format Characters), Aussc
 | 4 | `"` | – | `"` | Anführungszeichen (E30) | `"Pom5"` → "ผม" (Annahme) | Entwurf (2026-12-11) |
 | 5 | `'` | – | `'` | nur hinter Silbenende Tonzeichen für hoch, sonst unverändert (E10, E30) | `bpaa'` → ป๊า; `'Pom5` → 'ผม (Annahme) | Entwurf (2026-12-11) |
 
+## Kandidaten bei Tonwechsel (Z8, thai.md E28, E31)
+Quellen (Lesestand 2026-12-11): ThaiStat-Rangliste (Universität Chulalongkorn) in der Wiedergabe von gorgai.net "Thai Consonants Chart", Ausschnitt; der Rang von ถ ist nicht gelesen, die Reihenfolge ถ vor ฐ folgt der dortigen Gruppenliste ท ธ ถ ฐ ฒ ฑ (häufigste zuerst). Die Reihenfolge ist eine Annahme (E31). Beispiele: aus den Regeln abgeleitet (Annahme).
+
+| Nr. | Thai | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ข, ฃ | kʰ | Wechsel von `k` (ค) bei nicht schreibbarem Ton | ข vor ฃ (Rang 20 vor 43), ฃ veraltet | `kaa5` → ขา (Annahme) | Entwurf (2026-12-11) |
+| 2 | ถ, ฐ | tʰ | Wechsel von `t` (ท) bei nicht schreibbarem Ton | ถ vor ฐ (Gruppenreihenfolge nach Häufigkeit) | `taa5` → ถา (Annahme) | Entwurf (2026-12-11) |
+
+Bei `ch` (ฉ), `p` (ผ), `f` (ฝ) und `s` (ซ) gibt es nur einen Kandidaten; bei den tiefen Sonoranten steht ห davor (E28).
+
+## Cluster (Z8, thai.md E32)
+Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-language.com, Ausschnitt; phayan.com, Ausschnitt; thaidee.app, Ausschnitt; Wiktionary (ขลุ่ย, ขลัง), Ausschnitt; Omniglot, Ausschnitt (keine Clusterliste). Eingabe: Anlaut und `r`, `l` oder `w` direkt hintereinander; ein Großbuchstabe wählt die hohe Klasse; `#` wirkt im Cluster nicht (E32). Beispiele: aus den Regeln abgeleitet (Annahme); ขรึม, ขลุ่ย und ขลัง stammen aus den Fundstellen der Quellen. Falsche Cluster (จร, ทร, สร, ศร) und ทร in ทราบ und โทร kommen aus dem Wörterbuch.
+
+| Nr. | Thai | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | กร | kr | `gr` | mittel; Paiboon gr | `grung` → กรุง (Annahme) | Entwurf (2026-12-11) |
+| 2 | กล | kl | `gl` | mittel; Paiboon gl | `glaang` → กลาง, `glai#3` → ใกล้ (Annahme) | Entwurf (2026-12-11) |
+| 3 | กว | kw | `gw` | mittel; Paiboon gw | `gwaang3` → กว้าง (Annahme) | Entwurf (2026-12-11) |
+| 4 | คร | kʰr | `kr` | tief; Paiboon kr | `kruu` → ครู (Annahme) | Entwurf (2026-12-11) |
+| 5 | ขร | kʰr | `Kr` | hoch, selten; Paiboon kr | `Kreum5` → ขรึม (Annahme) | Entwurf (2026-12-11) |
+| 6 | คล | kʰl | `kl` | tief; Paiboon kl | `kloong` → คลอง (Annahme) | Entwurf (2026-12-11) |
+| 7 | ขล | kʰl | `Kl` | hoch, selten; Paiboon kl | `Klui2` → ขลุ่ย, `Klang5` → ขลัง (Annahme) | Entwurf (2026-12-11) |
+| 8 | คว | kʰw | `kw` | tief; Paiboon kw | `kwaam` → ความ (Annahme) | Entwurf (2026-12-11) |
+| 9 | ขว | kʰw | `Kw` | hoch; Paiboon kw | `Kwaa5` → ขวา (Annahme) | Entwurf (2026-12-11) |
+| 10 | ปร | pr | `bpr` | mittel; Paiboon bpr | `bprap` → ปรับ (Annahme) | Entwurf (2026-12-11) |
+| 11 | ปล | pl | `bpl` | mittel; Paiboon bpl | `bplaa` → ปลา (Annahme) | Entwurf (2026-12-11) |
+| 12 | ตร | tr | `dtr` | mittel; Paiboon dtr | `dtrong` → ตรง (Annahme) | Entwurf (2026-12-11) |
+| 13 | พร | pʰr | `pr` | tief; Paiboon pr | `prik` → พริก (Annahme) | Entwurf (2026-12-11) |
+| 14 | พล | pʰl | `pl` | tief; Paiboon pl | `plaat` → พลาด (Annahme) | Entwurf (2026-12-11) |
+| 15 | ผล | pʰl | `Pl` | hoch; Paiboon pl | `Plak` → ผลัก (Annahme) | Entwurf (2026-12-11) |
+| 16 | ฟร | fr | `fr` | tief; Fremdwort | `frii` → ฟรี (Annahme) | Entwurf (2026-12-11) |
+| 17 | ฟล | fl | `fl` | tief; Fremdwort | – | Entwurf (2026-12-11) |
+| 18 | บร | br | `br` | mittel; Fremdwort | – | Entwurf (2026-12-11) |
+| 19 | บล | bl | `bl` | mittel; Fremdwort | – | Entwurf (2026-12-11) |
+| 20 | ดร | dr | `dr` | mittel; Fremdwort | – | Entwurf (2026-12-11) |
+| 21 | ทร | tʰr | `tr` | tief; Fremdwort; Eingabe Annahme (bestätigt 2026-12-11) | – | Annahme (2026-12-11) |
+
 ## Tonzeichen (Z8, thai.md E10, E22, E28)
 Quellen (Lesestand 2026-12-10): Wikipedia "Thai script", Ausschnitt (der Abschnitt "Tone" ist vollständig); Wiktionary "Thai romanization", vollständig; Wiktionary "Appendix:Thai script", vollständig (ohne Tonregeln); Omniglot, Text vollständig (die Regelübersicht ist ein Bild); [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), kein Tonabschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig (Konturen ohne Namen). Die Zuordnung der Konturen 55, 33, 11, 15, 51 zu den Namen ist eine Annahme. Beispiele: aus den Regeln abgeleitet (Annahme).
 
