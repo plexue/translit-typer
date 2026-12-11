@@ -47,6 +47,9 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E37 | Ohne Tonziffer und ohne Akzent entsteht kein Tonzeichen, und E28 greift nicht. | 2026-12-11 | bestätigt |
 | E38 | Bei gesetztem Tonzeichen entfällt ็ auch bei เ◌็ und แ◌็ (erweitert E2). | 2026-12-11 | bestätigt |
 | E39 | ◌ัย wird mit `ay` eingegeben; ไ bleibt `ai`, ใ bleibt `ai#` (E24). | 2026-12-11 | bestätigt |
+| E40 | Die Diphthonge haben eigene Eingaben, aufgeführt in der Zeichenliste (Vokale 31 bis 45) und abgeleitet aus E3, E4, E8, E9, E19 und E39. Wo E3, E4 und E8 beide Längen gleichwertig nennen, gilt das auch für die Eingabe. | 2026-12-11 | bestätigt |
+| E41 | In `thp` wirkt `\` wie `-` (Silbentrenner, nicht in der Ausgabe). `\+` ergibt `+`. `+` bleibt ๆ nach E12. | 2026-12-11 | bestätigt |
+| E42 | Eine nicht lesbare Silbe bleibt unverändert lateinisch stehen; die übrigen Silben desselben Worts werden umgewandelt (A6). | 2026-12-11 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.

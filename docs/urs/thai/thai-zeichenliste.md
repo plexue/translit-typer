@@ -94,6 +94,21 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), 
 | 28 | เ◌า | [aw] | `ao` | Paiboon ao | `rao` → เรา, `dtao2` → เต่า, `Kao` → เขา (Annahme) | Entwurf (2026-12-10) |
 | 29 | ◌รร | [an] / [a] | `a#` | Paiboon a; Ro han, Schreibung von /a/ in Sanskritwörtern; nur geschlossen; bei Auslaut `n` ist das น mitgemeint (E27) | `ga#m` → กรรม, `t##a#m` → ธรรม, `pa#k#` → พรรค, `sa#n` → สรร (Annahme) | Entwurf (2026-12-10) |
 | 30 | ◌ัย | [aj] | `ay` | Paiboon ai; ไ◌ bleibt `ai` (E24, E39) | `p##ay` → ภัย, `chay` → ชัย (Annahme) | Entwurf (2026-12-11) |
+| 31 | ◌าย | [aːj] | `aai` | Paiboon aai | `chaai` → ชาย, `yaai` → ยาย (Annahme) | Entwurf (2026-12-11) |
+| 32 | ◌าว | [aːw] | `aao` | Paiboon aao | `Kaao` → ขาว, `daao` → ดาว (Annahme) | Entwurf (2026-12-11) |
+| 33 | ◌ิว | [iw] | `iu` | Paiboon iu | `Hiu` → หิว (Annahme) | Entwurf (2026-12-11) |
+| 34 | ◌ึย | [ɯj] | `eui` oder `üi` | Paiboon ʉi (E9, E19) | – | Entwurf (2026-12-11) |
+| 35 | ◌ุย | [uj] | `ui` | Paiboon ui | `t#ui` → ถุย (Annahme) | Entwurf (2026-12-11) |
+| 36 | ◌ูย | [uːj] | `uui` | Paiboon uui | – | Entwurf (2026-12-11) |
+| 37 | เ◌็ว | [ew] | `eo` | Paiboon eo | `reo` → เร็ว (Annahme) | Entwurf (2026-12-11) |
+| 38 | เ◌ว | [eːw] | `eeo` | Paiboon eeo | `leeo` → เลว (Annahme) | Entwurf (2026-12-11) |
+| 39 | แ◌ว | [ɛw] | `aeo`, `aaeo`, `äo` oder `ääo` | Paiboon ɛo und ɛɛo (E4, E9, E19) | `määo` → แมว (Annahme) | Entwurf (2026-12-11) |
+| 40 | โ◌ย | [oːj] | `ooi` | Paiboon ooi | `dooi` → โดย (Annahme) | Entwurf (2026-12-11) |
+| 41 | ◌อย, mit `#` ◌็อย | [ɔːj] / [ɔj] | `oori`, `ori`, `OOi` oder `Oi` | Paiboon ɔɔi und ɔi (E8, E9) | `kori3` → ค่อย (Annahme) | Entwurf (2026-12-11) |
+| 42 | เ◌ย | [ɤːj] | `eeri`, `eri`, `ooei`, `oei`, `ööi` oder `öi` | Paiboon əəi und əi (E3, E9, E19) | `leeri` → เลย, `Keeri` → เขย (Annahme) | Entwurf (2026-12-11) |
+| 43 | เ◌ียว | [iaw] | `iao` oder `iiao` | Paiboon iao (E3, E20) | `bpriao3` → เปรี้ยว (Annahme) | Entwurf (2026-12-11) |
+| 44 | เ◌ือย | [ɯaj] | `euai` oder `eeuai` | Paiboon ʉai (E3, E20) | `Neuai2` → เหนื่อย (Annahme) | Entwurf (2026-12-11) |
+| 45 | ◌วย | [uaj] | `uai` oder `uuai` | Paiboon uai (E3, E20) | `suai` → สวย (Annahme) | Entwurf (2026-12-11) |
 
 Diphthonge: ◌ัย ay (E39), ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
