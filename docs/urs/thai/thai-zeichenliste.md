@@ -59,7 +59,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Klassen, Paiboon
 
 Anlaut อ (mittel, im Anlaut stumm): wird bei vokalischem Silbenanfang automatisch gesetzt. ฤ, ฦ, ฤๅ, ฦๅ: `reu#`, `reeu#`, `leu#`, `leeu#`; ohne # gelten sie als รึ, รือ, ลึ, ลือ (E11, bestätigt 2026-12-10, thai.md).
 
-## Vokale (Z8, thai.md E22, E24, E25, E27)
+## Vokale (Z8, thai.md E22, E24, E27, E44, E45)
 Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), vollständig; Wiktionary "Appendix:Thai script" (IPA), vollständig; Wikipedia "Thai script", Vokaltabelle vollständig; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Vokaltabelle gelesen; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig. IPA nach Wikipedia und EURPhon: ai, am, ao als [aj], [am], [aw] (der Appendix schreibt [ɑj], [ɑm]); ia, ɯa, ua ohne Längenzeichen (der Appendix schreibt [iːa], [ɯːa]). ASCII-Eingabe und Umlaute: thai.md E9 und E19. Beispiele: alle aus den Regeln abgeleitet (Annahme), keines ist im Appendix mit Paiboon belegt. Offen steht für die Form ohne Endkonsonant, geschlossen für die Form mit Endkonsonant; die Spalte Thai nennt beide mit "/".
 
 | Nr. | Thai (offen / geschlossen) | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
@@ -78,15 +78,15 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), 
 | 12 | แ◌ | [ɛː] | `aae` oder `ää` | Paiboon ɛɛ | `Wään` → แหวน, `Kääk` → แขก, `mää3` → แม่ (Annahme) | Entwurf (2026-12-10) |
 | 13 | โ◌ะ / (ohne Zeichen) | [oʔ] / [o] | `o` | Paiboon o | `dto4` → โต๊ะ, `bon` → บน, `jon` → จน (Annahme) | Entwurf (2026-12-10) |
 | 14 | โ◌ | [oː] | `oo` | Paiboon oo | `dtoo` → โต, `s###oo3` → โซ่ (Annahme) | Entwurf (2026-12-10) |
-| 15 | เ◌าะ / ◌อ, mit `#` ◌็อ | [ɔʔ] / [ɔ] | `or` oder `O` | Paiboon ɔ (E2, E9) | `ngor4` → เงาะ, `gor#` → ก็ (Annahme) | Entwurf (2026-12-10) |
+| 15 | เ◌าะ / ◌อ, mit `#` ◌็อ | [ɔʔ] / [ɔ] | `or` oder `O` | Paiboon ɔ (E2, E9); `or#` nur geschlossen (E45) | `ngor4` → เงาะ, `lor#k` → ล็อก, `gor#p` → ก็อป (Annahme) | Entwurf (2026-12-11) |
 | 16 | ◌อ | [ɔː] | `oor` oder `OO` | Paiboon ɔɔ | `noorn` → นอน, `Koor` → ขอ, `toorng4` → ท้อง (Annahme) | Entwurf (2026-12-10) |
 | 17 | เ◌อะ / เ◌ิ | [ɤʔ] / [ɤ] | `er`, `oe` oder `ö` | Paiboon ə (E9, E19) | `jer` → เจอะ, `ler4` → เลอะ (Annahme) | Entwurf (2026-12-10) |
 | 18 | เ◌อ / เ◌ิ | [ɤː] | `eer`, `ooe` oder `öö` | Paiboon əə | `jeer` → เจอ, `t##eer` → เธอ, `geern` → เกิน (Annahme) | Entwurf (2026-12-10) |
-| 19 | เ◌ียะ / เ◌ีย | [iaʔ] / [ia] | `ia` | Paiboon ia; ohne Wort mit kurzer Form die lange Form (E25) | `gia4` → เกี๊ยะ (Annahme) | Entwurf (2026-12-10) |
+| 19 | เ◌ียะ / เ◌ีย | [iaʔ] / [ia] | `ia` | Paiboon ia, kurz (E44) | `gia4` → เกี๊ยะ (Annahme) | Entwurf (2026-12-11) |
 | 20 | เ◌ีย | [ia] | `iia` | Paiboon iia (E20) | `miia` → เมีย, `riian` → เรียน, `siiang` → เสียง (Annahme) | Entwurf (2026-12-10) |
-| 21 | เ◌ือะ / เ◌ือ | [ɯaʔ] / [ɯa] | `eua` | Paiboon ʉa; ohne Wort mit kurzer Form die lange Form (E25) | `peua` → เพือะ (Annahme, kein Wort belegt) | Entwurf (2026-12-10) |
+| 21 | เ◌ือะ / เ◌ือ | [ɯaʔ] / [ɯa] | `eua` | Paiboon ʉa, kurz (E44) | `peua` → เพือะ (Annahme, kein Wort belegt) | Entwurf (2026-12-11) |
 | 22 | เ◌ือ | [ɯa] | `eeua` | Paiboon ʉʉa (E20) | `seeua` → เสือ, `reeua` → เรือ, `meeuang` → เมือง (Annahme) | Entwurf (2026-12-10) |
-| 23 | ◌ัวะ / ◌ว | [uaʔ] / [ua] | `ua` | Paiboon ua; ohne Wort mit kurzer Form die lange Form (E25) | `p#ua` → ผัวะ (Annahme, Lautmalerei) | Entwurf (2026-12-10) |
+| 23 | ◌ัวะ / ◌ว | [uaʔ] / [ua] | `ua` | Paiboon ua, kurz (E44) | `p#ua` → ผัวะ (Annahme, Lautmalerei) | Entwurf (2026-12-11) |
 | 24 | ◌ัว / ◌ว | [ua] | `uua` | Paiboon uua (E20) | `wuua` → วัว, `dtuua` → ตัว, `suuan` → สวน (Annahme) | Entwurf (2026-12-10) |
 | 25 | ◌ำ | [am] | `am` | Paiboon am | `dam` → ดำ, `tam` → ทำ, `nam4` → น้ำ (Annahme) | Entwurf (2026-12-10) |
 | 26 | ไ◌ | [aj] | `ai` | Paiboon ai (E24) | `fai` → ไฟ, `bpai` → ไป, `wai` → ไว (Annahme) | Entwurf (2026-12-10) |
@@ -189,7 +189,7 @@ Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-lang
 | 3 | กว | kw | `gw` | mittel; Paiboon gw | `gwaang3` → กว้าง (Annahme) | Entwurf (2026-12-11) |
 | 4 | คร | kʰr | `kr` | tief; Paiboon kr | `kruu` → ครู (Annahme) | Entwurf (2026-12-11) |
 | 5 | ขร | kʰr | `Kr` | hoch, selten; Paiboon kr | `Kreum5` → ขรึม (Annahme) | Entwurf (2026-12-11) |
-| 6 | คล | kʰl | `kl` | tief; Paiboon kl | `kloong` → คลอง (Annahme) | Entwurf (2026-12-11) |
+| 6 | คล | kʰl | `kl` | tief; Paiboon kl | `kloorng` → คลอง (Annahme) | Entwurf (2026-12-11) |
 | 7 | ขล | kʰl | `Kl` | hoch, selten; Paiboon kl | `Klui2` → ขลุ่ย, `Klang5` → ขลัง (Annahme) | Entwurf (2026-12-11) |
 | 8 | คว | kʰw | `kw` | tief; Paiboon kw | `kwaam` → ความ (Annahme) | Entwurf (2026-12-11) |
 | 9 | ขว | kʰw | `Kw` | hoch; Paiboon kw | `Kwaa5` → ขวา (Annahme) | Entwurf (2026-12-11) |
