@@ -78,7 +78,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), 
 | 12 | แ◌ | [ɛː] | `aae` oder `ää` | Paiboon ɛɛ | `Wään` → แหวน, `Kääk` → แขก, `mää3` → แม่ (Annahme) | Entwurf (2026-12-10) |
 | 13 | โ◌ะ / (ohne Zeichen) | [oʔ] / [o] | `o` | Paiboon o | `dto4` → โต๊ะ, `bon` → บน, `jon` → จน (Annahme) | Entwurf (2026-12-10) |
 | 14 | โ◌ | [oː] | `oo` | Paiboon oo | `dtoo` → โต, `s###oo3` → โซ่ (Annahme) | Entwurf (2026-12-10) |
-| 15 | เ◌าะ / ◌อ, mit `#` ◌็อ | [ɔʔ] / [ɔ] | `or` oder `O` | Paiboon ɔ (E2, E9); `or#` nur geschlossen (E45) | `ngor4` → เงาะ, `lor#k` → ล็อก, `gor#p` → ก็อป (Annahme) | Entwurf (2026-12-11) |
+| 15 | เ◌าะ / ◌อ, mit `#` ◌็อ | [ɔʔ] / [ɔ] | `or` oder `O` | Paiboon ɔ (E2, E9); `or#` nur geschlossen (E45) | `ngor4` → เงาะ, `lor#k` → ล็อก, `gor#p#` → ก็อป (Annahme) | Entwurf (2026-12-11) |
 | 16 | ◌อ | [ɔː] | `oor` oder `OO` | Paiboon ɔɔ | `noorn` → นอน, `Koor` → ขอ, `toorng4` → ท้อง (Annahme) | Entwurf (2026-12-10) |
 | 17 | เ◌อะ / เ◌ิ | [ɤʔ] / [ɤ] | `er`, `oe` oder `ö` | Paiboon ə (E9, E19) | `jer` → เจอะ, `ler4` → เลอะ (Annahme) | Entwurf (2026-12-10) |
 | 18 | เ◌อ / เ◌ิ | [ɤː] | `eer`, `ooe` oder `öö` | Paiboon əə | `jeer` → เจอ, `t##eer` → เธอ, `geern` → เกิน (Annahme) | Entwurf (2026-12-10) |
