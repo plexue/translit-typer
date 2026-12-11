@@ -11,7 +11,7 @@ Gelesen am 2026-12-08 (Stand `main` 633281fb): `docs/urs-allgemein/` (Auflistung
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | O1 | Wo liegt die URS? | `docs/urs/<thema>/` mit bis zu drei Dateien: `<thema>.md`, `<thema>-zeichenliste.md`, `<thema>-fragen.md`. Kein Versionsordner. | bestätigt (Auftrag) | 2026-12-08 |
-| O2 | Wie heißt der Ordner einer Schrift? | Wie die Hilfeseite, zum Beispiel `uigurisch-arabisch`. Die Schema-ID (`ugar`) steht im Kopf von `<thema>.md`. | Annahme | 2026-12-08 |
+| O2 | Wie heißt der Ordner einer Schrift? | Er ergibt sich aus Sprache und gegebenenfalls Schrift, zum Beispiel `uigurisch-arabisch`, und ist nicht an die Hilfeseite gebunden. Hilfeseite und Schema-ID (`ugar`) stehen im Kopf von `<thema>.md`. | Entwurf | 2026-12-11 |
 | O3 | Wo steht der Versionsbezug? | In der Issue-Nummer im Kopf, im Meilenstein sowie in Datum und Status je Eintrag. Nicht im Pfad. | Annahme | 2026-12-08 |
 | O4 | Was geschieht mit versionsgebundenen Dateien (`umfang.md`, `release.md`, `TODO-x.x.x.md`, Zuschnitte, Runden, Zuordnungen, Fälligkeit)? | Umfang und Fälligkeit stehen im Meilenstein, Zuordnungen im Issue, der Rest wandert nach Thema. Jede Datei wird einzeln entschieden. | Annahme | 2026-12-08 |
 | O5 | Reihenfolge des Umzugs? | So schnell wie möglich, alle 13 Versionsordner. Nach Version aufsteigend ab 1.8.1. Ein Branch und PR je Versionsordner. | Annahme | 2026-12-08 |
