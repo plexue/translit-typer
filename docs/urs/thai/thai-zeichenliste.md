@@ -109,6 +109,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), 
 | 43 | เ◌ียว | [iaw] | `iao` oder `iiao` | Paiboon iao (E3, E20) | `bpriao3` → เปรี้ยว (Annahme) | Entwurf (2026-12-11) |
 | 44 | เ◌ือย | [ɯaj] | `euai` oder `eeuai` | Paiboon ʉai (E3, E20) | `Neuai2` → เหนื่อย (Annahme) | Entwurf (2026-12-11) |
 | 45 | ◌วย | [uaj] | `uai` oder `uuai` | Paiboon uai (E3, E20) | `suai` → สวย (Annahme) | Entwurf (2026-12-11) |
+| 46 | ◌ัม | [am] | `am#` | Paiboon am; Umschalter gegen ◌ำ (E43) | `gam#` → กัม (Annahme, Wort nicht geprüft) | Entwurf (2026-12-11) |
 
 Diphthonge: ◌ัย ay (E39), ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
