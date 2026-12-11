@@ -2,7 +2,7 @@
 
 Issue: #322 (Gagausisch (Kyrillisch) überarbeiten), Label bestandssystem, Meilenstein 1.8.5. Zeichenliste: gagausisch-zeichenliste.md. Fragen: gagausisch-fragen.md.
 
-Stand: 2026-12-11. Status: Entwurf (Zeichenliste Kyrillisch bestätigt, F6 entschieden, Code und Tests offen).
+Stand: 2026-12-11. Status: Entwurf (Zeichenliste Kyrillisch bestätigt, F6 entschieden; Code, Tests und Build auf code-schema-gagausisch, Merge offen).
 
 ## Entscheidungen
 
@@ -33,6 +33,7 @@ Gelesen am 2026-12-07 auf main (Commit ecb6666).
 - Kein Schema für die lateinische Schrift (bewusst, F6).
 - Es fehlen Eingaben für `ı`, `ê` und `ţ`.
 - Abweichend von den Quellen: `j` ergibt й (Quellen: ж), `y` ergibt ы (Quellen: й), `c` ergibt ц (Quellen: ӂ), `ya`, `yu`, `yo` ergeben я, ю, ё (einheimische Wörter: й plus Vokal).
+- Umsetzung (Stand 2026-12-11, Branch code-schema-gagausisch): `src/42b-gagausisch.js`, `src/48d-gagausisch.js` und der Hook in `src/49-generic.js`; die Aufzählung darüber beschreibt den Stand vor der Umsetzung.
 
 ## Schriftsystem
 
