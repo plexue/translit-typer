@@ -62,6 +62,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E52 | Laden: Die Wörterbuchdatei wird erst beim ersten Gebrauch von `thp` geladen (E21). Die Umwandlung wartet nicht auf die Datei: Bis sie geladen ist, gelten die Silbenregeln (W5), danach wird der Text neu umgewandelt. Schlägt das Laden fehl, gelten die Silbenregeln. | 2026-12-11 | bestätigt |
 | E53 | Ein Zähler 0 in der Häufigkeitsdatei zählt wie ein fehlendes Wort: keine Häufigkeit. Das gilt für W4, E46 und E48; die Wörterbuchdatei trägt dann keine Häufigkeit. Die Messwerte oben (Stand 2026-12-11) zählen den Zähler 0 noch als Häufigkeit. | 2026-12-12 | bestätigt |
 | E54 | Die Klasse je Silbe (W9) bestimmt das Erzeugungsskript aus der Thai-Schreibung, soweit sich die Silben eindeutig den Thai-Buchstaben zuordnen lassen. Es misst vorher, bei wie vielen Wörtern das der Fall ist, und meldet die Zahl. Ein Eintrag ohne eindeutige Klasse trifft bei einem Großbuchstaben in der Eingabe nicht; nach E7 gelten dann die Silbenregeln für das ganze Wort. | 2026-12-12 | bestätigt |
+| E55 | Variante im Sinne von W8, E46 und E48 ist ein Wort, dessen Einträge in allen Bedeutungen `alt_of` oder eines der Tags `obsolete`, `archaic`, `dated`, `rare`, `misspelling`, `nonstandard`, `proscribed` oder `alt-of` tragen. Das Tag `alternative` zählt nicht dazu. Grundlage: Messung 2026-12-12 (Abschnitt Messwerte A7). | 2026-12-12 | bestätigt |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
@@ -70,7 +71,7 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - A4: entfällt, siehe E34.
 - A5: entfällt, siehe E8.
 - A6: Unbekannte Zeichen bleiben unverändert; für Satzzeichen gilt E30.
-- A7: Variante im Sinne von W8 und E48 ist ein Wort, dessen Einträge in allen Bedeutungen `alt_of` oder eines der Tags `obsolete`, `archaic`, `dated`, `rare`, `misspelling`, `nonstandard`, `proscribed` oder `alt-of` tragen (Annahme des Messskripts). Ob das Tag `alternative` (445) dazugehört, ist offen.
+- A7: entfällt, siehe E55.
 
 ## Wörterbuch, Stufe 2 (Entwurf)
 | Nr. | Entwurf |
@@ -117,3 +118,8 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - Stellung des Tonzeichens: zwischen erstem Konsonanten und รร 0, direkt nach รร 10, sonstige 58.
 - Die 10 Wörter „nach รร“ sind zwei getrennte Silben (ร am Ende der einen, ร am Anfang der nächsten), zum Beispiel การร้อน (`gaan-rɔ́ɔn`), keine Ro han. In den 25 durchgesehenen Wörtern der Gruppe „sonstige“ steht das Tonzeichen auf einer anderen Silbe als der Ro-han-Silbe (zum Beispiel ไม้บรรทัด, ผู้รับพินัยกรรม); die übrigen 33 sind nicht einzeln durchgesehen.
 - Quelle: Messskript außerhalb des Repositorys; Liste thai-rorhan.tsv; Zahlen aus der Ausgabe des Nutzers.
+
+## Messwerte A7 (Stand 2026-12-12, Rohdaten kaikki.org, 17.487 Wörter mit Paiboon und mindestens zwei Zeichen)
+- Variante nach A7 (strikt): 1.066 Wörter. Mit dem Tag `alternative` als zusätzlichem Kriterium: ebenfalls 1.066.
+- Wörter mit mindestens einer Bedeutung mit dem Tag `alternative`: 390. Keines davon wird dadurch zur Variante, weil jedes noch eine Bedeutung hat, die keine Variante ist.
+- Folge: Das Tag ändert weder den Variantenstatus noch die Rangfolge. Quelle: Messskript außerhalb des Repositorys (thai-messung-a7.js); Zahlen aus der Ausgabe des Nutzers.
