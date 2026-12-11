@@ -1,4 +1,4 @@
-/* ---------- Thai (Paiboon): Silbenregeln (docs/urs/thai/thai.md E1 bis E43, thai-zeichenliste.md) ---------- */
+/* ---------- Thai (Paiboon): Silbenregeln (docs/urs/thai/thai.md E1 bis E45 und E49, thai-zeichenliste.md) ---------- */
 /* Anlaute: lc = Kleinbuchstabe, uc = Grossbuchstabe (hohe Klasse, E6); # schaltet im Kreis weiter (E23). */
 const TP_INIT = {
   g: { lc: ["\u0e01"] }, k: { lc: ["\u0e04", "\u0e02", "\u0e06", "\u0e05", "\u0e03"], uc: ["\u0e02", "\u0e03"] },

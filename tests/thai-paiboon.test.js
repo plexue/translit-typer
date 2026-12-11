@@ -1,5 +1,5 @@
 "use strict";
-// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45 (docs/urs/thai/thai.md, thai-zeichenliste.md)
+// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45 und E49 (docs/urs/thai/thai.md, thai-zeichenliste.md)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
@@ -59,6 +59,11 @@ rows("E45: or# ohne Endkonsonant bleibt lateinisch (E42); mit Endkonsonant gilt 
 rows("E27, E43: Ro han a# nur geschlossen, am# gegen am", [
   ["ga#m", "\u0E01\u0E23\u0E23\u0E21"], ["t##a#m", "\u0E18\u0E23\u0E23\u0E21"], ["pa#k#", "\u0E1E\u0E23\u0E23\u0E04"], ["sa#n", "\u0E2A\u0E23\u0E23"], ["ga#", "\u0E01\u0E31"],
   ["gam", "\u0E01\u0E33"], ["gam#", "\u0E01\u0E31\u0E21"], ["nam4", "\u0E19\u0E49\u0E33"],
+]);
+
+rows("E49: Ro han schreibt kein Tonzeichen (Ton ignoriert), ohne Endkonsonant gilt der Ton wie sonst", [
+  ["ga#m1", "\u0E01\u0E23\u0E23\u0E21"], ["ga#m3", "\u0E01\u0E23\u0E23\u0E21"], ["t##a#m4", "\u0E18\u0E23\u0E23\u0E21"],
+  ["pa#k#2", "\u0E1E\u0E23\u0E23\u0E04"], ["sa#n5", "\u0E2A\u0E23\u0E23"], ["ga#3", "\u0E01\u0E31\u0E49"],
 ]);
 
 rows("E11: \u0E24 und \u0E26 nur mit #", [
