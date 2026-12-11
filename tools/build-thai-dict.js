@@ -38,16 +38,22 @@ BASES.forEach((b) => { CAND[b] = new Set(); });
 for (const [k, v] of Object.entries(SCHEMES.thp.map)) {
   if (!/^[A-Za-z]+#*$/.test(k) || !/^[\u0e01-\u0e2e]+$/.test(v)) continue;
   const stem = k.replace(/#+$/, "");
-  for (const b of BASES) if (stem === b || stem === cap(b)) CAND[b].add([...v][0]);
+  for (const b of BASES) if (stem === b || stem === cap(b)) CAND[b].add(v);
 }
 const empty = BASES.filter((b) => CAND[b].size === 0);
 if (empty.length) { console.error("Keine Anlaut-Kandidaten in engine.js fuer: " + empty.join(", ")); process.exit(2); }
-const VOWEL_START = new Set(["\u0e2d"]);
+const CAND_LIST = {};
+BASES.forEach((b) => { CAND_LIST[b] = [...CAND[b]].map((x) => [...x]); });
+const VOWEL_START = [["\u0e2d"]];
 function initCands(syl) {
   const s = syl.replace(/\d+$/, "");
-  for (const b of BASES_BY_LENGTH) if (s.startsWith(b)) return CAND[b];
+  for (const b of BASES_BY_LENGTH) if (s.startsWith(b)) return CAND_LIST[b];
   return VOWEL_START;
 }
+/* Ein Anlaut passt, wenn alle Zeichen eines Kandidaten ab Position p stehen (das vorangestellte H der Thai-Schrift, U+0E2B, nur mit dem zweiten Buchstaben) */
+const matches = (chars, p, list) => list.some((cs) => cs.every((c, i) => chars[p + i] === c));
+/* Vorvokale: der Konsonant dahinter beginnt immer eine Silbe */
+const LEADING = "\u0e40\u0e41\u0e42\u0e43\u0e44";
 
 function syllable(s) {
   let tone = "1", out = "";
@@ -57,7 +63,7 @@ function syllable(s) {
     .replace(/\u0254\u0254/g, "oor").replace(/\u0254/g, "or").replace(/\u0259\u0259/g, "eer").replace(/\u0259/g, "er");
   return out + tone;
 }
-const keyOf = (roman) => roman.split(/[-\s]+/).filter(Boolean).map(syllable).join("-");
+const keyOf = (roman) => roman.split(/[-\u2013\u2014\s]+/).filter(Boolean).map(syllable).join("-");
 const VALID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /* Klasse je Silbe (E54): alle zulaessigen Zuordnungen der Silbenanlaute zu den Thai-Buchstaben */
@@ -66,16 +72,25 @@ function classesFor(word, sylls) {
   const cons = [];
   chars.forEach((c, i) => { if (isCons(c)) cons.push(i); });
   if (!cons.length) return { cls: "", status: "keine" };
+  const forced = cons.filter((p) => p > 0 && LEADING.includes(chars[p - 1]));
   const cands = sylls.map(initCands);
   const found = new Set();
+  const chosen = [];
   let count = 0, over = false;
   function dfs(si, from, acc) {
     if (over) return;
-    if (si === sylls.length) { found.add(acc); if (++count > LIMIT) over = true; return; }
+    if (si === sylls.length) {
+      if (forced.every((p) => chosen.includes(p))) { found.add(acc); if (++count > LIMIT) over = true; }
+      return;
+    }
+    const prev = chosen.length ? chosen[chosen.length - 1] : -1;
     const positions = si === 0 ? [cons[0]] : cons.filter((p) => p >= from);
     for (const p of positions) {
-      if (!cands[si].has(chars[p])) continue;
+      if (forced.some((f) => f > prev && f < p)) break;
+      if (!matches(chars, p, cands[si])) continue;
+      chosen.push(p);
       dfs(si + 1, p + 1, acc + classOf(chars[p]));
+      chosen.pop();
     }
   }
   dfs(0, 0, "");
