@@ -34,3 +34,12 @@ Datum: 30.11.2026. Status je Punkt in der Zeile. Gelesen am 30.11.2026: `src/00-
 - Ob diese Datei dem Aufbau aus `docs/urs-allgemein/urs-dateien.md` folgt: Annahme, dass sie als kleine Datei ohne eigene Fragen und Zeichenliste eine Datei bleibt (G2 dort ist selbst Annahme).
 - Die alten `el`-Einträge in `src/36-examples-a.js` und `src/37-notes-a.js` bleiben als überschriebene Altdaten stehen; Aufräumen steht offen.
 - `tests/ui-smoke.test.js` und `src/35x-cypriot.js` sind nicht gelesen (der Testlauf war grün).
+
+## Aufräumen alter Einträge (Issue #106)
+
+Datum: 2026-12-02. Status: siehe Einträge. Bezug: Issue #106. Umgezogen am 2026-12-11 aus `docs/urs-1.8.3/griechisch-el-aufraeumen.md` (Blob `6d7a68d2`); die Sätze der Einträge G1 bis G4 sind wörtlich übernommen.
+
+- G1: Issue #106 wird in Version 1.8.3 umgesetzt, nicht in der Korrekturrunde nach 2.0.0. Entscheidung des Nutzers am 2026-12-02 (Option a). Status: bestätigt am 2026-12-02.
+- G2: Umfang: Der Eintrag `el` in `EXAMPLES` (`src/36-examples-a.js`) und der Eintrag `el` in `NOTES` (`src/37-notes-a.js`) werden entfernt. `src/39s-el-texts.js` bleibt unverändert. Keine Verhaltensänderung, weil `39s` die alten Einträge überschreibt (aus dem Code abgeleitet, nicht getestet). Entscheidung des Nutzers am 2026-12-02 („Mach es direkt in einem PR mit der Doku“). Status: bestätigt am 2026-12-02.
+- G3: Prüfung: `engine.js` wird mit `npm run build` neu gebaut, `npm run check` und `npm test` laufen lokal, `tests/golden.json` darf sich nicht ändern. Ein Test, der auf die alten Texte zugreift, ist nicht gelesen. Status: bestätigt am 2026-12-02.
+- G4: Doku und Code von #106 kommen in einen Pull Request. Entscheidung des Nutzers am 2026-12-02. Status: bestätigt am 2026-12-02.
