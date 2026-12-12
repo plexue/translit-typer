@@ -44,3 +44,24 @@ Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 38 | Э э | eː | Ê ê | eh | heute: eh | - | Entwurf |
 | 39 | Ԛ ԛ | q | Q q | q | heute: q | - | Entwurf |
 | 40 | Ԝ ԝ | w | W w | w | heute: w | - | Entwurf |
+
+## Abweichungen zwischen den Quellen
+
+Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (Ausschnitt); Wikipedia (de), Kurdische Alphabete (Ausschnitt); Ruwiki, Курдская письменность (Ausschnitt). Die IPA-Spalte der Tabelle oben folgt Wikipedia (en). Hier stehen nur Zeichen, bei denen die Quellen abweichen. Die Zeile Лʼ ist nicht in der Tabelle oben nummeriert, bis F4 entschieden ist.
+
+| Zeichen | Tabelle oben (en) | Abweichung | Status |
+|---|---|---|---|
+| Е е | Latein: - | de: Ê (Э in Klammern) | Entwurf |
+| Ә ә | ɛ | Ruwiki: ɛː | Entwurf |
+| Әʼ әʼ | ʕ | Ruwiki: in der Zeile mit ʕ steht kein kyrillisches Zeichen; Әʼ steht in einer Zeile ohne IPA | Entwurf |
+| Гʼ гʼ | ɣ, Latein X x | de: für ẍ steht Ѓ ѓ, nicht Гʼ | Entwurf |
+| Кʼ кʼ | c | Ruwiki: kʰ | Entwurf |
+| Лʼ лʼ | nicht in der Tabelle oben; en: ɫ (Hawar: Ll) | de: lˁ; nicht in den Alphabetlisten von en, de und Ruwiki; in den Vergleichstabellen von en und de, nicht in der von Ruwiki; Aufnahme offen (F4) | Entwurf |
+| Ӧ ӧ | u | Ruwiki: œ | Entwurf |
+| Пʼ пʼ | pˤ | Ruwiki: pʰ | Entwurf |
+| Рʼ рʼ | r | de: ɽ | Entwurf |
+| У у | uː, ʉː, yː | Ruwiki: uː | Entwurf |
+| Ч ч | t͡ʃ | Ruwiki: t͡ʃʰ | Entwurf |
+| Чʼ чʼ | t͡ʃʰ | Ruwiki: t͡ʃʲ | Entwurf |
+| Ь ь | ɘ, ɪ | Ruwiki: ɯ | Entwurf |
+| Э э | eː, Latein Ê ê | Ruwiki: e; Ê-Zuordnung: en Э, de Е (Э in Klammern), Ruwiki "E e (Э э)" | Entwurf |
