@@ -45,12 +45,12 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E14 (bestätigt).
 | Heritage.KRD, The Kurdish Alphabet | Ausschnitt |
 | eziin.org, Alphabet | Ausschnitt |
 | `docs/urs-allgemein/trenner-plus.md` | vollständig |
-| Omniglot | nicht gelesen |
-| Fandom (languages.fandom.com) | nicht gelesen |
-| Eurphon (eurphon.info) | nicht gelesen |
+| Omniglot | vollständig (2026-12-12; Text, die Zeichentabellen sind Bilder oder Excel und nicht lesbar) |
+| Fandom (languages.fandom.com) | nicht gelesen (2026-12-12; Abruf von /wiki/Kurdish fehlgeschlagen, keine passende Seite gefunden) |
+| Eurphon (eurphon.info) | vollständig (2026-12-12) |
 | `src/32-cyrillic-kartvelian.js` | vollständig |
 | `src/49-generic.js` | vollständig |
-| Hilfeseite | nicht gelesen |
+| Hilfeseite | nicht gefunden (2026-12-12; docs/help/de: Ordner afrika, ostasien, suedasien und zentralasien gelesen, kein Eintrag für Kurmandschi; docs/help/en: nur die Ordnerebene gelesen) |
 
 ## Hinweise
 
@@ -58,6 +58,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E14 (bestätigt).
 - Die Quelle nennt auch das sowjetische Latein (1928 bis 1929 und danach), das arabische und das yezidische Alphabet; sie sind nicht übernommen.
 - Die Quelle führt Э in Klammern als Entsprechung von Ê; die Liste folgt der Alphabetliste. Für die Eingabe klärt E5 das.
 - Beispiele fehlen, bis Quellen dafür gelesen sind.
+- Links (2026-12-12): [Omniglot, Kurdish](https://www.omniglot.com/writing/kurdish.htm); [Eurphon, Northern Kurdish (Kurmanji)](https://eurphon.info/languages/html?lang_id=250) (Quelle dort: Thackston 2006, Phoneminventar ohne Schrift). Für Fandom ist kein Link gefunden.
 
 ## Offene Punkte
 
