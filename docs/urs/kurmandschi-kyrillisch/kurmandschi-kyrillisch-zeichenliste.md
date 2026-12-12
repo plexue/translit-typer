@@ -12,7 +12,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 6 | Д д | d | D d | d | Hawar: D d; heute: d | `duda` → дӧда; `îdarêd` → идаред (Thackston) | Entwurf |
 | 7 | Е е | - | - | ê | Hawar: Ê ê → Е (LC 2012, Thackston); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
 | 8 | Ә ә | ɛ | E e | e | Hawar: E e → Ә (LC 2012); heute: ae, ä, ə | `belê` → бәле; `ev` → әв (Thackston) | Entwurf |
-| 9 | Әʼ әʼ | ʕ | - | e` | LC 2012: ʻE → Ә’; heute: ae + ` | ``e`rim`` ist nicht belegt; belegt: ``me`rim`` → мә'рьм; ``cime`t`` → щьмә'т (Thackston) | Entwurf |
+| 9 | Әʼ әʼ | ʕ | - | e` | LC 2012: ʻE → Ә’; heute: ae + ` | ``me`rim`` → мә'рьм; ``cime`t`` → щьмә'т (Thackston) | Entwurf |
 | 10 | Ж ж | ʒ | J j | j | Hawar: J j; heute: zh | `jî` → жи; `ji` → жь (Thackston) | Entwurf |
 | 11 | З з | z | Z z | z | Hawar: Z z; heute: z | `sazkirinê` → сазкьрьне; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
 | 12 | И и | iː | Î î | î | Hawar: Î î → И (LC 2012); heute: i | `îdarêd` → идаред; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
@@ -22,7 +22,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 16 | Л л | l | L l | l | Hawar: L l; heute: l | `li hev` → ль һәв; `mecalê` → мәщале (Thackston) | Entwurf |
 | 17 | М м | m | M m | m | Hawar: M m; heute: m | `Mûrat` → Мурат; `mecalê` → мәщале (Thackston) | Entwurf |
 | 18 | Н н | n | N n | n | Hawar: N n; heute: n | `neşir` → нәшьр; `pêşdanîna` → пешданина (Thackston) | Entwurf |
-| 19 | О о | o | O o | o | Hawar: O o; heute: o | `Gotî` → Готи; `dokladın` → докладьн (Thackston) | Entwurf |
+| 19 | О о | o | O o | o | Hawar: O o; heute: o | `Gotî` → Готи; `dokladin` → докладьн (Thackston) | Entwurf |
 | 20 | Ӧ ӧ | u | U u | u | Hawar: U u → Ӧ (LC 2012); heute: ö, oe | ``k`urd`` → к'ӧрд; `ku` → кӧ; `du` → дӧ (Thackston) | Entwurf |
 | 21 | П п | p, pʰ | P p | p | Hawar: P p; heute: p | `profîla` → профила; `pêşdanîna` → пешданина (Thackston) | Entwurf |
 | 22 | Пʼ пʼ | pˤ | P p | p` | Hawar: P’ p’ (LC 2012: P p); heute: p + ` | ``p`êxember`` → п'ехәмбәр; ``p`ûtp`erestî`` → п'утп'әрәсти (Thackston) | Entwurf |
@@ -82,5 +82,5 @@ Stand: 2026-12-12. Status: Entwurf. Quelle der Wörter: Thackston, Kurmanji Kurd
 
 - Thackston schreibt den Apostroph im Ausschnitt typografisch (’); das Schema gibt den ASCII-Apostroph aus. Die Beispiele zeigen die Ausgabe des Schemas.
 - Thackston schreibt x, q und w in kyrillischen Wörtern mit Lateinbuchstaben (zum Beispiel "xwә", "qәт’ле", "wәки"). Das Schema gibt dafür die kyrillischen Zeichen Х (U+0445), Ԛ (U+051B) und Ԝ (U+051D) aus; die Beispiele zeigen diese Ausgabe.
-- Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ oder Э (Annahme-Beispiele). Ф hat nur einen Beleg. Zeile 9: Die Eingabe ``e`rim`` ist kein Beispiel, sondern ein Platzhalter und wird vor Bestätigung entfernt.
+- Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ oder Э (Annahme-Beispiele). Ф hat nur einen Beleg.
 - Die Eingaben sind aus den Hawar-Vorschlägen abgeleitet, nicht mit der Engine berechnet.
