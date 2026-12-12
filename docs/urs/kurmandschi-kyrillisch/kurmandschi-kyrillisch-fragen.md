@@ -10,3 +10,6 @@ Stand: 2026-12-12. Status: Entwurf. Issue: #459. Quellenlage: siehe `kurmandschi
 | F4 | Лʼ steht in der Vergleichstabelle (Hawar: Ll), aber nicht in der Alphabetliste mit 40 Buchstaben. Aufnehmen? | Aufnehmen als Zeile 41, Eingabe `ll`, `l'`, `ł` (E11) | bestätigt (E11, 2026-12-12) |
 | F5 | `c` ergibt ц, ё, ю und я kommen aus der Basis; alle drei stehen nicht in der Alphabetliste der Quelle. Bleiben sie? | ц: `ts` (E12); я, ю, ё: `ya_`, `yo_`, `yu_`, als nicht kurdisch markiert (E14) | beantwortet (E12, E14, 2026-12-12) |
 | F6 | Щ steht für [d͡ʒ] (Hawar C). Bleibt die Eingabe `shch`/`sch`? | `shch` und `sch` bleiben, zusätzlich `c` (E13) | bestätigt (E13, 2026-12-12) |
+| F7 | `kh` ergibt auf main х (russische Basis). Ohne die Basis ergibt es кһ. Soll `kh` weiter х ergeben? | `kh` ergibt кһ, х hat nur `x` (E15) | bestätigt (E15, 2026-12-12) |
+| F8 | Ein loser `'` ergibt auf main ь. Mit E8 ist `'` der Marker für ʼ, und ь ist `i`. Was ergibt ein loser `'`? | Er bleibt der ASCII-Apostroph (E16) | bestätigt (E16, 2026-12-12) |
+| F9 | `'e` (ʻayn vor e) steht nicht in der Zeichenliste; dort ergibt nur `e'` das Zeichen Әʼ (Zeile 9). Soll `'e` ebenfalls ә' ergeben? | nein: `'e` ergibt `'ә`, nur `e'` ergibt ә' (E17) | beantwortet durch E17 (2026-12-12) |
