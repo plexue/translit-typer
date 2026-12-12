@@ -41,9 +41,9 @@ Ein Schema für Ketisch ist nicht belegt. Die Codesuche nach dem Namen blieb am 
 - Apostroph: Die Tabelle nutzt ʼ (U+02BC), Wikipedia (de) ’, die Wörterbücher ’ oder `'`.
 - IPA stammt aus der Tabelle in Wikipedia (en). Für Ж, З, Ф, Ц, Ч, Ш und Щ nennt sie keinen Lautwert; IPA dort nach Z4 als Annahme.
 - Töne stehen in der Wikipedia-Umschrift als Akzente über dem Wort, nicht je Buchstabe, und sind nicht in der Spalte Latein.
-- Andere Latein-Praktiken: Das lateinische Alphabet der 1930er (N. K. Karger, 37 Buchstaben) ist nicht übernommen, weil keine Zuordnung zu den kyrillischen Zeichen belegt ist. Das Lautwörterbuch (siberian-lang.iling-ran.ru) schreibt хыль als `hylʼ` (y und ʼ statt ɨ und ʲ); auch das ist nicht übernommen.
+- Andere Latein-Praktiken: Das lateinische Alphabet der 1930er (37 Buchstaben nach Wikipedia (en); Urheber N. K. Karger nach Omniglot, die Gleichsetzung beider Angaben ist Annahme) ist nicht übernommen, weil keine Zuordnung zu den kyrillischen Zeichen belegt ist. Das Lautwörterbuch (siberian-lang.iling-ran.ru) schreibt хыль als `hylʼ` (y und ʼ statt ɨ und ʲ); auch das ist nicht übernommen.
 - Dialekte: Die Wörterbücher mischen Dialekte; der Wiktionary-Anhang beruht auf dem südlichen.
 
 ## Offene Punkte
 
-Siehe `ketisch-fragen.md` (folgt als eigene Datei).
+Siehe `ketisch-fragen.md`.
