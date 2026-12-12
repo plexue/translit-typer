@@ -1,7 +1,7 @@
 "use strict";
 /* Erzeugt die Woerterbuchdatei fuer Thai (Paiboon) aus den kaikki.org-Rohdaten (docs/urs/thai/thai.md: E14 bis E21, E46 bis E55, W1 bis W9).
    Aufruf im Wurzelverzeichnis:
-     node tools/build-thai-dict.js --raw=<raw-wiktextract-data.jsonl[.gz]> --freq=<wordfreq.csv> --dump=<JJJJ-MM-TT> [--out=thai-paiboon-dict.json] [--utf8] [--h-rule [--h-tsv=datei.tsv]]
+     node tools/build-thai-dict.js --raw=<raw-wiktextract-data.jsonl[.gz]> --freq=<wordfreq.csv> --dump=<JJJJ-MM-TT> [--out=thai-paiboon-dict.json] [--utf8] [--h-tsv=datei.tsv]
    Voraussetzung: engine.js ist aus src/ gebaut (npm run build); die Anlaut-Tabelle kommt aus SCHEMES.thp.map.
    Ohne --utf8 stehen Nicht-ASCII-Zeichen in der Ausgabe als \uXXXX. */
 const fs = require("fs"), zlib = require("zlib"), readline = require("readline"), path = require("path");
@@ -11,10 +11,9 @@ const C = (c, s) => "\x1b[" + c + "m" + s + "\x1b[0m";
 const RAW = arg("raw"), FREQ = arg("freq"), DUMP = arg("dump");
 const OUT = path.resolve(arg("out") || path.join(root, "thai-paiboon-dict.json"));
 const UTF8 = process.argv.includes("--utf8");
-const H_RULE = process.argv.includes("--h-rule");
 const H_TSV = arg("h-tsv");
 if (!RAW || !FREQ || !DUMP) {
-  console.error("Aufruf: node tools/build-thai-dict.js --raw=<jsonl[.gz]> --freq=<csv> --dump=<JJJJ-MM-TT> [--out=datei.json] [--utf8] [--h-rule [--h-tsv=datei.tsv]]");
+  console.error("Aufruf: node tools/build-thai-dict.js --raw=<jsonl[.gz]> --freq=<csv> --dump=<JJJJ-MM-TT> [--out=datei.json] [--utf8] [--h-tsv=datei.tsv]");
   process.exit(2);
 }
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DUMP)) { console.error("--dump braucht das Format JJJJ-MM-TT (Datum des Dumps, E17)."); process.exit(2); }
@@ -56,8 +55,11 @@ function initCands(syl) {
 const matches = (chars, p, list) => list.some((cs) => cs.every((c, i) => chars[p + i] === c));
 /* Vorvokale: der Konsonant dahinter beginnt immer eine Silbe */
 const LEADING = "\u0e40\u0e41\u0e42\u0e43\u0e44";
-/* Versuch --h-rule: U+0E2B vor ng, ny, n, m, y, r, l, w (Vorlaut-H) beginnt immer eine Silbe */
+/* H-Regel (E58): U+0E2B vor ng, ny, n, m, y, r, l, w (Vorlaut-H) beginnt immer eine Silbe */
 const LEAD_H = "\u0e2b", SONORANT = "\u0e07\u0e0d\u0e19\u0e21\u0e22\u0e23\u0e25\u0e27";
+/* Ausnahme zu E58: in Woertern mit diesen Folgen gilt die H-Regel nicht (Sanskrit-Lehnwoerter: U+0E1E U+0E23 U+0E2B U+0E21 und U+0E1E U+0E23 U+0E32 U+0E2B U+0E21 U+0E13 U+0E4C) */
+const H_EXCEPT = ["\u0e1e\u0e23\u0e2b\u0e21", "\u0e1e\u0e23\u0e32\u0e2b\u0e21\u0e13\u0e4c"];
+const hRuleFor = (word) => !H_EXCEPT.some((x) => word.includes(x));
 
 function syllable(s) {
   let tone = "1", out = "";
@@ -160,16 +162,14 @@ async function main() {
       if (seen.has(id)) continue;
       seen.add(id);
       const sy = key.split("-");
-      const cl = classesFor(w, sy, H_RULE);
-      if (H_RULE) {
-        const b = classesFor(w, sy, false);
-        if (b.status !== cl.status || b.cls !== cl.cls) {
-          const mv = b.status + " > " + cl.status;
-          moves[mv] = (moves[mv] || 0) + 1;
-          const ex = moveEx[mv] || (moveEx[mv] = []);
-          if (ex.length < 8) ex.push(w + "  " + key + "  " + (b.cls || "-") + " > " + (cl.cls || "-"));
-          tsv.push([mv, w, key, b.cls, cl.cls].join("\t"));
-        }
+      const cl = classesFor(w, sy, hRuleFor(w));
+      const b = classesFor(w, sy, false);
+      if (b.status !== cl.status || b.cls !== cl.cls) {
+        const mv = b.status + " > " + cl.status;
+        moves[mv] = (moves[mv] || 0) + 1;
+        const ex = moveEx[mv] || (moveEx[mv] = []);
+        if (ex.length < 8) ex.push(w + "  " + key + "  " + (b.cls || "-") + " > " + (cl.cls || "-"));
+        tsv.push([mv, w, key, b.cls, cl.cls].join("\t"));
       }
       st.status[cl.status]++;
       if (st.ex[cl.status] && st.ex[cl.status].length < 8) st.ex[cl.status].push(w + "  " + key);
@@ -201,15 +201,13 @@ async function main() {
   console.log(C("1;36", "Klasse je Silbe (E54):"));
   for (const k of ["eindeutig", "mehrdeutig", "keine", "limit"]) console.log("  " + k + ": " + pc(st.status[k]));
   for (const k of ["mehrdeutig", "keine", "limit"]) if (st.ex[k].length) console.log("  Beispiele " + k + ": " + st.ex[k].join(" | "));
-  if (H_RULE) {
-    console.log(C("1;36", "H-Regel (U+0E2B vor Sonorant beginnt eine Silbe), Aenderungen gegenueber ohne Regel:"));
-    const ks = Object.keys(moves).sort();
-    if (!ks.length) console.log("  keine Aenderung");
-    for (const k of ks) console.log("  " + k + ": " + moves[k] + "  z. B. " + moveEx[k].join(" | "));
-    if (H_TSV) {
-      fs.writeFileSync(path.resolve(H_TSV), "uebergang\tthai\tschluessel\tklasse_ohne\tklasse_mit\n" + tsv.join("\n") + "\n", "utf8");
-      console.log("Aenderungen geschrieben: " + path.resolve(H_TSV) + " (" + tsv.length + " Zeilen)");
-    }
+  console.log(C("1;36", "H-Regel (E58), Aenderungen gegenueber ohne Regel:"));
+  const ks = Object.keys(moves).sort();
+  if (!ks.length) console.log("  keine Aenderung");
+  for (const k of ks) console.log("  " + k + ": " + moves[k] + "  z. B. " + moveEx[k].join(" | "));
+  if (H_TSV) {
+    fs.writeFileSync(path.resolve(H_TSV), "uebergang\tthai\tschluessel\tklasse_ohne\tklasse_mit\n" + tsv.join("\n") + "\n", "utf8");
+    console.log("Aenderungen geschrieben: " + path.resolve(H_TSV) + " (" + tsv.length + " Zeilen)");
   }
   console.log("Geschrieben: " + OUT + " (" + Buffer.byteLength(text) + " Bytes" + (UTF8 ? ", UTF-8" : ", ASCII mit \\uXXXX") + ")");
 }
