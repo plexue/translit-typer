@@ -43,3 +43,23 @@ Datum: 2026-12-02. Status: siehe Einträge. Bezug: Issue #106. Umgezogen am 2026
 - G2: Umfang: Der Eintrag `el` in `EXAMPLES` (`src/36-examples-a.js`) und der Eintrag `el` in `NOTES` (`src/37-notes-a.js`) werden entfernt. `src/39s-el-texts.js` bleibt unverändert. Keine Verhaltensänderung, weil `39s` die alten Einträge überschreibt (aus dem Code abgeleitet, nicht getestet). Entscheidung des Nutzers am 2026-12-02 („Mach es direkt in einem PR mit der Doku“). Status: bestätigt am 2026-12-02.
 - G3: Prüfung: `engine.js` wird mit `npm run build` neu gebaut, `npm run check` und `npm test` laufen lokal, `tests/golden.json` darf sich nicht ändern. Ein Test, der auf die alten Texte zugreift, ist nicht gelesen. Status: bestätigt am 2026-12-02.
 - G4: Doku und Code von #106 kommen in einen Pull Request. Entscheidung des Nutzers am 2026-12-02. Status: bestätigt am 2026-12-02.
+
+## Varianten-Schalter (Version 2.0.0)
+
+Umgezogen am 2026-12-12 aus `docs/urs-2.0.0/griechisch-varianten.md` (Blob 0045109b). Inhalt wörtlich übernommen; nur die Überschriftenebenen sind um eine Stufe tiefer.
+
+Datum: 30.11.2026. Status: bestätigt (Auftrag des Nutzers im Chat).
+
+### Entscheidung
+
+- In Version 2.0.0 kann bei Griechisch zwischen modernem Griechisch (Neugriechisch) und antikem/polytonischem Griechisch umgeschaltet werden.
+- Bis dahin gibt es nur das moderne Griechisch (Schema `el`). Das antike/polytonische Griechisch wird jetzt nicht gebaut.
+
+### Offen (Entwurf)
+
+- Schema-ID und Bezeichnung der antiken Variante: nicht festgelegt.
+- Eingabe der polytonischen Zeichen (Spiritus, Akut, Gravis, Zirkumflex, Iota subscriptum, Trema): nicht festgelegt.
+- Schriftart und Schlusssigma: nicht geprüft.
+- Anbindung an den Varianten-Mechanismus (seit 1.8.0 vorhanden, Plan in `TODO-1.8.5.md`): nicht gelesen.
+
+Die offenen Punkte stehen in `TODO-2.0.0.md`.
