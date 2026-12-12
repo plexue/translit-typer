@@ -16,7 +16,7 @@ Sans-Serif soll wählbar werden (ab 2.0.0 besprechen, bis 2.3.0 umsetzen). Quell
 
 ## Hinweise
 
-- #102 war zeitweise Teil von 2.5.0 und liegt jetzt in Meilenstein 2.3.0 (siehe `docs/urs-2.5.0/entscheidungen.md`).
+- #102 war zeitweise Teil von 2.5.0 und liegt jetzt in Meilenstein 2.3.0.
 - Hängt mit dem Font-Picker (Ideen in `TODO.md`) und den Schriftarten der Zielschriften zusammen.
 
 ## Offene Punkte
