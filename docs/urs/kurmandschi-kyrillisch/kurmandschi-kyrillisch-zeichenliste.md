@@ -1,6 +1,6 @@
 # Kurmandschi (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Schema `kmr` ("heute"). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen); "-" bei Ԛ und Ԝ (kein Beleg). Alle Zeilen: Entwurf (2026-12-11). Zeichen mit ʼ: Eingabe nach Schema als Folge aus Buchstabe und `` ` `` (ergibt ASCII-Apostroph, nicht ʼ).
+Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Schema `kmr` ("heute"). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-11). Zeichen mit ʼ: Eingabe nach Schema als Folge aus Buchstabe und `` ` `` (ergibt ASCII-Apostroph, nicht ʼ).
 
 | Nr. | Kyrillisch | IPA | Latein (Hawar) | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 27 | Тʼ тʼ | tʰ | T t | t` | heute: t + ` | ``T`äzä`` → Т'әзә; ``t`önä`` → т'ӧнә (Thackston) | Entwurf |
 | 28 | У у | uː, ʉː, yː | Û û | u | heute: u | `Ural` → Урал; `dit'bu` → дитьбу (Thackston) | Entwurf |
 | 29 | Ф ф | f | F f | f | heute: f | `profila` → профила (Thackston) | Entwurf |
-| 30 | Х х | x | X x | x, kh | heute: x, kh | `xapand'nä` → хапандьнә; `khapand'nä` → хапандьнә (Thackston) | Entwurf |
+| 30 | Х х | x | X x | x, kh | heute: x, kh | `xapand'nä` → хапандьнә; `xwä` → хԝә (Thackston: Latein x und w, Schema: Х und Ԝ) | Entwurf |
 | 31 | Һ һ | h | H h | h | heute: h | `häv` → һәв; `hat'yä` → һатьйә (Thackston) | Entwurf |
 | 32 | Һʼ һʼ | ħ | H h | h` | heute: h + ` | ``h`ime`` → һ'име (Thackston) | Entwurf |
 | 33 | Ч ч | t͡ʃ | Ç ç | ch | heute: ch | `charshäm` → чаршәм; `ch'nä` → чьнә (Thackston) | Entwurf |
@@ -42,8 +42,8 @@ Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 36 | Щ щ | d͡ʒ | C c | shch, sch | heute: shch, sch | ``shch'mä`t`` → щьмә'т; `mäshchale` → мәщале (Thackston) | Entwurf |
 | 37 | Ь ь | ɘ, ɪ | I i | ' | heute: ' | `zh'` → жь; `k'r'nä` → кьрьнә (Thackston) | Entwurf |
 | 38 | Э э | eː | Ê ê | eh | heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
-| 39 | Ԛ ԛ | q | Q q | q | heute: q | - | Entwurf |
-| 40 | Ԝ ԝ | w | W w | w | heute: w | - | Entwurf |
+| 39 | Ԛ ԛ | q | Q q | q | heute: q | ``qät`le`` → ԛә'тле; `qörna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
+| 40 | Ԝ ԝ | w | W w | w | heute: w | `wan` → ԝан; `wäki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
 
 ## Abweichungen zwischen den Quellen
 
@@ -71,6 +71,6 @@ Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (
 Stand: 2026-12-12. Status: Entwurf. Quelle der Wörter: Thackston, Kurmanji Kurdish: A Reference Grammar with Selected Readings, Abschnitt "Reading Selections in Cyrillic-Script Kurmanji" (Ausschnitt: Inhaltsverzeichnis und Lesestücke auf S. 157 bis 173; nicht vollständig gelesen). Die Texte stammen dort aus der Zeitung Рйа Тʼәзә (unter anderem Artikel vom 11. September 1996).
 
 - Thackston schreibt den Apostroph im Ausschnitt typografisch (’); das Schema gibt den ASCII-Apostroph aus. Die Beispiele zeigen die Ausgabe des Schemas.
-- Thackston schreibt im Ausschnitt Latein w (zum Beispiel "wәки") statt Ԝ. Die Zeilen Ԛ und Ԝ haben deshalb kein Beispiel.
+- Thackston schreibt x, q und w in kyrillischen Wörtern mit Lateinbuchstaben (zum Beispiel "xwә", "qәт’ле", "wәки"). Das Schema gibt dafür die kyrillischen Zeichen Х (U+0445), Ԛ (U+051B) und Ԝ (U+051D) aus; die Beispiele zeigen diese Ausgabe.
 - Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ oder Э (Annahme-Beispiele). Ф hat nur einen Beleg.
 - Die Eingaben sind aus den "heute"-Tasten abgeleitet, nicht mit der Engine berechnet.
