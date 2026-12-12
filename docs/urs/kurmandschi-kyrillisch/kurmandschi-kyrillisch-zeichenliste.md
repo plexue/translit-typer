@@ -88,6 +88,8 @@ Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (
 | Ь ь | ɘ, ɪ | Ruwiki: ɯ | Entwurf |
 | Э э | eː, Latein Ê ê | Ruwiki: e; Ê-Zuordnung: en Э, de Е (Э in Klammern), Ruwiki "E e (Э э)", LC 2012: Ê → Е, Э nicht genannt; Entscheidung E5: Ê ergibt Е | Entwurf |
 
+Eurphon (Northern Kurdish (Kurmanji), Quelle dort: Thackston 2006, gelesen 2026-12-12) führt eine pharyngalisierte Reihe tˤ, kˤ, tʃˤ und eine aspirierte Reihe pʰ, tʰ, kʰ, tʃʰ. Die Quelle ordnet sie keinen Buchstaben zu; eine Zuordnung zu Кʼ, Пʼ, Тʼ und Чʼ ist nicht belegt. Status: Entwurf (2026-12-12).
+
 ## Hinweise zu den Beispielen
 
 Stand: 2026-12-12. Status: Entwurf. Quelle der Wörter: Thackston, Kurmanji Kurdish: A Reference Grammar with Selected Readings, Abschnitt "Reading Selections in Cyrillic-Script Kurmanji" (Ausschnitt: Inhaltsverzeichnis und Lesestücke auf S. 157 bis 173; nicht vollständig gelesen). Die Texte stammen dort aus der Zeitung Рйа Тʼәзә (unter anderem Artikel vom 11. September 1996). Die Eingaben der Beispiele sind aus den kyrillischen Wörtern rückwärts nach den Eingabevorschlägen oben gebildet.
