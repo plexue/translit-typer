@@ -39,9 +39,10 @@ node tools/build-engine.js          # engine.js aus src/ bauen
 node tools/build-engine.js --check  # prüft, dass engine.js zu src/ passt
 npm test                            # alle Tests
 npm run golden                      # tests/golden.json neu erzeugen
+node tools/build-thai-dict.js --raw=<rohdaten.jsonl.gz> --freq=<wordfreq.csv> --dump=<JJJJ-MM-TT>   # Thai-Wörterbuch erzeugen
 ```
 
-Die Engine wird nur in `src/` bearbeitet; `engine.js` ist die daraus erzeugte Datei.
+Die Wörterbuchdatei `thai-paiboon-dict.json` wird nur neu erzeugt, wenn sich die Rohdaten (kaikki.org) oder die Regeln ändern; das Skript braucht ein aktuelles `engine.js` und die Häufigkeitsdatei von Phupha. Die Engine wird nur in `src/` bearbeitet; `engine.js` ist die daraus erzeugte Datei.
 
 ### Hilfeseiten (Pilot)
 
@@ -58,6 +59,7 @@ Für drei Schriften gibt es Hilfeseiten mit Umwandlungstabelle und Hinweisen. Si
 ```
 index.html, style.css, script.js, core.js, worker.js, engine.js
 manifest.webmanifest, sw.js, .htaccess, icons/
+thai-paiboon-dict.json, LICENSE-thai-paiboon-dict.md   Thai-Wörterbuch (Paiboon), eigene Lizenz (CC BY-SA 4.0)
 src/        Quelldateien der Engine, nach Schriftsystem nummeriert
 tests/      Tests und tests/golden.json (Ausgabe aller Schriften)
 tools/      Build- und Hilfsskripte
@@ -87,7 +89,7 @@ Prüfliste vor jedem Release:
 
 ### Rechte und Lizenz
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Hinweise zu Schriftarten (Noto, SIL Open Font License) und zu Beispieltexten stehen in [NOTICE.md](NOTICE.md). Offene Punkte: [TODO.md](TODO.md).
+Der Code steht unter der [MIT-Lizenz](LICENSE). Das Thai-Wörterbuch (`thai-paiboon-dict.json`) steht als eigene Datei unter [CC BY-SA 4.0](LICENSE-thai-paiboon-dict.md). Hinweise zu Schriftarten (Noto, SIL Open Font License), zu Beispieltexten und zum Wörterbuch stehen in [NOTICE.md](NOTICE.md). Offene Punkte: [TODO.md](TODO.md).
 
 ---
 
@@ -126,9 +128,10 @@ node tools/build-engine.js          # build engine.js from src/
 node tools/build-engine.js --check  # verify engine.js matches src/
 npm test                            # run all tests
 npm run golden                      # regenerate tests/golden.json
+node tools/build-thai-dict.js --raw=<raw-data.jsonl.gz> --freq=<wordfreq.csv> --dump=<YYYY-MM-DD>   # build the Thai dictionary
 ```
 
-Edit the engine only in `src/`; `engine.js` is the generated file.
+The dictionary file `thai-paiboon-dict.json` is regenerated only when the raw data (kaikki.org) or the rules change; the script needs an up-to-date `engine.js` and the frequency file from Phupha. Edit the engine only in `src/`; `engine.js` is the generated file.
 
 ### Help pages (pilot)
 
@@ -145,6 +148,7 @@ Three scripts have help pages with a conversion table and notes. They are genera
 ```
 index.html, style.css, script.js, core.js, worker.js, engine.js
 manifest.webmanifest, sw.js, .htaccess, icons/
+thai-paiboon-dict.json, LICENSE-thai-paiboon-dict.md   Thai dictionary (Paiboon), separate licence (CC BY-SA 4.0)
 src/        engine source files, numbered by writing system
 tests/      tests and tests/golden.json (output of all scripts)
 tools/      build and helper scripts
@@ -174,4 +178,4 @@ Checklist before each release:
 
 ### Rights and licence
 
-The code is released under the [MIT License](LICENSE). Notes on fonts (Noto, SIL Open Font License) and example texts are in [NOTICE.md](NOTICE.md). Open items: [TODO.md](TODO.md).
+The code is released under the [MIT License](LICENSE). The Thai dictionary (`thai-paiboon-dict.json`) is a separate file under [CC BY-SA 4.0](LICENSE-thai-paiboon-dict.md). Notes on fonts (Noto, SIL Open Font License), example texts and the dictionary are in [NOTICE.md](NOTICE.md). Open items: [TODO.md](TODO.md).
