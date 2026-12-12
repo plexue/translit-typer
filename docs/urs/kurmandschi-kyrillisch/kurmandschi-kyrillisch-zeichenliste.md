@@ -7,7 +7,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 1 | А а | aː | A a | a | Hawar: A a; heute: a | `sala` → сала; `çarşem` → чаршәм (Thackston) | Entwurf |
 | 2 | Б б | b | B b | b | Hawar: B b; heute: b | `belê` → бәле; `bi` → бь (Thackston) | Entwurf |
 | 3 | В в | v | V v | v | Hawar: V v; heute: v | `hev` → һәв; `moskvaêda` → москваеда (Thackston) | Entwurf |
-| 4 | Г г | ɡ | G g | g | Hawar: G g; heute: g | `gele` → гәле; `Gotî` → Готи (Thackston) | Entwurf |
+| 4 | Г г | ɡ | G g | g | Hawar: G g; heute: g | `gelê` → гәле; `Gotî` → Готи (Thackston) | Entwurf |
 | 5 | Гʼ гʼ | ɣ | Ẍ ẍ | ẍ, g' | Hawar: Ẍ ẍ → Г’ (LC 2012, Ruwiki, de; E7); heute: g + ` | `ẍ` → г'; `g'` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 6 | Д д | d | D d | d | Hawar: D d; heute: d | `duda` → дӧда; `îdarêd` → идаред (Thackston) | Entwurf |
 | 7 | Е е | - | Ê ê | ê, ee | Hawar: Ê ê → Е (E5, bestätigt; LC 2012, Thackston); ASCII: Kurdî Nûs (E8); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
@@ -38,12 +38,12 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 32 | Һʼ һʼ | ħ | Ḧ ḧ | ḧ, h' | Hawar: Ḧ ḧ → Һ’ (LC 2012; E7); heute: h + ` | `h'îmê` → һ'име (Thackston) | Entwurf |
 | 33 | Ч ч | t͡ʃ | Ç ç | ç, ch | Hawar: Ç ç; ASCII: Kurdî Nûs (E8); heute: ch | `çarşem` → чаршәм; `çine` → чьнә (Thackston) | Entwurf |
 | 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ç', ch' | Hawar: Ç’ ç’ (Ruwiki); ASCII: Kurdî Nûs (E8); heute: ch + ` | `ç'e'v` → ч'ә'в (Thackston) | Entwurf |
-| 35 | Ш ш | ʃ | Ş ş | ş, sh | Hawar: Ş ş; ASCII: Kurdî Nûs (E8); heute: sh | `şamanizm` → шаманизм; `şalûziti` → шалузьти (Thackston) | Entwurf |
+| 35 | Ш ш | ʃ | Ş ş | ş, sh | Hawar: Ş ş; ASCII: Kurdî Nûs (E8); heute: sh | `şamanizm` → шаманизм; `şalûzitî` → шалузьти (Thackston) | Entwurf |
 | 36 | Щ щ | d͡ʒ | C c | c, shch, sch | Hawar: C c (E10, E12); `shch` und `sch` bleiben (E13); heute: shch, sch | `cime't` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
 | 37 | Ь ь | ɘ, ɪ | I i | i | Hawar: I i; heute: ' | `ji` → жь; `kirine` → кьрьнә (Thackston) | Entwurf |
 | 38 | Э э | eː | - | eh | Eigener Buchstabe, keine Hawar-Entsprechung (E5, bestätigt); heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 39 | Ԛ ԛ | q | Q q | q | Hawar: Q q; heute: q | `qet'lê` → ԛәт'ле; `qurna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
-| 40 | Ԝ ԝ | w | W w | w | Hawar: W w; heute: w | `wan` → ԝан; `weki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
+| 40 | Ԝ ԝ | w | W w | w | Hawar: W w; heute: w | `wan` → ԝан; `wekî` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
 | 41 | Лʼ лʼ | ɫ | Ll ll | ll, l', ł | Hawar: Ll (E11); nicht in der Alphabetliste, aber in den Vergleichstabellen von en und de; Trenner `+` gegen л plus л | `ł` → л'; `l'` → л' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 42 | Ц ц | - | - | ts | Zusatzzeichen, nicht in der Alphabetliste (E12); heute: c | `ts` → ц (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 43 | Я я | - | - | ya_ | Nicht kurdisch (E14): nicht in der Alphabetliste, aus der russischen Basis; `ya` ergibt йа | `ya` → йа (Thackston: `R'ya` → Р'йа, siehe Zeile 24); `ya_` → я (Annahme) | Entwurf |
