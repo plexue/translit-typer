@@ -4,9 +4,13 @@ Stand: 2026-12-12. Status: siehe Tabelle.
 
 Bezug: Issue #302 "Mobil-Layout: Ausgabefeld bei geöffneter iPhone-Tastatur nicht sichtbar" (Meilenstein 1.8.5, gemerged in PR #304). Folge: Issue #316 "Mobil-Layout: Eingabefeld bei offener iPhone-Tastatur nicht im Bild" (Meilenstein 1.8.5). Verwandt: docs/urs-1.8.4/layout-desktop.md, L25 und L23.
 
+Folge zu #316: Issue #515 "Mobil-Layout: Ausgabe bei offener iPhone-Tastatur nicht im Bild (Folge zu #316)" (Meilenstein 1.8.5).
+
 Auftrag des Nutzers (2026-12-06): Auf dem iPhone ist das Ausgabefeld bei offener Tastatur nicht zu sehen. Ohne Tastatur ist es sichtbar. Die Ausgabe soll oben angeheftet bleiben, und zwar nur, solange die Tastatur offen ist.
 
 Auftrag des Nutzers (2026-12-07): Nach #304 bleibt die Ausgabe oben stehen, aber beim Tippen ins Eingabefeld springt die Seite von allein zur Tabelle des Eingabeschemas, und das Eingabefeld ist nicht zu sehen. Der Nutzer wählt Weg A (fester Rahmen). Die Steuerzeile soll bei offener Tastatur nichts zeigen.
+
+Auftrag des Nutzers (2026-12-12): Nach #514 ist bei offener Tastatur nur das Eingabefenster zu sehen. Der Nutzer will nur den Bereich nutzen, der nicht von der Tastatur verdeckt wird, und Weg 2 mit `position: absolute` ausprobieren.
 
 ## Ist-Stand
 
@@ -21,6 +25,7 @@ Auftrag des Nutzers (2026-12-07): Nach #304 bleibt die Ausgabe oben stehen, aber
 - Gelesen am 2026-12-07, nur als Ausschnitt: Suchtreffer in `style.css` (Ausgabe des Nutzers) zu `zone-out`, `zone-in`, `zone-side`, `panel-head`, `md-out`, `#out` und `textarea`. Nicht gelesen: die vollständigen Regeln dazu und die Media-Queries.
 - Gelesen am 2026-12-12: `style.css` Zeilen 437 bis 517 (Blob 6fc45eef, Ausgabe des Nutzers), `script.js` Zeilen 983 bis 1012 (Blob ab5418af) und aus `index.html` nur die Zeilen mit `zone-` und `class="panel"`. Die Regeln in den Zeilen 484 und 500 (`min-height: 5rem`, `min-height: 8rem`) stehen in `@media (min-width: 761px)` und wirken auf dem iPhone nicht. Auf Mobil gelten `.panel textarea` (`clamp(10rem, 34vh, 22rem)`), `.panel.right textarea` (`clamp(6.5rem, 20vh, 13rem)`) und `.panel.left textarea` (`clamp(9rem, 28vh, 18rem)`), alle mit geringerer Spezifität als die Regel aus #304 (Zeile 512). Die Mindesthöhen unter "v68" stehen nicht in den gelesenen Zeilen. `.zone-out` und `.zone-in` tragen die Klassen `panel right` und `panel left`.
 - Ursache der Überlagerung: nicht belegt. Vermutung: `.panel-head` (`min-height`, `flex-wrap: wrap`) schrumpft in einem Container mit `max-height`, und sein Inhalt ragt in die Ausgabe.
+- Befund auf dem iPhone (Nutzer, 2026-12-12, nach #514): Nur das Eingabefenster ist zu sehen, die Ausgabe nicht. Gerät, iOS-Version, Safari oder PWA und Ausrichtung nicht gemeldet, kein Screenshot. Ursache nicht belegt.
 
 ## Entscheidungen
 
@@ -34,6 +39,7 @@ Auftrag des Nutzers (2026-12-07): Nach #304 bleibt die Ausgabe oben stehen, aber
 | M6 | Steuerzeile bei offener Tastatur | Ausgeblendet (`.zone-ctl`): Markdown-Schalter, Beispiel, Leeren und Text kopieren sind erst nach dem Schließen der Tastatur erreichbar | bestätigt (Nutzer: "nichts") | 2026-12-07 |
 | M7 | Hinweis zu nicht umgewandelten Wörtern (`#liveHint`) bei offener Tastatur | Ausgeblendet, wie die Steuerzeile | Annahme | 2026-12-07 |
 | M8 | Beispiele (`.zone-in .examples`) bei offener Tastatur | Ausgeblendet, wie die Steuerzeile | Annahme | 2026-12-12 |
+| M9 | Verankerung des Rahmens (Versuch) | Statt `position: fixed` mit `top: var(--vv-top)` aus M5 sitzt der Rahmen mit `position: absolute` und `top: var(--vv-doc-top)`. `--vv-doc-top` ist `window.pageYOffset` plus `visualViewport.offsetTop` und wird bei `resize` und `scroll` von `visualViewport` sowie bei `scroll` am Fenster neu gesetzt. Höhe weiter `--vv-h`, der Body scrollt nicht. Aufbau und Inhalt des Rahmens bleiben wie in M5. Gilt als Versuch, bis der iPhone-Test das Gegenteil zeigt | Annahme (Nutzer: "Lass uns Weg 2 mit position absolute ausprobieren") | 2026-12-12 |
 
 ## Offene Punkte
 
@@ -48,3 +54,5 @@ Auftrag des Nutzers (2026-12-07): Nach #304 bleibt die Ausgabe oben stehen, aber
 9. Scrollt iOS trotz festem Rahmen den Layout-Viewport, und stimmt dann `top: var(--vv-top)`? Nur auf dem iPhone prüfbar.
 10. Überlagerung im Ausgabeblock: Ursache klären (Regeln von `.zone-out`, `.panel-head` und `#out` vollständig lesen, Media-Queries prüfen).
 11. Ohne Steuerzeile ist "Text kopieren" bei offener Tastatur nicht erreichbar (Folge von M6).
+12. Messwerte bei offener Tastatur: `innerHeight`, `visualViewport.height`, `visualViewport.offsetTop` und `top` des Rahmens (Issue #515).
+13. Hat ein Vorfahre von `.card.desk` eine `position`, die `absolute` verfälscht? `index.html` nur teilweise gelesen.

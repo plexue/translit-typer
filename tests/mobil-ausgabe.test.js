@@ -25,6 +25,8 @@ test("Mobil-Ausgabe (#302): script.js erkennt die Tastatur ueber visualViewport 
   assert.match(js, /classList\.toggle\('kb-open'/);
   assert.match(js, /setProperty\('--vv-h'/);
   assert.match(js, /setProperty\('--vv-top'/);
+  assert.match(js, /setProperty\('--vv-doc-top'/);
+  assert.match(js, /pageYOffset/);
   assert.match(js, /\(max-width: 760px\)/);
 });
 
@@ -40,7 +42,7 @@ test("Mobil-Ausgabe (#302): CSS wirkt nur bei body.kb-open und unter 761 px (M2)
 
 test("Mobil-Ausgabe (#316): fester Rahmen mit Viewport-Versatz, ohne sticky und transform (M5)", () => {
   const css = block("style.css");
-  assert.match(css, /body\.kb-open \.card\.desk \{ position: fixed; top: var\(--vv-top, 0px\); left: 0; right: 0; height: var\(--vv-h, 100dvh\);/);
+  assert.match(css, /body\.kb-open \.card\.desk \{ position: absolute; top: var\(--vv-doc-top, 0px\); left: 0; right: 0; height: var\(--vv-h, 100dvh\);/);
   assert.match(css, /body\.kb-open \{ overflow: hidden; \}/);
   assert.doesNotMatch(css, /sticky/);
   assert.doesNotMatch(css, /transform/);
