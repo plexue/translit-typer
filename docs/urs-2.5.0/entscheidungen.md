@@ -8,7 +8,7 @@ Der Umfang steht im Meilenstein „2.5.0“ auf GitHub (einziger Ort für den Um
 
 - #98: Meilenstein 2.5.0 durch den Nutzer am 2026-12-01 (siehe `lehnwoerter.md`, L1).
 - #104: Meilenstein 2.5.0 durch den Nutzer am 2026-12-01 (Bestätigung im Chat, danach von GitHub zurückgelesen). Vorher ohne Meilenstein.
-- #102 Schriftart-Auswahl (Sans-Serif) war zeitweise Teil von 2.5.0 und liegt jetzt in Meilenstein 2.3.0 (siehe `docs/urs-2.3.0/entscheidungen.md`).
+- #102 Schriftart-Auswahl (Sans-Serif) war zeitweise Teil von 2.5.0 und liegt jetzt in Meilenstein 2.3.0 (siehe `docs/urs/schriftart-auswahl/schriftart-auswahl.md`).
 
 ## Fälligkeitsdatum
 
