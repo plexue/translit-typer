@@ -1,7 +1,7 @@
 # Kurmandschi (Kyrillisch), Entscheidungen
 
 Stand: 2026-12-12. Status: Entwurf. Issue: #459 (Teil von #386). Branch: `docs-urs-gruppe-14`.
-Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E5, E7 und E8 (bestätigt).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -18,8 +18,9 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 (bestätigt).
 | E3 | Latein | Spalte Latein = Hawar-Alphabet laut Vergleichstabelle der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | Ê | Ê ergibt Е (Eingabe `ê`). Э bleibt ein eigener Buchstabe mit der Eingabe `eh`, ohne Hawar-Entsprechung. Grundlage: LC 2012 (Ê → Е), Wikipedia (de) (Е, Э in Klammern), Bakaev (Wörter mit Ê am Anfang mit Е, zum Beispiel евар), Thackston (бәле, ле); alle Ausschnitt | bestätigt | 2026-12-12 |
-| E6 | Eingabe nach Hawar-Latein | Die Eingabevorschläge der Zeichenliste folgen dem Hawar-Latein (Nutzerwunsch). Offen: ASCII-Ersatz, Bestätigung der einzelnen Tasten (F1, F2). Löst E4 teilweise ab | Entwurf | 2026-12-12 |
+| E6 | Eingabe nach Hawar-Latein | Die Eingabevorschläge der Zeichenliste folgen dem Hawar-Latein (Nutzerwunsch). Offen: Bestätigung der einzelnen Tasten (F1, F2), Mehrdeutigkeit von `rr` und `r` plus `r'`. Löst E4 teilweise ab | Entwurf | 2026-12-12 |
 | E7 | Latein bei Гʼ und Һʼ | Die Spalte Latein führt Ẍ ẍ (Гʼ) und Ḧ ḧ (Һʼ), eine Erweiterung des Hawar-Alphabets. Grundlage: LC 2012, Ruwiki, de; Wikipedia (en) zeigt in der Vergleichstabelle X x und H h (Diakritika dort vermutlich verloren); alle Ausschnitt | bestätigt | 2026-12-12 |
+| E8 | ASCII-Ersatz und Marker für ʼ | ASCII-Ersatz nach Kurdî Nûs: `ch` (ç), `sh` (ş), `ee` (ê), `ii` (î), `uu` (û). Der Marker für alle Zeichen mit ʼ ist `'` statt `` ` `` (Nutzer: g' und h' statt g` und h`, einheitlich für alle). Grundlage: Kurdî Nûs (Ausschnitt) | bestätigt | 2026-12-12 |
 
 ## Quellen (Lesestand)
 
@@ -32,6 +33,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 (bestätigt).
 | Thackston, Kurmanji Kurdish: A Reference Grammar | Ausschnitt |
 | Bakaev, Курдско-русский словарь (OCR-Text) | Ausschnitt |
 | Lexilogos, Kurdish Cyrillic Keyboard | Ausschnitt |
+| Kurdî Nûs (transliteration.kpr.eu) | Ausschnitt |
 | Omniglot | nicht gelesen |
 | Fandom (languages.fandom.com) | nicht gelesen |
 | Eurphon (eurphon.info) | nicht gelesen |
