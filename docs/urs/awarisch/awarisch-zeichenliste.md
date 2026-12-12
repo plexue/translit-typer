@@ -61,7 +61,7 @@ Schrift: Kyrillisch (57 Einträge, Wikipedia en, Cyrillic alphabet). Die Zeichen
 | 49 | ЧӀчӀ чӏчӏ | /t͡ʃʼː/ | Çç çç | `cch'` | Wikipedia en; Doppelbuchstabe (AV3) | `racch' → рачӏчӏ`; `cch'a → чӏчӏа` (Annahme) | Eingabe bestätigt (2026-12-12) |
 | 50 | Ш ш | /ʃ/ | Ş ş | `sh` | Wikipedia en | `shisha → шиша`; `ish → иш` | Eingabe bestätigt (2026-12-12) |
 | 51 | Щ щ | /ʃː/ | Şş şş | `shch`, `sch` | Wikipedia en | `shchib → щиб`; `shchugo → щуго`; `shchiv → щив` | Eingabe bestätigt (2026-12-12) |
-| 52 | Ъ ъ | /ʔ/ | ʼ | ` `` ` | Wikipedia en | `"a → ъа` (Annahme); `a"a → аъа` (Annahme) | Eingabe bestätigt (2026-12-12) |
+| 52 | Ъ ъ | /ʔ/ | ʼ | ` `` ` | Wikipedia en | ``` ``a → ъа ``` (Annahme); ``` a``a → аъа ``` (Annahme) | Eingabe bestätigt (2026-12-12) |
 | 53 | Ы ы | /ɨ/ | Y y | `y` | Wikipedia en | `by → бы` (Annahme); `yb → ыб` (Annahme) | Eingabe bestätigt (2026-12-12) |
 | 54 | Ь ь | /ʲ/ | J j | `` ` `` | Wikipedia en; Vorschlag: `'` ist jetzt Palochka, wie Kabardinisch K13 und Tschetschenisch T11 | `` `a → ьа `` (Annahme); `` a`a → аьа `` (Annahme) | Eingabe bestätigt (2026-12-12) |
 | 55 | Э э | /e/ | E e | `eh`, `e` (nur am Wortanfang) | Wikipedia en; `e` am Wortanfang (Nutzer 2026-12-12); э am Wortanfang = [e] ohne й (Aleksejev/Atajev) | `ev → эв`; `ehbel → эбел`; `emen → эмен` | Eingabe bestätigt (2026-12-12) |
