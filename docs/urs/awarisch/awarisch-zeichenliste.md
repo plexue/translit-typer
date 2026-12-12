@@ -1,67 +1,69 @@
 # Awarisch, Zeichenliste
 
-Issue: #396. Hauptdatei: awarisch.md. Stand: 2026-12-11. Status: Entwurf.
+Issue: #396. Hauptdatei: awarisch.md. Stand: 2026-12-12. Status: Entwurf. Ersetzt die Fassung vom 2026-12-11 (Blob 5692bd2).
+
+Aufbau nach `docs/urs-allgemein/urs-zeichentabellen.md` (Z1, Z2, Z7), `urs-beispiele.md` (B2, B4, B6, B10).
 
 ## Zeichentabelle (Entwurf)
 
-Schrift: Kyrillisch (57 Einträge, Wikipedia en, Cyrillic alphabet). IPA nach Wikipedia. "Eingabevorschlag" folgt dem Bestand der Dagestan-Schemata (AV1). "heute" beschreibt den Code, nicht mit der Engine berechnet. Alle Beispiele sind Annahme: Wörter aus dem Omniglot-Beispieltext (dort mit lateinischem I statt Palochka geschrieben), Eingabe nach den Regeln dieser Datei. Die Spalte "Latein" entfällt (siehe Hinweise in awarisch.md).
+Schrift: Kyrillisch (57 Einträge, Wikipedia en, Cyrillic alphabet). Die Zeichenspalte zeigt Groß- und Kleinbuchstaben; die Palochka steht als Ӏ (U+04C0) und ӏ (U+04CF) nach `palochka.md` B2. IPA nach der Cyrillic-Tabelle von Wikipedia en. Latein: Entsprechung im Einheitlichen Alphabet (1928 bis 1938) nach der Latein- und der Arabisch-Tabelle von Wikipedia en, nicht gegen eine zweite Quelle geprüft. Eingabevorschlag folgt dem Bestand der Dagestan-Schemata (AV1, Annahme, F1 offen). Beispiele nach `urs-beispiele.md` B11 (Entwurf): echte, belegte Wörter; nur wo keines gefunden wurde, steht eine Annahmekombination mit dem Vermerk "(Annahme)". Quellen der Wörter: Omniglot (Beispieltext), Wikipedia en (Beispielsätze und Beispieltext), Wiktionary (Avar Swadesh list), avar.me (философияб). Die Quellen schreiben die Palochka teils als I oder Ӏ; die Beispiele zeigen die Ausgabe nach `palochka.md` B3 mit ӏ (U+04CF) im Kleinschreibwort. Die Ausgaben sind mit einem eigenen Mapper nach den Regeln dieser Datei berechnet, nicht mit der Engine.
 
-| Nr. | Kyrillisch | IPA | Eingabevorschlag | Begründung | Beispiel | Status |
-|-----|------------|-----|------------------|------------|----------|--------|
-| 1 | А а | /a/ | `a` | Wikipedia en; heute: `a` | `bida → бида`; `lqaral → лъарал` | Entwurf (2026-12-11) |
-| 2 | Б б | /b/ | `b` | Wikipedia en; heute: `b` | `bida → бида`; `bat\|alqun → батӀалъун` | Entwurf (2026-12-11) |
-| 3 | В в | /w/ | `v` | Wikipedia en; heute: `v` | `vixjana → вихьана`; `chvaxxuleb → чваххулеб` | Entwurf (2026-12-11) |
-| 4 | Г г | /ɡ/ | `g` | Wikipedia en; heute: `g` | - | Entwurf (2026-12-11) |
-| 5 | Гъ гъ | /ʁ/ | `gh` | Wikipedia en; Bestand | - | Entwurf (2026-12-11) |
-| 6 | Гь гь | /h/ | `h` | Wikipedia en; Bestand; heute: `h` ergibt х | - | Entwurf (2026-12-11) |
-| 7 | ГӀ гӀ | /ʕ/ | `g\|` | Wikipedia en; Bestand; heute: `g\|` | `sog\|ab → согӀаб`; `mag\|arul → магӀарул` | Entwurf (2026-12-11) |
-| 8 | Д д | /d/ | `d` | Wikipedia en; heute: `d` | `bida → бида`; `dica → дица` | Entwurf (2026-12-11) |
-| 9 | Е е | /e/, /je/ | `e`, `ye` | Wikipedia en; heute: `e`, `ye` | `kver → квер`; `unev → унев` | Entwurf (2026-12-11) |
-| 10 | Ё ё | /jo/ | `yo` | Wikipedia en; heute: `yo` | - | Entwurf (2026-12-11) |
-| 11 | Ж ж | /ʒ/ | `zh` | Wikipedia en; heute: `zh` | - | Entwurf (2026-12-11) |
-| 12 | З з | /z/ | `z` | Wikipedia en; heute: `z` | `x\|amzatil → хӀамзатил` | Entwurf (2026-12-11) |
-| 13 | И и | /i/ | `i` | Wikipedia en; heute: `i` | `bida → бида`; `makjilq → макьилъ` | Entwurf (2026-12-11) |
-| 14 | Й й | /j/ | `j` | Wikipedia en; heute: `j` | - | Entwurf (2026-12-11) |
-| 15 | К к | /k/ | `k` | Wikipedia en; heute: `k` | `kver → квер`; `makjilq → макьилъ` | Entwurf (2026-12-11) |
-| 16 | Къ къ | /q͡χʼː/ | `q` | Wikipedia en; Bestand; heute: `q` | `lquq → лъукъ` | Entwurf (2026-12-11) |
-| 17 | Кь кь | /t͡ɬʼː/ | `kj` | Wikipedia en; Bestand | `kjalda → кьалда`; `makjilq → макьилъ` | Entwurf (2026-12-11) |
-| 18 | КӀ кӀ | /kʼ/ | `k\|` | Wikipedia en; Bestand; heute: `k\|` | - | Entwurf (2026-12-11) |
-| 19 | КӀкӀ кӀкӀ | /kʼː/ | `k\|k\|` | Wikipedia en; Doppelbuchstabe (AV3) | `k\|k\|alaxqan → кӀкӀалахъан` | Entwurf (2026-12-11) |
-| 20 | Кк кк | /kː/ | `kk` | Wikipedia en; Doppelbuchstabe (AV3) | - | Entwurf (2026-12-11) |
-| 21 | Л л | /l/ | `l` | Wikipedia en; heute: `l` | `kjalda → кьалда`; `chvaxxuleb → чваххулеб` | Entwurf (2026-12-11) |
-| 22 | ЛӀ лӀ | /t͡ɬː/ | `l\|` | Wikipedia en; Bestand; heute: `l\|` | - | Entwurf (2026-12-11) |
-| 23 | Лъ лъ | /ɬ/ | `lq` | Wikipedia en; Bestand (`src/33a`) | `nolq → нолъ`; `lquq → лъукъ` | Entwurf (2026-12-11) |
-| 24 | Лълъ лълъ | /ɬː/ | `lqlq` | Wikipedia en; Doppelbuchstabe (AV3) | - | Entwurf (2026-12-11) |
-| 25 | М м | /m/ | `m` | Wikipedia en; heute: `m` | `makjilq → макьилъ`; `x\|amzatil → хӀамзатил` | Entwurf (2026-12-11) |
-| 26 | Н н | /n/ | `n` | Wikipedia en; heute: `n` | `nolq → нолъ`; `vixjana → вихьана` | Entwurf (2026-12-11) |
-| 27 | О о | /o/ | `o` | Wikipedia en; heute: `o` | `nolq → нолъ`; `sog\|ab → согӀаб` | Entwurf (2026-12-11) |
-| 28 | П п | /p/ | `p` | Wikipedia en; heute: `p` | - | Entwurf (2026-12-11) |
-| 29 | Р р | /r/ | `r` | Wikipedia en; heute: `r` | `lqaral → лъарал`; `mag\|arul → магӀарул` | Entwurf (2026-12-11) |
-| 30 | С с | /s/ | `s` | Wikipedia en; heute: `s` | `sog\|ab → согӀаб` | Entwurf (2026-12-11) |
-| 31 | Сс сс | /sː/ | `ss` | Wikipedia en; Doppelbuchstabe (AV3) | - | Entwurf (2026-12-11) |
-| 32 | Т т | /t/ | `t` | Wikipedia en; heute: `t` | `x\|amzatil → хӀамзатил` | Entwurf (2026-12-11) |
-| 33 | ТӀ тӀ | /tʼ/ | `t\|` | Wikipedia en; Bestand; heute: `t\|` | `bat\|alqun → батӀалъун` | Entwurf (2026-12-11) |
-| 34 | У у | /u/ | `u` | Wikipedia en; heute: `u` | `unev → унев`; `lquq → лъукъ` | Entwurf (2026-12-11) |
-| 35 | Ф ф | /f/ | `f` | Wikipedia en; heute: `f` | - | Entwurf (2026-12-11) |
-| 36 | Х х | /χ/ | `x` | Wikipedia en; heute: `x` | - | Entwurf (2026-12-11) |
-| 37 | Хх хх | /χː/ | `xx` | Wikipedia en; Doppelbuchstabe (AV3) | `chvaxxuleb → чваххулеб` | Entwurf (2026-12-11) |
-| 38 | Хъ хъ | /q͡χː/ | `xq` | Wikipedia en; Bestand | `k\|k\|alaxqan → кӀкӀалахъан` | Entwurf (2026-12-11) |
-| 39 | Хь хь | /x/ | `xj` | Wikipedia en; Bestand | `vixjana → вихьана` | Entwurf (2026-12-11) |
-| 40 | Хьхь хьхь | /xː/ | `xjxj` | Wikipedia en; Doppelbuchstabe (AV3) | - | Entwurf (2026-12-11) |
-| 41 | ХӀ хӀ | /ħ/ | `x\|` | Wikipedia en; Bestand; heute: `x\|` | `x\|amzatil → хӀамзатил` | Entwurf (2026-12-11) |
-| 42 | Ц ц | /t͡s/ | `c` | Wikipedia en; heute: `c` | `dica → дица` | Entwurf (2026-12-11) |
-| 43 | Цц цц | /t͡sː/ | `cc` | Wikipedia en; Doppelbuchstabe (AV3) | - | Entwurf (2026-12-11) |
-| 44 | ЦӀ цӀ | /t͡sʼ/ | `c\|` | Wikipedia en; Bestand; heute: `c\|` | `vec\|c\|un → вецӀцӀун` | Entwurf (2026-12-11) |
-| 45 | ЦӀцӀ цӀцӀ | /t͡sʼː/ | `c\|c\|` | Wikipedia en; Doppelbuchstabe (AV3) | `vec\|c\|un → вецӀцӀун` | Entwurf (2026-12-11) |
-| 46 | Ч ч | /t͡ʃ/ | `ch` | Wikipedia en; heute: `ch` | `chvaxxuleb → чваххулеб` | Entwurf (2026-12-11) |
-| 47 | Чч чч | /t͡ʃː/ | `chch` | Wikipedia en; Doppelbuchstabe (AV3) | - | Entwurf (2026-12-11) |
-| 48 | ЧӀ чӀ | /t͡ʃʼ/ | `ch\|` | Wikipedia en; Bestand; heute: `ch\|` | `ch\|van → чӀван` | Entwurf (2026-12-11) |
-| 49 | ЧӀчӀ чӀчӀ | /t͡ʃʼː/ | `ch\|ch\|` | Wikipedia en; Doppelbuchstabe (AV3) | - | Entwurf (2026-12-11) |
-| 50 | Ш ш | /ʃ/ | `sh` | Wikipedia en; heute: `sh` | - | Entwurf (2026-12-11) |
-| 51 | Щ щ | /ʃː/ | `shch` | Wikipedia en; heute: `shch`, `sch` | - | Entwurf (2026-12-11) |
-| 52 | Ъ ъ | /ʔ/ | `"` | Wikipedia en; heute: `"` | - | Entwurf (2026-12-11) |
-| 53 | Ы ы | /ɨ/ | `y` | Wikipedia en; heute: `y` | - | Entwurf (2026-12-11) |
-| 54 | Ь ь | /ʲ/ | `'` | Wikipedia en; heute: `'` | - | Entwurf (2026-12-11) |
-| 55 | Э э | /e/ | `eh` | Wikipedia en; heute: `eh` | - | Entwurf (2026-12-11) |
-| 56 | Ю ю | /ju/ | `yu` | Wikipedia en; heute: `yu` | - | Entwurf (2026-12-11) |
-| 57 | Я я | /ja/ | `ya` | Wikipedia en; heute: `ya` | - | Entwurf (2026-12-11) |
+| Nr. | Kyrillisch | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
+|-----|------------|-----|--------|------------------|------------|----------|--------|
+| 1 | А а | /a/ | A a | `a` | Wikipedia en | `amru → амру`; `dahab → дагьаб`; `rakja → ракьа` | Entwurf (2026-12-12) |
+| 2 | Б б | /b/ | B b | `b` | Wikipedia en | `ber → бер`; `dahab → дагьаб`; `henib → гьениб` | Entwurf (2026-12-12) |
+| 3 | В в | /w/ | V v | `v` | Wikipedia en | `vixjana → вихьана`; `ceve → цеве`; `unev → унев` | Entwurf (2026-12-12) |
+| 4 | Г г | /ɡ/ | G g | `g` | Wikipedia en | `guro → гуро`; `bugo → буго`; `kinalgo → киналго` | Entwurf (2026-12-12) |
+| 5 | Гъ гъ | /ʁ/ | Ƣ ƣ | `gh` | Wikipedia en; Bestand | `ghoba → гъоба`; `ghvet\| → гъветӏ`; `t\|aramaghadiseb → тӏарамагъадисеб` | Entwurf (2026-12-12) |
+| 6 | Гь гь | /h/ | H h | `h` | Wikipedia en; Bestand; heute ergibt `h` х | `hab → гьаб`; `henib → гьениб`; `dahab → дагьаб` | Entwurf (2026-12-12) |
+| 7 | ГӀ гӏ | /ʕ/ | Ⱨ ⱨ | `g\|` | Wikipedia en; Bestand | `g\|in → гӏин`; `meg\|er → мегӏер`; `chchug\|a → ччугӏа` | Entwurf (2026-12-12) |
+| 8 | Д д | /d/ | D d | `d` | Wikipedia en | `dun → дун`; `kida → кида`; `bida → бида` | Entwurf (2026-12-12) |
+| 9 | Е е | /e/, /je/ | E e, Je je | `e`, `ye` | Wikipedia en | `ceve → цеве`; `ber → бер`; `unev → унев` | Entwurf (2026-12-12) |
+| 10 | Ё ё | /jo/ | Jo jo | `yo` | Wikipedia en | `byo → бё` (Annahme); `yob → ёб` (Annahme) | Entwurf (2026-12-12) |
+| 11 | Ж ж | /ʒ/ | Ƶ ƶ | `zh` | Wikipedia en | `zhaqa → жакъа`; `nizh → ниж`; `ch\|uzhu → чӏужу` | Entwurf (2026-12-12) |
+| 12 | З з | /z/ | Z z | `z` | Wikipedia en | `zobalazda → зобалазда`; `ganch\|azda → ганчӏазда`; `g\|adamaz → гӏадамаз` | Entwurf (2026-12-12) |
+| 13 | И и | /i/ | I i | `i` | Wikipedia en | `chi → чи`; `lqimer → лъимер`; `kib → киб` | Entwurf (2026-12-12) |
+| 14 | Й й | /j/ | J j | `j` | Wikipedia en | `ehj → эй`; `hoj → гьой`; `shchij → щий` | Entwurf (2026-12-12) |
+| 15 | К к | /k/ | K k | `k` | Wikipedia en | `kin → кин`; `kvar → квар`; `kida → кида` | Entwurf (2026-12-12) |
+| 16 | Къ къ | /q͡χʼː/ | Q q | `q` | Wikipedia en; Bestand | `qval → къвал`; `unqgo → ункъго`; `zhaqa → жакъа` | Entwurf (2026-12-12) |
+| 17 | Кь кь | /t͡ɬʼː/ | Ꝗ ꝗ | `kj` | Wikipedia en; Bestand | `kjalda → кьалда`; `makjilq → макьилъ`; `rakja → ракьа` | Entwurf (2026-12-12) |
+| 18 | КӀ кӏ | /kʼ/ | Ⱪ ⱪ | `k\|` | Wikipedia en; Bestand | `k\|al → кӏал`; `bak\|ab → бакӏаб`; `k\|anc\|uleb → кӏанцӏулеб` | Entwurf (2026-12-12) |
+| 19 | КӀкӀ кӏкӏ | /kʼː/ | Ⱪⱪ ⱪⱪ | `k\|k\|` | Wikipedia en; Doppelbuchstabe (AV3) | `k\|k\|alaxqan → кӏкӏалахъан`; `rik\|k\|agi → рикӏкӏаги` | Entwurf (2026-12-12) |
+| 20 | Кк кк | /kː/ | Kk kk | `kk` | Wikipedia en; Doppelbuchstabe (AV3) | `kkolev → кколев`; `kka → кка` (Annahme) | Entwurf (2026-12-12) |
+| 21 | Л л | /l/ | L l | `l` | Wikipedia en | `baleb → балеб`; `xalatab → халатаб`; `k\|al → кӏал` | Entwurf (2026-12-12) |
+| 22 | ЛӀ лӏ | /t͡ɬː/ | Ꝉ̧ ꝉ̧ | `l\|` | Wikipedia en; Bestand | `l\|ar → лӏар`; `nil\| → нилӏ` | Entwurf (2026-12-12) |
+| 23 | Лъ лъ | /ɬ/ | Ļ ļ | `lq` | Wikipedia en; Bestand (`src/33a`); Latein- und Arabisch-Tabelle: /t͡ɬ/ | `lqabgo → лъабго`; `lqimer → лъимер`; `malq → малъ` | Entwurf (2026-12-12) |
+| 24 | Лълъ лълъ | /ɬː/ | Ļļ ļļ | `lqlq` | Wikipedia en; Doppelbuchstabe (AV3); Latein- und Arabisch-Tabelle: /t͡ɬː/ | `bilqlqanxqagi → билълъанхъаги`; `lqlqa → лълъа` (Annahme) | Entwurf (2026-12-12) |
+| 25 | М м | /m/ | M m | `m` | Wikipedia en | `mun → мун`; `makjilq → макьилъ`; `amru → амру` | Entwurf (2026-12-12) |
+| 26 | Н н | /n/ | N n | `n` | Wikipedia en | `nuzh → нуж`; `unev → унев`; `dun → дун` | Entwurf (2026-12-12) |
+| 27 | О о | /o/ | O o | `o` | Wikipedia en | `doba → доба`; `box → бох`; `xono → хоно` | Entwurf (2026-12-12) |
+| 28 | П п | /p/ | P p | `p` | Wikipedia en | `pixq → пихъ`; `x\|aparo → хӏапаро`; `parchchax\|lqi → парччахӏлъи` | Entwurf (2026-12-12) |
+| 29 | Р р | /r/ | R r | `r` | Wikipedia en | `ros → рос`; `boroxj → борохь`; `l\|ar → лӏар` | Entwurf (2026-12-12) |
+| 30 | С с | /s/ | S s | `s` | Wikipedia en | `ras → рас`; `son → сон`; `g\|us → гӏус` | Entwurf (2026-12-12) |
+| 31 | Сс сс | /sː/ | Ss ss | `ss` | Wikipedia en; Doppelbuchstabe (AV3) | `ssa → сса` (Annahme); `assa → асса` (Annahme) | Entwurf (2026-12-12) |
+| 32 | Т т | /t/ | T t | `t` | Wikipedia en | `xalatab → халатаб`; `bicatab → бицатаб`; `xqat → хъат` | Entwurf (2026-12-12) |
+| 33 | ТӀ тӏ | /tʼ/ | Ţ ţ | `t\|` | Wikipedia en; Bestand | `t\|il → тӏил`; `bet\|er → бетӏер`; `ghvet\| → гъветӏ` | Entwurf (2026-12-12) |
+| 34 | У у | /u/ | U u | `u` | Wikipedia en | `unev → унев`; `dun → дун`; `guro → гуро` | Entwurf (2026-12-12) |
+| 35 | Ф ф | /f/ | F f | `f` | Wikipedia en | `filosofiyab → философияб`; `fa → фа` (Annahme) | Entwurf (2026-12-12) |
+| 36 | Х х | /χ/ | X x | `x` | Wikipedia en | `xalatab → халатаб`; `xer → хер`; `box → бох` | Entwurf (2026-12-12) |
+| 37 | Хх хх | /χː/ | Xx xx | `xx` | Wikipedia en; Doppelbuchstabe (AV3) | `chvaxxuleb → чваххулеб`; `xxa → хха` (Annahme) | Entwurf (2026-12-12) |
+| 38 | Хъ хъ | /q͡χː/ | Ӿ ӿ | `xq` | Wikipedia en; Bestand | `xqat → хъат`; `pixq → пихъ`; `k\|k\|alaxqan → кӏкӏалахъан` | Entwurf (2026-12-12) |
+| 39 | Хь хь | /x/ | Ҳ ҳ | `xj` | Wikipedia en; Bestand | `xjon → хьон`; `vixjana → вихьана`; `roxj → рохь` | Entwurf (2026-12-12) |
+| 40 | Хьхь хьхь | /xː/ | Ҳҳ ҳҳ | `xjxj` | Wikipedia en; Doppelbuchstabe (AV3) | `xjxja → хьхьа` (Annahme); `axjxja → ахьхьа` (Annahme) | Entwurf (2026-12-12) |
+| 41 | ХӀ хӏ | /ħ/ | Ħ ħ | `x\|` | Wikipedia en; Bestand | `x\|ajvan → хӏайван`; `x\|aparo → хӏапаро`; `x\|et\|e → хӏетӏе` | Entwurf (2026-12-12) |
+| 42 | Ц ц | /t͡s/ | Ꟊ ꟊ (Latein-Tabelle); Ꞩ ꞩ (Arabisch-Tabelle) | `c` | Wikipedia en; Latein-Spalte: Quellen widersprechen sich | `ca → ца`; `co → цо`; `dica → дица` | Entwurf (2026-12-12) |
+| 43 | Цц цц | /t͡sː/ | Ꞩꞩ ꞩꞩ | `cc` | Wikipedia en; Doppelbuchstabe (AV3) | `cca → цца` (Annahme); `acca → ацца` (Annahme) | Entwurf (2026-12-12) |
+| 44 | ЦӀ цӏ | /t͡sʼ/ | Ⱬ ⱬ | `c\|` | Wikipedia en; Bestand | `c\|ar → цӏар`; `nac\| → нацӏ`; `c\|une → цӏуне` | Entwurf (2026-12-12) |
+| 45 | ЦӀцӀ цӏцӏ | /t͡sʼː/ | Ⱬⱬ ⱬⱬ | `c\|c\|` | Wikipedia en; Doppelbuchstabe (AV3) | `vec\|c\|un → вецӏцӏун`; `c\|c\|a → цӏцӏа` (Annahme) | Entwurf (2026-12-12) |
+| 46 | Ч ч | /t͡ʃ/ | C c | `ch` | Wikipedia en | `chango → чанго`; `chi → чи`; `chabxil → чабхил` | Entwurf (2026-12-12) |
+| 47 | Чч чч | /t͡ʃː/ | Cc cc | `chch` | Wikipedia en; Doppelbuchstabe (AV3) | `chchug\|a → ччугӏа`; `parchchax\|lqi → парччахӏлъи` | Entwurf (2026-12-12) |
+| 48 | ЧӀ чӏ | /t͡ʃʼ/ | Ꞓ ꞓ | `ch\|` | Wikipedia en; Bestand | `ch\|van → чӏван`; `ch\|uzhu → чӏужу`; `x\|inch\| → хӏинчӏ` | Entwurf (2026-12-12) |
+| 49 | ЧӀчӀ чӏчӏ | /t͡ʃʼː/ | Çç çç | `ch\|ch\|` | Wikipedia en; Doppelbuchstabe (AV3) | `rach\|ch\| → рачӏчӏ`; `ch\|ch\|a → чӏчӏа` (Annahme) | Entwurf (2026-12-12) |
+| 50 | Ш ш | /ʃ/ | Ş ş | `sh` | Wikipedia en | `shisha → шиша`; `ish → иш` | Entwurf (2026-12-12) |
+| 51 | Щ щ | /ʃː/ | Şş şş | `shch`, `sch` | Wikipedia en | `shchib → щиб`; `shchugo → щуго`; `shchiv → щив` | Entwurf (2026-12-12) |
+| 52 | Ъ ъ | /ʔ/ | ʼ | `"` | Wikipedia en | `"a → ъа` (Annahme); `a"a → аъа` (Annahme) | Entwurf (2026-12-12) |
+| 53 | Ы ы | /ɨ/ | Y y | `y` | Wikipedia en | `by → бы` (Annahme); `yb → ыб` (Annahme) | Entwurf (2026-12-12) |
+| 54 | Ь ь | /ʲ/ | J j | `'` | Wikipedia en | `'a → ьа` (Annahme); `a'a → аьа` (Annahme) | Entwurf (2026-12-12) |
+| 55 | Э э | /e/ | E e | `eh` | Wikipedia en | `ehv → эв`; `ehbel → эбел`; `ehmen → эмен` | Entwurf (2026-12-12) |
+| 56 | Ю ю | /ju/ | Ju ju | `yu` | Wikipedia en | `byu → бю` (Annahme); `yub → юб` (Annahme) | Entwurf (2026-12-12) |
+| 57 | Я я | /ja/ | Ja ja | `ya` | Wikipedia en | `ya → я`; `bya → бя` (Annahme) | Entwurf (2026-12-12) |
