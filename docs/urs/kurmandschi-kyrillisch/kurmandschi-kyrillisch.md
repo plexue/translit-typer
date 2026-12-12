@@ -1,7 +1,7 @@
 # Kurmandschi (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-12. Status: Entwurf. Issue: #459 (Teil von #386). Branch: `docs-urs-gruppe-14`.
-Alle Einträge sind Entwurf oder Annahme, außer E5, E7, E8 und E9 (bestätigt).
+Stand: 2026-12-12. Status: Entwurf. Issue: #459 (Teil von #386). Branch: `docs-urs-kurmandschi-f1-f4`.
+Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E14 (bestätigt).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -18,10 +18,15 @@ Alle Einträge sind Entwurf oder Annahme, außer E5, E7, E8 und E9 (bestätigt).
 | E3 | Latein | Spalte Latein = Hawar-Alphabet laut Vergleichstabelle der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | Ê | Ê ergibt Е (Eingabe `ê`). Э bleibt ein eigener Buchstabe mit der Eingabe `eh`, ohne Hawar-Entsprechung. Grundlage: LC 2012 (Ê → Е), Wikipedia (de) (Е, Э in Klammern), Bakaev (Wörter mit Ê am Anfang mit Е, zum Beispiel евар), Thackston (бәле, ле); alle Ausschnitt | bestätigt | 2026-12-12 |
-| E6 | Eingabe nach Hawar-Latein | Die Eingabevorschläge der Zeichenliste folgen dem Hawar-Latein (Nutzerwunsch). Offen: Bestätigung der einzelnen Tasten (F1, F2). Löst E4 teilweise ab | Entwurf | 2026-12-12 |
+| E6 | Eingabe nach Hawar-Latein | Die Eingabevorschläge der Zeichenliste folgen dem Hawar-Latein (Nutzerwunsch). F1 und F2 sind in E10 bestätigt; die übrigen Tasten sind Entwurf. Löst E4 teilweise ab | Entwurf | 2026-12-12 |
 | E7 | Latein bei Гʼ und Һʼ | Die Spalte Latein führt Ẍ ẍ (Гʼ) und Ḧ ḧ (Һʼ), eine Erweiterung des Hawar-Alphabets. Grundlage: LC 2012, Ruwiki, de; Wikipedia (en) zeigt in der Vergleichstabelle X x und H h (Diakritika dort vermutlich verloren); alle Ausschnitt | bestätigt | 2026-12-12 |
 | E8 | ASCII-Ersatz und Marker für ʼ | ASCII-Ersatz nach Kurdî Nûs: `ch` (ç), `sh` (ş), `ee` (ê), `ii` (î), `uu` (û). Der Marker für alle Zeichen mit ʼ ist `'` statt `` ` `` (Nutzer: g' und h' statt g` und h`, einheitlich für alle). Grundlage: Kurdî Nûs (Ausschnitt) | bestätigt | 2026-12-12 |
 | E9 | rr und Trenner | Рʼ hat die Eingaben `rr` und `r'`. Soll `r` plus `r'` oder ein doppeltes рр entstehen, trennt `+` oder `\` (Beispiele `kûltûr+r'onkaê`, `r+r`). Grundlage: `docs/urs-allgemein/trenner-plus.md` (T1, T2); im Code wirkt `+` für `kmr` (`src/49-generic.js`, Blob `4e9eb7d`, gelesen, nicht ausgeführt). Quellen zu rr: Wikipedia (en), Thackston, W3C r12a; alle Ausschnitt | bestätigt | 2026-12-12 |
+| E10 | u, û, j, y (F1, F2) | `u` ergibt ӧ, `û` ergibt у; `j` ergibt ж, `y` ergibt й (`zh` bleibt für ж). Grundlage: LC 2012 (U → Ӧ, Û → У), Wikipedia (en, de) Vergleichstabellen (Hawar J = Ж); alle Ausschnitt | bestätigt | 2026-12-12 |
+| E11 | Лʼ (F4) | Лʼ лʼ wird aufgenommen: IPA ɫ, Latein `ll` (Hawar), Eingabe `ll`, `l'`, `ł`. Der Trenner `+` verhindert die Kollision mit л plus л (siehe E9). Лʼ steht nicht in der Alphabetliste mit 40 Buchstaben, aber in den Vergleichstabellen von en und de; Grundlage zusätzlich: kurdishwriting.com (Ł ł → Л’ л’), Heritage.KRD (ll für [ɫ]); alle Ausschnitt | bestätigt | 2026-12-12 |
+| E12 | c, ts | `c` ergibt щ, `ts` ergibt ц. ц bleibt als Zusatzzeichen und steht nicht in der Alphabetliste | bestätigt | 2026-12-12 |
+| E13 | shch, sch (F6) | `shch` und `sch` ergeben weiterhin щ, zusätzlich zu `c`. Das längere Muster gewinnt. Für ш plus ч oder с plus щ trennt `+` (`sh+ch`, `s+ch`) | bestätigt | 2026-12-12 |
+| E14 | я, ю, ё (F5) | я, ю und ё bleiben aus der russischen Basis, Eingabe `ya_`, `yo_`, `yu_`; `ya` ergibt weiterhin йа. Sie sind in der Zeichenliste als "nicht kurdisch" markiert: Sie stehen in keiner Alphabetliste mit 40 Buchstaben (Wikipedia en, ru, Ruwiki, Prima Vista); in Thackston (Ausschnitt) steht kein Beleg, Jot und Vokal stehen dort getrennt (йа, йә). Kein е mit Jot | bestätigt | 2026-12-12 |
 
 ## Quellen (Lesestand)
 
@@ -36,6 +41,9 @@ Alle Einträge sind Entwurf oder Annahme, außer E5, E7, E8 und E9 (bestätigt).
 | Lexilogos, Kurdish Cyrillic Keyboard | Ausschnitt |
 | Kurdî Nûs (transliteration.kpr.eu) | Ausschnitt |
 | W3C r12a, Kurmanji Hawar orthography notes | Ausschnitt |
+| kurdishwriting.com, The Kurdish Alphabet | Ausschnitt |
+| Heritage.KRD, The Kurdish Alphabet | Ausschnitt |
+| eziin.org, Alphabet | Ausschnitt |
 | `docs/urs-allgemein/trenner-plus.md` | vollständig |
 | Omniglot | nicht gelesen |
 | Fandom (languages.fandom.com) | nicht gelesen |
