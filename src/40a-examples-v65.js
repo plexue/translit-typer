@@ -1,7 +1,7 @@
 /* ---------- Beispiele der Schriften aus v65 ---------- */
 Object.assign(EXAMPLES, {
   "tkr": ["Tsakhur — Dagestan.","Mikik, Gel'mets, Dagestan.","gh h q kj xq xj k| p| t| ts| ch| dj a| o| u| y|"],
-  "ddd": ["Tsez — Dagestan, Tsunta, Kidero.","Tsunta, Kidero, Dagestan.","ā gh h q kj xq lq l| k| p| t| ts| ch| x|"],
+  "ddo": ["Tsez — Dagestan, Tsunta, Kidero.","Tsunta, Kidero, Dagestan.","ā gh h q kj xq lq l| k| p| t| ts| ch| x|"],
   "kjj": ["Xinalug, Azerbajdjan, Kuba.","Kuba, Xinalug, Gyulyustan.","ae oe ue ə gh q kj xq xj lq kh x| k| p| t| ts| ch| dj dz w"],
   "ani": ["Andi — Dagestan.","Botlikh, Rikvani, Dagestan.","gh h q kj xq xj lq lj zq g| k| p| t| ts| ch| kk ss"],
   "udi": ["udin muz — Azerbajdjan.","Nidj, Oguz, Gabala.","ae oe ue a\" gh h q xq dj dj| zh| k| p| t| ts| ch| sh| c` ch` kg"],

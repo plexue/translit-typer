@@ -1,6 +1,6 @@
 # Tsesisch (Dido), Zeichenliste
 
-Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe: Schema `ddd` ("heute"); Folgen mit `|` sind eine Annahme (nicht berechnet). Beispiele fehlen ("-"). Alle Zeilen: Entwurf (2026-12-11).
+Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe: Schema `ddo` ("heute"); Folgen mit `|` sind eine Annahme (nicht berechnet). Beispiele fehlen ("-"). Alle Zeilen: Entwurf (2026-12-11).
 
 | Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
