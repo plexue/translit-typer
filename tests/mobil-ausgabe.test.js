@@ -34,15 +34,21 @@ test("Mobil-Ausgabe (#302): CSS wirkt nur bei body.kb-open und unter 761 px (M2)
   const rules = css.split("\n").filter((l) => l.startsWith("  "));
   assert.ok(rules.length > 0);
   for (const l of rules) {
-    assert.ok(l.startsWith("  body.kb-open "), "Regel ohne body.kb-open: " + l.trim());
+    assert.ok(l.startsWith("  body.kb-open ") || l.startsWith("  body.kb-open{"), "Regel ohne body.kb-open: " + l.trim());
   }
 });
 
-test("Mobil-Ausgabe (#302): angeheftet per sticky mit Viewport-Versatz, ohne transform (M1)", () => {
+test("Mobil-Ausgabe (#316): fester Rahmen mit Viewport-Versatz, ohne sticky und transform (M5)", () => {
   const css = block("style.css");
-  assert.match(css, /body\.kb-open \.card\.desk \{ display: block; \}/);
-  assert.match(css, /body\.kb-open \.zone-out \{ position: sticky; top: var\(--vv-top, 0px\);/);
+  assert.match(css, /body\.kb-open \.card\.desk \{ position: fixed; top: var\(--vv-top, 0px\); left: 0; right: 0; height: var\(--vv-h, 100dvh\);/);
+  assert.match(css, /body\.kb-open \{ overflow: hidden; \}/);
+  assert.doesNotMatch(css, /sticky/);
   assert.doesNotMatch(css, /transform/);
+});
+
+test("Mobil-Ausgabe (#316): Steuerzeile, Hinweis, Seitenspalte und Beispiele sind ausgeblendet (M6, M7, M8)", () => {
+  const css = block("style.css");
+  assert.match(css, /body\.kb-open \.zone-ctl, body\.kb-open \.live-hint, body\.kb-open \.zone-side, body\.kb-open \.zone-in \.examples \{ display: none; \}/);
 });
 
 test("Mobil-Ausgabe (#302): Hoechsthoehe aus sichtbarer Hoehe, Querformat ohne Kopfzeile (M4)", () => {
