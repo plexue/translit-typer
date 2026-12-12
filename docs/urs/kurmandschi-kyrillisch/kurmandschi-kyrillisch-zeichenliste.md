@@ -8,7 +8,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 2 | Б б | b | B b | b | Hawar: B b; heute: b | `belê` → бәле; `bi` → бь (Thackston) | Entwurf |
 | 3 | В в | v | V v | v | Hawar: V v; heute: v | `hev` → һәв; `moskvaêda` → москваеда (Thackston) | Entwurf |
 | 4 | Г г | ɡ | G g | g | Hawar: G g; heute: g | `gele` → гәле; `Gotî` → Готи (Thackston) | Entwurf |
-| 5 | Гʼ гʼ | ɣ | X x | ẍ, g` | Hawar: Ẍ ẍ (de, Ruwiki, LC); heute: g + ` | `ẍ` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 5 | Гʼ гʼ | ɣ | Ẍ ẍ | ẍ, g` | Hawar: Ẍ ẍ → Г’ (LC 2012, Ruwiki, de; E7); heute: g + ` | `ẍ` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 6 | Д д | d | D d | d | Hawar: D d; heute: d | `duda` → дӧда; `îdarêd` → идаред (Thackston) | Entwurf |
 | 7 | Е е | - | Ê ê | ê | Hawar: Ê ê → Е (E5, bestätigt; LC 2012, Thackston); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
 | 8 | Ә ә | ɛ | E e | e | Hawar: E e → Ә (LC 2012); heute: ae, ä, ə | `belê` → бәле; `ev` → әв (Thackston) | Entwurf |
@@ -35,7 +35,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 29 | Ф ф | f | F f | f | Hawar: F f; heute: f | `profîla` → профила (Thackston) | Entwurf |
 | 30 | Х х | x | X x | x | Hawar: X x; heute: x, kh | `xapandine` → хапандьнә; `xwe` → хԝә (Thackston: Latein x und w, Schema: Х und Ԝ) | Entwurf |
 | 31 | Һ һ | h | H h | h | Hawar: H h; heute: h | `hev` → һәв; `hatiye` → һатьйә (Thackston) | Entwurf |
-| 32 | Һʼ һʼ | ħ | H h | ḧ, h` | Hawar: Ḧ ḧ → Һ’ (LC 2012); heute: h + ` | ``h`îmê`` → һ'име (Thackston) | Entwurf |
+| 32 | Һʼ һʼ | ħ | Ḧ ḧ | ḧ, h` | Hawar: Ḧ ḧ → Һ’ (LC 2012; E7); heute: h + ` | ``h`îmê`` → һ'име (Thackston) | Entwurf |
 | 33 | Ч ч | t͡ʃ | Ç ç | ç | Hawar: Ç ç; heute: ch | `çarşem` → чаршәм; `çine` → чьнә (Thackston) | Entwurf |
 | 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ç` | Hawar: Ç’ ç’ (Ruwiki); heute: ch + ` | ``ç`e`v`` → ч'ә'в (Thackston) | Entwurf |
 | 35 | Ш ш | ʃ | Ş ş | ş | Hawar: Ş ş; heute: sh | `şamanizm` → шаманизм; `şalûziti` → шалузьти (Thackston) | Entwurf |
@@ -52,7 +52,7 @@ Stand: 2026-12-12. Status: Entwurf (Vorschlag, nicht bestätigt). Auftrag des Nu
 - Die Vorschläge ändern die Tasten gegenüber "heute": `e` ergibt ә (heute е), `u` ergibt ӧ (heute у), `û` ergibt у, `i` ergibt ь (heute и), `î` ergibt и, `j` ergibt ж (heute й), `y` ergibt й, `c` ergibt щ (heute ц), `ç` ergibt ч, `ş` ergibt ш. Damit sind F1 (u/û) und F2 (j) im Sinn des Nutzerwunschs beantwortet; Bestätigung steht aus.
 - Entschieden (E5, bestätigt 2026-12-12): Ê ergibt Е (Eingabe `ê`). Э bleibt ein eigener Buchstabe mit der Eingabe `eh`, ohne Hawar-Entsprechung.
 - Offen: ASCII-Ersatz für ç, ş, ê, î, û, ẍ, ḧ (zum Beispiel `ch`, `sh`, `eh`); bisher nicht entschieden.
-- Offen: Latein bei Гʼ ist X x wie bei Х; de und Ruwiki nennen Ẍ ẍ, LC nennt das Zeichen Г’ für Ẍ.
+- Entschieden (E7, bestätigt 2026-12-12): Latein bei Гʼ ist Ẍ ẍ, bei Һʼ Ḧ ḧ (LC 2012, Ruwiki, de). Wikipedia (en) zeigt in der Vergleichstabelle X x und H h; die Diakritika fehlen dort vermutlich.
 - Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben bleibt `` ` ``, weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
 
 ## Abweichungen zwischen den Quellen
@@ -64,7 +64,8 @@ Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (
 | Е е | Latein: - | de: Ê (Э in Klammern); LC 2012: Ê → Е | Entwurf |
 | Ә ә | ɛ | Ruwiki: ɛː | Entwurf |
 | Әʼ әʼ | ʕ | Ruwiki: in der Zeile mit ʕ steht kein kyrillisches Zeichen; Әʼ steht in einer Zeile ohne IPA; LC 2012: ʻE → Ә’ | Entwurf |
-| Гʼ гʼ | ɣ, Latein X x | de: für ẍ steht Ѓ ѓ, nicht Гʼ; Ruwiki: Ẍ ẍ oder X’ x’ → Г’ г’ | Entwurf |
+| Гʼ гʼ | ɣ, Latein X x | de: für ẍ steht Ѓ ѓ, nicht Гʼ; Ruwiki: Ẍ ẍ oder X’ x’ → Г’ г’; Entscheidung E7: Ẍ ẍ | Entwurf |
+| Һʼ һʼ | ħ, Latein H h | LC 2012, Ruwiki: Ḧ ḧ; Entscheidung E7 | Entwurf |
 | Кʼ кʼ | c | Ruwiki: kʰ | Entwurf |
 | Лʼ лʼ | nicht in der Tabelle oben; en: ɫ (Hawar: Ll) | de: lˁ; nicht in den Alphabetlisten von en, de und Ruwiki; in den Vergleichstabellen von en und de, nicht in der von Ruwiki; Aufnahme offen (F4) | Entwurf |
 | Ӧ ӧ | u | Ruwiki: œ | Entwurf |
