@@ -1,13 +1,13 @@
 # Tsesisch (Dido), Fragen
 
-Stand: 2026-12-11. Status: Entwurf. Issue: #465. Quellenlage: Wikipedia (en) nur als Ausschnitt, die übrigen Quellen nicht gelesen (siehe `tsesisch.md`). Die Fragen sind vorläufig.
+Stand: 2026-12-12. Status: Entwurf. Issue: #465. Quellenlage: Wikipedia (en, ru, de), Omniglot, Polinsky (Grammatik "Tsez"), Starling-Datenbank (tsz.pdf), Wiktionary und die Hymne des Rayons Zunta (cunta.ru) nur als Ausschnitt; Fandom und Eurphon nicht gelesen. Die Quellentabelle in `tsesisch.md` ist noch nicht angepasst. Die Fragen sind vorläufig.
 
 | Nr. | Frage | Vorschlag | Status |
 |---|---|---|---|
-| F1 | Die Quelle führt die Ejektive mit Ӏ (Кӏ, Пӏ, Тӏ, Цӏ, Чӏ, Лӏ, Хӏ, Гӏ). Soll es dafür eigene Tasten geben oder bleibt `|` als Folge? | Offen | Entwurf |
-| F2 | Das Schema nutzt die Palochka als Kleinbuchstaben ӏ (U+04CF). Die Groß-Klein-Frage ist in #170 offen. Wie wird sie hier gelöst? | Offen, wie #170 | Entwurf |
-| F3 | `xj` ergibt хь, aber хь steht nicht in der Alphabetliste der Quelle. Bleibt es? | Offen | Entwurf |
-| F4 | `v` ergibt в, in der Quelle ist В [w]. Soll `w` ebenfalls в ergeben? | Offen | Entwurf |
-| F5 | `shch`/`sch`/`"` (щ, ъ) und `y` (ы) stehen nicht im Alphabet der Quelle. Bleiben sie? | Offen | Entwurf |
-| F6 | `'` ergibt einen ASCII-Apostroph. Die Quelle führt ' als Zeichen. Passt das? | Beibehalten | Entwurf |
-| F7 | ГӀ ist laut Quelle 2023 ergänzt, aber nicht in der Tabelle. Aufnehmen? | Aufnehmen | Annahme |
+| F1 | Die Quelle führt die Ejektive mit Ӏ (Кӏ, Пӏ, Тӏ, Цӏ, Чӏ, Лӏ, Хӏ, Гӏ). Soll es dafür eigene Tasten geben oder bleibt `|` als Folge? | Nutzer (2026-12-12): Ejektive mit Apostroph. Vorschlag: `p'` Пӏ, `t'` Тӏ, `k'` Кӏ, `c'` und `ts'` Цӏ, `ch'` Чӏ (wie bei Awarisch; die Quelle schreibt pʼ, tʼ, kʼ, cʼ, čʼ). Лӏ, Хӏ und Гӏ sind keine Ejektive ([t͡ɬ], [ħ], [ʕ]); ihre Eingabe bleibt offen (bisher `l\|`, `x\|`, `g\|`). `p'` usw. müssen gegen `'` allein (F6) gewinnen. | Entwurf (2026-12-12) |
+| F2 | Das Schema nutzt die Palochka als Kleinbuchstaben ӏ (U+04CF). Die Groß-Klein-Frage ist in #170 offen. Wie wird sie hier gelöst? | Kein Standard belegt (Recherche 2026-12-12): Wikipedia-Tabellen, Omniglot und Polinsky schreiben die hohe Form Ӏ (U+04C0); die Hymne des Rayons Zunta und Wiktionary das kleine ӏ (U+04CF); Hymne, Chalilov und Wikipedia (ru) auch das lateinische I. Die Codepoints sind aus Abschriften bestimmt, nicht aus Rohdateien. Vorschlag: B3 aus `docs/urs-1.8.8/palochka.md` (Dropdown, Standard "Groß- und Kleinschreibung", gilt für alle Schriften mit Palochka). Offen: Standardeintrag bei Tsesisch B3-Standard oder "Nur groß" (Form der Fachquellen). | Entwurf (2026-12-12) |
+| F3 | `xj` ergibt хь, aber хь steht nicht in der Alphabetliste der Quelle. Bleibt es? | In den gelesenen Quellen nicht belegt: Die Tabelle von Alekseev hat kein Хь, und Wikipedia (ru) nennt das Fehlen von хь als Besonderheit des Tsesischen (Ausschnitt). Belegt ist `kj` кь [t͡ɬʼ]. Vorschlag: `xj` entfernen. Entscheidung offen. | Entwurf (2026-12-12) |
+| F4 | `v` ergibt в, in der Quelle ist В [w]. Soll `w` ebenfalls в ergeben? | Quelle: в ist [w] (Halbvokal). Nutzer (2026-12-12): tendenziell ja. Vorschlag: `w` ergibt в zusätzlich zu `v` (wie W1 und W2 bei ru und uk). | Entwurf (2026-12-12) |
+| F5 | `shch`/`sch`/`"` (щ, ъ) und `y` (ы) stehen nicht im Alphabet der Quelle. Bleiben sie? | Nutzer (2026-12-12): Sie bleiben für Lehnwörter (`shch`, `sch`, `y`), ъ auf zwei Backticks. Vorschlag: ъ auf zwei Backticks wie bei Awarisch; sie ersetzen die bisherige Taste mit dem Anführungszeichen. ь auf einem Backtick: nicht entschieden (ь steht nur in кь und гь). | Entwurf (2026-12-12) |
+| F6 | `'` ergibt einen ASCII-Apostroph. Die Quelle führt ' als Zeichen. Passt das? | Beibehalten. Zusatz: Bei Polinsky markiert der Apostroph die Pharyngalisierung am Silbenende. `'` allein bleibt ein Zeichen; `p'`, `t'`, `k'`, `c'`, `ch'` ergeben Ejektive (F1). | Entwurf (2026-12-12) |
+| F7 | ГӀ ist laut Quelle 2023 ergänzt, aber nicht in der Tabelle. Aufnehmen? | Aufnehmen. Taste offen (bei Awarisch `g'`; ГӀ ist kein Ejektiv, siehe F1). | Annahme (2026-12-11) |
