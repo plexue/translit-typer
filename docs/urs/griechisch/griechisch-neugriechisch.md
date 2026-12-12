@@ -6,7 +6,7 @@ Datum: 30.11.2026. Status: bestätigt (Vorschlag und Auftrag des Nutzers im Chat
 
 - Griechisch ist das erste Bestandssystem, das in der Prüfphase verbessert wird.
 - Jetzt wird nur das moderne Griechisch (Neugriechisch, Schema `el`) bearbeitet.
-- Antikes/polytonisches Griechisch und der Schalter dafür: Version 2.0.0, siehe `docs/urs-2.0.0/griechisch-varianten.md`.
+- Antikes/polytonisches Griechisch und der Schalter dafür: Version 2.0.0, siehe `docs/urs/griechisch/griechisch.md`, Abschnitt „Varianten-Schalter (Version 2.0.0)“.
 
 ## Ausgangslage (am 30.11.2026 gelesen)
 
