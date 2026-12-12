@@ -1,6 +1,6 @@
 # Brahui (arabische Schrift)
 
-Issue: #190 (arabische Schrift). Folgeissue: #191 (Lateinschrift Brolikva).
+Issue: #190 (arabische Schrift). Folgeissue: #191 (Lateinschrift Brolikva). Meilenstein: 1.8.9.
 
 Zeichentabelle: siehe `brahui-zeichenliste.md` in diesem Ordner.
 
@@ -15,6 +15,7 @@ Zeichentabelle: siehe `brahui-zeichenliste.md` in diesem Ordner.
 | 2026-12-03 | Hamza (ء) wird zusaetzlich aufgenommen. Das Inventar umfasst damit 40 Zeichen | bestaetigt |
 | 2026-12-12 | Der Ordner heisst `docs/urs/brahui` (nur Brahui, ohne Schriftzusatz) | bestaetigt |
 | 2026-12-12 | Die Zeichentabelle liegt in `brahui-zeichenliste.md` | bestaetigt |
+| 2026-12-12 | Meilenstein 1.8.9; die Angabe "Version 2.4.0" vom 2026-12-02 ist damit ersetzt (einen Meilenstein 2.4.0 gibt es nicht) | bestaetigt |
 
 ## Schriftsystem
 
