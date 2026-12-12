@@ -1,4 +1,4 @@
-# Thai, Eingabe Paiboon (Stand 2026-12-09, Entwurf)
+# Thai, Eingabe Paiboon (Version 1.8.7, Stand 2026-12-12, Entwurf)
 
 Issue #366, Meilenstein 1.8.7. Die Rota-Belegung (`th`, "Thai (Rota, QWERTY Farang)") bleibt unverändert, außer E29 und E30. Die Paiboon-Eingabe ist zusätzlich. Zeichen: thai-zeichenliste.md. Offene Fragen: thai-fragen.md.
 
