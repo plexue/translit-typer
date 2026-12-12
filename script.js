@@ -997,13 +997,16 @@ function choose(id) {
       if (open) {
         root.style.setProperty('--vv-h', vv.height + 'px');
         root.style.setProperty('--vv-top', vv.offsetTop + 'px');
+        root.style.setProperty('--vv-doc-top', ((w.pageYOffset || 0) + vv.offsetTop) + 'px');
       } else {
         root.style.removeProperty('--vv-h');
         root.style.removeProperty('--vv-top');
+        root.style.removeProperty('--vv-doc-top');
       }
     }
     vv.addEventListener('resize', update);
     vv.addEventListener('scroll', update);
+    w.addEventListener('scroll', update, { passive: true });
     inp.addEventListener('focus', update);
     inp.addEventListener('blur', function () { setTimeout(update, 0); });
   }
