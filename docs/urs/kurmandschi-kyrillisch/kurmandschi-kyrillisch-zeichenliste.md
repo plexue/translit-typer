@@ -1,60 +1,70 @@
 # Kurmandschi (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Schema `kmr` ("heute"). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-11). Zeichen mit ʼ: Eingabe nach Schema als Folge aus Buchstabe und `` ` `` (ergibt ASCII-Apostroph, nicht ʼ).
+Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Vorschlag nach Hawar-Latein (Nutzerwunsch 2026-12-12, Entwurf); "heute" = Schema `kmr`. Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-12). Zeichen mit ʼ: Eingabe nach Schema als Folge aus Buchstabe und `` ` `` (ergibt ASCII-Apostroph, nicht ʼ).
 
 | Nr. | Kyrillisch | IPA | Latein (Hawar) | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | А а | aː | A a | a | heute: a | `sala` → сала; `chärshäm` → чаршәм (Thackston) | Entwurf |
-| 2 | Б б | b | B b | b | heute: b | `bäle` → бәле; `b'` → бь (Thackston) | Entwurf |
-| 3 | В в | v | V v | v | heute: v | `häv` → һәв; `moskvaeda` → москваеда (Thackston) | Entwurf |
-| 4 | Г г | ɡ | G g | g | heute: g | `gäle` → гәле; `Goti` → Готи (Thackston) | Entwurf |
-| 5 | Гʼ гʼ | ɣ | X x | g` | heute: g + ` | ``g` `` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
-| 6 | Д д | d | D d | d | heute: d | `döda` → дӧда; `idared` → идаред (Thackston) | Entwurf |
-| 7 | Е е | - | - | e, ye, je | heute: e, ye, je | `bäle` → бәле; `le dine` → ле дине (Thackston) | Entwurf |
-| 8 | Ә ә | ɛ | E e | ae, ä, ə | heute: ae, ä, ə | `bäle` → бәле; `äv` → әв (Thackston) | Entwurf |
-| 9 | Әʼ әʼ | ʕ | - | ae` | heute: ae + ` | ``mä`r'm`` → мә'рьм; ``shch'mä`t`` → щьмә'т (Thackston) | Entwurf |
-| 10 | Ж ж | ʒ | J j | zh | heute: zh | `zhi` → жи; `zh'` → жь (Thackston) | Entwurf |
-| 11 | З з | z | Z z | z | heute: z | ``sazk'r'ne`` → сазкьрьне; `simpoziuma` → симпозиума (Thackston) | Entwurf |
-| 12 | И и | iː | Î î | i | heute: i | `idared` → идаред; `simpoziuma` → симпозиума (Thackston) | Entwurf |
-| 13 | Й й | j | Y y | y, j | heute: y, j | `sentyabre` → сентйабре; `hat'yä` → һатьйә (Thackston) | Entwurf |
-| 14 | К к | k | K k | k | heute: k | `k'r'n` → кьрьн; ``kulturr`onkae`` → културр'онкае (Thackston) | Entwurf |
-| 15 | Кʼ кʼ | c | K k | k` | heute: k + ` | ``k`oma`` → к'ома; ``k`örd`` → к'ӧрд (Thackston) | Entwurf |
-| 16 | Л л | l | L l | l | heute: l | `l' häv` → ль һәв; `mäshchale` → мәщале (Thackston) | Entwurf |
-| 17 | М м | m | M m | m | heute: m | `Murat` → Мурат; `mäshchale` → мәщале (Thackston) | Entwurf |
-| 18 | Н н | n | N n | n | heute: n | `näsh'r` → нәшьр; `peshdanina` → пешданина (Thackston) | Entwurf |
-| 19 | О о | o | O o | o | heute: o | `Goti` → Готи; `doklad'n` → докладьн (Thackston) | Entwurf |
-| 20 | Ӧ ӧ | u | U u | ö, oe | heute: ö, oe | ``k`örd`` → к'ӧрд; `kö` → кӧ; `dö` → дӧ (Thackston) | Entwurf |
-| 21 | П п | p, pʰ | P p | p | heute: p | `profila` → профила; `peshdanina` → пешданина (Thackston) | Entwurf |
-| 22 | Пʼ пʼ | pˤ | P p | p` | heute: p + ` | ``p`exämbär`` → п'ехәмбәр; ``p`utp`ärästi`` → п'утп'әрәсти (Thackston) | Entwurf |
-| 23 | Р р | ɾ | R r | r | heute: r | `k'r'n` → кьрьн; `Ural` → Урал (Thackston) | Entwurf |
-| 24 | Рʼ рʼ | r | R r (rr) | r` | heute: r + ` | ``R`ya`` → Р'йа; ``R`zgo-Sep`o`` → Р'зго-Сеп'о (Thackston) | Entwurf |
-| 25 | С с | s | S s | s | heute: s | `sala` → сала; `säroke` → сәроке (Thackston) | Entwurf |
-| 26 | Т т | t | T t | t | heute: t | `Goti` → Готи; `dit'bu` → дитьбу (Thackston) | Entwurf |
-| 27 | Тʼ тʼ | tʰ | T t | t` | heute: t + ` | ``T`äzä`` → Т'әзә; ``t`önä`` → т'ӧнә (Thackston) | Entwurf |
-| 28 | У у | uː, ʉː, yː | Û û | u | heute: u | `Ural` → Урал; `dit'bu` → дитьбу (Thackston) | Entwurf |
-| 29 | Ф ф | f | F f | f | heute: f | `profila` → профила (Thackston) | Entwurf |
-| 30 | Х х | x | X x | x, kh | heute: x, kh | `xapand'nä` → хапандьнә; `xwä` → хԝә (Thackston: Latein x und w, Schema: Х und Ԝ) | Entwurf |
-| 31 | Һ һ | h | H h | h | heute: h | `häv` → һәв; `hat'yä` → һатьйә (Thackston) | Entwurf |
-| 32 | Һʼ һʼ | ħ | H h | h` | heute: h + ` | ``h`ime`` → һ'име (Thackston) | Entwurf |
-| 33 | Ч ч | t͡ʃ | Ç ç | ch | heute: ch | `charshäm` → чаршәм; `ch'nä` → чьнә (Thackston) | Entwurf |
-| 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ch` | heute: ch + ` | ``ch`ä`v`` → ч'ә'в (Thackston) | Entwurf |
-| 35 | Ш ш | ʃ | Ş ş | sh | heute: sh | `shamanizm` → шаманизм; `shaluz'ti` → шалузьти (Thackston) | Entwurf |
-| 36 | Щ щ | d͡ʒ | C c | shch, sch | heute: shch, sch | ``shch'mä`t`` → щьмә'т; `mäshchale` → мәщале (Thackston) | Entwurf |
-| 37 | Ь ь | ɘ, ɪ | I i | ' | heute: ' | `zh'` → жь; `k'r'nä` → кьрьнә (Thackston) | Entwurf |
-| 38 | Э э | eː | Ê ê | eh | heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
-| 39 | Ԛ ԛ | q | Q q | q | heute: q | ``qät`le`` → ԛәт'ле; `qörna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
-| 40 | Ԝ ԝ | w | W w | w | heute: w | `wan` → ԝан; `wäki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
+| 1 | А а | aː | A a | a | Hawar: A a; heute: a | `sala` → сала; `çarşem` → чаршәм (Thackston) | Entwurf |
+| 2 | Б б | b | B b | b | Hawar: B b; heute: b | `belê` → бәле; `bi` → бь (Thackston) | Entwurf |
+| 3 | В в | v | V v | v | Hawar: V v; heute: v | `hev` → һәв; `moskvaêda` → москваеда (Thackston) | Entwurf |
+| 4 | Г г | ɡ | G g | g | Hawar: G g; heute: g | `gele` → гәле; `Gotî` → Готи (Thackston) | Entwurf |
+| 5 | Гʼ гʼ | ɣ | X x | ẍ, g` | Hawar: Ẍ ẍ (de, Ruwiki, LC); heute: g + ` | `ẍ` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 6 | Д д | d | D d | d | Hawar: D d; heute: d | `duda` → дӧда; `îdarêd` → идаред (Thackston) | Entwurf |
+| 7 | Е е | - | - | ê | Hawar: Ê ê → Е (LC 2012, Thackston); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
+| 8 | Ә ә | ɛ | E e | e | Hawar: E e → Ә (LC 2012); heute: ae, ä, ə | `belê` → бәле; `ev` → әв (Thackston) | Entwurf |
+| 9 | Әʼ әʼ | ʕ | - | e` | LC 2012: ʻE → Ә’; heute: ae + ` | ``e`rim`` ist nicht belegt; belegt: ``me`rim`` → мә'рьм; ``cime`t`` → щьмә'т (Thackston) | Entwurf |
+| 10 | Ж ж | ʒ | J j | j | Hawar: J j; heute: zh | `jî` → жи; `ji` → жь (Thackston) | Entwurf |
+| 11 | З з | z | Z z | z | Hawar: Z z; heute: z | `sazkirinê` → сазкьрьне; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
+| 12 | И и | iː | Î î | î | Hawar: Î î → И (LC 2012); heute: i | `îdarêd` → идаред; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
+| 13 | Й й | j | Y y | y | Hawar: Y y; heute: y, j | `sêntyabrê` → сентйабре; `hatiye` → һатьйә (Thackston) | Entwurf |
+| 14 | К к | k | K k | k | Hawar: K k; heute: k | `kirin` → кьрьн; ``kûltûrr`onkaê`` → културр'онкае (Thackston) | Entwurf |
+| 15 | Кʼ кʼ | c | K k | k` | Hawar: K’ k’ (LC 2012: K k); heute: k + ` | ``k`oma`` → к'ома; ``k`urd`` → к'ӧрд (Thackston) | Entwurf |
+| 16 | Л л | l | L l | l | Hawar: L l; heute: l | `li hev` → ль һәв; `mecalê` → мәщале (Thackston) | Entwurf |
+| 17 | М м | m | M m | m | Hawar: M m; heute: m | `Mûrat` → Мурат; `mecalê` → мәщале (Thackston) | Entwurf |
+| 18 | Н н | n | N n | n | Hawar: N n; heute: n | `neşir` → нәшьр; `pêşdanîna` → пешданина (Thackston) | Entwurf |
+| 19 | О о | o | O o | o | Hawar: O o; heute: o | `Gotî` → Готи; `dokladın` → докладьн (Thackston) | Entwurf |
+| 20 | Ӧ ӧ | u | U u | u | Hawar: U u → Ӧ (LC 2012); heute: ö, oe | ``k`urd`` → к'ӧрд; `ku` → кӧ; `du` → дӧ (Thackston) | Entwurf |
+| 21 | П п | p, pʰ | P p | p | Hawar: P p; heute: p | `profîla` → профила; `pêşdanîna` → пешданина (Thackston) | Entwurf |
+| 22 | Пʼ пʼ | pˤ | P p | p` | Hawar: P’ p’ (LC 2012: P p); heute: p + ` | ``p`êxember`` → п'ехәмбәр; ``p`ûtp`erestî`` → п'утп'әрәсти (Thackston) | Entwurf |
+| 23 | Р р | ɾ | R r | r | Hawar: R r; heute: r | `kirin` → кьрьн; `Ûral` → Урал (Thackston) | Entwurf |
+| 24 | Рʼ рʼ | r | R r (rr) | rr, r` | Hawar: R’ r’ oder rr; heute: r + ` | ``R`ya`` → Р'йа; ``R`zgo-Sêp`o`` → Р'зго-Сеп'о (Thackston) | Entwurf |
+| 25 | С с | s | S s | s | Hawar: S s; heute: s | `sala` → сала; `serokê` → сәроке (Thackston) | Entwurf |
+| 26 | Т т | t | T t | t | Hawar: T t; heute: t | `Gotî` → Готи; `dîtibû` → дитьбу (Thackston) | Entwurf |
+| 27 | Тʼ тʼ | tʰ | T t | t` | Hawar: T’ t’ (LC 2012: T t); heute: t + ` | ``T`eze`` → Т'әзә; ``t`une`` → т'ӧнә (Thackston) | Entwurf |
+| 28 | У у | uː, ʉː, yː | Û û | û | Hawar: Û û → У (LC 2012); heute: u | `Ûral` → Урал; `dîtibû` → дитьбу (Thackston) | Entwurf |
+| 29 | Ф ф | f | F f | f | Hawar: F f; heute: f | `profîla` → профила (Thackston) | Entwurf |
+| 30 | Х х | x | X x | x | Hawar: X x; heute: x, kh | `xapandine` → хапандьнә; `xwe` → хԝә (Thackston: Latein x und w, Schema: Х und Ԝ) | Entwurf |
+| 31 | Һ һ | h | H h | h | Hawar: H h; heute: h | `hev` → һәв; `hatiye` → һатьйә (Thackston) | Entwurf |
+| 32 | Һʼ һʼ | ħ | H h | ḧ, h` | Hawar: Ḧ ḧ → Һ’ (LC 2012); heute: h + ` | ``h`îmê`` → һ'име (Thackston) | Entwurf |
+| 33 | Ч ч | t͡ʃ | Ç ç | ç | Hawar: Ç ç; heute: ch | `çarşem` → чаршәм; `çine` → чьнә (Thackston) | Entwurf |
+| 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ç` | Hawar: Ç’ ç’ (Ruwiki); heute: ch + ` | ``ç`e`v`` → ч'ә'в (Thackston) | Entwurf |
+| 35 | Ш ш | ʃ | Ş ş | ş | Hawar: Ş ş; heute: sh | `şamanizm` → шаманизм; `şalûziti` → шалузьти (Thackston) | Entwurf |
+| 36 | Щ щ | d͡ʒ | C c | c | Hawar: C c; heute: shch, sch (und c → ц) | ``cime`t`` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
+| 37 | Ь ь | ɘ, ɪ | I i | i | Hawar: I i; heute: ' | `ji` → жь; `kirine` → кьрьнә (Thackston) | Entwurf |
+| 38 | Э э | eː | Ê ê | eh | Hawar: Ê ê (offen: Е oder Э, siehe Abschnitt Eingabe); heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 39 | Ԛ ԛ | q | Q q | q | Hawar: Q q; heute: q | ``qet`lê`` → ԛәт'ле; `qurna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
+| 40 | Ԝ ԝ | w | W w | w | Hawar: W w; heute: w | `wan` → ԝан; `weki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
+
+## Eingabe nach Hawar-Latein
+
+Stand: 2026-12-12. Status: Entwurf (Vorschlag, nicht bestätigt). Auftrag des Nutzers (2026-12-12): Die Eingabevorschläge basieren auf dem lateinischen Alphabet des Kurdischen (Hawar). Quellen: Spalte "Latein (Hawar)" oben; Library of Congress, Kurdish Romanization Table 2012 (Ausschnitt: Vokale und Hawar-Zuordnung E → Ә, Ê → Е, Î → И, U → Ӧ, Û → У, Ḧ → Һ’, ʻE → Ә’); Wikipedia (ru), Vergleichstabelle (Ausschnitt).
+
+- Die Vorschläge ändern die Tasten gegenüber "heute": `e` ergibt ә (heute е), `u` ergibt ӧ (heute у), `û` ergibt у, `i` ergibt ь (heute и), `î` ergibt и, `j` ergibt ж (heute й), `y` ergibt й, `c` ergibt щ (heute ц), `ç` ergibt ч, `ş` ergibt ш. Damit sind F1 (u/û) und F2 (j) im Sinn des Nutzerwunschs beantwortet; Bestätigung steht aus.
+- Offen: Ê ergibt Е (LC 2012, Thackston) oder Э (en; ru nennt Э in Klammern neben Е). Der Entwurf nimmt ê für Е und `eh` für Э.
+- Offen: ASCII-Ersatz für ç, ş, ê, î, û, ẍ, ḧ (zum Beispiel `ch`, `sh`, `eh`); bisher nicht entschieden.
+- Offen: Latein bei Гʼ ist X x wie bei Х; de und Ruwiki nennen Ẍ ẍ, LC nennt das Zeichen Г’ für Ẍ.
+- Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben bleibt `` ` ``, weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
 
 ## Abweichungen zwischen den Quellen
 
-Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (Ausschnitt); Wikipedia (de), Kurdische Alphabete (Ausschnitt); Ruwiki, Курдская письменность (Ausschnitt). Die IPA-Spalte der Tabelle oben folgt Wikipedia (en). Hier stehen nur Zeichen, bei denen die Quellen abweichen. Die Zeile Лʼ ist nicht in der Tabelle oben nummeriert, bis F4 entschieden ist.
+Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (Ausschnitt); Wikipedia (de), Kurdische Alphabete (Ausschnitt); Ruwiki, Курдская письменность (Ausschnitt); Library of Congress, Kurdish Romanization Table 2012 (Ausschnitt). Die IPA-Spalte der Tabelle oben folgt Wikipedia (en). Hier stehen nur Zeichen, bei denen die Quellen abweichen. Die Zeile Лʼ ist nicht in der Tabelle oben nummeriert, bis F4 entschieden ist.
 
 | Zeichen | Tabelle oben (en) | Abweichung | Status |
 |---|---|---|---|
-| Е е | Latein: - | de: Ê (Э in Klammern) | Entwurf |
+| Е е | Latein: - | de: Ê (Э in Klammern); LC 2012: Ê → Е | Entwurf |
 | Ә ә | ɛ | Ruwiki: ɛː | Entwurf |
-| Әʼ әʼ | ʕ | Ruwiki: in der Zeile mit ʕ steht kein kyrillisches Zeichen; Әʼ steht in einer Zeile ohne IPA | Entwurf |
-| Гʼ гʼ | ɣ, Latein X x | de: für ẍ steht Ѓ ѓ, nicht Гʼ | Entwurf |
+| Әʼ әʼ | ʕ | Ruwiki: in der Zeile mit ʕ steht kein kyrillisches Zeichen; Әʼ steht in einer Zeile ohne IPA; LC 2012: ʻE → Ә’ | Entwurf |
+| Гʼ гʼ | ɣ, Latein X x | de: für ẍ steht Ѓ ѓ, nicht Гʼ; Ruwiki: Ẍ ẍ oder X’ x’ → Г’ г’ | Entwurf |
 | Кʼ кʼ | c | Ruwiki: kʰ | Entwurf |
 | Лʼ лʼ | nicht in der Tabelle oben; en: ɫ (Hawar: Ll) | de: lˁ; nicht in den Alphabetlisten von en, de und Ruwiki; in den Vergleichstabellen von en und de, nicht in der von Ruwiki; Aufnahme offen (F4) | Entwurf |
 | Ӧ ӧ | u | Ruwiki: œ | Entwurf |
@@ -64,13 +74,13 @@ Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (
 | Ч ч | t͡ʃ | Ruwiki: t͡ʃʰ | Entwurf |
 | Чʼ чʼ | t͡ʃʰ | Ruwiki: t͡ʃʲ | Entwurf |
 | Ь ь | ɘ, ɪ | Ruwiki: ɯ | Entwurf |
-| Э э | eː, Latein Ê ê | Ruwiki: e; Ê-Zuordnung: en Э, de Е (Э in Klammern), Ruwiki "E e (Э э)" | Entwurf |
+| Э э | eː, Latein Ê ê | Ruwiki: e; Ê-Zuordnung: en Э, de Е (Э in Klammern), Ruwiki "E e (Э э)", LC 2012: Ê → Е, Э nicht genannt | Entwurf |
 
 ## Hinweise zu den Beispielen
 
-Stand: 2026-12-12. Status: Entwurf. Quelle der Wörter: Thackston, Kurmanji Kurdish: A Reference Grammar with Selected Readings, Abschnitt "Reading Selections in Cyrillic-Script Kurmanji" (Ausschnitt: Inhaltsverzeichnis und Lesestücke auf S. 157 bis 173; nicht vollständig gelesen). Die Texte stammen dort aus der Zeitung Рйа Тʼәзә (unter anderem Artikel vom 11. September 1996).
+Stand: 2026-12-12. Status: Entwurf. Quelle der Wörter: Thackston, Kurmanji Kurdish: A Reference Grammar with Selected Readings, Abschnitt "Reading Selections in Cyrillic-Script Kurmanji" (Ausschnitt: Inhaltsverzeichnis und Lesestücke auf S. 157 bis 173; nicht vollständig gelesen). Die Texte stammen dort aus der Zeitung Рйа Тʼәзә (unter anderem Artikel vom 11. September 1996). Die Eingaben der Beispiele sind aus den kyrillischen Wörtern rückwärts nach den Eingabevorschlägen oben gebildet.
 
 - Thackston schreibt den Apostroph im Ausschnitt typografisch (’); das Schema gibt den ASCII-Apostroph aus. Die Beispiele zeigen die Ausgabe des Schemas.
 - Thackston schreibt x, q und w in kyrillischen Wörtern mit Lateinbuchstaben (zum Beispiel "xwә", "qәт’ле", "wәки"). Das Schema gibt dafür die kyrillischen Zeichen Х (U+0445), Ԛ (U+051B) und Ԝ (U+051D) aus; die Beispiele zeigen diese Ausgabe.
-- Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ oder Э (Annahme-Beispiele). Ф hat nur einen Beleg.
-- Die Eingaben sind aus den "heute"-Tasten abgeleitet, nicht mit der Engine berechnet.
+- Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ oder Э (Annahme-Beispiele). Ф hat nur einen Beleg. Zeile 9: Die Eingabe ``e`rim`` ist kein Beispiel, sondern ein Platzhalter und wird vor Bestätigung entfernt.
+- Die Eingaben sind aus den Hawar-Vorschlägen abgeleitet, nicht mit der Engine berechnet.
