@@ -18,7 +18,7 @@ Schrift: Kyrillisch (57 Einträge, Wikipedia en, Cyrillic alphabet). Die Zeichen
 | 6 | Гь гь | /h/ | H h | `h` | Wikipedia en; Bestand; wie Tschetschenisch ХӀ; heute ergibt `h` х | `hab → гьаб`; `henib → гьениб`; `dahab → дагьаб` | Entwurf (2026-12-12) |
 | 7 | ГӀ гӏ | /ʕ/ | Ⱨ ⱨ | `g'` | Wikipedia en; Vorschlag nach Aussprache; Palochka `'` wie Kabardinisch K9 | `g'in → гӏин`; `meg'er → мегӏер`; `cchug'a → ччугӏа` | Entwurf (2026-12-12) |
 | 8 | Д д | /d/ | D d | `d` | Wikipedia en | `dun → дун`; `kida → кида`; `bida → бида` | Entwurf (2026-12-12) |
-| 9 | Е е | /e/, /je/ | E e, Je je | `e`, `ye` | Wikipedia en | `ceve → цеве`; `ber → бер`; `unev → унев` | Entwurf (2026-12-12) |
+| 9 | Е е | /e/, /je/ | E e, Je je | `e` (im Wort und am Wortende), `ye` | Wikipedia en; `e` im Wort und am Wortende, `ye` am Wortanfang (Nutzer 2026-12-12); е am Wortanfang = [je] (Aleksejev/Atajev) | `ceve → цеве`; `ber → бер`; `yeb → еб` (Annahme) | Entwurf (2026-12-12) |
 | 10 | Ё ё | /jo/ | Jo jo | `yo` | Wikipedia en | `byo → бё` (Annahme); `yob → ёб` (Annahme) | Entwurf (2026-12-12) |
 | 11 | Ж ж | /ʒ/ | Ƶ ƶ | `zh` | Wikipedia en | `zhaq'a → жакъа`; `nizh → ниж`; `ch'uzhu → чӏужу` | Entwurf (2026-12-12) |
 | 12 | З з | /z/ | Z z | `z` | Wikipedia en | `zobalazda → зобалазда`; `ganch'azda → ганчӏазда`; `g'adamaz → гӏадамаз` | Entwurf (2026-12-12) |
@@ -64,6 +64,6 @@ Schrift: Kyrillisch (57 Einträge, Wikipedia en, Cyrillic alphabet). Die Zeichen
 | 52 | Ъ ъ | /ʔ/ | ʼ | `"` | Wikipedia en | `"a → ъа` (Annahme); `a"a → аъа` (Annahme) | Entwurf (2026-12-12) |
 | 53 | Ы ы | /ɨ/ | Y y | `y` | Wikipedia en | `by → бы` (Annahme); `yb → ыб` (Annahme) | Entwurf (2026-12-12) |
 | 54 | Ь ь | /ʲ/ | J j | `` ` `` | Wikipedia en; Vorschlag: `'` ist jetzt Palochka, wie Kabardinisch K13 und Tschetschenisch T11 | `` `a → ьа `` (Annahme); `` a`a → аьа `` (Annahme) | Entwurf (2026-12-12) |
-| 55 | Э э | /e/ | E e | `eh` | Wikipedia en | `ehv → эв`; `ehbel → эбел`; `ehmen → эмен` | Entwurf (2026-12-12) |
+| 55 | Э э | /e/ | E e | `eh`, `e` (nur am Wortanfang) | Wikipedia en; `e` am Wortanfang (Nutzer 2026-12-12); э am Wortanfang = [e] ohne й (Aleksejev/Atajev) | `ev → эв`; `ehbel → эбел`; `emen → эмен` | Entwurf (2026-12-12) |
 | 56 | Ю ю | /ju/ | Ju ju | `yu` | Wikipedia en | `byu → бю` (Annahme); `yub → юб` (Annahme) | Entwurf (2026-12-12) |
 | 57 | Я я | /ja/ | Ja ja | `ya` | Wikipedia en | `ya → я`; `bya → бя` (Annahme) | Entwurf (2026-12-12) |
