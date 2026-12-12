@@ -509,7 +509,7 @@ textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-fa
 @media (max-width: 760px) {
   body.kb-open { overflow: hidden; }
   body.kb-open .card.desk { position: absolute; top: var(--vv-doc-top, 0px); left: 0; right: 0; height: var(--vv-h, 100dvh); margin: 0; border-radius: 0; display: flex; flex-direction: column; overflow: hidden; z-index: 30; }
-  body.kb-open .zone-out { flex: 0 0 auto; max-height: clamp(4.5rem, calc(var(--vv-h, 100dvh) * .45), 18rem); overflow: auto; border-radius: 0; }
+  body.kb-open .zone-out { flex: 0 0 auto; max-height: clamp(4.5rem, calc(var(--vv-h, 100dvh) * .6), 18rem); overflow: auto; border-radius: 0; }
   body.kb-open .zone-out textarea, body.kb-open .zone-out .md-out { min-height: 3rem; }
   body.kb-open .zone-out .panel-head { display: none; }
   body.kb-open .zone-in { flex: 1 1 auto; min-height: 0; border-radius: 0; }
