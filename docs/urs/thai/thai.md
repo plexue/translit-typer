@@ -63,6 +63,9 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 | E53 | Ein Zähler 0 in der Häufigkeitsdatei zählt wie ein fehlendes Wort: keine Häufigkeit. Das gilt für W4, E46 und E48; die Wörterbuchdatei trägt dann keine Häufigkeit. Die Messwerte oben (Stand 2026-12-11) zählen den Zähler 0 noch als Häufigkeit. | 2026-12-12 | bestätigt |
 | E54 | Die Klasse je Silbe (W9) bestimmt das Erzeugungsskript aus der Thai-Schreibung, soweit sich die Silben eindeutig den Thai-Buchstaben zuordnen lassen. Es misst vorher, bei wie vielen Wörtern das der Fall ist, und meldet die Zahl. Ein Eintrag ohne eindeutige Klasse trifft bei einem Großbuchstaben in der Eingabe nicht; nach E7 gelten dann die Silbenregeln für das ganze Wort. | 2026-12-12 | bestätigt |
 | E55 | Variante im Sinne von W8, E46 und E48 ist ein Wort, dessen Einträge in allen Bedeutungen `alt_of` oder eines der Tags `obsolete`, `archaic`, `dated`, `rare`, `misspelling`, `nonstandard`, `proscribed` oder `alt-of` tragen. Das Tag `alternative` zählt nicht dazu. Grundlage: Messung 2026-12-12 (Abschnitt Messwerte A7). | 2026-12-12 | bestätigt |
+| E56 | Beim Erzeugen der Schlüssel (W2) gelten die Gedankenstriche U+2013 und U+2014 wie `-`. Grundlage: Lauf 2026-12-12 (Abschnitt Messwerte Klassen), 4 Schlüssel mehr lesbar (3 statt 7 nicht lesbar). | 2026-12-12 | Entwurf |
+| E57 | Zu E54: Ein Anlaut passt nur, wenn alle Buchstaben seines Eintrags in der Eingabetabelle an der Stelle stehen (zum Beispiel หน für `N`); ห als Vorlaut gilt also nur mit dem zweiten Buchstaben. Ein Konsonant hinter einem Vorvokal (เ แ โ ไ ใ) beginnt immer eine Silbe. Grundlage: Lauf 2026-12-12 (Abschnitt Messwerte Klassen). | 2026-12-12 | Entwurf |
+| E58 | Zu E54: Ein ห vor ง ญ น ม ย ร ล ว beginnt immer eine Silbe (Vorlaut-ห). Ausnahme sind Wörter, die พรหม oder พราหมณ์ enthalten; dort gilt die Zuordnung ohne diese Regel, weil in พรหม (`prom1-ma4`) die zweite Silbe vermutlich mit ม beginnt (Ton 4 passt zur tiefen Klasse; Ableitung aus den Tonregeln, nicht aus einer Quelle belegt). Grundlage: Lauf 2026-12-12 mit der Option `--h-rule` (Abschnitt Messwerte Klassen). | 2026-12-12 | Annahme |
 
 ## Annahmen (nicht bestätigt)
 - A1: Durchzählen mit `#` (E13), Reihenfolge der Zeichenliste.
@@ -123,3 +126,12 @@ Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenreg
 - Variante nach A7 (strikt): 1.066 Wörter. Mit dem Tag `alternative` als zusätzlichem Kriterium: ebenfalls 1.066.
 - Wörter mit mindestens einer Bedeutung mit dem Tag `alternative`: 390. Keines davon wird dadurch zur Variante, weil jedes noch eine Bedeutung hat, die keine Variante ist.
 - Folge: Das Tag ändert weder den Variantenstatus noch die Rangfolge. Quelle: Messskript außerhalb des Repositorys (thai-messung-a7.js); Zahlen aus der Ausgabe des Nutzers.
+
+## Messwerte Klassen (Stand 2026-12-12, Rohdaten kaikki.org, 17.487 Wörter mit Paiboon und mindestens zwei Zeichen)
+- Erster Lauf des Skripts `tools/build-thai-dict.js` (ohne E56 bis E58): 18.630 Einträge; Klasse eindeutig 17.375 (93,3 %), mehrdeutig 996 (5,3 %), keine 259 (1,4 %); 7 Schlüssel nicht lesbar.
+- Mit E56 und E57: 18.634 Einträge; eindeutig 17.706 (95,0 %), mehrdeutig 668 (3,6 %), keine 260 (1,4 %); 3 Schlüssel nicht lesbar (Auslassungspunkte, das Zeichen ʔ).
+- Mit der ห-Regel ohne Ausnahme (Option `--h-rule`): eindeutig 18.271 (98,1 %), mehrdeutig 97 (0,5 %), keine 266 (1,4 %). Gegenüber dem Stand ohne die Regel: 570 Einträge von mehrdeutig zu eindeutig, 5 von eindeutig zu keine (พรหม, พรหมลิขิต, พราหมณ์, พรหมแดน, พรหมวิหาร), 1 von mehrdeutig zu keine (หน้าอินทร์หน้าพรหม). Liste thai-h-regel.tsv (576 Zeilen, außerhalb des Repositorys).
+- Von 26 Einträgen mit ร direkt vor ห gehören 11 zur Familie พรหม; 15 sind richtig (unter anderem การหมั้น, การหย่า, ทวารหนัก, นครหลวง, สารหนู). Darum gilt die Ausnahme (E58) für Wörter und nicht für die Buchstabenfolge ร vor ห.
+- Durchsicht von 30 zufälligen geänderten Einträgen durch Perplexity (Klasse der Silbenanlaute gegen die Thai-Schreibung, keine unabhängige Quelle): 29 stimmig, พรหม (`prom1-ma4`, `th`) nicht.
+- Verbleibende mehrdeutige Einträge (97) sind nicht einzeln durchgesehen; Beispiele: ถึงอย่างนั้น, ตัวอย่าง, ที่อยู่, ยุคหินใหม่.
+- Quelle: Skript `tools/build-thai-dict.js` (Stand Commit 715464d); Zahlen aus der Ausgabe des Nutzers.
