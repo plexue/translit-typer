@@ -2028,8 +2028,16 @@ Object.assign(SCHEMES, {
   mdf: { group:"", label:"Mokscha (Mordwinisch)", map: Object.assign({}, SCHEMES.ru.map) },
   ckt: { group:"", label:"Tschuktschisch", map: cyr({
     c:"ц",q:"ӄ",ng:"ӈ","ñ":"ӈ",lh:"ԓ","ḷ":"ԓ","`":"\u02BC",x:"х",y:"ы",j:"й" }) },
-  kmr: { group:"", label:"Kurdisch (Kyrillisch)", map: cyr({
-    c:"ц","ä":"ә","ə":"ә",ae:"ә","ö":"ӧ",oe:"ӧ",q:"ԛ",w:"ԝ",h:"һ",x:"х",y:"й","`":"'",j:"й" }) },
+  kmr: { group:"", label:"Kurdisch (Kyrillisch)", map: mk({
+    "g":"\u0433", "g'":"\u0433'", "\u1E8D":"\u0433'", "\u00EA":"\u0435", "ee":"\u0435", "e":"\u04D9",
+    "e'":"\u04D9'", "ae":"\u04D9", "\u00E4":"\u04D9", "\u0259":"\u04D9", "j":"\u0436", "\u00EE":"\u0438",
+    "ii":"\u0438", "y":"\u0439", "k'":"\u043A'", "l'":"\u043B'", "ll":"\u043B'", "\u0142":"\u043B'",
+    "u":"\u04E7", "\u00F6":"\u04E7", "oe":"\u04E7", "p'":"\u043F'", "r'":"\u0440'", "rr":"\u0440'",
+    "t'":"\u0442'", "\u00FB":"\u0443", "uu":"\u0443", "x":"\u0445", "h":"\u04BB", "h'":"\u04BB'",
+    "\u1E27":"\u04BB'", "\u00E7":"\u0447", "ch":"\u0447", "\u00E7'":"\u0447'", "ch'":"\u0447'",
+    "\u015F":"\u0448", "sh":"\u0448", "c":"\u0449", "shch":"\u0449", "sch":"\u0449", "i":"\u044C",
+    "eh":"\u044D", "q":"\u051B", "w":"\u051D", "ts":"\u0446", "zh":"\u0436", "ya_":"\u044F", "yo_":"\u0451",
+    "yu_":"\u044E" }) },
   mol: { group:"", label:"Moldauisch (Kyrillisch, rumänische Eingabe)", type:"moldova", map: {
     a:"а","ă":"э","â":"ы","î":"ы",b:"б",c:"к",ce:"че",ci:"чи",d:"д",e:"е",f:"ф",g:"г",ge:"ӂе",gi:"ӂи",
     che:"ке",chi:"ки",ghe:"ге",ghi:"ги",h:"х",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"к",r:"р",s:"с","ș":"ш",t:"т",
@@ -3885,7 +3893,7 @@ const EXAMPLES = {
        "q ng lh ` ' \" eh ya yu yo ye y"],
   kmr: ["Kurdistan, Erevan, Tbilisi.",
        "Aragats, Ararat, Sevan.",
-       "ä ö q w h x g` k` p` r` t` ch` ä` h`"],
+       "e ae \u00E4 \u00F6 q w h x g' k' p' r' t' \u00E7' e' h' rr ll ts c zh sh shch eh \u00EA \u00EE \u00FB \u00E7 \u015F"],
   mol: ["Privea în zare cum pe mări Răsare și străluce, Pe mișcătoarele cărări Corăbii negre duce.",
        "Limba moldovenească se scrie în Transnistria cu alfabet chirilic. Chișinău, Tiraspol, Bălți.",
        "ă â î ș ț ce ci ge gi che chi ghe ghi ea ia ie iu ii"],
