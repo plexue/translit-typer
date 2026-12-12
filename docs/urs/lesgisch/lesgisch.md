@@ -19,7 +19,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | LEZ1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, `ue` und `ü` für Уь, Palochka `\|`. Offen: F1 | Annahme (2026-12-11) |
 | LEZ2 | Welche Zeichen stehen in der Zeichenliste? | Die 44 Buchstaben der Wikipedia-Tabelle (von Hand gezählt). Щ steht nicht in der Tabelle | Annahme (2026-12-11) |
 | LEZ3 | Digraphen mit в | Die Konsonantentabelle der Wikipedia führt Folgen wie гв, тв, кв, къв, кьв, хъв, хв, цв als labialisierte Laute. Sie sind Folgen von Buchstaben und keine eigenen Zeilen | Annahme (2026-12-11) |
-| LEZ4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| LEZ4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | LEZ5 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | LEZ6 | Welche Schriften? | Nur Kyrillisch. Arabisch (vor 1928) und Latein (1928 bis 1938) sind nicht Teil dieser URS | Annahme (2026-12-11) |
 
@@ -32,7 +32,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 14 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
 - Fragen F1 bis F3 in `lesgisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "lesgisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

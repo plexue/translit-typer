@@ -19,7 +19,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | ANI1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, `lq` für Лъ, `lj` für Ль, `zq` für Жъ, Palochka `\|`. Buchstaben mit ъ oder Ӏ nach dem Muster Buchstabe plus Folge. Offen: F1 | Annahme (2026-12-11) |
 | ANI2 | Welches Alphabet? | Die Zeichenliste führt beide Alphabete der Wikipedia: 43 gemeinsame Buchstaben, 13 nur im Alphabet von 2018 und 12 nur im Alphabet von 2015 (68 Zeilen, von Hand gezählt). Offen: F2 | Annahme (2026-12-11) |
 | ANI3 | Doppelbuchstaben | Eigene Zeilen (Alphabet von 2015), Eingabe als Folge der Einzelbuchstaben (`ghgh`, `kk`, `k\|k\|`, `lqlq`, `ss`, `xx`, `cc`, `c\|c\|`, `chch`, `ch\|ch\|`) | Annahme (2026-12-11) |
-| ANI4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| ANI4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | ANI5 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | ANI6 | Welche Schriften? | Nur Kyrillisch. Andisch ist meist unverschriftlicht; Avarisch und Russisch dienen als Schriftsprache | Annahme (2026-12-11) |
 
@@ -32,7 +32,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: aus einem gelesenen Text nachtragen (68 Zeilen ohne Beispiel).
 - Fragen F1 bis F3 in `andisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "andisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

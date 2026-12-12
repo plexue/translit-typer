@@ -19,7 +19,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | UDI1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `xq` für Хъ, `dj` für Дж, `kg` für Ҝ, `ae` und `ä` für Аь, `oe` und `ö` für Оь, `ue` und `ü` für Уь, `"` für ъ, `` ` `` für den Apostroph, Palochka `\|`. Offen: F1 | Annahme (2026-12-11) |
 | UDI2 | Welches Alphabet? | Die Zeichenliste führt beide Alphabete der Wikipedia: 39 gemeinsame Buchstaben, 9 nur 1974 und 14 nur 2013 (62 Zeilen, von Hand gezählt). Offen: F2 | Annahme (2026-12-11) |
 | UDI3 | Buchstaben mit ъ, Apostroph und Ӏ | Eingabe als Folge: Buchstabe plus `"` für ъ (`a"`, `i"`), Buchstabe plus `` ` `` für den Apostroph, Buchstabe plus `\|` für Ӏ | Annahme (2026-12-11) |
-| UDI4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| UDI4 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | UDI5 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\g` für к+г statt Ҝ (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | UDI6 | Welche Schriften? | Nur Kyrillisch. Die lateinischen Alphabete (1930er Jahre, 1990er Jahre, 2007) und die kaukasisch-albanische Schrift sind nicht Teil dieser URS | Annahme (2026-12-11) |
 
@@ -32,7 +32,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: bis auf eines aus einem gelesenen Text nachtragen (61 Zeilen ohne Beispiel).
 - Fragen F1 bis F3 in `udisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "udisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

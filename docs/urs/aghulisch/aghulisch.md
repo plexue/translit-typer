@@ -19,7 +19,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | AGX1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata: `gh` für Гъ, `h` für Гь, `q` für Къ, `kj` für Кь, `xq` für Хъ, `xj` für Хь, `dj` für Дж, `ue` und `ü` für Уь, Palochka `\|`. Offen: F1 | Annahme (2026-12-11) |
 | AGX2 | Welche Zeichen stehen in der Zeichenliste? | Die 53 Einträge der Wikipedia-Tabelle (von Hand gezählt), darunter Кк, Пп, Тт, Чч, Щ und ein eigenständiges Ӏ | Annahme (2026-12-11) |
 | AGX3 | Doppelbuchstaben | Eigene Zeilen (Кк, Пп, Тт, Чч), Eingabe als Folge der Einzelbuchstaben (`kk`, `pp`, `tt`, `chch`). Offen: F2 | Annahme (2026-12-11) |
-| AGX4 | Palochka und Ausgabe | Eingabe `\|`. Das eigenständige Ӏ entsteht, wenn `\|` nicht auf einen Konsonanten folgt. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170 | Annahme (2026-12-11) |
+| AGX4 | Palochka und Ausgabe | Eingabe `\|`. Das eigenständige Ӏ entsteht, wenn `\|` nicht auf einen Konsonanten folgt. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen | Annahme (2026-12-11) |
 | AGX5 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь, `k\j` für к+й (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | AGX6 | Welche Schriften? | Nur Kyrillisch (Wikipedia nennt nur Kyrillisch). Das Alphabet wurde in den 1990er Jahren geschaffen | Annahme (2026-12-11) |
 
@@ -33,7 +33,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
 - IPA je Buchstabe aus einer zweiten Quelle nachtragen.
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 31 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
 - Fragen F1 bis F3 in `aghulisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "aghulisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

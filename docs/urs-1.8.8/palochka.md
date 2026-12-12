@@ -13,11 +13,11 @@ Befund (2026-12-02): Der Beispieltext in #126 nutzt an allen 17 Stellen Ӏ (U+04
 | Nr. | Frage | Antwort | Status | Datum |
 |-----|-------|---------|--------|-------|
 | B2 | Codepoint und Schreibung der Palochka | Vorschlag: U+04C0 (Ӏ) für Großbuchstaben, U+04CF (ӏ) für Kleinbuchstaben | Entwurf | 2026-12-02 |
-| B3 | Schalter je Alphabet mit Palochka | Ein Button (in #170 „Checkbox“ genannt) schaltet zwischen Standard (jede einzelne Palochka ergibt Ӏ, U+04C0) und Umgebungsmodus um (Ӏ, wenn direkt danach ein Großbuchstabe folgt, sonst ӏ, U+04CF; Regeln wie Kabardinisch K15). Der Button steht für alle Schriften mit Palochka bereit. Betroffene Schemata: Liste noch zu erheben | Button und Geltung für alle Schriften: bestätigt (Nutzer 2026-12-11); Standardwert bei den übrigen Schriften: Annahme | 2026-12-11 |
+| B3 | Schalter je Alphabet mit Palochka | Ein Dropdown "Palochka" über den Varianten-Mechanismus (`variantTitle` und `variants` im Schema, `src/47l-variants.js`). Der erste Eintrag ist der Standard. Einträge: 1. "Groß- und Kleinschreibung" (Standard): Ӏ (U+04C0), wenn direkt danach ein Großbuchstabe folgt oder das Wortende eines komplett großgeschriebenen Wortes (wie Kabardinisch K18), sonst ӏ (U+04CF); Leerzeichen, Satzzeichen und Ziffern zählen nicht als Großbuchstabe. 2. "Nur groß": jede einzelne Palochka ergibt Ӏ (U+04C0). 3. "Nur klein": jede einzelne Palochka ergibt ӏ (U+04CF). Die Eingabetaste (zum Beispiel `|`, `'`, `j`) bestimmt jede Schrift in ihrer URS. Das Dropdown steht für alle Schriften mit Palochka bereit. Betroffene Schemata: Liste noch zu erheben | Standard, drei Einträge und Geltung für alle Schriften: bestätigt (Nutzer 2026-12-12); Bezeichnungen der Einträge: Annahme | 2026-12-12 |
 
 ## Offene Punkte
 
-- Standardwert bei den übrigen Schriften mit Palochka bestätigen (Annahme: wie K15 und T9).
+- Bezeichnungen der Dropdown-Einträge bestätigen (Annahme).
 - Liste aller Schemata mit Palochka erheben.
 - Verhalten der Engine bei Groß-/Kleinschreibung prüfen (nicht gelesen).
 - Erledigt: #170 hat den Meilenstein 1.8.8 (Stand 2026-12-05); für neue Versionen gibt es keine `umfang.md`.

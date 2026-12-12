@@ -20,7 +20,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | KJJ2 | Welche Zeichen stehen in der Zeichenliste? | Die 74 Einträge der Wikipedia-Tabelle (von Hand gezählt) | Annahme (2026-12-11) |
 | KJJ3 | Digraphen mit в und Doppelbuchstaben | Eigene Zeilen (zum Beispiel Кв, Кхв, Цв, Кк, Кхкх, Тт, ТӀтӀ, Цц, Чч), Eingabe als Folge der Einzelbuchstaben | Annahme (2026-12-11) |
 | KJJ4 | Nasalvokale mit Tilde | А̃, Е̃, И̃, О̃, У̃ und Ә̃ stehen als Zeilen in der Zeichenliste, die Eingabe ist offen. Offen: F2 | Annahme (2026-12-11) |
-| KJJ5 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus | Annahme (2026-12-11) |
+| KJJ5 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | KJJ6 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `k\h` für к+х statt Кх, `t\s` für т+с statt ц (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | KJJ7 | Welche Schriften? | Nur Kyrillisch. Die lateinischen Alphabete (2007 und 2013) sind nicht Teil dieser URS | Annahme (2026-12-11) |
 
@@ -33,7 +33,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 71 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
 - Fragen F1 bis F3 in `chinalugisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "chinalugisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

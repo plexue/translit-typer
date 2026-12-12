@@ -18,7 +18,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 |-----|-------|--------------|--------|
 | TTT1 | Welche Eingabe gilt? | Bestand der Dagestan-Schemata, soweit das Alphabet sie braucht: `gh` für Гъ, `h` für Гь, `xj` für Хь, `ue` und `ü` für Уь, Palochka `\|` für ГӀ. Offen: F1 | Annahme (2026-12-11) |
 | TTT2 | Welche Zeichen stehen in der Zeichenliste? | Die 38 Buchstaben des Dagestan-Alphabets (Wikipedia, Tat alphabet, von Hand gezählt). Дж, УӀ und ХӀ wurden später gestrichen oder ersetzt | Annahme (2026-12-11) |
-| TTT3 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe wie Tschetschenisch T9: standardmäßig Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach #170. Heute gibt der Code das Kleinzeichen aus. Die Quelle schreibt ГӀ mit lateinischem I | Annahme (2026-12-11) |
+| TTT3 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus. Die Quelle schreibt ГӀ mit lateinischem I | Annahme (2026-12-11) |
 | TTT4 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `s\h` für с+гь (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | TTT5 | Welche Schriften? | Nur das Kyrillische Alphabet in Dagestan. Das kyrillische Alphabet Aserbaidschans, das lateinische Alphabet der Muslim-Tats und die hebräische Schrift sind nicht Teil dieser URS | Annahme (2026-12-11) |
 
@@ -31,7 +31,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 31 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
 - Fragen F1 bis F3 in `tatisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "tatisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).

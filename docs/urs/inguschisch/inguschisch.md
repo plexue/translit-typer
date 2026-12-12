@@ -20,7 +20,7 @@ Stand 2026-12-11: Entwurf. Die Entscheidungen I1 bis I9 sind getroffen oder als 
 | I2 | Welche Regeln gelten aus dem Tschetschenischen? | T4 (ASCII-Ersatz für Buchstaben mit Diakritika), T6 (`ı` für Ы), T7 (й plus Vokal getrennt, `ya_` usw.) und T8 (Trenner `\`), T11 (Ejektive, Ь und Ъ), T13 (weitere Trenner und Sonderfolgen, soweit die Buchstaben vorkommen) | Annahme (2026-12-11) |
 | I3 | Werden Оь, Уь und Юь erzeugt? | Das Alphabet kennt nach Wikipedia en nur Аь und Яь. Die Eingabe übernimmt trotzdem die Karte von `ce` ohne Ausnahme: `oe`, `ö`, `ue`, `ü`, `yue`, `yü` ergeben оь, уь, юь. Ersetzt die Annahme vom 2026-12-11 | bestätigt (Nutzer 2026-12-11) |
 | I4 | Wie werden Е und Э eingegeben? | Wie Tschetschenisch T5: `e` ergibt Э am Wortanfang, nach einem Vokal und nach einem Nicht-Buchstaben, sonst Е. Offen: F1 | Annahme (2026-12-11) |
-| I5 | Palochka und Ausgabe | Ӏ hat `j`. Ausgabe wie Tschetschenisch T9: Standard Ӏ (U+04C0), ein Button schaltet auf den Umgebungsmodus um. Endgültig nach der Entscheidung zu #170 | Annahme (2026-12-11) |
+| I5 | Palochka und Ausgabe | Ӏ hat `j`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3 wie Tschetschenisch T9: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen | Annahme (2026-12-11) |
 | I6 | Ё, Щ, Ъ, Ы und Ь | Sie stehen in der Zeichenliste in Klammern, weil sie nur in Lehnwörtern und Namen vorkommen (Omniglot). Wikipedia führt sie im Alphabet | Annahme (2026-12-11) |
 | I7 | Wird die arabische Schrift aufgenommen? | Nein, nur die kyrillische Schrift. Offen: F2 | Annahme (2026-12-11) |
 | I8 | Wie werden die Diphthonge иэ, уо, оа und weitere eingegeben? | Sie sind Buchstabenfolgen, keine eigenen Buchstaben (Wikipedia en). `i\e` und `u\o` nach Tschetschenisch T13, die übrigen ergeben sich aus den Einzelbuchstaben. Offen: F3 | Annahme (2026-12-11) |
@@ -35,7 +35,7 @@ Stand 2026-12-11: Entwurf. Die Entscheidungen I1 bis I9 sind getroffen oder als 
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Palochka: Codepoint und Standardwert (#170).
+- Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: 15 Zeilen ohne Beispiel, viele Zeilen mit nur einem Beispiel statt zwei bis drei (B10).
 - Fragen F1 bis F4 in `inguschisch-fragen.md`.
 - Zeichenliste: Zeilen 8, 9, 43, 44, 45 und die Beispiele folgen der neuen T7 noch nicht (Nutzer 2026-12-11: wartet).
