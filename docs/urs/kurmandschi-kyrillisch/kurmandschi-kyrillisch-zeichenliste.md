@@ -38,7 +38,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 32 | Һʼ һʼ | ħ | Ḧ ḧ | ḧ, h' | Hawar: Ḧ ḧ → Һ’ (LC 2012; E7); heute: h + ` | `h'îmê` → һ'име (Thackston) | Entwurf |
 | 33 | Ч ч | t͡ʃ | Ç ç | ç, ch | Hawar: Ç ç; ASCII: Kurdî Nûs (E8); heute: ch | `çarşem` → чаршәм; `çine` → чьнә (Thackston) | Entwurf |
 | 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ç', ch' | Hawar: Ç’ ç’ (Ruwiki); ASCII: Kurdî Nûs (E8); heute: ch + ` | `ç'e'v` → ч'ә'в (Thackston) | Entwurf |
-| 35 | Ш ш | ʃ | Ş ş | ş, sh | Hawar: Ş ş; ASCII: Kurdî Nûs (E8); heute: sh | `şamanizm` → шаманизм; `şalûzitî` → шалузьти (Thackston) | Entwurf |
+| 35 | Ш ш | ʃ | Ş ş | ş, sh | Hawar: Ş ş; ASCII: Kurdî Nûs (E8); heute: sh | `şamanîzm` → шаманизм; `şalûzitî` → шалузьти (Thackston) | Entwurf |
 | 36 | Щ щ | d͡ʒ | C c | c, shch, sch | Hawar: C c (E10, E12); `shch` und `sch` bleiben (E13); heute: shch, sch | `cime't` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
 | 37 | Ь ь | ɘ, ɪ | I i | i | Hawar: I i; heute: ' | `ji` → жь; `kirine` → кьрьнә (Thackston) | Entwurf |
 | 38 | Э э | eː | - | eh | Eigener Buchstabe, keine Hawar-Entsprechung (E5, bestätigt); heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
