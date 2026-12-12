@@ -1,8 +1,8 @@
 # Tatisch, Zeichenliste
 
-Issue: #405. Hauptdatei: tatisch.md. Stand: 2026-12-12. Status: Entwurf.
+Issue: #405. Hauptdatei: tatisch.md. Stand: 2026-12-12. Status: Entwurf. Die Datei führt beide Alphabete: Tabelle 1 (Dagestan, primär) und Tabelle 2 (Aserbaidschan, Variante, TTT6).
 
-## Zeichentabelle (Entwurf)
+## Zeichentabelle 1: Kyrillisch (Dagestan, primäre Variante)
 
 Schrift: Kyrillisch (Dagestan, 38 Buchstaben, Wikipedia en, Tat alphabet). IPA je Buchstabe nennt die Quelle nicht. W = Wikipedia en, B = Bestand der Dagestan-Schemata (TTT1). "heute" beschreibt den Code, nicht mit der Engine berechnet. Das einzige Beispiel ist Annahme: Wort der Wikipedia-Einleitung ("зугьун тати"), Eingabe nach den Regeln dieser Datei. IPA: Annahme nach Z4, abgeleitet vom lateinischen Gegenstück (Phonologie des Apsheron-Dialekts, Wikipedia en, Tat language (Caucasus)); "-" wenn kein lateinisches Gegenstück in der Quelle steht. Latein: modernes lateinisches Alphabet Aserbaidschans (Wikipedia en, Tat alphabet, Alphabets correspondence), "-" wenn die Quelle keine Entsprechung nennt.
 
@@ -46,3 +46,41 @@ Schrift: Kyrillisch (Dagestan, 38 Buchstaben, Wikipedia en, Tat alphabet). IPA j
 | 36 | Э э | /æ/ | Ə ə | `eh` | W; heute: `eh` | - | Entwurf (2026-12-11) |
 | 37 | Ю ю | - | - | `yu` | W; heute: `yu` | - | Entwurf (2026-12-11) |
 | 38 | Я я | - | - | `ya` | W; heute: `ya` | - | Entwurf (2026-12-11) |
+
+## Zeichentabelle 2: Kyrillisch (Aserbaidschan, Variante)
+
+Schrift: Kyrillisch (Aserbaidschan), 30 Buchstaben der Alphabetliste (Wikipedia en, Tat alphabet, Abschnitt Cyrillic alphabets) und Ғ ғ aus der Korrespondenztabelle (Wunsch des Nutzers, 2026-12-12), zusammen 31 Zeilen. W = Wikipedia en. Eingabe: Vorschlag Annahme, gleiche Tasten wie Tabelle 1, damit der Text beim Variantenwechsel unverändert bleibt (D13 in `docs/urs-1.8.5/varianten.md`); offen: F5. IPA: Annahme nach Z4, abgeleitet vom lateinischen Gegenstück; "-" wenn die Quelle keins nennt. Latein: modernes lateinisches Alphabet Aserbaidschans (Wikipedia en, Alphabets correspondence), "-" wenn die Quelle "—" nennt. Beispiele: noch nicht erarbeitet (B10, B11). Dagestan-Buchstaben ohne Gegenstück (Ё, Ц, Щ, Ъ, Ы, Ь, Ю, Я): offen, F8.
+
+| Nr. | Kyrillisch (Aserbaidschan) | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
+|-----|----------------------------|-----|--------|------------------|------------|----------|--------|
+| 1 | А а | /ɑ/ | A a | `a` | W; entspricht А (Dagestan) | - | Entwurf (2026-12-12) |
+| 2 | Б б | /b/ | B b | `b` | W; entspricht Б | - | Entwurf (2026-12-12) |
+| 3 | В в | /v/ | V v | `v` | W; entspricht В | - | Entwurf (2026-12-12) |
+| 4 | Г г | /ɡ/ | G g | `g` | W; entspricht Г | - | Entwurf (2026-12-12) |
+| 5 | Ғ ғ | /ɣ/ | Ğ ğ | `gh` | W (nur Korrespondenztabelle, nicht in der Alphabetliste; vom Nutzer ergänzt); entspricht Гъ | - | Entwurf (2026-12-12) |
+| 6 | Д д | /d/ | D d | `d` | W; entspricht Д | - | Entwurf (2026-12-12) |
+| 7 | Е е | /e/ | E e | `e`, `ye` | W; entspricht Е | - | Entwurf (2026-12-12) |
+| 8 | Ҹ ҹ | /dʒ/ | C c | `zh` | W; entspricht Ж | - | Entwurf (2026-12-12) |
+| 9 | З з | /z/ | Z z | `z` | W; entspricht З | - | Entwurf (2026-12-12) |
+| 10 | И и | /i/ | İ i | `i` | W; entspricht И | - | Entwurf (2026-12-12) |
+| 11 | Й й | /j/ | Y y | `j` | W (Liste; die Korrespondenztabelle nennt Ј ј); entspricht Й; offen: F7 | - | Entwurf (2026-12-12) |
+| 12 | К к | /k/ | K k | `k` | W; entspricht К | - | Entwurf (2026-12-12) |
+| 13 | Ҝ ҝ | - | - | - | W (nur Alphabetliste); kein Gegenstück in der Korrespondenztabelle; Eingabe offen: F6 | - | Entwurf (2026-12-12) |
+| 14 | Л л | /l/ | L l | `l` | W; entspricht Л | - | Entwurf (2026-12-12) |
+| 15 | М м | /m/ | M m | `m` | W; entspricht М | - | Entwurf (2026-12-12) |
+| 16 | Н н | /n/ | N n | `n` | W; entspricht Н | - | Entwurf (2026-12-12) |
+| 17 | О о | /o/ | O o | `o` | W; entspricht О | - | Entwurf (2026-12-12) |
+| 18 | П п | /p/ | P p | `p` | W; entspricht П | - | Entwurf (2026-12-12) |
+| 19 | Р р | /r/ | R r | `r` | W; entspricht Р | - | Entwurf (2026-12-12) |
+| 20 | С с | /s/ | S s | `s` | W; entspricht С | - | Entwurf (2026-12-12) |
+| 21 | Т т | /t/ | T t | `t` | W; entspricht Т | - | Entwurf (2026-12-12) |
+| 22 | Һ һ | /h/ | H h | `h` | W; entspricht Гь | - | Entwurf (2026-12-12) |
+| 23 | Ћ ћ | - | - | `xj` | W; entspricht Хь | - | Entwurf (2026-12-12) |
+| 24 | Ԧ ԧ | - | - | `g\|` | W; entspricht ГӀ | - | Entwurf (2026-12-12) |
+| 25 | У у | /u/ | U u | `u` | W; entspricht У | - | Entwurf (2026-12-12) |
+| 26 | Ф ф | /f/ | F f | `f` | W; entspricht Ф | - | Entwurf (2026-12-12) |
+| 27 | Х х | /x/ | X x | `x` | W; entspricht Х | - | Entwurf (2026-12-12) |
+| 28 | Ч ч | /tʃ/ | Ç ç | `ch` | W; entspricht Ч | - | Entwurf (2026-12-12) |
+| 29 | Ш ш | /ʃ/ | Ş ş | `sh` | W; entspricht Ш | - | Entwurf (2026-12-12) |
+| 30 | Ә ә | /æ/ | Ə ə | `eh` | W; entspricht Э (und Е als /ə/) | - | Entwurf (2026-12-12) |
+| 31 | Ү ү | /y/ | Ü ü | `ue`, `ü` | W; entspricht Уь | - | Entwurf (2026-12-12) |
