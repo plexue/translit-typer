@@ -1,5 +1,5 @@
 "use strict";
-// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45 und E49 (docs/urs/thai/thai.md, thai-zeichenliste.md)
+// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45, E49 und E63 (docs/urs/thai/thai.md, thai-zeichenliste.md)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
@@ -32,6 +32,11 @@ rows("Anlaute, Gro\u00DFbuchstabe (E6, E35) und Z\u00E4hlen mit # (E23)", [
 rows("Auslaute (E5, E16, E23, E26)", [
   ["bpaak", "\u0E1B\u0E32\u0E01"], ["chook#", "\u0E42\u0E0A\u0E04"], ["rat###", "\u0E23\u0E31\u0E10"], ["got########", "\u0E01\u0E0E"], ["gaan#", "\u0E01\u0E32\u0E23"], ["bun##", "\u0E1A\u0E38\u0E0D"],
   ["meel", "\u0E40\u0E21\u0E25"], ["eef", "\u0E40\u0E2D\u0E1F"], ["raach", "\u0E23\u0E32\u0E0A"], ["gaal#", "\u0E01\u0E32\u0E2C"], ["joorn#", "\u0E08\u0E23"], ["noorn", "\u0E19\u0E2D\u0E19"], ["ros", "\u0E23\u0E2A"],
+]);
+
+rows("E63: n#### ergibt \u0E25, n##### ergibt \u0E2C, danach wieder \u0E19; l und l# bleiben", [
+  ["gon####", "\u0E01\u0E25"], ["gaan####", "\u0E01\u0E32\u0E25"], ["gaan#####", "\u0E01\u0E32\u0E2C"], ["kon######", "\u0E04\u0E19"],
+  ["gaal", "\u0E01\u0E32\u0E25"], ["gaal#", "\u0E01\u0E32\u0E2C"], ["kun###", "\u0E04\u0E38\u0E13"], ["gaan#", "\u0E01\u0E32\u0E23"],
 ]);
 
 rows("Vokale und Diphthonge (E2, E3, E8, E9, E19, E39, E40)", [
