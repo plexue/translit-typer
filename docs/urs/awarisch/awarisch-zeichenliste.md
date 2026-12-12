@@ -48,8 +48,8 @@ Schrift: Kyrillisch (57 Einträge, Wikipedia en, Cyrillic alphabet). Die Zeichen
 | 36 | Х х | /χ/ | X x | `x` | Wikipedia en | `xalatab → халатаб`; `xer → хер`; `box → бох` | Entwurf (2026-12-12) |
 | 37 | Хх хх | /χː/ | Xx xx | `xx` | Wikipedia en; Doppelbuchstabe (AV3) | `chvaxxuleb → чваххулеб`; `xxa → хха` (Annahme) | Entwurf (2026-12-12) |
 | 38 | Хъ хъ | /q͡χː/ | Ӿ ӿ | `qx` | Wikipedia en; Vorschlag nach Aussprache; wie Tschetschenisch Кх | `qat → хъат`; `piq → пихъ`; `k'k'alaqan → кӏкӏалахъан` | Entwurf (2026-12-12) |
-| 39 | Хь хь | /x/ | Ҳ ҳ | `x` | Wikipedia en; Bestand | `xjon → хьон`; `vixjana → вихьана`; `roxj → рохь` | Entwurf (2026-12-12) |
-| 40 | Хьхь хьхь | /xː/ | Ҳҳ ҳҳ | `xxj` | Wikipedia en; Doppelbuchstabe (AV3) | `xjxja → хьхьа` (Annahme); `axjxja → ахьхьа` (Annahme) | Entwurf (2026-12-12) |
+| 39 | Хь хь | /x/ | Ҳ ҳ | `x'` | Wikipedia en; Bestand | `xjon → хьон`; `vixjana → вихьана`; `roxj → рохь` | Entwurf (2026-12-12) |
+| 40 | Хьхь хьхь | /xː/ | Ҳҳ ҳҳ | `xx'` | Wikipedia en; Doppelbuchstabe (AV3) | `xjxja → хьхьа` (Annahme); `axjxja → ахьхьа` (Annahme) | Entwurf (2026-12-12) |
 | 41 | ХӀ хӏ | /ħ/ | Ħ ħ | `xh` | Wikipedia en; Vorschlag nach Aussprache; wie Tschetschenisch und Inguschisch Хь | `xhajvan → хӏайван`; `xhaparo → хӏапаро`; `xhet'e → хӏетӏе` | Entwurf (2026-12-12) |
 | 42 | Ц ц | /t͡s/ | Ꟊ ꟊ (Latein-Tabelle); Ꞩ ꞩ (Arabisch-Tabelle) | `c` | Wikipedia en; Latein-Spalte: Quellen widersprechen sich | `ca → ца`; `co → цо`; `dica → дица` | Entwurf (2026-12-12) |
 | 43 | Цц цц | /t͡sː/ | Ꞩꞩ ꞩꞩ | `cc` | Wikipedia en; Doppelbuchstabe (AV3) | `cca → цца` (Annahme); `acca → ацца` (Annahme) | Entwurf (2026-12-12) |
