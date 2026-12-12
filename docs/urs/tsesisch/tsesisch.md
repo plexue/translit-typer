@@ -1,6 +1,6 @@
 # Tsesisch (Dido), Entscheidungen
 
-Stand: 2026-12-12. Status: Entwurf. Issue: #465 (Teil von #386). Branch: `docs-urs-tsesisch-zeichenliste`.
+Stand: 2026-12-13. Status: Entwurf. Issue: #465 (Teil von #386). Branch: `docs-urs-tsesisch-zeichenliste`.
 Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
@@ -19,16 +19,18 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E3 | Latein | Spalte Latein = Latein-Spalte der Phonemtabelle der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | Kürzel | `ddd` → `ddo` (ISO 639-3 für Dido laut SIL Global; `ddd` ist dort Dongotono) | Annahme | 2026-12-12 |
-| E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh`, `ts` und `xj` sind offen (F3, F8). Gilt, soweit abweichend, statt E4 | Entwurf | 2026-12-12 |
+| E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` sind offen (F8). Gilt, soweit abweichend, statt E4 | Entwurf | 2026-12-12 |
 | E7 | Zeichen ʼ | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `\'`; Ausgabezeichen offen (U+0027 oder U+02BC), siehe F6 | Entwurf | 2026-12-12 |
 | E8 | Beispiele | Lateinische Wörter aus dem Tsez Annotated Corpus Project und Wikipedia; die kyrillische Form ist meist nach dem Schema abgeleitet und so gekennzeichnet | Entwurf | 2026-12-12 |
+| E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Entwurf | 2026-12-13 |
+| E10 | Taste `xj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). Das Schema ist noch nicht geändert | Entwurf | 2026-12-13 |
 
 ## Quellen (Lesestand)
 
 | Quelle | Stand |
 |---|---|
 | Wikipedia (en), Tsez language (Abschnitte Phonology, Orthography) | Ausschnitt |
-| Wikipedia (ru), Цезский язык | Ausschnitt |
+| Wikipedia (ru), Цезский язык | Abschnitte Письменность und Фонетика gelesen, sonst Ausschnitt |
 | Wikipedia (de) | nicht gelesen |
 | Omniglot | Ausschnitt |
 | Tsez Annotated Corpus Project (tsezacp.clld.org) | Titelliste und Text 22 gelesen, sonst Ausschnitt |
@@ -37,6 +39,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | Eurphon (eurphon.info) | nicht gelesen |
 | SIL Global, ISO 639-3 (ddo) | Ausschnitt |
 | `docs/urs/awarisch/awarisch-zeichenliste.md` | vollständig |
+| `docs/urs-1.8.8/palochka.md` | vollständig |
 | `src/33a-cyrillic-v65.js` | vollständig |
 | Hilfeseite | nicht gelesen |
 
