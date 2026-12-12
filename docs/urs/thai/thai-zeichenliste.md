@@ -180,7 +180,7 @@ Quellen (Lesestand 2026-12-11): ThaiStat-Rangliste (Universität Chulalongkorn) 
 Bei `ch` (ฉ), `p` (ผ), `f` (ฝ) und `s` (ซ) gibt es nur einen Kandidaten; bei den tiefen Sonoranten steht ห davor (E28).
 
 ## Cluster (Z8, thai.md E32)
-Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-language.com, Ausschnitt; phayan.com, Ausschnitt; thaidee.app, Ausschnitt; Wiktionary (ขลุ่ย, ขลัง), Ausschnitt; Omniglot, Ausschnitt (keine Clusterliste). Eingabe: Anlaut und `r`, `l` oder `w` direkt hintereinander; ein Großbuchstabe wählt die hohe Klasse; `#` wirkt im Cluster nicht (E32). Beispiele: aus den Regeln abgeleitet (Annahme); ขรึม, ขลุ่ย und ขลัง stammen aus den Fundstellen der Quellen. Falsche Cluster (จร, ทร, สร, ศร) und ทร in ทราบ und โทร kommen aus dem Wörterbuch.
+Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-language.com, Ausschnitt; phayan.com, Ausschnitt; thaidee.app, Ausschnitt; Wiktionary (ขลุ่ย, ขลัง), Ausschnitt; Omniglot, Ausschnitt (keine Clusterliste). Eingabe: Anlaut und `r`, `l` oder `w` direkt hintereinander; ein Großbuchstabe wählt die hohe Klasse; `#` wirkt im Cluster nicht (E32), außer bei `s` vor `r` (E64). Beispiele: aus den Regeln abgeleitet (Annahme); ขรึม, ขลุ่ย und ขลัง stammen aus den Fundstellen der Quellen. Falsche Cluster (จร, ทร) und ทร in ทราบ und โทร kommen aus dem Wörterbuch.
 
 | Nr. | Thai | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
 |---|---|---|---|---|---|---|
@@ -205,6 +205,9 @@ Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-lang
 | 19 | บล | bl | `bl` | mittel; Fremdwort | – | Entwurf (2026-12-11) |
 | 20 | ดร | dr | `dr` | mittel; Fremdwort | – | Entwurf (2026-12-11) |
 | 21 | ทร | tʰr | `tr` | tief; Fremdwort; Eingabe Annahme (bestätigt 2026-12-11) | – | Annahme (2026-12-11) |
+| 22 | สร | s | `sr` | hoch; Paiboon sr; r stumm (E64) | `sraang3` → สร้าง (Annahme) | Entwurf (2026-12-12) |
+| 23 | ศร | s | `s#r` | hoch; Paiboon sr; Zählzeichen im Cluster nur bei `s` (E64) | `s#rii` → ศรี, `s#rii-lang-gaa` → ศรีลังกา (Annahme) | Entwurf (2026-12-12) |
+| 24 | ษร | s | `s##r` | hoch, selten; Paiboon sr (E64) | – | Entwurf (2026-12-12) |
 
 ## Tonzeichen (Z8, thai.md E10, E22, E28)
 Quellen (Lesestand 2026-12-10): Wikipedia "Thai script", Ausschnitt (der Abschnitt "Tone" ist vollständig); Wiktionary "Thai romanization", vollständig; Wiktionary "Appendix:Thai script", vollständig (ohne Tonregeln); Omniglot, Text vollständig (die Regelübersicht ist ein Bild); [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), kein Tonabschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig (Konturen ohne Namen). Die Zuordnung der Konturen 55, 33, 11, 15, 51 zu den Namen ist eine Annahme. Beispiele: aus den Regeln abgeleitet (Annahme).

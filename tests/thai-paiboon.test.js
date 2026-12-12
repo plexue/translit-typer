@@ -1,5 +1,5 @@
 "use strict";
-// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45, E49 und E63 (docs/urs/thai/thai.md, thai-zeichenliste.md)
+// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45, E49, E63 und E64 (docs/urs/thai/thai.md, thai-zeichenliste.md)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
@@ -87,6 +87,10 @@ rows("E28, E31, E38: Tonwechsel nur f\u00FCr Kleinbuchstaben ohne #; \u0E47 entf
 rows("E32: Cluster", [
   ["grung", "\u0E01\u0E23\u0E38\u0E07"], ["glaang", "\u0E01\u0E25\u0E32\u0E07"], ["gwaang3", "\u0E01\u0E27\u0E49\u0E32\u0E07"], ["kruu", "\u0E04\u0E23\u0E39"], ["Kreum5", "\u0E02\u0E23\u0E36\u0E21"], ["Klui2", "\u0E02\u0E25\u0E38\u0E48\u0E22"], ["Klang5", "\u0E02\u0E25\u0E31\u0E07"],
   ["kwaam", "\u0E04\u0E27\u0E32\u0E21"], ["bprap", "\u0E1B\u0E23\u0E31\u0E1A"], ["bplaa", "\u0E1B\u0E25\u0E32"], ["dtrong", "\u0E15\u0E23\u0E07"], ["prik", "\u0E1E\u0E23\u0E34\u0E01"], ["Plak", "\u0E1C\u0E25\u0E31\u0E01"], ["frii", "\u0E1F\u0E23\u0E35"], ["kloorng", "\u0E04\u0E25\u0E2D\u0E07"],
+]);
+
+rows("E64: sr ergibt \u0E2A\u0E23, s#r ergibt \u0E28\u0E23, s##r ergibt \u0E29\u0E23; s###r bleibt lateinisch", [
+  ["srii", "\u0E2A\u0E23\u0E35"], ["sraang3", "\u0E2A\u0E23\u0E49\u0E32\u0E07"], ["s#rii", "\u0E28\u0E23\u0E35"], ["s#rii-lang-gaa", "\u0E28\u0E23\u0E35\u0E25\u0E31\u0E07\u0E01\u0E32"], ["s##ra", "\u0E29\u0E23\u0E30"], ["s###rii", "s###rii"], ["sa-ra", "\u0E2A\u0E30\u0E23\u0E30"],
 ]);
 
 rows("E1, E41: - und \\ trennen, \\+ ergibt +, + ergibt \u0E46", [
