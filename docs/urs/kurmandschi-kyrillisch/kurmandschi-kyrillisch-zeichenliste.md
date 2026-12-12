@@ -63,6 +63,9 @@ Stand: 2026-12-12. Status: Entwurf (Vorschlag, nicht bestätigt). Auftrag des Nu
 - Entschieden (E12, bestätigt 2026-12-12): `c` ergibt щ, `ts` ergibt ц (Zeile 42).
 - Entschieden (E13, bestätigt 2026-12-12): `shch` und `sch` ergeben weiterhin щ. Das längere Muster gewinnt; für ш plus ч oder с plus щ trennt `+` (`sh+ch`, `s+ch`).
 - Entschieden (E14, bestätigt 2026-12-12): я, ю und ё bleiben mit `ya_`, `yo_`, `yu_` (Zeilen 43 bis 45), als "nicht kurdisch" markiert; `ya` ergibt йа.
+- Entschieden (E15, bestätigt 2026-12-12): `kh` ergibt кһ (к plus һ); х hat nur die Eingabe `x`.
+- Entschieden (E16, bestätigt 2026-12-12): Ein loser `'` bleibt der ASCII-Apostroph (`a'` → а'), kein ь.
+- Entschieden (E17, bestätigt 2026-12-12): `'e` hat keine eigene Taste und ergibt `'` plus ә; nur `e'` ergibt ә'.
 - Entschieden (E7, bestätigt 2026-12-12): Latein bei Гʼ ist Ẍ ẍ, bei Һʼ Ḧ ḧ (LC 2012, Ruwiki, de). Wikipedia (en) zeigt in der Vergleichstabelle X x und H h; die Diakritika fehlen dort vermutlich.
 - Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben ist `'` (E8), weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
 
