@@ -55,7 +55,7 @@ test("Mobil-Ausgabe (#316): Steuerzeile, Hinweis, Seitenspalte und Beispiele sin
 
 test("Mobil-Ausgabe (#302): Hoechsthoehe aus sichtbarer Hoehe, Kopfzeile der Ausgabe eingeklappt (M4, M10)", () => {
   const css = block("style.css");
-  assert.match(css, /max-height: clamp\(4\.5rem, calc\(var\(--vv-h, 100dvh\) \* \.3\), 14rem\)/);
+  assert.match(css, /max-height: clamp\(4\.5rem, calc\(var\(--vv-h, 100dvh\) \* \.45\), 18rem\)/);
   assert.match(css, /orientation: landscape/);
   assert.match(css, /body\.kb-open \.zone-out \.panel-head \{ display: none; \}/);
   const portrait = css.slice(0, css.indexOf("orientation: landscape"));
