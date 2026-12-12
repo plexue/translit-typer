@@ -1,5 +1,5 @@
 "use strict";
-/* Erzeugt die Woerterbuchdatei fuer Thai (Paiboon) aus den kaikki.org-Rohdaten (docs/urs/thai/thai.md: E14 bis E21, E46 bis E55, W1 bis W9).
+/* Erzeugt die Woerterbuchdatei fuer Thai (Paiboon) aus den kaikki.org-Rohdaten (docs/urs/thai/thai.md: E14 bis E21, E46 bis E55, E61, W1 bis W10).
    Aufruf im Wurzelverzeichnis:
      node tools/build-thai-dict.js --raw=<raw-wiktextract-data.jsonl[.gz]> --freq=<wordfreq.csv> --dump=<JJJJ-MM-TT> [--out=thai-paiboon-dict.json] [--utf8] [--h-tsv=datei.tsv]
    Voraussetzung: engine.js ist aus src/ gebaut (npm run build); die Anlaut-Tabelle kommt aus SCHEMES.thp.map.
@@ -60,6 +60,11 @@ const LEAD_H = "\u0e2b", SONORANT = "\u0e07\u0e0d\u0e19\u0e21\u0e22\u0e23\u0e25\
 /* Ausnahme zu E58: in Woertern mit diesen Folgen gilt die H-Regel nicht (Sanskrit-Lehnwoerter: U+0E1E U+0E23 U+0E2B U+0E21 und U+0E1E U+0E23 U+0E32 U+0E2B U+0E21 U+0E13 U+0E4C) */
 const H_EXCEPT = ["\u0e1e\u0e23\u0e2b\u0e21", "\u0e1e\u0e23\u0e32\u0e2b\u0e21\u0e13\u0e4c"];
 const hRuleFor = (word) => !H_EXCEPT.some((x) => word.includes(x));
+/* Einzelkorrekturen der Haeufigkeit (E61, W10): Schluessel, Thai-Wort, neuer Zaehler, Grund. Zaehler 0 zaehlt als keine Haeufigkeit (E53). */
+const FREQ_FIX = [
+  ["tai1", "\u0e44\u0e17", 0, "Phupha zaehlt U+0E44 U+0E17 (18164540) haeufiger als U+0E44 U+0E17 U+0E22 (17043465)"]
+];
+const FIX_MAP = new Map(FREQ_FIX.map((x) => [x[0] + "\t" + x[1], x]));
 
 function syllable(s) {
   let tone = "1", out = "";
@@ -152,15 +157,19 @@ async function main() {
   const entries = [], seen = new Set();
   const st = { invalid: 0, invalidEx: [], status: { eindeutig: 0, mehrdeutig: 0, keine: 0, limit: 0 }, ex: { mehrdeutig: [], keine: [], limit: [] } };
   let withFreq = 0, variants = 0;
+  const fixUsed = new Set();
   const moves = {}, moveEx = {}, tsv = [];
   for (const [w, d] of words) {
-    const f = freq.get(w) || 0;
+    const f0 = freq.get(w) || 0;
     for (const r of d.romans) {
       const key = keyOf(r);
       if (!VALID.test(key)) { st.invalid++; if (st.invalidEx.length < 10) st.invalidEx.push(r); continue; }
       const id = key + "\t" + w;
       if (seen.has(id)) continue;
       seen.add(id);
+      const fx = FIX_MAP.get(id);
+      if (fx) fixUsed.add(id);
+      const f = fx ? fx[2] : f0;
       const sy = key.split("-");
       const cl = classesFor(w, sy, hRuleFor(w));
       const b = classesFor(w, sy, false);
@@ -197,6 +206,8 @@ async function main() {
   console.log("Haeufigkeiten gelesen: " + freqRows + " (Zaehler 0 zaehlt als keine Haeufigkeit, E53: " + freqZero + ")");
   console.log("Thai-Zeilen: " + thLines + ", Woerter mit Paiboon (mindestens " + MIN_CHARS + " Zeichen): " + words.size + ", ausgelassen wegen Einzelzeichen (E47): " + short + " Zeilen");
   console.log("Eintraege: " + n + ", davon mit Haeufigkeit: " + pc(withFreq) + ", Varianten (E55): " + pc(variants));
+  console.log(C("1;36", "Haeufigkeitskorrekturen (E61):") + " " + fixUsed.size + " von " + FREQ_FIX.length + " angewandt");
+  for (const x of FREQ_FIX) if (!fixUsed.has(x[0] + "\t" + x[1])) console.log(C("1;33", "  Warnung: kein Eintrag fuer Schluessel " + x[0] + " und Wort " + [...x[1]].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")).join(" ")));
   console.log("Schluessel unlesbar (ausgelassen): " + st.invalid + (st.invalidEx.length ? "  z. B. " + st.invalidEx.join(" | ") : ""));
   console.log(C("1;36", "Klasse je Silbe (E54):"));
   for (const k of ["eindeutig", "mehrdeutig", "keine", "limit"]) console.log("  " + k + ": " + pc(st.status[k]));

@@ -1,7 +1,9 @@
 "use strict";
-// Thai Paiboon (thp): Woerterbuch laden und nachschlagen, Entscheidungen E46 bis E54, E60 (docs/urs/thai/thai.md)
+// Thai Paiboon (thp): Woerterbuch laden und nachschlagen, Entscheidungen E46 bis E54, E60, E61 (docs/urs/thai/thai.md)
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { latest } = require("./_helpers");
 const { SCHEMES, thaiDictSet, thaiDictReset } = require(latest("engine"));
 const thp = (t) => SCHEMES.thp.convert(t);
@@ -146,4 +148,18 @@ test("Zufallseingaben werfen mit geladenem Woerterbuch nie", () => {
       assert.equal(typeof thp(s), "string", s);
     }
   });
+});
+
+test("E61: mit der echten Datei steht ไทย vor ไท bei tai1", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "thai-paiboon-dict.json"), "utf8"));
+  const TAI = "\u0E44\u0E17", THAI = "\u0E44\u0E17\u0E22";
+  const row = data.eintraege.find((e) => e[0] === "tai1" && e[1] === TAI);
+  assert.ok(row, "Eintrag tai1 fehlt");
+  assert.equal(row[2], 0);
+  thaiDictReset();
+  assert.equal(thaiDictSet(data), true);
+  try {
+    assert.equal(thp("tai1"), THAI);
+    assert.equal(thp("puut3 tai1 dai3"), "\u0E1E\u0E39\u0E14" + ZW + THAI + ZW + "\u0E44\u0E14\u0E49");
+  } finally { thaiDictReset(); }
 });
