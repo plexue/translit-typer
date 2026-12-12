@@ -53,9 +53,12 @@ test("Mobil-Ausgabe (#316): Steuerzeile, Hinweis, Seitenspalte und Beispiele sin
   assert.match(css, /body\.kb-open \.zone-ctl, body\.kb-open \.live-hint, body\.kb-open \.zone-side, body\.kb-open \.zone-in \.examples \{ display: none; \}/);
 });
 
-test("Mobil-Ausgabe (#302): Hoechsthoehe aus sichtbarer Hoehe, Kopfzeile der Ausgabe eingeklappt (M4, M10)", () => {
+test("Mobil-Ausgabe (#302): feste Hoehe aus sichtbarer Hoehe, Kopfzeile der Ausgabe eingeklappt (M4, M10)", () => {
   const css = block("style.css");
-  assert.match(css, /max-height: clamp\(4\.5rem, calc\(var\(--vv-h, 100dvh\) \* \.6\), 18rem\)/);
+  assert.match(css, /body\.kb-open \.zone-out \{ flex: 0 0 auto; height: clamp\(4\.5rem, calc\(var\(--vv-h, 100dvh\) \* \.6\), 18rem\);/);
+  assert.match(css, /body\.kb-open \.zone-out textarea, body\.kb-open \.zone-out \.md-out \{ min-height: 0; \}/);
+  assert.match(css, /body\.kb-open \.zone-out \{ height: calc\(var\(--vv-h, 100dvh\) \* \.35\); \}/);
+  assert.doesNotMatch(css, /max-height/);
   assert.match(css, /orientation: landscape/);
   assert.match(css, /body\.kb-open \.zone-out \.panel-head \{ display: none; \}/);
   const portrait = css.slice(0, css.indexOf("orientation: landscape"));
