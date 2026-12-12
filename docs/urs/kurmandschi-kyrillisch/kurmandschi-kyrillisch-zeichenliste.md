@@ -1,6 +1,6 @@
 # Kurmandschi (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Vorschlag nach Hawar-Latein (Nutzerwunsch 2026-12-12, Entwurf); "heute" = Schema `kmr`. Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-12). Zeichen mit ʼ: Eingabe nach Schema als Folge aus Buchstabe und `` ` `` (ergibt ASCII-Apostroph, nicht ʼ).
+Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Vorschlag nach Hawar-Latein (Nutzerwunsch 2026-12-12, Entwurf); "heute" = Schema `kmr`. Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-12). Zeichen mit ʼ: Eingabe als Buchstabe plus ' (ASCII-Apostroph, E8); die Ausgabe ist der ASCII-Apostroph, nicht ʼ.
 
 | Nr. | Kyrillisch | IPA | Latein (Hawar) | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -8,41 +8,41 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 2 | Б б | b | B b | b | Hawar: B b; heute: b | `belê` → бәле; `bi` → бь (Thackston) | Entwurf |
 | 3 | В в | v | V v | v | Hawar: V v; heute: v | `hev` → һәв; `moskvaêda` → москваеда (Thackston) | Entwurf |
 | 4 | Г г | ɡ | G g | g | Hawar: G g; heute: g | `gele` → гәле; `Gotî` → Готи (Thackston) | Entwurf |
-| 5 | Гʼ гʼ | ɣ | Ẍ ẍ | ẍ, g` | Hawar: Ẍ ẍ → Г’ (LC 2012, Ruwiki, de; E7); heute: g + ` | `ẍ` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 5 | Гʼ гʼ | ɣ | Ẍ ẍ | ẍ, g' | Hawar: Ẍ ẍ → Г’ (LC 2012, Ruwiki, de; E7); heute: g + ` | `ẍ` → г'; `g'` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 6 | Д д | d | D d | d | Hawar: D d; heute: d | `duda` → дӧда; `îdarêd` → идаред (Thackston) | Entwurf |
-| 7 | Е е | - | Ê ê | ê | Hawar: Ê ê → Е (E5, bestätigt; LC 2012, Thackston); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
+| 7 | Е е | - | Ê ê | ê, ee | Hawar: Ê ê → Е (E5, bestätigt; LC 2012, Thackston); ASCII: Kurdî Nûs (E8); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
 | 8 | Ә ә | ɛ | E e | e | Hawar: E e → Ә (LC 2012); heute: ae, ä, ə | `belê` → бәле; `ev` → әв (Thackston) | Entwurf |
-| 9 | Әʼ әʼ | ʕ | - | e` | LC 2012: ʻE → Ә’; heute: ae + ` | ``me`rim`` → мә'рьм; ``cime`t`` → щьмә'т (Thackston) | Entwurf |
+| 9 | Әʼ әʼ | ʕ | - | e' | LC 2012: ʻE → Ә’; heute: ae + ` | `me'rim` → мә'рьм; `cime't` → щьмә'т (Thackston) | Entwurf |
 | 10 | Ж ж | ʒ | J j | j | Hawar: J j; heute: zh | `jî` → жи; `ji` → жь (Thackston) | Entwurf |
 | 11 | З з | z | Z z | z | Hawar: Z z; heute: z | `sazkirinê` → сазкьрьне; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
-| 12 | И и | iː | Î î | î | Hawar: Î î → И (LC 2012); heute: i | `îdarêd` → идаред; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
+| 12 | И и | iː | Î î | î, ii | Hawar: Î î → И (LC 2012); ASCII: Kurdî Nûs (E8); heute: i | `îdarêd` → идаред; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
 | 13 | Й й | j | Y y | y | Hawar: Y y; heute: y, j | `sêntyabrê` → сентйабре; `hatiye` → һатьйә (Thackston) | Entwurf |
-| 14 | К к | k | K k | k | Hawar: K k; heute: k | `kirin` → кьрьн; ``kûltûrr`onkaê`` → културр'онкае (Thackston) | Entwurf |
-| 15 | Кʼ кʼ | c | K k | k` | Hawar: K’ k’ (LC 2012: K k); heute: k + ` | ``k`oma`` → к'ома; ``k`urd`` → к'ӧрд (Thackston) | Entwurf |
+| 14 | К к | k | K k | k | Hawar: K k; heute: k | `kirin` → кьрьн; `serokê` → сәроке (Thackston) | Entwurf |
+| 15 | Кʼ кʼ | c | K k | k' | Hawar: K’ k’ (LC 2012: K k); heute: k + ` | `k'oma` → к'ома; `k'urd` → к'ӧрд (Thackston) | Entwurf |
 | 16 | Л л | l | L l | l | Hawar: L l; heute: l | `li hev` → ль һәв; `mecalê` → мәщале (Thackston) | Entwurf |
 | 17 | М м | m | M m | m | Hawar: M m; heute: m | `Mûrat` → Мурат; `mecalê` → мәщале (Thackston) | Entwurf |
 | 18 | Н н | n | N n | n | Hawar: N n; heute: n | `neşir` → нәшьр; `pêşdanîna` → пешданина (Thackston) | Entwurf |
 | 19 | О о | o | O o | o | Hawar: O o; heute: o | `Gotî` → Готи; `dokladin` → докладьн (Thackston) | Entwurf |
-| 20 | Ӧ ӧ | u | U u | u | Hawar: U u → Ӧ (LC 2012); heute: ö, oe | ``k`urd`` → к'ӧрд; `ku` → кӧ; `du` → дӧ (Thackston) | Entwurf |
+| 20 | Ӧ ӧ | u | U u | u | Hawar: U u → Ӧ (LC 2012); heute: ö, oe | `k'urd` → к'ӧрд; `ku` → кӧ; `du` → дӧ (Thackston) | Entwurf |
 | 21 | П п | p, pʰ | P p | p | Hawar: P p; heute: p | `profîla` → профила; `pêşdanîna` → пешданина (Thackston) | Entwurf |
-| 22 | Пʼ пʼ | pˤ | P p | p` | Hawar: P’ p’ (LC 2012: P p); heute: p + ` | ``p`êxember`` → п'ехәмбәр; ``p`ûtp`erestî`` → п'утп'әрәсти (Thackston) | Entwurf |
+| 22 | Пʼ пʼ | pˤ | P p | p' | Hawar: P’ p’ (LC 2012: P p); heute: p + ` | `p'êxember` → п'ехәмбәр; `p'ûtp'erestî` → п'утп'әрәсти (Thackston) | Entwurf |
 | 23 | Р р | ɾ | R r | r | Hawar: R r; heute: r | `kirin` → кьрьн; `Ûral` → Урал (Thackston) | Entwurf |
-| 24 | Рʼ рʼ | r | R r (rr) | rr, r` | Hawar: R’ r’ oder rr; heute: r + ` | ``R`ya`` → Р'йа; ``R`zgo-Sêp`o`` → Р'зго-Сеп'о (Thackston) | Entwurf |
+| 24 | Рʼ рʼ | r | R r (rr) | rr, r' | Hawar: R’ r’ oder rr; heute: r + ` | `R'ya` → Р'йа; `R'zgo-Sêp'o` → Р'зго-Сеп'о (Thackston) | Entwurf |
 | 25 | С с | s | S s | s | Hawar: S s; heute: s | `sala` → сала; `serokê` → сәроке (Thackston) | Entwurf |
 | 26 | Т т | t | T t | t | Hawar: T t; heute: t | `Gotî` → Готи; `dîtibû` → дитьбу (Thackston) | Entwurf |
-| 27 | Тʼ тʼ | tʰ | T t | t` | Hawar: T’ t’ (LC 2012: T t); heute: t + ` | ``T`eze`` → Т'әзә; ``t`une`` → т'ӧнә (Thackston) | Entwurf |
-| 28 | У у | uː, ʉː, yː | Û û | û | Hawar: Û û → У (LC 2012); heute: u | `Ûral` → Урал; `dîtibû` → дитьбу (Thackston) | Entwurf |
+| 27 | Тʼ тʼ | tʰ | T t | t' | Hawar: T’ t’ (LC 2012: T t); heute: t + ` | `T'eze` → Т'әзә; `t'une` → т'ӧнә (Thackston) | Entwurf |
+| 28 | У у | uː, ʉː, yː | Û û | û, uu | Hawar: Û û → У (LC 2012); ASCII: Kurdî Nûs (E8); heute: u | `Ûral` → Урал; `dîtibû` → дитьбу (Thackston) | Entwurf |
 | 29 | Ф ф | f | F f | f | Hawar: F f; heute: f | `profîla` → профила (Thackston) | Entwurf |
 | 30 | Х х | x | X x | x | Hawar: X x; heute: x, kh | `xapandine` → хапандьнә; `xwe` → хԝә (Thackston: Latein x und w, Schema: Х und Ԝ) | Entwurf |
 | 31 | Һ һ | h | H h | h | Hawar: H h; heute: h | `hev` → һәв; `hatiye` → һатьйә (Thackston) | Entwurf |
-| 32 | Һʼ һʼ | ħ | Ḧ ḧ | ḧ, h` | Hawar: Ḧ ḧ → Һ’ (LC 2012; E7); heute: h + ` | ``h`îmê`` → һ'име (Thackston) | Entwurf |
-| 33 | Ч ч | t͡ʃ | Ç ç | ç | Hawar: Ç ç; heute: ch | `çarşem` → чаршәм; `çine` → чьнә (Thackston) | Entwurf |
-| 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ç` | Hawar: Ç’ ç’ (Ruwiki); heute: ch + ` | ``ç`e`v`` → ч'ә'в (Thackston) | Entwurf |
-| 35 | Ш ш | ʃ | Ş ş | ş | Hawar: Ş ş; heute: sh | `şamanizm` → шаманизм; `şalûziti` → шалузьти (Thackston) | Entwurf |
-| 36 | Щ щ | d͡ʒ | C c | c | Hawar: C c; heute: shch, sch (und c → ц) | ``cime`t`` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
+| 32 | Һʼ һʼ | ħ | Ḧ ḧ | ḧ, h' | Hawar: Ḧ ḧ → Һ’ (LC 2012; E7); heute: h + ` | `h'îmê` → һ'име (Thackston) | Entwurf |
+| 33 | Ч ч | t͡ʃ | Ç ç | ç, ch | Hawar: Ç ç; ASCII: Kurdî Nûs (E8); heute: ch | `çarşem` → чаршәм; `çine` → чьнә (Thackston) | Entwurf |
+| 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ç', ch' | Hawar: Ç’ ç’ (Ruwiki); ASCII: Kurdî Nûs (E8); heute: ch + ` | `ç'e'v` → ч'ә'в (Thackston) | Entwurf |
+| 35 | Ш ш | ʃ | Ş ş | ş, sh | Hawar: Ş ş; ASCII: Kurdî Nûs (E8); heute: sh | `şamanizm` → шаманизм; `şalûziti` → шалузьти (Thackston) | Entwurf |
+| 36 | Щ щ | d͡ʒ | C c | c | Hawar: C c; heute: shch, sch (und c → ц) | `cime't` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
 | 37 | Ь ь | ɘ, ɪ | I i | i | Hawar: I i; heute: ' | `ji` → жь; `kirine` → кьрьнә (Thackston) | Entwurf |
 | 38 | Э э | eː | - | eh | Eigener Buchstabe, keine Hawar-Entsprechung (E5, bestätigt); heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
-| 39 | Ԛ ԛ | q | Q q | q | Hawar: Q q; heute: q | ``qet`lê`` → ԛәт'ле; `qurna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
+| 39 | Ԛ ԛ | q | Q q | q | Hawar: Q q; heute: q | `qet'lê` → ԛәт'ле; `qurna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
 | 40 | Ԝ ԝ | w | W w | w | Hawar: W w; heute: w | `wan` → ԝан; `weki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
 
 ## Eingabe nach Hawar-Latein
@@ -51,9 +51,10 @@ Stand: 2026-12-12. Status: Entwurf (Vorschlag, nicht bestätigt). Auftrag des Nu
 
 - Die Vorschläge ändern die Tasten gegenüber "heute": `e` ergibt ә (heute е), `u` ergibt ӧ (heute у), `û` ergibt у, `i` ergibt ь (heute и), `î` ergibt и, `j` ergibt ж (heute й), `y` ergibt й, `c` ergibt щ (heute ц), `ç` ergibt ч, `ş` ergibt ш. Damit sind F1 (u/û) und F2 (j) im Sinn des Nutzerwunschs beantwortet; Bestätigung steht aus.
 - Entschieden (E5, bestätigt 2026-12-12): Ê ergibt Е (Eingabe `ê`). Э bleibt ein eigener Buchstabe mit der Eingabe `eh`, ohne Hawar-Entsprechung.
-- Offen: ASCII-Ersatz für ç, ş, ê, î, û, ẍ, ḧ (zum Beispiel `ch`, `sh`, `eh`); bisher nicht entschieden.
+- Entschieden (E8, bestätigt 2026-12-12): ASCII-Ersatz nach Kurdî Nûs: `ch` (ç), `sh` (ş), `ee` (ê), `ii` (î), `uu` (û). Der Marker für alle Zeichen mit ʼ ist `'` (Nutzer: g' und h' statt g` und h`, einheitlich für alle). Quelle: Kurdî Nûs (Ausschnitt).
+- Offen: `rr` (Рʼ als Hawar-rr) und `r` plus `r'` sind mehrdeutig; Thackston schreibt zum Beispiel културр'онкае mit р und р'.
 - Entschieden (E7, bestätigt 2026-12-12): Latein bei Гʼ ist Ẍ ẍ, bei Һʼ Ḧ ḧ (LC 2012, Ruwiki, de). Wikipedia (en) zeigt in der Vergleichstabelle X x und H h; die Diakritika fehlen dort vermutlich.
-- Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben bleibt `` ` ``, weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
+- Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben ist `'` (E8), weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
 
 ## Abweichungen zwischen den Quellen
 
