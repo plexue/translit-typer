@@ -17,7 +17,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 11 | З з | z | Z z | z | Hawar: Z z; heute: z | `sazkirinê` → сазкьрьне; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
 | 12 | И и | iː | Î î | î, ii | Hawar: Î î → И (LC 2012); ASCII: Kurdî Nûs (E8); heute: i | `îdarêd` → идаред; `sîmpozîûma` → симпозиума (Thackston) | Entwurf |
 | 13 | Й й | j | Y y | y | Hawar: Y y; heute: y, j | `sêntyabrê` → сентйабре; `hatiye` → һатьйә (Thackston) | Entwurf |
-| 14 | К к | k | K k | k | Hawar: K k; heute: k | `kirin` → кьрьн; `serokê` → сәроке (Thackston) | Entwurf |
+| 14 | К к | k | K k | k | Hawar: K k; heute: k | `kirin` → кьрьн; `kûltûr+r'onkaê` → културр'онкае (Thackston) | Entwurf |
 | 15 | Кʼ кʼ | c | K k | k' | Hawar: K’ k’ (LC 2012: K k); heute: k + ` | `k'oma` → к'ома; `k'urd` → к'ӧрд (Thackston) | Entwurf |
 | 16 | Л л | l | L l | l | Hawar: L l; heute: l | `li hev` → ль һәв; `mecalê` → мәщале (Thackston) | Entwurf |
 | 17 | М м | m | M m | m | Hawar: M m; heute: m | `Mûrat` → Мурат; `mecalê` → мәщале (Thackston) | Entwurf |
@@ -27,7 +27,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 21 | П п | p, pʰ | P p | p | Hawar: P p; heute: p | `profîla` → профила; `pêşdanîna` → пешданина (Thackston) | Entwurf |
 | 22 | Пʼ пʼ | pˤ | P p | p' | Hawar: P’ p’ (LC 2012: P p); heute: p + ` | `p'êxember` → п'ехәмбәр; `p'ûtp'erestî` → п'утп'әрәсти (Thackston) | Entwurf |
 | 23 | Р р | ɾ | R r | r | Hawar: R r; heute: r | `kirin` → кьрьн; `Ûral` → Урал (Thackston) | Entwurf |
-| 24 | Рʼ рʼ | r | R r (rr) | rr, r' | Hawar: R’ r’ oder rr; heute: r + ` | `R'ya` → Р'йа; `R'zgo-Sêp'o` → Р'зго-Сеп'о (Thackston) | Entwurf |
+| 24 | Рʼ рʼ | r | R r (rr) | rr, r' | Hawar: R’ r’ oder rr; heute: r + `; р plus Рʼ mit Trenner `+` (E9) | `R'ya` → Р'йа; `R'zgo-Sêp'o` → Р'зго-Сеп'о (Thackston) | Entwurf |
 | 25 | С с | s | S s | s | Hawar: S s; heute: s | `sala` → сала; `serokê` → сәроке (Thackston) | Entwurf |
 | 26 | Т т | t | T t | t | Hawar: T t; heute: t | `Gotî` → Готи; `dîtibû` → дитьбу (Thackston) | Entwurf |
 | 27 | Тʼ тʼ | tʰ | T t | t' | Hawar: T’ t’ (LC 2012: T t); heute: t + ` | `T'eze` → Т'әзә; `t'une` → т'ӧнә (Thackston) | Entwurf |
@@ -52,7 +52,7 @@ Stand: 2026-12-12. Status: Entwurf (Vorschlag, nicht bestätigt). Auftrag des Nu
 - Die Vorschläge ändern die Tasten gegenüber "heute": `e` ergibt ә (heute е), `u` ergibt ӧ (heute у), `û` ergibt у, `i` ergibt ь (heute и), `î` ergibt и, `j` ergibt ж (heute й), `y` ergibt й, `c` ergibt щ (heute ц), `ç` ergibt ч, `ş` ergibt ш. Damit sind F1 (u/û) und F2 (j) im Sinn des Nutzerwunschs beantwortet; Bestätigung steht aus.
 - Entschieden (E5, bestätigt 2026-12-12): Ê ergibt Е (Eingabe `ê`). Э bleibt ein eigener Buchstabe mit der Eingabe `eh`, ohne Hawar-Entsprechung.
 - Entschieden (E8, bestätigt 2026-12-12): ASCII-Ersatz nach Kurdî Nûs: `ch` (ç), `sh` (ş), `ee` (ê), `ii` (î), `uu` (û). Der Marker für alle Zeichen mit ʼ ist `'` (Nutzer: g' und h' statt g` und h`, einheitlich für alle). Quelle: Kurdî Nûs (Ausschnitt).
-- Offen: `rr` (Рʼ als Hawar-rr) und `r` plus `r'` sind mehrdeutig; Thackston schreibt zum Beispiel културр'онкае mit р und р'.
+- Entschieden (E9, bestätigt 2026-12-12): Рʼ hat die Eingaben `rr` und `r'`. Soll `r` plus `r'` oder ein doppeltes рр entstehen, trennt `+` oder `\` (zum Beispiel `kûltûr+r'onkaê`, `r+r` für рр). Grundlage: trenner-plus.md (T1, T2); im Code wirkt `+` für `kmr` (src/49-generic.js, gelesen, nicht ausgeführt).
 - Entschieden (E7, bestätigt 2026-12-12): Latein bei Гʼ ist Ẍ ẍ, bei Һʼ Ḧ ḧ (LC 2012, Ruwiki, de). Wikipedia (en) zeigt in der Vergleichstabelle X x und H h; die Diakritika fehlen dort vermutlich.
 - Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben ist `'` (E8), weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
 
