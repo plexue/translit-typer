@@ -16,14 +16,14 @@ Stand 2026-12-12: Entwurf. Die Eingaben aller 57 Zeilen der Zeichenliste sind vo
 
 | Nr. | Frage | Entscheidung | Status |
 |-----|-------|--------------|--------|
-| AV1 | Welche Eingabe gilt? | Eingabe nach der Aussprache laut Zeichenliste: Ejektive und Palochka mit `'`, Digraphe nach dem ähnlichsten Laut in Tschetschenisch, Inguschisch und Kabardinisch, Ь auf dem Backtick. Sie ersetzt den Bestand der Dagestan-Schemata (`gh`, `h`, `q`, `kj`, `xq`, `xj`, `lq`, Palochka `\|`), soweit sie abweicht. Der Code ist noch nicht angepasst. Heute ergibt `h` bei `av` х, künftig гь | bestätigt (2026-12-12) |
+| AV1 | Welche Eingabe gilt? | Eingabe nach der Aussprache laut Zeichenliste: Ejektive und Palochka mit `'`, Digraphe nach dem ähnlichsten Laut in Tschetschenisch, Inguschisch und Kabardinisch, Ь auf dem Backtick, Ъ auf zwei Backticks. Sie ersetzt den Bestand der Dagestan-Schemata (`gh`, `h`, `q`, `kj`, `xq`, `xj`, `lq`, Palochka `\|`), soweit sie abweicht. Der Code ist noch nicht angepasst. Heute ergibt `h` bei `av` х, künftig гь | bestätigt (2026-12-12) |
 | AV2 | Welche Zeichen stehen in der Zeichenliste? | Die 57 Einträge der Wikipedia-Tabelle (von Hand gezählt) | Annahme (2026-12-11) |
 | AV3 | Doppelbuchstaben? | Eigene Zeilen mit eigener Eingabe: Кк `kk`, КӀкӀ `kk'`, Лълъ `llh`, Сс `ss`, Хх `xx`, Хьхь `xx'`, Цц `cc`, ЦӀцӀ `cc'`, Чч `cch`, ЧӀчӀ `cch'`. Bei Kollisionen gewinnt die längere Folge (AV9) | Eingabe bestätigt (2026-12-12) |
 | AV4 | Palochka und Ausgabe | Eingabe `'`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Eingabe bestätigt (2026-12-12); Ausgabe Annahme (2026-12-11) |
 | AV5 | Trenner | `\` trennt, wo eine Folge mit zwei Einzelbuchstaben kollidiert, wie im ganzen Projekt, zum Beispiel `s\h` für с+гь, `x\h` für х+гь, `l\lh` für л+лъ, `k\k'` für к+кӏ (Muster Tschetschenisch T7 und T8) | Trenner bestätigt (2026-12-12); Beispiele Annahme |
 | AV6 | Welche Schriften? | Nur Kyrillisch. Die Lateinschrift (1928 bis 1938) und die arabische Ajam-Schrift sind nicht Teil dieser URS | Annahme (2026-12-11) |
 | AV7 | Verhältnis zu Kabardinisch | `av` bekommt eine eigene Tabelle und ist nicht mehr zeichengleich mit `kbd` | bestätigt (2026-12-12) |
-| AV8 | Е und Э | `e` im Wort und am Wortende ergibt е, `ye` ergibt е, `e` am Wortanfang ergibt э, `eh` ergibt э. Wortanfang: Zeilenanfang und nach Leerzeichen, Satzzeichen, Ziffern und Bindestrich. Offen: F5 | bestätigt (2026-12-12) |
+| AV8 | Е und Э | `e` im Wort und am Wortende ergibt е, `ye` ergibt е, `e` am Wortanfang ergibt э, `eh` ergibt э. Wortanfang: Zeilenanfang und nach Leerzeichen, Ziffern, Bindestrich und Satzzeichen, auch nach `"`. Kein Wortanfang: nach `'`, `` ` `` und `\`, dort ergibt `e` е | bestätigt (2026-12-12) |
 | AV9 | Längste Übereinstimmung | Bei den Digraphen gewinnt die längste Folge: `kk'`, `llh`, `xx'`, `cc'`, `cch` und `cch'` gegen ihre Einzelfolgen, `tl'` gegen `tl`. Kollisionen löst der Trenner (AV5) | Annahme (2026-12-12) |
 
 ## Hinweise
@@ -36,7 +36,7 @@ Stand 2026-12-12: Entwurf. Die Eingaben aller 57 Zeilen der Zeichenliste sind vo
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen), besonders den Wortanfang bei `e` (AV8) und die längste Übereinstimmung (AV9).
 - Palochka: Codepoint nach `palochka.md` B2 (Entwurf).
 - Beispiele: nach B11 (Entwurf), Annahme-Beispiele markiert, mit eigenem Mapper berechnet, nicht mit der Engine.
-- Fragen F4 und F5 in `awarisch-fragen.md`.
+- Frage F4 in `awarisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "awarisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
 - Meilenstein für #396: offen.
 
