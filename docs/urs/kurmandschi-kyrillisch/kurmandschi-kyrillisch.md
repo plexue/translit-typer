@@ -5,9 +5,12 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E14 (bestätigt).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
-- Schema `kmr` (Label "Kurdisch (Kyrillisch)") in `src/32-cyrillic-kartvelian.js` (Blob `293a839`), Basis `cyr` (Russisch).
-- Zusatztasten: `c` → ц, `ä`/`ə`/`ae` → ә, `ö`/`oe` → ӧ, `q` → ԛ, `w` → ԝ, `h` → һ, `x` → х, `y` → й, `j` → й, `` ` `` → ' (ASCII-Apostroph).
-- Für Гʼ, Әʼ, Кʼ, Пʼ, Рʼ, Тʼ, Һʼ, Чʼ gibt es keine eigenen Tasten; ʼ (U+02BC) kommt im Schema nicht vor.
+- Schema `kmr` (Label "Kurdisch (Kyrillisch)") in `src/32-cyrillic-kartvelian.js` (Blob `293a839`, Stand main b4c86ca), Basis `cyr` (Russisch).
+- Zusatztasten auf main: `c` → ц, `ä`/`ə`/`ae` → ә, `ö`/`oe` → ӧ, `q` → ԛ, `w` → ԝ, `h` → һ, `x` → х, `y` → й, `j` → й, `` ` `` → ' (ASCII-Apostroph).
+- Für Гʼ, Әʼ, Кʼ, Пʼ, Рʼ, Тʼ, Һʼ, Чʼ gibt es auf main keine eigenen Tasten; ʼ (U+02BC) kommt im Schema nicht vor.
+- Mit diesem PR (Branch `schema-kmr-hawar`; der Code folgt nach der URS): `kmr` wird aus der Zeichenliste neu erzeugt. Basis ist `mk` (nur a, b, v, d, e, z, k, l, m, n, o, p, r, s, t, u, f) statt `cyr`; die Tasten folgen der Spalte Eingabevorschlag (E5 bis E14). `ä`/`ə`/`ae` → ә und `ö`/`oe` → ӧ bleiben als zusätzliche Tasten, weil keine Entscheidung sie ablöst.
+- Entfallen mit diesem PR: die Taste `` ` `` (E8: der Marker ist `'`), `ye`, `je`, `ja`, `jo`, `ju`, `yo`, `yu` (E14: я, ё, ю nur mit `ya_`, `yo_`, `yu_`; `ya` ergibt йа), `kh` und der lose `'` (bisher ь).
+- Ohne Entscheidung: `kh` ergibt künftig к plus һ, und ein loser `'` bleibt stehen. Beides folgt aus dem Wegfall der russischen Basis und ist nicht in der URS entschieden.
 
 ## Entscheidungen
 
