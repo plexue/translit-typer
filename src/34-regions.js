@@ -4,7 +4,7 @@ const REGIONS = [
   { name:"Wolga und Ural",         ids:["tt","ba","cv","xal","kv","udm","mhr","mrj","myv","mdf"] },
   { name:"Balkan und Südeuropa",   ids:["bg","sr","cnr","mk","el","bs"] },
   { name:"Historisches Europa",    ids:["run","run2","fuh","ogam","got","ital","glag","cu","linb","bsar","bear"] },
-  { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddd","kjj","ani","udi","ttt"] },
+  { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddo","kjj","ani","udi","ttt"] },
   { name:"Naher Osten",            ids:["ar","arn","fa","ur","ps","ckb","he","syr","thaa","sam","man","phn","uga","peo"] },
   { name:"Sibirien",               ids:["sah","bua","tyv","alt","kjh","cjs","evn","ckt","yrk","kca","mns","sel","eve","gld","itl","dlg","kpy","alr","niv","neg","ude","tof","ess"] },
   { name:"Zentralasien",           ids:["uz","kk","ky","tg","tk","kaa","ug","dng","mn","wbl"] },

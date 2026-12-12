@@ -2105,7 +2105,7 @@ SCHEMES.as = buildIndic({ group:"", label:"Assamesisch", off:0x80,
 /* ---------- Schriften aus v65 (bis v67 im Merge-Block, jetzt regulaer eingetragen) ---------- */
 Object.assign(SCHEMES, {
   "tkr": { group:"", label:"Tsachurisch", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"гь","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"йо","ju":"йу","ja":"йа","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"йе","c":"ц","|":"ӏ","gh":"гъ","q":"къ","kj":"кь","xq":"хъ","xj":"хь","dj":"дж"} },
-  "ddd": { group:"", label:"Tsesisch (Dido)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"гь","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"йо","ju":"йу","ja":"йа","eh":"э","'":"'","\"":"ъ","ye":"е","je":"йе","c":"ц","|":"ӏ","gh":"гъ","q":"къ","kj":"кь","xq":"хъ","xj":"хь","lq":"лъ","ā":"а̄"} },
+  "ddo": { group:"", label:"Tsesisch (Dido)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"гь","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"йо","ju":"йу","ja":"йа","eh":"э","'":"'","\"":"ъ","ye":"е","je":"йе","c":"ц","|":"ӏ","gh":"гъ","q":"къ","kj":"кь","xq":"хъ","xj":"хь","lq":"лъ","ā":"а̄"} },
   "kjj": { group:"", label:"Chinalugisch (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"х","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"кх","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"йо","ju":"йу","ja":"йа","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"йе","c":"ц","|":"ӏ","gh":"гъ","q":"къ","kj":"кь","xq":"хъ","xj":"хь","lq":"лъ","dj":"дж","dz":"дз","ae":"аь","ä":"аь","oe":"оь","ö":"оь","ue":"уь","ü":"уь","ə":"ә","w":"в"} },
   "ani": { group:"", label:"Andisch", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"гь","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"йо","ju":"йу","ja":"йа","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"йе","c":"ц","|":"ӏ","gh":"гъ","q":"къ","kj":"кь","xq":"хъ","xj":"хь","lq":"лъ","lj":"ль","zq":"жъ"} },
   "udi": { group:"", label:"Udisch (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"гь","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"йо","ju":"йу","ja":"йа","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"йе","c":"ц","|":"ӏ","gh":"гъ","q":"къ","kg":"ҝ","xq":"хъ","dj":"дж","ae":"аь","ä":"аь","oe":"оь","ö":"оь","ue":"уь","ü":"уь","`":"'"} },
@@ -2152,7 +2152,7 @@ const REGIONS = [
   { name:"Wolga und Ural",         ids:["tt","ba","cv","xal","kv","udm","mhr","mrj","myv","mdf"] },
   { name:"Balkan und Südeuropa",   ids:["bg","sr","cnr","mk","el","bs"] },
   { name:"Historisches Europa",    ids:["run","run2","fuh","ogam","got","ital","glag","cu","linb","bsar","bear"] },
-  { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddd","kjj","ani","udi","ttt"] },
+  { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddo","kjj","ani","udi","ttt"] },
   { name:"Naher Osten",            ids:["ar","arn","fa","ur","ps","ckb","he","syr","thaa","sam","man","phn","uga","peo"] },
   { name:"Sibirien",               ids:["sah","bua","tyv","alt","kjh","cjs","evn","ckt","yrk","kca","mns","sel","eve","gld","itl","dlg","kpy","alr","niv","neg","ude","tof","ess"] },
   { name:"Zentralasien",           ids:["uz","kk","ky","tg","tk","kaa","ug","dng","mn","wbl"] },
@@ -2166,7 +2166,7 @@ REGIONS.forEach(r => r.ids.forEach(id => { SCHEMES[id].group = r.name; }));
 
 /* Zweite Ansicht der Sprachauswahl: Gruppierung nach Schriftsystem */
 const SCRIPTGROUPS = [
-  { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddd", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl", "bs"] },
+  { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddo", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl", "bs"] },
   { name:"Griechisch", ids:["el"] },
   { name:"Georgisch und Armenisch", ids:["ka", "xmf", "sva", "hy"] },
   { name:"Arabische Schrift", ids:["ar", "arn", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "bear"] },
@@ -4735,7 +4735,7 @@ for (const id in EXTRA_EXAMPLES) {
 /* ---------- Beispiele der Schriften aus v65 ---------- */
 Object.assign(EXAMPLES, {
   "tkr": ["Tsakhur — Dagestan.","Mikik, Gel'mets, Dagestan.","gh h q kj xq xj k| p| t| ts| ch| dj a| o| u| y|"],
-  "ddd": ["Tsez — Dagestan, Tsunta, Kidero.","Tsunta, Kidero, Dagestan.","ā gh h q kj xq lq l| k| p| t| ts| ch| x|"],
+  "ddo": ["Tsez — Dagestan, Tsunta, Kidero.","Tsunta, Kidero, Dagestan.","ā gh h q kj xq lq l| k| p| t| ts| ch| x|"],
   "kjj": ["Xinalug, Azerbajdjan, Kuba.","Kuba, Xinalug, Gyulyustan.","ae oe ue ə gh q kj xq xj lq kh x| k| p| t| ts| ch| dj dz w"],
   "ani": ["Andi — Dagestan.","Botlikh, Rikvani, Dagestan.","gh h q kj xq xj lq lj zq g| k| p| t| ts| ch| kk ss"],
   "udi": ["udin muz — Azerbajdjan.","Nidj, Oguz, Gabala.","ae oe ue a\" gh h q xq dj dj| zh| k| p| t| ts| ch| sh| c` ch` kg"],
