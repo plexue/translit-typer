@@ -505,13 +505,17 @@ textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-fa
   .card.desk { height: auto; min-height: max(44rem, calc(100vh - 5.5rem)); min-height: max(44rem, calc(100dvh - 5.5rem)); grid-template-rows: minmax(15rem, 1fr) auto auto auto; }
 }
 
-/* ---------- Mobil (#302): Ausgabe bei offener Tastatur angeheftet (M1 bis M4) ---------- */
+/* ---------- Mobil (#302): Ausgabe bei offener Tastatur im festen Rahmen (M1 bis M8, #316) ---------- */
 @media (max-width: 760px) {
-  body.kb-open .card.desk { display: block; }
-  body.kb-open .zone-out { position: sticky; top: var(--vv-top, 0px); z-index: 20; max-height: clamp(4.5rem, calc(var(--vv-h, 100dvh) * .3), 14rem); overflow: auto; }
-  body.kb-open .zone-out textarea, body.kb-open .zone-out .md-out { min-height: 3rem; }
+  body.kb-open { overflow: hidden; }
+  body.kb-open .card.desk { position: absolute; top: var(--vv-doc-top, 0px); left: 0; right: 0; height: var(--vv-h, 100dvh); margin: 0; border-radius: 0; display: flex; flex-direction: column; overflow: hidden; z-index: 30; }
+  body.kb-open .zone-out { flex: 0 0 auto; height: clamp(4.5rem, calc(var(--vv-h, 100dvh) * .6), 18rem); overflow: auto; border-radius: 0; }
+  body.kb-open .zone-out textarea, body.kb-open .zone-out .md-out { min-height: 0; }
+  body.kb-open .zone-out .panel-head { display: none; }
+  body.kb-open .zone-in { flex: 1 1 auto; min-height: 0; border-radius: 0; }
+  body.kb-open .zone-in textarea { flex: 1 1 auto; min-height: 3rem; }
+  body.kb-open .zone-ctl, body.kb-open .live-hint, body.kb-open .zone-side, body.kb-open .zone-in .examples { display: none; }
 }
 @media (max-width: 760px) and (orientation: landscape) {
-  body.kb-open .zone-out { max-height: calc(var(--vv-h, 100dvh) * .35); }
-  body.kb-open .zone-out .panel-head { display: none; }
+  body.kb-open .zone-out { height: calc(var(--vv-h, 100dvh) * .35); }
 }
