@@ -1,5 +1,5 @@
 "use strict";
-// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45 (docs/urs/thai/thai.md, thai-zeichenliste.md)
+// Thai Paiboon (thp): Silbenregeln, Entscheidungen E1 bis E45, E49 und E63 (docs/urs/thai/thai.md, thai-zeichenliste.md)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
@@ -34,6 +34,11 @@ rows("Auslaute (E5, E16, E23, E26)", [
   ["meel", "\u0E40\u0E21\u0E25"], ["eef", "\u0E40\u0E2D\u0E1F"], ["raach", "\u0E23\u0E32\u0E0A"], ["gaal#", "\u0E01\u0E32\u0E2C"], ["joorn#", "\u0E08\u0E23"], ["noorn", "\u0E19\u0E2D\u0E19"], ["ros", "\u0E23\u0E2A"],
 ]);
 
+rows("E63: n#### ergibt \u0E25, n##### ergibt \u0E2C, danach wieder \u0E19; l und l# bleiben", [
+  ["gon####", "\u0E01\u0E25"], ["gaan####", "\u0E01\u0E32\u0E25"], ["gaan#####", "\u0E01\u0E32\u0E2C"], ["kon######", "\u0E04\u0E19"],
+  ["gaal", "\u0E01\u0E32\u0E25"], ["gaal#", "\u0E01\u0E32\u0E2C"], ["kun###", "\u0E04\u0E38\u0E13"], ["gaan#", "\u0E01\u0E32\u0E23"],
+]);
+
 rows("Vokale und Diphthonge (E2, E3, E8, E9, E19, E39, E40)", [
   ["ga", "\u0E01\u0E30"], ["gan", "\u0E01\u0E31\u0E19"], ["dek", "\u0E40\u0E14\u0E47\u0E01"], ["dte", "\u0E40\u0E15\u0E30"], ["bpen", "\u0E40\u0E1B\u0E47\u0E19"], ["Kaeng", "\u0E41\u0E02\u0E47\u0E07"], ["pae", "\u0E41\u0E1E\u0E30"],
   ["dto4", "\u0E42\u0E15\u0E4A\u0E30"], ["bon", "\u0E1A\u0E19"], ["ngor4", "\u0E40\u0E07\u0E32\u0E30"], ["lor#k", "\u0E25\u0E47\u0E2D\u0E01"], ["gor#p#", "\u0E01\u0E47\u0E2D\u0E1B"], ["jer", "\u0E40\u0E08\u0E2D\u0E30"], ["geern", "\u0E40\u0E01\u0E34\u0E19"],
@@ -59,6 +64,11 @@ rows("E45: or# ohne Endkonsonant bleibt lateinisch (E42); mit Endkonsonant gilt 
 rows("E27, E43: Ro han a# nur geschlossen, am# gegen am", [
   ["ga#m", "\u0E01\u0E23\u0E23\u0E21"], ["t##a#m", "\u0E18\u0E23\u0E23\u0E21"], ["pa#k#", "\u0E1E\u0E23\u0E23\u0E04"], ["sa#n", "\u0E2A\u0E23\u0E23"], ["ga#", "\u0E01\u0E31"],
   ["gam", "\u0E01\u0E33"], ["gam#", "\u0E01\u0E31\u0E21"], ["nam4", "\u0E19\u0E49\u0E33"],
+]);
+
+rows("E49: Ro han schreibt kein Tonzeichen (Ton ignoriert), ohne Endkonsonant gilt der Ton wie sonst", [
+  ["ga#m1", "\u0E01\u0E23\u0E23\u0E21"], ["ga#m3", "\u0E01\u0E23\u0E23\u0E21"], ["t##a#m4", "\u0E18\u0E23\u0E23\u0E21"],
+  ["pa#k#2", "\u0E1E\u0E23\u0E23\u0E04"], ["sa#n5", "\u0E2A\u0E23\u0E23"], ["ga#3", "\u0E01\u0E31\u0E49"],
 ]);
 
 rows("E11: \u0E24 und \u0E26 nur mit #", [

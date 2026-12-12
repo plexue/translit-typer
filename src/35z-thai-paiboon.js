@@ -1,4 +1,4 @@
-/* ---------- Thai (Paiboon): Silbenregeln (docs/urs/thai/thai.md E1 bis E43, thai-zeichenliste.md) ---------- */
+/* ---------- Thai (Paiboon): Silbenregeln (docs/urs/thai/thai.md E1 bis E45, E49 und E63, thai-zeichenliste.md) ---------- */
 /* Anlaute: lc = Kleinbuchstabe, uc = Grossbuchstabe (hohe Klasse, E6); # schaltet im Kreis weiter (E23). */
 const TP_INIT = {
   g: { lc: ["\u0e01"] }, k: { lc: ["\u0e04", "\u0e02", "\u0e06", "\u0e05", "\u0e03"], uc: ["\u0e02", "\u0e03"] },
@@ -22,7 +22,7 @@ const TP_ALT_CLUSTER = { kr: "\u0e02\u0e23", kl: "\u0e02\u0e25", kw: "\u0e02\u0e
 const TP_FINAL = {
   ng: { v: ["\u0e07"], live: true }, ch: { v: ["\u0e0a", "\u0e09", "\u0e0c"] }, k: { v: ["\u0e01", "\u0e04", "\u0e02", "\u0e06"] },
   t: { v: ["\u0e14", "\u0e15", "\u0e17", "\u0e10", "\u0e18", "\u0e16", "\u0e0f", "\u0e12", "\u0e0e", "\u0e11"] }, p: { v: ["\u0e1a", "\u0e1b", "\u0e1e", "\u0e20"] },
-  n: { v: ["\u0e19", "\u0e23", "\u0e0d", "\u0e13"], live: true }, m: { v: ["\u0e21"], live: true }, j: { v: ["\u0e08"] },
+  n: { v: ["\u0e19", "\u0e23", "\u0e0d", "\u0e13", "\u0e25", "\u0e2c"], live: true }, m: { v: ["\u0e21"], live: true }, j: { v: ["\u0e08"] },
   l: { v: ["\u0e25", "\u0e2c"], live: true }, f: { v: ["\u0e1f"] }, s: { v: ["\u0e2a", "\u0e0b", "\u0e28", "\u0e29"] }
 };
 const TP_FINAL_RE = /^(ng|ch|k|t|p|n|m|j|l|f|s)(#*)$/;

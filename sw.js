@@ -1,10 +1,10 @@
 /* Service Worker: App-Dateien offline, Google-Schriften nach dem ersten Laden zwischengespeichert.
    sw.js bleibt bewusst unversioniert (stabile Registrierungs-URL); die Version steckt in VERSION. */
-const VERSION = "1.8.4";
+const VERSION = "1.8.7";
 const APP_CACHE = "translit-app-" + VERSION;
 const FONT_CACHE = "translit-fonts-1";
 const APP_FILES = ["index.html", "style.css", "engine.js", "core.js", "worker.js", "script.js",
-  "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+  "manifest.webmanifest", "thai-paiboon-dict.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(APP_CACHE).then(async (c) => {

@@ -143,8 +143,8 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte, A
 | 23 | ม | [m] | `m` | klingend | `jom` → จม, `lom` → ลม, `nom` → นม (Annahme) | Entwurf (2026-12-10) |
 | 24 | ง | [ŋ] | `ng` | klingend | `rang` → รัง, `gaang` → กาง (Annahme) | Entwurf (2026-12-10) |
 | 25 | จ | [t̚] | `j` | hart | `nij` → นิจ (Annahme) | Entwurf (2026-12-10) |
-| 26 | ล | [n] | `l` | klingend; Wikipedia nennt auch [w] | `meel` → เมล, `gaal` → กาล, `s###eel` → เซล (Annahme) | Entwurf (2026-12-10) |
-| 27 | ฬ | [n] | `l#` | klingend | `gaal#` → กาฬ (Annahme) | Entwurf (2026-12-10) |
+| 26 | ล | [n] | `l` oder `n####` | klingend; Wikipedia nennt auch [w]; `n####` zusätzlich, weil Wiktionary-Paiboon diese Wörter mit n schreibt (thai.md E63) | `meel` → เมล, `gaal` → กาล, `s###eel` → เซล, `gon####` → กล (Annahme) | Entwurf (2026-12-12) |
+| 27 | ฬ | [n] | `l#` oder `n#####` | klingend; `n#####` zusätzlich (thai.md E63) | `gaal#` → กาฬ, `gaan#####` → กาฬ (Annahme) | Entwurf (2026-12-12) |
 | 28 | ฟ | [p̚] | `f` | hart | `eef` → เอฟ (Annahme) | Entwurf (2026-12-10) |
 | 29 | ช | [t̚] | `ch` | hart | `raach` → ราช, `deech` → เดช (Annahme) | Entwurf (2026-12-10) |
 | 30 | ฉ | [t̚] | `ch#` | hart; als Auslaut nicht belegt (Wikipedia) | `raach#` → ราฉ (Annahme, kein Wort) | Entwurf (2026-12-10) |
@@ -156,7 +156,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte, A
 
 Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eingabe mit #. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) lösen die Regeln nicht; sie bleiben dem Wörterbuch.
 
-Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, thai.md E17). Mehrsilbige Wörter sind nicht gemessen. ็ entfällt nur vor l, f und ch; in den Daten steht es nur vor k, t, p, n, m und ng.
+Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, thai.md E17). Bei mehrsilbigen Wörtern ist nur die letzte Silbe gemessen (Messung 2026-12-12, thai.md E63, Abschnitt Messwerte Auslaute). Der Zähler bei `n` läuft durch น ร ญ ณ ล ฬ und beginnt danach wieder bei น (thai.md E63). ็ entfällt nur vor l, f und ch; in den Daten steht es nur vor k, t, p, n, m und ng.
 
 ## Leerzeichen und Satzzeichen (Z8, thai.md E29, E30)
 Quellen (Lesestand 2026-12-11): Unicode-Spezifikation (Format Characters), Ausschnitt; Issue #385. IPA entfällt (Eintrag "–"). Beispiele: aus den Regeln abgeleitet (Annahme). ‹ZWSP› steht für U+200B.

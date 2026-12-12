@@ -190,9 +190,20 @@ const convQueue = createLatestQueue(async (job) => {
   applyOutput(job, out);
 });
 
+/* Thai (Paiboon): Woerterbuch beim ersten Gebrauch laden (E52), im Hauptthread und im Worker, danach neu umwandeln */
+let thaiDictAsked = false;
+function ensureThaiDict() {
+  if (thaiDictAsked) return;
+  thaiDictAsked = true;
+  thaiDictEnsure();
+  thaiDictWhenDone(() => update());
+  if (convClient.available) convClient.call("dict", {}).then(() => update(), () => {});
+}
+
 function update() {
   const seq = ++convSeq;
   saver.schedule();
+  if (SCHEMES[lang.value].type === "paiboon") ensureThaiDict();
   if (mdOn) { renderMd(); bus.emit("render"); return; }
   const job = { seq, id: lang.value, text: inp.value, opts: convOpts() };
   if (job.text.length > ASYNC_MIN && convClient.available) {
