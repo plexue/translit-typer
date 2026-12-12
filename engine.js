@@ -3602,7 +3602,7 @@ function convertPaiboonDict(text) {
   if (last < s.length) out += convertPaiboon(s.slice(last));
   return out;
 }
-/* ---------- Thai (Paiboon): Silbenregeln (docs/urs/thai/thai.md E1 bis E45, E49 und E63, thai-zeichenliste.md) ---------- */
+/* ---------- Thai (Paiboon): Silbenregeln (docs/urs/thai/thai.md E1 bis E45, E49, E63 und E64, thai-zeichenliste.md) ---------- */
 /* Anlaute: lc = Kleinbuchstabe, uc = Grossbuchstabe (hohe Klasse, E6); # schaltet im Kreis weiter (E23). */
 const TP_INIT = {
   g: { lc: ["\u0e01"] }, k: { lc: ["\u0e04", "\u0e02", "\u0e06", "\u0e05", "\u0e03"], uc: ["\u0e02", "\u0e03"] },
@@ -3615,8 +3615,8 @@ const TP_INIT = {
   l: { lc: ["\u0e25", "\u0e2c"], uc: ["\u0e2b\u0e25"] }, w: { lc: ["\u0e27"], uc: ["\u0e2b\u0e27"] }, h: { lc: ["\u0e2b", "\u0e2e"], uc: ["\u0e2b"] }
 };
 const TP_INIT_KEYS = Object.keys(TP_INIT).sort((a, b) => b.length - a.length);
-/* Cluster (E32): Anlaut und r, l oder w; # wirkt nicht */
-const TP_CLUSTER = { gr: "\u0e01\u0e23", gl: "\u0e01\u0e25", gw: "\u0e01\u0e27", kr: "\u0e04\u0e23", kl: "\u0e04\u0e25", kw: "\u0e04\u0e27", bpr: "\u0e1b\u0e23", bpl: "\u0e1b\u0e25", dtr: "\u0e15\u0e23", pr: "\u0e1e\u0e23", pl: "\u0e1e\u0e25", fr: "\u0e1f\u0e23", fl: "\u0e1f\u0e25", br: "\u0e1a\u0e23", bl: "\u0e1a\u0e25", dr: "\u0e14\u0e23", tr: "\u0e17\u0e23" };
+/* Cluster (E32): Anlaut und r, l oder w; # wirkt nicht, ausser bei s#r und s##r (E64) */
+const TP_CLUSTER = { gr: "\u0e01\u0e23", gl: "\u0e01\u0e25", gw: "\u0e01\u0e27", kr: "\u0e04\u0e23", kl: "\u0e04\u0e25", kw: "\u0e04\u0e27", bpr: "\u0e1b\u0e23", bpl: "\u0e1b\u0e25", dtr: "\u0e15\u0e23", pr: "\u0e1e\u0e23", pl: "\u0e1e\u0e25", fr: "\u0e1f\u0e23", fl: "\u0e1f\u0e25", br: "\u0e1a\u0e23", bl: "\u0e1a\u0e25", dr: "\u0e14\u0e23", tr: "\u0e17\u0e23", sr: "\u0e2a\u0e23" };
 const TP_CLUSTER_UC = { kr: "\u0e02\u0e23", kl: "\u0e02\u0e25", kw: "\u0e02\u0e27", pl: "\u0e1c\u0e25" };
 const TP_CLASS_MID = "\u0e01\u0e08\u0e14\u0e15\u0e1a\u0e1b\u0e2d\u0e0e\u0e0f", TP_CLASS_HIGH = "\u0e02\u0e03\u0e09\u0e16\u0e10\u0e1c\u0e1d\u0e28\u0e29\u0e2a\u0e2b";
 /* Tonwechsel (E28, E31): erster schreibbarer Kandidat */
@@ -3700,6 +3700,10 @@ function tpInitials(chunk) {
     }
     let n = base.length, cnt = 0;
     while (chunk[n] === "#") { n++; cnt++; }
+    if (base === "s" && cnt > 0 && cnt < 3 && low[n] === "r") {
+      const s0 = up ? TP_INIT.s.uc : TP_INIT.s.lc;
+      list.push({ str: s0[cnt % s0.length] + "\u0e23", rest: tpNormalize(chunk.slice(n + 1)), cluster: "sr#", first: "s", plain: false });
+    }
     const t = TP_INIT[base], useUp = up && t.uc, vs = useUp ? t.uc : t.lc;
     list.push({ str: vs[cnt % vs.length], rest: tpNormalize(chunk.slice(n)), base, plain: !useUp && cnt === 0, cnt, first: base });
   }
