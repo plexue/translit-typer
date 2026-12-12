@@ -46,6 +46,7 @@ Auftrag des Nutzers (2026-12-12, nach Screenshot IMG_5470): Die Überlagerung im
 | M7 | Hinweis zu nicht umgewandelten Wörtern (`#liveHint`) bei offener Tastatur | Ausgeblendet, wie die Steuerzeile | Annahme | 2026-12-07 |
 | M8 | Beispiele (`.zone-in .examples`) bei offener Tastatur | Ausgeblendet, wie die Steuerzeile | Annahme | 2026-12-12 |
 | M9 | Verankerung des Rahmens (Versuch) | Statt `position: fixed` mit `top: var(--vv-top)` aus M5 sitzt der Rahmen mit `position: absolute` und `top: var(--vv-doc-top)`. `--vv-doc-top` ist `window.pageYOffset` plus `visualViewport.offsetTop` und wird bei `resize` und `scroll` von `visualViewport` sowie bei `scroll` am Fenster neu gesetzt. Höhe weiter `--vv-h`, der Body scrollt nicht. Aufbau und Inhalt des Rahmens bleiben wie in M5. Gilt als Versuch, bis der iPhone-Test das Gegenteil zeigt | Annahme (Nutzer: "Lass uns Weg 2 mit position absolute ausprobieren") | 2026-12-12 |
+| M10 | Kopfzeile der Ausgabe im Hochformat bei offener Tastatur | Wie im Querformat (M4) eingeklappt: `.zone-out .panel-head` (Zielschrift-Knopf, Zeichenzahl, Schriftgrößenleiste) ist ausgeblendet, die Ausgabe zeigt nur den Text (Höhe nach M4). Zielschrift-Wechsel, Schriftgröße und Zeichenzahl sind erst nach dem Schließen der Tastatur erreichbar. Erwartung, nicht geprüft: Die Überlagerung aus #517 entfällt damit | bestätigt (Nutzer: "Einklappen wie im Querformat wählen") | 2026-12-12 |
 
 ## Offene Punkte
 
@@ -62,5 +63,6 @@ Auftrag des Nutzers (2026-12-12, nach Screenshot IMG_5470): Die Überlagerung im
 11. Ohne Steuerzeile ist "Text kopieren" bei offener Tastatur nicht erreichbar (Folge von M6).
 12. Messwerte bei offener Tastatur: `innerHeight`, `visualViewport.height`, `visualViewport.offsetTop` und `top` des Rahmens (Issue #515).
 13. Hat ein Vorfahre von `.card.desk` eine `position`, die `absolute` verfälscht? `index.html` nur teilweise gelesen.
-14. Kopfzeile der Ausgabe im Hochformat bei offener Tastatur: einklappen wie im Querformat oder zweizeilig lassen? Entscheidung des Nutzers offen (#517).
+14. Kopfzeile der Ausgabe im Hochformat bei offener Tastatur: entschieden, siehe M10 (#517).
 15. Freier Streifen von etwa 240 px zwischen Rahmen und Tastatur: Messfehler bei `--vv-h` oder Safari-Leiste? Ursache nicht belegt (#517).
+16. Ohne Kopfzeile ist der Wechsel der Zielschrift bei offener Tastatur nicht erreichbar (Folge von M10, wie Punkt 11).
