@@ -1,6 +1,6 @@
 # Kurmandschi (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Vorschlag nach Hawar-Latein (Nutzerwunsch 2026-12-12, Entwurf); "heute" = Schema `kmr`. Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-12). Zeichen mit ʼ: Eingabe als Buchstabe plus ' (ASCII-Apostroph, E8); die Ausgabe ist der ASCII-Apostroph, nicht ʼ.
+Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Vorschlag nach Hawar-Latein (Nutzerwunsch 2026-12-12, Entwurf); "heute" = Schema `kmr`. Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-12). Zeilen 1 bis 40: Alphabetliste der Quelle; Zeilen 41 bis 45: Zusatzzeichen, die nicht in der Alphabetliste stehen (E11, E12, E14). Zeichen mit ʼ: Eingabe als Buchstabe plus ' (ASCII-Apostroph, E8); die Ausgabe ist der ASCII-Apostroph, nicht ʼ.
 
 | Nr. | Kyrillisch | IPA | Latein (Hawar) | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -39,26 +39,36 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 33 | Ч ч | t͡ʃ | Ç ç | ç, ch | Hawar: Ç ç; ASCII: Kurdî Nûs (E8); heute: ch | `çarşem` → чаршәм; `çine` → чьнә (Thackston) | Entwurf |
 | 34 | Чʼ чʼ | t͡ʃʰ | Ç ç | ç', ch' | Hawar: Ç’ ç’ (Ruwiki); ASCII: Kurdî Nûs (E8); heute: ch + ` | `ç'e'v` → ч'ә'в (Thackston) | Entwurf |
 | 35 | Ш ш | ʃ | Ş ş | ş, sh | Hawar: Ş ş; ASCII: Kurdî Nûs (E8); heute: sh | `şamanizm` → шаманизм; `şalûziti` → шалузьти (Thackston) | Entwurf |
-| 36 | Щ щ | d͡ʒ | C c | c | Hawar: C c; heute: shch, sch (und c → ц) | `cime't` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
+| 36 | Щ щ | d͡ʒ | C c | c, shch, sch | Hawar: C c (E10, E12); `shch` und `sch` bleiben (E13); heute: shch, sch | `cime't` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
 | 37 | Ь ь | ɘ, ɪ | I i | i | Hawar: I i; heute: ' | `ji` → жь; `kirine` → кьрьнә (Thackston) | Entwurf |
 | 38 | Э э | eː | - | eh | Eigener Buchstabe, keine Hawar-Entsprechung (E5, bestätigt); heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 39 | Ԛ ԛ | q | Q q | q | Hawar: Q q; heute: q | `qet'lê` → ԛәт'ле; `qurna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
 | 40 | Ԝ ԝ | w | W w | w | Hawar: W w; heute: w | `wan` → ԝан; `weki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
+| 41 | Лʼ лʼ | ɫ | Ll ll | ll, l', ł | Hawar: Ll (E11); nicht in der Alphabetliste, aber in den Vergleichstabellen von en und de; Trenner `+` gegen л plus л | `ł` → л'; `l'` → л' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 42 | Ц ц | - | - | ts | Zusatzzeichen, nicht in der Alphabetliste (E12); heute: c | `ts` → ц (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 43 | Я я | - | - | ya_ | Nicht kurdisch (E14): nicht in der Alphabetliste, aus der russischen Basis; `ya` ergibt йа | `ya` → йа (Thackston: `R'ya` → Р'йа, siehe Zeile 24); `ya_` → я (Annahme) | Entwurf |
+| 44 | Ё ё | - | - | yo_ | Nicht kurdisch (E14): nicht in der Alphabetliste, aus der russischen Basis | `yo_` → ё (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 45 | Ю ю | - | - | yu_ | Nicht kurdisch (E14): nicht in der Alphabetliste, aus der russischen Basis | `yu_` → ю (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 
 ## Eingabe nach Hawar-Latein
 
 Stand: 2026-12-12. Status: Entwurf (Vorschlag, nicht bestätigt). Auftrag des Nutzers (2026-12-12): Die Eingabevorschläge basieren auf dem lateinischen Alphabet des Kurdischen (Hawar). Quellen: Spalte "Latein (Hawar)" oben; Library of Congress, Kurdish Romanization Table 2012 (Ausschnitt: Vokale und Hawar-Zuordnung E → Ә, Ê → Е, Î → И, U → Ӧ, Û → У, Ḧ → Һ’, ʻE → Ә’); Wikipedia (ru), Vergleichstabelle (Ausschnitt).
 
-- Die Vorschläge ändern die Tasten gegenüber "heute": `e` ergibt ә (heute е), `u` ergibt ӧ (heute у), `û` ergibt у, `i` ergibt ь (heute и), `î` ergibt и, `j` ergibt ж (heute й), `y` ergibt й, `c` ergibt щ (heute ц), `ç` ergibt ч, `ş` ergibt ш. Damit sind F1 (u/û) und F2 (j) im Sinn des Nutzerwunschs beantwortet; Bestätigung steht aus.
+- Die Vorschläge ändern die Tasten gegenüber "heute": `e` ergibt ә (heute е), `u` ergibt ӧ (heute у), `û` ergibt у, `i` ergibt ь (heute и), `î` ergibt и, `j` ergibt ж (heute й), `y` ergibt й, `c` ergibt щ (heute ц), `ç` ergibt ч, `ş` ergibt ш. F1 (u/û) und F2 (j) sind entschieden (E10).
 - Entschieden (E5, bestätigt 2026-12-12): Ê ergibt Е (Eingabe `ê`). Э bleibt ein eigener Buchstabe mit der Eingabe `eh`, ohne Hawar-Entsprechung.
 - Entschieden (E8, bestätigt 2026-12-12): ASCII-Ersatz nach Kurdî Nûs: `ch` (ç), `sh` (ş), `ee` (ê), `ii` (î), `uu` (û). Der Marker für alle Zeichen mit ʼ ist `'` (Nutzer: g' und h' statt g` und h`, einheitlich für alle). Quelle: Kurdî Nûs (Ausschnitt).
 - Entschieden (E9, bestätigt 2026-12-12): Рʼ hat die Eingaben `rr` und `r'`. Soll `r` plus `r'` oder ein doppeltes рр entstehen, trennt `+` oder `\` (zum Beispiel `kûltûr+r'onkaê`, `r+r` für рр). Grundlage: trenner-plus.md (T1, T2); im Code wirkt `+` für `kmr` (src/49-generic.js, gelesen, nicht ausgeführt).
+- Entschieden (E10, bestätigt 2026-12-12): `u` ergibt ӧ, `û` ergibt у, `j` ergibt ж, `y` ergibt й; `zh` bleibt für ж.
+- Entschieden (E11, bestätigt 2026-12-12): Лʼ лʼ wird aufgenommen (Zeile 41), Eingabe `ll`, `l'`, `ł`. Der Trenner `+` verhindert die Kollision mit л plus л.
+- Entschieden (E12, bestätigt 2026-12-12): `c` ergibt щ, `ts` ergibt ц (Zeile 42).
+- Entschieden (E13, bestätigt 2026-12-12): `shch` und `sch` ergeben weiterhin щ. Das längere Muster gewinnt; für ш plus ч oder с plus щ trennt `+` (`sh+ch`, `s+ch`).
+- Entschieden (E14, bestätigt 2026-12-12): я, ю und ё bleiben mit `ya_`, `yo_`, `yu_` (Zeilen 43 bis 45), als "nicht kurdisch" markiert; `ya` ergibt йа.
 - Entschieden (E7, bestätigt 2026-12-12): Latein bei Гʼ ist Ẍ ẍ, bei Һʼ Ḧ ḧ (LC 2012, Ruwiki, de). Wikipedia (en) zeigt in der Vergleichstabelle X x und H h; die Diakritika fehlen dort vermutlich.
 - Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben ist `'` (E8), weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
 
 ## Abweichungen zwischen den Quellen
 
-Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (Ausschnitt); Wikipedia (de), Kurdische Alphabete (Ausschnitt); Ruwiki, Курдская письменность (Ausschnitt); Library of Congress, Kurdish Romanization Table 2012 (Ausschnitt). Die IPA-Spalte der Tabelle oben folgt Wikipedia (en). Hier stehen nur Zeichen, bei denen die Quellen abweichen. Die Zeile Лʼ ist nicht in der Tabelle oben nummeriert, bis F4 entschieden ist.
+Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (Ausschnitt); Wikipedia (de), Kurdische Alphabete (Ausschnitt); Ruwiki, Курдская письменность (Ausschnitt); Library of Congress, Kurdish Romanization Table 2012 (Ausschnitt). Die IPA-Spalte der Tabelle oben folgt Wikipedia (en). Hier stehen nur Zeichen, bei denen die Quellen abweichen. Die Zeile Лʼ steht als Zeile 41 in der Tabelle oben (E11).
 
 | Zeichen | Tabelle oben (en) | Abweichung | Status |
 |---|---|---|---|
@@ -68,7 +78,7 @@ Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (
 | Гʼ гʼ | ɣ, Latein X x | de: für ẍ steht Ѓ ѓ, nicht Гʼ; Ruwiki: Ẍ ẍ oder X’ x’ → Г’ г’; Entscheidung E7: Ẍ ẍ | Entwurf |
 | Һʼ һʼ | ħ, Latein H h | LC 2012, Ruwiki: Ḧ ḧ; Entscheidung E7 | Entwurf |
 | Кʼ кʼ | c | Ruwiki: kʰ | Entwurf |
-| Лʼ лʼ | nicht in der Tabelle oben; en: ɫ (Hawar: Ll) | de: lˁ; nicht in den Alphabetlisten von en, de und Ruwiki; in den Vergleichstabellen von en und de, nicht in der von Ruwiki; Aufnahme offen (F4) | Entwurf |
+| Лʼ лʼ | Zeile 41; en: ɫ (Hawar: Ll) | de: lˁ; nicht in den Alphabetlisten von en, de und Ruwiki; in den Vergleichstabellen von en und de, nicht in der von Ruwiki; Aufnahme: E11 (bestätigt) | Entwurf |
 | Ӧ ӧ | u | Ruwiki: œ | Entwurf |
 | Пʼ пʼ | pˤ | Ruwiki: pʰ | Entwurf |
 | Рʼ рʼ | r | de: ɽ | Entwurf |
@@ -84,6 +94,6 @@ Stand: 2026-12-12. Status: Entwurf. Quelle der Wörter: Thackston, Kurmanji Kurd
 
 - Thackston schreibt den Apostroph im Ausschnitt typografisch (’); das Schema gibt den ASCII-Apostroph aus. Die Beispiele zeigen die Ausgabe des Schemas.
 - Thackston schreibt x, q und w in kyrillischen Wörtern mit Lateinbuchstaben (zum Beispiel "xwә", "qәт’ле", "wәки"). Das Schema gibt dafür die kyrillischen Zeichen Х (U+0445), Ԛ (U+051B) und Ԝ (U+051D) aus; die Beispiele zeigen diese Ausgabe.
-- Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ oder Э (Annahme-Beispiele). Ф hat nur einen Beleg.
+- Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ, Э, Лʼ, Ц, Ё oder Ю (Annahme-Beispiele); я hat nur das Annahme-Beispiel `ya_`, `ya` → йа ist belegt. Ф hat nur einen Beleg.
 - Die Eingaben sind aus den Hawar-Vorschlägen abgeleitet, nicht mit der Engine berechnet.
 - Bakaev, Курдско-русский словарь (OCR-Text, Ausschnitt): Wörter mit Ê am Anfang stehen mit Е (zum Beispiel евар, еди). Grundlage für E5; der OCR-Text trennt Э, Ә und ё nicht zuverlässig.
