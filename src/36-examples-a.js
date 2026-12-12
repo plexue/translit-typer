@@ -70,7 +70,7 @@ const EXAMPLES = {
        "q ng lh ` ' \" eh ya yu yo ye y"],
   kmr: ["Kurdistan, Erevan, Tbilisi.",
        "Aragats, Ararat, Sevan.",
-       "ä ö q w h x g` k` p` r` t` ch` ä` h`"],
+       "e ae \u00E4 \u00F6 q w h x g' k' p' r' t' \u00E7' e' h' rr ll ts c zh sh shch eh \u00EA \u00EE \u00FB \u00E7 \u015F"],
   mol: ["Privea în zare cum pe mări Răsare și străluce, Pe mișcătoarele cărări Corăbii negre duce.",
        "Limba moldovenească se scrie în Transnistria cu alfabet chirilic. Chișinău, Tiraspol, Bălți.",
        "ă â î ș ț ce ci ge gi che chi ghe ghi ea ia ie iu ii"],
