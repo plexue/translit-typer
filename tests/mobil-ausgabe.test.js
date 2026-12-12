@@ -53,9 +53,12 @@ test("Mobil-Ausgabe (#316): Steuerzeile, Hinweis, Seitenspalte und Beispiele sin
   assert.match(css, /body\.kb-open \.zone-ctl, body\.kb-open \.live-hint, body\.kb-open \.zone-side, body\.kb-open \.zone-in \.examples \{ display: none; \}/);
 });
 
-test("Mobil-Ausgabe (#302): Hoechsthoehe aus sichtbarer Hoehe, Querformat ohne Kopfzeile (M4)", () => {
+test("Mobil-Ausgabe (#302): Hoechsthoehe aus sichtbarer Hoehe, Kopfzeile der Ausgabe eingeklappt (M4, M10)", () => {
   const css = block("style.css");
   assert.match(css, /max-height: clamp\(4\.5rem, calc\(var\(--vv-h, 100dvh\) \* \.3\), 14rem\)/);
   assert.match(css, /orientation: landscape/);
-  assert.match(css, /\.panel-head \{ display: none; \}/);
+  assert.match(css, /body\.kb-open \.zone-out \.panel-head \{ display: none; \}/);
+  const portrait = css.slice(0, css.indexOf("orientation: landscape"));
+  assert.match(portrait, /body\.kb-open \.zone-out \.panel-head \{ display: none; \}/);
+  assert.doesNotMatch(css.slice(css.indexOf("orientation: landscape")), /panel-head/);
 });
