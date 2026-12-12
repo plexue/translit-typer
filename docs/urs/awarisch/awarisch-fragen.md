@@ -8,4 +8,4 @@ Issue: #396. Hauptdatei: awarisch.md. Stand: 2026-12-12.
 | F2 | Stehen die zehn Doppelbuchstaben als eigene Zeilen oder nur als Folgen der Einzelbuchstaben? | Eigene Zeilen mit eigener Eingabe (AV3) | beantwortet (2026-12-12): eigene Zeilen bestätigt |
 | F3 | Wird `av` im Code von `kbd` getrennt? | Ja, eigene Tabelle (AV7) | beantwortet (2026-12-12): Ja, eigene Tabelle |
 | F4 | Welchen Meilenstein bekommt #396? | Offen lassen, wie bei #386, #388, #390 | offen (Entwurf, 2026-12-11) |
-| F5 | Was gilt bei `e` als Wortanfang (AV8)? | Zeilenanfang, nach Leerzeichen, Satzzeichen, Ziffern und Bindestrich (bestätigt 2026-12-12). Offen: Apostroph, Backtick, Anführungszeichen, weitere Zeichen | offen (Entwurf, 2026-12-12) |
+| F5 | Was gilt bei `e` als Wortanfang (AV8)? | Zeilenanfang, nach Leerzeichen, Ziffern, Bindestrich und Satzzeichen, auch nach `"`. Kein Wortanfang: nach `'`, `` ` `` und `\`, dort ergibt `e` е (zum Beispiel `xhet'e → хӏетӏе`) | beantwortet (2026-12-12): bestätigt |
