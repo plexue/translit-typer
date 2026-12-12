@@ -1,7 +1,7 @@
 # Kurmandschi (Kyrillisch), Entscheidungen
 
 Stand: 2026-12-12. Status: Entwurf. Issue: #459 (Teil von #386). Branch: `docs-urs-kurmandschi-f1-f4`.
-Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E14 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E17 (bestätigt).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -10,7 +10,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E14 (bestätigt).
 - Für Гʼ, Әʼ, Кʼ, Пʼ, Рʼ, Тʼ, Һʼ, Чʼ gibt es auf main keine eigenen Tasten; ʼ (U+02BC) kommt im Schema nicht vor.
 - Mit diesem PR (Branch `schema-kmr-hawar`; der Code folgt nach der URS): `kmr` wird aus der Zeichenliste neu erzeugt. Basis ist `mk` (nur a, b, v, d, e, z, k, l, m, n, o, p, r, s, t, u, f) statt `cyr`; die Tasten folgen der Spalte Eingabevorschlag (E5 bis E14). `ä`/`ə`/`ae` → ә und `ö`/`oe` → ӧ bleiben als zusätzliche Tasten, weil keine Entscheidung sie ablöst.
 - Entfallen mit diesem PR: die Taste `` ` `` (E8: der Marker ist `'`), `ye`, `je`, `ja`, `jo`, `ju`, `yo`, `yu` (E14: я, ё, ю nur mit `ya_`, `yo_`, `yu_`; `ya` ergibt йа), `kh` und der lose `'` (bisher ь).
-- Ohne Entscheidung: `kh` ergibt künftig к plus һ, und ein loser `'` bleibt stehen. Beides folgt aus dem Wegfall der russischen Basis und ist nicht in der URS entschieden.
+- Entschieden nach dem Wegfall der russischen Basis: `kh` ergibt кһ (E15), ein loser `'` bleibt stehen (E16), auch vor e (E17).
 
 ## Entscheidungen
 
@@ -30,6 +30,9 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E14 (bestätigt).
 | E12 | c, ts | `c` ergibt щ, `ts` ergibt ц. ц bleibt als Zusatzzeichen und steht nicht in der Alphabetliste | bestätigt | 2026-12-12 |
 | E13 | shch, sch (F6) | `shch` und `sch` ergeben weiterhin щ, zusätzlich zu `c`. Das längere Muster gewinnt. Für ш plus ч oder с plus щ trennt `+` (`sh+ch`, `s+ch`) | bestätigt | 2026-12-12 |
 | E14 | я, ю, ё (F5) | я, ю und ё bleiben aus der russischen Basis, Eingabe `ya_`, `yo_`, `yu_`; `ya` ergibt weiterhin йа. Sie sind in der Zeichenliste als "nicht kurdisch" markiert: Sie stehen in keiner Alphabetliste mit 40 Buchstaben (Wikipedia en, ru, Ruwiki, Prima Vista); in Thackston (Ausschnitt) steht kein Beleg, Jot und Vokal stehen dort getrennt (йа, йә). Kein е mit Jot | bestätigt | 2026-12-12 |
+| E15 | kh | `kh` ergibt к plus һ (кһ), ohne Sonderfall; х hat nur die Eingabe `x`. Grundlage: Das Hawar-Alphabet kennt nur `x` (Wikipedia en und de, kurdishwriting.com); das "x = kh" der EKI gehört zu einer Umschrift des Kyrillischen, nicht zum Hawar-Alphabet; alle Ausschnitt | bestätigt | 2026-12-12 |
+| E16 | Loses ' | Ein loser `'` (nicht Teil einer Eingabe mit ʼ) bleibt der ASCII-Apostroph in der Ausgabe (`a'` → а'); er ergibt kein ь mehr, ь ist `i`. Grundlage: E8; Wikipedia (de) (Bedirxan: `'` nur zur Umschrift von ع); Scribd, Kurdish Orthography (Aspiration, ʻayn); alle Ausschnitt | bestätigt | 2026-12-12 |
+| E17 | 'e | `'e` (ʻayn vor e) bekommt keine eigene Taste und ergibt `'` plus ә (`'ә`). Nur `e'` ergibt ә' (Zeile 9). Grundlage: Nutzerentscheidung; Scribd, Kurdish Orthography (Ausschnitt) nennt `'e` als Schreibweise, sie wird nicht übernommen | bestätigt | 2026-12-12 |
 
 ## Quellen (Lesestand)
 
