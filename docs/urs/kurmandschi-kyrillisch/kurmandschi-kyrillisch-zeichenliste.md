@@ -1,6 +1,6 @@
 # Kurmandschi (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Schema `kmr` ("heute"). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-11). Zeichen mit ʼ: Eingabe nach Schema als Folge aus Buchstabe und `` ` `` (ergibt ASCII-Apostroph, nicht ʼ).
+Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Schema `kmr` ("heute"). Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-11). Zeichen mit ʼ: Eingabe nach Schema als Folge aus Buchstabe und `` ` `` (ergibt ASCII-Apostroph, nicht ʼ).
 
 | Nr. | Kyrillisch | IPA | Latein (Hawar) | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 36 | Щ щ | d͡ʒ | C c | shch, sch | heute: shch, sch | ``shch'mä`t`` → щьмә'т; `mäshchale` → мәщале (Thackston) | Entwurf |
 | 37 | Ь ь | ɘ, ɪ | I i | ' | heute: ' | `zh'` → жь; `k'r'nä` → кьрьнә (Thackston) | Entwurf |
 | 38 | Э э | eː | Ê ê | eh | heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
-| 39 | Ԛ ԛ | q | Q q | q | heute: q | ``qät`le`` → ԛә'тле; `qörna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
+| 39 | Ԛ ԛ | q | Q q | q | heute: q | ``qät`le`` → ԛәт'ле; `qörna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
 | 40 | Ԝ ԝ | w | W w | w | heute: w | `wan` → ԝан; `wäki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
 
 ## Abweichungen zwischen den Quellen
