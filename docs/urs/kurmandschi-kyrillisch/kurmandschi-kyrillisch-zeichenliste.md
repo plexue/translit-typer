@@ -10,7 +10,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 4 | Г г | ɡ | G g | g | Hawar: G g; heute: g | `gele` → гәле; `Gotî` → Готи (Thackston) | Entwurf |
 | 5 | Гʼ гʼ | ɣ | X x | ẍ, g` | Hawar: Ẍ ẍ (de, Ruwiki, LC); heute: g + ` | `ẍ` → г' (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 6 | Д д | d | D d | d | Hawar: D d; heute: d | `duda` → дӧда; `îdarêd` → идаред (Thackston) | Entwurf |
-| 7 | Е е | - | - | ê | Hawar: Ê ê → Е (LC 2012, Thackston); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
+| 7 | Е е | - | Ê ê | ê | Hawar: Ê ê → Е (E5, bestätigt; LC 2012, Thackston); heute: e, ye, je | `belê` → бәле; `lê dîne` → ле дине (Thackston) | Entwurf |
 | 8 | Ә ә | ɛ | E e | e | Hawar: E e → Ә (LC 2012); heute: ae, ä, ə | `belê` → бәле; `ev` → әв (Thackston) | Entwurf |
 | 9 | Әʼ әʼ | ʕ | - | e` | LC 2012: ʻE → Ә’; heute: ae + ` | ``me`rim`` → мә'рьм; ``cime`t`` → щьмә'т (Thackston) | Entwurf |
 | 10 | Ж ж | ʒ | J j | j | Hawar: J j; heute: zh | `jî` → жи; `ji` → жь (Thackston) | Entwurf |
@@ -41,7 +41,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 | 35 | Ш ш | ʃ | Ş ş | ş | Hawar: Ş ş; heute: sh | `şamanizm` → шаманизм; `şalûziti` → шалузьти (Thackston) | Entwurf |
 | 36 | Щ щ | d͡ʒ | C c | c | Hawar: C c; heute: shch, sch (und c → ц) | ``cime`t`` → щьмә'т; `mecalê` → мәщале (Thackston) | Entwurf |
 | 37 | Ь ь | ɘ, ɪ | I i | i | Hawar: I i; heute: ' | `ji` → жь; `kirine` → кьрьнә (Thackston) | Entwurf |
-| 38 | Э э | eː | Ê ê | eh | Hawar: Ê ê (offen: Е oder Э, siehe Abschnitt Eingabe); heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
+| 38 | Э э | eː | - | eh | Eigener Buchstabe, keine Hawar-Entsprechung (E5, bestätigt); heute: eh | `eh` → э (Annahme: kein Wort im gelesenen Ausschnitt) | Entwurf |
 | 39 | Ԛ ԛ | q | Q q | q | Hawar: Q q; heute: q | ``qet`lê`` → ԛәт'ле; `qurna` → ԛӧрна (Thackston: Latein q, Schema: Ԛ) | Entwurf |
 | 40 | Ԝ ԝ | w | W w | w | Hawar: W w; heute: w | `wan` → ԝан; `weki` → ԝәки (Thackston: Latein w, Schema: Ԝ) | Entwurf |
 
@@ -50,7 +50,7 @@ Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (A
 Stand: 2026-12-12. Status: Entwurf (Vorschlag, nicht bestätigt). Auftrag des Nutzers (2026-12-12): Die Eingabevorschläge basieren auf dem lateinischen Alphabet des Kurdischen (Hawar). Quellen: Spalte "Latein (Hawar)" oben; Library of Congress, Kurdish Romanization Table 2012 (Ausschnitt: Vokale und Hawar-Zuordnung E → Ә, Ê → Е, Î → И, U → Ӧ, Û → У, Ḧ → Һ’, ʻE → Ә’); Wikipedia (ru), Vergleichstabelle (Ausschnitt).
 
 - Die Vorschläge ändern die Tasten gegenüber "heute": `e` ergibt ә (heute е), `u` ergibt ӧ (heute у), `û` ergibt у, `i` ergibt ь (heute и), `î` ergibt и, `j` ergibt ж (heute й), `y` ergibt й, `c` ergibt щ (heute ц), `ç` ergibt ч, `ş` ergibt ш. Damit sind F1 (u/û) und F2 (j) im Sinn des Nutzerwunschs beantwortet; Bestätigung steht aus.
-- Offen: Ê ergibt Е (LC 2012, Thackston) oder Э (en; ru nennt Э in Klammern neben Е). Der Entwurf nimmt ê für Е und `eh` für Э.
+- Entschieden (E5, bestätigt 2026-12-12): Ê ergibt Е (Eingabe `ê`). Э bleibt ein eigener Buchstabe mit der Eingabe `eh`, ohne Hawar-Entsprechung.
 - Offen: ASCII-Ersatz für ç, ş, ê, î, û, ẍ, ḧ (zum Beispiel `ch`, `sh`, `eh`); bisher nicht entschieden.
 - Offen: Latein bei Гʼ ist X x wie bei Х; de und Ruwiki nennen Ẍ ẍ, LC nennt das Zeichen Г’ für Ẍ.
 - Zeichen mit ʼ: Die Unterscheidung nach dem Buchstaben bleibt `` ` ``, weil das Hawar-Alphabet K, P, T, Ç, E ohne Zusatz kennt (LC 2012: K’, P’, T’ nur als Zusatzzeichen).
@@ -74,7 +74,7 @@ Stand: 2026-12-12. Status: Entwurf. Quellen: Wikipedia (en), Kurdish alphabets (
 | Ч ч | t͡ʃ | Ruwiki: t͡ʃʰ | Entwurf |
 | Чʼ чʼ | t͡ʃʰ | Ruwiki: t͡ʃʲ | Entwurf |
 | Ь ь | ɘ, ɪ | Ruwiki: ɯ | Entwurf |
-| Э э | eː, Latein Ê ê | Ruwiki: e; Ê-Zuordnung: en Э, de Е (Э in Klammern), Ruwiki "E e (Э э)", LC 2012: Ê → Е, Э nicht genannt | Entwurf |
+| Э э | eː, Latein Ê ê | Ruwiki: e; Ê-Zuordnung: en Э, de Е (Э in Klammern), Ruwiki "E e (Э э)", LC 2012: Ê → Е, Э nicht genannt; Entscheidung E5: Ê ergibt Е | Entwurf |
 
 ## Hinweise zu den Beispielen
 
@@ -84,3 +84,4 @@ Stand: 2026-12-12. Status: Entwurf. Quelle der Wörter: Thackston, Kurmanji Kurd
 - Thackston schreibt x, q und w in kyrillischen Wörtern mit Lateinbuchstaben (zum Beispiel "xwә", "qәт’ле", "wәки"). Das Schema gibt dafür die kyrillischen Zeichen Х (U+0445), Ԛ (U+051B) und Ԝ (U+051D) aus; die Beispiele zeigen diese Ausgabe.
 - Im gelesenen Ausschnitt gibt es kein Wort mit Гʼ oder Э (Annahme-Beispiele). Ф hat nur einen Beleg.
 - Die Eingaben sind aus den Hawar-Vorschlägen abgeleitet, nicht mit der Engine berechnet.
+- Bakaev, Курдско-русский словарь (OCR-Text, Ausschnitt): Wörter mit Ê am Anfang stehen mit Е (zum Beispiel евар, еди). Grundlage für E5; der OCR-Text trennt Э, Ә und ё nicht zuverlässig.
