@@ -1,51 +1,51 @@
 # Tsesisch (Dido), Zeichenliste
 
-Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe: Schema `ddo` ("heute"); Folgen mit `|` sind eine Annahme (nicht berechnet). Beispiele fehlen ("-"). Alle Zeilen: Entwurf (2026-12-11).
+Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe nach Awarisch (`docs/urs/awarisch/awarisch-zeichenliste.md`, vollständig gelesen): `'` ergibt die Palochka ӏ (nach Konsonant der Ejektiv, nach Vokal die Pharyngalisierung am Silbenanfang), Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Eingabe ist hier Entwurf (Nutzer 2026-12-12), bei Awarisch bestätigt. Beispiele: Wörter aus dem Tsez Annotated Corpus Project (Titelliste, Text 22), Wikipedia (en, ru) und Wiktionary. Wo nur die lateinische Form belegt ist, steht "abgeleitet": Die kyrillische Schreibung ist nach dem Schema berechnet, nicht belegt. Die Palochka folgt B3 aus `docs/urs-1.8.8/palochka.md` (Standard "Groß- und Kleinschreibung", F2 Weg A, Nutzer 2026-12-13); in den Beispielen steht ӏ. Alle Zeilen: Entwurf (2026-12-12).
 
 | Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | А а | a | a | a | heute: a | - | Entwurf |
-| 2 | А̄ а̄ | aː | ā | ā | heute: ā | - | Entwurf |
-| 3 | Б б | b | b | b | heute: b | - | Entwurf |
-| 4 | В в | w | w | v | heute: v | - | Entwurf |
-| 5 | Г г | ɡ | g | g | heute: g | - | Entwurf |
-| 6 | Гъ гъ | ʁ | ɣ | gh | heute: gh | - | Entwurf |
-| 7 | Гь гь | h | h | h | heute: h | - | Entwurf |
-| 8 | Д д | d | d | d | heute: d | - | Entwurf |
-| 9 | Е е | e̞ | e | e, ye | heute: e, ye | - | Entwurf |
-| 10 | Ё ё | - | - | yo | heute: yo | - | Entwurf |
-| 11 | Ж ж | ʒ | ž | zh | heute: zh | - | Entwurf |
-| 12 | З з | z | z | z | heute: z | - | Entwurf |
-| 13 | И и | i | i | i | heute: i | - | Entwurf |
-| 14 | Й й | j | y | j | heute: j | - | Entwurf |
-| 15 | К к | k | k | k | heute: k | - | Entwurf |
-| 16 | Къ къ | qʼ | qʼ | q | heute: q | - | Entwurf |
-| 17 | Кь кь | t͡ɬʼ | ƛʼ | kj | heute: kj | - | Entwurf |
-| 18 | Кӏ кӏ | kʼ | kʼ | k\| | heute: Folge k + \| | - | Entwurf |
-| 19 | Л л | l | l | l | heute: l | - | Entwurf |
-| 20 | Лъ лъ | ɬ | ł | lq | heute: lq | - | Entwurf |
-| 21 | Лӏ лӏ | t͡ɬ | ƛ | l\| | heute: Folge l + \| | - | Entwurf |
-| 22 | М м | m | m | m | heute: m | - | Entwurf |
-| 23 | Н н | n | n | n | heute: n | - | Entwurf |
-| 24 | О о | o̞ | o | o | heute: o | - | Entwurf |
-| 25 | П п | p | p | p | heute: p | - | Entwurf |
-| 26 | Пӏ пӏ | pʼ | pʼ | p\| | heute: Folge p + \| | - | Entwurf |
-| 27 | Р р | r | r | r | heute: r | - | Entwurf |
-| 28 | С с | s | s | s | heute: s | - | Entwurf |
-| 29 | Т т | t | t | t | heute: t | - | Entwurf |
-| 30 | Тӏ тӏ | tʼ | tʼ | t\| | heute: Folge t + \| | - | Entwurf |
-| 31 | У у | u | u | u | heute: u | - | Entwurf |
-| 32 | Ф ф | - | - | f | heute: f | - | Entwurf |
-| 33 | Х х | χ | x | x, kh | heute: x, kh | - | Entwurf |
-| 34 | Хъ хъ | q͡χ | q | xq | heute: xq | - | Entwurf |
-| 35 | Хӏ хӏ | ħ | ħ | x\| | heute: Folge x + \| | - | Entwurf |
-| 36 | Ц ц | t͡s | c | c, ts | heute: c, ts | - | Entwurf |
-| 37 | Цӏ цӏ | t͡sʼ | cʼ | c\|, ts\| | heute: Folge c oder ts + \| | - | Entwurf |
-| 38 | Ч ч | t͡ʃ | č | ch | heute: ch | - | Entwurf |
-| 39 | Чӏ чӏ | t͡ʃʼ | čʼ | ch\| | heute: Folge ch + \| | - | Entwurf |
-| 40 | Ш ш | ʃ | š | sh | heute: sh | - | Entwurf |
-| 41 | Э э | e̞ | e | eh | heute: eh | - | Entwurf |
-| 42 | Ю ю | - | - | yu | heute: yu | - | Entwurf |
-| 43 | Я я | - | - | ya | heute: ya | - | Entwurf |
-| 44 | ' | - | - | ' | heute: ' (ASCII) | - | Entwurf |
-| 45 | Гӏ гӏ | ʕ | ʕ | g\| | heute: Folge g + \| (2023 ergänzt laut Quelle) | - | Entwurf |
+| 1 | А а | a | a | `a` | Quelle | тӏахӏу „Schlinge, Knoten“ (Wikipedia ru) | Entwurf |
+| 2 | А̄ а̄ | aː | ā | `ā`, `aa` | Nutzer 2026-12-12; langes ā nur im Dialekt Tsebari | бесур-ā „Fisch“ (minlang.iling-ran.ru) | Entwurf |
+| 3 | Б б | b | b | `b` | Quelle | бесур-о „Fisch“ (minlang.iling-ran.ru) | Entwurf |
+| 4 | В в | w | w | `v`, `w` | F4, tendenziell ja (Nutzer 2026-12-12); vorher `v` | увоцӏи „14“ (abgeleitet aus uwocʼi) | Entwurf |
+| 5 | Г г | ɡ | g | `g` | Quelle | гед „Kleid, Hemd“ (Wikipedia ru) | Entwurf |
+| 6 | Гъ гъ | ʁ | ɣ | `gh` | wie Awarisch | гъод „Baum, Holz“ (Wiktionary, Bedeutung aus den Kategorien) | Entwurf |
+| 7 | Гь гь | h | h | `h` | wie Awarisch | гьудеси „morgig“ (Wikipedia ru) | Entwurf |
+| 8 | Д д | d | d | `d` | Quelle | ди „ich“ (Wiktionary, Dialekte Kidero und Sagada) | Entwurf |
+| 9 | Е е | e̞ | e | `e` im Wort, `ye` am Wortanfang | wie Awarisch; am Wortanfang steht э | цез мец (Selbstbezeichnung der Sprache, Wikipedia ru) | Entwurf |
+| 10 | Ё ё | - | yo | `yo` | Variante von йо; kein Beispiel (Nutzer 2026-12-12) | - | Entwurf |
+| 11 | Ж ж | ʒ | ž | `zh` | Quelle | жекӏу „Mann“ (abgeleitet aus žekʼu, Korpus) | Entwurf |
+| 12 | З з | z | z | `z` | Quelle | зирун „Fuchs“ (abgeleitet aus zirun, Korpus) | Entwurf |
+| 13 | И и | i | i | `i` | Quelle | тутурикӏа „verschmutzen“ (Wikipedia ru) | Entwurf |
+| 14 | Й й | j | y | `j` | Quelle | дидийу „welcher“ (Wikipedia ru) | Entwurf |
+| 15 | К к | k | k | `k` | Nutzer 2026-12-12 | кид „Mädchen“ (abgeleitet aus kid, Beispielsatz zu Tsez) | Entwurf |
+| 16 | Къ къ | qʼ | qʼ | `q'` | wie Awarisch Къ; vorher `q` | къебед „Schmied“ (abgeleitet aus Qʼebed, Korpus) | Entwurf |
+| 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; vorher `kj` | микьи „Schaf“ (abgeleitet aus Miƛʼi, Korpus) | Entwurf |
+| 18 | Кӏ кӏ | kʼ | kʼ | `k'` | F1; wie Awarisch; vorher `k` plus `\|` | тутурикӏа „verschmutzen“ (Wikipedia ru) | Entwurf |
+| 19 | Л л | l | l | `l` | Quelle | Аллах „Gott“, Lehnwort (abgeleitet, Korpus) | Entwurf |
+| 20 | Лъ лъ | ɬ | ł | `lh` | wie Awarisch Лъ; vorher `lq` | лъено „fünf“ (abgeleitet aus łeno, Wikipedia en) | Entwurf |
+| 21 | Лӏ лӏ | t͡ɬ | ƛ | `tl` | wie Awarisch Лӏ; vorher `l` plus `\|` | билӏно „acht“ (abgeleitet aus biƛno, Wikipedia en) | Entwurf |
+| 22 | М м | m | m | `m` | Quelle | мегъу „Euter“ (abgeleitet aus Meɣu, Korpus) | Entwurf |
+| 23 | Н н | n | n | `n` | Quelle | энив „Mutter“ (abgeleitet aus eniw, Korpus) | Entwurf |
+| 24 | О о | o̞ | o | `o` | Quelle | оночу „Henne“ (abgeleitet aus Onočun, Korpus) | Entwurf |
+| 25 | П п | p | p | `p` | Quelle | мумпагӏат „Nutzen“, Lehnwort (abgeleitet aus mumpaʕat, Korpus) | Entwurf |
+| 26 | Пӏ пӏ | pʼ | pʼ | `p'` | F1; bei Awarisch ohne Vorlage, analog `t'` und `k'`; vorher `p` plus `\|` | - | Entwurf |
+| 27 | Р р | r | r | `r` | Quelle | рийноху „Scheich“ (abgeleitet aus Riynoxu, Korpus) | Entwurf |
+| 28 | С с | s | s | `s` | Quelle | сис „eins“ (abgeleitet aus sis, Wikipedia en) | Entwurf |
+| 29 | Т т | t | t | `t` | Quelle | тавакал „Geduld“, Lehnwort (abgeleitet aus Tawakal, Korpus) | Entwurf |
+| 30 | Тӏ тӏ | tʼ | tʼ | `t'` | F1; wie Awarisch; vorher `t` plus `\|` | тӏетӏа „melken“ (Wikipedia ru) | Entwurf |
+| 31 | У у | u | u | `u` | Quelle | ужи „Junge, Sohn“ (abgeleitet aus uži, Korpus) | Entwurf |
+| 32 | Ф ф | - | - | `f` | nur in Fremdwörtern, ohne IPA in der Quelle | - | Entwurf |
+| 33 | Х х | χ | x | `x`, `kh` | wie Awarisch (`x`); `kh` zusätzlich behalten (F8, Nutzer 2026-12-13) | хан „König“ (abgeleitet aus xan, Korpus) | Entwurf |
+| 34 | Хъ хъ | q͡χ | q | `qx` | wie Awarisch; vorher `xq` | хъаци „Brennholz“ (abgeleitet aus qaci, Korpus) | Entwurf |
+| 35 | Хӏ хӏ | ħ | ħ | `xh` | wie Awarisch; vorher `x` plus `\|` | хӏон „Berg“ (abgeleitet aus ħon, Korpus) | Entwurf |
+| 36 | Ц ц | t͡s | c | `c`, `ts` | wie Awarisch (`c`); `ts` zusätzlich behalten (F8, Nutzer 2026-12-13) | цей „Adler“ (abgeleitet aus cey, Korpus) | Entwurf |
+| 37 | Цӏ цӏ | t͡sʼ | cʼ | `c'`, `ts'` | F1; wie Awarisch; `ts'` zusätzlich (F8, Nutzer 2026-12-13); vorher `c` oder `ts` plus `\|` | оцӏцӏино „zehn“ (abgeleitet aus ocʼcʼino, Wikipedia en) | Entwurf |
+| 38 | Ч ч | t͡ʃ | č | `ch` | Quelle | эчруни „alt“ (abgeleitet aus ečruni, Korpus) | Entwurf |
+| 39 | Чӏ чӏ | t͡ʃʼ | čʼ | `ch'` | F1; wie Awarisch; vorher `ch` plus `\|` | чӏикай „Spiegel“ (abgeleitet aus čʼikay, Glossenzeile des Korpus) | Entwurf |
+| 40 | Ш ш | ʃ | š | `sh` | Quelle | бишон „hundert“ (abgeleitet aus bišon, Wikipedia en) | Entwurf |
+| 41 | Э э | e̞ | e | `eh`, `e` am Wortanfang | wie Awarisch; am Wortanfang steht э | энив „Mutter“ (abgeleitet aus eniw, Korpus) | Entwurf |
+| 42 | Ю ю | - | - | `yu` | Variante von йу | - | Entwurf |
+| 43 | Я я | - | - | `ya` | Variante von йа | - | Entwurf |
+| 44 | ʼ | - | - | `\'` | Nutzer 2026-12-13: Pharyngalisierung am Silbenende (Cʼ); Ausgabe ASCII-Apostroph U+0027 (F6); in den gelesenen Quellen kein kyrillisches Beispiel belegt | - | Annahme |
+| 45 | Гӏ гӏ | ʕ | ʕ | `g'` | F7; wie Awarisch ГӀ; 2023 ergänzt laut Quelle; vorher `g` plus `\|` | гӏомой „Esel“ (abgeleitet aus ʕomoy, Korpus) | Entwurf |
