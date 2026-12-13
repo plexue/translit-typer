@@ -4,7 +4,7 @@ Issue: #412. Hauptdatei: wiesenmari.md. Stand: 2026-12-13. Status: Entwurf.
 
 ## Zeichentabelle (Entwurf)
 
-Schrift: Kyrillisch (36 Buchstaben und drei Sonderformen). Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11. Quellen: Z = Zorina, Krylova, Jakimova, Mari Language, A Comprehensive Introduction, Kapitel Introduction (Alphabet; Ausschnitt); O = Omniglot, Beispieltext Wiesenmari (Ausschnitt); W = Wikipedia (en), Meadow Mari language (Ausschnitt). Die Quellen der Beispiele stehen hier (ZL-B11): Z, O, die Wiktionary-Wortlisten Eastern Mari adjectives und Eastern Mari nouns, das Wörterbuch Marij muter (https://pirogovlab.ru/marij-muter/slovar/, die 1500 häufigsten Wörter) und die Wortliste LangMap (https://langmaps.com/ru/wordmap/mhr). IPA: die Quelle Z gibt Vokale in IPA und Konsonanten in finno-ugrischer Transkription; die IPA-Werte der Konsonanten sind von Hand umgesetzt (Annahme, ZL-Z4). Für Ӧ nennt Z [ø], W /œ/ und der Spoken Corpus of Meadow Mari [ɵ]; die Liste folgt Z. IPA für Щ ist offen (F5). "heute" beschreibt den Code nach Lesen von `src/00-cyrillic-basis.js` und `src/04-cyrillic-more.js`, nicht nach Berechnung. Die Eingaben mit `_` (Ё) sind neu und im Code nicht vorhanden. Beispiele, die in den Quellen nur als Transkription stehen (Ф, Х, Ц, Щ und bei З das Wort `izi`), haben eine kyrillische Schreibung, die nicht in der Quelle steht; sie sind Annahme (ZL-B11). Zeilen 1 bis 26 sind in den Blöcken A und B durchgesprochen (2026-12-13). Die Eingabe `yo` und `jo` ergibt й+о (Hinweis in wiesenmari.md, nicht in einer Zeile).
+Schrift: Kyrillisch (36 Buchstaben). Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11. Quellen: Z = Zorina, Krylova, Jakimova, Mari Language, A Comprehensive Introduction, Kapitel Introduction (Alphabet; Ausschnitt); O = Omniglot, Beispieltext Wiesenmari (Ausschnitt); W = Wikipedia (en), Meadow Mari language (Ausschnitt). Die Quellen der Beispiele stehen hier (ZL-B11): Z, O, die Wiktionary-Wortlisten Eastern Mari adjectives und Eastern Mari nouns, das Wörterbuch Marij muter (https://pirogovlab.ru/marij-muter/slovar/, die 1500 häufigsten Wörter) und die Wortliste LangMap (https://langmaps.com/ru/wordmap/mhr). IPA: die Quelle Z gibt Vokale in IPA und Konsonanten in finno-ugrischer Transkription; die IPA-Werte der Konsonanten sind von Hand umgesetzt (Annahme, ZL-Z4). Für Ӧ nennt Z [ø], W /œ/ und der Spoken Corpus of Meadow Mari [ɵ]; die Liste folgt Z. Für Щ nennt Z /š́/, der Spoken Corpus [t͡ɕ] (Ausschnitt); die Liste behält [ɕ] (F5 entschieden, 2026-12-13). "heute" beschreibt den Code nach Lesen von `src/00-cyrillic-basis.js` und `src/04-cyrillic-more.js`, nicht nach Berechnung. Die Eingaben mit `_` (Ё) sind neu und im Code nicht vorhanden. Beispiele, die in den Quellen nur als Transkription stehen (Ф, Х, Ц, Щ und bei З das Wort `izi`), haben eine kyrillische Schreibung, die nicht in der Quelle steht; sie sind Annahme (ZL-B11). Zeilen 1 bis 36 sind in den Blöcken A bis C durchgesprochen (2026-12-13). Die Eingabe `yo` und `jo` ergibt й+о (Hinweis in wiesenmari.md, nicht in einer Zeile). Die Sonderformen У', А.. und И.. nennt nur W (ohne Erläuterung); sie stehen nicht in Z und nicht in Wikipedia (ru) und sind in dieser Liste nicht geführt (F2 entschieden, 2026-12-13).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |-----|---------|-----|--------|---------|-------|------------|----------|--------|
@@ -35,15 +35,12 @@ Schrift: Kyrillisch (36 Buchstaben und drei Sonderformen). Format: ZL-Z10 (neun 
 | 25 | Ф ф | [f] | f | `f` | - | Z (nur in Lehnwörtern); heute: `f` | `fakt` → факт; `shef` → шеф | Annahme (2026-12-13) |
 | 26 | Х х | [χ] | x | `x`, `h`, `kh` | - | Z (nur in Lehnwörtern); heute: `x`, `h`, `kh` | `xor` → хор; `kolkhoz` → колхоз | Annahme (2026-12-13) |
 | 27 | Ц ц | [t͡s] | c | `c` | - | Z (nur in Lehnwörtern); MHR6; heute: `ts` | `cex` → цех; `akcent` → акцент | Annahme (2026-12-13) |
-| 28 | Ч ч | [t͡ɕ] | ch | `ch` | - | Z; heute: `ch` | `chyla` → чыла; `shochesh` → шочеш | Entwurf (2026-12-13) |
-| 29 | Ш ш | [ʃ] | sh | `sh` | - | Z; heute: `sh` | `shke` → шке; `shochesh` → шочеш | Entwurf (2026-12-13) |
-| 30 | Щ щ | [ɕ] | shch | `shch` | - | Z (nur in Lehnwörtern); MHR7; heute: `shch`, `sch` | `borshch` → борщ | Annahme (2026-12-13) |
-| 31 | Ъ ъ | - | `''` | `''`, ``` `` ``` | - | Z (Hartzeichen); MHR8; heute: `"` | `pör''yeng` → пӧръеҥ; `jyr''yuzh` → йыръюж | Entwurf (2026-12-13) |
-| 32 | Ы ы | [ɤ̘] | y | `y` | - | Z; heute: `y` | `chyla` → чыла; `yshtyshash` → ыштышаш; `ulyt` → улыт | Entwurf (2026-12-13) |
-| 33 | Ь ь | - | `'` | `'`, `` ` `` | - | Z (Weichzeichen); MHR8; heute: `'` | `lager'` → лагерь; `kol'mo` → кольмо | Entwurf (2026-12-13) |
-| 34 | Э э | [e] | eh | `eh`, `e` | Kontext e (MHR5; Regeltyp offen, F4) | Z; MHR5; heute: `eh` | `elyshte` → элыште; `poet` → поэт; `sehr` → сэр | Entwurf (2026-12-13) |
-| 35 | Ю ю | [u], [ju] | yu | `yu` | - | Z; heute: `yu` | `yuzh` → юж; `lyuvyra` → лювыра | Entwurf (2026-12-13) |
-| 36 | Я я | [a], [ja] | ya | `ya` | - | Z; heute: `ya` | `yal` → ял; `arnya` → арня | Entwurf (2026-12-13) |
-| 37 | У' у' | - | - | - | - | W (Sonderform, ohne Erläuterung; F2) | - | Entwurf (2026-12-13) |
-| 38 | А.. а.. | - | - | - | - | W (Sonderform, ohne Erläuterung; F2) | - | Entwurf (2026-12-13) |
-| 39 | И.. и.. | - | - | - | - | W (Sonderform, ohne Erläuterung; F2) | - | Entwurf (2026-12-13) |
+| 28 | Ч ч | [t͡ɕ] | ch | `ch` | - | Z; heute: `ch` | `chyla` → чыла; `shochesh` → шочеш | bestätigt (2026-12-13) |
+| 29 | Ш ш | [ʃ] | sh | `sh` | - | Z; heute: `sh` | `shke` → шке; `shochesh` → шочеш | bestätigt (2026-12-13) |
+| 30 | Щ щ | [ɕ] | shch | `shch` | - | Z (nur in Lehnwörtern); MHR7; heute: `shch`, `sch`; heute: Beispiele Annahme (kein Mari-Beleg gefunden) | `borshch` → борщ; `obshchestvo` → общество | Annahme (2026-12-13) |
+| 31 | Ъ ъ | - | `''` | `''`, ``` `` ``` | - | Z (Hartzeichen); MHR8; heute: `"` | `pör''yeng` → пӧръеҥ; `jyr''yuzh` → йыръюж | bestätigt (2026-12-13) |
+| 32 | Ы ы | [ɤ̘] | y | `y` | - | Z; heute: `y` | `chyla` → чыла; `yshtyshash` → ыштышаш; `ulyt` → улыт | bestätigt (2026-12-13) |
+| 33 | Ь ь | - | `'` | `'`, `` ` `` | - | Z (Weichzeichen); MHR8; heute: `'` | `lager'` → лагерь; `kol'mo` → кольмо | bestätigt (2026-12-13) |
+| 34 | Э э | [e] | eh | `eh`, `e` | Kontext e (MHR5; Regeltyp offen, F4) | Z; MHR5; heute: `eh` | `elyshte` → элыште; `poet` → поэт; `sehr` → сэр | bestätigt (2026-12-13) |
+| 35 | Ю ю | [u], [ju], [ʲu] | yu | `yu` | - | Z; heute: `yu` | `yuzh` → юж; `lyuvyra` → лювыра | bestätigt (2026-12-13) |
+| 36 | Я я | [a], [ja], [ʲa] | ya | `ya` | - | Z; heute: `ya` | `yal` → ял; `arnya` → арня | bestätigt (2026-12-13) |
