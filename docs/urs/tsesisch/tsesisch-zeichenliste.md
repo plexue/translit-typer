@@ -23,15 +23,15 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; `kj` entfällt (F3, bestätigt Nutzer 2026-12-13); `tl'` bestätigt (Nutzer 2026-12-13); vorher `kj` | микьи „Schaf“ (abgeleitet aus Miƛʼi, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 18 | Кӏ кӏ | kʼ | kʼ | `k'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `k` plus `\|` | тутурикӏа „verschmutzen“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
 | 19 | Л л | l | l | `l` | Quelle | илъно „sechs“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
-| 20 | Лъ лъ | ɬ | ł | `lh` | wie Awarisch Лъ; vorher `lq` | лъено „fünf“ (abgeleitet aus łeno, Wikipedia en) | Eingabe bestätigt (2026-12-13) |
-| 21 | Лӏ лӏ | t͡ɬ | ƛ | `tl` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch Лӏ; vorher `l` plus `\|` | билӏно „acht“ (abgeleitet aus biƛno, Wikipedia en) | Eingabe bestätigt (2026-12-13) |
+| 20 | Лъ лъ | ɬ | ł | `lh` | wie Awarisch Лъ; vorher `lq` | лъено „fünf“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
+| 21 | Лӏ лӏ | t͡ɬ | ƛ | `tl` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch Лӏ; vorher `l` plus `\|` | билӏно „acht“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 22 | М м | m | m | `m` | Quelle | милӏи (Omniglot, Beispieltext) | Eingabe bestätigt (2026-12-13) |
 | 23 | Н н | n | n | `n` | Quelle | лъоно „drei“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 24 | О о | o̞ | o | `o` | Quelle | оцӏцӏино „zehn“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 25 | П п | p | p | `p` | Quelle | мумпагӏат „Nutzen“, Lehnwort (abgeleitet aus mumpaʕat, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 26 | Пӏ пӏ | pʼ | pʼ | `p'` | F1, bestätigt (Nutzer 2026-12-13); bei Awarisch ohne Vorlage, analog `t'` und `k'`; vorher `p` plus `\|` | - | Eingabe bestätigt (2026-12-13) |
 | 27 | Р р | r | r | `r` | Quelle | гӏазар „tausend“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
-| 28 | С с | s | s | `s` | Quelle | сис „eins“ (abgeleitet aus sis, Wikipedia en) | Eingabe bestätigt (2026-12-13) |
+| 28 | С с | s | s | `s` | Quelle | сис „eins“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 29 | Т т | t | t | `t` | Quelle | тавакал „Geduld“, Lehnwort (abgeleitet aus Tawakal, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 30 | Тӏ тӏ | tʼ | tʼ | `t'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `t` plus `\|` | тӏетӏа „melken“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
 | 31 | У у | u | u | `u` | Quelle | уйно „vier“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
@@ -40,10 +40,10 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 34 | Хъ хъ | q͡χ | q | `qx` | wie Awarisch; vorher `xq` | хъуно „zwanzig“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 35 | Хӏ хӏ | ħ | ħ | `xh` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `x` plus `\|` | хӏон „Berg“ (abgeleitet aus ħon, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 36 | Ц ц | t͡s | c | `c`, `ts` | wie Awarisch (`c`); `ts` zusätzlich behalten (F8, bestätigt Nutzer 2026-12-13) | цез (Sprachname; Omniglot, Titel) | Eingabe bestätigt (2026-12-13) |
-| 37 | Цӏ цӏ | t͡sʼ | cʼ | `c'`, `ts'` | F1; wie Awarisch; `ts'` zusätzlich (F8, bestätigt Nutzer 2026-12-13); vorher `c` oder `ts` plus `\|` | оцӏцӏино „zehn“ (abgeleitet aus ocʼcʼino, Wikipedia en) | Eingabe bestätigt (2026-12-13) |
+| 37 | Цӏ цӏ | t͡sʼ | cʼ | `c'`, `ts'` | F1; wie Awarisch; `ts'` zusätzlich (F8, bestätigt Nutzer 2026-12-13); vorher `c` oder `ts` plus `\|` | оцӏцӏино „zehn“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 38 | Ч ч | t͡ʃ | č | `ch` | Quelle | эчруни „alt“ (abgeleitet aus ečruni, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 39 | Чӏ чӏ | t͡ʃʼ | čʼ | `ch'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `ch` plus `\|` | очӏчӏино „neun“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
-| 40 | Ш ш | ʃ | š | `sh` | Quelle | бишон „hundert“ (abgeleitet aus bišon, Wikipedia en) | Eingabe bestätigt (2026-12-13) |
+| 40 | Ш ш | ʃ | š | `sh` | Quelle | бишон „hundert“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 41 | Э э | e̞ | e | `eh`, `e` am Wortanfang | wie Awarisch; am Wortanfang steht э | энив „Mutter“ (abgeleitet aus eniw, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 42 | Ю ю | - | - | `yu` | Variante von йу | - | Eingabe bestätigt (2026-12-13) |
 | 43 | Я я | - | - | `ya` | Variante von йа | - | Eingabe bestätigt (2026-12-13) |
