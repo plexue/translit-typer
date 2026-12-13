@@ -10,7 +10,7 @@ Gelesen am 2026-12-11: `mhr` in `src/04-cyrillic-more.js` (Blob-SHA 7a61148b715c
 
 ## Stand
 
-Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist ausdrücklich bestätigt. Alle Zuordnungen sind Dokumentationsentscheidungen, nicht gegen die Engine geprüft. "heute" in der Zeichenliste beschreibt den Code nach Lesen, nicht nach Berechnung.
+Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist ausdrücklich bestätigt, außer MHR5 (bestätigt 2026-12-13). Alle Zuordnungen sind Dokumentationsentscheidungen, nicht gegen die Engine geprüft. "heute" in der Zeichenliste beschreibt den Code nach Lesen, nicht nach Berechnung.
 
 ## Entscheidungen
 
@@ -20,6 +20,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | MHR2 | Welche Zeichen stehen in der Zeichenliste? | Die 36 Buchstaben der Wikipedia-Tabelle und die drei Sonderformen У', А.. und И.. (39 Zeilen, von Hand gezählt) | Annahme (2026-12-11) |
 | MHR3 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `n\g` für н+г statt Ҥ, `s\h` für с+х (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | MHR4 | Welche Schriften? | Nur Kyrillisch | Annahme (2026-12-11) |
+| MHR5 | Wie werden е und э eingegeben? | Orthografie-Regel: `e` am Wortanfang und nach einem Vokal ergibt э, nach einem Konsonanten е. `ye` ergibt е (/je/). `eh` ergibt э. Beispiele (Annahme): `er` → эр, `yesh` → еш, `shuem` → шуэм, `rveze` → рвезе. Belege: Zorina, Krylova und Jakimova (е = /je/ am Wortanfang, nach Vokal, ъ und ь, sonst /e/; э = /e/); Spoken Corpus of Meadow Mari. Offen: F4 | bestätigt (2026-12-13) |
 
 ## Hinweise
 
@@ -31,7 +32,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
 - Beispiele: 30 Zeilen ohne Beispiel, die übrigen mit einem Beispiel (B10).
-- Fragen F1 bis F3 in `wiesenmari-fragen.md`.
+- Fragen F1 bis F4 in `wiesenmari-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "wiesenmari" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
 - Meilenstein für #412: offen.
 
@@ -40,6 +41,8 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | Quelle | Lesestand |
 |--------|-----------|
 | Wikipedia (en), Meadow Mari language: https://en.wikipedia.org/wiki/Meadow_Mari_language | Ausschnitt (Alphabet, Vokale) |
+| Zorina, Krylova, Jakimova: Mari Language, A Comprehensive Introduction (Kapitel Alphabet): https://mari-language.univie.ac.at/book/chapters/00B.pdf | Ausschnitt (е, э, ъ, ь) |
+| Meadow Mari Spoken Corpus: https://lingconlab.ru/spoken_meadow_mari/ | Ausschnitt (Tabelle 1, Buchstabe zu IPA, nur einzelne Zeilen) |
 | Omniglot | nicht gelesen |
 | Fandom: https://languages.fandom.com/wiki/Mari | nicht abgerufen |
 | KNAB/ISO 9, EURPhon | nicht gelesen |
