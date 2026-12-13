@@ -1,6 +1,6 @@
 # Tsesisch (Dido), Zeichenliste
 
-Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe nach Awarisch (`docs/urs/awarisch/awarisch-zeichenliste.md`, vollständig gelesen): `'` ergibt die Palochka ӏ (nach Konsonant der Ejektiv, nach Vokal die Pharyngalisierung am Silbenanfang), Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Eingabe aller 49 Zeilen ist bestätigt (Nutzer 2026-12-13); IPA, Latein und Beispiele sind nicht ausdrücklich bestätigt. Beispiele: Wörter aus dem Tsez Annotated Corpus Project (Titelliste, Text 22), Wikipedia (en, ru), Omniglot (Beispieltext und Zahlwörter) und LangMap (alle nur als Ausschnitt gelesen). Wo nur die lateinische Form belegt ist, steht "abgeleitet": Die kyrillische Schreibung ist nach dem Schema berechnet, nicht belegt. Die Palochka folgt B3 aus `docs/urs-1.8.8/palochka.md` (Standard "Groß- und Kleinschreibung", F2 Weg A, Nutzer 2026-12-13); in den Beispielen steht ӏ.
+Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe nach Awarisch (`docs/urs/awarisch/awarisch-zeichenliste.md`, vollständig gelesen): `'` ergibt die Palochka ӏ (nach Konsonant der Ejektiv, nach Vokal die Pharyngalisierung am Silbenanfang), Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Eingabe aller 49 Zeilen ist bestätigt (Nutzer 2026-12-13); IPA, Latein und Beispiele sind nicht ausdrücklich bestätigt. Beispiele: Wörter aus dem Tsez Annotated Corpus Project (Titelliste, Text 22), Wikipedia (en, ru), Omniglot (Beispieltext und Zahlwörter), Chalilovs Wörterbuch (Scribd-Ausschnitt) und LangMap (alle nur als Ausschnitt gelesen). Wo nur die lateinische Form belegt ist, steht "abgeleitet": Die kyrillische Schreibung ist nach dem Schema berechnet, nicht belegt. Die Palochka folgt B3 aus `docs/urs-1.8.8/palochka.md` (Standard "Groß- und Kleinschreibung", F2 Weg A, Nutzer 2026-12-13); in den Beispielen steht ӏ.
 
 | Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -18,9 +18,9 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 12 | З з | z | z | `z` | Quelle | зиру „Fuchs“ (Omniglot, Beispieltext) | Eingabe bestätigt (2026-12-13) |
 | 13 | И и | i | i | `i` | Quelle | тутурикӏа „verschmutzen“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
 | 14 | Й й | j | y | `j` | Quelle | дидийу „welcher“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
-| 15 | К к | k | k | `k` | Nutzer 2026-12-12 | кид „Mädchen“ (abgeleitet aus kid, Beispielsatz zu Tsez) | Eingabe bestätigt (2026-12-13) |
+| 15 | К к | k | k | `k` | Nutzer 2026-12-12 | кид „Mädchen“ (Chalilov, Wörterbuch; Scribd-Ausschnitt) | Eingabe bestätigt (2026-12-13) |
 | 16 | Къ къ | qʼ | qʼ | `q'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch Къ; vorher `q` | къано „zwei“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
-| 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; `kj` entfällt (F3, bestätigt Nutzer 2026-12-13); `tl'` bestätigt (Nutzer 2026-12-13); vorher `kj` | микьи „Schaf“ (abgeleitet aus Miƛʼi, Korpus) | Eingabe bestätigt (2026-12-13) |
+| 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; `kj` entfällt (F3, bestätigt Nutzer 2026-12-13); `tl'` bestätigt (Nutzer 2026-12-13); vorher `kj` | гьекь „Aufstoßen, Schluckauf“ (Chalilov, Wörterbuch; Scribd-Ausschnitt) | Eingabe bestätigt (2026-12-13) |
 | 18 | Кӏ кӏ | kʼ | kʼ | `k'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `k` plus `\|` | тутурикӏа „verschmutzen“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
 | 19 | Л л | l | l | `l` | Quelle | илъно „sechs“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
 | 20 | Лъ лъ | ɬ | ł | `lh` | wie Awarisch Лъ; vorher `lq` | лъено „fünf“ (Omniglot, Zahlwörter) | Eingabe bestätigt (2026-12-13) |
