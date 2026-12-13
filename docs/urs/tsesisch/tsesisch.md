@@ -14,12 +14,12 @@ Der Status steht je Eintrag in der Tabelle.
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
-| E1 | Umfang | 45 Zellen laut Wikipedia (en), Tsez language (Orthographie von Alekseev 1993: 43 Zellen und Apostroph in der Tabelle, dazu ГӀ laut Text seit 2023). Zeichenliste siehe `tsesisch-zeichenliste.md` (Nr. 46 bis 49 sind Lehnwort-Zeichen außerhalb der Tabelle, E13) | Annahme | 2026-12-11 |
-| E2 | Ordnername | `tsesisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
-| E3 | Latein | Spalte Latein = Latein-Spalte der Phonemtabelle der Quelle | Annahme | 2026-12-11 |
-| E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
-| E5 | Kürzel | `ddd` → `ddo` (ISO 639-3 für Dido laut SIL Global; `ddd` ist dort Dongotono) | Annahme | 2026-12-12 |
-| E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` bleiben (E11). Gilt, soweit abweichend, statt E4. F1 bestätigt (Nutzer 2026-12-13) für die Ejektive und Palochka-Tasten | Entwurf | 2026-12-12 |
+| E1 | Umfang | 45 Zellen laut Wikipedia (en, ru), Tsez language (Orthographie von Alekseev 1993: 43 Buchstaben und Apostroph in der Tabelle, dazu ГӀ laut Text seit 2023; gezählt an der ru-Tabelle: 4 Zeilen zu 11 Zellen). Zeichenliste siehe `tsesisch-zeichenliste.md` (Nr. 46 bis 49 sind Lehnwort-Zeichen außerhalb der Tabelle, E13) | Bestätigt | 2026-12-13 |
+| E2 | Ordnername | `tsesisch` (passt zu `awarisch`, `tschetschenisch`, `tsachurisch`; die deutsche ISO-Liste nennt ddo "Tsesisch"; Hilfeseite nicht gelesen) | Bestätigt | 2026-12-13 |
+| E3 | Latein | Spalte Latein = Latein-Spalte der Phonemtabelle der Quelle (Wikipedia en, am 2026-12-13 gegengelesen) | Bestätigt | 2026-12-13 |
+| E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen. Ersetzt durch E6 und F1 bis F8 | Überholt (E6) | 2026-12-13 |
+| E5 | Kürzel | `ddd` → `ddo` (ISO 639-3 für Tsesisch/Dido laut SIL Global, deutscher ISO-Liste und Glottolog `dido1241`; `ddd` ist Dongotono). In `docs/urs-1.8.8/palochka.md` steht noch `ddd`, unverändert | Bestätigt | 2026-12-13 |
+| E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` bleiben (E11). Gilt, soweit abweichend, statt E4. F1 bestätigt (Nutzer 2026-12-13) für die Ejektive und Palochka-Tasten. Abweichungen von Awarisch: Nr. 44 mit `''`, `ts'` und `kh`/`ts` als Zusatz, keine Doppelbuchstaben, kein `x'` (kein Хь im Alphabet) | Bestätigt | 2026-12-13 |
 | E7 | Zeichen ' (U+0027) | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `''` (E12); Ausgabezeichen U+0027 | Bestätigt | 2026-12-13 |
 | E8 | Beispiele | Wörter aus dem Tsez Annotated Corpus Project, Wikipedia, Omniglot (Beispieltext) und LangMap, alle nur als Ausschnitt gelesen; Nr. 6, 8, 11 und 12 sind kyrillisch belegt (Nutzer 2026-12-13), die übrigen kyrillischen Formen meist nach dem Schema abgeleitet und so gekennzeichnet | Entwurf | 2026-12-13 |
 | E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Bestätigt | 2026-12-13 |
@@ -35,6 +35,7 @@ Der Status steht je Eintrag in der Tabelle.
 | Wikipedia (en), Tsez language (Abschnitte Phonology, Orthography) | Ausschnitt |
 | Wikipedia (ru), Цезский язык | Abschnitte Письменность und Фонетика gelesen, sonst Ausschnitt |
 | Wikipedia (de) | nicht gelesen |
+| ISO-639-3-Liste (Wikipedia de), Glottolog | Ausschnitt |
 | Omniglot | Ausschnitt |
 | Tsez Annotated Corpus Project (tsezacp.clld.org) | Titelliste und Text 22 gelesen, sonst Ausschnitt |
 | Wiktionary (en) | Ausschnitt |
