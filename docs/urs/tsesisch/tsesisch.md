@@ -1,14 +1,19 @@
 # Tsesisch (Dido), Entscheidungen
 
-Stand: 2026-12-13. Status: Entwurf. Issue: #465 (Teil von #386). Branch: `docs-urs-tsesisch-zeichenliste`.
+Stand: 2026-12-13. Status: Entwurf. Issues: #465 (Teil von #386), #547. Branch: `tsesisch-schema` (PR #554).
 Der Status steht je Eintrag in der Tabelle.
 
-## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
+## Ist-Stand (Schema)
 
-- Schema `ddo` (Label "Tsesisch (Dido)") in `src/33a-cyrillic-v65.js` (Blob `63ee41d`), eigene vollständige Tabelle (keine Basisfunktion).
+- `ddo` (Label "Tsesisch (Dido)"): Karte, Kontext und Palochka stehen seit PR #554 in `src/42e-tsesisch.js` (Vorbild `src/42d-awarisch.js`) und überschreiben die alte Karte in `src/33a-cyrillic-v65.js`. `engine.js` ist gebaut, `tests/golden.json` aktualisiert; im Browser mit sechs Eingaben geprüft (Nutzer 2026-12-13). Der Stand gilt, sobald #554 gemergt ist.
+- Neu gegenüber der alten Karte: `'` → ӏ (U+04CF, nach B3 auch U+04C0), `p'`, `t'`, `k'`, `c'`, `ts'`, `ch'`, `g'`, `q'`, `tl'`, `tl`, `xh`, `lh`, `qx`, `aa`, `w`, `''` (U+0027), ein Backtick (ь), zwei Backticks (ъ); `e` am Wortanfang ergibt э.
+- Entfallen: `|`, `q` allein, `kj`, `xj`, `xq`, `lq`, `"`. Aus der alten Karte bleiben `jo`, `ju`, `ja`, `je` (nicht in der Zeichenliste) und `ā`.
+
+### Alte Karte in `src/33a-cyrillic-v65.js` (Blob `471d076`, am 2026-12-13 gelesen, unverändert, überschrieben)
+
 - Tasten für die russischen Buchstaben wie bei `cyr`, aber `h` → гь, `jo` → йо, `ju` → йу, `ja` → йа, `je` → йе, `ye` → е, `yo` → ё, `ya` → я, `yu` → ю, `x` → х, `kh` → х, `c` → ц, `ts` → ц, `'` → ' (ASCII-Apostroph), `"` → ъ.
 - Besondere Tasten: `|` → ӏ (Palochka, U+04CF), `gh` → гъ, `q` → къ, `kj` → кь, `xq` → хъ, `xj` → хь, `lq` → лъ, `ā` → а + U+0304.
-- Für Лӏ, Кӏ, Пӏ, Тӏ, Хӏ, Цӏ, Чӏ, Гӏ gibt es keine eigenen Tasten; sie entstehen als Folge aus Buchstabe und `|`.
+- Für Лӏ, Кӏ, Пӏ, Тӏ, Хӏ, Цӏ, Чӏ, Гӏ gab es keine eigenen Tasten; sie entstanden als Folge aus Buchstabe und `|`.
 
 ## Entscheidungen
 
@@ -23,8 +28,8 @@ Der Status steht je Eintrag in der Tabelle.
 | E7 | Zeichen ' (U+0027) | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `''` (E12); Ausgabezeichen U+0027 | Bestätigt | 2026-12-13 |
 | E8 | Beispiele | Wörter aus dem Tsez Annotated Corpus Project, Wikipedia, Omniglot (Beispieltext und Zahlwörter), Chalilovs Wörterbuch und LangMap, alle nur als Ausschnitt gelesen; Nr. 6, 8, 11 und 12 sind kyrillisch belegt (Nutzer 2026-12-13); zwölf abgeleitete Beispiele (Nr. 4, 16, 19, 22, 23, 24, 27, 31, 34, 36, 39, 45) sind durch kyrillisch belegte Omniglot-Wörter ersetzt (Nutzer 2026-12-13); Nr. 20, 21, 28, 37 und 40 sind ebenfalls an der Omniglot-Zahlenliste belegt (am 2026-12-13 gelesen) und so geführt; Nr. 15 und 17 sind durch Wörter aus Chalilovs Wörterbuch ersetzt (Scribd-Ausschnitt, am 2026-12-13 gelesen; Nutzer 2026-12-13); die übrigen kyrillischen Formen meist nach dem Schema abgeleitet und so gekennzeichnet (Nr. 25, 29, 33, 35, 38, 41); ohne Beispiel bleiben Nr. 10, 26, 32, 42, 43 und 44. Omniglot schreibt die Palochka als Ӏ, Chalilov als lateinisches I, die Beispiele zeigen ӏ nach B3. Bestätigt (Nutzer 2026-12-13) für den Stand der Beispiele, nicht für die abgeleiteten und fehlenden | Bestätigt | 2026-12-13 |
 | E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Bestätigt | 2026-12-13 |
-| E10 | Tasten `xj` und `kj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). `kj` (кь) entfällt ebenfalls; кь steht auf `tl'` (Nr. 17). Das Schema ist noch nicht geändert | Bestätigt | 2026-12-13 |
-| E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Die Engine nimmt die längste passende Taste; die Folgen к+гь, т+с und ц+гь brauchen `\` (Engine gelesen, Tests nicht ausgeführt) | Bestätigt | 2026-12-13 |
+| E10 | Tasten `xj` und `kj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). `kj` (кь) entfällt ebenfalls; кь steht auf `tl'` (Nr. 17). Umgesetzt in PR #554 (offen) | Bestätigt | 2026-12-13 |
+| E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Die Engine nimmt die längste passende Taste; die Folgen к+гь, т+с und ц+гь brauchen `\` (Engine gelesen; für diese Folgen gibt es keinen eigenen Test) | Bestätigt | 2026-12-13 |
 | E12 | Eingabe und Ausgabe von Nr. 44 | `''` gibt den ASCII-Apostroph U+0027 aus (F6). `\'` wäre ungeeignet: Die Engine überspringt beim Backslash nur diesen selbst, `'` allein ergibt die Palochka. Nach Tasten wie `k'` steht ein Trenner, z. B. `k\''`. In den gelesenen Quellen ist kein kyrillisches Beispiel belegt | Bestätigt | 2026-12-13 |
 | E13 | Tasten für ь, ъ, щ und ы | ь liegt auf einem Backtick, ъ auf zwei Backticks; щ (`shch`, `sch`) und ы (`y`) bleiben; alle vier stehen nicht im Alphabet der Quelle und sind nur für Lehnwörter (F5, Zeichenliste Nr. 46 bis 49) | Bestätigt | 2026-12-13 |
 | E14 | Langes ā | Das lange ā (Nr. 2) ist kyrillisches а plus U+0304, wie im Schema (Nutzer 2026-12-13). Omniglot schreibt das ā in kyrillischen Wörtern vermutlich als lateinisches ā (Codepoint nicht an der Rohdatei geprüft) | Bestätigt | 2026-12-13 |
@@ -47,8 +52,9 @@ Der Status steht je Eintrag in der Tabelle.
 | SIL Global, ISO 639-3 (ddo) | Ausschnitt |
 | `docs/urs/awarisch/awarisch-zeichenliste.md` | vollständig |
 | `docs/urs-1.8.8/palochka.md` | vollständig |
-| `src/33a-cyrillic-v65.js`, `src/42d-awarisch.js`, `src/49-generic.js`, `src/43-keysof.js` | vollständig |
-| `src/41-context.js`, `src/00-cyrillic-basis.js` | nicht gelesen |
+| `src/33a-cyrillic-v65.js`, `src/41-context.js`, `src/42d-awarisch.js`, `src/49-generic.js`, `src/43-keysof.js` | vollständig |
+| `tools/build-engine.js`, `tests/ascii.test.js`, `package.json` | vollständig |
+| `src/00-cyrillic-basis.js` | nicht gelesen |
 | `docs/urs-allgemein/urs-beispiele.md` | nicht gelesen |
 | Hilfeseite | nicht gelesen |
 
@@ -63,4 +69,12 @@ Der Status steht je Eintrag in der Tabelle.
 
 ## Offene Punkte
 
-Siehe `tsesisch-fragen.md`.
+Fragen: siehe `tsesisch-fragen.md` (F1 bis F8 bestätigt). Weiter offen:
+
+- Hilfeseite und Hilfe-Daten fehlen (Nutzer 2026-12-13: übersprungen); die Prüfung URS gegen Hilfe ist nicht gelaufen.
+- Das Palochka-Dropdown (#170) fehlt; bis dahin gilt der Standard B3.
+- Eigene Tests für `ddo` fehlen (wie die `av:`-Tests).
+- Quellen: Wikipedia (de), Fandom und Eurphon nicht gelesen, Links zu Fandom und Eurphon fehlen noch; die übrigen Quellen nur als Ausschnitt.
+- Beispiele: abgeleitet sind Nr. 25, 29, 33, 35, 38 und 41; ohne Beispiel sind Nr. 10, 26, 32, 42, 43 und 44.
+- `jo`, `ju`, `ja` und `je` stehen im Schema, aber nicht in der Zeichenliste (Nutzer 2026-12-13: bleiben).
+- Codepoints von Omniglot-ā (E14), der IPA-Kombinationszeichen (E15) und der Palochka in den Quellen (F2) sind nicht an Rohdateien geprüft.
