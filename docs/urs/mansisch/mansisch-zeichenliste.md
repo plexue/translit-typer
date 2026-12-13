@@ -6,7 +6,7 @@ Issue: #407 (Code: #565). Hauptdatei: mansisch.md. Stand: 2026-12-13. Status: Ei
 
 Schrift: Kyrillisch (44 Buchstaben, Wikipedia en, Mansi alphabets, Modern alphabet). W in der Begründung = Wikipedia en. IPA und Latein nach der Entsprechungstabelle der Wikipedia; Latein ist die Lateinschrift von 1931 bis 1937 und nur Zuordnung (MNS4). Bei Б zeigt die Quelle "В в" (Tippfehler), angenommen B b. Ж, Ш, Ъ, Ь und Ы̄ haben dort keine Entsprechung. "heute" beschreibt den Code, nicht mit der Engine berechnet. Backtick steht für U+0060.
 
-Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru, Мансийский язык (ма̄н, ма̄нь); Wiktionary (я̄, а̄гмыӈ, ма̄ньси ла̄тыӈ, наӈ, е̄р, ё̄вт, ё̄мил, ё̄рн; Appendix:Northern Mansi pronunciation: бур, завод); Verbix, Verbliste (Infinitive auf -кве); lingvokit.com, Wörterliste (йӣв); Selbstlerner des Mansischen, Liste russischer Lehnwörter (бригада, журнал, фабрика, конституция, организация, школа). Die Eingaben der Beispiele sind aus den Regeln dieser URS abgeleitet. "offen (kein Beleg)": kein belegtes Wort gefunden (ZL-B11).
+Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru, Мансийский язык (ма̄н, ма̄нь); Wiktionary (я̄, а̄гмыӈ, ма̄ньси ла̄тыӈ, наӈ, е̄р, ё̄вт, ё̄мил, ё̄рн; Appendix:Northern Mansi pronunciation: бур, завод); Verbix, Verbliste (Infinitive auf -кве); lingvokit.com, Wörterliste (йӣв); Selbstlerner des Mansischen, Liste russischer Lehnwörter (бригада, журнал, фабрика, конституция, организация, школа); Regelwerk der mansischen Orthografie, Gerasimova und Dinislamova, Sosva-Dialekt (аквъяныт, сэ̄ръёр, нэ̄мхотъют, вы̄гыр, кы̄гси, ю̄нтуӈкве, ю̄свой, тю̄пыӈ). Die Eingaben der Beispiele sind aus den Regeln dieser URS abgeleitet. "offen (kein Beleg)": kein belegtes Wort gefunden (ZL-B11).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |-----|---------|-----|--------|---------|-------|------------|----------|--------|
@@ -44,13 +44,13 @@ Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru
 | 32 | Ч ч | [t͡ʃ] | C c | `ch` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `ch` | `chisla → числа` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 33 | Ш ш | [ʃ] | - | `sh` | - | W; heute: `sh` | `shkola → школа` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 34 | Щ щ | [ɕ] | Ꞩ ꞩ | `shch` | - | W; `sch` entfällt (#562); heute: `shch`, `sch` | `poshchungkve → пощуӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 35 | Ъ ъ | [◌.] | - | zwei Backticks, `''` | - | W; heute: `"`; MNS7 | offen (kein Beleg) | bestätigt (2026-12-13); `''`: Nutzeränderung 2026-12-13, MNS7 abzugleichen |
+| 35 | Ъ ъ | [◌.] | - | zwei Backticks, `''` | - | W; heute: `"`; MNS7 | ``` akv``yanyt → аквъяныт ```; ``` seehr``yor → сэ̄ръёр ```; ``` neehmxot``yut → нэ̄мхотъют ``` | bestätigt (2026-12-13); `''`: Nutzeränderung 2026-12-13, MNS7 abzugleichen; Beispiel Entwurf |
 | 36 | Ы ы | [ə] | Ь ь | `y` | y-Kontext (MNS6), Regeltyp offen | W; heute: `y` | `manyr → маныр`; `palyg → палыг`; `tyxotal → тыхотал` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 37 | Ы̄ ы̄ | - | - | `yy` | - | W (ohne IPA, ohne Latein); F1; heute: Unterstrich, entfällt | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 37 | Ы̄ ы̄ | - | - | `yy` | - | W (ohne IPA, ohne Latein); F1; heute: Unterstrich, entfällt | `vyygyr → вы̄гыр`; `kyygsi → кы̄гси` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 38 | Ь ь | [◌ʲ] | - | ein Backtick, `'` | - | W; heute: `'`; MNS7 | `` maan` → ма̄нь ``; `` maan`si → ма̄ньси `` | bestätigt (2026-12-13); `'`: Nutzeränderung 2026-12-13, MNS7 abzugleichen; Beispiel Entwurf |
 | 39 | Э э | [e] | E e | `eh` | - | W; MNS5; heute: `eh` | `olehn → олэн`; `untehn → унтэн` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 40 | Э̄ э̄ | [eː] | E e | `eeh` | - | W; F1, MNS5; heute: Unterstrich, entfällt | `neehglungkve → нэ̄глуӈкве`; `teehngkve → тэ̄ӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 41 | Ю ю | [ju] | Ju ju | `yu`, `ju` | - | W; MNS8; heute: `yu` | `poolyungkve → по̄люӈкве`; `xonyungkve → хонюӈкве`; `xuyungkve → хуюӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 42 | Ю̄ ю̄ | [ju] | Ju ju | `yuu` | - | W; F1; heute: Unterstrich, entfällt | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 42 | Ю̄ ю̄ | [ju] | Ju ju | `yuu` | - | W; F1; heute: Unterstrich, entfällt | `yuuntungkve → ю̄нтуӈкве`; `yuuswoj → ю̄свой`; `tyuupyng → тю̄пыӈ` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 43 | Я я | [ja] | Ja ja | `ya`, `ja` | - | W; MNS8; heute: `ya` | `pasya → пася`; `nyavramyt → няврамыт` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 44 | Я̄ я̄ | [ja] | Ja ja | `yaa` | - | W; F1; heute: Unterstrich, entfällt | `yaa → я̄` | bestätigt (2026-12-13); Beispiel Entwurf |
