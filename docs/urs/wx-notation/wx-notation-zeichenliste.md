@@ -51,3 +51,15 @@ Der Kern gilt, Offset 0x380. Entfällt: EY OY. e = ಏ, eV = ಎ, o = ಓ, oV = 
 ## Malayalam (mlwx, Entwurf 13.12.2026)
 
 Der Kern gilt, Offset 0x400. Entfällt: EY OY. e = ഏ, eV = എ, o = ഓ, oV = ഒ. lY = ള, rZ = റ, lYY = ഴ (zweites Y = nächstes ISCII-Zeichen nach ळ, Annahme), nZ = ഩ (Annahme). Nukta-Formen ergeben den Grundbuchstaben (Annahme). Finales Virama: ja. Offen: Chillu-Buchstaben (siehe Fragen).
+
+## Devanagari-Sprachen (Entwurf 13.12.2026)
+
+Der Kern gilt vollständig, Offset 0, nichts entfällt. Alle acht Schemata (`hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`) nutzen dieselbe Tabelle. Danda und Doppel-Danda: `|` = ।, `||` = ॥ (wie in `01-indic.js`, Annahme).
+
+| Schema | Besonderheit | Status |
+|---|---|---|
+| `hiwx` | Nukta-Formen kZ KZ gZ jZ dZ DZ PZ yZ = क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ (zerlegt, nicht vorkomponiert). Finales Virama: nein. | Annahme |
+| `mrwx` | ळ = lY (belegt). ऱ = rZ. ॉ und ॅ = OY und EY. Finales Virama: nein. | Annahme |
+| `newx` | Wie Hindi. Finales Virama: nein. | Annahme |
+| `sawx` | Avagraha Z allein = ऽ. ॡ = LY (nächstes ISCII-Zeichen nach ऌ, Annahme). Finales Virama: ja (Annahme). | Annahme |
+| `maiwx`, `doiwx`, `hnewx`, `anpwx` | Keine Besonderheiten bekannt, nicht geprüft. Finales Virama: nein. | Annahme |

@@ -20,3 +20,9 @@ Stand: 13.12.2026. Alle Fragen sind offen.
 16. Malayalam ഴ als `lYY` (Annahme) und ഩ als `nZ` (Annahme): Passen sie, oder gibt es eine belegte Form?
 17. Malayalam Chillu-Buchstaben (ൺ ൻ ർ ൽ ൾ ൿ): keine ISCII-Position. Eigene Codes oder Schreibung mit explizitem Virama (`^`)?
 18. Tamil und Odia (zurückgestellt): Tamil braucht ein eigenes Konzept, weil die WX-Form von der der anderen Schriften abweicht.
+19. `hiwx`: Ersetzt es das vorhandene `hi` oder steht es daneben (W1)?
+20. Hindi-Nukta-Formen: zerlegt (Buchstabe plus U+093C) oder vorkomponiert (U+0958 bis U+095F)?
+21. Sanskrit: ॡ als `LY` (Annahme). Offen sind vedische Akzente und ॐ.
+22. Marathi ॲ (candra A): Hat es eine ISCII-Position, und welche WX-Form?
+23. Danda: Tasten `|` und `||` auch in WX, oder gibt es eine WX-eigene Form?
+24. Maithili, Dogri, Chhattisgarhi, Angika und Nepali: eigene Schemata oder Aliase auf `hiwx`?
