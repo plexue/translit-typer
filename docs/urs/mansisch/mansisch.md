@@ -32,13 +32,15 @@ Stand 2026-12-13: Entwurf. Alle 44 Zeilen der Zeichenliste sind bestätigt (2026
 - Die Spalte "Latein" der Zeichenliste folgt der Entsprechungstabelle der Wikipedia (Lateinschrift von 1931 bis 1937, nur als Zuordnung, MNS4). Bei Б zeigt die Quelle "В в" (Tippfehler), angenommen B b. Ж, Ш, Ъ, Ь und Ы̄ haben dort keine Entsprechung ("-").
 - Laut Omniglot (Ausschnitt, gelesen 2026-12-13) stehen б, д, ж, з, ф, ч und щ nur in Namen und Lehnwörtern. Die Zeichenliste führt sie weiter.
 - `sch` ergibt kein щ mehr (Issue #562, alle kyrillischen Schriften); щ nur über `shch`.
+- щ steht in der heutigen Schreibung auch für [ś] vor palatalisierten Konsonanten, als Variante zu сь (zum Beispiel ма̄ньщи neben ма̄ньси). Die Orthografie empfiehlt сь. Die Zeichenliste führt щ über `shch`.
+- Die Orthografie schreibt "Schule" als ӣскола; das Beispiel школа (Zeile 33) folgt dem Selbstlerner des Mansischen (ZL-B4).
 - Weichheit von л, н, с, т: Im Mansi zeigt der folgende Vokalbuchstabe (я, ю, ё, е, и, ь und die langen Formen) die Weichheit an. Eine eigene Eingabe wie `ie` ist nicht nötig (Regelwerk der Orthografie, Ausschnitt gelesen 2026-12-13).
 
 ## Offene Punkte
 
 - Code anpassen: Issue #565 (Tests und Hilfeseite nicht gelesen).
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Beispiele: Alle Zeilen haben einen Beleg; die Zeilen 6, 32, 34 und 44 haben nur ein Wort (ZL-B10 verlangt zwei bis drei).
+- Beispiele: Alle Zeilen haben einen Beleg; Zeile 32 (Ч) hat nur ein Wort (ZL-B10 verlangt zwei bis drei).
 - Die y-Kontextregel (MNS6) passt in keinen der acht Regeltypen (HS-W6); ein neuer Regeltyp braucht erst eine Entscheidung in `docs/urs-allgemein/`.
 - Frage F2 in `mansisch-fragen.md` (F1 beantwortet).
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "mansisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
@@ -50,7 +52,7 @@ Stand 2026-12-13: Entwurf. Alle 44 Zeilen der Zeichenliste sind bestätigt (2026
 |--------|-----------|
 | Wikipedia (en), Mansi alphabets: https://en.wikipedia.org/wiki/Mansi_alphabet | vollständig (mit Auslassungen der Seite) |
 | Omniglot: https://www.omniglot.com/writing/mansi.htm | Ausschnitt (Text, Hinweise, Beispieltext; Buchstabentabelle nicht abgerufen), 2026-12-13 |
-| Regelwerk der mansischen Orthografie (Gerasimova, Dinislamova): https://ouipiir.ru/sites/default/files/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BE%D1%80%D1%84%D0%BE%D0%B3%20%D0%BC%D0%B0%D0%BD%D1%81%D0%B8%20%D1%8F%D0%B7%20-%20%D0%93%D0%B5%D1%80%D0%B0%D1%81%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0%20%D0%94%D0%B8%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%BC%D0%BE%D0%B2%D0%B0.pdf | Ausschnitt (Abschnitte zu Е, Ē, Э, Э̄, Ё, Я und zur Weichheit; Beispielwörter zu Ъ, Ы̄ und Ю̄), 2026-12-13 |
+| Regelwerk der mansischen Orthografie (Gerasimova, Dinislamova): https://ouipiir.ru/sites/default/files/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BE%D1%80%D1%84%D0%BE%D0%B3%20%D0%BC%D0%B0%D0%BD%D1%81%D0%B8%20%D1%8F%D0%B7%20-%20%D0%93%D0%B5%D1%80%D0%B0%D1%81%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0%20%D0%94%D0%B8%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%BC%D0%BE%D0%B2%D0%B0.pdf | Ausschnitt (Abschnitte zu Е, Ē, Э, Э̄, Ё, Я und zur Weichheit; Beispielwörter zu Ъ, Ы̄, Ю̄, Д, Щ und Я̄), 2026-12-13 |
 | Fandom: https://languages.fandom.com/wiki/Mansi | nicht gelesen (Abruf am 2026-12-13 ohne Mansi-Inhalt) |
 | KNAB/ISO 9 | nicht gelesen |
 | EURPhon: https://eurphon.info/ | nicht gelesen (Abruf am 2026-12-13 nur Startseite) |

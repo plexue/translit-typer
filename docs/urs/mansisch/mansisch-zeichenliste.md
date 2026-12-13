@@ -6,7 +6,7 @@ Issue: #407 (Code: #565). Hauptdatei: mansisch.md. Stand: 2026-12-13. Status: Ei
 
 Schrift: Kyrillisch (44 Buchstaben, Wikipedia en, Mansi alphabets, Modern alphabet). W in der Begründung = Wikipedia en. IPA und Latein nach der Entsprechungstabelle der Wikipedia; Latein ist die Lateinschrift von 1931 bis 1937 und nur Zuordnung (MNS4). Bei Б zeigt die Quelle "В в" (Tippfehler), angenommen B b. Ж, Ш, Ъ, Ь und Ы̄ haben dort keine Entsprechung. "heute" beschreibt den Code, nicht mit der Engine berechnet. Backtick steht für U+0060.
 
-Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru, Мансийский язык (ма̄н, ма̄нь); Wiktionary (я̄, а̄гмыӈ, ма̄ньси ла̄тыӈ, наӈ, е̄р, ё̄вт, ё̄мил, ё̄рн; Appendix:Northern Mansi pronunciation: бур, завод); Verbix, Verbliste (Infinitive auf -кве); lingvokit.com, Wörterliste (йӣв); Selbstlerner des Mansischen, Liste russischer Lehnwörter (бригада, журнал, фабрика, конституция, организация, школа); Regelwerk der mansischen Orthografie, Gerasimova und Dinislamova, Sosva-Dialekt (аквъяныт, сэ̄ръёр, нэ̄мхотъют, вы̄гыр, кы̄гси, ю̄нтуӈкве, ю̄свой, тю̄пыӈ). Die Eingaben der Beispiele sind aus den Regeln dieser URS abgeleitet. "offen (kein Beleg)": kein belegtes Wort gefunden (ZL-B11).
+Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru, Мансийский язык (ма̄н, ма̄нь); Wiktionary (я̄, а̄гмыӈ, ма̄ньси ла̄тыӈ, наӈ, е̄р, ё̄вт, ё̄мил, ё̄рн; Appendix:Northern Mansi pronunciation: бур, завод, щё̄ри, я̄ӈк); Verbix, Verbliste (Infinitive auf -кве); lingvokit.com, Wörterliste (йӣв); Selbstlerner des Mansischen, Liste russischer Lehnwörter (бригада, журнал, фабрика, конституция, организация, школа); Regelwerk der mansischen Orthografie, Gerasimova und Dinislamova, Sosva-Dialekt (аквъяныт, сэ̄ръёр, нэ̄мхотъют, вы̄гыр, кы̄гси, ю̄нтуӈкве, ю̄свой, тю̄пыӈ, бригадир, о̄пщества, ля̄м). Die Eingaben der Beispiele sind aus den Regeln dieser URS abgeleitet. "offen (kein Beleg)": kein belegtes Wort gefunden (ZL-B11).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |-----|---------|-----|--------|---------|-------|------------|----------|--------|
@@ -15,7 +15,7 @@ Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru
 | 3 | Б б | [b] | B b | `b` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `b` | `bur → бур`; `brigada → бригада` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 4 | В в | [w] | V v | `v`, `w` | - | W; `w` zusätzlich; heute: `v` | `lavev → лавев`; `nyavramyt → няврамыт`; `vaarungkve → ва̄руӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 5 | Г г | [ɡ], [ɣ] | G g | `g` | - | W; eine Eingabe für beide Werte; heute: `g` | `lavegum → лавегум`; `palyg → палыг` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 6 | Д д | [d] | D d | `d` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `d` | `tetradit → тетрадит` | bestätigt (2026-12-13); Beispiel Entwurf |
+| 6 | Д д | [d] | D d | `d` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `d` | `tetradit → тетрадит`; `brigadir → бригадир` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 7 | Е е | [e], [je] | E e | `e`, `ye`, `je` | - | W; MNS5, MNS8; heute: `e`, `ye` | `men → мен`; `tetradit → тетрадит`; `lavegum → лавегум` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 8 | Е̄ е̄ | [e], [je] | E e | `ee`, `yee` | - | W; F1, MNS5; heute: Unterstrich und Makron, entfällt | `eer → е̄р` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 9 | Ё ё | [jo] | Jo jo | `yo`, `jo` | - | W; MNS8; heute: `yo` | `yol → ёл`; `yomas → ёмас`; `nyotehlyn → нётэлын` | bestätigt (2026-12-13); Beispiel Entwurf |
@@ -43,7 +43,7 @@ Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru
 | 31 | Ц ц | [t͡s] | C c | `c` | - | W; `ts` entfällt; heute: `c`, `ts` | `konstituciya → конституция`; `organizaciya → организация` (Lehnwörter) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 32 | Ч ч | [t͡ʃ] | C c | `ch` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `ch` | `chisla → числа` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 33 | Ш ш | [ʃ] | - | `sh` | - | W; heute: `sh` | `shkola → школа` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
-| 34 | Щ щ | [ɕ] | Ꞩ ꞩ | `shch` | - | W; `sch` entfällt (#562); heute: `shch`, `sch` | `poshchungkve → пощуӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
+| 34 | Щ щ | [ɕ] | Ꞩ ꞩ | `shch` | - | W; `sch` entfällt (#562); heute: `shch`, `sch` | `poshchungkve → пощуӈкве`; `shchyoori → щё̄ри`; `oopshchestva → о̄пщества` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 35 | Ъ ъ | [◌.] | - | zwei Backticks, `''` | - | W; heute: `"`; MNS7 | ``` akv``yanyt → аквъяныт ```; ``` seehr``yor → сэ̄ръёр ```; ``` neehmxot``yut → нэ̄мхотъют ``` | bestätigt (2026-12-13); `''`: Nutzeränderung 2026-12-13, MNS7 abzugleichen; Beispiel Entwurf |
 | 36 | Ы ы | [ə] | Ь ь | `y` | y-Kontext (MNS6), Regeltyp offen | W; heute: `y` | `manyr → маныр`; `palyg → палыг`; `tyxotal → тыхотал` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 37 | Ы̄ ы̄ | - | - | `yy` | - | W (ohne IPA, ohne Latein); F1; heute: Unterstrich, entfällt | `vyygyr → вы̄гыр`; `kyygsi → кы̄гси` | bestätigt (2026-12-13); Beispiel Entwurf |
@@ -53,4 +53,4 @@ Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru
 | 41 | Ю ю | [ju] | Ju ju | `yu`, `ju` | - | W; MNS8; heute: `yu` | `poolyungkve → по̄люӈкве`; `xonyungkve → хонюӈкве`; `xuyungkve → хуюӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 42 | Ю̄ ю̄ | [ju] | Ju ju | `yuu` | - | W; F1; heute: Unterstrich, entfällt | `yuuntungkve → ю̄нтуӈкве`; `yuuswoj → ю̄свой`; `tyuupyng → тю̄пыӈ` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 43 | Я я | [ja] | Ja ja | `ya`, `ja` | - | W; MNS8; heute: `ya` | `pasya → пася`; `nyavramyt → няврамыт` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 44 | Я̄ я̄ | [ja] | Ja ja | `yaa` | - | W; F1; heute: Unterstrich, entfällt | `yaa → я̄` | bestätigt (2026-12-13); Beispiel Entwurf |
+| 44 | Я̄ я̄ | [ja] | Ja ja | `yaa` | - | W; F1; heute: Unterstrich, entfällt | `yaa → я̄`; `yaangk → я̄ӈк`; `lyaam → ля̄м` | bestätigt (2026-12-13); Beispiel Entwurf |
