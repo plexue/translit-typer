@@ -39,3 +39,15 @@ Entfällt: q Q L eV oV EY OY, R (kein ष), Z allein (kein Avagraha). ळ = ਲ�
 ## Telugu
 
 Entfällt: EY OY. e = ఏ, eV = ఎ (belegt), o = ఓ, oV = ఒ. lY = ళ (belegt), rZ = ఱ. Nukta-Formen ergeben den Grundbuchstaben. Finales Virama: ja.
+
+## Bengali (bnwx, Entwurf 13.12.2026)
+
+Der Kern gilt, Offset 0x80. Entfällt: eV oV EY OY (kein kurzes e/o, keine Candra-Vokale), lY und rZ (kein Pendant). Nukta-Formen: dZ = ড়, DZ = ঢ়, yZ = য় (Annahme). ব steht für b und v, beide Tasten ergeben ব (Annahme, Rückrichtung nicht eindeutig). Z allein = ঽ. Finales Virama: nein. Offen: ৎ, ৰ, ৱ (siehe Fragen).
+
+## Kannada (knwx, Entwurf 13.12.2026)
+
+Der Kern gilt, Offset 0x380. Entfällt: EY OY. e = ಏ, eV = ಎ, o = ಓ, oV = ಒ. lY = ಳ, rZ = ಱ (veraltet, Annahme). Nukta-Formen ergeben den Grundbuchstaben (wie Telugu, W6, Annahme). Finales Virama: ja. Offen: ೞ (siehe Fragen).
+
+## Malayalam (mlwx, Entwurf 13.12.2026)
+
+Der Kern gilt, Offset 0x400. Entfällt: EY OY. e = ഏ, eV = എ, o = ഓ, oV = ഒ. lY = ള, rZ = റ, lYY = ഴ (zweites Y = nächstes ISCII-Zeichen nach ळ, Annahme), nZ = ഩ (Annahme). Nukta-Formen ergeben den Grundbuchstaben (Annahme). Finales Virama: ja. Offen: Chillu-Buchstaben (siehe Fragen).

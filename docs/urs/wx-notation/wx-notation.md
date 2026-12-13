@@ -13,6 +13,8 @@ Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts 
 | ISCII-Tabelle (iscii91.pdf) | nicht gelesen |
 | Omniglot, languages.fandom.com, eurphon.info | nicht gelesen |
 | Registrierung und Beispiele für gu, pa, te (`34-regions`, `35-scriptgroups`, `47n`, `36`, `37`) | nicht gelesen |
+| Registrierung und Beispiele für bn, kn, ml (`34-regions`, `35-scriptgroups`, `47n`, `36`, `37`) | nicht gelesen |
+| irshadbhat/indic-wx-converter (README, Sprachliste) | Ausschnitt |
 
 ## Ist-Stand
 
@@ -29,6 +31,7 @@ Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts 
 | W4 | `Z` allein ist der Avagraha, `Z` nach einem Konsonanten ist das Nukta. | 13.12.2026 | Annahme |
 | W5 | Reihenfolge der Schriften: Gujarati, Gurmukhi, Telugu. Weitere Schriften folgen, sobald deren Zeichenlisten entworfen sind. | 13.12.2026 | Entwurf |
 | W6 | Telugu ignoriert das Nukta (`Z` ergibt den Grundbuchstaben), wie die vorhandene Eingabe. | 13.12.2026 | Annahme |
+| W7 | Zweite Gruppe: Bengali, Kannada, Malayalam (Schemata `bnwx`, `knwx`, `mlwx`, Offsets 0x80, 0x380, 0x400 laut `01-indic.js`). Tamil und Odia sind zurückgestellt. | 13.12.2026 | Entwurf |
 
 ## Hinweise
 
