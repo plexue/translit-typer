@@ -33,6 +33,10 @@ Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts 
 | W6 | Telugu ignoriert das Nukta (`Z` ergibt den Grundbuchstaben), wie die vorhandene Eingabe. | 13.12.2026 | Annahme |
 | W7 | Zweite Gruppe: Bengali, Kannada, Malayalam (Schemata `bnwx`, `knwx`, `mlwx`, Offsets 0x80, 0x380, 0x400 laut `01-indic.js`). Tamil und Odia sind zurückgestellt. | 13.12.2026 | Entwurf |
 | W8 | Dritte Gruppe: Devanagari-Sprachen Hindi, Marathi, Nepali, Sanskrit, Maithili, Dogri, Chhattisgarhi, Angika (Schemata `hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`, Offset 0). Der Kern gilt unverändert. Sprachspezifisches steht in der Zeichenliste. | 13.12.2026 | Entwurf |
+| W9 | `hiwx` steht neben dem vorhandenen `hi` und ersetzt es nicht. Grund: elf Tasten sind in WX anders belegt (`t T d D w x q z f L sh Sh` gegen `t T d D w x q z f L S R`). Beantwortet Frage 19. | 13.12.2026 | bestätigt |
+| W10 | Hindi-Nukta-Formen (`kZ KZ gZ jZ dZ DZ PZ yZ`) werden zerlegt geschrieben, also Buchstabe plus U+093C, wie im vorhandenen `hi`. Beantwortet Frage 20. | 13.12.2026 | bestätigt |
+| W11 | In `hiwx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥). Gilt nur für `hiwx`. Beantwortet Frage 23 für Hindi. | 13.12.2026 | bestätigt |
+| W12 | क्ष wird `kR`, ज्ञ wird `jF` (Konjunkt-Regel der Engine, keine eigene Taste). Zusätzliche Aliase `x` und `GY` sind nicht beschlossen (Frage 25). | 13.12.2026 | bestätigt |
 
 ## Hinweise
 

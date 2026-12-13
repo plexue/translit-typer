@@ -18,7 +18,7 @@ Stand: 13.12.2026. Alle Fragen sind offen.
 14. Bengali ৰ ৱ (Assamesisch): gehören sie zu einem späteren Schema `aswx`?
 15. Kannada ೞ (veraltet): Zuordnung offen, im Kannada-Block gibt es keine Entsprechung zu U+0934.
 16. Malayalam ഴ als `lYY` (Annahme) und ഩ als `nZ` (Annahme): Passen sie, oder gibt es eine belegte Form?
-17. Malayalam Chillu-Buchstaben (ൺ ൻ ർ ൽ ൾ ൿ): keine ISCII-Position. Eigene Codes oder Schreibung mit explizitem Virama (`^`)?
+17. Malayalam Chillu-Buchstaben (ൺ ൻ ർ ൽ ൾ ൿ): keine ISCII-Position. Eigener Code oder Schreibung mit explizitem Virama (`^`)?
 18. Tamil und Odia (zurückgestellt): Tamil braucht ein eigenes Konzept, weil die WX-Form von der der anderen Schriften abweicht.
 19. `hiwx`: Ersetzt es das vorhandene `hi` oder steht es daneben (W1)?
 20. Hindi-Nukta-Formen: zerlegt (Buchstabe plus U+093C) oder vorkomponiert (U+0958 bis U+095F)?
@@ -26,3 +26,13 @@ Stand: 13.12.2026. Alle Fragen sind offen.
 22. Marathi ॲ (candra A): Hat es eine ISCII-Position, und welche WX-Form?
 23. Danda: Tasten `|` und `||` auch in WX, oder gibt es eine WX-eigene Form?
 24. Maithili, Dogri, Chhattisgarhi, Angika und Nepali: eigene Schemata oder Aliase auf `hiwx`?
+
+## Beantwortet am 13.12.2026
+
+- Frage 19: `hiwx` steht neben `hi` (W9, bestätigt).
+- Frage 20: Nukta zerlegt (W10, bestätigt).
+- Frage 23: Danda `|` und `||` bleiben, nur für `hiwx` (W11, bestätigt). Für die anderen Schriften ist die Frage offen.
+
+## Neu
+
+25. Hindi: Sollen zusätzlich die Aliase `x` und `GY` des vorhandenen `hi` für क्ष und ज्ञ gelten, oder genügen `kR` und `jF` (W12)?
