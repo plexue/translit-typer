@@ -36,3 +36,9 @@ Stand: 13.12.2026. Alle Fragen sind offen.
 ## Neu
 
 25. Hindi: Sollen zusätzlich die Aliase `x` und `GY` des vorhandenen `hi` für क्ष und ज्ञ gelten, oder genügen `kR` und `jF` (W12)?
+26. Ziffern: Sollen 0 bis 9 in den Devanagari-Schemata zu ०–९ werden (Nepali nutzt eigene Ziffern), oder unverändert bleiben? Gilt für alle Schemata. Vorläufig unverändert (W16).
+
+## Beantwortet am 13.12.2026 (Nepali)
+
+- Frage 23 für Nepali: Danda `|` und `||` bleiben in `newx` (W13, bestätigt).
+- Kern bleibt unverändert (W14), Konjunkte `kR jF wr Sr` (W15) und Ziffern vorerst unverändert (W16), alle bestätigt.

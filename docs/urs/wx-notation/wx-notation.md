@@ -15,6 +15,7 @@ Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts 
 | Registrierung und Beispiele für gu, pa, te (`34-regions`, `35-scriptgroups`, `47n`, `36`, `37`) | nicht gelesen |
 | Registrierung und Beispiele für bn, kn, ml (`34-regions`, `35-scriptgroups`, `47n`, `36`, `37`) | nicht gelesen |
 | irshadbhat/indic-wx-converter (README, Sprachliste) | Ausschnitt |
+| Omniglot "Nepali", nepalilanguage.org (Alphabet), Lexilogos (Nepali-Tastatur), Eingabeseiten | Ausschnitt |
 
 ## Ist-Stand
 
@@ -37,6 +38,10 @@ Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts 
 | W10 | Hindi-Nukta-Formen (`kZ KZ gZ jZ dZ DZ PZ yZ`) werden zerlegt geschrieben, also Buchstabe plus U+093C, wie im vorhandenen `hi`. Beantwortet Frage 20. | 13.12.2026 | bestätigt |
 | W11 | In `hiwx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥). Gilt nur für `hiwx`. Beantwortet Frage 23 für Hindi. | 13.12.2026 | bestätigt |
 | W12 | क्ष wird `kR`, ज्ञ wird `jF` (Konjunkt-Regel der Engine, keine eigene Taste). Zusätzliche Aliase `x` und `GY` sind nicht beschlossen (Frage 25). | 13.12.2026 | bestätigt |
+| W13 | In `newx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥), weil Nepali den Danda als Satzzeichen nutzt. Beantwortet Frage 23 für Nepali. | 13.12.2026 | bestätigt |
+| W14 | `newx` behält den Kern unverändert (W2): ळ, ऌ, ॠ und die Nukta-Formen bleiben, auch wenn sie im Nepali-Alphabet (13 Vokale, 33 Konsonanten) fehlen. | 13.12.2026 | bestätigt |
+| W15 | In `newx` werden क्ष = `kR`, ज्ञ = `jF`, त्र = `wr` und श्र = `Sr` über die Konjunkt-Regel der Engine geschrieben, ohne eigene Taste. Hinweis: त ist in WX `w`, nicht `t`. | 13.12.2026 | bestätigt |
+| W16 | Ziffern 0 bis 9 bleiben in `newx` vorerst unverändert. Die Frage nach ०–९ gilt für alle Schemata und steht als Frage 26 offen. | 13.12.2026 | bestätigt |
 
 ## Hinweise
 
