@@ -1,6 +1,6 @@
 # Tsesisch (Dido), Zeichenliste
 
-Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe nach Awarisch (`docs/urs/awarisch/awarisch-zeichenliste.md`, vollständig gelesen): `'` ergibt die Palochka ӏ (nach Konsonant der Ejektiv, nach Vokal die Pharyngalisierung am Silbenanfang), Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Eingabe ist hier Entwurf (Nutzer 2026-12-12), bei Awarisch bestätigt. Beispiele: Wörter aus dem Tsez Annotated Corpus Project (Titelliste, Text 22), Wikipedia (en, ru), Omniglot (Beispieltext) und LangMap (alle nur als Ausschnitt gelesen). Wo nur die lateinische Form belegt ist, steht "abgeleitet": Die kyrillische Schreibung ist nach dem Schema berechnet, nicht belegt. Die Palochka folgt B3 aus `docs/urs-1.8.8/palochka.md` (Standard "Groß- und Kleinschreibung", F2 Weg A, Nutzer 2026-12-13); in den Beispielen steht ӏ. Alle Zeilen: Entwurf (2026-12-12).
+Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe nach Awarisch (`docs/urs/awarisch/awarisch-zeichenliste.md`, vollständig gelesen): `'` ergibt die Palochka ӏ (nach Konsonant der Ejektiv, nach Vokal die Pharyngalisierung am Silbenanfang), Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Eingabe ist hier Entwurf (Nutzer 2026-12-12), bei Awarisch bestätigt. Beispiele: Wörter aus dem Tsez Annotated Corpus Project (Titelliste, Text 22), Wikipedia (en, ru), Omniglot (Beispieltext) und LangMap (alle nur als Ausschnitt gelesen). Wo nur die lateinische Form belegt ist, steht "abgeleitet": Die kyrillische Schreibung ist nach dem Schema berechnet, nicht belegt. Die Palochka folgt B3 aus `docs/urs-1.8.8/palochka.md` (Standard "Groß- und Kleinschreibung", F2 Weg A, Nutzer 2026-12-13); in den Beispielen steht ӏ. Der Status steht je Zeile; Zeilen ohne "bestätigt" sind Entwurf.
 
 | Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -19,30 +19,30 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 13 | И и | i | i | `i` | Quelle | тутурикӏа „verschmutzen“ (Wikipedia ru) | Entwurf |
 | 14 | Й й | j | y | `j` | Quelle | дидийу „welcher“ (Wikipedia ru) | Entwurf |
 | 15 | К к | k | k | `k` | Nutzer 2026-12-12 | кид „Mädchen“ (abgeleitet aus kid, Beispielsatz zu Tsez) | Entwurf |
-| 16 | Къ къ | qʼ | qʼ | `q'` | wie Awarisch Къ; vorher `q` | къебед „Schmied“ (abgeleitet aus Qʼebed, Korpus) | Entwurf |
-| 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; vorher `kj` | микьи „Schaf“ (abgeleitet aus Miƛʼi, Korpus) | Entwurf |
-| 18 | Кӏ кӏ | kʼ | kʼ | `k'` | F1; wie Awarisch; vorher `k` plus `\|` | тутурикӏа „verschmutzen“ (Wikipedia ru) | Entwurf |
+| 16 | Къ къ | qʼ | qʼ | `q'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch Къ; vorher `q` | къебед „Schmied“ (abgeleitet aus Qʼebed, Korpus) | Eingabe bestätigt (2026-12-13) |
+| 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; `kj` entfällt (F3, bestätigt Nutzer 2026-12-13); vorher `kj` | микьи „Schaf“ (abgeleitet aus Miƛʼi, Korpus) | Entwurf |
+| 18 | Кӏ кӏ | kʼ | kʼ | `k'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `k` plus `\|` | тутурикӏа „verschmutzen“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
 | 19 | Л л | l | l | `l` | Quelle | Аллах „Gott“, Lehnwort (abgeleitet, Korpus) | Entwurf |
 | 20 | Лъ лъ | ɬ | ł | `lh` | wie Awarisch Лъ; vorher `lq` | лъено „fünf“ (abgeleitet aus łeno, Wikipedia en) | Entwurf |
-| 21 | Лӏ лӏ | t͡ɬ | ƛ | `tl` | wie Awarisch Лӏ; vorher `l` plus `\|` | билӏно „acht“ (abgeleitet aus biƛno, Wikipedia en) | Entwurf |
+| 21 | Лӏ лӏ | t͡ɬ | ƛ | `tl` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch Лӏ; vorher `l` plus `\|` | билӏно „acht“ (abgeleitet aus biƛno, Wikipedia en) | Eingabe bestätigt (2026-12-13) |
 | 22 | М м | m | m | `m` | Quelle | мегъу „Euter“ (abgeleitet aus Meɣu, Korpus) | Entwurf |
 | 23 | Н н | n | n | `n` | Quelle | энив „Mutter“ (abgeleitet aus eniw, Korpus) | Entwurf |
 | 24 | О о | o̞ | o | `o` | Quelle | оночу „Henne“ (abgeleitet aus Onočun, Korpus) | Entwurf |
 | 25 | П п | p | p | `p` | Quelle | мумпагӏат „Nutzen“, Lehnwort (abgeleitet aus mumpaʕat, Korpus) | Entwurf |
-| 26 | Пӏ пӏ | pʼ | pʼ | `p'` | F1; bei Awarisch ohne Vorlage, analog `t'` und `k'`; vorher `p` plus `\|` | - | Entwurf |
+| 26 | Пӏ пӏ | pʼ | pʼ | `p'` | F1, bestätigt (Nutzer 2026-12-13); bei Awarisch ohne Vorlage, analog `t'` und `k'`; vorher `p` plus `\|` | - | Eingabe bestätigt (2026-12-13) |
 | 27 | Р р | r | r | `r` | Quelle | рийноху „Scheich“ (abgeleitet aus Riynoxu, Korpus) | Entwurf |
 | 28 | С с | s | s | `s` | Quelle | сис „eins“ (abgeleitet aus sis, Wikipedia en) | Entwurf |
 | 29 | Т т | t | t | `t` | Quelle | тавакал „Geduld“, Lehnwort (abgeleitet aus Tawakal, Korpus) | Entwurf |
-| 30 | Тӏ тӏ | tʼ | tʼ | `t'` | F1; wie Awarisch; vorher `t` plus `\|` | тӏетӏа „melken“ (Wikipedia ru) | Entwurf |
+| 30 | Тӏ тӏ | tʼ | tʼ | `t'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `t` plus `\|` | тӏетӏа „melken“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
 | 31 | У у | u | u | `u` | Quelle | ужи „Junge, Sohn“ (abgeleitet aus uži, Korpus) | Entwurf |
 | 32 | Ф ф | - | - | `f` | nur in Fremdwörtern, ohne IPA in der Quelle | - | Entwurf |
 | 33 | Х х | χ | x | `x`, `kh` | wie Awarisch (`x`); `kh` zusätzlich behalten (F8, Nutzer 2026-12-13) | хан „König“ (abgeleitet aus xan, Korpus) | Entwurf |
 | 34 | Хъ хъ | q͡χ | q | `qx` | wie Awarisch; vorher `xq` | хъаци „Brennholz“ (abgeleitet aus qaci, Korpus) | Entwurf |
-| 35 | Хӏ хӏ | ħ | ħ | `xh` | wie Awarisch; vorher `x` plus `\|` | хӏон „Berg“ (abgeleitet aus ħon, Korpus) | Entwurf |
+| 35 | Хӏ хӏ | ħ | ħ | `xh` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `x` plus `\|` | хӏон „Berg“ (abgeleitet aus ħon, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 36 | Ц ц | t͡s | c | `c`, `ts` | wie Awarisch (`c`); `ts` zusätzlich behalten (F8, Nutzer 2026-12-13) | цей „Adler“ (abgeleitet aus cey, Korpus) | Entwurf |
 | 37 | Цӏ цӏ | t͡sʼ | cʼ | `c'`, `ts'` | F1; wie Awarisch; `ts'` zusätzlich (F8, Nutzer 2026-12-13); vorher `c` oder `ts` plus `\|` | оцӏцӏино „zehn“ (abgeleitet aus ocʼcʼino, Wikipedia en) | Entwurf |
 | 38 | Ч ч | t͡ʃ | č | `ch` | Quelle | эчруни „alt“ (abgeleitet aus ečruni, Korpus) | Entwurf |
-| 39 | Чӏ чӏ | t͡ʃʼ | čʼ | `ch'` | F1; wie Awarisch; vorher `ch` plus `\|` | чӏикай „Spiegel“ (abgeleitet aus čʼikay, Glossenzeile des Korpus) | Entwurf |
+| 39 | Чӏ чӏ | t͡ʃʼ | čʼ | `ch'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `ch` plus `\|` | чӏикай „Spiegel“ (abgeleitet aus čʼikay, Glossenzeile des Korpus) | Eingabe bestätigt (2026-12-13) |
 | 40 | Ш ш | ʃ | š | `sh` | Quelle | бишон „hundert“ (abgeleitet aus bišon, Wikipedia en) | Entwurf |
 | 41 | Э э | e̞ | e | `eh`, `e` am Wortanfang | wie Awarisch; am Wortanfang steht э | энив „Mutter“ (abgeleitet aus eniw, Korpus) | Entwurf |
 | 42 | Ю ю | - | - | `yu` | Variante von йу | - | Entwurf |
