@@ -25,7 +25,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Entwurf | 2026-12-13 |
 | E10 | Taste `xj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). Das Schema ist noch nicht geändert | Entwurf | 2026-12-13 |
 | E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Überlappungen in der Engine nicht geprüft | Entwurf | 2026-12-13 |
-| E12 | Ausgabe von Nr. 44 | `\'` gibt den ASCII-Apostroph U+0027 aus (F6). In den gelesenen Quellen ist kein kyrillisches Beispiel belegt; Nr. 44 trägt diesen Hinweis | Annahme | 2026-12-13 |
+| E12 | Ausgabe von Nr. 44 | `\'` gibt den ASCII-Apostroph U+0027 aus (F6). In den gelesenen Quellen ist kein kyrillisches Beispiel belegt; Nr. 44 trägt diesen Hinweis | Bestätigt | 2026-12-13 |
 | E13 | Tasten für ь und ъ | ь liegt auf einem Backtick, ъ auf zwei Backticks; щ, ы, ъ bleiben für Lehnwörter (F5) | Entwurf | 2026-12-13 |
 
 ## Quellen (Lesestand)

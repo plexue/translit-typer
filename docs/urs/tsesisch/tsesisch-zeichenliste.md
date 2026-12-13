@@ -47,5 +47,5 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 41 | Э э | e̞ | e | `eh`, `e` am Wortanfang | wie Awarisch; am Wortanfang steht э | энив „Mutter“ (abgeleitet aus eniw, Korpus) | Entwurf |
 | 42 | Ю ю | - | - | `yu` | Variante von йу | - | Entwurf |
 | 43 | Я я | - | - | `ya` | Variante von йа | - | Entwurf |
-| 44 | ʼ | - | - | `\'` | Nutzer 2026-12-13: Pharyngalisierung am Silbenende (Cʼ); Ausgabe ASCII-Apostroph U+0027 (F6); in den gelesenen Quellen kein kyrillisches Beispiel belegt | - | Annahme |
-| 45 | Гӏ гӏ | ʕ | ʕ | `g'` | F7; wie Awarisch ГӀ; 2023 ergänzt laut Quelle; vorher `g` plus `\|` | гӏомой „Esel“ (abgeleitet aus ʕomoy, Korpus) | Entwurf |
+| 44 | ʼ | - | - | `\'` | Nutzer 2026-12-13: Pharyngalisierung am Silbenende (Cʼ); Ausgabe ASCII-Apostroph U+0027 (F6); in den gelesenen Quellen kein kyrillisches Beispiel belegt | - | Eingabe bestätigt (2026-12-13) |
+| 45 | Гӏ гӏ | ʕ | ʕ | `g'` | F7; wie Awarisch ГӀ; 2023 ergänzt laut Quelle; vorher `g` plus `\|` | гӏомой „Esel“ (abgeleitet aus ʕomoy, Korpus) | Eingabe bestätigt (2026-12-13) |
