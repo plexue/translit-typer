@@ -22,14 +22,14 @@ Stand 2026-12-13: Entwurf. Alle 44 Zeilen der Zeichenliste sind bestätigt (2026
 | MNS4 | Welche Schriften? | Nur Kyrillisch (seit 1937). Die Lateinschrift von 1931 bis 1937 ist nicht Teil dieser URS | Annahme (2026-12-11) |
 | MNS5 | E-Regel | `e` ergibt е, `ee` ergibt е̄, `eh` ergibt э, `eeh` ergibt э̄, jeweils an jeder Stelle im Wort, ohne Kontextregel. `ye`, `yee` und `je` sind Varianten für е und е̄. Grundlage ist die Orthografie (Gerasimova, Dinislamova): Е steht für [э], nach л, н, с, т zusätzlich für Weichheit, am Wortanfang und nach Vokal für [йэ]; Э ist selten und steht meist am Wortende. Ersetzt die Fassung vom 2026-12-13 (`e` ergibt э am Wortanfang und nach Vokal, Vorbild Russisch und Awarisch AV8) | bestätigt (2026-12-13), ersetzt die frühere Fassung vom selben Tag |
 | MNS6 | y-Kontextregel | `y` ergibt й, wenn ein Vokalbuchstabe direkt davor oder danach steht, sonst ы. `ya`, `yu`, `yo`, `ye` ergeben я, ю, ё, е (die längere Folge gewinnt), `yy` ergibt ы̄. `j` ergibt й. Vorbild: Gagausisch (CHANGES.md, 1.8.5) | bestätigt (2026-12-13) |
-| MNS7 | Ъ und Ь | Ъ über zwei Backticks (U+0060 U+0060), Ь über einen Backtick (U+0060). `"` und `'` entfallen für Mansisch | bestätigt (2026-12-13) |
+| MNS7 | Ъ und Ь | Ъ über zwei Backticks (U+0060 U+0060) oder zwei Apostrophe (U+0027 U+0027), Ь über einen Backtick (U+0060) oder einen Apostroph (U+0027). `"` entfällt für Mansisch. Ersetzt die Fassung vom 2026-12-13 (nur Backticks; `"` und `'` entfallen) | bestätigt (2026-12-13), Apostrophe: Nutzeränderung in der Zeichenliste (2026-12-13), ersetzt die frühere Fassung vom selben Tag |
 | MNS8 | j plus Vokal | `ja`, `ju`, `jo`, `je` ergeben я, ю, ё, е als Variante neben `ya`, `yu`, `yo`, `ye`. Der Code ist dazu nicht gelesen | bestätigt (2026-12-13) als Variante |
 
 ## Hinweise
 
 - In der Entsprechungstabelle der Wikipedia stehen Ль, Нь und Ть in Klammern als Entsprechung der lateinischen ļ, Ņ und Ţ. Sie sind nicht Teil der 44 Buchstaben und stehen nicht in der Zeichenliste.
 - Die Tabelle gibt IPA für Buchstabenpaare in einer Zelle (zum Beispiel Е е und Е̄ е̄: /e/ und /je/). Die Zeichenliste übernimmt die Angaben der Quelle je Zeile.
-- Die Spalte "Latein" der Zeichenliste entfällt (Abweichung von Z1): Es wurde keine Latein-Quelle für die Eingabe festgelegt.
+- Die Spalte "Latein" der Zeichenliste folgt der Entsprechungstabelle der Wikipedia (Lateinschrift von 1931 bis 1937, nur als Zuordnung, MNS4). Bei Б zeigt die Quelle "В в" (Tippfehler), angenommen B b. Ж, Ш, Ъ, Ь und Ы̄ haben dort keine Entsprechung ("-").
 - Laut Omniglot (Ausschnitt, gelesen 2026-12-13) stehen б, д, ж, з, ф, ч und щ nur in Namen und Lehnwörtern. Die Zeichenliste führt sie weiter.
 - `sch` ergibt kein щ mehr (Issue #562, alle kyrillischen Schriften); щ nur über `shch`.
 - Weichheit von л, н, с, т: Im Mansi zeigt der folgende Vokalbuchstabe (я, ю, ё, е, и, ь und die langen Formen) die Weichheit an. Eine eigene Eingabe wie `ie` ist nicht nötig (Regelwerk der Orthografie, Ausschnitt gelesen 2026-12-13).
@@ -38,7 +38,8 @@ Stand 2026-12-13: Entwurf. Alle 44 Zeilen der Zeichenliste sind bestätigt (2026
 
 - Code anpassen: Issue #565 (Tests und Hilfeseite nicht gelesen).
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
-- Beispiele fehlen. Omniglot bietet einen Beispieltext mit Umschrift; Übernahme offen.
+- Beispiele: elf Zeilen ohne belegtes Wort (3, 8, 10, 11, 12, 29, 31, 33, 35, 37, 42); die Zeilen 6, 32, 34 und 44 haben nur ein Wort (ZL-B10 verlangt zwei bis drei).
+- Die y-Kontextregel (MNS6) passt in keinen der acht Regeltypen (HS-W6); ein neuer Regeltyp braucht erst eine Entscheidung in `docs/urs-allgemein/`.
 - Frage F2 in `mansisch-fragen.md` (F1 beantwortet).
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "mansisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
 - Meilenstein für #407 und #565: offen.
