@@ -6,22 +6,22 @@ Issue: #407 (Code: #565). Hauptdatei: mansisch.md. Stand: 2026-12-13. Status: Ei
 
 Schrift: Kyrillisch (44 Buchstaben, Wikipedia en, Mansi alphabets, Modern alphabet). W in der Begründung = Wikipedia en. IPA und Latein nach der Entsprechungstabelle der Wikipedia; Latein ist die Lateinschrift von 1931 bis 1937 und nur Zuordnung (MNS4). Bei Б zeigt die Quelle "В в" (Tippfehler), angenommen B b. Ж, Ш, Ъ, Ь und Ы̄ haben dort keine Entsprechung. "heute" beschreibt den Code, nicht mit der Engine berechnet. Backtick steht für U+0060.
 
-Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru, Мансийский язык (ма̄н, ма̄нь); Wiktionary (я̄, а̄гмыӈ, ма̄ньси ла̄тыӈ, наӈ); Verbix, Verbliste (Infinitive auf -кве); lingvokit.com, Wörterliste (йӣв). Die Eingaben der Beispiele sind aus den Regeln dieser URS abgeleitet. "offen (kein Beleg)": kein belegtes Wort gefunden (ZL-B11).
+Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru, Мансийский язык (ма̄н, ма̄нь); Wiktionary (я̄, а̄гмыӈ, ма̄ньси ла̄тыӈ, наӈ, е̄р, ё̄вт, ё̄мил, ё̄рн; Appendix:Northern Mansi pronunciation: бур, завод); Verbix, Verbliste (Infinitive auf -кве); lingvokit.com, Wörterliste (йӣв); Selbstlerner des Mansischen, Liste russischer Lehnwörter (бригада, журнал, фабрика, конституция, организация, школа). Die Eingaben der Beispiele sind aus den Regeln dieser URS abgeleitet. "offen (kein Beleg)": kein belegtes Wort gefunden (ZL-B11).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |-----|---------|-----|--------|---------|-------|------------|----------|--------|
 | 1 | А а | [a] | A a | `a` | - | W; heute: `a` | `palt → палт`; `nan → нан`; `saka → сака` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 2 | А̄ а̄ | [aː] | A a | `aa` | - | W; F1; heute: Unterstrich und Makron, entfällt | `aagmyng → а̄гмыӈ`; `maan → ма̄н`; `laatyng → ла̄тыӈ` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 3 | Б б | [b] | B b | `b` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `b` | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 3 | Б б | [b] | B b | `b` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `b` | `bur → бур`; `brigada → бригада` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 4 | В в | [w] | V v | `v`, `w` | - | W; `w` zusätzlich; heute: `v` | `lavev → лавев`; `nyavramyt → няврамыт`; `vaarungkve → ва̄руӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 5 | Г г | [ɡ], [ɣ] | G g | `g` | - | W; eine Eingabe für beide Werte; heute: `g` | `lavegum → лавегум`; `palyg → палыг` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 6 | Д д | [d] | D d | `d` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `d` | `tetradit → тетрадит` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 7 | Е е | [e], [je] | E e | `e`, `ye`, `je` | - | W; MNS5, MNS8; heute: `e`, `ye` | `men → мен`; `tetradit → тетрадит`; `lavegum → лавегум` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 8 | Е̄ е̄ | [e], [je] | E e | `ee`, `yee` | - | W; F1, MNS5; heute: Unterstrich und Makron, entfällt | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 8 | Е̄ е̄ | [e], [je] | E e | `ee`, `yee` | - | W; F1, MNS5; heute: Unterstrich und Makron, entfällt | `eer → е̄р` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 9 | Ё ё | [jo] | Jo jo | `yo`, `jo` | - | W; MNS8; heute: `yo` | `yol → ёл`; `yomas → ёмас`; `nyotehlyn → нётэлын` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 10 | Ё̄ ё̄ | [jo] | Jo jo | `yoo` | - | W; F1; heute: Unterstrich, entfällt | offen (kein Beleg) | bestätigt (2026-12-13) |
-| 11 | Ж ж | [ʒ] | - | `zh` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `zh` | offen (kein Beleg) | bestätigt (2026-12-13) |
-| 12 | З з | [z] | Z z | `z` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `z` | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 10 | Ё̄ ё̄ | [jo] | Jo jo | `yoo` | - | W; F1; heute: Unterstrich, entfällt | `yoovt → ё̄вт`; `yoomil → ё̄мил`; `yoorn → ё̄рн` | bestätigt (2026-12-13); Beispiel Entwurf |
+| 11 | Ж ж | [ʒ] | - | `zh` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `zh` | `zhurnal → журнал` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
+| 12 | З з | [z] | Z z | `z` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `z` | `zavod → завод` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 13 | И и | [i] | I i | `i` | - | W; heute: `i` | `rupitehn → рупитэн`; `tetradit → тетрадит` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 14 | Ӣ ӣ | [i] | I i | `ii` | - | W; F1; heute: Unterstrich und Makron, entfällt | `jiiv → йӣв` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 15 | Й й | [j] | J j | `j`, `y` | y-Kontext (MNS6), Regeltyp offen | W; `y` zusätzlich; heute: `j` | `mujxotpa → муйхотпа`; `jiiv → йӣв` | bestätigt (2026-12-13); Beispiel Entwurf |
@@ -38,11 +38,11 @@ Quellen der Beispiele: Omniglot, Beispieltext (gelesen 2026-12-13); Wikipedia ru
 | 26 | Т т | [t] | T t | `t` | - | W; heute: `t` | `tetradit → тетрадит`; `untehn → унтэн` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 27 | У у | [u] | U u | `u` | - | W; heute: `u` | `untehn → унтэн`; `pusehlyn → пусэлын` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 28 | Ӯ ӯ | [uː] | U u | `uu` | - | W; F1; heute: Unterstrich und Makron, entfällt | `ruupitangkve → рӯпитаӈкве`; `xuulungkve → хӯлуӈкве`; `uunlungkve → ӯнлуӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 29 | Ф ф | [f] | F f | `f` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `f` | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 29 | Ф ф | [f] | F f | `f` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `f` | `fabrika → фабрика` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 30 | Х х | [χ] | H h | `x`, `kh`, `h` | - | W; `h` zusätzlich; heute: `x`, `kh` | `xumus → хумус`; `humus → хумус`; `xansehn → хансэн` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 31 | Ц ц | [t͡s] | C c | `c` | - | W; `ts` entfällt; heute: `c`, `ts` | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 31 | Ц ц | [t͡s] | C c | `c` | - | W; `ts` entfällt; heute: `c`, `ts` | `konstituciya → конституция`; `organizaciya → организация` (Lehnwörter) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 32 | Ч ч | [t͡ʃ] | C c | `ch` | - | W; nur Namen und Lehnwörter (Omniglot); heute: `ch` | `chisla → числа` | bestätigt (2026-12-13); Beispiel Entwurf |
-| 33 | Ш ш | [ʃ] | - | `sh` | - | W; heute: `sh` | offen (kein Beleg) | bestätigt (2026-12-13) |
+| 33 | Ш ш | [ʃ] | - | `sh` | - | W; heute: `sh` | `shkola → школа` (Lehnwort) | bestätigt (2026-12-13); Beispiel Entwurf |
 | 34 | Щ щ | [ɕ] | Ꞩ ꞩ | `shch` | - | W; `sch` entfällt (#562); heute: `shch`, `sch` | `poshchungkve → пощуӈкве` | bestätigt (2026-12-13); Beispiel Entwurf |
 | 35 | Ъ ъ | [◌.] | - | zwei Backticks, `''` | - | W; heute: `"`; MNS7 | offen (kein Beleg) | bestätigt (2026-12-13); `''`: Nutzeränderung 2026-12-13, MNS7 abzugleichen |
 | 36 | Ы ы | [ə] | Ь ь | `y` | y-Kontext (MNS6), Regeltyp offen | W; heute: `y` | `manyr → маныр`; `palyg → палыг`; `tyxotal → тыхотал` | bestätigt (2026-12-13); Beispiel Entwurf |
