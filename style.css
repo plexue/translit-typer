@@ -505,6 +505,20 @@ textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-fa
   .card.desk { height: auto; min-height: max(44rem, calc(100vh - 5.5rem)); min-height: max(44rem, calc(100dvh - 5.5rem)); grid-template-rows: minmax(15rem, 1fr) auto auto auto; }
 }
 
+/* Thai (Paiboon): Auswahl sekundaerer Treffer (E65) */
+.thp-pick { position: absolute; z-index: 35; left: 1.1rem; right: 1.1rem; max-height: 40vh; overflow: auto; padding: .35rem; background: var(--panel-left); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); font-family: var(--sans); font-size: .9rem; }
+.thp-pick[hidden] { display: none; }
+.thp-item { display: flex; align-items: baseline; gap: .6rem; width: 100%; padding: .3rem .6rem; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.thp-item:hover { background: var(--chip); }
+.thp-item.is-current { border-color: var(--line); }
+.thp-item.is-cursor { background: var(--chip); border-color: var(--green); }
+.thp-mark { width: 1rem; color: var(--green); font-weight: 700; }
+.thp-th { font-family: "Noto Serif Thai", serif; font-size: 1.15em; }
+.thp-var { margin-left: auto; font-size: .78rem; color: var(--muted); }
+.thp-keys { margin: .3rem .4rem .1rem; font-size: .75rem; color: var(--muted); }
+.thp-reset { display: flex; align-items: center; gap: .75rem; margin: .3rem 0 .5rem; font-family: var(--sans); font-size: .85rem; color: var(--muted); }
+.thp-reset[hidden] { display: none; }
+
 /* ---------- Mobil (#302): Ausgabe bei offener Tastatur im festen Rahmen (M1 bis M8, #316) ---------- */
 @media (max-width: 760px) {
   body.kb-open { overflow: hidden; }

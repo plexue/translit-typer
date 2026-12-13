@@ -26,7 +26,10 @@ function vowelsFor(id) {
   if (sc && sc.vowelsDefault) return store.get(VOWEL_ID_KEY(id), "1") === "1";
   return vowelsOn;
 }
-const convOpts = () => convOptions(lang.value, vowelsFor(lang.value), store.get(VARIANT_KEY(lang.value), ""));
+/* Thai (Paiboon): gemerkte Auswahl sekundaerer Treffer, nur in dieser Sitzung (E65) */
+const thpWahl = new Map();
+const thpWahlOpts = (o) => (lang.value === "thp" && thpWahl.size ? Object.assign({}, o, { thpWahl: Object.fromEntries(thpWahl) }) : o);
+const convOpts = () => thpWahlOpts(convOptions(lang.value, vowelsFor(lang.value), store.get(VARIANT_KEY(lang.value), "")));
 
 function isDark() {
   const t = root.dataset.theme;
@@ -1012,4 +1015,107 @@ function choose(id) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* ---------- Thai (Paiboon): Auswahl sekundaerer Treffer (docs/urs/thai/thai.md E65) ---------- */
+(function () {
+  "use strict";
+  const zone = document.querySelector(".zone-in");
+  const pop = document.createElement("div");
+  pop.className = "thp-pick"; pop.hidden = true;
+  pop.setAttribute("role", "listbox"); pop.setAttribute("aria-label", "Weitere Schreibungen zum Wort");
+  pop.addEventListener("mousedown", (e) => e.preventDefault());
+  zone.appendChild(pop);
+  let cur = null, mode = false, idx = 0, gone = "";
+  const sig = () => inp.selectionStart + ":" + inp.value;
+
+  const row = document.createElement("div"), info = document.createElement("span"), clr = document.createElement("button");
+  row.className = "thp-reset"; row.hidden = true;
+  clr.type = "button"; clr.className = "link"; clr.textContent = "Auswahl zur\u00FCcksetzen";
+  row.append(info, clr);
+  document.getElementById("allNotesBox").insertBefore(row, document.getElementById("allNotes"));
+  function syncReset() {
+    const n = thpWahl.size;
+    row.hidden = lang.value !== "thp";
+    info.textContent = (n === 0 ? "Keine gemerkte Auswahl" : n + (n === 1 ? " gemerkte Auswahl" : " gemerkte Auswahlen")) + " (nur bis zum Neuladen).";
+    clr.disabled = n === 0;
+  }
+
+  function hide() { cur = null; mode = false; pop.hidden = true; pop.textContent = ""; }
+  function activeOf(c) {
+    const w = thpWahl.get(c.key);
+    const i = w === undefined ? -1 : c.items.findIndex((x) => x.thai === w);
+    return i < 0 ? 0 : i;
+  }
+  function paint() {
+    pop.textContent = "";
+    const btns = [];
+    cur.items.forEach((it, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "thp-item" + (i === cur.active ? " is-current" : "") + (mode && i === idx ? " is-cursor" : "");
+      b.setAttribute("role", "option");
+      b.setAttribute("aria-selected", String(mode ? i === idx : i === cur.active));
+      const mark = document.createElement("span"); mark.className = "thp-mark"; mark.textContent = i === cur.active ? "\u2713" : "";
+      const th = document.createElement("span"); th.className = "thp-th"; th.setAttribute("lang", "th"); th.textContent = it.thai;
+      b.append(mark, th);
+      if (it.variante) { const v = document.createElement("span"); v.className = "thp-var"; v.textContent = "Variante"; b.appendChild(v); }
+      b.addEventListener("click", () => choose(i));
+      pop.appendChild(b); btns.push(b);
+    });
+    const keys = document.createElement("div");
+    keys.className = "thp-keys"; keys.setAttribute("aria-hidden", "true");
+    keys.textContent = "Alt + Pfeil hoch/runter w\u00E4hlt, Enter \u00FCbernimmt, Esc schlie\u00DFt";
+    pop.appendChild(keys);
+    const t = btns[mode ? idx : cur.active];
+    if (t && !pop.hidden && t.offsetTop !== undefined) {
+      if (t.offsetTop < pop.scrollTop) pop.scrollTop = t.offsetTop;
+      else if (t.offsetTop + t.offsetHeight > pop.scrollTop + pop.clientHeight) pop.scrollTop = t.offsetTop + t.offsetHeight - pop.clientHeight;
+    }
+  }
+  function refresh() {
+    if (lang.value !== "thp" || document.activeElement !== inp || inp.selectionStart !== inp.selectionEnd) { hide(); return; }
+    if (gone && sig() !== gone) gone = "";
+    if (gone) { hide(); return; }
+    const word = thaiDictWordAt(inp.value, inp.selectionStart);
+    const r = word === null ? null : thaiDictChoices(word);
+    if (!r || r.items.length < 2) { hide(); return; }
+    const same = cur !== null && cur.key === r.key;
+    cur = { key: r.key, items: r.items, active: 0 };
+    cur.active = activeOf(cur);
+    if (!same) mode = false;
+    if (!mode) idx = cur.active;
+    pop.style.bottom = Math.max(0, zone.clientHeight - inp.offsetTop) + "px";
+    pop.hidden = false;
+    paint();
+  }
+  function choose(i) {
+    if (!cur || !cur.items[i]) return;
+    thpWahl.set(cur.key, cur.items[i].thai);
+    mode = false; gone = "";
+    update(); refresh(); syncReset();
+  }
+
+  inp.addEventListener("keydown", (e) => {
+    if (e.isComposing || pop.hidden || !cur) return;
+    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      e.preventDefault();
+      const n = cur.items.length;
+      if (!mode) { mode = true; idx = cur.active; }
+      idx = (idx + (e.key === "ArrowDown" ? 1 : n - 1)) % n;
+      paint();
+      return;
+    }
+    if (!mode) return;
+    if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { e.preventDefault(); choose(idx); return; }
+    if (e.key === "Escape") { e.preventDefault(); gone = sig(); hide(); }
+  });
+  inp.addEventListener("keyup", refresh);
+  inp.addEventListener("click", refresh);
+  inp.addEventListener("focus", refresh);
+  inp.addEventListener("blur", hide);
+  clr.addEventListener("click", () => { thpWahl.clear(); gone = ""; update(); refresh(); syncReset(); });
+  bus.on("render", refresh);
+  bus.on("langchange", () => { hide(); syncReset(); });
+  syncReset();
 })();
