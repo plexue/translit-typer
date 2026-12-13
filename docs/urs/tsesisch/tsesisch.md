@@ -14,19 +14,19 @@ Der Status steht je Eintrag in der Tabelle.
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
-| E1 | Umfang | 45 Zellen laut Wikipedia (en), Tsez language (Orthographie von Alekseev 1993: 43 Zellen und Apostroph in der Tabelle, dazu ГӀ laut Text seit 2023). Zeichenliste siehe `tsesisch-zeichenliste.md` | Annahme | 2026-12-11 |
+| E1 | Umfang | 45 Zellen laut Wikipedia (en), Tsez language (Orthographie von Alekseev 1993: 43 Zellen und Apostroph in der Tabelle, dazu ГӀ laut Text seit 2023). Zeichenliste siehe `tsesisch-zeichenliste.md` (Nr. 46 bis 49 sind Lehnwort-Zeichen außerhalb der Tabelle, E13) | Annahme | 2026-12-11 |
 | E2 | Ordnername | `tsesisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
 | E3 | Latein | Spalte Latein = Latein-Spalte der Phonemtabelle der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | Kürzel | `ddd` → `ddo` (ISO 639-3 für Dido laut SIL Global; `ddd` ist dort Dongotono) | Annahme | 2026-12-12 |
 | E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` bleiben (E11). Gilt, soweit abweichend, statt E4. F1 bestätigt (Nutzer 2026-12-13) für die Ejektive und Palochka-Tasten | Entwurf | 2026-12-12 |
-| E7 | Zeichen ʼ | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `\'`; Ausgabezeichen U+0027 (E12) | Entwurf | 2026-12-12 |
+| E7 | Zeichen ' (U+0027) | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `''` (E12); Ausgabezeichen U+0027 | Bestätigt | 2026-12-13 |
 | E8 | Beispiele | Wörter aus dem Tsez Annotated Corpus Project, Wikipedia, Omniglot (Beispieltext) und LangMap, alle nur als Ausschnitt gelesen; Nr. 6, 8, 11 und 12 sind kyrillisch belegt (Nutzer 2026-12-13), die übrigen kyrillischen Formen meist nach dem Schema abgeleitet und so gekennzeichnet | Entwurf | 2026-12-13 |
 | E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Bestätigt | 2026-12-13 |
 | E10 | Tasten `xj` und `kj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). `kj` (кь) entfällt ebenfalls; кь steht auf `tl'` (Nr. 17). Das Schema ist noch nicht geändert | Bestätigt | 2026-12-13 |
-| E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Überlappungen in der Engine nicht geprüft | Entwurf | 2026-12-13 |
-| E12 | Ausgabe von Nr. 44 | `\'` gibt den ASCII-Apostroph U+0027 aus (F6). In den gelesenen Quellen ist kein kyrillisches Beispiel belegt; Nr. 44 trägt diesen Hinweis | Bestätigt | 2026-12-13 |
-| E13 | Tasten für ь und ъ | ь liegt auf einem Backtick, ъ auf zwei Backticks; щ, ы, ъ bleiben für Lehnwörter (F5) | Entwurf | 2026-12-13 |
+| E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Die Engine nimmt die längste passende Taste; die Folgen к+гь, т+с und ц+гь brauchen `\` (Engine gelesen, Tests nicht ausgeführt) | Bestätigt | 2026-12-13 |
+| E12 | Eingabe und Ausgabe von Nr. 44 | `''` gibt den ASCII-Apostroph U+0027 aus (F6). `\'` wäre ungeeignet: Die Engine überspringt beim Backslash nur diesen selbst, `'` allein ergibt die Palochka. Nach Tasten wie `k'` steht ein Trenner, z. B. `k\''`. In den gelesenen Quellen ist kein kyrillisches Beispiel belegt | Bestätigt | 2026-12-13 |
+| E13 | Tasten für ь, ъ, щ und ы | ь liegt auf einem Backtick, ъ auf zwei Backticks; щ (`shch`, `sch`) und ы (`y`) bleiben; alle vier stehen nicht im Alphabet der Quelle und sind nur für Lehnwörter (F5, Zeichenliste Nr. 46 bis 49) | Bestätigt | 2026-12-13 |
 
 ## Quellen (Lesestand)
 
@@ -43,7 +43,8 @@ Der Status steht je Eintrag in der Tabelle.
 | SIL Global, ISO 639-3 (ddo) | Ausschnitt |
 | `docs/urs/awarisch/awarisch-zeichenliste.md` | vollständig |
 | `docs/urs-1.8.8/palochka.md` | vollständig |
-| `src/33a-cyrillic-v65.js` | vollständig |
+| `src/33a-cyrillic-v65.js`, `src/42d-awarisch.js`, `src/49-generic.js`, `src/43-keysof.js` | vollständig |
+| `src/41-context.js`, `src/00-cyrillic-basis.js` | nicht gelesen |
 | Hilfeseite | nicht gelesen |
 
 ## Hinweise
