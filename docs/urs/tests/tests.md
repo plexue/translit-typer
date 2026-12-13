@@ -4,7 +4,7 @@ Stand: 2026-12-06 | Status: Entwurf
 
 ## Kopf
 
-Ziel: Die Tests in `tests/` zusammenfassen und vereinheitlichen, ohne Abdeckung zu verlieren. Geltungsbereich: `tests/` auf `main` ab Commit `b16a385`. Offene Fragen stehen in `tests-konsolidierung-fragen.md`.
+Ziel: Die Tests in `tests/` zusammenfassen und vereinheitlichen, ohne Abdeckung zu verlieren. Geltungsbereich: `tests/` auf `main` ab Commit `b16a385`. Offene Fragen stehen in `tests-fragen.md`.
 
 ## Ist-Stand (2026-12-06, Status: bestätigt durch Messung)
 
@@ -56,4 +56,4 @@ Regel für alle Phasen: Die Zahl der Testfälle sinkt nur durch bewusst entfernt
 
 ## Offene Punkte
 
-Siehe `tests-konsolidierung-fragen.md`.
+Siehe `tests-fragen.md`.
