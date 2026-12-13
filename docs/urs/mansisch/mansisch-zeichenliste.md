@@ -14,8 +14,8 @@ Schrift: Kyrillisch (44 Buchstaben, Wikipedia en, Mansi alphabets, Modern alphab
 | 4 | В в | /w/ | `v`, `w` | W; heute: `v`; `w` zusätzlich (Entscheidung 2026-12-13) | bestätigt (2026-12-13) |
 | 5 | Г г | /g/, /ɣ/ | `g` | W; heute: `g`; eine Eingabe für beide Werte (Entscheidung 2026-12-13) | bestätigt (2026-12-13) |
 | 6 | Д д | /d/ | `d` | W; heute: `d`; nur Namen und Lehnwörter (Omniglot), normale Eingabe | bestätigt (2026-12-13) |
-| 7 | Е е | /e/, /je/ | `e` (im Wort, nicht am Wortanfang und nicht nach Vokal), `ye`, `je` (Variante) | W; heute: `e`, `ye`; E-Regel (MNS5); `je` Variante (MNS8) | bestätigt (2026-12-13) |
-| 8 | Е̄ е̄ | /e/, /je/ (gemeinsame Zelle) | `ee` (im Wort, nicht am Wortanfang und nicht nach Vokal), `yee` | W; Entscheidung F1 und E-Regel (2026-12-13); heute: Unterstrich und Makron, entfällt nach F1 | bestätigt (2026-12-13) |
+| 7 | Е е | /e/, /je/ | `e`, `ye`, `je` (Variante) | W; heute: `e`, `ye`; MNS5 (Orthografie, ersetzt die Russisch-Regel); `je` Variante (MNS8) | bestätigt (2026-12-13) |
+| 8 | Е̄ е̄ | /e/, /je/ (gemeinsame Zelle) | `ee`, `yee` | W; Entscheidung F1 und MNS5 (2026-12-13); heute: Unterstrich und Makron, entfällt nach F1 | bestätigt (2026-12-13) |
 | 9 | Ё ё | /jo/ | `yo`, `jo` (Variante) | W; heute: `yo` | Entwurf (2026-12-11); Variante `jo` bestätigt (2026-12-13, MNS8) |
 | 10 | Ё̄ ё̄ | /jo/ (gemeinsame Zelle) | `yoo` | W; Entscheidung F1 (2026-12-13); heute: Unterstrich, entfällt nach F1 | bestätigt (2026-12-13) |
 | 11 | Ж ж | /ʒ/ | `zh` | W; heute: `zh`; nur Namen und Lehnwörter (Omniglot), normale Eingabe | bestätigt (2026-12-13) |
@@ -46,8 +46,8 @@ Schrift: Kyrillisch (44 Buchstaben, Wikipedia en, Mansi alphabets, Modern alphab
 | 36 | Ы ы | /ə/ | `y` (ы, wenn kein Vokal daneben; MNS6) | W; heute: `y` | bestätigt (2026-12-13) |
 | 37 | Ы̄ ы̄ | - | `yy` | W (kein IPA-Wert); Entscheidung F1 (2026-12-13); heute: Unterstrich, entfällt nach F1 | bestätigt (2026-12-13) |
 | 38 | Ь ь | /◌ʲ/ | ein Backtick | W; heute: `'`; Entscheidung 2026-12-13 (MNS7) | bestätigt (2026-12-13) |
-| 39 | Э э | /e/ | `eh`; `e` am Wortanfang und nach Vokal (MNS5) | W; heute: `eh` | bestätigt (2026-12-13) |
-| 40 | Э̄ э̄ | /eː/ | `eeh`; `ee` am Wortanfang und nach Vokal (MNS5) | W; Entscheidung F1 (2026-12-13); heute: Unterstrich, entfällt nach F1 | bestätigt (2026-12-13) |
+| 39 | Э э | /e/ | `eh` | W; heute: `eh`; MNS5 (Orthografie, ersetzt die Russisch-Regel) | bestätigt (2026-12-13) |
+| 40 | Э̄ э̄ | /eː/ | `eeh` | W; Entscheidung F1 und MNS5 (2026-12-13); heute: Unterstrich, entfällt nach F1 | bestätigt (2026-12-13) |
 | 41 | Ю ю | /ju/ | `yu`, `ju` (Variante) | W; heute: `yu` | Entwurf (2026-12-11); Variante `ju` bestätigt (2026-12-13, MNS8) |
 | 42 | Ю̄ ю̄ | /ju/ (gemeinsame Zelle) | `yuu` | W; Entscheidung F1 (2026-12-13); heute: Unterstrich, entfällt nach F1 | bestätigt (2026-12-13) |
 | 43 | Я я | /ja/ | `ya`, `ja` (Variante) | W; heute: `ya` | Entwurf (2026-12-11); Variante `ja` bestätigt (2026-12-13, MNS8) |

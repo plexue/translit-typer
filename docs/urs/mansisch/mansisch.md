@@ -18,9 +18,9 @@ Stand 2026-12-13: Entwurf. MNS1, MNS3 (Beispiele), MNS5 bis MNS8 und die Zeilen 
 |-----|-------|--------------|--------|
 | MNS1 | Welche Eingabe gilt? | Lange Vokale nur durch Doppelschreibung: `aa`, `ee`, `yoo`, `ii`, `oo`, `uu`, `yy`, `eeh`, `yuu`, `yaa` (Tabelle in mansisch-zeichenliste.md). Unterstrich und Makron-Zeichen entfallen. Alle übrigen Zuordnungen stehen in der Zeichenliste. Der Code (`mns`) ist noch nicht angepasst (#565). | bestätigt (2026-12-13) für die langen Vokale; übrige Eingabe laut Status der Zeichenliste |
 | MNS2 | Welche Zeichen stehen in der Zeichenliste? | Die 44 Buchstaben der Wikipedia-Tabelle (von Hand gezählt) | Annahme (2026-12-11) |
-| MNS3 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert (nach 1937 galt Нг als Buchstabe, Muster Tschetschenisch T7 und T8). Beispiele: `n\g` (н+г statt Ӈ), `a\a`, `e\e`, `i\i`, `o\o`, `u\u` (Doppelung statt langem Vokal), `yo\o`, `yu\u`, `ya\a` (ё+о, ю+у, я+а statt langem Vokal), `e\eh` (е+э statt э̄), `y\a` (ы+а statt я), `a\y` (ы nach Vokal), `s\h` (с+х statt ш nach `sh`-Folge, falls `h` х ergibt). Zwei ь hintereinander: der Trenner steht zwischen den beiden Backticks. | Prinzip Annahme (2026-12-11); Beispiele bestätigt (2026-12-13) |
+| MNS3 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert (nach 1937 galt Нг als Buchstabe, Muster Tschetschenisch T7 und T8). Beispiele: `n\g` (н+г statt Ӈ), `a\a`, `e\e`, `i\i`, `o\o`, `u\u` (Doppelung statt langem Vokal), `yo\o`, `yu\u`, `ya\a` (ё+о, ю+у, я+а statt langem Vokal), `e\eh` (е+э statt э̄), `y\a` (ы+а statt я), `a\y` (ы nach Vokal), `y\eh` (ы+э statt ех), `j\eh` (й+э statt ех), `s\h` (с+х statt ш nach `sh`-Folge, falls `h` х ergibt). Zwei ь hintereinander: der Trenner steht zwischen den beiden Backticks. | Prinzip Annahme (2026-12-11); Beispiele bestätigt (2026-12-13) |
 | MNS4 | Welche Schriften? | Nur Kyrillisch (seit 1937). Die Lateinschrift von 1931 bis 1937 ist nicht Teil dieser URS | Annahme (2026-12-11) |
-| MNS5 | E-Regel | `e` ergibt э am Wortanfang und nach einem Vokal, sonst е; `ee` ergibt entsprechend э̄ und е̄. `ye` und `yee` ergeben immer е und е̄, `eh` und `eeh` immer э und э̄. Wortanfang wie Awarisch AV8: Zeilenanfang und nach Leerzeichen, Ziffern, Bindestrich und Satzzeichen, auch nach `"`; nach `'`, Backtick und `\` ist kein Wortanfang. Vorbild: Russisch (`src/41-context.js`, Ausschnitt gelesen) und Awarisch AV8 | bestätigt (2026-12-13) |
+| MNS5 | E-Regel | `e` ergibt е, `ee` ergibt е̄, `eh` ergibt э, `eeh` ergibt э̄, jeweils an jeder Stelle im Wort, ohne Kontextregel. `ye`, `yee` und `je` sind Varianten für е und е̄. Grundlage ist die Orthografie (Gerasimova, Dinislamova): Е steht für [э], nach л, н, с, т zusätzlich für Weichheit, am Wortanfang und nach Vokal für [йэ]; Э ist selten und steht meist am Wortende. Ersetzt die Fassung vom 2026-12-13 (`e` ergibt э am Wortanfang und nach Vokal, Vorbild Russisch und Awarisch AV8) | bestätigt (2026-12-13), ersetzt die frühere Fassung vom selben Tag |
 | MNS6 | y-Kontextregel | `y` ergibt й, wenn ein Vokalbuchstabe direkt davor oder danach steht, sonst ы. `ya`, `yu`, `yo`, `ye` ergeben я, ю, ё, е (die längere Folge gewinnt), `yy` ergibt ы̄. `j` ergibt й. Vorbild: Gagausisch (CHANGES.md, 1.8.5) | bestätigt (2026-12-13) |
 | MNS7 | Ъ und Ь | Ъ über zwei Backticks (U+0060 U+0060), Ь über einen Backtick (U+0060). `"` und `'` entfallen für Mansisch | bestätigt (2026-12-13) |
 | MNS8 | j plus Vokal | `ja`, `ju`, `jo`, `je` ergeben я, ю, ё, е als Variante neben `ya`, `yu`, `yo`, `ye`. Der Code ist dazu nicht gelesen | bestätigt (2026-12-13) als Variante |
@@ -32,6 +32,7 @@ Stand 2026-12-13: Entwurf. MNS1, MNS3 (Beispiele), MNS5 bis MNS8 und die Zeilen 
 - Die Spalte "Latein" der Zeichenliste entfällt (Abweichung von Z1): Es wurde keine Latein-Quelle für die Eingabe festgelegt.
 - Laut Omniglot (Ausschnitt, gelesen 2026-12-13) stehen б, д, ж, з, ф, ч und щ nur in Namen und Lehnwörtern. Die Zeichenliste führt sie weiter.
 - `sch` ergibt kein щ mehr (Issue #562, alle kyrillischen Schriften); щ nur über `shch`.
+- Weichheit von л, н, с, т: Im Mansi zeigt der folgende Vokalbuchstabe (я, ю, ё, е, и, ь und die langen Formen) die Weichheit an. Eine eigene Eingabe wie `ie` ist nicht nötig (Regelwerk der Orthografie, Ausschnitt gelesen 2026-12-13).
 
 ## Offene Punkte
 
@@ -48,6 +49,7 @@ Stand 2026-12-13: Entwurf. MNS1, MNS3 (Beispiele), MNS5 bis MNS8 und die Zeilen 
 |--------|-----------|
 | Wikipedia (en), Mansi alphabets: https://en.wikipedia.org/wiki/Mansi_alphabet | vollständig (mit Auslassungen der Seite) |
 | Omniglot: https://www.omniglot.com/writing/mansi.htm | Ausschnitt (Text, Hinweise, Beispieltext; Buchstabentabelle nicht abgerufen), 2026-12-13 |
+| Regelwerk der mansischen Orthografie (Gerasimova, Dinislamova): https://ouipiir.ru/sites/default/files/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BE%D1%80%D1%84%D0%BE%D0%B3%20%D0%BC%D0%B0%D0%BD%D1%81%D0%B8%20%D1%8F%D0%B7%20-%20%D0%93%D0%B5%D1%80%D0%B0%D1%81%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0%20%D0%94%D0%B8%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%BC%D0%BE%D0%B2%D0%B0.pdf | Ausschnitt (Abschnitte zu Е, Ē, Э, Э̄, Ё, Я und zur Weichheit), 2026-12-13 |
 | Fandom: https://languages.fandom.com/wiki/Mansi | nicht gelesen (Abruf am 2026-12-13 ohne Mansi-Inhalt) |
 | KNAB/ISO 9 | nicht gelesen |
 | EURPhon: https://eurphon.info/ | nicht gelesen (Abruf am 2026-12-13 nur Startseite) |
