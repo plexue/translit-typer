@@ -1,49 +1,49 @@
 # Wiesenmari, Zeichenliste
 
-Issue: #412. Hauptdatei: wiesenmari.md. Stand: 2026-12-11. Status: Entwurf.
+Issue: #412. Hauptdatei: wiesenmari.md. Stand: 2026-12-13. Status: Entwurf.
 
 ## Zeichentabelle (Entwurf)
 
-Schrift: Kyrillisch (36 Buchstaben und drei Sonderformen, Wikipedia en, Meadow Mari language, Alphabet). IPA je Buchstabe nennt die Quelle nicht. W = Wikipedia en. "heute" beschreibt den Code, nicht mit der Engine berechnet. Das einzige Beispiel ist Annahme: Wort der Wikipedia-Einleitung, Eingabe nach den Regeln dieser Datei. Die Spalten "IPA" und "Latein" entfallen.
+Schrift: Kyrillisch (36 Buchstaben und drei Sonderformen). Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11. Quellen: Z = Zorina, Krylova, Jakimova, Mari Language, A Comprehensive Introduction, Kapitel Introduction (Alphabet; Ausschnitt); O = Omniglot, Beispieltext Wiesenmari (Ausschnitt); W = Wikipedia (en), Meadow Mari language (Ausschnitt). Die Quellen der Beispiele stehen hier (ZL-B11): Z, O und die Wiktionary-Wortliste Eastern Mari adjectives. IPA: die Quelle Z gibt Vokale in IPA und Konsonanten in finno-ugrischer Transkription; die IPA-Werte der Konsonanten sind von Hand umgesetzt (Annahme, ZL-Z4). IPA für Ӧ und Щ ist offen (F5). "heute" beschreibt den Code nach Lesen von `src/00-cyrillic-basis.js` und `src/04-cyrillic-more.js`, nicht nach Berechnung. Die Eingaben mit `_` (Ё) sind neu und im Code nicht vorhanden. Beispiele, die in der Quelle nur als Transkription stehen (З, Ф, Х, Ц, Щ), haben eine kyrillische Schreibung, die nicht in der Quelle steht; sie sind Annahme (ZL-B11).
 
-| Nr. | Kyrillisch | Eingabevorschlag | Begründung | Beispiel | Status |
-|-----|------------|------------------|------------|----------|--------|
-| 1 | А а | `a` | W; heute: `a` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 2 | Б б | `b` | W; heute: `b` | - | Entwurf (2026-12-11) |
-| 3 | В в | `v` | W; heute: `v` | - | Entwurf (2026-12-11) |
-| 4 | Г г | `g` | W; heute: `g` | - | Entwurf (2026-12-11) |
-| 5 | Д д | `d` | W; heute: `d` | - | Entwurf (2026-12-11) |
-| 6 | Е е | `e`, `ye` | W; heute: `e`, `ye` | - | Entwurf (2026-12-11) |
-| 7 | Ё ё | `yo` | W; heute: `yo` | - | Entwurf (2026-12-11) |
-| 8 | Ж ж | `zh` | W; heute: `zh` | - | Entwurf (2026-12-11) |
-| 9 | З з | `z` | W; heute: `z` | - | Entwurf (2026-12-11) |
-| 10 | И и | `i` | W; heute: `i` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 11 | Й й | `j` | W; heute: `j` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 12 | К к | `k` | W; heute: `k` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 13 | Л л | `l` | W; heute: `l` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 14 | М м | `m` | W; heute: `m` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 15 | Н н | `n` | W; heute: `n` | - | Entwurf (2026-12-11) |
-| 16 | Ҥ ҥ | `ng`, `ñ` | W; heute vorhanden | - | Entwurf (2026-12-11) |
-| 17 | О о | `o` | W; heute: `o` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 18 | Ӧ ӧ | `ö`, `oe` | W; heute vorhanden | - | Entwurf (2026-12-11) |
-| 19 | П п | `p` | W; heute: `p` | - | Entwurf (2026-12-11) |
-| 20 | Р р | `r` | W; heute: `r` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 21 | С с | `s` | W; heute: `s` | - | Entwurf (2026-12-11) |
-| 22 | Т т | `t` | W; heute: `t` | - | Entwurf (2026-12-11) |
-| 23 | У у | `u` | W; heute: `u` | - | Entwurf (2026-12-11) |
-| 24 | Ӱ ӱ | `ü`, `ue` | W; heute vorhanden | - | Entwurf (2026-12-11) |
-| 25 | Ф ф | `f` | W; heute: `f` | - | Entwurf (2026-12-11) |
-| 26 | Х х | `x`, `h`, `kh` | W; heute: `x`, `h`, `kh` | - | Entwurf (2026-12-11) |
-| 27 | Ц ц | `ts` | W; heute: `ts` | - | Entwurf (2026-12-11) |
-| 28 | Ч ч | `ch` | W; heute: `ch` | - | Entwurf (2026-12-11) |
-| 29 | Ш ш | `sh` | W; heute: `sh` | - | Entwurf (2026-12-11) |
-| 30 | Щ щ | `shch`, `sch` | W; heute: `shch`, `sch` | - | Entwurf (2026-12-11) |
-| 31 | Ъ ъ | `"` | W; heute: `"` | - | Entwurf (2026-12-11) |
-| 32 | Ы ы | `y` | W; heute: `y` | `olyk marij → олык марий` | Entwurf (2026-12-11) |
-| 33 | Ь ь | `'` | W; heute: `'` | - | Entwurf (2026-12-11) |
-| 34 | Э э | `eh` | W; heute: `eh` | - | Entwurf (2026-12-11) |
-| 35 | Ю ю | `yu` | W; heute: `yu` | - | Entwurf (2026-12-11) |
-| 36 | Я я | `ya` | W; heute: `ya` | - | Entwurf (2026-12-11) |
-| 37 | У' у' | offen (F2) | W (Sonderform) | - | Entwurf (2026-12-11) |
-| 38 | А.. а.. | offen (F2) | W (Sonderform) | - | Entwurf (2026-12-11) |
-| 39 | И.. и.. | offen (F2) | W (Sonderform) | - | Entwurf (2026-12-11) |
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
+|-----|---------|-----|--------|---------|-------|------------|----------|--------|
+| 1 | А а | [a] | a | `a` | - | Z; heute: `a` | `ava` → ава; `ladyra` → ладыра | Entwurf (2026-12-13) |
+| 2 | Б б | [b] | b | `b` | - | Z; heute: `b` | `baletlyk` → балетлык; `brazilij` → бразилий | Entwurf (2026-12-13) |
+| 3 | В в | [β], [v] | v | `v` | - | Z; heute: `v` | `ava` → ава; `pravazhe` → праваже | Entwurf (2026-12-13) |
+| 4 | Г г | [ɡ] | g | `g` | - | Z; heute: `g` | `kugu` → кугу; `shoga` → шога | Entwurf (2026-12-13) |
+| 5 | Д д | [d] | d | `d` | - | Z; heute: `d` | `da` → да; `dene` → дене; `tudo` → тудо | Entwurf (2026-12-13) |
+| 6 | Е е | [e], [je] | e | `e`, `ye` | Kontext e (MHR5; Regeltyp offen, F4) | Z; MHR5; heute: `e`, `ye` | `yesh` → еш; `dene` → дене | Entwurf (2026-12-13) |
+| 7 | Ё ё | [o], [jo] | yo | `jo_`, `yo_` | - | Z (nur in Lehnwörtern); MHR9; heute: `yo`, `jo` (`jo` ergibt й+о) | `jo_rshik` → ёршик; `samolyo_t` → самолёт | Entwurf (2026-12-13) |
+| 8 | Ж ж | [ʒ] | zh | `zh` | - | Z; heute: `zh` | `lümnerzhe` → лӱмнерже; `pravazhe` → праваже | Entwurf (2026-12-13) |
+| 9 | З з | [z] | z | `z` | - | Z; heute: `z` | `izi` → изи; `kagaz` → кагаз | Annahme (2026-12-13) |
+| 10 | И и | [i] | i | `i` | - | Z; heute: `i` | `ik` → ик; `iktör` → иктӧр | Entwurf (2026-12-13) |
+| 11 | Й й | [j] | j | `j` | - | Z; heute: `j` | `joshkar` → йошкар; `jyr''yuzh` → йыръюж | Entwurf (2026-12-13) |
+| 12 | К к | [k] | k | `k` | - | Z; heute: `k` | `kugu` → кугу; `kushkesh` → кушкеш | Entwurf (2026-12-13) |
+| 13 | Л л | [l] | l | `l` | - | Z; heute: `l` | `ladyra` → ладыра; `ulo` → уло | Entwurf (2026-12-13) |
+| 14 | М м | [m] | m | `m` | - | Z; heute: `m` | `memnan` → мемнан; `namysysht` → намысышт | Entwurf (2026-12-13) |
+| 15 | Н н | [n] | n | `n` | - | Z; heute: `n` | `nuno` → нуно; `dene` → дене | Entwurf (2026-12-13) |
+| 16 | Ҥ ҥ | [ŋ] | ñ | `ng`, `ñ` | - | Z; heute vorhanden | `yeng` → еҥ; `pusheñge` → пушеҥге | Entwurf (2026-12-13) |
+| 17 | О о | [o] | o | `o` | - | Z; heute: `o` | `oto` → ото; `tudo` → тудо | Entwurf (2026-12-13) |
+| 18 | Ӧ ӧ | [ø] | ö | `oe`, `ö` | - | Z; heute vorhanden | `iktör` → иктӧр; `pör''yeng` → пӧръеҥ | Entwurf (2026-12-13) |
+| 19 | П п | [p] | p | `p` | - | Z; heute: `p` | `pravazhe` → праваже; `pusheñge` → пушеҥге | Entwurf (2026-12-13) |
+| 20 | Р р | [r] | r | `r` | - | Z; heute: `r` | `eryk` → эрык; `ladyra` → ладыра | Entwurf (2026-12-13) |
+| 21 | С с | [s] | s | `s` | - | Z; heute: `s` | `seryshte` → серыште; `sehr` → сэр | Entwurf (2026-12-13) |
+| 22 | Т т | [t] | t | `t` | - | Z; heute: `t` | `tudo` → тудо; `tushto` → тушто | Entwurf (2026-12-13) |
+| 23 | У у | [u] | u | `u` | - | Z; heute: `u` | `ulo` → уло; `nuno` → нуно | Entwurf (2026-12-13) |
+| 24 | Ӱ ӱ | [y] | ü | `ue`, `ü` | - | Z; heute vorhanden | `lümnerzhe` → лӱмнерже; `shülysh` → шӱлыш; `küren` → кӱрен | Entwurf (2026-12-13) |
+| 25 | Ф ф | [f] | f | `f` | - | Z (nur in Lehnwörtern); heute: `f` | `fakt` → факт; `shef` → шеф | Annahme (2026-12-13) |
+| 26 | Х х | [χ] | x | `x`, `h`, `kh` | - | Z (nur in Lehnwörtern); heute: `x`, `h`, `kh` | `xor` → хор; `kolkhoz` → колхоз | Annahme (2026-12-13) |
+| 27 | Ц ц | [t͡s] | c | `c` | - | Z (nur in Lehnwörtern); MHR6; heute: `ts` | `cex` → цех; `akcent` → акцент | Annahme (2026-12-13) |
+| 28 | Ч ч | [t͡ɕ] | ch | `ch` | - | Z; heute: `ch` | `chyla` → чыла; `shochesh` → шочеш | Entwurf (2026-12-13) |
+| 29 | Ш ш | [ʃ] | sh | `sh` | - | Z; heute: `sh` | `shke` → шке; `shochesh` → шочеш | Entwurf (2026-12-13) |
+| 30 | Щ щ | [ɕ] | shch | `shch` | - | Z (nur in Lehnwörtern); MHR7; heute: `shch`, `sch` | `borshch` → борщ | Annahme (2026-12-13) |
+| 31 | Ъ ъ | - | `''` | `''`, ``` `` ``` | - | Z (Hartzeichen); MHR8; heute: `"` | `pör''yeng` → пӧръеҥ; `jyr''yuzh` → йыръюж | Entwurf (2026-12-13) |
+| 32 | Ы ы | [ɤ̘] | y | `y` | - | Z; heute: `y` | `chyla` → чыла; `yshtyshash` → ыштышаш; `ulyt` → улыт | Entwurf (2026-12-13) |
+| 33 | Ь ь | - | `'` | `'`, `` ` `` | - | Z (Weichzeichen); MHR8; heute: `'` | `lager'` → лагерь; `kol'mo` → кольмо | Entwurf (2026-12-13) |
+| 34 | Э э | [e] | eh | `eh`, `e` | Kontext e (MHR5; Regeltyp offen, F4) | Z; MHR5; heute: `eh` | `elyshte` → элыште; `poet` → поэт; `sehr` → сэр | Entwurf (2026-12-13) |
+| 35 | Ю ю | [u], [ju] | yu | `yu` | - | Z; heute: `yu` | `yuzh` → юж; `lyuvyra` → лювыра | Entwurf (2026-12-13) |
+| 36 | Я я | [a], [ja] | ya | `ya` | - | Z; heute: `ya` | `yal` → ял; `arnya` → арня | Entwurf (2026-12-13) |
+| 37 | У' у' | - | - | - | - | W (Sonderform, ohne Erläuterung; F2) | - | Entwurf (2026-12-13) |
+| 38 | А.. а.. | - | - | - | - | W (Sonderform, ohne Erläuterung; F2) | - | Entwurf (2026-12-13) |
+| 39 | И.. и.. | - | - | - | - | W (Sonderform, ohne Erläuterung; F2) | - | Entwurf (2026-12-13) |
