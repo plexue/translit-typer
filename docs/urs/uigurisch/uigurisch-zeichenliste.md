@@ -49,43 +49,50 @@ Eingabe und "heute": Stand der Karte `ugar` in `src/35n-uyghur-arabic.js` (Blob 
 
 ## Kyrillisch (Schema `ug`)
 
-Quelle: Wikipedia (en), Uyghur Cyrillic alphabet (Ausschnitt; IPA aus der Buchstabentabelle). Eingabe: Schema `ug` ("heute"). Beispiele fehlen ("-"). Alle Zeilen: Entwurf (2026-12-11). Die Spalte Latein nennt die erste Eingabe als Grundform (Annahme, ZL-Z10); sie war vorher "-".
+Quellen: Wikipedia (en), Uyghur Cyrillic alphabet (Ausschnitt; IPA aus der Buchstabentabelle); Kontovas, Reading Uyghur (nur als Suchausschnitt gelesen; Zuordnung von ULY `j` und `zh`). Nicht gelesen: languages.fandom.com, eurphon.info.
+
+Eingabe und "heute": Stand des Schemas `ug` und der Basis `cyr` (`src/00-cyrillic-basis.js`, Blob `fca42519`). Änderungen nach Nutzerentscheidung (2026-12-13) stehen in der Begründung. IPA in eckigen Klammern (ZL-Z11); g als ɡ, Affrikaten mit Bogen. Beispiele fehlen ("-"); ZL-B10 ist offen. Die Spalte Latein nennt die erste Eingabe als Grundform (Annahme, ZL-Z10). Nr. 37 bis 41 sind Lehnwortbuchstaben (ZL-Z3), die das Schema erzeugt; IPA "-", weil keine gelesene Quelle einen uigurischen Lautwert nennt (ZL-Z4 offen).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | А а | ɑ, a | `a` | `a` | - | heute: a | - | Entwurf (2026-12-11) |
-| 2 | Ә ә | ɛ, æ | `ae` | `ae`, `ä` | - | heute: ae, ä | - | Entwurf (2026-12-11) |
-| 3 | Б б | b | `b` | `b` | - | heute: b | - | Entwurf (2026-12-11) |
-| 4 | В в | w, v | `v` | `v` | - | heute: v | - | Entwurf (2026-12-11) |
-| 5 | Г г | g | `g` | `g` | - | heute: g | - | Entwurf (2026-12-11) |
-| 6 | Ғ ғ | ʁ, ɣ | `gh` | `gh` | - | heute: gh | - | Entwurf (2026-12-11) |
-| 7 | Д д | d | `d` | `d` | - | heute: d | - | Entwurf (2026-12-11) |
-| 8 | Е е | e | `e` | `e`, `ye` | - | heute: e, ye | - | Entwurf (2026-12-11) |
-| 9 | Ё ё | jo | `yo` | `yo` | - | heute: yo (jo ergibt жо) | - | Entwurf (2026-12-11) |
-| 10 | Ж ж | ʒ | `j` | `j`, `zh` | - | heute: j, zh | - | Entwurf (2026-12-11) |
-| 11 | Җ җ | dʒ | `-` | `-` | - | heute: keine Taste im Schema | - | Entwurf (2026-12-11) |
-| 12 | З з | z | `z` | `z` | - | heute: z | - | Entwurf (2026-12-11) |
-| 13 | И и | i, ɨ | `i` | `i` | - | heute: i | - | Entwurf (2026-12-11) |
-| 14 | Й й | j | `y` | `y` | - | heute: y | - | Entwurf (2026-12-11) |
-| 15 | К к | k | `k` | `k` | - | heute: k | - | Entwurf (2026-12-11) |
-| 16 | Қ қ | q | `q` | `q` | - | heute: q | - | Entwurf (2026-12-11) |
-| 17 | Л л | l | `l` | `l` | - | heute: l | - | Entwurf (2026-12-11) |
-| 18 | М м | m | `m` | `m` | - | heute: m | - | Entwurf (2026-12-11) |
-| 19 | Н н | n | `n` | `n` | - | heute: n | - | Entwurf (2026-12-11) |
-| 20 | Ң ң | ŋ | `ng` | `ng`, `ñ` | - | heute: ng, ñ | - | Entwurf (2026-12-11) |
-| 21 | О о | o, ɔ | `o` | `o` | - | heute: o | - | Entwurf (2026-12-11) |
-| 22 | Ө ө | ø | `oe` | `oe`, `ö` | - | heute: oe, ö | - | Entwurf (2026-12-11) |
-| 23 | П п | p | `p` | `p` | - | heute: p | - | Entwurf (2026-12-11) |
-| 24 | Р р | r, ɾ | `r` | `r` | - | heute: r | - | Entwurf (2026-12-11) |
-| 25 | С с | s | `s` | `s` | - | heute: s | - | Entwurf (2026-12-11) |
-| 26 | Т т | t | `t` | `t` | - | heute: t | - | Entwurf (2026-12-11) |
-| 27 | У у | u, ʊ | `u` | `u` | - | heute: u | - | Entwurf (2026-12-11) |
-| 28 | Ү ү | y, ʏ | `ue` | `ue`, `ü` | - | heute: ue, ü | - | Entwurf (2026-12-11) |
-| 29 | Ф ф | f, ɸ | `f` | `f` | - | heute: f | - | Entwurf (2026-12-11) |
-| 30 | Х х | χ, x | `x` | `x`, `kh` | - | heute: x, kh (h ergibt һ) | - | Entwurf (2026-12-11) |
-| 31 | Һ һ | h, ɦ | `h` | `h` | - | heute: h | - | Entwurf (2026-12-11) |
-| 32 | Ц ц | t͡s | `ts` | `ts` | - | heute: ts | - | Entwurf (2026-12-11) |
-| 33 | Ч ч | t͡ʃ | `ch` | `ch` | - | heute: ch | - | Entwurf (2026-12-11) |
-| 34 | Ш ш | ʃ | `sh` | `sh` | - | heute: sh | - | Entwurf (2026-12-11) |
-| 35 | Ю ю | ju | `yu` | `yu` | - | heute: yu (ju ergibt жу) | - | Entwurf (2026-12-11) |
-| 36 | Я я | ja | `ya` | `ya` | - | heute: ya (ja ergibt жа) | - | Entwurf (2026-12-11) |
+| 1 | А а | [ɑ], [a] | `a` | `a` | - | heute: a | - | Entwurf (2026-12-11) |
+| 2 | Ә ә | [ɛ], [æ] | `ae` | `ae`, `ä` | - | heute: ae, ä | - | Entwurf (2026-12-11) |
+| 3 | Б б | [b] | `b` | `b` | - | heute: b | - | Entwurf (2026-12-11) |
+| 4 | В в | [w], [v] | `v` | `v` | - | heute: v | - | Entwurf (2026-12-11) |
+| 5 | Г г | [ɡ] | `g` | `g` | - | heute: g | - | Entwurf (2026-12-13) |
+| 6 | Ғ ғ | [ʁ], [ɣ] | `gh` | `gh` | - | heute: gh | - | Entwurf (2026-12-11) |
+| 7 | Д д | [d] | `d` | `d` | - | heute: d | - | Entwurf (2026-12-11) |
+| 8 | Е е | [e] | `e` | `e`, `ye` | - | heute: e, ye; je ergibt künftig җе (heute же) | - | Entwurf (2026-12-13) |
+| 9 | Ё ё | [jo] | `yo` | `yo` | - | heute: yo; jo ergibt künftig җо (heute жо) | - | Entwurf (2026-12-13) |
+| 10 | Ж ж | [ʒ] | `zh` | `zh` | - | heute: j, zh; neu nur zh (Nutzer, 2026-12-13) | - | Entwurf (2026-12-13) |
+| 11 | Җ җ | [d͡ʒ] | `j` | `j` | - | heute: keine Taste; neu j (Nutzer, 2026-12-13); ULY j entspricht җ (Kontovas) | - | Entwurf (2026-12-13) |
+| 12 | З з | [z] | `z` | `z` | - | heute: z | - | Entwurf (2026-12-11) |
+| 13 | И и | [i], [ɨ] | `i` | `i` | - | heute: i | - | Entwurf (2026-12-11) |
+| 14 | Й й | [j] | `y` | `y` | - | heute: y | - | Entwurf (2026-12-11) |
+| 15 | К к | [k] | `k` | `k` | - | heute: k | - | Entwurf (2026-12-11) |
+| 16 | Қ қ | [q] | `q` | `q` | - | heute: q | - | Entwurf (2026-12-11) |
+| 17 | Л л | [l] | `l` | `l` | - | heute: l | - | Entwurf (2026-12-11) |
+| 18 | М м | [m] | `m` | `m` | - | heute: m | - | Entwurf (2026-12-11) |
+| 19 | Н н | [n] | `n` | `n` | - | heute: n | - | Entwurf (2026-12-11) |
+| 20 | Ң ң | [ŋ] | `ng` | `ng`, `ñ` | - | heute: ng, ñ | - | Entwurf (2026-12-11) |
+| 21 | О о | [o], [ɔ] | `o` | `o` | - | heute: o | - | Entwurf (2026-12-11) |
+| 22 | Ө ө | [ø] | `oe` | `oe`, `ö` | - | heute: oe, ö | - | Entwurf (2026-12-11) |
+| 23 | П п | [p] | `p` | `p` | - | heute: p | - | Entwurf (2026-12-11) |
+| 24 | Р р | [r], [ɾ] | `r` | `r` | - | heute: r | - | Entwurf (2026-12-11) |
+| 25 | С с | [s] | `s` | `s` | - | heute: s | - | Entwurf (2026-12-11) |
+| 26 | Т т | [t] | `t` | `t` | - | heute: t | - | Entwurf (2026-12-11) |
+| 27 | У у | [u], [ʊ] | `u` | `u` | - | heute: u | - | Entwurf (2026-12-11) |
+| 28 | Ү ү | [y], [ʏ] | `ue` | `ue`, `ü` | - | heute: ue, ü | - | Entwurf (2026-12-11) |
+| 29 | Ф ф | [f], [ɸ] | `f` | `f` | - | heute: f | - | Entwurf (2026-12-11) |
+| 30 | Х х | [χ], [x] | `x` | `x`, `kh` | - | heute: x, kh (h ergibt һ) | - | Entwurf (2026-12-11) |
+| 31 | Һ һ | [h], [ɦ] | `h` | `h` | - | heute: h | - | Entwurf (2026-12-11) |
+| 32 | Ц ц | [t͡s] | `ts` | `ts` | - | heute: ts | - | Entwurf (2026-12-11) |
+| 33 | Ч ч | [t͡ʃ] | `ch` | `ch` | - | heute: ch | - | Entwurf (2026-12-11) |
+| 34 | Ш ш | [ʃ] | `sh` | `sh` | - | heute: sh | - | Entwurf (2026-12-11) |
+| 35 | Ю ю | [ju] | `yu` | `yu` | - | heute: yu; ju ergibt künftig җу (heute жу) | - | Entwurf (2026-12-13) |
+| 36 | Я я | [ja] | `ya` | `ya` | - | heute: ya; ja ergibt künftig җа (heute жа) | - | Entwurf (2026-12-13) |
+| 37 | Ы ы | - | `ı` | `ı` | - | heute: ı; Lehnwortbuchstabe; Zuordnung aus dem Schema, kein Beleg gelesen | - | Annahme (2026-12-13) |
+| 38 | Э э | - | `eh` | `eh` | - | heute: eh (Basis `cyr`); Lehnwortbuchstabe; Zuordnung aus dem Schema, kein Beleg gelesen | - | Annahme (2026-12-13) |
+| 39 | Щ щ | - | `shch` | `shch`, `sch` | - | heute: shch, sch (Basis `cyr`); Lehnwortbuchstabe; Zuordnung aus dem Schema, kein Beleg gelesen | - | Annahme (2026-12-13) |
+| 40 | Ъ ъ | - | `"` | `"` | - | heute: `"` (Basis `cyr`); Lehnwortbuchstabe; Zuordnung aus dem Schema, kein Beleg gelesen | - | Annahme (2026-12-13) |
+| 41 | Ь ь | - | `'` | `'` | - | heute: `'` (Basis `cyr`); Lehnwortbuchstabe; Zuordnung aus dem Schema, kein Beleg gelesen | - | Annahme (2026-12-13) |
