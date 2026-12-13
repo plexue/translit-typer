@@ -19,11 +19,14 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E3 | Latein | Spalte Latein = Latein-Spalte der Phonemtabelle der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | Kürzel | `ddd` → `ddo` (ISO 639-3 für Dido laut SIL Global; `ddd` ist dort Dongotono) | Annahme | 2026-12-12 |
-| E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` sind offen (F8). Gilt, soweit abweichend, statt E4 | Entwurf | 2026-12-12 |
-| E7 | Zeichen ʼ | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `\'`; Ausgabezeichen offen (U+0027 oder U+02BC), siehe F6 | Entwurf | 2026-12-12 |
+| E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` bleiben (E11). Gilt, soweit abweichend, statt E4 | Entwurf | 2026-12-12 |
+| E7 | Zeichen ʼ | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `\'`; Ausgabezeichen U+0027 (E12) | Entwurf | 2026-12-12 |
 | E8 | Beispiele | Lateinische Wörter aus dem Tsez Annotated Corpus Project und Wikipedia; die kyrillische Form ist meist nach dem Schema abgeleitet und so gekennzeichnet | Entwurf | 2026-12-12 |
 | E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Entwurf | 2026-12-13 |
 | E10 | Taste `xj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). Das Schema ist noch nicht geändert | Entwurf | 2026-12-13 |
+| E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Überlappungen in der Engine nicht geprüft | Entwurf | 2026-12-13 |
+| E12 | Ausgabe von Nr. 44 | `\'` gibt den ASCII-Apostroph U+0027 aus (F6). In den gelesenen Quellen ist kein kyrillisches Beispiel belegt; Nr. 44 trägt diesen Hinweis | Annahme | 2026-12-13 |
+| E13 | Tasten für ь und ъ | ь liegt auf einem Backtick, ъ auf zwei Backticks; щ, ы, ъ bleiben für Lehnwörter (F5) | Entwurf | 2026-12-13 |
 
 ## Quellen (Lesestand)
 

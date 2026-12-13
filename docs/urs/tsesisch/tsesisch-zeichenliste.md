@@ -36,16 +36,16 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 30 | Тӏ тӏ | tʼ | tʼ | `t'` | F1; wie Awarisch; vorher `t` plus `\|` | тӏетӏа „melken“ (Wikipedia ru) | Entwurf |
 | 31 | У у | u | u | `u` | Quelle | ужи „Junge, Sohn“ (abgeleitet aus uži, Korpus) | Entwurf |
 | 32 | Ф ф | - | - | `f` | nur in Fremdwörtern, ohne IPA in der Quelle | - | Entwurf |
-| 33 | Х х | χ | x | `x` | wie Awarisch; `kh` entfällt (F8) | хан „König“ (abgeleitet aus xan, Korpus) | Entwurf |
+| 33 | Х х | χ | x | `x`, `kh` | wie Awarisch (`x`); `kh` zusätzlich behalten (F8, Nutzer 2026-12-13) | хан „König“ (abgeleitet aus xan, Korpus) | Entwurf |
 | 34 | Хъ хъ | q͡χ | q | `qx` | wie Awarisch; vorher `xq` | хъаци „Brennholz“ (abgeleitet aus qaci, Korpus) | Entwurf |
 | 35 | Хӏ хӏ | ħ | ħ | `xh` | wie Awarisch; vorher `x` plus `\|` | хӏон „Berg“ (abgeleitet aus ħon, Korpus) | Entwurf |
-| 36 | Ц ц | t͡s | c | `c` | wie Awarisch; `ts` entfällt (F8) | цей „Adler“ (abgeleitet aus cey, Korpus) | Entwurf |
-| 37 | Цӏ цӏ | t͡sʼ | cʼ | `c'` | F1; wie Awarisch; vorher `c` oder `ts` plus `\|` | оцӏцӏино „zehn“ (abgeleitet aus ocʼcʼino, Wikipedia en) | Entwurf |
+| 36 | Ц ц | t͡s | c | `c`, `ts` | wie Awarisch (`c`); `ts` zusätzlich behalten (F8, Nutzer 2026-12-13) | цей „Adler“ (abgeleitet aus cey, Korpus) | Entwurf |
+| 37 | Цӏ цӏ | t͡sʼ | cʼ | `c'`, `ts'` | F1; wie Awarisch; `ts'` zusätzlich (F8, Nutzer 2026-12-13); vorher `c` oder `ts` plus `\|` | оцӏцӏино „zehn“ (abgeleitet aus ocʼcʼino, Wikipedia en) | Entwurf |
 | 38 | Ч ч | t͡ʃ | č | `ch` | Quelle | эчруни „alt“ (abgeleitet aus ečruni, Korpus) | Entwurf |
 | 39 | Чӏ чӏ | t͡ʃʼ | čʼ | `ch'` | F1; wie Awarisch; vorher `ch` plus `\|` | чӏикай „Spiegel“ (abgeleitet aus čʼikay, Glossenzeile des Korpus) | Entwurf |
 | 40 | Ш ш | ʃ | š | `sh` | Quelle | бишон „hundert“ (abgeleitet aus bišon, Wikipedia en) | Entwurf |
 | 41 | Э э | e̞ | e | `eh`, `e` am Wortanfang | wie Awarisch; am Wortanfang steht э | энив „Mutter“ (abgeleitet aus eniw, Korpus) | Entwurf |
 | 42 | Ю ю | - | - | `yu` | Variante von йу | - | Entwurf |
 | 43 | Я я | - | - | `ya` | Variante von йа | - | Entwurf |
-| 44 | ʼ | - | - | `\'` | Nutzer 2026-12-12: Pharyngalisierung am Silbenende (Cʼ); Ausgabezeichen offen (U+0027 oder U+02BC), F6 | - | Entwurf |
+| 44 | ʼ | - | - | `\'` | Nutzer 2026-12-13: Pharyngalisierung am Silbenende (Cʼ); Ausgabe ASCII-Apostroph U+0027 (F6); in den gelesenen Quellen kein kyrillisches Beispiel belegt | - | Annahme |
 | 45 | Гӏ гӏ | ʕ | ʕ | `g'` | F7; wie Awarisch ГӀ; 2023 ergänzt laut Quelle; vorher `g` plus `\|` | гӏомой „Esel“ (abgeleitet aus ʕomoy, Korpus) | Entwurf |
