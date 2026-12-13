@@ -1,6 +1,6 @@
 # Tsesisch (Dido), Zeichenliste
 
-Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe nach Awarisch (`docs/urs/awarisch/awarisch-zeichenliste.md`, vollständig gelesen): `'` ergibt die Palochka ӏ (nach Konsonant der Ejektiv, nach Vokal die Pharyngalisierung am Silbenanfang), Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Eingabe ist hier Entwurf (Nutzer 2026-12-12), bei Awarisch bestätigt. Beispiele: Wörter aus dem Tsez Annotated Corpus Project (Titelliste, Text 22), Wikipedia (en, ru) und Wiktionary. Wo nur die lateinische Form belegt ist, steht "abgeleitet": Die kyrillische Schreibung ist nach dem Schema berechnet, nicht belegt. Die Palochka folgt B3 aus `docs/urs-1.8.8/palochka.md` (Standard "Groß- und Kleinschreibung", F2 Weg A, Nutzer 2026-12-13); in den Beispielen steht ӏ. Alle Zeilen: Entwurf (2026-12-12).
+Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Ausschnitt; Orthographie Alekseev 1993 und Phonemtabelle mit IPA und Latein). Eingabe nach Awarisch (`docs/urs/awarisch/awarisch-zeichenliste.md`, vollständig gelesen): `'` ergibt die Palochka ӏ (nach Konsonant der Ejektiv, nach Vokal die Pharyngalisierung am Silbenanfang), Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Eingabe ist hier Entwurf (Nutzer 2026-12-12), bei Awarisch bestätigt. Beispiele: Wörter aus dem Tsez Annotated Corpus Project (Titelliste, Text 22), Wikipedia (en, ru), Omniglot (Beispieltext) und LangMap (alle nur als Ausschnitt gelesen). Wo nur die lateinische Form belegt ist, steht "abgeleitet": Die kyrillische Schreibung ist nach dem Schema berechnet, nicht belegt. Die Palochka folgt B3 aus `docs/urs-1.8.8/palochka.md` (Standard "Groß- und Kleinschreibung", F2 Weg A, Nutzer 2026-12-13); in den Beispielen steht ӏ. Alle Zeilen: Entwurf (2026-12-12).
 
 | Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -9,13 +9,13 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 3 | Б б | b | b | `b` | Quelle | бесур-о „Fisch“ (minlang.iling-ran.ru) | Entwurf |
 | 4 | В в | w | w | `v`, `w` | F4, tendenziell ja (Nutzer 2026-12-12); vorher `v` | увоцӏи „14“ (abgeleitet aus uwocʼi) | Entwurf |
 | 5 | Г г | ɡ | g | `g` | Quelle | гед „Kleid, Hemd“ (Wikipedia ru) | Entwurf |
-| 6 | Гъ гъ | ʁ | ɣ | `gh` | wie Awarisch | гъод „Baum, Holz“ (Wiktionary, Bedeutung aus den Kategorien) | Entwurf |
+| 6 | Гъ гъ | ʁ | ɣ | `gh` | wie Awarisch | гъун „Baum“ (LangMap, IPA ʁun) | Entwurf |
 | 7 | Гь гь | h | h | `h` | wie Awarisch | гьудеси „morgig“ (Wikipedia ru) | Entwurf |
-| 8 | Д д | d | d | `d` | Quelle | ди „ich“ (Wiktionary, Dialekte Kidero und Sagada) | Entwurf |
+| 8 | Д д | d | d | `d` | Quelle | ди „ich“ (LangMap; Chalilov, Suchausschnitt) | Entwurf |
 | 9 | Е е | e̞ | e | `e` im Wort, `ye` am Wortanfang | wie Awarisch; am Wortanfang steht э | цез мец (Selbstbezeichnung der Sprache, Wikipedia ru) | Entwurf |
 | 10 | Ё ё | - | yo | `yo` | Variante von йо; kein Beispiel (Nutzer 2026-12-12) | - | Entwurf |
-| 11 | Ж ж | ʒ | ž | `zh` | Quelle | жекӏу „Mann“ (abgeleitet aus žekʼu, Korpus) | Entwurf |
-| 12 | З з | z | z | `z` | Quelle | зирун „Fuchs“ (abgeleitet aus zirun, Korpus) | Entwurf |
+| 11 | Ж ж | ʒ | ž | `zh` | Quelle | жекӏу „Mann“ (LangMap, IPA ʒekʼu) | Entwurf |
+| 12 | З з | z | z | `z` | Quelle | зиру „Fuchs“ (Omniglot, Beispieltext) | Entwurf |
 | 13 | И и | i | i | `i` | Quelle | тутурикӏа „verschmutzen“ (Wikipedia ru) | Entwurf |
 | 14 | Й й | j | y | `j` | Quelle | дидийу „welcher“ (Wikipedia ru) | Entwurf |
 | 15 | К к | k | k | `k` | Nutzer 2026-12-12 | кид „Mädchen“ (abgeleitet aus kid, Beispielsatz zu Tsez) | Entwurf |
