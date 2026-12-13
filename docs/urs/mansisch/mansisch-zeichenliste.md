@@ -42,10 +42,10 @@ Schrift: Kyrillisch (44 Buchstaben, Wikipedia en, Mansi alphabets, Modern alphab
 | 32 | Ч ч | /t͡ʃ/ | `ch` | W; heute: `ch`; nur Namen und Lehnwörter (Omniglot), normale Eingabe | bestätigt (2026-12-13) |
 | 33 | Ш ш | /ʃ/ | `sh` | W; heute: `sh` | bestätigt (2026-12-13) |
 | 34 | Щ щ | /ɕ/ | `shch` | W; heute: `shch`, `sch`; `sch` entfällt (Entscheidung 2026-12-13, Issue #562) | bestätigt (2026-12-13) |
-| 35 | Ъ ъ | /◌./ | zwei Backticks | W; heute: `"`; Entscheidung 2026-12-13 (MNS7) | bestätigt (2026-12-13) |
+| 35 | Ъ ъ | /◌./ | zwei Backticks, `''` | W; heute: `"`; Entscheidung 2026-12-13 (MNS7) | bestätigt (2026-12-13) |
 | 36 | Ы ы | /ə/ | `y` (ы, wenn kein Vokal daneben; MNS6) | W; heute: `y` | bestätigt (2026-12-13) |
 | 37 | Ы̄ ы̄ | - | `yy` | W (kein IPA-Wert); Entscheidung F1 (2026-12-13); heute: Unterstrich, entfällt nach F1 | bestätigt (2026-12-13) |
-| 38 | Ь ь | /◌ʲ/ | ein Backtick | W; heute: `'`; Entscheidung 2026-12-13 (MNS7) | bestätigt (2026-12-13) |
+| 38 | Ь ь | /◌ʲ/ | ein Backtick, `'`| W; heute: `'`; Entscheidung 2026-12-13 (MNS7) | bestätigt (2026-12-13) |
 | 39 | Э э | /e/ | `eh` | W; heute: `eh`; MNS5 (Orthografie, ersetzt die Russisch-Regel) | bestätigt (2026-12-13) |
 | 40 | Э̄ э̄ | /eː/ | `eeh` | W; Entscheidung F1 und MNS5 (2026-12-13); heute: Unterstrich, entfällt nach F1 | bestätigt (2026-12-13) |
 | 41 | Ю ю | /ju/ | `yu`, `ju` (Variante) | W; heute: `yu` | bestätigt (2026-12-13), Grundeingabe und Variante (MNS8) |
