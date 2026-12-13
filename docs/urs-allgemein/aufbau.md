@@ -23,4 +23,3 @@ Stand: 2026-12-12. Status: je Eintrag. Es gilt die Projektanweisung; wo sie schw
 
 - AU-O9: Reihenfolge und Zusammenführung der Mehrfach-Themen je Thema bestätigen.
 - Ob `engine.js` und `src/` Pfade auf `docs/urs-x.y.z/` in Kommentaren tragen: nach dem Umbenennen der Dateien ja; nicht erneut geprüft.
-- Die Projektanweisung verweist auf `docs/urs-allgemein/urs-ordner.md` (Vorgehen beim Auflösen der Versionsordner). Der Verweis muss auf diese Datei zeigen; die Projektanweisung ändert der Nutzer.

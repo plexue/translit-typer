@@ -14,7 +14,7 @@ Die Projektanweisung geht den Regeln in diesem Ordner vor. Wo sie schweigt, gelt
 |---|---|---|
 | `aufbau.md` | Aufbau eines URS-Themas, Ordner `docs/urs/<thema>/`, Umzug der Versionsordner | `AU-` |
 | `zeichenlisten.md` | Spalten der Zeichenlisten (neun Spalten) und Regeln für Beispiele | `ZL-` |
-| `hilfe-und-schema.md` | Weg URS → Hilfeseite und Schema, Format der Zeichenliste, Regeltypen | `HS-` |
+| `hilfe-und-schema.md` | Weg URS → Hilfeseite und Schema, Lesen der Zeichenliste durch den Generator (Spalten: `zeichenlisten.md`), Regeltypen | `HS-` |
 | `eingabe-regeln.md` | Trenner `+` und `\`, Ziffern und `#`, Bestandsaufnahme | `ER-` |
 | `schema-grundsaetze.md` | Grundsätze für jedes Schema (vollständig, pragmatisch) | `SG-` |
 

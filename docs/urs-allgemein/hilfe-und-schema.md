@@ -22,7 +22,7 @@ Auftrag des Nutzers (2026-12-08): "Die Hilfeseiten sollten aus den urs erstellt 
 
 Geltungsbereich: zunächst nur diese zehn Schriften: `hau`, `kkar`, `ks`, `lep`, `mnd`, `shi`, `sw`, `ugar`, `wol`, `xej`; weitere Schriften werden später entschieden. `mnd` hat keinen Regeltyp, nur direkte Zuordnung. Option je Schrift: Variante (`xej`: Moschee-System, Linxia).
 
-Grundverhalten ohne Regeltyp: längster Treffer; Trenner `\`; Vorverarbeitung und weitere Zeichen mit besonderer Bedeutung sind Parameter je Schrift (Beispiele: NFC; typografische Apostrophe zu `'`; Kleinschreibung in `hau` und `wol`; `'` als Träger in `lep`).
+Grundverhalten ohne Regeltyp: längster Treffer; Trenner `+` und `\` (ER-T2, Ausnahmen je Schrift in `eingabe-regeln.md`); Vorverarbeitung und weitere Zeichen mit besonderer Bedeutung sind Parameter je Schrift (Beispiele: NFC; typografische Apostrophe zu `'`; Kleinschreibung in `hau` und `wol`; `'` als Träger in `lep`).
 
 `<thema>.md` enthält die Abschnitte "Regeln" (Parameter je Regeltyp, wie unten) und "Beispiele" (Eingabe und erwartete Ausgabe), die zugleich der Test aus HS-W3 sind. Ein neuer Regeltyp braucht erst eine Entscheidung in `docs/urs-allgemein/`, dann Code.
 
@@ -40,7 +40,6 @@ Grundverhalten ohne Regeltyp: längster Treffer; Trenner `\`; Vorverarbeitung un
 - Regeltyp 7 (`lep`) und den Inhalt der Parameter je Regeltyp bestätigen oder ändern.
 - Die Parameter stammen aus dem Code und sind nicht durch Ausführung geprüft; die Zeichenlisten von Hausa und Kaschmiri sind nicht gelesen.
 - Regeltyp 6 (Ziffern und Satzzeichen): Zielregel in #350 festlegen; `lep` bleibt bis dahin wie es ist.
-- Grundverhalten nennt als Trenner nur `\`. `eingabe-regeln.md` legt `+` und `\` als Trenner fest (ER-T2) mit Ausnahmen je Schrift. Angleichen.
 - Form des Hinweises auf HS-W1 in den abgelösten Dateien festlegen: in der Zeile oder am Kopf der Datei (HS-W8).
 - Generator-Termin festlegen (Meilenstein im Generator-Issue); HS-W9 (4) und (5).
 - Generator als eigenes Issue (`technik`, `perplexity`) anlegen.

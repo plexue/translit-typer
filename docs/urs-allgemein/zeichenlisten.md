@@ -1,6 +1,6 @@
 # Zeichenlisten: Spalten und Beispiele
 
-Stand: 2026-12-12. Status: je Eintrag. Issues: #323 (Spalten), #268 (Beispiele je Region), #540. Es gilt die Projektanweisung. Ersetzt `urs-zeichentabellen.md` (Z2 Rest, Z3, Z4, Z6, Z7, Z9, Z10) und `urs-beispiele.md` (B2 bis B4, B6 bis B11). Kennungen: siehe `README.md`.
+Stand: 2026-12-12. Status: je Eintrag. Issues: #545 (Spalten und Regel in allen Bestandslisten; ersetzt #323), #268 (Beispiele je Region), #540. Es gilt die Projektanweisung. Ersetzt `urs-zeichentabellen.md` (Z2 Rest, Z3, Z4, Z6, Z7, Z9, Z10) und `urs-beispiele.md` (B2 bis B4, B6 bis B11). Kennungen: siehe `README.md`.
 
 ## Spalten
 
@@ -31,6 +31,6 @@ Stand: 2026-12-12. Status: je Eintrag. Issues: #323 (Spalten), #268 (Beispiele j
 ## Offene Punkte
 
 - Erprobung des Formats ZL-Z10 an der Liste Uigurisch (aus `HS-W5`): steht aus.
-- Die Spalten "Latein" und "Regel" fehlen in allen vorhandenen Zeichenlisten. Eigenes Issue (`technik`, `perplexity`, Meilenstein 2.0.0) ist noch nicht angelegt; der Meilenstein 2.0.0 braucht nach der Projektanweisung mindestens zwei konkrete Issues.
+- Die Spalten "Latein" und "Regel" fehlen in allen vorhandenen Zeichenlisten. Umsetzung in Issue #545 (Meilenstein 2.0.0).
 - ZL-B11: Inhalt ausdrücklich bestätigen.
 - ZL-B9: Abgrenzung der Varianten festlegen. Reihenfolge der Regionen der Checkliste in #268 festlegen.
