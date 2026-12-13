@@ -21,12 +21,13 @@ Der Status steht je Eintrag in der Tabelle.
 | E5 | Kürzel | `ddd` → `ddo` (ISO 639-3 für Tsesisch/Dido laut SIL Global, deutscher ISO-Liste und Glottolog `dido1241`; `ddd` ist Dongotono). In `docs/urs-1.8.8/palochka.md` steht noch `ddd`, unverändert | Bestätigt | 2026-12-13 |
 | E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` bleiben (E11). Gilt, soweit abweichend, statt E4. F1 bestätigt (Nutzer 2026-12-13) für die Ejektive und Palochka-Tasten. Abweichungen von Awarisch: Nr. 44 mit `''`, `ts'` und `kh`/`ts` als Zusatz, keine Doppelbuchstaben, kein `x'` (kein Хь im Alphabet) | Bestätigt | 2026-12-13 |
 | E7 | Zeichen ' (U+0027) | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `''` (E12); Ausgabezeichen U+0027 | Bestätigt | 2026-12-13 |
-| E8 | Beispiele | Wörter aus dem Tsez Annotated Corpus Project, Wikipedia, Omniglot (Beispieltext) und LangMap, alle nur als Ausschnitt gelesen; Nr. 6, 8, 11 und 12 sind kyrillisch belegt (Nutzer 2026-12-13), die übrigen kyrillischen Formen meist nach dem Schema abgeleitet und so gekennzeichnet | Entwurf | 2026-12-13 |
+| E8 | Beispiele | Wörter aus dem Tsez Annotated Corpus Project, Wikipedia, Omniglot (Beispieltext und Zahlwörter) und LangMap, alle nur als Ausschnitt gelesen; Nr. 6, 8, 11 und 12 sind kyrillisch belegt (Nutzer 2026-12-13); zwölf abgeleitete Beispiele (Nr. 4, 16, 19, 22, 23, 24, 27, 31, 34, 36, 39, 45) sind durch kyrillisch belegte Omniglot-Wörter ersetzt (Nutzer 2026-12-13); die übrigen kyrillischen Formen meist nach dem Schema abgeleitet und so gekennzeichnet. Omniglot schreibt die Palochka als Ӏ, die Beispiele zeigen ӏ nach B3 | Entwurf | 2026-12-13 |
 | E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Bestätigt | 2026-12-13 |
 | E10 | Tasten `xj` und `kj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). `kj` (кь) entfällt ebenfalls; кь steht auf `tl'` (Nr. 17). Das Schema ist noch nicht geändert | Bestätigt | 2026-12-13 |
 | E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Die Engine nimmt die längste passende Taste; die Folgen к+гь, т+с und ц+гь brauchen `\` (Engine gelesen, Tests nicht ausgeführt) | Bestätigt | 2026-12-13 |
 | E12 | Eingabe und Ausgabe von Nr. 44 | `''` gibt den ASCII-Apostroph U+0027 aus (F6). `\'` wäre ungeeignet: Die Engine überspringt beim Backslash nur diesen selbst, `'` allein ergibt die Palochka. Nach Tasten wie `k'` steht ein Trenner, z. B. `k\''`. In den gelesenen Quellen ist kein kyrillisches Beispiel belegt | Bestätigt | 2026-12-13 |
 | E13 | Tasten für ь, ъ, щ und ы | ь liegt auf einem Backtick, ъ auf zwei Backticks; щ (`shch`, `sch`) und ы (`y`) bleiben; alle vier stehen nicht im Alphabet der Quelle und sind nur für Lehnwörter (F5, Zeichenliste Nr. 46 bis 49) | Bestätigt | 2026-12-13 |
+| E14 | Langes ā | Das lange ā (Nr. 2) ist kyrillisches а plus U+0304, wie im Schema (Nutzer 2026-12-13). Omniglot schreibt das ā in kyrillischen Wörtern vermutlich als lateinisches ā (Codepoint nicht an der Rohdatei geprüft) | Bestätigt | 2026-12-13 |
 
 ## Quellen (Lesestand)
 
@@ -36,7 +37,7 @@ Der Status steht je Eintrag in der Tabelle.
 | Wikipedia (ru), Цезский язык | Abschnitte Письменность und Фонетика gelesen, sonst Ausschnitt |
 | Wikipedia (de) | nicht gelesen |
 | ISO-639-3-Liste (Wikipedia de), Glottolog | Ausschnitt |
-| Omniglot | Ausschnitt |
+| Omniglot (Beispieltext, Zahlwörter) | Ausschnitt |
 | Tsez Annotated Corpus Project (tsezacp.clld.org) | Titelliste und Text 22 gelesen, sonst Ausschnitt |
 | Wiktionary (en) | Ausschnitt |
 | Fandom (languages.fandom.com) | nicht gelesen |
@@ -46,6 +47,7 @@ Der Status steht je Eintrag in der Tabelle.
 | `docs/urs-1.8.8/palochka.md` | vollständig |
 | `src/33a-cyrillic-v65.js`, `src/42d-awarisch.js`, `src/49-generic.js`, `src/43-keysof.js` | vollständig |
 | `src/41-context.js`, `src/00-cyrillic-basis.js` | nicht gelesen |
+| `docs/urs-allgemein/urs-beispiele.md` | nicht gelesen |
 | Hilfeseite | nicht gelesen |
 
 ## Hinweise
@@ -55,7 +57,7 @@ Der Status steht je Eintrag in der Tabelle.
 - Die Quelle nennt 33 Konsonanten und 6 Vokale; die Liste folgt der Buchstabentabelle.
 - Die Quelle beschreibt den Glottalstopp als nicht phonemisch.
 - Die Quelle kennt Pharyngalisierung: am Silbenende als Cʼ (Nr. 44), am Silbenanfang als Palochka nach dem Vokal.
-- Beispiele stehen in der Zeichenliste; die kyrillischen Formen sind meist abgeleitet (E8).
+- Beispiele stehen in der Zeichenliste; die kyrillischen Formen sind teils belegt, teils abgeleitet (E8).
 
 ## Offene Punkte
 
