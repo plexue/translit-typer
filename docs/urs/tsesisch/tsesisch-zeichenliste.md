@@ -20,7 +20,7 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 14 | Й й | j | y | `j` | Quelle | дидийу „welcher“ (Wikipedia ru) | Entwurf |
 | 15 | К к | k | k | `k` | Nutzer 2026-12-12 | кид „Mädchen“ (abgeleitet aus kid, Beispielsatz zu Tsez) | Entwurf |
 | 16 | Къ къ | qʼ | qʼ | `q'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch Къ; vorher `q` | къебед „Schmied“ (abgeleitet aus Qʼebed, Korpus) | Eingabe bestätigt (2026-12-13) |
-| 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; `kj` entfällt (F3, bestätigt Nutzer 2026-12-13); vorher `kj` | микьи „Schaf“ (abgeleitet aus Miƛʼi, Korpus) | Entwurf |
+| 17 | Кь кь | t͡ɬʼ | ƛʼ | `tl'` | wie Awarisch Кь; `kj` entfällt (F3, bestätigt Nutzer 2026-12-13); `tl'` bestätigt (Nutzer 2026-12-13); vorher `kj` | микьи „Schaf“ (abgeleitet aus Miƛʼi, Korpus) | Eingabe bestätigt (2026-12-13) |
 | 18 | Кӏ кӏ | kʼ | kʼ | `k'` | F1, bestätigt (Nutzer 2026-12-13); wie Awarisch; vorher `k` plus `\|` | тутурикӏа „verschmutzen“ (Wikipedia ru) | Eingabe bestätigt (2026-12-13) |
 | 19 | Л л | l | l | `l` | Quelle | Аллах „Gott“, Lehnwort (abgeleitet, Korpus) | Entwurf |
 | 20 | Лъ лъ | ɬ | ł | `lh` | wie Awarisch Лъ; vorher `lq` | лъено „fünf“ (abgeleitet aus łeno, Wikipedia en) | Entwurf |
