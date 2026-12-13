@@ -8,3 +8,8 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 11. entschieden, siehe thai.md E18.
 12. entschieden, siehe thai.md E16; der Abgleich von ็ mit den Silbenregeln erfolgt als Test in #373.
 13. entschieden, siehe thai.md E20 (bestätigt).
+14. entschieden, siehe thai.md E65 (Alt+Pfeiltasten; Enter und Esc Annahme).
+15. entschieden, siehe thai.md E65 (nur Sitzung).
+16. entschieden, siehe thai.md E65 (in den Hinweisen).
+17. entschieden, siehe thai.md E65 (für alle gleichen Wörter).
+18. entschieden, siehe thai.md E65 (Lauftext-Anzeige bleibt in #509 offen).
