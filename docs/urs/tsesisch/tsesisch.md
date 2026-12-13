@@ -21,7 +21,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E5 | Kürzel | `ddd` → `ddo` (ISO 639-3 für Dido laut SIL Global; `ddd` ist dort Dongotono) | Annahme | 2026-12-12 |
 | E6 | Eingabe nach Awarisch | Awarisch ist Vorbild für die Eingabe (Nutzer): `'` ergibt ӏ, ejektive und pharyngale Digraphe wie bei Awarisch, ъ auf zwei Backticks. Die Tasten stehen in `tsesisch-zeichenliste.md`; `kh` und `ts` bleiben (E11). Gilt, soweit abweichend, statt E4 | Entwurf | 2026-12-12 |
 | E7 | Zeichen ʼ | Nr. 44 bleibt in der Liste: Der Apostroph markiert die Pharyngalisierung am Silbenende (Cʼ). Eingabe `\'`; Ausgabezeichen U+0027 (E12) | Entwurf | 2026-12-12 |
-| E8 | Beispiele | Lateinische Wörter aus dem Tsez Annotated Corpus Project und Wikipedia; die kyrillische Form ist meist nach dem Schema abgeleitet und so gekennzeichnet | Entwurf | 2026-12-12 |
+| E8 | Beispiele | Wörter aus dem Tsez Annotated Corpus Project, Wikipedia, Omniglot (Beispieltext) und LangMap, alle nur als Ausschnitt gelesen; Nr. 6, 8, 11 und 12 sind kyrillisch belegt (Nutzer 2026-12-13), die übrigen kyrillischen Formen meist nach dem Schema abgeleitet und so gekennzeichnet | Entwurf | 2026-12-13 |
 | E9 | Palochka | Tsesisch folgt B3 aus `docs/urs-1.8.8/palochka.md` unverändert (Standard "Groß- und Kleinschreibung", Dropdown wie bei allen Schriften); F2 Weg A | Entwurf | 2026-12-13 |
 | E10 | Taste `xj` | `xj` (хь) wird entfernt: Хь steht nicht im Alphabet und fehlt als Laut (F3). Das Schema ist noch nicht geändert | Entwurf | 2026-12-13 |
 | E11 | Zusatztasten `kh`, `ts` | `kh` → х und `ts` → ц bleiben als zusätzliche Eingaben neben `x` und `c`; ebenso `ts'` → цӏ neben `c'` (F8). Überlappungen in der Engine nicht geprüft | Entwurf | 2026-12-13 |
