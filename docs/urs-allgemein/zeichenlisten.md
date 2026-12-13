@@ -34,5 +34,5 @@ Die Nummern ZL-Z1, ZL-Z5, ZL-Z8, ZL-B1 und ZL-B5 werden nicht vergeben (Z1 und Z
 
 - Erprobung des Formats ZL-Z10 an der Liste Uigurisch (aus `HS-W5`): steht aus.
 - Die Spalten "Latein" und "Regel" fehlen in allen vorhandenen Zeichenlisten. Umsetzung in Issue #545 (Meilenstein 2.0.0).
-- ZL-B9: Ordnernamen und Ids bei Sprachen mit Varianten (AU-O2, Beispiel `uigurisch-arabisch`), Abgleich mit H14 und HS-W9 (4).
+- ZL-B9: Abgleich mit H14 und HS-W9 (4).
 - Reihenfolge der Regionen der Checkliste in #268 festlegen.
