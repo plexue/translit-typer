@@ -7,7 +7,7 @@ Stand: 2026-12-13. Status: Entwurf. Quelle: Wikipedia (en), Tsez language (Aussc
 | 1 | А а | a | a | `a` | Quelle | тӏахӏу „Schlinge, Knoten“ (Wikipedia ru) | Entwurf |
 | 2 | А̄ а̄ | aː | ā | `ā`, `aa` | Nutzer 2026-12-12; langes ā nur im Dialekt Tsebari | бесур-ā „Fisch“ (minlang.iling-ran.ru) | Entwurf |
 | 3 | Б б | b | b | `b` | Quelle | бесур-о „Fisch“ (minlang.iling-ran.ru) | Entwurf |
-| 4 | В в | w | w | `v`, `w` | F4, tendenziell ja (Nutzer 2026-12-12); vorher `v` | увоцӏи „14“ (abgeleitet aus uwocʼi) | Entwurf |
+| 4 | В в | w | w | `v`, `w` | F4, bestätigt (Nutzer 2026-12-13); wie Awarisch (`v`, `w`); vorher `v` | увоцӏи „14“ (abgeleitet aus uwocʼi) | Eingabe bestätigt (2026-12-13) |
 | 5 | Г г | ɡ | g | `g` | Quelle | гед „Kleid, Hemd“ (Wikipedia ru) | Entwurf |
 | 6 | Гъ гъ | ʁ | ɣ | `gh` | wie Awarisch | гъун „Baum“ (LangMap, IPA ʁun) | Entwurf |
 | 7 | Гь гь | h | h | `h` | wie Awarisch | гьудеси „morgig“ (Wikipedia ru) | Entwurf |
