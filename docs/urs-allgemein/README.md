@@ -1,6 +1,6 @@
 # URS allgemein: Regeln für die URS-Dateien
 
-Stand: 2026-12-12. Issue: #540. Status: Entwurf.
+Stand: 2026-12-13. Issue: #540. Status: Entwurf.
 
 Dieser Ordner enthält die Regeln für Aufbau und Inhalt der URS. Die Themen selbst (Schriften, Tests, Beispieltexte) liegen in `docs/urs/<thema>/`.
 

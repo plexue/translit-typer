@@ -1,6 +1,6 @@
 # Aufbau der URS
 
-Stand: 2026-12-12. Status: je Eintrag. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Ersetzt `urs-dateien.md` (G1), `urs-ordner.md` (O1 bis O9), `urs-ablage.md` (A1 bis A4) und `urs-benennung.md` (U4, U5). Kennungen: siehe `README.md`.
+Stand: 2026-12-13. Status: je Eintrag. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Ersetzt `urs-dateien.md` (G1), `urs-ordner.md` (O1 bis O9), `urs-ablage.md` (A1 bis A4) und `urs-benennung.md` (U4, U5). Kennungen: siehe `README.md`.
 
 ## Regeln
 
@@ -18,6 +18,8 @@ Stand: 2026-12-12. Status: je Eintrag. Es gilt die Projektanweisung; wo sie schw
 | AU-A | Was kommt nach `docs/`, was darf im Issue oder PR bleiben? | Siehe Projektanweisung, Abschnitt "Entscheidungen" (früher A1 bis A4, bestätigt 2026-12-02). | bestätigt (Projektanweisung) | 2026-12-12 |
 | AU-U4 | Das Wort "Entscheidung" im Fließtext? | Bleibt in Fließtext, Überschriften und Kennungen vorerst unverändert. | bestätigt (Nutzer: Option a) | 2026-12-02 |
 | AU-U5 | Historische Dateien? | `CHANGES.md`, `DONE.md` und `TODO-x.x.x.md` bleiben unverändert; Verweise dort zeigen auf alte Namen. | bestätigt (Nutzer: Option a) | 2026-12-02 |
+
+Die Nummer AU-O8 wird nicht vergeben; die Nummern bleiben unverändert.
 
 ## Offene Punkte
 
