@@ -28,6 +28,7 @@ Der Status steht je Eintrag in der Tabelle.
 | E12 | Eingabe und Ausgabe von Nr. 44 | `''` gibt den ASCII-Apostroph U+0027 aus (F6). `\'` wäre ungeeignet: Die Engine überspringt beim Backslash nur diesen selbst, `'` allein ergibt die Palochka. Nach Tasten wie `k'` steht ein Trenner, z. B. `k\''`. In den gelesenen Quellen ist kein kyrillisches Beispiel belegt | Bestätigt | 2026-12-13 |
 | E13 | Tasten für ь, ъ, щ und ы | ь liegt auf einem Backtick, ъ auf zwei Backticks; щ (`shch`, `sch`) und ы (`y`) bleiben; alle vier stehen nicht im Alphabet der Quelle und sind nur für Lehnwörter (F5, Zeichenliste Nr. 46 bis 49) | Bestätigt | 2026-12-13 |
 | E14 | Langes ā | Das lange ā (Nr. 2) ist kyrillisches а plus U+0304, wie im Schema (Nutzer 2026-12-13). Omniglot schreibt das ā in kyrillischen Wörtern vermutlich als lateinisches ā (Codepoint nicht an der Rohdatei geprüft) | Bestätigt | 2026-12-13 |
+| E15 | IPA | Spalte IPA = IPA-Spalte der Phonemtabelle der Quelle (Wikipedia en, am 2026-12-13 gegengelesen): 40 Zeilen stimmen mit IPA und Latein überein; Nr. 10, 32, 42, 43, 44 und 46 bis 49 haben "-", weil die Tabelle dort kein Phonem nennt. Nur eine Quelle; die Kombinationszeichen (U+031E, U+0361) sind nicht an der Rohdatei geprüft; pharyngalisierte und labialisierte Varianten sind nicht übernommen (Nutzer 2026-12-13) | Bestätigt | 2026-12-13 |
 
 ## Quellen (Lesestand)
 
