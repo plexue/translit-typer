@@ -17,6 +17,7 @@ Alle Einträge sind Entwurf oder Annahme, außer ausdrücklich als bestätigt ge
 | E2 | Ordnername | `krimtatarisch` (Ordner nach der Sprache ohne Schrift, AU-O2). Ersetzt den früheren Namen `krimtatarisch-kyrillisch` (Annahme vom 2026-12-11) | bestätigt (Nutzer) | 2026-12-13 |
 | E3 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E4 | Variante Arabisch | Die arabische Schrift kommt später als Variante dazu, als eigener Abschnitt in der Zeichenliste (ZL-B9). Umfang, Quellen und Eingabe sind offen | bestätigt (Nutzer; Umfang offen) | 2026-12-13 |
+| E5 | Eingabe y und ı | Die Eingabe orientiert sich am krimtatarischen Lateinalphabet (Latein 1992). `ı` ergibt immer ы. `y` ergibt vor a, e, o/ö, u/ü die Buchstaben я, е, ё, ю; й nach einem Vokalbuchstaben ohne folgenden Vokal; ы, wenn kein Vokalbuchstabe daneben steht. `yy` ergibt am Wortanfang und nach einem Vokalbuchstaben й, ы (wie `yı`), nach einem Konsonantbuchstaben ы, й (wie `ıy`). `yyy` und längere Ketten nur mit dem Trenner `\`. Й plus Vokal ergibt sich über den Trenner (`y\a`). Vorbild: Gagausisch F4 (`docs/urs/gagausisch/gagausisch-zeichenliste.md`, Abschnitt B, Blob `a96d580`, vollständig gelesen). Unterschied: я, е, ё, ю sind hier reguläre Buchstaben (Korrespondenztabelle), nicht nur Lehnwörter. Offen: gilt die Regel auch bei der Latein-Eingabe? | bestätigt (Nutzer: Grundsatz, `y` und `ı` kollidieren nicht); Einzelheiten der Regel Annahme, von Hand berechnet | 2026-12-14 |
 
 ## Quellen (Lesestand)
 
