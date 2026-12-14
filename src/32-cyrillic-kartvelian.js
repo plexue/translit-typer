@@ -32,11 +32,11 @@ Object.assign(SCHEMES, {
   nog: { group:"", label:"Nogaisch", map: cyrj({
     c:"ц",gh:"гъ",q:"къ",ng:"нъ","ñ":"нъ",ae:"аь","ä":"аь",oe:"оь","ö":"оь",ue:"уь","ü":"уь",
     x:"х",y:"ы",j:"й" }) },
-  /* Krimtatarisch (Kyrillisch): Zuordnung nach docs/urs/krimtatarisch/, kontextabhaengige Regeln (E5 bis E8) in 48e-krimtatarisch.js */
-  crh: { group:"", label:"Krimtatarisch (Kyrillisch)", type:"crh", map: cyr({
+  /* Krimtatarisch (Kyrillisch): Zuordnung nach docs/urs/krimtatarisch/, kontextabhaengige Regeln (E5 bis E8) in 48e-krimtatarisch.js; eh entfaellt (E10) */
+  crh: { group:"", label:"Krimtatarisch (Kyrillisch)", type:"crh", map: (() => { const m = cyr({
     c:"\u0434\u0436",gh:"\u0433\u044a","\u011f":"\u0433\u044a",q:"\u043a\u044a",ng:"\u043d\u044a","\u00f1":"\u043d\u044a",
     dj:"\u0434\u0436","\u00e7":"\u0447","\u015f":"\u0448","\u0131":"\u044b",x:"\u0445",y:"\u044b",j:"\u0436",
-    je:"\u0436\u0435",jo:"\u0436\u043e",ju:"\u0436\u0443",ja:"\u0436\u0430","\u00f6":"\u0451","\u00fc":"\u044e" }) },
+    je:"\u0436\u0435",jo:"\u0436\u043e",ju:"\u0436\u0443",ja:"\u0436\u0430","\u00f6":"\u0451","\u00fc":"\u044e" }); delete m.eh; return m; })() },
   /* Schorisch: russisches Alphabet plus Ғ Қ Ң Ӧ Ӱ */
   cjs: { group:"", label:"Schorisch", map: cyrj({
     c:"ц",gh:"ғ",q:"қ",ng:"ң","ñ":"ң",oe:"ӧ","ö":"ӧ",ue:"ӱ","ü":"ӱ",x:"х",y:"ы",j:"й" }) },
