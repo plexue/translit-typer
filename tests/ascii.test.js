@@ -55,7 +55,7 @@ const ALTLASTEN = {
   "src/29e-arabic-b.js": 46,
   "src/30-historic-europe.js": 552,
   "src/31-bopomofo-lisu.js": 156,
-  "src/32-cyrillic-kartvelian.js": 597,
+  "src/32-cyrillic-kartvelian.js": 565,
   "src/32a-kartvelian.js": 59,
   "src/33-south-asia-more.js": 7,
   "src/33a-cyrillic-v65.js": 1504,
