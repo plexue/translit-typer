@@ -44,7 +44,7 @@ IPA: über die Korrespondenztabelle abgeleitet (Kyrillisch, Latein 1992, IPA der
 | 32 | Ъ ъ | - | - | " | heute: " | - | Entwurf |
 | 33 | Ы ы | ɯ | I ı | y, ı | heute: y, ı | - | Annahme |
 | 34 | Ь ь | - | - | ' | heute: '; ь auch automatisch nach E8 (4): л nach e, i, ö, ü; з, ч, р, с, т, п, н hinter о oder у aus ö oder ü | - | Entwurf |
-| 35 | Э э | - | E e | e, eh | heute: eh; `e` am Wortanfang und nach Vokal (E8 (2)) | - | Entwurf |
+| 35 | Э э | - | E e | e | heute: eh; `eh` entfällt (E10, Nutzer 2026-12-14: `e` plus `h` ergeben е und х); `e` am Wortanfang und nach Vokal (E8 (2)) | - | Entwurf |
 | 36 | Ю ю | y | Ü ü, Yü yü, Yu yu | yu, ü | heute: yu, ju; `ju` entfällt (Folge aus: `j` ergibt ж, Nutzer 2026-12-14); `yu` nach E5; `ü` nach E7: ю, wenn es nicht das erste Vokalzeichen nach Wortanfang oder b, c, g, k, m, p, ş ist | - | Annahme |
 | 37 | Я я | - | Â â, Ya ya | ya | heute: ya, ja; `ja` entfällt (Folge aus: `j` ergibt ж, Nutzer 2026-12-14); `ya` nach E5 | - | Entwurf |
 
