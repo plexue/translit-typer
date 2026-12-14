@@ -2,7 +2,7 @@
 
 Stand: 2026-12-12. Status: Entwurf. Quelle: Wikipedia (en), Kurdish alphabets (Ausschnitt; Alphabetliste und Vergleichstabelle; Latein = Hawar). Eingabe: Vorschlag nach Hawar-Latein (Nutzerwunsch 2026-12-12, Entwurf); "heute" = Schema `kmr`. Beispiele nach `docs/urs-allgemein/urs-beispiele.md`: Eingabe → Ausgabe des Schemas (Entwurf, nicht mit der Engine berechnet), in Klammern die Quelle des Wortes (Thackston, siehe Hinweise zu den Beispielen). Alle Zeilen: Entwurf (2026-12-12). Zeilen 1 bis 40: Alphabetliste der Quelle; Zeilen 41 bis 45: Zusatzzeichen, die nicht in der Alphabetliste stehen (E11, E12, E14). Zeichen mit ʼ: Eingabe als Buchstabe plus ' (ASCII-Apostroph, E8); die Ausgabe ist der ASCII-Apostroph, nicht ʼ.
 
-| Nr. | Kyrillisch | IPA | Latein (Hawar) | Eingabevorschlag | Begründung | Beispiel | Status |
+| Nr. | Kyrillisch | IPA | Latein (Hawar) | Eingabe | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | А а | aː | A a | a | Hawar: A a; heute: a | `sala` → сала; `çarşem` → чаршәм (Thackston) | Entwurf |
 | 2 | Б б | b | B b | b | Hawar: B b; heute: b | `belê` → бәле; `bi` → бь (Thackston) | Entwurf |
