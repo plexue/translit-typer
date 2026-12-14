@@ -1,6 +1,6 @@
 # Kurmandschi (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-12. Status: Entwurf. Issue: #459 (Teil von #386). Branch: `docs-urs-kurmandschi-f1-f4`.
+Stand: 2026-12-12. Status: Entwurf. Issue: #459 (Teil von #386). Branch: `schema-kmr-hawar` (PR #534).
 Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E17 (bestätigt).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
@@ -8,7 +8,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E17 (bestätigt).
 - Schema `kmr` (Label "Kurdisch (Kyrillisch)") in `src/32-cyrillic-kartvelian.js` (Blob `293a839`, Stand main b4c86ca), Basis `cyr` (Russisch).
 - Zusatztasten auf main: `c` → ц, `ä`/`ə`/`ae` → ә, `ö`/`oe` → ӧ, `q` → ԛ, `w` → ԝ, `h` → һ, `x` → х, `y` → й, `j` → й, `` ` `` → ' (ASCII-Apostroph).
 - Für Гʼ, Әʼ, Кʼ, Пʼ, Рʼ, Тʼ, Һʼ, Чʼ gibt es auf main keine eigenen Tasten; ʼ (U+02BC) kommt im Schema nicht vor.
-- Mit diesem PR (Branch `schema-kmr-hawar`; der Code folgt nach der URS): `kmr` wird aus der Zeichenliste neu erzeugt. Basis ist `mk` (nur a, b, v, d, e, z, k, l, m, n, o, p, r, s, t, u, f) statt `cyr`; die Tasten folgen der Spalte Eingabevorschlag (E5 bis E14). `ä`/`ə`/`ae` → ә und `ö`/`oe` → ӧ bleiben als zusätzliche Tasten, weil keine Entscheidung sie ablöst.
+- Mit PR #534 (Branch `schema-kmr-hawar`): `kmr` ist aus der Zeichenliste neu erzeugt. Basis ist `mk` (nur a, b, v, d, e, z, k, l, m, n, o, p, r, s, t, u, f) statt `cyr`; die Tasten folgen der Spalte Eingabevorschlag (E5 bis E17). `ä`/`ə`/`ae` → ә und `ö`/`oe` → ӧ bleiben als zusätzliche Tasten, weil keine Entscheidung sie ablöst.
 - Entfallen mit diesem PR: die Taste `` ` `` (E8: der Marker ist `'`), `ye`, `je`, `ja`, `jo`, `ju`, `yo`, `yu` (E14: я, ё, ю nur mit `ya_`, `yo_`, `yu_`; `ya` ergibt йа), `kh` und der lose `'` (bisher ь).
 - Entschieden nach dem Wegfall der russischen Basis: `kh` ergibt кһ (E15), ein loser `'` bleibt stehen (E16), auch vor e (E17).
 
@@ -63,7 +63,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E17 (bestätigt).
 - Die Alphabetliste der Quelle hat 40 Buchstaben und enthält Лʼ nicht, die Vergleichstabelle enthält Лʼ (Hawar: Ll). Siehe F4.
 - Die Quelle nennt auch das sowjetische Latein (1928 bis 1929 und danach), das arabische und das yezidische Alphabet; sie sind nicht übernommen.
 - Die Quelle führt Э in Klammern als Entsprechung von Ê; die Liste folgt der Alphabetliste. Für die Eingabe klärt E5 das.
-- Beispiele fehlen, bis Quellen dafür gelesen sind.
+- Beispiele: siehe Spalte Beispiel und Abschnitt "Hinweise zu den Beispielen" in `kurmandschi-kyrillisch-zeichenliste.md`. Die Wörter stammen aus Thackston (Ausschnitt), die Eingaben sind aus den Hawar-Vorschlägen rückwärts gebildet und nicht mit der Engine berechnet; für Гʼ, Э, Лʼ, Ц, Ё und Ю gibt es nur Annahme-Beispiele.
 - Links (2026-12-12): [Omniglot, Kurdish](https://www.omniglot.com/writing/kurdish.htm); [Eurphon, Northern Kurdish (Kurmanji)](https://eurphon.info/languages/html?lang_id=250) (Quelle dort: Thackston 2006, Phoneminventar ohne Schrift). Für Fandom ist kein Link gefunden.
 
 ## Offene Punkte
