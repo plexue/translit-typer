@@ -16,8 +16,8 @@ IPA: über die Korrespondenztabelle abgeleitet (Kyrillisch, Latein 1992, IPA der
 | 4 | Г г | g | G g | g | heute: g | - | Annahme |
 | 5 | Гъ гъ | ɣ | Ğ ğ | gh, ğ | heute: gh, ğ | - | Annahme |
 | 6 | Д д | d | D d | d | heute: d | - | Annahme |
-| 7 | Е е | e | E e, Ye ye | e, ye, je | heute: e, ye, je | - | Annahme |
-| 8 | Ё ё | ø | Ö ö, Yö yö, Yo yo | yo, jo | heute: yo, jo | - | Annahme |
+| 7 | Е е | e | E e, Ye ye | e, ye | heute: e, ye, je; `je` entfällt (Folge aus: `j` ergibt ж, Nutzer 2026-12-14); `ye` nach E5 | - | Annahme |
+| 8 | Ё ё | ø | Ö ö, Yö yö, Yo yo | yo | heute: yo, jo; `jo` entfällt (Folge aus: `j` ergibt ж, Nutzer 2026-12-14); `yo` nach E5; `ö` siehe F7 | - | Annahme |
 | 9 | Ж ж | ʒ | J j | j, zh | heute: zh; `j` neu (Nutzer, 2026-12-14: `j` ergibt ж, Latein J = Ж) | - | Annahme |
 | 10 | З з | z | Z z | z | heute: z | - | Annahme |
 | 11 | И и | i, ɪ | İ i | i | heute: i | - | Annahme |
@@ -45,8 +45,8 @@ IPA: über die Korrespondenztabelle abgeleitet (Kyrillisch, Latein 1992, IPA der
 | 33 | Ы ы | ɯ | I ı | y, ı | heute: y, ı | - | Annahme |
 | 34 | Ь ь | - | - | ' | heute: ' | - | Entwurf |
 | 35 | Э э | - | E e | eh | heute: eh | - | Entwurf |
-| 36 | Ю ю | y | Ü ü, Yü yü, Yu yu | yu, ju | heute: yu, ju | - | Annahme |
-| 37 | Я я | - | Â â, Ya ya | ya, ja | heute: ya, ja | - | Entwurf |
+| 36 | Ю ю | y | Ü ü, Yü yü, Yu yu | yu | heute: yu, ju; `ju` entfällt (Folge aus: `j` ergibt ж, Nutzer 2026-12-14); `yu` nach E5; `ü` siehe F6 | - | Annahme |
+| 37 | Я я | - | Â â, Ya ya | ya | heute: ya, ja; `ja` entfällt (Folge aus: `j` ergibt ж, Nutzer 2026-12-14); `ya` nach E5 | - | Entwurf |
 
 ## Arabisch (folgt)
 
