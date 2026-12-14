@@ -18,10 +18,10 @@ IPA: über die Korrespondenztabelle abgeleitet (Kyrillisch, Latein 1992, IPA der
 | 6 | Д д | d | D d | d | heute: d | - | Annahme |
 | 7 | Е е | e | E e, Ye ye | e, ye, je | heute: e, ye, je | - | Annahme |
 | 8 | Ё ё | ø | Ö ö, Yö yö, Yo yo | yo, jo | heute: yo, jo | - | Annahme |
-| 9 | Ж ж | ʒ | J j | zh | heute: zh | - | Annahme |
+| 9 | Ж ж | ʒ | J j | j, zh | heute: zh; `j` neu (Nutzer, 2026-12-14: `j` ergibt ж, Latein J = Ж) | - | Annahme |
 | 10 | З з | z | Z z | z | heute: z | - | Annahme |
 | 11 | И и | i, ɪ | İ i | i | heute: i | - | Annahme |
-| 12 | Й й | j | Y y | j | heute: j | - | Annahme |
+| 12 | Й й | j | Y y | y (Regel E5), yy, y\a | heute: j; `j` entfällt (Nutzer, 2026-12-14: `j` ergibt ж); `y` nach der Regel in E5 | `töley` → тёлей (Wikivoyage uk; ö → ё nach F7 Annahme) | Annahme |
 | 13 | К к | k | K k | k | heute: k | - | Annahme |
 | 14 | Къ къ | q | Q q | q | heute: q | - | Annahme |
 | 15 | Л л | l | L l | l | heute: l | - | Annahme |
