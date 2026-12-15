@@ -1,7 +1,7 @@
 # Kurmandschi (Kyrillisch), Entscheidungen
 
 Stand: 2026-12-12. Status: Entwurf. Issue: #459 (Teil von #386). Branch: `schema-kmr-hawar` (PR #534).
-Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E17 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E18 (bestätigt).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -33,6 +33,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E5 und E7 bis E17 (bestätigt).
 | E15 | kh | `kh` ergibt к plus һ (кһ), ohne Sonderfall; х hat nur die Eingabe `x`. Grundlage: Das Hawar-Alphabet kennt nur `x` (Wikipedia en und de, kurdishwriting.com); das "x = kh" der EKI gehört zu einer Umschrift des Kyrillischen, nicht zum Hawar-Alphabet; alle Ausschnitt | bestätigt | 2026-12-12 |
 | E16 | Loses ' | Ein loser `'` (nicht Teil einer Eingabe mit ʼ) bleibt der ASCII-Apostroph in der Ausgabe (`a'` → а'); er ergibt kein ь mehr, ь ist `i`. Grundlage: E8; Wikipedia (de) (Bedirxan: `'` nur zur Umschrift von ع); Scribd, Kurdish Orthography (Aspiration, ʻayn); alle Ausschnitt | bestätigt | 2026-12-12 |
 | E17 | 'e | `'e` (ʻayn vor e) bekommt keine eigene Taste und ergibt `'` plus ә (`'ә`). Nur `e'` ergibt ә' (Zeile 9). Grundlage: Nutzerentscheidung; Scribd, Kurdish Orthography (Ausschnitt) nennt `'e` als Schreibweise, sie wird nicht übernommen | bestätigt | 2026-12-12 |
+| E18 | IPA bei Е und Э | Die IPA-Spalte der Zeichenliste folgt bei Е und Э der Entscheidung E5: eː steht bei Е (Zeile 7), bei Э (Zeile 38) steht "-". Wikipedia (en) ordnet eː dem Э zu. Grundlage: E5 | bestätigt | 2026-12-14 |
 
 ## Quellen (Lesestand)
 
