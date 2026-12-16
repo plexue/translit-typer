@@ -1,6 +1,6 @@
 # Khmer
 
-Stand 2026-12-15. Status: Entwurf. Issue #466, Meilenstein 1.8.5.
+Stand 2026-12-16. Status: Entwurf. Issue #466, Meilenstein 1.8.5.
 
 Schema: `km` in `src/23-myanmar-khmer.js` (Funktion `convertKhmer`). Weitere Dateien: `khmer-fragen.md` (offene Fragen), `khmer-zeichenliste.md` (Zeichen und Zuordnungen).
 
@@ -17,7 +17,7 @@ Gelesen am 2026-12-11 auf `main` (25a0a9c0), Blob 576c4af1, vollständig.
 
 ## Entscheidungen
 
-Bisher gibt es keine bestätigte Entscheidung.
+Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 
 | Nr. | Gegenstand | Inhalt | Status | Datum |
 |---|---|---|---|---|
@@ -25,7 +25,12 @@ Bisher gibt es keine bestätigte Entscheidung.
 | E2 | Ziel der Eingabe | Offen, siehe F2 in `khmer-fragen.md`. | offen | 2026-12-15 |
 | E3 | Konsonantentasten | Offen, siehe F1. | offen | 2026-12-15 |
 | E4 | Unabhängige Vokale und Zeichen | Offen, siehe F5 und F6. | offen | 2026-12-15 |
-| E5 | Aussprachemodus mit Wörterbuch | Nicht Teil von #466, wäre ein eigenes Issue. Siehe F7 (noch nicht aufgenommen). | Entwurf | 2026-12-15 |
+| E5 | Aussprachemodus mit Wörterbuch | Nicht Teil von #466, wäre ein eigenes Issue. Siehe F7. | Entwurf | 2026-12-15 |
+| E6 | Silbentrenner (Aussprache-Eingabe) | `-` wie bei Thai (E1 in thai.md). | bestätigt | 2026-12-16 |
+| E7 | Vokallänge | Die Länge wird durch Doppelung des ersten Vokalbuchstabens eingegeben (`aa`, `ii`, `ee`), wie E9 in thai.md. | bestätigt | 2026-12-16 |
+| E8 | ASCII-Laute | `ng` für ŋ, `ny` für ɲ, `q` für den Knacklaut (Huffman-Transkription in ASCII). Die Abbildung der übrigen Zeichen folgt mit F8. | bestätigt | 2026-12-16 |
+| E9 | Konverter | Die Konverter ៉ und ៊ entstehen automatisch: Verlangt der Vokalwert eine Reihe, in der der Konsonant kein eigenes Zeichen hat, setzt die Regel den Konverter (`my` → ម៉ី, `sii` → ស៊ី, `paa` → ប៉ា). Ausnahmen aus dem Wörterbuch (Stufe 2) sind eine Annahme. | bestätigt, Ausnahmen Annahme | 2026-12-16 |
+| E10 | Unlesbare Silbe | Eine nicht lesbare Silbe bleibt lateinisch stehen, die übrigen Silben desselben Worts werden umgewandelt (wie E42 in thai.md). | bestätigt | 2026-12-16 |
 
 ## Hinweise
 
@@ -51,13 +56,15 @@ Quellen mit Stand:
 | eurphon, https://eurphon.info/languages/html?lang_id=126 | Ausschnitt |
 | Wiktionary, https://en.wiktionary.org/wiki/Module:km-translit | Ausschnitt |
 | Paiboon, Cambodian for Beginners | OCR-Ausschnitt, nicht vollständig |
-| Huffman, Filippi | nicht gelesen |
+| Huffman, Cambodian System of Writing and Beginning Reader (PDF, 153 Seiten) | Ausschnitt (Glyphen in der Textextraktion teilweise unlesbar) |
+| kaikki.org, Khmer machine-readable dictionary, https://kaikki.org/dictionary/Khmer/index.html | Ausschnitt (Indexseite und einzelne Einträge) |
+| Filippi | nicht gelesen |
 
 Testwörter (Eingabe im Ist-Stand, in einer Python-Nachbildung von `convertKhmer` geprüft, nicht im Browser): អក្សរ `qk_sR`; ខ្មែរ `kh_MaeR`; កម្ពុជា `kM_PuJaa`; មណ្ឌល `MNn_DdL`; ពន្លឺ `PN_Loee`; សន្តិភាព `sN_tiPhaaP`; ជំនឿ `J@Noea`; ទៅ `Tau`.
 
 ## Offene Punkte
 
-- F1 bis F6 in `khmer-fragen.md`, davon zuerst F1 und F2.
-- Tabellen von Paiboon, Sak-Humphry (Table 3), Huffman (Anhang B) und Filippi fehlen.
+- F1 bis F11 in `khmer-fragen.md`, davon zuerst F1 und F2.
+- Tabellen von Paiboon, Sak-Humphry (Table 3), Huffman (Vokaltabelle, Anhang B) und Filippi fehlen oder sind nur als Ausschnitt gelesen.
 - Code-Branch: Ein Branch `version/1.8.5` existiert nicht.
 - Hilfeseite und Schema werden erst nach der URS geändert.
