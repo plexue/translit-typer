@@ -32,6 +32,34 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 | E9 | Konverter | Die Konverter ៉ und ៊ entstehen automatisch: Verlangt der Vokalwert eine Reihe, in der der Konsonant kein eigenes Zeichen hat, setzt die Regel den Konverter (`my` → ម៉ី, `sii` → ស៊ី, `paa` → ប៉ា). Ausnahmen aus dem Wörterbuch (Stufe 2) sind eine Annahme. | bestätigt, Ausnahmen Annahme | 2026-12-16 |
 | E10 | Unlesbare Silbe | Eine nicht lesbare Silbe bleibt lateinisch stehen, die übrigen Silben desselben Worts werden umgewandelt (wie E42 in thai.md). | bestätigt | 2026-12-16 |
 
+## Vokaltabelle (Entwurf)
+
+Stand 2026-12-16, Status je Zeile: Entwurf. Die Eingabenamen sind ein Vorschlag, nicht entschieden (Frage: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai, siehe offene Punkte). Die Reihe richtet sich nach dem Vokalwert (E9). Die IPA-Werte stammen aus Wikipedia (Khmer script), die ASCII-Namen aus GD (Geographic Department).
+
+| Zeichen | a-Reihe IPA | o-Reihe IPA | Eingabe a-Reihe | Eingabe o-Reihe | Quellenlage |
+|---|---|---|---|---|---|
+| ា | aː | iːə | `aa` | `ea` | Wikipedia, GD |
+| ិ | ə, e | ɨ, i | `e` | `i` | Wikipedia, GD, Sok |
+| ី | ej | iː | `ei` | `ii` | alle Quellen übereinstimmend |
+| ឹ | ə | ɨ | `oe` | `ue` | Wikipedia, GD |
+| ឺ | əː | ɨː | `eu` | `ueu` | Wikipedia, GD |
+| ុ | o | u | `o` | `u` | Wikipedia, GD, Sok, Huffman |
+| ូ | oː | uː | `ou` | `uu` | Wikipedia, GD, Huffman |
+| ួ | uə | uə | `uo` | `uo` | Wikipedia, GD |
+| ើ | aə | əː | `aeu` | `eu` | Wikipedia, GD; Kollision mit ឺ (a-Reihe `eu`) |
+| ឿ | ɨə | ɨə | `oea` | `oea` | Wikipedia, GD |
+| ៀ | iə | iə | `ie` | `ie` | Wikipedia, GD |
+| េ | eː | eː | `e` | `e` | Wikipedia, GD, Sok (beide Reihen gleich); Huffman unlesbar |
+| ែ | ae | ɛː | `ae` | `eae` | Wikipedia, GD |
+| ៃ | aj | ej | `ai` | `ey` | GD, Sok, Huffman; die IPA-Spalte bei Wikipedia ist vertauscht |
+| ោ | ao | oː | `ao` | `ou` | Wikipedia, GD; `ou` kollidiert mit ូ (a-Reihe) |
+| ៅ | aɨ | əɨ | `au` | `ov` | Wikipedia, GD; Huffman `aw`/`iw` |
+
+Hinweise zur Tabelle:
+- Die Namen sind noch ohne Doppelung nach E7. Zu klären ist, wie lange und kurze Formen unterschieden werden (GD kennt keine Doppelung).
+- Inhärenter Vokal: ɑː (a-Reihe) und ɔː (o-Reihe) sind von aː (ា) und oː (ោ) verschieden (Wikipedia, Khmer language; Huffman führt zwei `aa` unter den langen Vokalen). Namen offen.
+- Kontextwerte (bei Auslaut oder Diakritikum, nach Huffman Kapitel IV und VII): ុំ `om`/`um`, ាំ `am`/`om`, ំ `am`/`um`, ះ `ah`/`eh`, ិះ `eh`/`ih`, ុះ `oh`/`uh`, ោះ `ah`/`uh`. Sie gehören in die Silbenregeln, nicht in diese Tabelle.
+
 ## Hinweise
 
 Umschriftsysteme (Stand der Recherche):
@@ -50,7 +78,9 @@ Quellen mit Stand:
 | LOC, Khmer Romanization Table 2013, https://www.loc.gov/catdir/cpso/romanization/khmer.doc | gelesen |
 | Sak-Humphry, Colloquial Cambodian (Vorschau, S. xi bis 36) | vollständig bis S. 36, Table 3 (Vokale) nicht enthalten |
 | Wikipedia de, https://de.wikipedia.org/wiki/Khmer-Schrift | Ausschnitt |
-| Wikipedia en, https://en.wikipedia.org/wiki/Khmer_script und https://en.wikipedia.org/wiki/Romanization_of_Khmer | Ausschnitt |
+| Wikipedia en, https://en.wikipedia.org/wiki/Khmer_script und https://en.wikipedia.org/wiki/Romanization_of_Khmer | Ausschnitt (Vokaltabelle gelesen) |
+| Wikipedia en, https://en.wikipedia.org/wiki/Khmer_language | Ausschnitt (Vokaltabelle) |
+| Sok, Basic Khmer, https://openbooks.lib.msu.edu/basickhmer/chapter/vowel-sounds-with-first-and-second-series/ | Ausschnitt (Kapitel 6.5) |
 | Omniglot, https://omniglot.com/writing/khmer.htm | Ausschnitt |
 | Fandom, https://languages.fandom.com/wiki/Khmer | Ausschnitt (ohne Schriftinhalt) |
 | eurphon, https://eurphon.info/languages/html?lang_id=126 | Ausschnitt |
@@ -65,6 +95,7 @@ Testwörter (Eingabe im Ist-Stand, in einer Python-Nachbildung von `convertKhmer
 ## Offene Punkte
 
 - F1 bis F11 in `khmer-fragen.md`, davon zuerst F1 und F2.
+- Vokalnamen: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai (`eu`, `oe`, `ae`, `or`); Namen für den inhärenten Vokal; Kollisionen (ើ o-Reihe und ឺ a-Reihe `eu`, ោ o-Reihe und ូ a-Reihe `ou`).
 - Tabellen von Paiboon, Sak-Humphry (Table 3), Huffman (Vokaltabelle, Anhang B) und Filippi fehlen oder sind nur als Ausschnitt gelesen.
 - Code-Branch: Ein Branch `version/1.8.5` existiert nicht.
 - Hilfeseite und Schema werden erst nach der URS geändert.
