@@ -1,7 +1,8 @@
 # Karatschai-Balkarisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-16. Status: Entwurf. Issue: #453 (Teil von #386). Branch: `docs-urs-karatschai-balkarisch`.
-E4 bis E10 hat der Nutzer am 2026-12-16 ausdrücklich genannt (bestätigt); alle anderen Einträge sind Entwurf oder Annahme.
+Stand: 2026-12-16. Status: Entwurf. Issue: #453 (Teil von #386). Branch: `docs-urs-karatschai-balkarisch`. Meilenstein: 1.8.6 (E12).
+Schema-Ids: `krc` (Standard, Karatschai-Tscherkessien); die Variante Kabardino-Balkarien ist ein Kindschema `krckbr` mit `variantOf: krc` (Name: Annahme, F5), erst nach dem Mechanismus aus #246 (E13).
+E4 bis E12 hat der Nutzer am 2026-12-16 ausdrücklich genannt (bestätigt); alle anderen Einträge sind Entwurf oder Annahme.
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -23,6 +24,10 @@ E4 bis E10 hat der Nutzer am 2026-12-16 ausdrücklich genannt (bestätigt); alle
 | E8 | Э | `e` am Wortanfang ergibt э. `e` an anderer Stelle: F7 | bestätigt (Wortanfang) | 2026-12-16 |
 | E9 | Vordere Vokale und нг | `ü` und `ue` ergeben ю, `ä` und `ae` ergeben я, `oe` ergibt ё (`ö` bleibt), `ñ` ergibt нг | bestätigt | 2026-12-16 |
 | E10 | IPA und Beispiele | IPA je Buchstabe nach Wikipedia (en) und Omniglot. Beispiele aus Omniglot (Artikel 1 der Menschenrechtserklärung), Eingabe → Ausgabe mit einer Nachbildung der Regeln berechnet, nicht mit der Engine | bestätigt (Vorgehen) | 2026-12-16 |
+| E11 | F8 bis F10 | Ja zu allen drei: `ya`, `yu`, `yo` ergeben йа, йу, йо (y-Regel), `ya_`, `yu_`, `yo_` ergeben я, ю, ё, `ye` ergibt е (wie Gagausisch F2 und F3); `w` ergibt у; `ğ` ergibt гъ und `ş` ergibt ш | bestätigt | 2026-12-16 |
+| E12 | Meilenstein | Issue #453 bekommt den Meilenstein 1.8.6 | bestätigt | 2026-12-16 |
+| E13 | Bedingung Variante | Die Variante Kabardino-Balkarien wird erst umgesetzt, wenn der Mechanismus `variantOf` und `variants[].scheme` (Issue #246, Meilenstein 1.8.6) vorhanden ist; bis dahin gilt `krc` allein | Annahme (Lesart des Nutzerauftrags "Variante als Bedingung") | 2026-12-16 |
+| E14 | Format der Zeichenliste | Neun Spalten nach ZL-Z10, IPA nach ZL-Z11, Varianten als Abschnitte nach ZL-B9 (Standard zuerst, weitere Variante nur mit den abweichenden Zeilen, HS-W10) | Annahme (aus `docs/urs-allgemein/zeichenlisten.md`) | 2026-12-16 |
 
 ## Quellen (Lesestand)
 
@@ -36,19 +41,23 @@ E4 bis E10 hat der Nutzer am 2026-12-16 ausdrücklich genannt (bestätigt); alle
 | Eurphon (eurphon.info) | nicht gelesen (nur Startseite, kein Eintrag gefunden) |
 | Rosetta Panglossia, Karachay-Balkar Language (krc) | Ausschnitt (Suchausschnitt) |
 | `src/32-cyrillic-kartvelian.js` (main, Blob `11d12b78`) | vollständig |
+| `src/42b-gagausisch.js`, `src/48d-gagausisch.js`, `src/49-generic.js`, `src/47l-variants.js` (main) | vollständig |
 | `docs/urs/gagausisch/gagausisch.md` und `gagausisch-zeichenliste.md` | vollständig |
-| Hilfeseite | nicht gelesen |
+| `docs/urs-allgemein/hilfe-und-schema.md`, `zeichenlisten.md`, `eingabe-regeln.md`, `schema-grundsaetze.md` | vollständig |
+| `docs/urs-1.8.5/varianten.md` und Issue #246 | vollständig |
+| `src/41-context.js`, `src/43-keysof.js`, Konstante `VOWELS`, Hilfeseite | nicht gelesen |
 
 ## Hinweise
 
 - Ё, Ю und Я stehen laut Quelle in einheimischen Wörtern für [ø], [y], [æ] und in russischen Lehnwörtern für [jo], [ju], [ja].
 - Е am Wortanfang ist [je], Э ist [e]. Anlautendes [æ] wird laut Omniglot э oder а geschrieben (эмир = амир).
 - Die Quelle zeigt auch ein lateinisches Alphabet (1924 bis 1938, historisch) und die Fassung von 1961 bis 1964 mit Ғ, Қ, Ң, Ө, Ү, Җ, Һ und Ў; beide sind nicht übernommen. Omniglot: ў wird oft als у geschrieben; в, ц, щ, ъ und ь stehen nur in russischen Lehnwörtern.
-- Latein bleibt "-" in der Zeichenliste. Der lateinische Beispieltext bei Omniglot nutzt ı für ы, y für й, w für у, ğ für гъ, ş für ш, ñ für нг und q für къ.
+- Die Spalte Latein der Zeichenliste folgt dem lateinischen Beispieltext bei Omniglot: ı für ы, y für й, w für у, ğ für гъ, ş für ш, ñ für нг, q für къ, ü und ö für ю und ё. Wo die gelesenen Quellen kein lateinisches Zeichen nennen, steht die Eingabe als Annahme oder "-".
 - Dialekte: Wikipedia (en) nennt Karatschai-Baksan-Tschegem (ч, дж als [tʃ], [dʒ]) und Malkar ([ts], [z]); die Schriftsprache beruht auf Karatschai-Baksan-Tschegem. Wikipedia (de) nennt zwei Hauptgruppen und fünf Dialekte.
 - ж und дж: In Kabardino-Balkarien wird ж statt дж geschrieben (Wikipedia en, Notiz 1). Omniglot: ж = /dʒ/ im Kabardino-Balkarischen und /ʒ/ im Karatschai-Tscherkessischen; Wikipedia (en) nennt für Karatschai [dʒ]. Widerspruch, siehe F11.
 - Der Blob `293a839` im Ist-Stand ist überholt; auf main (Commit `4f58d52`) hat die Datei `src/32-cyrillic-kartvelian.js` den Blob `11d12b7859c6a72b059f4ee4ffb201e28f890742`.
-- Gagausisch setzt die y-Regel mit eigenen Dateien um (`src/42b-gagausisch.js`, `src/48d-gagausisch.js`, Hook in `src/49-generic.js`); für Karatschai-Balkarisch ist die Umsetzung offen (F12).
+- Umsetzung der Kontextregeln (`y`, `yy`, `e` am Wortanfang): wie Gagausisch über `CTX.<id>` in `convertGeneric` (`src/49-generic.js`), in einer neuen Datei `src/42f-karatschai-balkarisch.js` (Name frei, 42c bis 42e belegt; Annahme). Die Engine zählt auch den Bindestrich als Wortanfang; für F7 muss der Kontext den vorigen Buchstaben prüfen. Der Regeltyp ist in `hilfe-und-schema.md` (HS-W6) nicht vorgesehen, siehe F14.
+- Der Meilenstein 1.8.6 hat laut Liste das Fälligkeitsdatum 2026-12-14 und das Ziel "Tai Viet"; das Datum ist überschritten (Stand 2026-12-16).
 
 ## Offene Punkte
 
