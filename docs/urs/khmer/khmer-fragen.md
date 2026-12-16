@@ -49,3 +49,44 @@ Es fehlen die selbstständigen Vokale (ឥ ឦ ឧ ឩ ឪ ឫ ឬ ឭ ឮ ឯ �
 ## F6 Zeichen
 
 Es fehlen ៈ ៌ ៎ ៏ ៑ sowie ៕ ៖ ៗ ៘ ៙ ៚ ៛. Welche kommen in den Umfang? Der Punkt wird heute nur am Wortende oder vor Leerraum zu ។. Laut T10 (trenner-plus.md) ist `+` in Khmer frei. Soll es ein Khmer-Zeichen tragen?
+
+## Ergänzung 2026-12-16: Aussprache-Eingabe mit Wörterbuch
+
+Anlass: Der Nutzer fragte nach einer Eingabe wie bei Thai Paiboon (Schema `thp`, thai.md). Alle Vorschläge sind Entwurf, nichts ist bestätigt.
+
+Neue Quellen:
+
+| Quelle | Stand |
+|---|---|
+| Huffman, Cambodian System of Writing and Beginning Reader (PDF, 153 Seiten) | Ausschnitt (Kapitel V bis VII, Programmed Reading, Anhang B; Glyphen in der Textextraktion teilweise unlesbar) |
+| Sak-Humphry, Colloquial Cambodian (Vorschau, 36 Seiten) | Ausschnitt (Vokaltabelle fehlt) |
+| kaikki.org, Khmer machine-readable dictionary (Wiktionary, Dump 2026-10-01, 9.563 Wörter) | Ausschnitt (nur Indexseite und einzelne Einträge) |
+| Paiboon, Cambodian for Beginners | Ausschnitt (OCR) |
+
+## F7 Eingabekonzept
+
+Bei Thai besteht `thp` aus Silbenregeln (Rückfall) und einem Wörterbuch (Stufe 2), das die Schreibung bei Mehrdeutigkeit wählt. Soll Khmer dasselbe bekommen, als eigenes Schema (zum Beispiel `kmp`, analog zu E33 in thai.md), während `km` unverändert bleibt? Die Silbenregeln bräuchten die Reihe aus dem Vokalwert (Huffman: `ky` ក ី, `kii` គី), stumme Endzeichen und unausgesprochene Vokale kämen aus dem Wörterbuch.
+
+## F8 Eingabesystem
+
+Welches Lateinsystem tippt der Nutzer? Optionen: Huffman-Transkription in ASCII (phonemisch, `q` für den Knacklaut, Vokalpaare je Reihe), die Wiktionary-Romanisierung (ɑ, ə, ɨ; Feld `forms` mit dem Tag `romanization`) oder UNGEGN (nicht umkehrbar, daher für eindeutige Eingabe ungeeignet). Eine Abbildung der IPA-Zeichen auf ASCII wäre nötig, wie E9 in thai.md.
+
+## F9 Zählzeichen #
+
+Soll `#` wie bei Thai (E23) Varianten desselben Lauts im Kreis durchschalten? Vorschlag für die Gruppen:
+- Auslaut `p`: ប ផ ព ភ.
+- Auslaut `t`: ដ ឋ ឌ ឍ ត ថ ទ ធ.
+- Auslaut `c`: ច ជ.
+- Auslaut `k` oder `q`: ក ខ គ ឃ.
+- Anlaut `tʰ`, 1. Reihe: ថ ឋ; 2. Reihe: ធ ឍ.
+- Selbstständige Vokale statt `q` mit abhängigem Vokal (ឥ, ឧ).
+- Konsonant mit Konverter (ហ្ម usw.).
+Die Reihenfolge je Gruppe soll nach Häufigkeit im Wörterbuch gemessen werden (wie E16). Offen: Wo ein Cluster aspiriert oder nicht aspiriert geschrieben wird (ខ្មែរ gegen ក្មេង), und wie die Fußformen eingegeben werden (bisher `_`).
+
+## F10 Quelle und Lizenz
+
+Wörterbuch: kaikki.org (Wiktionary, CC BY-SA, 9.563 Wörter, etwa halb so viele wie Thai). Häufigkeit: Es gibt keine geprüfte freie Quelle wie Phupha bei Thai. Kandidaten (Lizenz nicht gelesen oder nicht vereinbar): MoEYS 3.000 Wörter (CC BY-NC-SA), SIL khmerlbdict (Lizenz nicht gelesen). Ohne Häufigkeit wäre die Rangfolge bei Homophonen alphabetisch. Welche Quelle, welche Lizenzfolgen (wie E18 und E21 in thai.md)?
+
+## F11 Messung vorab
+
+Vor einer Entscheidung wären an den kaikki-Daten (lokal, wie E62 bei Thai) zu messen: Anteil der Einträge mit Romanisierung, Übereinstimmung mit den Leseregeln aus Huffman, Häufigkeit der Auslautvarianten für die Reihenfolge bei `#`, Zahl der Einträge mit stummen Endzeichen. Soll Perplexity dafür ein Skript (Windows und macOS) liefern?
