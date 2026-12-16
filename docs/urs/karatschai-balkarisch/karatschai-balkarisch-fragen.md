@@ -1,10 +1,19 @@
 # Karatschai-Balkarisch (Kyrillisch), Fragen
 
-Stand: 2026-12-11. Status: Entwurf. Issue: #453. Quellenlage: Wikipedia (en) nur als Ausschnitt, die übrigen Quellen nicht gelesen (siehe `karatschai-balkarisch.md`). Die Fragen sind vorläufig.
+Stand: 2026-12-16. Status: Entwurf. Issue: #453. Quellenlage: siehe `karatschai-balkarisch.md` (Wikipedia en, Wikipedia de, Omniglot und Fandom nur als Ausschnitt; Eurphon und languages.fandom.com nicht gelesen).
 
 | Nr. | Frage | Vorschlag | Status |
 |---|---|---|---|
-| F1 | Nг hat keine eigene Taste und entsteht nur als Folge н + г (`ng`). Soll das so bleiben? | Beibehalten | Entwurf |
+| F1 | Nг hat keine eigene Taste und entsteht als Folge н + г (`ng`). Soll das so bleiben? | Beibehalten; zusätzlich `ñ` (E9) | Entwurf |
 | F2 | `ö` ergibt ё. Passt das zur Quelle (Ё steht in einheimischen Wörtern für [ø])? | Beibehalten | Entwurf |
-| F3 | Das Schema hat keine Tasten für ў und die Zeichen der Fassung von 1961 bis 1964. Aufnehmen? | Nicht aufnehmen | Annahme |
+| F3 | Das Schema hat keine Tasten für ў und die Zeichen der Fassung von 1961 bis 1964. Aufnehmen? Omniglot: ў wird oft als у geschrieben | Nicht aufnehmen | Annahme |
 | F4 | `h` ergibt х (Basis). Die Quelle nennt [h] als Wert von Х; soll es dafür eine eigene Taste geben? | Beibehalten | Entwurf |
+| F5 | Wie heißt die Variante mit ж statt дж in der Auswahl, und wie heißt `krc`? | `krc`: "Karatschai-Balkarisch (Karatschai)"; Variante: "Karatschai-Balkarisch (Kabardino-Balkarien)" | Entwurf |
+| F6 | Welche Buchstaben zählen für die y-Regel (E7) als Vokalbuchstaben? | a, e, ı, i, o, ö, u, ü, ä sowie die kyrillischen Vokalbuchstaben а, е, ё, и, о, у, ы, э, ю, я | Entwurf |
+| F7 | `e` ergibt am Wortanfang э (E8). Was ergibt `e` nach Vokal und nach Nicht-Buchstaben (Leerzeichen, Bindestrich)? Beispiel `bir-birlerine`: Omniglot schreibt бир-бирлерине mit е nach Bindestrich | `e` ergibt э nur am Wortanfang; nach Bindestrich, nach Vokal und nach Konsonant е | Entwurf |
+| F8 | Soll für я, ю, ё und е (Lehnwörter) das Muster von Gagausisch F2 und F3 gelten: `ya`, `yu`, `yo` ergeben йа, йу, йо, я, ю, ё über `ya_`, `yu_`, `yo_`, und `ye` ergibt е? | Ja, wie Gagausisch | Entwurf |
+| F9 | Soll `w` у ergeben (Omniglot-Latein: tuwadıla → тууадыла)? | Ja | Entwurf |
+| F10 | Sollen `ğ` (гъ) und `ş` (ш) als zusätzliche Eingaben gelten (Omniglot-Latein)? | Ja | Entwurf |
+| F11 | Ist ж in Karatschai [ʒ] oder [dʒ]? Wikipedia (en): Karatschai-Baksan-Tschegem [dʒ]; Omniglot: ж = /dʒ/ im Kabardino-Balkarischen und /ʒ/ im Karatschai-Tscherkessischen; Rosetta: Karatschai /ʒ/. Das betrifft nur die IPA-Spalte | IPA [ʒ] (Karatschai) und [dʒ] (Kabardino-Balkarien) nach Omniglot, bis weitere Quellen gelesen sind | Annahme |
+| F12 | Wie wird die y-Regel umgesetzt (Gagausisch: eigene Dateien `src/42b-gagausisch.js`, `src/48d-gagausisch.js`, Hook in `src/49-generic.js`)? Passt sie in die Regeltypen für Hilfeseite und Schema (HS-W6, Mansisch: y-Regel passt in keinen der acht Regeltypen)? | Erst nach Lesen von `docs/urs-allgemein/` und Hilfeseite entscheiden; Code nur nach Einzelbestätigung | Entwurf |
+| F13 | Meilenstein für #453 | Offen (Issue #453 hat keinen) | Entwurf |
