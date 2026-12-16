@@ -60,6 +60,54 @@ Hinweise zur Tabelle:
 - Inhärenter Vokal: ɑː (a-Reihe) und ɔː (o-Reihe) sind von aː (ា) und oː (ោ) verschieden (Wikipedia, Khmer language; Huffman führt zwei `aa` unter den langen Vokalen). Namen offen.
 - Kontextwerte (bei Auslaut oder Diakritikum, nach Huffman Kapitel IV und VII): ុំ `om`/`um`, ាំ `am`/`om`, ំ `am`/`um`, ះ `ah`/`eh`, ិះ `eh`/`ih`, ុះ `oh`/`uh`, ោះ `ah`/`uh`. Sie gehören in die Silbenregeln, nicht in diese Tabelle.
 
+## Testwörter Silbeneingabe (Entwurf)
+
+Stand 2026-12-16, Status: Entwurf. Die Eingaben nutzen die Namen der Vokaltabelle. Abweichend vom Prototyp (Python, nicht im Browser) steht in der Tabelle `e` für េ; der Prototyp nahm `ee`, weil `e` in der a-Reihe auch ិ heißt (Namenskonflikt, offen). Die Doppelung nach E7 ist im Prototyp noch nicht eingebaut. Die Transkriptionen der zweiten Tabelle stammen aus Huffman (Übungen und Charts in Klammern); die Khmer-Schreibung dazu ist gegen Wiktionary (kaikki.org) zu prüfen.
+
+### Im Prototyp simuliert
+
+| Eingabe | Ergebnis | Erwartet | Bewertung |
+|---|---|---|---|
+| `kei` / `kii` | កី / គី | gleich | stimmt |
+| `mei` / `mii` | ម៉ី / មី | gleich | stimmt (Konverter automatisch) |
+| `sei` / `sii` | សី / ស៊ី | gleich | stimmt |
+| `paa` / `pii` | ប៉ា / ពី | gleich | stimmt |
+| `dai` / `bei` / `mae` | ដៃ / បី / ម៉ែ | gleich | stimmt |
+| `tuu` / `kuu` | ទូ / គូ | gleich | stimmt |
+| `tau` / `tov` | តៅ / ទៅ | gleich | stimmt |
+| `kou` | កូ und គោ | beide | zwei Kandidaten (Redundanz) |
+| `keu` | កឺ und គើ | beide | zwei Kandidaten (Redundanz) |
+| `ke` | កិ und គេ | គេ | Namenskonflikt `e` |
+| `tuek` | ទឹក | gleich | stimmt (4 Auslautvarianten) |
+| `saal` / `baat` / `baan` | សាល / បាត / បាន | gleich | stimmt |
+| `mean` / `tean` / `ngeay` | មាន / ទាន / ងាយ | gleich | stimmt |
+| `kit` / `ket` | គិត / កិត | gleich | stimmt (Reihe über den Vokal) |
+| `kon` / `kun` | កុន / គុន | gleich | stimmt |
+| `luy` / `tuk` / `kaak` | លុយ / ទុក / កាក | gleich | stimmt |
+| `sok` | សុក | សុខ | Auslaut `k` hat 4 Zeichen |
+| `cuop` | ចួប und ជួប | ជួប | zwei Kandidaten (ួ gleich in beiden Reihen) |
+| `cap` | ចប់ und ចាប់ | beide | zwei echte Schreibungen (Huffman Übungen 64 und 72) |
+| `cup` | ជុប und ជប់ | beide | zwei echte Schreibungen (Huffman Übung 88) |
+
+Auslautvarianten im Prototyp (Huffman Chart 3): `k` 4 Zeichen, `p` 4, `t` 8, `c` 2, `n` 2, `h` 2, die übrigen eines. Die Reihenfolge nach Häufigkeit ist nicht gemessen.
+
+### Noch nicht simuliert
+
+| Gruppe | Beispiele (Huffman-Transkription) | Was sie prüft |
+|---|---|---|
+| Diakritika ំ ះ | `cam`, `cum`, `kham`, `tum`, `qam`; `tah`, `teh`, `pah`, `pheh` | Anusvara und Reahmuk, Vokalwert je Reihe (Übungen 101 bis 108) |
+| Verbundene Vokale | `dom`, `tum`, `kom` (ុំ); `cam`, `com`, `kam` (ាំ); `ceh`, `cih`, `puh` (ិះ, ុះ); `seh`, `nih` (េះ); `kah`, `kuh` (ោះ) | Vokal, Anusvara und ះ zusammen (Übungen 103 bis 113) |
+| Auslaut `q` oder `k` | `kaaq`, `niq`, `miq`, `caaq`, `saaq` gegen `ciik`, `riik`, `meek`, `leek` | Velarer Auslaut nach kurzem oder langem Vokal (Übungen 58 bis 60) |
+| Kurzer Vokal mit Bantâk | `caap` gegen `cap`, `lup` gegen `luup`, `kat` gegen `kaat` | Länge nach E7 gegen Bantâk (Übungen 64 bis 78) |
+| Stumme Endzeichen | `pii` (ពី und ពីរ), `kaa` (ការ), `kuu` (គូ und គូរ) | Was nur das Wörterbuch weiß (Übung 54, Chart 2) |
+| Konverter-Sonderfälle | `faa`, `fei`, `maa`, `naa`, `laa` (ហ្វ, ហ្ម, ហ្ន, ហ្ល), `paccay` (ប ohne Konverter als `p`) | Grenzen von E9 (Übungen 50 und 183) |
+| Cluster und Fußformen | `kmae` gegen `kmein`, `pteah`, `kbaal`, `psaa`, `sthaanii` | Aspirierte oder nicht aspirierte Schreibung, Fußformen (Übungen 155 bis 160) |
+| Mehrere Silben | `kaafei`, `prateeh`, `kakaay`, `babul`, `qarun` | Trenner `-` (E6), unausgesprochene Vokale und Vorsilben (Übungen 140 bis 143, 185 bis 189) |
+| Unabhängige Vokale | `qaoy`, `qwpuk`, `lii`, `rik`, `qout` | F5, `#`-Umschalten (Übungen 123 bis 139) |
+| Inhärenter Vokal | `kaa` für ក allein, `koo` für គ allein | Namen für ɑː und ɔː offen |
+| Doppelung | `aa` gegen `a`, `ii` gegen `i` | E7 im Prototyp noch nicht eingebaut |
+| Randfälle | unlesbare Silbe (E10), Großbuchstaben, Zahlen, ។ ៗ | Rückfall und Zeichen (F6, E10) |
+
 ## Hinweise
 
 Umschriftsysteme (Stand der Recherche):
@@ -95,7 +143,8 @@ Testwörter (Eingabe im Ist-Stand, in einer Python-Nachbildung von `convertKhmer
 ## Offene Punkte
 
 - F1 bis F11 in `khmer-fragen.md`, davon zuerst F1 und F2.
-- Vokalnamen: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai (`eu`, `oe`, `ae`, `or`); Namen für den inhärenten Vokal; Kollisionen (ើ o-Reihe und ឺ a-Reihe `eu`, ោ o-Reihe und ូ a-Reihe `ou`).
+- Vokalnamen: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai (`eu`, `oe`, `ae`, `or`); Namen für den inhärenten Vokal; Kollisionen (ើ o-Reihe und ឺ a-Reihe `eu`, ោ o-Reihe und ូ a-Reihe `ou`); Namenskonflikt `e` (ិ a-Reihe gegen េ).
+- Testwörter: Die Gruppen der zweiten Tabelle sind noch nicht simuliert; die Khmer-Schreibung der Huffman-Beispiele ist gegen Wiktionary zu prüfen.
 - Tabellen von Paiboon, Sak-Humphry (Table 3), Huffman (Vokaltabelle, Anhang B) und Filippi fehlen oder sind nur als Ausschnitt gelesen.
 - Code-Branch: Ein Branch `version/1.8.5` existiert nicht.
 - Hilfeseite und Schema werden erst nach der URS geändert.
