@@ -1,6 +1,6 @@
 # Uigurisch, Entscheidungen
 
-Stand: 2026-12-13. Status: Entwurf. Issues: #349 (Arabisch), #431 (Kyrillisch; Teil von #386), #556 (Arabisch überarbeiten). Branch: `doku-urs-uigurisch-zeichen`. Zeichenliste: `uigurisch-zeichenliste.md`. Fragen: `uigurisch-fragen.md`.
+Stand: 2026-12-13. Status: Entwurf. Issues: #349 (Arabisch), #431 (Kyrillisch; Teil von #386), #556 (Arabisch überarbeiten), #589 (E11), #590 (E12). Branch: `doku-urs-uigurisch-zeichen`. Zeichenliste: `uigurisch-zeichenliste.md`. Fragen: `uigurisch-fragen.md`.
 
 Schema-Ids: `ugar` (Arabisch, Standard, `src/35n-uyghur-arabic.js`) und `ug` (Kyrillisch, `src/04-cyrillic-more.js` auf der Basis `cyr` in `src/00-cyrillic-basis.js`). Hilfeseite: nicht gelesen.
 
