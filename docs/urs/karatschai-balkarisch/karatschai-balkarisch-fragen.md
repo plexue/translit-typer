@@ -16,7 +16,7 @@ Stand: 2026-12-17. Status: Entwurf. Issue: #453. Quellenlage: siehe `karatschai-
 | F10 | `ğ` (гъ) und `ş` (ш) als zusätzliche Eingaben | Ja (E11) | bestätigt, 2026-12-16 |
 | F11 | Ist ж [ʒ] oder [d͡ʒ]? Das Grammatikportal der RAN nennt [ʒ] selten und vor allem in Lehnwörtern, meist als [d͡ʒ] gesprochen. Omniglot nennt ж = /ʒ/ im Karatschai-Tscherkessischen. Die Zeitung schreibt [d͡ʒ] als дж | дж [d͡ʒ]; ж [ʒ] nur in Lehnwörtern | bestätigt, 2026-12-17 |
 | F12 | Wie wird die y-Regel umgesetzt? | Über `CTX.<id>` in `convertGeneric` wie Gagausisch (`src/42b-gagausisch.js`) und Tschetschenisch (`src/42c-tschetschenisch.js`), neue Datei `src/42f-karatschai-balkarisch.js`, kein eigener Konverter; die e-Regel braucht keine Bindestrich-Prüfung (F7, Option A); Code nur nach Einzelbestätigung | Entwurf |
-| F13 | Meilenstein für #453 | 1.8.6 (E12); die Bedingung der Variante entfällt (E19) | bestätigt, 2026-12-16 |
+| F13 | Meilenstein für #453 | 1.8.6 (E12); die Bedingung der Variante entfällt (E19) | aufgehoben durch E21, 2026-12-17 |
 | F14 | Regeltyp für die Kontextregeln (`y`, `yy`, `e` am Wortanfang) | Kein neuer Regeltyp; Spalte Regel nennt "Kontext, siehe Abschnitt B" (E18), wie bei Gagausisch und Tschetschenisch | bestätigt, 2026-12-17 |
 | F15 | Bedingung für die Variante Kabardino-Balkarien (#246) | Entfällt (E19) | entfällt, 2026-12-17 |
 | F16 | Welche Eingabe bekommt ў? | Entfällt (E19); `w` ergibt у | entfällt, 2026-12-17 |
