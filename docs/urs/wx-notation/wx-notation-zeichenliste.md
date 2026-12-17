@@ -1,6 +1,6 @@
-# WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu)
+# WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 13.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Alle Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" steht (Wikipedia, WX notation).
+Stand: 17.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W17 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -34,7 +34,7 @@ Alle Zeichen des Kerns. Entfällt: eV, oV (kein kurzes e/o). ळ = ળ, ऍ = �
 
 ## Gurmukhi
 
-Entfällt: q Q L eV oV EY OY, R (kein ष), Z allein (kein Avagraha). ळ = ਲ਼, श = ਸ਼. Nukta-Formen: kZ ergibt क mit Nukta. Bindi: M, Tippi: Entwurf (siehe Fragen), Addak: Verdopplung. Finales Virama: nein.
+Entfällt: q Q L eV oV EY OY, R (kein ष), Z allein (kein Avagraha). ळ = ਲ਼, श = ਸ਼ (`S` und `sZ`, bestätigt W17). Nukta-Formen: kZ ergibt क mit Nukta. Bindi: M, Tippi: Entwurf (siehe Fragen), Addak: Verdopplung. Finales Virama: nein.
 
 ## Telugu
 
@@ -54,12 +54,12 @@ Der Kern gilt, Offset 0x400. Entfällt: EY OY. e = ഏ, eV = എ, o = ഓ, oV = 
 
 ## Devanagari-Sprachen (Entwurf 13.12.2026)
 
-Der Kern gilt vollständig, Offset 0, nichts entfällt. Alle acht Schemata (`hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`) nutzen dieselbe Tabelle. Danda und Doppel-Danda: `|` = ।, `||` = ॥ (wie in `01-indic.js`, Annahme).
+Der Kern gilt vollständig, Offset 0, nichts entfällt. Alle acht Schemata (`hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`) nutzen dieselbe Tabelle (W8, bestätigt 17.12.2026). Danda und Doppel-Danda: `|` = ।, `||` = ॥ (wie in `01-indic.js`; bestätigt für `hiwx` (W11) und `newx` (W13), für die übrigen sechs Schemata Annahme).
 
 | Schema | Besonderheit | Status |
 |---|---|---|
-| `hiwx` | Nukta-Formen kZ KZ gZ jZ dZ DZ PZ yZ = क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ (zerlegt, nicht vorkomponiert). Finales Virama: nein. | Annahme |
+| `hiwx` | Nukta-Formen kZ KZ gZ jZ dZ DZ PZ yZ = क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ (zerlegt, nicht vorkomponiert; W10). क्ष = `kR`, ज्ञ = `jF` (W12). Finales Virama: nein. | Teils bestätigt (W10 bis W12); Finales Virama Annahme |
 | `mrwx` | ळ = lY (belegt). ऱ = rZ. ॉ und ॅ = OY und EY. Finales Virama: nein. | Annahme |
-| `newx` | Wie Hindi. Finales Virama: nein. | Annahme |
+| `newx` | Kern unverändert (W14): ळ, ऌ, ॠ und Nukta-Formen bleiben. क्ष = `kR`, ज्ञ = `jF`, त्र = `wr`, श्र = `Sr` über die Konjunkt-Regel (W15). Ziffern unverändert (W16). Finales Virama: nein. | Teils bestätigt (W13 bis W16); Finales Virama Annahme |
 | `sawx` | Avagraha Z allein = ऽ. ॡ = LY (nächstes ISCII-Zeichen nach ऌ, Annahme). Finales Virama: ja (Annahme). | Annahme |
 | `maiwx`, `doiwx`, `hnewx`, `anpwx` | Keine Besonderheiten bekannt, nicht geprüft. Finales Virama: nein. | Annahme |

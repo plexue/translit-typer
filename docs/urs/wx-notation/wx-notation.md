@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts ist bestätigt.
+Issue: #97. Stand: 17.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W17.
 
 ## Quellenstand
 
@@ -33,8 +33,8 @@ Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts 
 | W5 | Reihenfolge der Schriften: Gujarati, Gurmukhi, Telugu. Weitere Schriften folgen, sobald deren Zeichenlisten entworfen sind. | 13.12.2026 | Entwurf |
 | W6 | Telugu ignoriert das Nukta (`Z` ergibt den Grundbuchstaben), wie die vorhandene Eingabe. | 13.12.2026 | Annahme |
 | W7 | Zweite Gruppe: Bengali, Kannada, Malayalam (Schemata `bnwx`, `knwx`, `mlwx`, Offsets 0x80, 0x380, 0x400 laut `01-indic.js`). Tamil und Odia sind zurückgestellt. | 13.12.2026 | Entwurf |
-| W8 | Dritte Gruppe: Devanagari-Sprachen Hindi, Marathi, Nepali, Sanskrit, Maithili, Dogri, Chhattisgarhi, Angika (Schemata `hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`, Offset 0). Der Kern gilt unverändert. Sprachspezifisches steht in der Zeichenliste. | 13.12.2026 | Entwurf |
-| W9 | `hiwx` steht neben dem vorhandenen `hi` und ersetzt es nicht. Grund: elf Tasten sind in WX anders belegt (`t T d D w x q z f L sh Sh` gegen `t T d D w x q z f L S R`). Beantwortet Frage 19. | 13.12.2026 | bestätigt |
+| W8 | Dritte Gruppe: Devanagari-Sprachen Hindi, Marathi, Nepali, Sanskrit, Maithili, Dogri, Chhattisgarhi, Angika (Schemata `hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`, Offset 0). Der Kern gilt unverändert. Sprachspezifisches steht in der Zeichenliste. Beantwortet Frage 24 (eigene Schemata). | 13.12.2026 | bestätigt (17.12.2026) |
+| W9 | `hiwx` steht neben dem vorhandenen `hi` und ersetzt es nicht. Grund: zwölf Tasten sind in WX anders belegt (`t T d D w x q z f L sh Sh` gegen `t T d D w x q z f L S R`). Beantwortet Frage 19. | 13.12.2026 | bestätigt |
 | W10 | Hindi-Nukta-Formen (`kZ KZ gZ jZ dZ DZ PZ yZ`) werden zerlegt geschrieben, also Buchstabe plus U+093C, wie im vorhandenen `hi`. Beantwortet Frage 20. | 13.12.2026 | bestätigt |
 | W11 | In `hiwx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥). Gilt nur für `hiwx`. Beantwortet Frage 23 für Hindi. | 13.12.2026 | bestätigt |
 | W12 | क्ष wird `kR`, ज्ञ wird `jF` (Konjunkt-Regel der Engine, keine eigene Taste). Zusätzliche Aliase `x` und `GY` sind nicht beschlossen (Frage 25). | 13.12.2026 | bestätigt |
@@ -42,6 +42,7 @@ Issue: #97. Stand: 13.12.2026. Alle Einträge sind Entwurf oder Annahme, nichts 
 | W14 | `newx` behält den Kern unverändert (W2): ळ, ऌ, ॠ und die Nukta-Formen bleiben, auch wenn sie im Nepali-Alphabet (13 Vokale, 33 Konsonanten) fehlen. | 13.12.2026 | bestätigt |
 | W15 | In `newx` werden क्ष = `kR`, ज्ञ = `jF`, त्र = `wr` und श्र = `Sr` über die Konjunkt-Regel der Engine geschrieben, ohne eigene Taste. Hinweis: त ist in WX `w`, nicht `t`. | 13.12.2026 | bestätigt |
 | W16 | Ziffern 0 bis 9 bleiben in `newx` vorerst unverändert. Die Frage nach ०–९ gilt für alle Schemata und steht als Frage 26 offen. | 13.12.2026 | bestätigt |
+| W17 | Gurmukhi ਸ਼: Sowohl `S` als auch `sZ` ergeben ਸ਼. Beantwortet Frage 5. | 17.12.2026 | bestätigt |
 
 ## Hinweise
 

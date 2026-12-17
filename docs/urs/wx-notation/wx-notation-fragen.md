@@ -1,6 +1,6 @@
 # WX-Notation: offene Fragen
 
-Stand: 13.12.2026. Alle Fragen sind offen.
+Stand: 17.12.2026. Beantwortet sind 5, 19, 20, 23 (Hindi, Nepali) und 24; die übrigen sind offen.
 
 1. Eigene Schemata oder Schalter (W1)? Welche Kürzel (`guwx`, `pawx`, `tewx`)?
 2. Gurmukhi ੳ und ੲ: keine ISCII-Position. Als Träger auf a und i legen oder eigene Codes?
@@ -42,3 +42,8 @@ Stand: 13.12.2026. Alle Fragen sind offen.
 
 - Frage 23 für Nepali: Danda `|` und `||` bleiben in `newx` (W13, bestätigt).
 - Kern bleibt unverändert (W14), Konjunkte `kR jF wr Sr` (W15) und Ziffern vorerst unverändert (W16), alle bestätigt.
+
+## Beantwortet am 17.12.2026
+
+- Frage 5: `S` und `sZ` ergeben beide ਸ਼ (W17, bestätigt).
+- Frage 24: Eigene Schemata für Maithili, Dogri, Chhattisgarhi, Angika und Nepali (W8, bestätigt).
