@@ -26,10 +26,7 @@ function vowelsFor(id) {
   if (sc && sc.vowelsDefault) return store.get(VOWEL_ID_KEY(id), "1") === "1";
   return vowelsOn;
 }
-/* Thai (Paiboon): gemerkte Auswahl sekundaerer Treffer, nur in dieser Sitzung (E65) */
-const thpWahl = new Map();
-const thpWahlOpts = (o) => (lang.value === "thp" && thpWahl.size ? Object.assign({}, o, { thpWahl: Object.fromEntries(thpWahl) }) : o);
-const convOpts = () => thpWahlOpts(convOptions(lang.value, vowelsFor(lang.value), store.get(VARIANT_KEY(lang.value), "")));
+const convOpts = () => convOptions(lang.value, vowelsFor(lang.value), store.get(VARIANT_KEY(lang.value), ""));
 
 function isDark() {
   const t = root.dataset.theme;
@@ -1029,23 +1026,9 @@ function choose(id) {
   let cur = null, mode = false, idx = 0, gone = "";
   const sig = () => inp.selectionStart + ":" + inp.value;
 
-  const row = document.createElement("div"), info = document.createElement("span"), clr = document.createElement("button");
-  row.className = "thp-reset"; row.hidden = true;
-  clr.type = "button"; clr.className = "link"; clr.textContent = "Auswahl zur\u00FCcksetzen";
-  row.append(info, clr);
-  document.getElementById("allNotesBox").insertBefore(row, document.getElementById("allNotes"));
-  function syncReset() {
-    const n = thpWahl.size;
-    row.hidden = lang.value !== "thp";
-    info.textContent = (n === 0 ? "Keine gemerkte Auswahl" : n + (n === 1 ? " gemerkte Auswahl" : " gemerkte Auswahlen")) + " (nur bis zum Neuladen).";
-    clr.disabled = n === 0;
-  }
-
   function hide() { cur = null; mode = false; pop.hidden = true; pop.textContent = ""; }
   function activeOf(c) {
-    const w = thpWahl.get(c.key);
-    const i = w === undefined ? -1 : c.items.findIndex((x) => x.thai === w);
-    return i < 0 ? 0 : i;
+    return c.num >= 1 && c.num <= c.items.length ? c.num - 1 : 0;
   }
   function paint() {
     pop.textContent = "";
@@ -1081,7 +1064,7 @@ function choose(id) {
     const r = word === null ? null : thaiDictChoices(word);
     if (!r || r.items.length < 2) { hide(); return; }
     const same = cur !== null && cur.key === r.key;
-    cur = { key: r.key, items: r.items, active: 0 };
+    cur = { key: r.key, num: r.num, items: r.items, active: 0 };
     cur.active = activeOf(cur);
     if (!same) mode = false;
     if (!mode) idx = cur.active;
@@ -1089,11 +1072,24 @@ function choose(id) {
     pop.hidden = false;
     paint();
   }
+  function writeMark(i) {
+    const pos = inp.selectionStart, word = thaiDictWordAt(inp.value, pos);
+    if (word === null) return;
+    const base = word.replace(/=[0-9]+$/, "");
+    const from = pos - (word.length - base.length);
+    const mark = i === 0 ? "" : "=" + (i + 1);
+    if (inp.value.slice(from, pos) === mark) return;
+    inp.focus();
+    inp.setSelectionRange(from, pos);
+    let ok = false;
+    try { ok = mark === "" ? document.execCommand("delete") : document.execCommand("insertText", false, mark); } catch (e) {}
+    if (!ok) { inp.setRangeText(mark, from, pos, "end"); inp.dispatchEvent(new Event("input", { bubbles: true })); }
+  }
   function choose(i) {
     if (!cur || !cur.items[i]) return;
-    thpWahl.set(cur.key, cur.items[i].thai);
     mode = false; gone = "";
-    update(); refresh(); syncReset();
+    writeMark(i);
+    refresh();
   }
 
   inp.addEventListener("keydown", (e) => {
@@ -1114,8 +1110,6 @@ function choose(id) {
   inp.addEventListener("click", refresh);
   inp.addEventListener("focus", refresh);
   inp.addEventListener("blur", hide);
-  clr.addEventListener("click", () => { thpWahl.clear(); gone = ""; update(); refresh(); syncReset(); });
   bus.on("render", refresh);
-  bus.on("langchange", () => { hide(); syncReset(); });
-  syncReset();
+  bus.on("langchange", () => { hide(); });
 })();
