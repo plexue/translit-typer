@@ -17,6 +17,7 @@ Die Projektanweisung geht den Regeln in diesem Ordner vor. Wo sie schweigt, gelt
 | `hilfe-und-schema.md` | Weg URS → Hilfeseite und Schema, Lesen der Zeichenliste durch den Generator (Spalten: `zeichenlisten.md`), Regeltypen | `HS-` |
 | `eingabe-regeln.md` | Trenner `+` und `\`, Ziffern und `#`, Bestandsaufnahme | `ER-` |
 | `schema-grundsaetze.md` | Grundsätze für jedes Schema (vollständig, pragmatisch) | `SG-` |
+| `schema-struktur.md` | Aufbau von `src/`: Modul je Schrift, Engines getrennt, Manifest | `SS-` |
 
 ## Kennungen
 
