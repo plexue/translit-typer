@@ -1,6 +1,6 @@
 # Karatschai-Balkarisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-17. Status: Entwurf. Issue: #453 (Teil von #386). Branch: `docs-urs-karatschai-balkarisch`. Meilenstein: 1.8.6 (E12).
+Stand: 2026-12-17. Status: Entwurf. Issue: #453 (Teil von #386). Branch: `docs-urs-karatschai-balkarisch`. Meilenstein: 1.8.8 (E21).
 Schema-Id: `krc`, eine Schreibweise nach der Zeitung "Къарачай" (E19). Es gibt keine Variante und kein Kindschema.
 E4, E6 bis E12 und E18 bis E20 hat der Nutzer am 2026-12-16 und 2026-12-17 genannt (Status je Zeile); alle anderen Einträge sind Entwurf oder Annahme.
 
@@ -25,7 +25,7 @@ E4, E6 bis E12 und E18 bis E20 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 | E9 | Vordere Vokale und нг | `ü` und `ue` ergeben ю, `ä` und `ae` ergeben я, `oe` ergibt ё (`ö` bleibt), `ñ` ergibt нг | bestätigt | 2026-12-16 |
 | E10 | IPA und Beispiele | IPA je Buchstabe nach Wikipedia (en) und Omniglot. Beispiele aus Omniglot (Artikel 1 der Menschenrechtserklärung) und der Zeitung "Къарачай", Eingabe → Ausgabe mit einer Nachbildung der Regeln berechnet, nicht mit der Engine | bestätigt (Vorgehen) | 2026-12-16 |
 | E11 | F8 bis F10 | Ja zu allen drei: `ya`, `yu`, `yo` ergeben йа, йу, йо (y-Regel), `ya_`, `yu_`, `yo_` ergeben я, ю, ё, `ye` ergibt е (wie Gagausisch F2 und F3); `w` ergibt у; `ğ` ergibt гъ und `ş` ergibt ш | bestätigt | 2026-12-16 |
-| E12 | Meilenstein | Issue #453 bekommt den Meilenstein 1.8.6 | bestätigt | 2026-12-16 |
+| E12 | Meilenstein | Issue #453 bekommt den Meilenstein 1.8.6 | aufgehoben durch E21 | 2026-12-16 |
 | E13 | Bedingung Variante | Die Variante Kabardino-Balkarien wird erst nach dem Mechanismus aus #246 umgesetzt | aufgehoben durch E19 | 2026-12-16 |
 | E14 | Format der Zeichenliste | Neun Spalten nach ZL-Z10, IPA nach ZL-Z11; eine Schreibweise, daher ein Abschnitt (ZL-B9 nicht anzuwenden) | Annahme (aus `docs/urs-allgemein/zeichenlisten.md`) | 2026-12-17 |
 | E15 | Нъ und Нг je Variante | Нъ in `krc`, Нг in `krckbr` | aufgehoben durch E19 (die Zeitung schreibt нг) | 2026-12-16 |
@@ -34,6 +34,7 @@ E4, E6 bis E12 und E18 bis E20 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 | E18 | Regeltyp der Kontextregeln | Es gibt keinen neuen Regeltyp in `docs/urs-allgemein/`. Die Spalte Regel nennt "Kontext, siehe Abschnitt B"; Abschnitt B der Zeichenliste beschreibt die y-Regel und die e-Regel (Vorbild: Gagausisch, Abschnitt B, und Tschetschenisch T5 mit `CTX.ce` in `src/42c-tschetschenisch.js`). Die Einordnung in Regeltypen folgt bei der Vereinheitlichung der Bestandslisten (2.0.0 bzw. 2.5.0) | bestätigt (F14, Nutzer 2026-12-17) | 2026-12-17 |
 | E19 | Eine Schreibweise | Es gibt nur eine Variante von Karatschai-Balkarisch. Das Schema folgt der Orthografie der Zeitung "Къарачай" (Karatschai-Tscherkessien, Startseite vom 2026-11-27 gelesen): дж für [d͡ʒ], нг (nicht нъ), у für [w] (kein ў), ж nur für [ʒ] in Lehnwörtern. Es gibt kein Kindschema `krckbr` und keine Abhängigkeit von #246. Die Normquellen (RAN, Estnisches Sprachinstitut) nennen für Karatschai-Tscherkessien нъ und ў; das steht als Hinweis | bestätigt (Nutzer 2026-12-17: "Es gibt nur eine Variante von Karatschai-Balkar. Wir verwenden die Orthographie der Zeitung Qaratschai.") | 2026-12-17 |
 | E20 | F6, F7, F11 | F6: Vokalliste wie in E7. F7: Option A (`e` nach Bindestrich ergibt э, E8; ersetzt die frühere Entscheidung Option B vom selben Tag). F11: дж [d͡ʒ], ж [ʒ] nur in Lehnwörtern | bestätigt (Nutzer 2026-12-17: "F6 wie vorgeschlagen, F7 Option b, F11 wie vorgeschlagen"; F7 danach geändert: "Bir-erkin muss бир-эркин sein") | 2026-12-17 |
+| E21 | Meilenstein | Issue #453 bekommt den Meilenstein 1.8.8 (statt 1.8.6, E12) | bestätigt (Nutzer 2026-12-17: "2. 1.8.8") | 2026-12-17 |
 
 ## Quellen (Lesestand)
 
@@ -76,7 +77,7 @@ E4, E6 bis E12 und E18 bis E20 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 - ж: Das Grammatikportal der RAN nennt [ʒ] als selten und vor allem in Lehnwörtern, meist als [d͡ʒ] gesprochen. Omniglot nennt ж = /ʒ/ im Karatschai-Tscherkessischen und widerspricht damit; entschieden in F11 (E20).
 - Der Blob `293a839` im Ist-Stand ist überholt; auf main (Commit `4f58d52`) hat die Datei `src/32-cyrillic-kartvelian.js` den Blob `11d12b7859c6a72b059f4ee4ffb201e28f890742`.
 - Umsetzung der Kontextregeln (`y`, `yy`, `e` am Wortanfang): wie Gagausisch (`CTX.gag`) und Tschetschenisch (`CTX.ce`) über `CTX.<id>` in `convertGeneric` (`src/49-generic.js`), in einer neuen Datei `src/42f-karatschai-balkarisch.js` (Name frei, 42c bis 42e belegt; Annahme). Die Engine zählt auch den Bindestrich als Wortanfang; damit ergibt `e` nach einem Bindestrich э (F7, Option A), ohne eigene Prüfung. `CTX.krc` mit `e` besteht bereits in `src/41-context.js`.
-- Der Meilenstein 1.8.6 hat laut Liste das Fälligkeitsdatum 2026-12-14 und das Ziel "Tai Viet"; das Datum ist überschritten (Stand 2026-12-17). Die Bedingung aus E13 (Variante nach #246) entfällt mit E19.
+- Die Bedingung aus E13 (Variante nach #246) entfällt mit E19.
 
 ## Offene Punkte
 
