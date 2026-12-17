@@ -53,3 +53,20 @@ test("krc: Eingaben, y-Regel, e-Regel und Lehnwoerter (Zeichenliste)", () => {
   assert.equal(k("po\u00e7ta"), "\u043f\u043e\u0447\u0442\u0430");
   assert.equal(k("ae ue oe"), "\u044f \u044e \u0451");
 });
+
+test("krc: w ist kein Vokal, kyrillische Vokale, weitere Eingaben (E7, F6)", () => {
+  assert.equal(k("wy"), "\u0443\u044b");
+  assert.equal(k("wyy"), "\u0443\u044b\u0439");
+  assert.equal(k("uy"), "\u0443\u0439");
+  assert.equal(k("yw"), "\u044b\u0443");
+  assert.equal(k("y\u0430"), "\u0439\u0430");
+  assert.equal(k("Yevropa"), "\u0415\u0432\u0440\u043e\u043f\u0430");
+  assert.equal(k("dj"), "\u0434\u0436");
+  assert.equal(k("zh"), "\u0436");
+  assert.equal(k("kh"), "\u0445");
+  assert.equal(k("x"), "\u0445");
+  assert.equal(k("h"), "\u0445");
+  assert.equal(k("eh"), "\u044d");
+  assert.equal(k("ya"), "\u0439\u0430");
+  assert.equal(k("tye"), "\u0442\u0435");
+});
