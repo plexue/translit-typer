@@ -9,7 +9,9 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 12. entschieden, siehe thai.md E16; der Abgleich von ็ mit den Silbenregeln erfolgt als Test in #373.
 13. entschieden, siehe thai.md E20 (bestätigt).
 14. entschieden, siehe thai.md E65 (Alt+Pfeiltasten; Enter und Esc nur im Auswahlmodus, bestätigt 2026-12-13).
-15. entschieden, siehe thai.md E65 (nur Sitzung).
-16. entschieden, siehe thai.md E65 (in den Hinweisen).
-17. entschieden, siehe thai.md E65 (für alle gleichen Wörter).
+15. entschieden, siehe thai.md E65 (nur Sitzung); ersetzt durch E66.
+16. entschieden, siehe thai.md E65 (in den Hinweisen); ersetzt durch E66.
+17. entschieden, siehe thai.md E65 (für alle gleichen Wörter); ersetzt durch E66.
 18. entschieden, siehe thai.md E65 (Lauftext-Anzeige: #557).
+19. entschieden, siehe thai.md E66 (Marke `=` plus Zahl im Eingabetext statt Merkliste; betrifft Fragen 15 bis 17).
+20. offen, siehe thai.md E66 und #564: Auswahl mit der Leertaste (die Leertaste erzeugt das ZWSP, E29).
