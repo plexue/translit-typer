@@ -4,6 +4,7 @@
    Entfallen gegenueber der alten Karte: ja, jo, ju, je (j ergibt jetzt U+0436, E6/E11).
    y (E7): U+0439, wenn ein Vokalbuchstabe davor oder danach steht, sonst U+044B; yy am Wortanfang oder nach Vokal = U+0439 U+044B,
    nach Konsonant = U+044B U+0439. e (E8, F7 Option A): U+044D am Wortanfang und nach Nicht-Buchstaben (auch Bindestrich), sonst U+0435.
+   w zaehlt nicht als Vokalbuchstabe (E7); kyrillische Vokalbuchstaben zaehlen nach F6 (davor und danach).
    Nur ASCII, Zeichen als Codepoints. */
 SCHEMES.krc.map = {
   "a": "\u0430", "b": "\u0431", "v": "\u0432", "g": "\u0433",
@@ -23,12 +24,17 @@ SCHEMES.krc.map = {
   "'": "\u044c"
 };
 (() => {
-  const VOKAL_NACH = /[aeiou\u0131\u0130\u00e4\u00f6\u00fc]/i;
+  const VOKAL_NACH = /[aeiou\u0131\u0130\u00e4\u00f6\u00fc\u0430\u0435\u0451\u0438\u043e\u0443\u044b\u044d\u044e\u044f]/i;
+  const davor = (afterVowel, text, i) => {
+    let j = (i || 0) - 1;
+    while (j >= 0 && text.charAt(j) === "\\") j--;
+    return afterVowel && !(j >= 0 && /w/i.test(text.charAt(j)));
+  };
   CTX.krc = {
     e: (atStart) => atStart ? "\u044d" : "\u0435",
     y: (atStart, afterVowel, prev, text, i) =>
-      (afterVowel || VOKAL_NACH.test((text || "").charAt((i || 0) + 1))) ? "\u0439" : "\u044b",
-    yy: (atStart, afterVowel) => (atStart || afterVowel) ? "\u0439\u044b" : "\u044b\u0439"
+      (davor(afterVowel, text, i) || VOKAL_NACH.test((text || "").charAt((i || 0) + 1))) ? "\u0439" : "\u044b",
+    yy: (atStart, afterVowel, prev, text, i) => (atStart || davor(afterVowel, text, i)) ? "\u0439\u044b" : "\u044b\u0439"
   };
   EXAMPLES.krc = ["Adamla erkin bolub tuwad\u0131la.",
   "C\u0131l, colda, curtnu, quwan\u00e7.",
