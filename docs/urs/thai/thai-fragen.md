@@ -14,4 +14,4 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 17. entschieden, siehe thai.md E65 (für alle gleichen Wörter); ersetzt durch E66.
 18. entschieden, siehe thai.md E65 (Lauftext-Anzeige: #557).
 19. entschieden, siehe thai.md E66 (Marke `=` plus Zahl im Eingabetext statt Merkliste; betrifft Fragen 15 bis 17).
-20. offen, siehe thai.md E66 und #564: Auswahl mit der Leertaste (die Leertaste erzeugt das ZWSP, E29).
+20. entschieden, siehe thai.md E67 (Leertaste im Auswahlmodus, Option B).
