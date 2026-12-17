@@ -22,7 +22,7 @@ Quellen: Wikipedia (en), Karachay-Balkar language (Ausschnitt; Tabelle "Modern K
 | 12 | И и | [i] | i | `i` | - | heute: i | `erkişi` → эркиши (Zeitung); `kerekdile` → керекдиле; `bir-birlerine` → бир-бирлерине | Entwurf (2026-12-17) |
 | 13 | Й й | [j] | y | `y` | Kontext, siehe Abschnitt B: `y` ergibt й, wenn ein Vokalbuchstabe davor oder danach steht, sonst ы (E7) | heute: j (entfällt, E6); in einheimischen Wörtern entfällt anlautendes j- oder wird zu дж, Lehnwörter können й im Anlaut haben (kein Beleg) | `sıyları` → сыйлары; `qıyın` → къыйын (Zeitung); `kiyiz` → кийиз (Hapchaev) | Entwurf (2026-12-17) |
 | 14 | К к | [k] | k | `k` | - | heute: k | `kerekdile` → керекдиле; `erkişi` → эркиши (Zeitung) | Entwurf (2026-12-17) |
-| 15 | Къ къ | [q], [ɢ] | q | `q` | - | heute: q | `haqları` → хакъларды; `aqıl` → акъыл; `quwanç` → къууанч (Zeitung) | Entwurf (2026-12-17) |
+| 15 | Къ къ | [q], [ɢ] | q | `q` | - | heute: q | `haqları` → хакълары; `aqıl` → акъыл; `quwanç` → къууанч (Zeitung) | Entwurf (2026-12-17) |
 | 16 | Л л | [l] | l | `l` | - | heute: l | `bla` → бла; `halda` → халда; `adamla` → адамла | Entwurf (2026-12-16) |
 | 17 | М м | [m] | m | `m` | - | heute: m | `emda` → эмда; `adamla` → адамла | Entwurf (2026-12-16) |
 | 18 | Н н | [n] | n | `n` | - | heute: n | `namıs` → намыс; `erkin` → эркин | Entwurf (2026-12-16) |
@@ -34,7 +34,7 @@ Quellen: Wikipedia (en), Karachay-Balkar language (Ausschnitt; Tabelle "Modern K
 | 24 | Т т | [t] | t | `t` | - | heute: t | `tuwadıla` → тууадыла (Omniglot); `tegene` → тегене (Grammatik) | Entwurf (2026-12-17) |
 | 25 | У у | [u], [w] | u | `u`, `w` | - | heute: u; `w` ergibt у (E11, E19); die Zeitung schreibt у für [w] und kein ў | `tuwadıla` → тууадыла (Omniglot); `bütöw` → бютёу (Omniglot); `cıyılıw` → джыйылыу (Zeitung) | Entwurf (2026-12-17) |
 | 26 | Ф ф | [f] | f | `f` | - | heute: f | `fabrika` → фабрика (Annahme, russisches Lehnwort) | Annahme (2026-12-16) |
-| 27 | Х х | [x], [χ], [h] | h | `x`, `kh`, `h` | - | heute: x, kh, h | `halda` → халда; `haqları` → хакъларды | Entwurf (2026-12-16) |
+| 27 | Х х | [x], [χ], [h] | h | `x`, `kh`, `h` | - | heute: x, kh, h | `halda` → халда; `haqları` → хакълары | Entwurf (2026-12-16) |
 | 28 | Ц ц | [t͡s] | ts | `ts` | - | heute: ts, c; `c` entfällt (E6); nur Lehnwörter (Omniglot); Latein: Annahme | `tsirk` → цирк (Annahme, russisches Lehnwort) | Annahme (2026-12-16) |
 | 29 | Ч ч | [t͡ʃ] | ç | `ç`, `ch` | - | heute: ch; `ç` neu (E6) | `çelekle` → челекле (Grammatik); `quwanç` → къууанч (Zeitung) | Entwurf (2026-12-17) |
 | 30 | Ш ш | [ʃ] | ş | `sh`, `ş` | - | heute: sh; `ş` neu (E11) | `qarnaşlıq` → къарнашлыкъ; `eşik` → эшик (Hapchaev-Lektion) | Entwurf (2026-12-16) |
