@@ -1048,7 +1048,7 @@ function choose(id) {
     });
     const keys = document.createElement("div");
     keys.className = "thp-keys"; keys.setAttribute("aria-hidden", "true");
-    keys.textContent = "Alt + Pfeil hoch/runter w\u00E4hlt, Enter \u00FCbernimmt, Esc schlie\u00DFt";
+    keys.textContent = "Alt + Pfeil hoch/runter w\u00E4hlt, Leertaste schaltet weiter, Enter \u00FCbernimmt, Esc schlie\u00DFt";
     pop.appendChild(keys);
     const t = btns[mode ? idx : cur.active];
     if (t && !pop.hidden && t.offsetTop !== undefined) {
@@ -1103,6 +1103,7 @@ function choose(id) {
       return;
     }
     if (!mode) return;
+    if (e.key === " " && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); const n = cur.items.length; idx = (idx + (e.shiftKey ? n - 1 : 1)) % n; paint(); return; }
     if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { e.preventDefault(); choose(idx); return; }
     if (e.key === "Escape") { e.preventDefault(); gone = sig(); hide(); }
   });
