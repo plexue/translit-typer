@@ -1,0 +1,72 @@
+"use strict";
+// Karatschai-Balkarisch (krc): Regeln aus docs/urs/karatschai-balkarisch/ (E6 bis E11, E19, E20).
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { latest } = require("./_helpers");
+const { SCHEMES } = require(latest("engine"));
+
+const k = (x) => SCHEMES.krc.convert(x);
+
+test("krc: Eingaben, y-Regel, e-Regel und Lehnwoerter (Zeichenliste)", () => {
+  assert.equal(k("adamla"), "\u0430\u0434\u0430\u043c\u043b\u0430");
+  assert.equal(k("nam\u0131s"), "\u043d\u0430\u043c\u044b\u0441");
+  assert.equal(k("c\u0131l"), "\u0434\u0436\u044b\u043b");
+  assert.equal(k("colda"), "\u0434\u0436\u043e\u043b\u0434\u0430");
+  assert.equal(k("curtnu"), "\u0434\u0436\u0443\u0440\u0442\u043d\u0443");
+  assert.equal(k("c\u0131y\u0131l\u0131w"), "\u0434\u0436\u044b\u0439\u044b\u043b\u044b\u0443");
+  assert.equal(k("q\u0131y\u0131n"), "\u043a\u044a\u044b\u0439\u044b\u043d");
+  assert.equal(k("kiyiz"), "\u043a\u0438\u0439\u0438\u0437");
+  assert.equal(k("s\u0131ylar\u0131"), "\u0441\u044b\u0439\u043b\u0430\u0440\u044b");
+  assert.equal(k("\u0131\u015fara"), "\u044b\u0448\u0430\u0440\u0430");
+  assert.equal(k("aq\u0131l"), "\u0430\u043a\u044a\u044b\u043b");
+  assert.equal(k("erki\u015fi"), "\u044d\u0440\u043a\u0438\u0448\u0438");
+  assert.equal(k("quwan\u00e7"), "\u043a\u044a\u0443\u0443\u0430\u043d\u0447");
+  assert.equal(k("yevropa"), "\u0435\u0432\u0440\u043e\u043f\u0430");
+  assert.equal(k("te\u00f1"), "\u0442\u0435\u043d\u0433");
+  assert.equal(k("teng"), "\u0442\u0435\u043d\u0433");
+  assert.equal(k("tuwad\u0131la"), "\u0442\u0443\u0443\u0430\u0434\u044b\u043b\u0430");
+  assert.equal(k("b\u00fct\u00f6w"), "\u0431\u044e\u0442\u0451\u0443");
+  assert.equal(k("k\u00f6z"), "\u043a\u0451\u0437");
+  assert.equal(k("emda"), "\u044d\u043c\u0434\u0430");
+  assert.equal(k("tegene"), "\u0442\u0435\u0433\u0435\u043d\u0435");
+  assert.equal(k("niet"), "\u043d\u0438\u0435\u0442");
+  assert.equal(k("bir-erkin"), "\u0431\u0438\u0440-\u044d\u0440\u043a\u0438\u043d");
+  assert.equal(k("bir erkin"), "\u0431\u0438\u0440 \u044d\u0440\u043a\u0438\u043d");
+  assert.equal(k("kyymet"), "\u043a\u044b\u0439\u043c\u0435\u0442");
+  assert.equal(k("yyl"), "\u0439\u044b\u043b");
+  assert.equal(k("ayy"), "\u0430\u0439\u044b");
+  assert.equal(k("y"), "\u044b");
+  assert.equal(k("yaz"), "\u0439\u0430\u0437");
+  assert.equal(k("ya_goda"), "\u044f\u0433\u043e\u0434\u0430");
+  assert.equal(k("yo_lka"), "\u0451\u043b\u043a\u0430");
+  assert.equal(k("yu_bka"), "\u044e\u0431\u043a\u0430");
+  assert.equal(k("yubka"), "\u0439\u0443\u0431\u043a\u0430");
+  assert.equal(k("jaz"), "\u0436\u0430\u0437");
+  assert.equal(k("jurnal"), "\u0436\u0443\u0440\u043d\u0430\u043b");
+  assert.equal(k("qa\u011f\u0131t"), "\u043a\u044a\u0430\u0433\u044a\u044b\u0442");
+  assert.equal(k("alagha"), "\u0430\u043b\u0430\u0433\u044a\u0430");
+  assert.equal(k("e\u015fik"), "\u044d\u0448\u0438\u043a");
+  assert.equal(k("ob\"ekt"), "\u043e\u0431\u044a\u0435\u043a\u0442");
+  assert.equal(k("shchi"), "\u0449\u0438");
+  assert.equal(k("shinel'"), "\u0448\u0438\u043d\u0435\u043b\u044c");
+  assert.equal(k("tsirk"), "\u0446\u0438\u0440\u043a");
+  assert.equal(k("po\u00e7ta"), "\u043f\u043e\u0447\u0442\u0430");
+  assert.equal(k("ae ue oe"), "\u044f \u044e \u0451");
+});
+
+test("krc: w ist kein Vokal, kyrillische Vokale, weitere Eingaben (E7, F6)", () => {
+  assert.equal(k("wy"), "\u0443\u044b");
+  assert.equal(k("wyy"), "\u0443\u044b\u0439");
+  assert.equal(k("uy"), "\u0443\u0439");
+  assert.equal(k("yw"), "\u044b\u0443");
+  assert.equal(k("y\u0430"), "\u0439\u0430");
+  assert.equal(k("Yevropa"), "\u0415\u0432\u0440\u043e\u043f\u0430");
+  assert.equal(k("dj"), "\u0434\u0436");
+  assert.equal(k("zh"), "\u0436");
+  assert.equal(k("kh"), "\u0445");
+  assert.equal(k("x"), "\u0445");
+  assert.equal(k("h"), "\u0445");
+  assert.equal(k("eh"), "\u044d");
+  assert.equal(k("ya"), "\u0439\u0430");
+  assert.equal(k("tye"), "\u0442\u0435");
+});
