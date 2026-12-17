@@ -2,7 +2,7 @@
 
 Stand: 2026-12-17. Status: Entwurf. Issue: #453 (Teil von #386). Branch: `docs-urs-karatschai-balkarisch`. Meilenstein: 1.8.6 (E12).
 Schema-Id: `krc`, eine Schreibweise nach der Zeitung "Къарачай" (E19). Es gibt keine Variante und kein Kindschema.
-E4, E6 bis E12 und E18 bis E19 hat der Nutzer am 2026-12-16 und 2026-12-17 genannt (Status je Zeile); alle anderen Einträge sind Entwurf oder Annahme.
+E4, E6 bis E12 und E18 bis E20 hat der Nutzer am 2026-12-16 und 2026-12-17 genannt (Status je Zeile); alle anderen Einträge sind Entwurf oder Annahme.
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -20,8 +20,8 @@ E4, E6 bis E12 und E18 bis E19 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 | E4 | Basis | Das Schema baut auf den bisherigen Turksprachen auf (`nog`, `kum`, `crh`, `cjs`, `dng`, Basis `cyrj`). Karatschai-Balkarisch ist eine kiptschakische Turksprache | bestätigt | 2026-12-16 |
 | E5 | Varianten | Zwei Einträge (`krc` und eine Variante Kabardino-Balkarien) | aufgehoben durch E19 | 2026-12-16 |
 | E6 | c, j, ts, ç | `c` ergibt дж. `j` und `zh` ergeben ж. `ts` ergibt ц. `ç` ergibt zusätzlich ч. Das ändert das heutige Verhalten (`c` → ц, `j` → й). Der frühere Zusatz für Kabardino-Balkarien entfällt (E19) | bestätigt | 2026-12-16 |
-| E7 | й und ы | Regel wie Gagausisch (gagausisch-zeichenliste.md, Abschnitt B): `y` ergibt й, wenn ein Vokalbuchstabe davor oder danach steht, sonst ы; `ı` ergibt immer ы; `yy` am Wortanfang oder nach Vokalbuchstabe = й, ы, nach Konsonantenbuchstabe = ы, й; `yyy` und Längeres mit Escape. Welche Buchstaben als Vokalbuchstaben zählen: F6. Beschreibung: Abschnitt B der Zeichenliste (E18) | bestätigt (Regel), Vokalliste Entwurf | 2026-12-16 |
-| E8 | Э | `e` am Wortanfang ergibt э. `e` an anderer Stelle: F7. Beschreibung: Abschnitt B der Zeichenliste (E18) | bestätigt (Wortanfang) | 2026-12-16 |
+| E7 | й und ы | Regel wie Gagausisch (gagausisch-zeichenliste.md, Abschnitt B): `y` ergibt й, wenn ein Vokalbuchstabe davor oder danach steht, sonst ы; `ı` ergibt immer ы; `yy` am Wortanfang oder nach Vokalbuchstabe = й, ы, nach Konsonantenbuchstabe = ы, й; `yyy` und Längeres mit Escape. Vokalbuchstaben: a, e, ı, i, o, ö, u, ü, ä sowie а, е, ё, и, о, у, ы, э, ю, я (F6). Beschreibung: Abschnitt B der Zeichenliste (E18) | bestätigt (Regel und Vokalliste, F6, Nutzer 2026-12-17) | 2026-12-17 |
+| E8 | Э | `e` am Wortanfang und nach Nicht-Buchstaben außer dem Bindestrich (Leerzeichen, Satzzeichen) ergibt э. `e` nach Konsonant, nach Vokal und nach Bindestrich ergibt е (F7, Option B). Beschreibung: Abschnitt B der Zeichenliste (E18) | bestätigt (F7, Option B, Nutzer 2026-12-17); der Bindestrich ist nicht belegt | 2026-12-17 |
 | E9 | Vordere Vokale und нг | `ü` und `ue` ergeben ю, `ä` und `ae` ergeben я, `oe` ergibt ё (`ö` bleibt), `ñ` ergibt нг | bestätigt | 2026-12-16 |
 | E10 | IPA und Beispiele | IPA je Buchstabe nach Wikipedia (en) und Omniglot. Beispiele aus Omniglot (Artikel 1 der Menschenrechtserklärung) und der Zeitung "Къарачай", Eingabe → Ausgabe mit einer Nachbildung der Regeln berechnet, nicht mit der Engine | bestätigt (Vorgehen) | 2026-12-16 |
 | E11 | F8 bis F10 | Ja zu allen drei: `ya`, `yu`, `yo` ergeben йа, йу, йо (y-Regel), `ya_`, `yu_`, `yo_` ergeben я, ю, ё, `ye` ergibt е (wie Gagausisch F2 und F3); `w` ergibt у; `ğ` ergibt гъ und `ş` ergibt ш | bestätigt | 2026-12-16 |
@@ -33,6 +33,7 @@ E4, E6 bis E12 und E18 bis E19 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 | E17 | Eingabe `w` | `w` ergibt in `krc` ў | aufgehoben durch E19; `w` ergibt у (E11) | 2026-12-17 |
 | E18 | Regeltyp der Kontextregeln | Es gibt keinen neuen Regeltyp in `docs/urs-allgemein/`. Die Spalte Regel nennt "Kontext, siehe Abschnitt B"; Abschnitt B der Zeichenliste beschreibt die y-Regel und die e-Regel (Vorbild: Gagausisch, Abschnitt B, und Tschetschenisch T5 mit `CTX.ce` in `src/42c-tschetschenisch.js`). Die Einordnung in Regeltypen folgt bei der Vereinheitlichung der Bestandslisten (2.0.0 bzw. 2.5.0) | bestätigt (F14, Nutzer 2026-12-17) | 2026-12-17 |
 | E19 | Eine Schreibweise | Es gibt nur eine Variante von Karatschai-Balkarisch. Das Schema folgt der Orthografie der Zeitung "Къарачай" (Karatschai-Tscherkessien, Startseite vom 2026-11-27 gelesen): дж für [d͡ʒ], нг (nicht нъ), у für [w] (kein ў), ж nur für [ʒ] in Lehnwörtern. Es gibt kein Kindschema `krckbr` und keine Abhängigkeit von #246. Die Normquellen (RAN, Estnisches Sprachinstitut) nennen für Karatschai-Tscherkessien нъ und ў; das steht als Hinweis | bestätigt (Nutzer 2026-12-17: "Es gibt nur eine Variante von Karatschai-Balkar. Wir verwenden die Orthographie der Zeitung Qaratschai.") | 2026-12-17 |
+| E20 | F6, F7, F11 | F6: Vokalliste wie in E7. F7: Option B (`e` nach Bindestrich ergibt е, E8). F11: дж [d͡ʒ], ж [ʒ] nur in Lehnwörtern | bestätigt (Nutzer 2026-12-17: "F6 wie vorgeschlagen, F7 Option b, F11 wie vorgeschlagen") | 2026-12-17 |
 
 ## Quellen (Lesestand)
 
@@ -57,7 +58,7 @@ E4, E6 bis E12 und E18 bis E19 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 | `src/42b-gagausisch.js`, `src/42c-tschetschenisch.js`, `src/48d-gagausisch.js`, `src/49-generic.js`, `src/47l-variants.js` (main) | vollständig |
 | `docs/urs/gagausisch/gagausisch.md` und `gagausisch-zeichenliste.md` | vollständig |
 | `docs/urs/tschetschenisch/tschetschenisch.md` (T5 und T7) | Ausschnitt (Suchausschnitt) |
-| `docs/urs-allgemein/hilfe-und-schema.md`, `zeichenlisten.md`, `eingabe-regeln.md`, `schema-grundsaetze.md` | vollständig |
+| `docs-urs-allgemein`: `docs/urs-allgemein/hilfe-und-schema.md`, `zeichenlisten.md`, `eingabe-regeln.md`, `schema-grundsaetze.md` | vollständig |
 | `docs/urs-1.8.5/varianten.md` und Issue #246 | vollständig (nach E19 ohne Bedeutung für dieses Thema) |
 | `src/41-context.js`, `src/43-keysof.js`, Konstante `VOWELS`, Hilfeseite | nicht gelesen |
 
@@ -72,9 +73,9 @@ E4, E6 bis E12 und E18 bis E19 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 - Die Zeitung schreibt lange Vokale doppelt (къууанч, урунуугъа); das ist keine eigene Eingaberegel, `uw` und `u` plus `w` ergeben уу.
 - Die Spalte Latein der Zeichenliste folgt dem lateinischen Beispieltext bei Omniglot: ı für ы, y für й, w für у, ğ für гъ, ş für ш, ñ für нг, q für къ, ü und ö für ю und ё. Wo die gelesenen Quellen kein lateinisches Zeichen nennen, steht die Eingabe als Annahme oder "-".
 - Dialekte: Wikipedia (en) nennt Karatschai-Baksan-Tschegem (ч, дж als [tʃ], [dʒ]) und Malkar ([ts], [z]); die Schriftsprache beruht auf Karatschai-Baksan-Tschegem. Wikipedia (de) nennt zwei Hauptgruppen und fünf Dialekte.
-- ж: Das Grammatikportal der RAN nennt [ʒ] als selten und vor allem in Lehnwörtern, meist als [d͡ʒ] gesprochen. Omniglot nennt ж = /ʒ/ im Karatschai-Tscherkessischen; siehe F11.
+- ж: Das Grammatikportal der RAN nennt [ʒ] als selten und vor allem in Lehnwörtern, meist als [d͡ʒ] gesprochen. Omniglot nennt ж = /ʒ/ im Karatschai-Tscherkessischen und widerspricht damit; entschieden in F11 (E20).
 - Der Blob `293a839` im Ist-Stand ist überholt; auf main (Commit `4f58d52`) hat die Datei `src/32-cyrillic-kartvelian.js` den Blob `11d12b7859c6a72b059f4ee4ffb201e28f890742`.
-- Umsetzung der Kontextregeln (`y`, `yy`, `e` am Wortanfang): wie Gagausisch (`CTX.gag`) und Tschetschenisch (`CTX.ce`) über `CTX.<id>` in `convertGeneric` (`src/49-generic.js`), in einer neuen Datei `src/42f-karatschai-balkarisch.js` (Name frei, 42c bis 42e belegt; Annahme). Die Engine zählt auch den Bindestrich als Wortanfang.
+- Umsetzung der Kontextregeln (`y`, `yy`, `e` am Wortanfang): wie Gagausisch (`CTX.gag`) und Tschetschenisch (`CTX.ce`) über `CTX.<id>` in `convertGeneric` (`src/49-generic.js`), in einer neuen Datei `src/42f-karatschai-balkarisch.js` (Name frei, 42c bis 42e belegt; Annahme). Die Engine zählt auch den Bindestrich als Wortanfang; für F7 (Option B) muss der Kontext das vorige Zeichen prüfen: nach einem Bindestrich ergibt `e` е.
 - Der Meilenstein 1.8.6 hat laut Liste das Fälligkeitsdatum 2026-12-14 und das Ziel "Tai Viet"; das Datum ist überschritten (Stand 2026-12-17). Die Bedingung aus E13 (Variante nach #246) entfällt mit E19.
 
 ## Offene Punkte

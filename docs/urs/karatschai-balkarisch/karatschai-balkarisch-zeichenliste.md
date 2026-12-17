@@ -2,7 +2,7 @@
 
 Stand: 2026-12-17. Status: Entwurf. Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11 (`docs/urs-allgemein/zeichenlisten.md`). Schema-Id: `krc`, eine Schreibweise nach der Zeitung "Къарачай" (E19), daher ein Abschnitt.
 
-Quellen: Wikipedia (en), Karachay-Balkar language (Ausschnitt; Tabelle "Modern Karachay–Balkar Cyrillic alphabet" mit IPA); Omniglot, https://www.omniglot.com/writing/balkar.htm (Ausschnitt; Notizen und Beispieltext, Artikel 1 der Menschenrechtserklärung); Zeitung "Къарачай", https://gazeta-karachai.ru/ (Startseite vom 2026-11-27); für Wörter außerdem Hapchaev (Lautlehre), Tape Mark (Beispieltext), PostNauka und die Grammatik (Scribd) (Ausschnitte). Eingabe: Schema `krc` ("heute") mit E6 bis E11 und E19 aus `karatschai-balkarisch.md`. Beispiele zeigen Eingabe → Ausgabe, mit einer Nachbildung der Regeln berechnet, nicht mit der Engine. Wörter ohne Beleg in den gelesenen Quellen sind im Beispiel mit "Annahme" gekennzeichnet; die Zeile hat dann den Status Annahme (ZL-B11). Regel: "Kontext, siehe Abschnitt B" bezeichnet eine Kontextregel ohne eigenen Regeltyp (E18).
+Quellen: Wikipedia (en), Karachay-Balkar language (Ausschnitt; Tabelle "Modern Karachay–Balkar Cyrillic alphabet" mit IPA); Omniglot, https://www.omniglot.com/writing/balkar.htm (Ausschnitt; Notizen und Beispieltext, Artikel 1 der Menschenrechtserklärung); Zeitung "Къарачай", https://gazeta-karachai.ru/ (Startseite vom 2026-11-27); für Wörter außerdem Hapchaev (Lautlehre), Tape Mark (Beispieltext), PostNauka und die Grammatik (Scribd) (Ausschnitte). Eingabe: Schema `krc` ("heute") mit E6 bis E11, E19 und E20 aus `karatschai-balkarisch.md`. Beispiele zeigen Eingabe → Ausgabe, mit einer Nachbildung der Regeln berechnet, nicht mit der Engine. Wörter ohne Beleg in den gelesenen Quellen sind im Beispiel mit "Annahme" gekennzeichnet; die Zeile hat dann den Status Annahme (ZL-B11). Regel: "Kontext, siehe Abschnitt B" bezeichnet eine Kontextregel ohne eigenen Regeltyp (E18).
 
 ## Zeichenliste (`krc`)
 
@@ -15,9 +15,9 @@ Quellen: Wikipedia (en), Karachay-Balkar language (Ausschnitt; Tabelle "Modern K
 | 5 | Гъ гъ | [ʁ] | ğ | `gh`, `ğ` | - | heute: gh; `ğ` neu (E11) | `alagha` → алагъа; `qağıt` → къагъыт (Hapchaev); `camağatha` → джамагъатха (Zeitung) | Entwurf (2026-12-17) |
 | 6 | Д д | [d] | d | `d` | - | heute: d | `adamla` → адамла; `kerekdile` → керекдиле; `berilgendi` → берилгенди | Entwurf (2026-12-16) |
 | 7 | Дж дж | [d͡ʒ] | c | `c`, `dj` | - | heute: dj; `c` neu (E6); die Zeitung schreibt дж (E19) | `colda` → джолда (Tape Mark); `cıl` → джыл (Zeitung); `curtnu` → джуртну (Zeitung) | Entwurf (2026-12-17) |
-| 8 | Е е | [je], [e] | e | `e`, `ye` | Kontext, siehe Abschnitt B: `e` ergibt е, außer am Wortanfang (э, E8); `ye` ergibt е (E11) | heute: e, ye, je; `je` entfällt, weil `j` = ж (E6); nach Vokal steht е für й + э (Grammatik) | `tegene` → тегене; `niet` → ниет (Grammatik); `Yevropa` → Европа (Zeitung, russisches Lehnwort) | Entwurf (2026-12-17) |
+| 8 | Е е | [je], [e] | e | `e`, `ye` | Kontext, siehe Abschnitt B: `e` ergibt е, außer am Wortanfang und nach Nicht-Buchstaben außer dem Bindestrich (э, E8); `ye` ergibt е (E11) | heute: e, ye, je; `je` entfällt, weil `j` = ж (E6); nach Vokal steht е für й + э (Grammatik) | `tegene` → тегене; `niet` → ниет (Grammatik); `Yevropa` → Европа (Zeitung, russisches Lehnwort) | Entwurf (2026-12-17) |
 | 9 | Ё ё | [ø], [jo] | ö | `ö`, `oe`, `yo_` | - | heute: yo, jo, ö; `oe` neu (E9); `yo_` für Lehnwörter [jo] (E11); `yo` ergibt йо | `köz` → кёз (PostNauka); `bütöw` → бютёу (Omniglot); `yo_lka` → ёлка (Annahme, russisches Lehnwort) | Entwurf (2026-12-17) |
-| 10 | Ж ж | [ʒ] | j | `j`, `zh` | - | heute: zh; `j` neu (E6); [ʒ] nur in Lehnwörtern (RAN-Grammatikportal), siehe F11 | `jurnal` → журнал (Annahme, russisches Lehnwort) | Annahme (2026-12-17) |
+| 10 | Ж ж | [ʒ] | j | `j`, `zh` | - | heute: zh; `j` neu (E6); [ʒ] nur in Lehnwörtern (RAN-Grammatikportal, F11, E20) | `jurnal` → журнал (Annahme, russisches Lehnwort) | Annahme (2026-12-17) |
 | 11 | З з | [z] | z | `z` | - | heute: z | `zaman` → заман (Annahme) | Annahme (2026-12-16) |
 | 12 | И и | [i] | i | `i` | - | heute: i | `erkişi` → эркиши (Zeitung); `kerekdile` → керекдиле; `bir-birlerine` → бир-бирлерине | Entwurf (2026-12-17) |
 | 13 | Й й | [j] | y | `y` | Kontext, siehe Abschnitt B: `y` ergibt й, wenn ein Vokalbuchstabe davor oder danach steht, sonst ы (E7) | heute: j (entfällt, E6); in einheimischen Wörtern entfällt anlautendes j- oder wird zu дж, Lehnwörter können й im Anlaut haben (kein Beleg) | `sıyları` → сыйлары; `qıyın` → къыйын (Zeitung); `kiyiz` → кийиз (Hapchaev) | Entwurf (2026-12-17) |
@@ -42,7 +42,7 @@ Quellen: Wikipedia (en), Karachay-Balkar language (Ausschnitt; Tabelle "Modern K
 | 32 | Ъ ъ | - | - | `"` | - | heute: `"`; nur Lehnwörter (Omniglot); Quelle nennt [∅] | `ob"ekt` → объект (Annahme, russisches Lehnwort) | Annahme (2026-12-16) |
 | 33 | Ы ы | [ɯ] | ı | `ı`, `y` | Kontext, siehe Abschnitt B: `y` ohne Vokalbuchstaben davor oder danach ergibt ы (E7) | heute: y; `ı` neu (E7) | `aqıl` → акъыл; `ışara` → ышара (Zeitung); `qız` → къыз (Hapchaev) | Entwurf (2026-12-17) |
 | 34 | Ь ь | [◌ʲ] | - | `'` | - | heute: `'`; nur Lehnwörter (Omniglot) | `shinel'` → шинель (Annahme, russisches Lehnwort) | Annahme (2026-12-16) |
-| 35 | Э э | [e] | e | `e`, `eh` | Kontext, siehe Abschnitt B: `e` am Wortanfang ergibt э (E8) | heute: eh; `eh` bleibt (Annahme); `e` am Wortanfang neu (E8) | `emda` → эмда; `erkişi` → эркиши (Zeitung); `el` → эл ("Dorf", Hapchaev-Lektion) | Entwurf (2026-12-17) |
+| 35 | Э э | [e] | e | `e`, `eh` | Kontext, siehe Abschnitt B: `e` am Wortanfang und nach Nicht-Buchstaben außer dem Bindestrich ergibt э (E8) | heute: eh; `eh` bleibt (Annahme); `e` am Wortanfang neu (E8) | `emda` → эмда; `erkişi` → эркиши (Zeitung); `el` → эл ("Dorf", Hapchaev-Lektion) | Entwurf (2026-12-17) |
 | 36 | Ю ю | [y], [ju] | ü | `ü`, `ue`, `yu_` | - | heute: yu, ju; `ü` und `ue` neu (E9); `yu_` für Lehnwörter [ju] (E11); `yu` ergibt йу | `bütöw` → бютёу (Omniglot); `küyüz` → кюйюз (Hapchaev); `yu_bka` → юбка (Annahme, russisches Lehnwort) | Entwurf (2026-12-17) |
 | 37 | Я я | [æ], [ja] | ä | `ä`, `ae`, `ya_` | - | heute: ya, ja; `ä` und `ae` neu (E9); `ya_` für Lehnwörter [ja] (E11); `ya` ergibt йа; Latein: Annahme | `ya_goda` → ягода (Annahme, russisches Lehnwort) | Annahme (2026-12-16) |
 
@@ -61,13 +61,14 @@ Beschreibung der Zeilen mit "Kontext, siehe Abschnitt B" (Zeilen 8, 13, 33, 35).
 | `yy` | nach Konsonantenbuchstabe | ы, й | Regel wie Gagausisch, ohne belegtes Wort |
 | `yyy` und längere Ketten | überall | Escape `\` | - |
 
-Vokalbuchstaben (F6, Entwurf): a, e, ı, i, o, ö, u, ü, ä sowie а, е, ё, и, о, у, ы, э, ю, я.
+Vokalbuchstaben (F6, bestätigt 2026-12-17): a, e, ı, i, o, ö, u, ü, ä sowie а, е, ё, и, о, у, ы, э, ю, я. Konsonanten, auch `w`, zählen nicht.
 
 ### e-Regel (E8)
 
 | Eingabe | Stellung | Ausgabe | Beispiel |
 |---|---|---|---|
-| `e` | Wortanfang und nach Nicht-Buchstaben (Leerzeichen, Satzzeichen, Bindestrich; F7, Annahme) | э | `emda` → эмда; `erkişi` → эркиши (Zeitung) |
+| `e` | Wortanfang und nach Nicht-Buchstaben außer dem Bindestrich (Leerzeichen, Satzzeichen) | э | `emda` → эмда; `erkişi` → эркиши (Zeitung) |
 | `e` | nach Konsonant | е | `tegene` → тегене (Grammatik) |
 | `e` | nach Vokal (steht für й + э, Grammatik) | е | `niet` → ниет (Grammatik) |
+| `e` | nach Bindestrich (F7, Option B; nicht belegt) | е | `bir-erkin` → бир-еркин (Annahme, kein belegtes Wort) |
 | `ye` | überall | е (E11) | `Yevropa` → Европа (Zeitung, Lehnwort) |
