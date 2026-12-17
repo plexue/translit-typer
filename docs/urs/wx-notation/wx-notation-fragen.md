@@ -1,0 +1,49 @@
+# WX-Notation: offene Fragen
+
+Stand: 17.12.2026. Beantwortet sind 5, 19, 20, 23 (Hindi, Nepali) und 24; die übrigen sind offen.
+
+1. Eigene Schemata oder Schalter (W1)? Welche Kürzel (`guwx`, `pawx`, `tewx`)?
+2. Gurmukhi ੳ und ੲ: keine ISCII-Position. Als Träger auf a und i legen oder eigene Codes?
+3. Gurmukhi Tippi (ੰ): Unterscheidung von Bindi (ਂ) über `MV` oder über die vorhandene Regel der Engine?
+4. Gurmukhi Addak (ੱ): Verdopplung des Folgekonsonanten (nicht verlustfrei umkehrbar) oder eigenes Zeichen?
+5. Gurmukhi ਸ਼: `S` als eigener Buchstabe oder `sZ` als Nukta-Form?
+6. ऱ / ఱ: `rZ` (Nukta-Form) oder anderer Weg? Y kommt nicht in Frage, weil das nächste Zeichen nach र im Unicode-Block ल ist.
+7. Candra-Vokale ऍ ऑ: `EY`, `OY` sind Annahme. Die ISCII-Positionen sind nicht geprüft.
+8. Telugu ౘ ౙ ఴ: Zuordnung offen.
+9. Soll das Nukta bei Telugu entfallen (W6) oder mit U+0C3C geschrieben werden?
+10. Addak über Aspirate (`ASPIRATE_OF` kennt nur lateinische Schreibweisen): Engine-Parameter nötig?
+11. Welche Schriften folgen nach gu, pa, te (Issue #97 nennt `hi bn pa gu or ta te kn ml mr ne sa mai doi hne anp as`, später Newa)?
+12. Bengali ব: Steht für b und v. Welche Taste ist bei der Rückumschrift kanonisch?
+13. Bengali ৎ (U+09CE): keine ISCII-Position. Eigener Code oder Schreibung mit explizitem Virama?
+14. Bengali ৰ ৱ (Assamesisch): gehören sie zu einem späteren Schema `aswx`?
+15. Kannada ೞ (veraltet): Zuordnung offen, im Kannada-Block gibt es keine Entsprechung zu U+0934.
+16. Malayalam ഴ als `lYY` (Annahme) und ഩ als `nZ` (Annahme): Passen sie, oder gibt es eine belegte Form?
+17. Malayalam Chillu-Buchstaben (ൺ ൻ ർ ൽ ൾ ൿ): keine ISCII-Position. Eigener Code oder Schreibung mit explizitem Virama (`^`)?
+18. Tamil und Odia (zurückgestellt): Tamil braucht ein eigenes Konzept, weil die WX-Form von der der anderen Schriften abweicht.
+19. `hiwx`: Ersetzt es das vorhandene `hi` oder steht es daneben (W1)?
+20. Hindi-Nukta-Formen: zerlegt (Buchstabe plus U+093C) oder vorkomponiert (U+0958 bis U+095F)?
+21. Sanskrit: ॡ als `LY` (Annahme). Offen sind vedische Akzente und ॐ.
+22. Marathi ॲ (candra A): Hat es eine ISCII-Position, und welche WX-Form?
+23. Danda: Tasten `|` und `||` auch in WX, oder gibt es eine WX-eigene Form?
+24. Maithili, Dogri, Chhattisgarhi, Angika und Nepali: eigene Schemata oder Aliase auf `hiwx`?
+
+## Beantwortet am 13.12.2026
+
+- Frage 19: `hiwx` steht neben `hi` (W9, bestätigt).
+- Frage 20: Nukta zerlegt (W10, bestätigt).
+- Frage 23: Danda `|` und `||` bleiben, nur für `hiwx` (W11, bestätigt). Für die anderen Schriften ist die Frage offen.
+
+## Neu
+
+25. Hindi: Sollen zusätzlich die Aliase `x` und `GY` des vorhandenen `hi` für क्ष und ज्ञ gelten, oder genügen `kR` und `jF` (W12)?
+26. Ziffern: Sollen 0 bis 9 in den Devanagari-Schemata zu ०–९ werden (Nepali nutzt eigene Ziffern), oder unverändert bleiben? Gilt für alle Schemata. Vorläufig unverändert (W16).
+
+## Beantwortet am 13.12.2026 (Nepali)
+
+- Frage 23 für Nepali: Danda `|` und `||` bleiben in `newx` (W13, bestätigt).
+- Kern bleibt unverändert (W14), Konjunkte `kR jF wr Sr` (W15) und Ziffern vorerst unverändert (W16), alle bestätigt.
+
+## Beantwortet am 17.12.2026
+
+- Frage 5: `S` und `sZ` ergeben beide ਸ਼ (W17, bestätigt).
+- Frage 24: Eigene Schemata für Maithili, Dogri, Chhattisgarhi, Angika und Nepali (W8, bestätigt).
