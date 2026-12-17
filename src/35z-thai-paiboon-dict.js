@@ -1,4 +1,4 @@
-/* ---------- Thai (Paiboon): Woerterbuch laden und nachschlagen (docs/urs/thai/thai.md E46 bis E54, E60, E65, W2 bis W5, W8, W9) ---------- */
+/* ---------- Thai (Paiboon): Woerterbuch laden und nachschlagen (docs/urs/thai/thai.md E46 bis E54, E60, E65, E66, W2 bis W5, W8, W9) ---------- */
 /* Datei thai-paiboon-dict.json: Format 1, Spalten schluessel, thai, haeufigkeit, variante, klassen. Nur ASCII, Zeichen als Codepoints. */
 const THAI_DICT_URL = "thai-paiboon-dict.json";
 let THAI_DICT = null, THAI_DICT_STATE = "none";
@@ -8,7 +8,7 @@ const TD_HIGH = new Set(["ng", "ch", "k", "s", "y", "t", "n", "p", "f", "m", "r"
 const TD_UML = { "\u00E4": "ae", "\u00F6": "er", "\u00FC": "eu" };
 const TD_TONE = { "`": "2", "^": "3", "'": "4", "~": "5" };
 const TD_LONG = [[/iiao/g, "iao"], [/uuai/g, "uai"], [/eeuai/g, "euai"], [/eeri/g, "eri"], [/aaeo/g, "aeo"], [/oori/g, "ori"]];
-const TD_WORD = /[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC#](?:\\\+|[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC#\\\-1-5`^'~])*/g;
+const TD_WORD = /[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC#](?:\\\+|[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC#\\\-1-5`^'~])*(?:=[0-9]+)?/g;
 
 function tdNotify(ok) {
   for (const fn of TD_WAIT.splice(0)) { try { fn(ok); } catch (e) {} }
@@ -159,38 +159,44 @@ function tdHits(word) {
   const hits = list.filter((e) => tdMatch(e, n));
   return hits.length ? { n, hits } : null;
 }
-/* Schluessel der Wahl (E65): normalisiertes Eingabewort mit Tonziffern; Grossbuchstaben am Silbenanfang bleiben gross */
+/* Schluessel des Wortes im Fenster (E65, E66): normalisiertes Eingabewort mit Tonziffern; Grossbuchstaben am Silbenanfang bleiben gross */
 function tdKey(n) {
   let k = "";
   for (let i = 0; i < n.u.length; i++) k += n.ups[i] ? n.u[i].toUpperCase() : n.u[i];
   return k;
 }
-/* Nachschlagen; wahl ist ein Objekt Schluessel -> Thai-Schreibung (E65), eine Wahl gilt nur, wenn sie unter den Treffern steht */
-function thaiDictLookup(word, wahl) {
-  const r = tdHits(word);
-  if (!r) return null;
-  if (wahl && typeof wahl === "object") {
-    const key = tdKey(r.n);
-    if (Object.prototype.hasOwnProperty.call(wahl, key)) {
-      const w = wahl[key];
-      if (r.hits.some((e) => e[1] === w)) return w;
-    }
-  }
-  return tdPick(r.hits, word);
+/* Marke der Wahl (E66): hinter dem Wort = und eine Zahl; liefert das Wort ohne Marke und die Zahl (0 ohne Marke) */
+function tdSplit(word) {
+  const m = /^(.*)=([0-9]+)$/.exec(word);
+  return m ? { word: m[1], num: Number(m[2]) } : { word, num: 0 };
 }
-/* Auswahlfenster (E65): Schluessel und Treffer in der Rangfolge, jede Thai-Schreibung einmal; null ohne Treffer */
-function thaiDictChoices(word) {
-  const r = tdHits(word);
-  if (!r) return null;
+/* Thai-Schreibungen in der Reihenfolge von tdOrder, jede einmal (E65) */
+function tdItems(hits, word) {
   const seen = new Set(), items = [];
-  for (const e of tdOrder(r.hits, word)) {
+  for (const e of tdOrder(hits, word)) {
     if (seen.has(e[1])) continue;
     seen.add(e[1]);
     items.push({ thai: e[1], variante: !!e[3] });
   }
-  return { key: tdKey(r.n), items };
+  return items;
 }
-/* Wort, an dessen Ende pos steht (E65, E60); sonst null */
+/* Nachschlagen; die Marke waehlt den Platz in der Liste von thaiDictChoices (E66); Zahl 0 und eine Zahl hinter der Liste gelten nicht */
+function thaiDictLookup(word) {
+  const sp = tdSplit(word), r = tdHits(sp.word);
+  if (!r) return null;
+  if (sp.num >= 1) {
+    const items = tdItems(r.hits, sp.word);
+    if (sp.num <= items.length) return items[sp.num - 1].thai;
+  }
+  return tdPick(r.hits, sp.word);
+}
+/* Auswahlfenster (E65, E66): Schluessel, Platz der Marke (0 ohne Marke) und Treffer in der Rangfolge, jede Thai-Schreibung einmal; null ohne Treffer */
+function thaiDictChoices(word) {
+  const sp = tdSplit(word), r = tdHits(sp.word);
+  if (!r) return null;
+  return { key: tdKey(r.n), num: sp.num, items: tdItems(r.hits, sp.word) };
+}
+/* Wort samt Marke, an dessen Ende pos steht (E65, E60, E66); sonst null */
 function thaiDictWordAt(text, pos) {
   const s = String(text == null ? "" : text);
   const re = new RegExp(TD_WORD.source, "g");
@@ -201,17 +207,16 @@ function thaiDictWordAt(text, pos) {
   }
   return null;
 }
-/* Konverter: Woerter einzeln nachschlagen (E60), alles andere und ohne Treffer die Silbenregeln (W5, E52); opts.thpWahl enthaelt die Wahl (E65) */
+/* Konverter: Woerter einzeln nachschlagen (E60), die Marke wird nie ausgegeben (E66), alles andere und ohne Treffer die Silbenregeln (W5, E52) */
 function convertPaiboonDict(text, opts) {
   const s = String(text == null ? "" : text);
-  if (!THAI_DICT) return convertPaiboon(s);
-  const wahl = opts && opts.thpWahl ? opts.thpWahl : null;
+  if (!THAI_DICT) return convertPaiboon(s.replace(new RegExp(TD_WORD.source, "g"), (w) => tdSplit(w).word));
   const re = new RegExp(TD_WORD.source, "g");
   let out = "", last = 0, m;
   while ((m = re.exec(s)) !== null) {
     if (m.index > last) out += convertPaiboon(s.slice(last, m.index));
-    const hit = thaiDictLookup(m[0], wahl);
-    out += hit !== null ? hit : convertPaiboon(m[0]);
+    const hit = thaiDictLookup(m[0]);
+    out += hit !== null ? hit : convertPaiboon(tdSplit(m[0]).word);
     last = m.index + m[0].length;
   }
   if (last < s.length) out += convertPaiboon(s.slice(last));

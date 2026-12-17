@@ -1,5 +1,5 @@
 "use strict";
-// Thai Paiboon (thp): Auswahl sekundaerer Woerterbucheintraege, Entscheidung E65 (docs/urs/thai/thai.md)
+// Thai Paiboon (thp): Auswahl sekundaerer Woerterbucheintraege, Entscheidungen E65 und E66 (docs/urs/thai/thai.md)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
@@ -46,37 +46,60 @@ test("E65: gleiche Thai-Schreibung erscheint nur einmal; ohne Treffer und ohne D
   withDict([["maa1", A, 5, 0, "m"], ["maa1", A, 2, 0, "m"]], () => assert.equal(thaiDictChoices("maa").items.length, 1));
 });
 
-test("E65: Wahl ersetzt den ersten Treffer, gilt fuer alle gleichen Woerter und nur fuer diesen Schluessel", () => {
+test("E66: die Marke = und Zahl waehlt den Platz in der Rangfolge, ohne Marke gilt der erste Treffer", () => {
   withDict([["maa1", A, 100, 0, "m"], ["maa1", B, 10, 0, "m"], ["maa2", C, 1, 0, "m"]], () => {
-    const wahl = { maa: B };
     assert.equal(thp("maa"), A);
-    assert.equal(thp("maa", { thpWahl: wahl }), B);
-    assert.equal(thp("maa maa", { thpWahl: wahl }), B + ZW + B);
-    assert.equal(thp("maa1", { thpWahl: wahl }), A);
-    assert.equal(thp("maa2", { thpWahl: wahl }), C);
+    assert.equal(thp("maa=1"), A);
+    assert.equal(thp("maa=2"), B);
+    assert.equal(thp("maa=3"), C);
+    assert.equal(thp("maa maa=2"), A + ZW + B);
+    assert.equal(thp("maa=2 maa=3"), B + ZW + C);
+    assert.equal(thp("maa1=2"), B);
+    assert.equal(thp("maa2=2"), C);
   });
 });
 
-test("E65: eine Wahl, die unter den Treffern fehlt, und leere Optionen aendern nichts", () => {
+test("E66: Zahl 0, Zahl hinter der Liste und lange Zahlen waehlen den ersten Treffer", () => {
   withDict([["maa1", A, 100, 0, "m"], ["maa1", B, 10, 0, "m"]], () => {
-    assert.equal(thp("maa", { thpWahl: { maa: C } }), A);
-    assert.equal(thp("maa", { thpWahl: {} }), A);
-    assert.equal(thp("maa", { thpWahl: null }), A);
-    assert.equal(thp("maa", {}), A);
+    for (const z of ["0", "00", "3", "99", "99999999999999999999999"]) assert.equal(thp("maa=" + z), A, z);
+    assert.equal(thp("maa=02"), B);
   });
-  thaiDictReset();
-  assert.equal(thp("maa", { thpWahl: { maa: B } }), thp("maa"));
 });
 
-test("E65: Grossbuchstaben gehoeren zum Schluessel", () => {
+test("E66: die Marke erscheint nie in der Ausgabe, auch ohne Datei, ohne Treffer und bei # im Wort", () => {
+  thaiDictReset();
+  assert.equal(thp("maa=2"), thp("maa"));
+  assert.equal(thp("maa gin=3"), thp("maa gin"));
+  withDict([["maa1", A, 1, 0, "m"]], () => {
+    assert.equal(thp("zzz=2"), thp("zzz"));
+    assert.equal(thp("gin#=2"), thp("gin#"));
+    assert.equal(thp("maa=2"), A);
+  });
+});
+
+test("E66: Grossbuchstaben bleiben bei der Marke, der Schluessel gilt fuer das Wort ohne Marke", () => {
   withDict([["kaao1", KHAO, 1, 0, "h"], ["kaao1", KAO, 2, 0, "t"]], () => {
     const klein = thaiDictChoices("kaao"), gross = thaiDictChoices("Kaao");
     assert.deepEqual(thais(klein), [KAO, KHAO]);
     assert.deepEqual(thais(gross), [KHAO]);
     assert.equal(klein.key, "kaao");
     assert.equal(gross.key, "Kaao");
-    assert.equal(thp("kaao", { thpWahl: { kaao: KHAO } }), KHAO);
-    assert.equal(thp("Kaao", { thpWahl: { kaao: KAO } }), KHAO);
+    assert.equal(thaiDictChoices("kaao=2").key, "kaao");
+    assert.equal(thp("kaao=1"), KAO);
+    assert.equal(thp("kaao=2"), KHAO);
+    assert.equal(thp("Kaao=2"), KHAO);
+  });
+});
+
+test("E66: das Fenster kennt die Marke", () => {
+  withDict([["maa1", A, 100, 0, "m"], ["maa1", B, 10, 0, "m"], ["maa2", C, 1, 0, "m"]], () => {
+    const r = thaiDictChoices("maa=2");
+    assert.deepEqual(thais(r), [A, B, C]);
+    assert.equal(r.num, 2);
+    assert.equal(r.key, "maa");
+    assert.equal(thaiDictChoices("maa").num, 0);
+    assert.equal(thaiDictChoices("maa=0").num, 0);
+    assert.equal(thaiDictChoices("zzz=2"), null);
   });
 });
 
@@ -94,9 +117,17 @@ test("E65, E60: Wort, an dessen Ende der Cursor steht", () => {
   assert.equal(thaiDictWordAt("gin 2026", 8), null);
 });
 
-test("Zufallseingaben werfen mit Wahl und Fenster nie", () => {
+test("E66, E60: die Marke gehoert zum Wort, ein = ohne Zahl nicht", () => {
+  assert.equal(thaiDictWordAt("gin=2", 5), "gin=2");
+  assert.equal(thaiDictWordAt("gin=2", 3), null);
+  assert.equal(thaiDictWordAt("gin=", 4), null);
+  assert.equal(thaiDictWordAt("gin=2 gara", 5), "gin=2");
+  assert.equal(thaiDictWordAt("ga-ra1=12", 9), "ga-ra1=12");
+});
+
+test("Zufallseingaben werfen mit Marke und Fenster nie", () => {
   withDict([["gin1", A, 1, 0, "m"], ["gin1", B, 1, 0, "m"], ["ga1-ra1", C, 1, 0, "mm"]], () => {
-    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ#-\\+ '`^~0123456789.,*$\u00E4\u00F6\u00FC";
+    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ#-\\+ '`^~0123456789.,*$=\u00E4\u00F6\u00FC";
     let seed = 987;
     const rnd = (n) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
     for (let k = 0; k < 3000; k++) {
@@ -105,7 +136,7 @@ test("Zufallseingaben werfen mit Wahl und Fenster nie", () => {
       const w = thaiDictWordAt(s, s.length);
       assert.ok(w === null || typeof w === "string", s);
       if (w !== null) { const r = thaiDictChoices(w); assert.ok(r === null || Array.isArray(r.items), s); }
-      assert.equal(typeof thp(s, { thpWahl: { gin: B, Gin: A } }), "string", s);
+      assert.equal(typeof thp(s), "string", s);
     }
   });
 });
