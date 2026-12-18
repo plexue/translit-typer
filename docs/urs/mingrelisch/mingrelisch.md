@@ -32,6 +32,4 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 
 ## Offene Punkte
 
-- Zeichenliste mit neun Spalten (ZL-Z10).
-- Quellen nach ZL-B12 (Wikipedia, Omniglot, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
-- Beispiele nach ZL-B11 (echte Mingrelisch-Wörter) fehlen.
+- Quellen nach ZL-B12: Wikipedia, Omniglot und die UMass-Grammatikskizze nur als Ausschnitt gelesen; Erstquellen, eurphon.info und languages.fandom.com nicht gelesen.
