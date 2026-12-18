@@ -4,7 +4,7 @@ Datum: 2026-12-11, geändert 2026-12-18. Status: Entwurf. Issue: #412 (Teil von 
 
 Zeichenliste: wiesenmari-zeichenliste.md. Fragen: wiesenmari-fragen.md.
 
-Grundlage: Zorina, Krylova, Jakimova (Alphabet), Wikipedia (en, ru) und Omniglot (Ausschnitt); Quellen siehe unten. Die Entscheidungen MHR2, MHR3 und MHR5 bis MHR10 hat der Nutzer am 2026-12-13 in den Blöcken A bis C bestätigt. MHR11 hat der Nutzer am 2026-12-15 bestätigt (Regeltyp offen, F7), MHR12 am 2026-12-18 (Regeltyp offen, F4).
+Grundlage: Zorina, Krylova, Jakimova (Alphabet), Wikipedia (en, ru) und Omniglot (Ausschnitt); Quellen siehe unten. Die Entscheidungen MHR2, MHR3 und MHR5 bis MHR10 hat der Nutzer am 2026-12-13 in den Blöcken A bis C bestätigt. MHR11 hat der Nutzer am 2026-12-15 bestätigt (Regeltyp offen, F7), MHR12 am 2026-12-18 (Regeltyp 10, HS-W12 in PR #605).
 
 Gelesen am 2026-12-13: `src/00-cyrillic-basis.js` (Blob-SHA fca425194702fa0fdcb8de59737bda017486bcd9) und `mhr` in `src/04-cyrillic-more.js` (Blob-SHA 7a61148b715cbd9b6c502715c5ed101adc4d0d23). `mhr` ist `cyrj(...)` mit `ae`/`ä` (ӓ), `oe`/`ö` (ӧ), `ue`/`ü` (ӱ), `ng`/`ñ` (ҥ), `y` und `j`. `cyrj` setzt `je`, `ja`, `ju`, `jo` auf й+Vokal; die Basis liefert `yo` und `jo` als ё, `ye` als е, `ya`, `yu`, `eh`, `ts`, `sch`, `shch`, `x` und `h`, und `e` ohne Kontext als е; `c` ist nicht belegt. Nicht gelesen: `engine.js`, Tests, Beispieltexte, Notizen, Hilfeseite, README.md, NOTICE.md.
 
@@ -29,7 +29,7 @@ Stand 2026-12-18: Entwurf. Die Zeichenliste (36 Zeilen) ist in den Blöcken A bi
 | MHR9 | Wie werden Ё, `yo` und `jo` eingegeben? | Ё über `jo_` und `yo_`. `yo` und `jo` ergeben й+о (zum Beispiel йошкар), denn /jo/ schreibt das Marische йо; Ё steht nur in Lehnwörtern (Zorina) | bestätigt (2026-12-13) |
 | MHR10 | Welche IPA-Werte gelten? | Quelle Zorina, Krylova, Jakimova: Vokale in IPA, Konsonanten aus der finno-ugrischen Transkription von Hand umgesetzt (Annahme). Ӧ [ø], Щ [ɕ]; Л [l], [lʲ]; Н [n], [ɲ]; Е, Ю, Я mit palatalisierter Form; Г [ɡ], [ɣ]; Д [d], [ð] | bestätigt (2026-12-13); Umsetzung der Konsonanten: Annahme |
 | MHR11 | Wie werden Jotierung, `j` und `y` eingegeben? | `je`, `ja`, `ju` ergeben е, я, ю, ebenso `ye`, `ya`, `yu`. `jo` bleibt й+о (MHR9); `jö`, `jü`, `jy` ergeben й+ӧ, й+ӱ, й+ы. `y` ergibt й neben einem Vokalbuchstaben, sonst ы; die längeren Folgen `ya`, `yu`, `ye` haben Vorrang. Й+е, й+а, й+у brauchen einen Trenner (`j\e`, `j+a`; MHR3). Nach einem Konsonanten gilt zusätzlich MHR12. Der Regeltyp der y-Regel ist offen: F7 | bestätigt (2026-12-15); Regeltyp: offen |
-| MHR12 | Wann entsteht ъ automatisch? | Steht `ye`, `je`, `ya`, `ja`, `yu`, `ju`, `yo_` oder `jo_` (е, я, ю, Ё) unmittelbar nach einem Konsonanten der Ausgabe, entsteht davor ъ. Ausnahme: я und ю nach н und л bleiben ня, ню, ля, лю (Palatalisierung). Nach Vokal, ъ, ь und am Wortanfang entsteht kein ъ. Die Eingaben `''` und ``` `` ``` für ъ und `'` für ь bleiben. Entwurf: Ein Trenner (`\` oder `+`) zwischen Konsonant und Vokal unterdrückt das ъ (zum Beispiel `t\yu`). Annahme: Nach й entsteht kein ъ. Beispiele (Zorina, Introduction, Notes on individual letters 1 bis 3): `pöryeng` → пӧръеҥ, `jyryuzh` → йыръюж, `arnya` → арня, `lyuvyra` → лювыра, `kon'yak` → коньяк (Lehnwort, ь bleibt über `'`). Regeltyp offen: F4 | bestätigt (2026-12-18): Regel und Ausnahme; Entwurf: Unterdrückung durch Trenner; Annahme: й |
+| MHR12 | Wann entsteht ъ automatisch? | Steht `ye`, `je`, `ya`, `ja`, `yu`, `ju`, `yo_` oder `jo_` (е, я, ю, ё) unmittelbar nach einem Konsonanten der Ausgabe, entsteht davor ъ. Ausnahme: я, ю und ё nach н und л bleiben ня, ню, ля, лю, нё, лё (Palatalisierung). Nach Vokal, ъ, ь, й und am Wortanfang entsteht kein ъ. Ein Trenner (`\` oder `+`) zwischen Konsonant und Vokal unterdrückt das ъ (zum Beispiel `t\yu`). Die Eingaben `''` und ``` `` ``` für ъ und `'` für ь bleiben. Belege: Marij orfografij pravil § 17 (Wiki FU-Lab, abgerufen 2026-12-18): ъ nach festem Konsonanten vor е, ю, я in Zusammensetzungen (йолъече, оръеҥ, пӧръеҥ, йыръюж, Азъял, Торъял, Оръю, Оръюл); Zorina (Introduction, Notes on individual letters 1 bis 4): пӧръеҥ, йыръюж, лювыра, ляпкаш, коля, арня (ю, я nach н, л zeigen Palatalisierung) und ё nur in Lehnwörtern (ёршик, самолёт); Spoken Corpus of Meadow Mari: й steht in Wörtern ohne Lehnwortcharakter nur vor ы, ӧ, ӱ (йылме, йӧраташ, йӱлаташ). Beispiele: `pöryeng` → пӧръеҥ, `jyryuzh` → йыръюж, `arnya` → арня, `lyuvyra` → лювыра, `samolyo_t` → самолёт, `kon'yak` → коньяк (Lehnwort, ь über `'`); Annahme (kein Beleg): `t\yu` → тю. Regeltyp 10 (HS-W12, PR #605) | bestätigt (2026-12-18): Regel, Ausnahme (я, ю, ё nach н und л), Unterdrückung durch Trenner, kein ъ nach й |
 
 ## Hinweise
 
@@ -38,17 +38,16 @@ Stand 2026-12-18: Entwurf. Die Zeichenliste (36 Zeilen) ist in den Blöcken A bi
 - Die Spalte "Latein" der Zeichenliste nennt die Grundeingabe (ZL-Z10). Die frühere Abweichung von Z1 entfällt.
 - `yo` und `jo` ergeben heute verschieden: `jo` → й+о (durch `cyrj`), `yo` → ё (Basis). Neu ergeben beide й+о; Ё braucht `jo_` oder `yo_` (MHR9). Die Taste `_` hat in `mhr` und in der Basis keine Rolle.
 - `je`, `ja`, `ju` ergeben heute й+Vokal (durch `cyrj`); neu ergeben sie е, я, ю wie `ye`, `ya`, `yu` (MHR11). Die Eingabe `y` ist heute nur für Ы belegt (Zeichenliste, Zeilen 11 und 32); neu ergibt sie neben einem Vokalbuchstaben й.
-- Nach einem Konsonanten ergeben `ye`, `ya`, `yu`, `je`, `ja`, `ju`, `yo_` und `jo_` neu ъ plus Vokal (MHR12), ausgenommen я und ю nach н und л. Die bisherigen Beispiele mit `''` (`pör''yeng`, `jyr''yuzh`) bleiben gültig, weil nach ъ kein zweites ъ entsteht.
+- Nach einem Konsonanten ergeben `ye`, `ya`, `yu`, `je`, `ja`, `ju`, `yo_` und `jo_` neu ъ plus Vokal (MHR12), ausgenommen я, ю und ё nach н und л; ein Trenner unterdrückt das ъ. Die bisherigen Beispiele mit `''` (`pör''yeng`, `jyr''yuzh`) bleiben gültig, weil nach ъ kein zweites ъ entsteht. Zusammensetzungen mit я oder ю nach н oder л brauchen `''`, weil die Ausnahme dort greift.
 - Beispiele: echte Wörter nach ZL-B11. In den Zeilen З, Ф, Х, Ц und Щ ist die kyrillische Schreibung der Beispiele Annahme (die Quellen nennen nur Transkription oder nichts). Б hat nur Lehnwörter als Beispiele.
 - Beispiele mit Wortanfang oder Vokal vor `e` (zum Beispiel `eryk`, `elyshte`, `poet`) setzen MHR5 voraus. Der Code kennt für `mhr` nur `CTX.mhr = { e: eStart }` (э am Wortanfang, nicht nach Vokal; `src/41-context.js`); der `CTX`-Handler bekommt die Ausgabe davor, den Text und die Position (`src/49-generic.js`) und kann die E-Regel, die y-Regel und MHR12 tragen. `VOWELS` enthält die Vokale des Wiesenmarischen.
 
 ## Offene Punkte
 
-- Regeltyp für die E-Regel (MHR5), die y-Regel (MHR11) und die ъ-Regel (MHR12) nach HS-W6: erst Entscheidung in `docs/urs-allgemein/`, dann Code (F4, F7). Vorschlag: neuer Regeltyp "Kontextbuchstabe"; der Code ist der vorhandene `CTX`-Mechanismus.
-- MHR12: Unterdrückung des ъ durch einen Trenner (Entwurf) und kein ъ nach й (Annahme) bestätigen (F8).
+- Regeltyp für die E-Regel (MHR5), die y-Regel (MHR11) und die ъ-Regel (MHR12): Regeltyp 10 (HS-W12) ist in PR #605 entschieden; nach dem Merge die Verweise "Regeltyp offen" ersetzen (F4, F7).
 - Prüfen, ob die Eingabefolgen nach Länge sortiert sind (`keysOf`, nicht gelesen), weil die längeren Folgen `ya`, `yu`, `ye` Vorrang haben.
 - Beispiele: Annahme in fünf Zeilen (З, Ф, Х, Ц, Щ), Б ist Entwurf (F6).
-- Fragen F1, F3, F4, F6, F7 und F8 in `wiesenmari-fragen.md`.
+- Fragen F1, F3, F4, F6 und F7 in `wiesenmari-fragen.md`.
 - Änderungen am Schema `mhr` nach MHR1 bis MHR12 (Code): offen, erst nach der URS.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "wiesenmari" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
 - Meilenstein für #412: offen.
@@ -58,11 +57,12 @@ Stand 2026-12-18: Entwurf. Die Zeichenliste (36 Zeilen) ist in den Blöcken A bi
 | Quelle | Lesestand |
 |--------|-----------|
 | Zorina, Krylova, Jakimova: Mari Language, A Comprehensive Introduction (Kapitel Introduction): https://mari-language.univie.ac.at/book/chapters/00B.pdf | Ausschnitt (Alphabet, е, э, ъ, ь, Laute, Palatalisierung; erneut abgerufen 2026-12-18) |
+| Marij orfografij pravil (Wiki FU-Lab): http://wiki.fu-lab.ru/index.php/%D0%9E%D1%80%D1%84%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B9_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB | Ausschnitt (§ 17 zu ъ und ь; abgerufen 2026-12-18) |
 | Wikipedia (en), Meadow Mari language: https://en.wikipedia.org/wiki/Meadow_Mari_language | Ausschnitt (Alphabet, Vokale) |
 | Wikipedia (ru), Марийская письменность: https://ru.wikipedia.org/wiki/Марийская_письменность | vollständig |
 | Omniglot, Mari: https://www.omniglot.com/writing/mari.htm | Ausschnitt (Beispieltext Wiesenmari; Buchstabentabelle nicht abgerufen) |
 | Fandom: https://languages.fandom.com/wiki/Mari | Kopfdaten, kein Alphabet |
-| Meadow Mari Spoken Corpus: https://lingconlab.ru/spoken_meadow_mari/ | Ausschnitt (Tabelle 1, einzelne Zeilen) |
+| Meadow Mari Spoken Corpus: https://lingconlab.ru/spoken_meadow_mari/ | Ausschnitt (Tabelle 1, einzelne Zeilen; Hinweis zu й vor Vokal, abgerufen 2026-12-18) |
 | Marij muter: https://pirogovlab.ru/marij-muter/slovar/ | Ausschnitt (Б-Wörter) |
 | LangMap: https://langmaps.com/ru/wordmap/mhr | Ausschnitt (кагаз) |
 | Wiktionary, Eastern Mari adjectives und nouns | Ausschnitt (Б-Wörter) |
