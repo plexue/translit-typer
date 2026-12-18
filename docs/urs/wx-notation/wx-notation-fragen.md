@@ -1,6 +1,6 @@
 # WX-Notation: offene Fragen
 
-Stand: 18.12.2026. Beantwortet sind 2, 3, 4, 5, 6, 7, 10, 15, 16, 19, 20, 21, 22, 23, 24, 25 und 26; die übrigen sind offen.
+Stand: 18.12.2026. Beantwortet sind 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 19, 20, 21, 22, 23, 24, 25 und 26; die übrigen sind offen.
 
 1. Eigene Schemata oder Schalter (W1)? Welche Kürzel (`guwx`, `pawx`, `tewx`)?
 2. Gurmukhi ੳ und ੲ: keine ISCII-Position. Als Träger auf a und i legen oder eigene Codes?
@@ -64,3 +64,5 @@ Stand: 18.12.2026. Beantwortet sind 2, 3, 4, 5, 6, 7, 10, 15, 16, 19, 20, 21, 22
 - Frage 3: `M` ergibt Tippi oder Bindi nach dem vorangehenden Zeichen, `MZ` die Gegenform (W30, Entwurf; Regeltyp 9 in HS-W11). `MV` entfällt.
 - Frage 4: Addak entsteht automatisch aus doppeltem Konsonanten nach kurzem Kontext und ist mit `Z` erzwingbar; Ausnahmen ਙ ਞ ਣ ਹ ੜ ਰ; `mm` und `nn` ergeben Tippi (W31, bestätigt). Der Hinweis zur Umkehrbarkeit im Fragetext ist überholt (Rückumschrift: doppelter Buchstabe oder `Z`).
 - Frage 10: Ja, ein Parameter ist nötig: Tabelle Aspirat zu Grundbuchstabe in Regeltyp 9; `kK` ergibt ੱਖ (W32, bestätigt).
+- Frage 9: `Z` nach einem Konsonanten ergibt in Telugu weiter den Grundbuchstaben, kein U+0C3C (W33, bestätigt). Die Frage nach der Schreibung mit U+0C3C ist damit entschieden.
+- Frage 8: `lYY` ergibt ఴ (W34), `cZ` ergibt ౘ und `jZ` ergibt ౙ (W35), beide bestätigt; keine ISCII-Position, Projektentscheidungen. Die offene Zuordnung im Fragetext ist damit entschieden.

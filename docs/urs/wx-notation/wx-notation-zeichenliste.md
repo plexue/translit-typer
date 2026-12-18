@@ -1,6 +1,6 @@
 # WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W32 in `wx-notation.md`).
+Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W35 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -38,7 +38,7 @@ Entfällt: q Q L eV oV EY OY, R (kein ष), Z allein (kein Avagraha). ळ = ਲ�
 
 ## Telugu
 
-Entfällt: EY OY. e = ఏ, eV = ఎ (belegt), o = ఓ, oV = ఒ. lY = ళ (belegt), rZ = ఱ. Nukta-Formen ergeben den Grundbuchstaben. Finales Virama: ja.
+Entfällt: EY OY. e = ఏ, eV = ఎ (belegt), o = ఓ, oV = ఒ. lY = ళ (belegt), rZ = ఱ, lYY = ఴ (keine ISCII-Position, Projektentscheidung, bestätigt W34), cZ = ౘ, jZ = ౙ (keine ISCII-Position, Projektentscheidung, bestätigt W35). Nukta-Formen ergeben den Grundbuchstaben, außer rZ, cZ, jZ; kein U+0C3C (bestätigt W33). Finales Virama: ja.
 
 ## Bengali (bnwx, Entwurf 13.12.2026)
 
