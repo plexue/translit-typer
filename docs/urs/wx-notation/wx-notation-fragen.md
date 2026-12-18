@@ -1,6 +1,6 @@
 # WX-Notation: offene Fragen
 
-Stand: 18.12.2026. Beantwortet sind 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 19, 20, 21, 22, 23, 24, 25 und 26; die übrigen sind offen.
+Stand: 18.12.2026. Beantwortet sind 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 und 26; die übrigen sind offen.
 
 1. Eigene Schemata oder Schalter (W1)? Welche Kürzel (`guwx`, `pawx`, `tewx`)?
 2. Gurmukhi ੳ und ੲ: keine ISCII-Position. Als Träger auf a und i legen oder eigene Codes?
@@ -66,3 +66,6 @@ Stand: 18.12.2026. Beantwortet sind 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 19, 20, 
 - Frage 10: Ja, ein Parameter ist nötig: Tabelle Aspirat zu Grundbuchstabe in Regeltyp 9; `kK` ergibt ੱਖ (W32, bestätigt).
 - Frage 9: `Z` nach einem Konsonanten ergibt in Telugu weiter den Grundbuchstaben, kein U+0C3C (W33, bestätigt). Die Frage nach der Schreibung mit U+0C3C ist damit entschieden.
 - Frage 8: `lYY` ergibt ఴ (W34), `cZ` ergibt ౘ und `jZ` ergibt ౙ (W35), beide bestätigt; keine ISCII-Position, Projektentscheidungen. Die offene Zuordnung im Fragetext ist damit entschieden.
+- Frage 12: `b` und `v` ergeben beide ব, Rückumschrift `b` (W36, bestätigt). Die Frage nach der kanonischen Taste ist damit entschieden.
+- Frage 13: `wZ` ergibt ৎ (keine ISCII-Position, Projektentscheidung) (W37, bestätigt). Die Frage nach dem expliziten Virama ist damit entschieden.
+- Frage 14: ৰ und ৱ gehören zu einem späteren Schema `aswx` und sind in `bnwx` nicht erreichbar (W38, bestätigt).
