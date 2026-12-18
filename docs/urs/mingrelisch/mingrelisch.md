@@ -17,10 +17,16 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 |---|---|---|---|---|
 | M1 | Welche Sprachen gehören zum Thema Georgisch? | Siehe G1 in `docs/urs/georgisch/georgisch.md`: Mingrelisch gehört dazu. | bestätigt (Nutzer) | 2026-12-18 |
 | M2 | Aufbau? | Siehe G2 in `docs/urs/georgisch/georgisch.md`: eigenes Thema mit eigener Zeichenliste und Hilfeseite (Option A). | bestätigt (Nutzer, Option A) | 2026-12-18 |
+| M3 | Gelten G4 bis G8 aus dem Georgischen auch hier? | Option A: Ja, unverändert. `c'` für წ (G4), `q'` für ყ (G5), `’` wie `'` (G6), `c` allein für ც (G8). `xmf` bleibt eine Erweiterung von `ka` um ჲ ჷ ჸ. Die IPA regelt M4. | bestätigt (Nutzer, Option A) | 2026-12-18 |
+| M4 | Welche IPA gilt in der Zeichenliste? | Option A: Wikipedia (Mingrelian language, Konsonantentabelle) ist Grundlage, mit den Schreibweisen aus ZL-Z11. Die Aspiration bei ც und ჩ steht wie im Georgischen (`[t͡sʰ]`, `[t͡ʃʰ]`). Abweichung vom Georgischen: ხ `[x]`. Neue Zeilen: ჲ `[j]`, ჷ `[ə]`, ჸ `[ʔ]`. | bestätigt (Nutzer, Option A) | 2026-12-18 |
 
 ## Hinweise
 
 - `xmf` erbt die `upper`-Tabelle von `ka`. Folgt die URS G3 (keine Großbuchstaben für Ejektive), gilt das auch hier. Das ist eine Annahme und noch nicht entschieden.
+- Der Code erzeugt wie bei `ka` weder `c'` noch `q'` noch `c` allein noch die Regel G6, weil `xmf` die Zuordnung von `ka` erbt. Die URS gilt; der Befund für `ka` steht in #636.
+- IPA: Die Orthografietabelle derselben Wikipedia-Seite nennt ც `[t͡s]` und ჩ `[t͡ʃ]` ohne Aspiration (Ausschnitt gelesen). Die Konsonantentabelle der Seite und die UMass-Grammatikskizze (Ausschnitt) nennen Aspiration.
+- ჷ: Wikipedia nennt `/ə/` nur für den Dialekt Zugdidi-Samurzaqano.
+- ჟ: Omniglot schreibt აჟამ als "aǯam" (Ausschnitt). Das passt nicht zu `[ʒ]` in Wikipedia und der UMass-Skizze und ist ungeklärt.
 
 ## Offene Punkte
 
