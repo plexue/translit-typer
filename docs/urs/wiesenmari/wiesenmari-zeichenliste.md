@@ -13,12 +13,12 @@ Schrift: Kyrillisch (36 Buchstaben). Format: ZL-Z10 (neun Spalten), IPA nach ZL-
 | 3 | В в | [β], [v] | v | `v` | - | Z; heute: `v` | `ava` → ава; `pravazhe` → праваже | bestätigt (2026-12-13) |
 | 4 | Г г | [ɡ], [ɣ] | g | `g` | - | Z; heute: `g` | `kugu` → кугу; `shoga` → шога | bestätigt (2026-12-13) |
 | 5 | Д д | [d], [ð] | d | `d` | - | Z; heute: `d` | `da` → да; `dene` → дене; `tudo` → тудо | bestätigt (2026-12-13) |
-| 6 | Е е | [e], [je], [ʲe] | e | `e`, `ye`, `je` | Kontext e (MHR5; Regeltyp offen, F4); Kontext ъ (MHR12; Regeltyp offen, F4) | Z; MHR5, MHR11, MHR12; heute: `e` (am Wortanfang э, `CTX.mhr`), `ye` | `yesh` → еш; `dene` → дене | bestätigt (2026-12-13); `je`: bestätigt (2026-12-15); ъ davor: bestätigt (2026-12-18) |
-| 7 | Ё ё | [o], [jo] | yo | `jo_`, `yo_` | Kontext ъ (MHR12; Ausnahme nach н und л; Regeltyp offen, F4) | Z (nur in Lehnwörtern); MHR9, MHR12; heute: `yo`, `jo` (`jo` ergibt й+о) | `jo_rshik` → ёршик; `samolyo_t` → самолёт | bestätigt (2026-12-13); ъ davor: bestätigt (2026-12-18) |
+| 6 | Е е | [e], [je], [ʲe] | e | `e`, `ye`, `je` | Kontext e (MHR5; Regeltyp 10); Kontext ъ (MHR12; Regeltyp 10) | Z; MHR5, MHR11, MHR12; heute: `e` (am Wortanfang э, `CTX.mhr`), `ye` | `yesh` → еш; `dene` → дене | bestätigt (2026-12-13); `je`: bestätigt (2026-12-15); ъ davor: bestätigt (2026-12-18) |
+| 7 | Ё ё | [o], [jo] | yo | `jo_`, `yo_` | Kontext ъ (MHR12; Ausnahme nach н und л; Regeltyp 10) | Z (nur in Lehnwörtern); MHR9, MHR12; heute: `yo`, `jo` (`jo` ergibt й+о) | `jo_rshik` → ёршик; `samolyo_t` → самолёт | bestätigt (2026-12-13); ъ davor: bestätigt (2026-12-18) |
 | 8 | Ж ж | [ʒ] | zh | `zh` | - | Z; heute: `zh` | `lümnerzhe` → лӱмнерже; `pravazhe` → праваже | bestätigt (2026-12-13) |
 | 9 | З з | [z] | z | `z` | - | Z; heute: `z`; heute: Beispiel Annahme (`izi`) | `izi` → изи; `kagaz` → кагаз | Annahme (2026-12-13) |
 | 10 | И и | [i] | i | `i` | - | Z; heute: `i` | `ik` → ик; `iktör` → иктӧр | bestätigt (2026-12-13) |
-| 11 | Й й | [j] | j | `j`, `y` | y-Kontext (MHR11; Regeltyp offen, F7) | Z; MHR11; heute: `j` | `joshkar` → йошкар; `jyr''yuzh` → йыръюж | bestätigt (2026-12-13); `y`: bestätigt (2026-12-15) |
+| 11 | Й й | [j] | j | `j`, `y` | y-Kontext (MHR11; Regeltyp 10) | Z; MHR11; heute: `j` | `joshkar` → йошкар; `jyr''yuzh` → йыръюж | bestätigt (2026-12-13); `y`: bestätigt (2026-12-15) |
 | 12 | К к | [k] | k | `k` | - | Z; heute: `k` | `kugu` → кугу; `kushkesh` → кушкеш | bestätigt (2026-12-13) |
 | 13 | Л л | [l], [lʲ] | l | `l` | - | Z; heute: `l` | `ladyra` → ладыра; `ulo` → уло | bestätigt (2026-12-13) |
 | 14 | М м | [m] | m | `m` | - | Z; heute: `m` | `memnan` → мемнан; `namysysht` → намысышт | bestätigt (2026-12-13) |
@@ -38,9 +38,9 @@ Schrift: Kyrillisch (36 Buchstaben). Format: ZL-Z10 (neun Spalten), IPA nach ZL-
 | 28 | Ч ч | [t͡ɕ] | ch | `ch` | - | Z; heute: `ch` | `chyla` → чыла; `shochesh` → шочеш | bestätigt (2026-12-13) |
 | 29 | Ш ш | [ʃ] | sh | `sh` | - | Z; heute: `sh` | `shke` → шке; `shochesh` → шочеш | bestätigt (2026-12-13) |
 | 30 | Щ щ | [ɕ] | shch | `shch` | - | Z (nur in Lehnwörtern); MHR7; heute: `shch`, `sch`; heute: Beispiele Annahme (kein Mari-Beleg gefunden) | `borshch` → борщ; `obshchestvo` → общество | Annahme (2026-12-13) |
-| 31 | Ъ ъ | - | `''` | `''`, ``` `` ``` | Kontext ъ (MHR12; Regeltyp offen, F4) | Z (Hartzeichen); MHR8, MHR12; heute: `"` | `pör''yeng` → пӧръеҥ; `jyr''yuzh` → йыръюж; `pöryeng` → пӧръеҥ | bestätigt (2026-12-13); automatisch vor е, я, ю, ё: bestätigt (2026-12-18) |
-| 32 | Ы ы | [ɤ̘] | y | `y` | y-Kontext (MHR11; Regeltyp offen, F7) | Z; MHR11; heute: `y` | `chyla` → чыла; `yshtyshash` → ыштышаш; `ulyt` → улыт | bestätigt (2026-12-13); Regel: bestätigt (2026-12-15) |
+| 31 | Ъ ъ | - | `''` | `''`, ``` `` ``` | Kontext ъ (MHR12; Regeltyp 10) | Z (Hartzeichen); MHR8, MHR12; heute: `"` | `pör''yeng` → пӧръеҥ; `jyr''yuzh` → йыръюж; `pöryeng` → пӧръеҥ | bestätigt (2026-12-13); automatisch vor е, я, ю, ё: bestätigt (2026-12-18) |
+| 32 | Ы ы | [ɤ̘] | y | `y` | y-Kontext (MHR11; Regeltyp 10) | Z; MHR11; heute: `y` | `chyla` → чыла; `yshtyshash` → ыштышаш; `ulyt` → улыт | bestätigt (2026-12-13); Regel: bestätigt (2026-12-15) |
 | 33 | Ь ь | - | `'` | `'`, `` ` `` | - | Z (Weichzeichen); MHR8; heute: `'` | `lager'` → лагерь; `kol'mo` → кольмо | bestätigt (2026-12-13) |
-| 34 | Э э | [e] | eh | `eh`, `e` | Kontext e (MHR5; Regeltyp offen, F4) | Z; MHR5; heute: `eh`, `e` (am Wortanfang, `CTX.mhr`) | `elyshte` → элыште; `poet` → поэт; `sehr` → сэр | bestätigt (2026-12-13) |
-| 35 | Ю ю | [u], [ju], [ʲu] | yu | `yu`, `ju` | Kontext ъ (MHR12; Ausnahme nach н und л; Regeltyp offen, F4) | Z; MHR11, MHR12; heute: `yu` | `yuzh` → юж; `lyuvyra` → лювыра | bestätigt (2026-12-13); `ju`: bestätigt (2026-12-15); ъ davor: bestätigt (2026-12-18) |
-| 36 | Я я | [a], [ja], [ʲa] | ya | `ya`, `ja` | Kontext ъ (MHR12; Ausnahme nach н und л; Regeltyp offen, F4) | Z; MHR11, MHR12; heute: `ya` | `yal` → ял; `arnya` → арня | bestätigt (2026-12-13); `ja`: bestätigt (2026-12-15); ъ davor: bestätigt (2026-12-18) |
+| 34 | Э э | [e] | eh | `eh`, `e` | Kontext e (MHR5; Regeltyp 10) | Z; MHR5; heute: `eh`, `e` (am Wortanfang, `CTX.mhr`) | `elyshte` → элыште; `poet` → поэт; `sehr` → сэр | bestätigt (2026-12-13) |
+| 35 | Ю ю | [u], [ju], [ʲu] | yu | `yu`, `ju` | Kontext ъ (MHR12; Ausnahme nach н und л; Regeltyp 10) | Z; MHR11, MHR12; heute: `yu` | `yuzh` → юж; `lyuvyra` → лювыра | bestätigt (2026-12-13); `ju`: bestätigt (2026-12-15); ъ davor: bestätigt (2026-12-18) |
+| 36 | Я я | [a], [ja], [ʲa] | ya | `ya`, `ja` | Kontext ъ (MHR12; Ausnahme nach н und л; Regeltyp 10) | Z; MHR11, MHR12; heute: `ya` | `yal` → ял; `arnya` → арня | bestätigt (2026-12-13); `ja`: bestätigt (2026-12-15); ъ davor: bestätigt (2026-12-18) |
