@@ -44,7 +44,7 @@ Stand 2026-12-18: Entwurf. Bestätigt sind nur die mit "bestätigt (Nutzer)" gek
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
 - Beispiele: aus gelesenen Texten übernommen, die lateinischen Eingaben sind rekonstruiert (Annahme). Weitere Texte und die Regeln der Rechtschreibung im Wortlaut lesen: Artikel "Кариэлан литературнойн киэлен ухтехине орфография" in der "Karielan tozi" Nr. 26 vom 2. Februar 1938 und das Regelheft "Ӱхтенӓзен кариэлан литературнойн киэлен ойгейн кирьютуксен основнойт правилат уввелла алфавиталла" (1938). Beide waren nicht abrufbar.
-- Fragen F1, F9 und F10 sind offen, in `karelisch-fragen.md`.
+- Frage F10 ist offen, in `karelisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "karelisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
 - Kontextregeln KRL8 bis KRL11 mit dem Regeltyp 10 in `docs/urs-allgemein/hilfe-und-schema.md` (HS-W12) verknüpfen.
 - Meilenstein für #409: keiner (Nutzer, F2, 2026-12-18).
