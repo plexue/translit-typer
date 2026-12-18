@@ -1,7 +1,7 @@
 # Lisu (Fraser), Entscheidungen
 
 Stand: 2026-12-18. Status: Entwurf. Issue: #618. Branch: `docs-urs-lisu`.
-Alle Einträge sind Entwurf oder Annahme, außer E3 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E3 und E9 (bestätigt).
 
 ## Kopf
 
@@ -26,8 +26,9 @@ Alle Einträge sind Entwurf oder Annahme, außer E3 (bestätigt).
 | E4 | Ziffern | ASCII-Ziffern bleiben unverändert (ER-Z4); r12a: Lisu nutzt ASCII-Ziffern | Annahme | 2026-12-18 |
 | E5 | Groß- und Kleinschreibung | Keine Unterscheidung (r12a: no case distinction) | Annahme | 2026-12-18 |
 | E6 | IPA | Nach r12a (Stand 18. Mai 2026). Abweichungen der Quellen: `lisu-fragen.md` F2. Tonzeichen ohne IPA, weil die Tonhöhen dialektabhängig sind | Entwurf | 2026-12-18 |
-| E7 | Zeichen ohne Eingabe | 𑾰 (U+11FB0), ʼ (U+02BC) und ˍ (U+02CD): Aufnahme offen, siehe F3 und F4 | Entwurf | 2026-12-18 |
+| E7 | Zeichen ohne Eingabe | 𑾰 (U+11FB0): Aufnahme offen, siehe F3 | Entwurf | 2026-12-18 |
 | E8 | Kombinierte Töne | Aneinanderreihung der Eingaben, zum Beispiel `^2^6` für ꓹꓼ (nach Unicode die einzige noch gebräuchliche Kombination) | Annahme | 2026-12-18 |
+| E9 | Eingabe für ʼ und ˍ | `'` ergibt ʼ (U+02BC, Nasalierung), `_` ergibt ˍ (U+02CD, zweiter Vokal). Beleg: r12a (beide Zeichen gehören zur Orthografie). Offen: Prüfung im Markdown-Modus | bestätigt (Nutzer, Option A, 2026-12-18) | 2026-12-18 |
 
 ## Quellen (Lesestand 2026-12-18)
 
@@ -44,8 +45,8 @@ Alle Einträge sind Entwurf oder Annahme, außer E3 (bestätigt).
 | Bradley (2005), Southern Lisu Dictionary | Ausschnitt (Tonzeichen-Tabelle schlecht lesbar; Tabelle aus WG2 N3326) |
 | languages.fandom.com, eurphon.info | nicht gefunden |
 | Erstquellen in Lisu (ZL-B12 Punkt 2) | nur der Beispieltext von Bible.is, wie ihn r12a zeigt |
-| `src/31-bopomofo-lisu.js`, `src/34-regions.js` | vollständig |
-| Hilfeseite, weitere Tests | nicht gelesen |
+| `src/31-bopomofo-lisu.js`, `src/34-regions.js`, `src/49-generic.js` | vollständig |
+| Hilfeseite, weitere Tests, `script.js` (Markdown-Modus) | nicht gelesen |
 
 ## Hinweise
 
@@ -54,6 +55,8 @@ Alle Einträge sind Entwurf oder Annahme, außer E3 (bestätigt).
 - Die Unicode-Namen der Tonzeichen (Mya Ti, Na Po, Mya Cya, Mya Bo, Mya Na, Mya Jeu) folgen der Blockreihenfolge, nicht Frasers Nummern (E3).
 - Silben stehen mit Leerzeichen getrennt, Eigennamen mit Bindestrich. Das Lisu-Komma ist ꓾, der Lisu-Punkt ꓿. ASCII-Zeichen wie `?`, `!` und Klammern werden unverändert verwendet (r12a).
 - ꓮ ist Konsonant (Glottalverschluss) und Vokal [ɑ]; ꓭ ist im Naxi ein Vokal und im Lisu ein Konsonant.
+- E9 und die Apostroph-Normalisierung: `convertGeneric` (`src/49-generic.js`, Blob `8ee40a97`) ersetzt ʻ, ʼ, ’ und ‘ vor der Umwandlung durch `'`. Mit E9 ergeben deshalb auch diese typografischen Apostrophe ʼ, und ein Apostroph als Anführungszeichen im Lisu-Text ebenso (aus dem Code gelesen, nicht ausgeführt). Heute bleibt `'` unverändert.
+- E9 und der Markdown-Modus: Ob `_` am Wortende (`yi_`) dort als Kursivbeginn gedeutet wird, ist nicht geprüft (`script.js` nicht gelesen).
 
 ## Offene Punkte
 

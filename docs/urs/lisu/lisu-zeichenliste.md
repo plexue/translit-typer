@@ -2,7 +2,7 @@
 
 Stand: 2026-12-18. Status: Entwurf. Issue: #618. Spalten nach ZL-Z10, IPA nach ZL-Z11. Schreibrichtung links nach rechts, keine Groß- und Kleinform.
 
-Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand in `lisu.md`). IPA nach r12a; Abweichungen in `lisu-fragen.md` F2. Beispiele: ein echtes Wort ist belegt (r12a, Omniglot), die übrigen Zeilen sind offen ("offen"); die Ausgabe der Beispiele ist nicht mit der Engine berechnet.
+Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand in `lisu.md`). IPA nach r12a; Abweichungen in `lisu-fragen.md` F2. Beispiele: einige echte Wörter sind belegt (r12a, Omniglot), die übrigen Zeilen sind offen ("offen"); die Ausgabe der Beispiele ist nicht mit der Engine berechnet.
 
 ## Lisu (Fraser)
 
@@ -57,5 +57,5 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 47 | ꓾ | - | , | `,` | - | U+A4FE; Lisu-Komma; heute: `,` | offen | Entwurf (2026-12-18) |
 | 48 | ꓿ | - | . | `.` | - | U+A4FF; Lisu-Punkt; heute: `.` | offen | Entwurf (2026-12-18) |
 | 49 | 𑾰 | [ʝʰ] | - | - | - | U+11FB0 (Lisu Supplement); Naxi, laut fsymbols kein Lisu-Zeichen; heute: nicht erzeugt (F3) | - | Entwurf (2026-12-18) |
-| 50 | ʼ | - | - | - | - | U+02BC; Nasalzeichen; heute: nicht erzeugt (F4) | - | Entwurf (2026-12-18) |
-| 51 | ˍ | [ɑ] | - | - | - | U+02CD; Suffix für den zweiten Vokal; heute: nicht erzeugt (F4) | - | Entwurf (2026-12-18) |
+| 50 | ʼ | - | - | `'` | - | U+02BC; Nasalzeichen (r12a); heute: `'` bleibt `'`, weil `convertGeneric` ʼ zu `'` normalisiert | `muh'^4` → ꓟꓶʼꓻ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
+| 51 | ˍ | [ɑ] | - | `_` | - | U+02CD; Suffix für den zweiten Vokal (r12a); heute: nicht erzeugt | `yi_` → ꓬꓲˍ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
