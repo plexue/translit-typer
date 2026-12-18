@@ -19,12 +19,15 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | E1 | Ordnername | `miao-pollard` (Sprache A-Hmao, Schrift Pollard; AU-O2 nennt die Sprache, `ahom` den Namen der Schrift) | Annahme | 2026-12-18 |
 | E2 | Aufbau | Drei Dateien: `miao-pollard.md`, `miao-pollard-zeichenliste.md`, `miao-pollard-fragen.md`. Die Zeichenliste folgt, sobald das Omniglot-Chart gelesen ist. | Annahme (AU-G1) | 2026-12-18 |
 | E3 | Spalten der Zeichenliste | Neun Spalten nach ZL-Z10 (`docs/urs-allgemein/zeichenlisten.md`) | Annahme | 2026-12-18 |
-| E4 | Zuordnung Zeichen zu Latein und IPA | Entwurf nach dem Omniglot-Chart (Pinyin und IPA) und den Unicode-Namen; Abgleich mit UTN #56 steht aus | Entwurf | 2026-12-18 |
+| E4 | Zuordnung Zeichen zu Latein und IPA | Entwurf; vorgesehene Quellen: Omniglot-Chart (`omniglot.com/charts/ahmao.pdf`), Anhang 1 von L2/97-104 (IPA, Pinyin, Fassungen 1936 und 1988) und r12a (A-Hmao orthography notes). Alle drei sind noch nicht vollständig gelesen. | Entwurf | 2026-12-18 |
 | E5 | Aufnahme der Schrift | Miao (Pollard) wird als neue Schrift aufgenommen | bestätigt (Nutzer: "Miao (Pollard) – damit fangen wir an") | 2026-12-18 |
+| E6 | Sprache | Nur A-Hmao (`hmd`). Weitere Sprachen (zum Beispiel `hmz`, `lpo`, `sfm`) sind nicht Teil dieser URS. | bestätigt (Nutzer, "Bestätigt" zum Vorschlag "nur A-Hmao") | 2026-12-18 |
+| E7 | Fassungen der Schrift | Zwei Varianten: die Fassung von 1936 und die Chuxiong-Fassung von 1988 (ZL-B9, je ein Abschnitt der Zeichenliste). Die Reihenfolge der Abschnitte und damit der Standard sind nicht entschieden. Archaische Zeichen sind nicht entschieden. | bestätigt (Nutzer: "Beide Versionen als Varianten") | 2026-12-18 |
+| E8 | Eingabeprinzip | Pinyin-Latein. Einzelheiten (zum Beispiel j, q, x gegen zh, ch, sh) siehe F9. | bestätigt (Nutzer: "Pinyin-Latein soll es werden") | 2026-12-18 |
 
 ## Hinweise
 
-- Offen sind: Ton- und Stellungszeichen, Reformzeichen und archaische Zeichen, Eingabeprinzip. Siehe `miao-pollard-fragen.md`.
+- Offen sind: archaische Zeichen, Eingabe der Töne (F4) und Einzelheiten der Pinyin-Eingabe (F9). Siehe `miao-pollard-fragen.md`.
 - Pollard-Zeichen haben Codepoints ab U+16F00. Für Code gilt die Zeichenregel der Projektanweisung (Surrogatpaare bzw. Codepoint-Schreibweise); die Prüfung gegen `tests/ascii.test.js` steht aus. `docs/` ist von der Regel ausgenommen.
 - Die Hilfeseite entsteht aus dieser URS (HS-W1, HS-W9); sie wird nicht von Hand geschrieben.
 
@@ -32,11 +35,16 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 
 | Quelle | Lesestand (2026-12-18) |
 |---|---|
-| https://www.omniglot.com/writing/pollardmiao.htm | Ausschnitt; das Chart mit Pinyin und IPA nicht gelesen |
-| https://en.wikipedia.org/wiki/Pollard_script | Ausschnitt (Zeichentabellen gelesen, Fließtext nicht vollständig) |
-| https://www.unicode.org/notes/tn56/ | Ausschnitt (nur die Zusammenfassung) |
-| https://de.wikipedia.org/wiki/Pollard-Schrift | nicht gelesen (nur Suchausschnitt) |
-| https://r12a.github.io/scripts/plrd/block.html | nicht gelesen (nur Suchausschnitt) |
+| https://www.omniglot.com/writing/pollardmiao.htm | Text gelesen; das Chart ist ein Bild und nicht lesbar |
+| https://en.wikipedia.org/wiki/Pollard_script | Ausschnitt (Zeichentabellen und Geschichte gelesen, mit Auslassungen) |
+| https://www.unicode.org/notes/tn56/ | Seiten 1 bis 12 von 24 gelesen (PDF `utn56_Plrd-2.pdf`), dort abgeschnitten |
+| https://de.wikipedia.org/wiki/Pollard-Schrift | Ausschnitt, mit Auslassungen |
+| https://r12a.github.io/scripts/plrd/hmd.html | Hauptteil gelesen, gekürzt; die Tabelle "Consonant sounds to characters" nicht gelesen |
+| https://web-archive.southampton.ac.uk/miao/pronunciation/soundssymbols.pdf | Text gelesen, mit Auslassungen; die Zeichen der Altschrift sind nicht lesbar |
+| https://web-archive.southampton.ac.uk/miao/WritingMiao/m001eqv.pdf | Text gelesen; die Zeichen sind durch Codes ersetzt und nicht zuordenbar |
+| https://www.omniglot.com/charts/ahmao.pdf | nicht gelesen (nur Suchausschnitt) |
+| https://www.unicode.org/L2/L1997/97104-Pollard.pdf | nicht gelesen (nur Suchausschnitt) |
+| https://r12a.github.io/scripts/plrd/block.html | nicht gelesen (nur Titel) |
 | https://phjamr.github.io/miao.html | nicht gelesen (nur Suchausschnitt) |
 
 ## Offene Punkte
