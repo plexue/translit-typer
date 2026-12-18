@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W27, W28 ist Entwurf.
+Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W29, W30 ist Entwurf (ebenso W28).
 
 ## Quellenstand
 
@@ -16,6 +16,7 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | Registrierung und Beispiele für bn, kn, ml (`34-regions`, `35-scriptgroups`, `47n`, `36`, `37`) | nicht gelesen |
 | irshadbhat/indic-wx-converter (README, Sprachliste) | Ausschnitt |
 | Omniglot "Nepali", nepalilanguage.org (Alphabet), Lexilogos (Nepali-Tastatur), Eingabeseiten | Ausschnitt |
+| Unicode 17 Kapitel 12, W3C Gurmukhi Layout Requirements, Keyman ITRANS Gurmukhi (zu W29 und W30) | Ausschnitt |
 
 ## Ist-Stand
 
@@ -54,6 +55,8 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W26 | `hiwx` hat für क्ष und ज्ञ nur die WX-Formen `kR` und `jF`, keine Aliase `x` und `GY`. Grund: `x` ist in WX द, und `GY` ergibt nach W3 घ plus `Y`, also ङ. Ergänzt W12. Beantwortet Frage 25. | 18.12.2026 | bestätigt (Nutzer) |
 | W27 | In `maiwx`, `doiwx`, `hnewx` und `anpwx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥), wie in `hiwx`, `newx`, `mrwx` und `sawx`. Ergänzt W21. Beantwortet Frage 23 für die übrigen vier Schemata. | 18.12.2026 | bestätigt (Nutzer, Option A) |
 | W28 | Grundsatz zur Erreichbarkeit: In allen WX-Schemata ergibt dieselbe Taste das entsprechende Zeichen der jeweiligen Schrift (W2). Fehlt das Zeichen in einer Schrift, entfällt die Taste. Das übrige Verhalten (zum Beispiel Finales Virama, Nukta) folgt dem Standardverhalten der jeweiligen Sprache und Schrift. | 18.12.2026 | Entwurf (Nutzerwunsch, korrigiert am 18.12.2026; Wortlaut noch zu bestätigen) |
+| W29 | Gurmukhi: In `pawx` ergibt `uZ` ੳ (U+0A73) und `iZ` ergibt ੲ (U+0A72). Beide haben keine ISCII-Position; die Form folgt W19 und W23. ਇ, ਈ, ਉ, ਊ bleiben die Einzelzeichen (Unicode-Empfehlung), ੳ plus Vokalzeichen entsteht nicht. Beantwortet Frage 2. | 18.12.2026 | bestätigt (Nutzer, Option A) |
+| W30 | Gurmukhi: In `pawx` ergibt `M` Tippi (ੰ, U+0A70) oder Bindi (ਂ, U+0A02), je nach vorangehendem Zeichen. Tippi folgt auf bloßen Konsonanten, ਿ, ੁ, ੂ sowie ਅ und ਇ. Bindi folgt auf ਾ, ੀ, ੇ, ੈ, ੋ, ੌ sowie ਆ, ਈ, ਉ, ਊ, ਏ, ਐ, ਓ, ਔ. `MZ` ergibt die Gegenform. `z` bleibt Adak Bindi (ਁ), `MV` entfällt. Der Regeltyp ist HS-W11 (`docs/urs-allgemein/hilfe-und-schema.md`). Beantwortet Frage 3. | 18.12.2026 | Entwurf (Nutzer, Option C mit `MZ`; Wortlaut bestätigt, Eintrag bleibt Entwurf bis zur Prüfung im PR) |
 
 ## Hinweise
 

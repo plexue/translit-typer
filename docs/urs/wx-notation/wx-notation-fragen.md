@@ -1,6 +1,6 @@
 # WX-Notation: offene Fragen
 
-Stand: 18.12.2026. Beantwortet sind 5, 6, 7, 15, 16, 19, 20, 21, 22, 23, 24, 25 und 26; die übrigen sind offen.
+Stand: 18.12.2026. Beantwortet sind 2, 3, 5, 6, 7, 15, 16, 19, 20, 21, 22, 23, 24, 25 und 26; die übrigen sind offen.
 
 1. Eigene Schemata oder Schalter (W1)? Welche Kürzel (`guwx`, `pawx`, `tewx`)?
 2. Gurmukhi ੳ und ੲ: keine ISCII-Position. Als Träger auf a und i legen oder eigene Codes?
@@ -60,3 +60,5 @@ Stand: 18.12.2026. Beantwortet sind 5, 6, 7, 15, 16, 19, 20, 21, 22, 23, 24, 25 
 - Frage 23 für Maithili, Dogri, Chhattisgarhi und Angika: Danda `|` und `||` bleiben auch in `maiwx`, `doiwx`, `hnewx` und `anpwx` (W27, bestätigt). Der Hinweis "bleibt offen" im vorigen Eintrag ist damit überholt.
 - Frage 25: In `hiwx` gibt es nur `kR` und `jF`, keine Aliase `x` und `GY` (W26, bestätigt). Grund: `x` ist in WX द, `GY` ergibt घ plus `Y`.
 - Frage 26: In allen WX-Schemata ergibt eine ASCII-Ziffer die Ziffer der Schrift, `#` davor die westliche Ziffer (ER-Z1; W25, bestätigt). Der Vorbehalt "vorläufig unverändert (W16)" im Fragetext ist überholt.
+- Frage 2: `uZ` ergibt ੳ, `iZ` ergibt ੲ (W29, bestätigt). Die Frage nach Trägern auf a und i ist damit entschieden.
+- Frage 3: `M` ergibt Tippi oder Bindi nach dem vorangehenden Zeichen, `MZ` die Gegenform (W30, Entwurf; Regeltyp 9 in HS-W11). `MV` entfällt.
