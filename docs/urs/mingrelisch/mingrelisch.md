@@ -1,6 +1,6 @@
 # Mingrelisch (Mchedruli)
 
-Stand: 2026-12-18. Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2026-12-18. Status: Entwurf. Issue: #96. Meilenstein: 1.8.8.
 
 Schema-Id: `xmf` (Datei `src/32a-kartvelian.js`, Blob `81835fe2`).
 Verwandte Themen: `docs/urs/georgisch/georgisch.md` (`ka`), `docs/urs/swanisch/swanisch.md` (`sva`).
@@ -17,13 +17,19 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 |---|---|---|---|---|
 | M1 | Welche Sprachen gehören zum Thema Georgisch? | Siehe G1 in `docs/urs/georgisch/georgisch.md`: Mingrelisch gehört dazu. | bestätigt (Nutzer) | 2026-12-18 |
 | M2 | Aufbau? | Siehe G2 in `docs/urs/georgisch/georgisch.md`: eigenes Thema mit eigener Zeichenliste und Hilfeseite (Option A). | bestätigt (Nutzer, Option A) | 2026-12-18 |
+| M3 | Gelten G4 bis G8 aus dem Georgischen auch hier? | Option A: Ja, unverändert. `c'` für წ (G4), `q'` für ყ (G5), `’` wie `'` (G6), `c` allein für ც (G8). `xmf` bleibt eine Erweiterung von `ka` um ჲ ჷ ჸ. Die IPA regelt M4. | bestätigt (Nutzer, Option A) | 2026-12-18 |
+| M4 | Welche IPA gilt in der Zeichenliste? | Option A: Wikipedia (Mingrelian language, Konsonantentabelle) ist Grundlage, mit den Schreibweisen aus ZL-Z11. Die Aspiration bei ც und ჩ steht wie im Georgischen (`[t͡sʰ]`, `[t͡ʃʰ]`). Abweichung vom Georgischen: ხ `[x]`. Neue Zeilen: ჲ `[j]`, ჷ `[ə]`, ჸ `[ʔ]`. | bestätigt (Nutzer, Option A) | 2026-12-18 |
+| M5 | Welche Eingabe ergibt ჸ? | `'` (und `’` wie in G6). `ʔ` bleibt als Zusatzeingabe, `ɔ` entfällt. Nach `t`, `k`, `p`, `q`, `c`, `ts` und `ch` ist `'` das Ejektiv (G4, G5); ჸ steht dort mit Trenner, zum Beispiel `t+'` für თჸ. | bestätigt (Nutzer) | 2026-12-18 |
 
 ## Hinweise
 
 - `xmf` erbt die `upper`-Tabelle von `ka`. Folgt die URS G3 (keine Großbuchstaben für Ejektive), gilt das auch hier. Das ist eine Annahme und noch nicht entschieden.
+- Der Code erzeugt wie bei `ka` weder `c'` noch `q'` noch `c` allein noch die Regel G6, weil `xmf` die Zuordnung von `ka` erbt. Die URS gilt; der Befund für `ka` steht in #636.
+- Der Code kennt `'` für ჸ nicht und belegt `ɔ` mit ჸ (M5). Die URS gilt; die Abweichung ist ein Befund für den Code. `sva` hat im Code dieselbe Belegung (`ʔ`, `ɔ`) und wird im Thema Swanisch entschieden.
+- IPA: Die Orthografietabelle derselben Wikipedia-Seite nennt ც `[t͡s]` und ჩ `[t͡ʃ]` ohne Aspiration (Ausschnitt gelesen). Die Konsonantentabelle der Seite und die UMass-Grammatikskizze (Ausschnitt) nennen Aspiration.
+- ჷ: Wikipedia nennt `/ə/` nur für den Dialekt Zugdidi-Samurzaqano.
+- ჟ: Omniglot schreibt აჟამ als "aǯam" (Ausschnitt). Das passt nicht zu `[ʒ]` in Wikipedia und der UMass-Skizze und ist ungeklärt.
 
 ## Offene Punkte
 
-- Zeichenliste mit neun Spalten (ZL-Z10).
-- Quellen nach ZL-B12 (Wikipedia, Omniglot, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
-- Beispiele nach ZL-B11 (echte Mingrelisch-Wörter) fehlen.
+- Quellen nach ZL-B12: Wikipedia, Omniglot und die UMass-Grammatikskizze nur als Ausschnitt gelesen; Erstquellen, eurphon.info und languages.fandom.com nicht gelesen.
