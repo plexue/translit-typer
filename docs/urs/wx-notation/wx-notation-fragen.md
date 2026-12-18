@@ -1,6 +1,6 @@
 # WX-Notation: offene Fragen
 
-Stand: 17.12.2026. Beantwortet sind 5, 19, 20, 23 (Hindi, Nepali) und 24; die übrigen sind offen.
+Stand: 18.12.2026. Beantwortet sind 5, 6, 19, 20, 21, 22, 23 (Hindi, Nepali, Marathi, Sanskrit) und 24; die übrigen sind offen.
 
 1. Eigene Schemata oder Schalter (W1)? Welche Kürzel (`guwx`, `pawx`, `tewx`)?
 2. Gurmukhi ੳ und ੲ: keine ISCII-Position. Als Träger auf a und i legen oder eigene Codes?
@@ -47,3 +47,10 @@ Stand: 17.12.2026. Beantwortet sind 5, 19, 20, 23 (Hindi, Nepali) und 24; die ü
 
 - Frage 5: `S` und `sZ` ergeben beide ਸ਼ (W17, bestätigt).
 - Frage 24: Eigene Schemata für Maithili, Dogri, Chhattisgarhi, Angika und Nepali (W8, bestätigt).
+
+## Beantwortet am 18.12.2026
+
+- Frage 6: `rY` ergibt ऱ (ISCII D0), `rZ` gilt zusätzlich (W18, bestätigt). Der Hinweis zur Unicode-Reihenfolge im Fragetext ist überholt.
+- Frage 21: ॡ = `IZ`, ॐ = `zZ`, vedische Zeichen werden nicht umgesetzt (W19, bestätigt). Die Annahme `LY` im Fragetext ist überholt.
+- Frage 22: ॲ bekommt keine Taste (W20, bestätigt).
+- Frage 23 für Marathi und Sanskrit: Danda `|` und `||` bleiben (W21, bestätigt). Für Maithili, Dogri, Chhattisgarhi und Angika bleibt sie offen.

@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 17.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W17.
+Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W21.
 
 ## Quellenstand
 
@@ -10,7 +10,7 @@ Issue: #97. Stand: 17.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | `src/01-indic.js`, `src/44-abugida-engine.js`, `src/43-keysof.js` | vollständig |
 | Wikipedia "WX notation" | vollständig |
 | Bharati, Chaitanya, Sangal 1996, Anhang B | nicht gelesen |
-| ISCII-Tabelle (iscii91.pdf) | nicht gelesen |
+| ISCII-Tabelle (iscii91.pdf) | Ausschnitt (Wikipedia-Tabelle und Volltext IS 13194:1991 bei archive.org; Annex F nicht gelesen) |
 | Omniglot, languages.fandom.com, eurphon.info | nicht gelesen |
 | Registrierung und Beispiele für gu, pa, te (`34-regions`, `35-scriptgroups`, `47n`, `36`, `37`) | nicht gelesen |
 | Registrierung und Beispiele für bn, kn, ml (`34-regions`, `35-scriptgroups`, `47n`, `36`, `37`) | nicht gelesen |
@@ -43,6 +43,10 @@ Issue: #97. Stand: 17.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W15 | In `newx` werden क्ष = `kR`, ज्ञ = `jF`, त्र = `wr` und श्र = `Sr` über die Konjunkt-Regel der Engine geschrieben, ohne eigene Taste. Hinweis: त ist in WX `w`, nicht `t`. | 13.12.2026 | bestätigt |
 | W16 | Ziffern 0 bis 9 bleiben in `newx` vorerst unverändert. Die Frage nach ०–९ gilt für alle Schemata und steht als Frage 26 offen. | 13.12.2026 | bestätigt |
 | W17 | Gurmukhi ਸ਼: Sowohl `S` als auch `sZ` ergeben ਸ਼. Beantwortet Frage 5. | 17.12.2026 | bestätigt |
+| W18 | ऱ hat in ISCII die Position D0 (Hard RA, Southern Scripts) direkt nach र. `rY` ergibt ऱ (belegt), `rZ` gilt zusätzlich. Die Begründung in Frage 6 (Unicode-Reihenfolge) war falsch; maßgeblich ist die ISCII-Reihenfolge. Beantwortet Frage 6. | 18.12.2026 | bestätigt |
+| W19 | `sawx`: ॡ = `IZ` (ISCII A7 mit Nukta), ॐ = `zZ` (ISCII A1 mit Nukta). Vedische Zeichen (ISCII Anhang G, Extension-Code) werden nicht umgesetzt, weil sie bei der Übertragung in andere Schriften ignoriert werden. Ersetzt die Annahme `LY`. Beantwortet Frage 21. | 18.12.2026 | bestätigt |
+| W20 | `mrwx`: ॲ (U+0972) bekommt keine Taste, weil ISCII dafür keine Position hat. ऍ und ऑ bleiben `EY` und `OY`. Beantwortet Frage 22. | 18.12.2026 | bestätigt |
+| W21 | In `mrwx` und `sawx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥). Beantwortet Frage 23 für Marathi und Sanskrit; für `maiwx`, `doiwx`, `hnewx` und `anpwx` bleibt sie offen. | 18.12.2026 | bestätigt |
 
 ## Hinweise
 
