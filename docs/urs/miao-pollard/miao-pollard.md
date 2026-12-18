@@ -39,7 +39,7 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | E21 | `hx` (F13) | `h` und `hx` ergeben dasselbe Zeichen 𖼦 (U+16F26). r12a ordnet für 1936 `x` dem Zeichen 𖼦 zu; hunterwb und ru.wikipedia führen 𖼨 (U+16F28) für ɣ (F16). | bestätigt (Nutzer: "1. A") | 2026-12-18 |
 | E22 | `nr` (F14) | `n` und `nr` ergeben dasselbe Zeichen 𖼐 (U+16F10), wie in der Fassung 1936 (r12a). In der Fassung 1988 hat ɳ ein eigenes Zeichen. | bestätigt (Nutzer: "2. A") | 2026-12-18 |
 | E23 | `r` und `rr` (F15) | `r` ergibt 𖼻 (U+16F3B, [z]); `rr` ergibt 𖼵 (U+16F35, [ʐ]), das Zeichen für Lehnwörter. Die Eingabe `rr` ist ein Vorschlag ohne Beleg. | bestätigt (Nutzer: "Die Variante für Lehnwörter soll auch erreichbar sein"; "Nimm Option A für das dritte Zeichen") | 2026-12-18 |
-| E24 | Zeichenliste Fassung 1936 | Entwurf in `miao-pollard-zeichenliste.md` (76 Zeilen: Anlaute, Reime mit belegter lateinischer Schreibung, Tonpositionen). Zuordnungen, IPA und Beispiele sind Entwurf oder Annahme. Die Fassung 1988 und die archaischen Zeichen folgen. | Entwurf | 2026-12-18 |
+| E24 | Zeichenliste Fassung 1936 | Entwurf in `miao-pollard-zeichenliste.md` (86 Zeilen: Anlaute, Reime, Tonpositionen). Zehn Reime (Nr. 73 bis 82) sind aus der EKI-Reimliste oder den Hanyu-Pinyin-Regeln abgeleitet (Annahme; Nutzer: "Leite die Reime aus den Pinyin-Regeln ab", "Übernehme die zehn Reime in die Zeichenliste"). Zuordnungen, IPA und Beispiele sind Entwurf oder Annahme. Die Fassung 1988 und die archaischen Zeichen folgen. | Entwurf | 2026-12-18 |
 
 ## Hinweise
 
@@ -63,7 +63,7 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | https://de.wikipedia.org/wiki/Pollard-Schrift | Ausschnitt, mit Auslassungen |
 | https://r12a.github.io/scripts/plrd/hmd.html | Hauptteil gelesen, gekürzt; die Tabelle "Consonant sounds to characters" nicht gelesen |
 | https://hunterwb.com/miao | Tabelle "A-Hmao tones" vollständig gelesen; Rest Ausschnitt |
-| https://arhiiv.eki.ee/knab/lat/kblhmd2.pdf | Ausschnitt gelesen (Töne, Pinyin, Reform 1988) |
+| https://arhiiv.eki.ee/knab/lat/kblhmd2.pdf | Ausschnitt gelesen (Töne, Pinyin, Reform 1988, Reimliste der lateinischen Schreibung) |
 | https://web-archive.southampton.ac.uk/miao/pronunciation/soundssymbols.pdf | Text gelesen, mit Auslassungen; die Zeichen der Altschrift sind nicht lesbar |
 | https://web-archive.southampton.ac.uk/miao/WritingMiao/m001eqv.pdf | Text gelesen; die Zeichen sind durch Codes ersetzt und nicht zuordenbar |
 | https://ecura.ie/letters-pronunciation-and-tones-of-the-pollard-script/ | Ausschnitt gelesen (Tonpositionen) |
@@ -83,6 +83,7 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | https://r12a.github.io/scripts/plrd/block.html | nicht gelesen (nur Titel) |
 | https://ru.wikipedia.org/wiki/Письмо_Полларда und https://ru.wikipedia.org/wiki/Письменность_ахмао | Ausschnitt gelesen (Beispiel 𖼞𖽪𖾑 gleich [ku55], Tonzeichen 1988, Initialen und Finalen 1936); keine Zuordnung der Positionen zu Tonbuchstaben |
 | Bild der Tonzuweisung (Omniglot, vom Nutzer gesendet) | gesehen; acht Höhen, Nummerierung wie EKI; ergibt keine Unicode-Positionen |
+| https://en.wikipedia.org/wiki/Pinyin_table | Ausschnitt gelesen (Hanyu-Pinyin-Finalen als Grundlage der abgeleiteten Reime) |
 
 ## Offene Punkte
 
