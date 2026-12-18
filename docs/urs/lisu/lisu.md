@@ -1,7 +1,7 @@
 # Lisu (Fraser), Entscheidungen
 
 Stand: 2026-12-18. Status: Entwurf. Issue: #618. Branch: `docs-urs-lisu`.
-Alle Einträge sind Entwurf oder Annahme, außer E3, E8, E9 und E10 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E3, E6 (fünf Zeichen), E8, E9 und E10 (bestätigt).
 
 ## Kopf
 
@@ -26,7 +26,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E3, E8, E9 und E10 (bestätigt)
 | E3 | Zählung der Tonzeichen | `^1` bis `^6` entsprechen Frasers Tönen 1 bis 6: ꓸ ꓹ ꓺ ꓻ ꓽ ꓼ. Also `^5` = ꓽ (tief, gleichmäßig; Doppelpunkt) und `^6` = ꓼ (tief, abrupt; Semikolon). Beleg: Fraser (1922), Abschnitt "Tones" (OCR, Scribd); Bradley (2005, S. xxvii), zitiert in WG2 N3326. Die Reihenfolge im Unicode-Block (ꓼ vor ꓽ) ist nicht die Fraser-Zählung. Die Eingabe der Töne regelt E10 (Ziffern `1` bis `6` ohne `^`). | bestätigt (Nutzer, Option B, 2026-12-18) | 2026-12-18 |
 | E4 | Ziffern | ASCII-Ziffern bleiben unverändert (ER-Z4); r12a: Lisu nutzt ASCII-Ziffern. Ausnahme: Tonziffern nach E10 | Annahme; Ausnahme bestätigt (Nutzer, 2026-12-18) | 2026-12-18 |
 | E5 | Groß- und Kleinschreibung | Keine Unterscheidung (r12a: no case distinction) | Annahme | 2026-12-18 |
-| E6 | IPA | Nach r12a (Stand 18. Mai 2026). Abweichungen der Quellen: `lisu-fragen.md` F2. Tonzeichen ohne IPA, weil die Tonhöhen dialektabhängig sind | Entwurf | 2026-12-18 |
+| E6 | IPA | Nach r12a (Stand 18. Mai 2026), mit einer Ausnahme: ꓦ ist [h̃] (Tabain und Bradley 2018; Wikipedia (en)). Abweichungen der Quellen und Dialekte: `lisu-fragen.md` F2 und die Hinweise unten. Tonzeichen ohne IPA, weil die Tonhöhen dialektabhängig sind | bestätigt (Nutzer, F2, 2026-12-18) für ꓙ, ꓚ, ꓛ, ꓦ und ꓳ; übrige Zeichen: Entwurf | 2026-12-18 |
 | E7 | Zeichen ohne Eingabe | 𑾰 (U+11FB0): Aufnahme offen, siehe F3 | Entwurf | 2026-12-18 |
 | E8 | Kombinierte Töne | Doppeltöne entstehen aus zwei Tonziffern (E10): erste Ziffer 1 bis 4, zweite Ziffer 5 oder 6, also acht Folgen `15 16 25 26 35 36 45 46`. Beispiel `bi26` → ꓐꓲꓹꓼ (Ausgabe Annahme). Nach Unicode ist ꓹꓼ die einzige noch gebräuchliche Kombination; die Option B2 mit nur `16 26 36 46` wurde nicht gewählt | bestätigt (Nutzer, Option B1, 2026-12-18) | 2026-12-18 |
 | E9 | Eingabe für ʼ und ˍ | `'` ergibt ʼ (U+02BC, Nasalierung), `_` ergibt ˍ (U+02CD, zweiter Vokal). Beleg: r12a (beide Zeichen gehören zur Orthografie). Offen: Prüfung im Markdown-Modus | bestätigt (Nutzer, Option A, 2026-12-18) | 2026-12-18 |
@@ -38,14 +38,19 @@ Alle Einträge sind Entwurf oder Annahme, außer E3, E8, E9 und E10 (bestätigt)
 |---|---|
 | r12a, Lisu orthography notes (https://r12a.github.io/scripts/lisu/lis.html) | vollständig |
 | Wikipedia (en), Fraser script | Ausschnitt |
+| Wikipedia (en), Lisu language | Ausschnitt |
+| Wikipedia (en), Voiceless glottal fricative | Ausschnitt |
 | Wikipedia (de), Fraser-Alphabet | Ausschnitt |
 | Omniglot, Lisu und Fraser alphabet | Ausschnitt |
+| hunterwb.com/lisu | Ausschnitt |
+| Tabain und Bradley (2018), Central Lisu, Journal of the IPA (Cambridge Core) | Ausschnitt (Zusammenfassung und Tabellentext) |
 | Unicode 18, Kapitel 18 (Tabelle 18-13); Diagramm A4D0 | Ausschnitt |
 | WG2 N3317, WG2 N3326 | Ausschnitt |
 | Fraser (1922), Handbook of the Lisu (Yawyin) Language, Abschnitt "Tones" (OCR auf Scribd) | Ausschnitt |
 | Fraser (1922), Seitenbilder (archive.org, Rosetta Project) | nicht gelesen (nicht abrufbar) |
 | Bradley (2005), Southern Lisu Dictionary | Ausschnitt (Tonzeichen-Tabelle schlecht lesbar; Tabelle aus WG2 N3326) |
-| languages.fandom.com, eurphon.info | nicht gefunden |
+| eurphon.info, Lisu (Flowery), nach Bradley (2003) | Ausschnitt |
+| languages.fandom.com | nicht gefunden |
 | Erstquellen in Lisu (ZL-B12 Punkt 2) | nur der Beispieltext von Bible.is, wie ihn r12a zeigt |
 | `src/31-bopomofo-lisu.js`, `src/34-regions.js`, `src/49-generic.js` | vollständig |
 | `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11), Branch `docs-regeltyp-11-tonziffer`, Commit `4419403` | vollständig |
@@ -61,6 +66,8 @@ Alle Einträge sind Entwurf oder Annahme, außer E3, E8, E9 und E10 (bestätigt)
 - E9 und die Apostroph-Normalisierung: `convertGeneric` (`src/49-generic.js`, Blob `8ee40a97`) ersetzt ʻ, ʼ, ’ und ‘ vor der Umwandlung durch `'`. Mit E9 ergeben deshalb auch diese typografischen Apostrophe ʼ, und ein Apostroph als Anführungszeichen im Lisu-Text ebenso (aus dem Code gelesen, nicht ausgeführt). Heute bleibt `'` unverändert.
 - E9 und der Markdown-Modus: Ob `_` am Wortende (`yi_`) dort als Kursivbeginn gedeutet wird, ist nicht geprüft (`script.js` nicht gelesen).
 - E10 und Zahlen: Eine Zahl direkt hinter einem Lisu-Buchstaben ohne Trenner (zum Beispiel `bi2026`) würde als Folge von Tonzeichen gelesen; der Trenner `+` oder `\` verhindert das.
+- E6 und Dialekte (F2): Im Zentral-Lisu stehen die retroflexen /tʂ tʂʰ dʐ/ vor den hinteren Vokalen /u o ɑ ɤ/, die alveolo-palatalen /tɕ tɕʰ dʑ/ vor Vordervokalen (Tabain und Bradley 2018). Im Südlichen Lisu sind es vor zentralen und hinteren Vokalen [tʃ tʃʰ dʒ] (Bradley 2005). Die Zeichenliste führt die palatalen Werte nach r12a. ꓳ ist [o] (Tabain und Bradley 2018, Wikipedia (en) zur Lisu-Sprache, eurphon.info); Wikipedia (en) zur Fraser-Schrift nennt [ʊ]. ꓦ ist das häufige /h/ und nasaliert den folgenden Vokal; Beleg: ꓦꓻ [h̃ɑ˦] im Südlichen Lisu (Wikipedia (en), Voiceless glottal fricative).
+- ꓨ: Das seltene /h/ einer Imperativpartikel ist nach Tabain und Bradley (2018) [h] oder [x], nach Wikipedia (en) zur Fraser-Schrift [ɦ]. Dass die Beschreibung bei Tabain und Bradley ꓨ meint, ist aus Wikipedia (en) geschlossen. Der Wert in der Zeichenliste bleibt unverändert und ist nicht entschieden.
 
 ## Offene Punkte
 
