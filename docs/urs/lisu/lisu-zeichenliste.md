@@ -56,6 +56,6 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 46 | ꓼ | - | - | - | Regeltyp 11 (Tonziffer, Ziffer 6) | U+A4FC; Ton 6 (tief, abrupt; Semikolon), Fraser (1922), Bradley (2005); heute: `^5` | `bi26` → ꓐꓲꓹꓼ (Doppelton, Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
 | 47 | ꓾ | - | , | `,` | - | U+A4FE; Lisu-Komma; heute: `,` | offen | Entwurf (2026-12-18) |
 | 48 | ꓿ | - | . | `.` | - | U+A4FF; Lisu-Punkt; heute: `.` | offen | Entwurf (2026-12-18) |
-| 49 | 𑾰 | [ʝʰ] | - | - | - | U+11FB0 (Lisu Supplement); Naxi, laut fsymbols kein Lisu-Zeichen; heute: nicht erzeugt (F3) | - | Entwurf (2026-12-18) |
+| 49 | 𑾰 | [ʝʰ] | - | `yh` | - | U+11FB0 (Lisu Supplement, Unicode 13.0); Skript Lisu; Unicode-Namensliste: "used for the Naxi language"; IPA Wikipedia (en); `yh` kollidiert mit ꓬ+ꓦ, dafür `y+h` oder `y\h`; heute: nicht erzeugt (F3) | offen | bestätigt (Nutzer, 2026-12-18); Code folgt |
 | 50 | ʼ | - | - | `'` | - | U+02BC; Nasalzeichen (r12a); heute: `'` bleibt `'`, weil `convertGeneric` ʼ zu `'` normalisiert | `muh'4` → ꓟꓶʼꓻ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
 | 51 | ˍ | [ɑ] | - | `_` | - | U+02CD; Suffix für den zweiten Vokal (r12a); heute: nicht erzeugt | `yi_` → ꓬꓲˍ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
