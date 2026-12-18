@@ -48,14 +48,14 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 38 | ꓵ | [y] | ue | `ue` | - | U+A4F5; heute: `ue` | offen | Entwurf (2026-12-18) |
 | 39 | ꓶ | [ɯ] | uh | `uh` | - | U+A4F6; heute: `uh` | offen | Entwurf (2026-12-18) |
 | 40 | ꓷ | [ə] | oe | `oe` | - | U+A4F7; heute: `oe` | offen | Entwurf (2026-12-18) |
-| 41 | ꓸ | - | - | `^1` | - | U+A4F8; Ton 1 (hoch, gleichmäßig); heute: `^1` | offen | Entwurf (2026-12-18) |
-| 42 | ꓹ | - | - | `^2` | - | U+A4F9; Ton 2 (abrupt, steigend); heute: `^2` | offen | Entwurf (2026-12-18) |
-| 43 | ꓺ | - | - | `^3` | - | U+A4FA; Ton 3 (mittel, gleichmäßig); heute: `^3` | offen | Entwurf (2026-12-18) |
-| 44 | ꓻ | - | - | `^4` | - | U+A4FB; Ton 4 (etwas tiefer als Ton 3); heute: `^4` | offen | Entwurf (2026-12-18) |
-| 45 | ꓽ | - | - | `^5` | - | U+A4FD; Ton 5 (tief, gleichmäßig; Doppelpunkt), Fraser (1922), Bradley (2005); heute: `^6` | offen | bestätigt (Nutzer, 2026-12-18); Code folgt |
-| 46 | ꓼ | - | - | `^6` | - | U+A4FC; Ton 6 (tief, abrupt; Semikolon), Fraser (1922), Bradley (2005); heute: `^5` | `^2^6` → ꓹꓼ (Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
+| 41 | ꓸ | - | - | - | Regeltyp 11 (Tonziffer, Ziffer 1) | U+A4F8; Ton 1 (hoch, gleichmäßig); heute: `^1` | offen | Entwurf (2026-12-18) |
+| 42 | ꓹ | - | - | - | Regeltyp 11 (Tonziffer, Ziffer 2) | U+A4F9; Ton 2 (abrupt, steigend); heute: `^2` | offen | Entwurf (2026-12-18) |
+| 43 | ꓺ | - | - | - | Regeltyp 11 (Tonziffer, Ziffer 3) | U+A4FA; Ton 3 (mittel, gleichmäßig); heute: `^3` | offen | Entwurf (2026-12-18) |
+| 44 | ꓻ | - | - | - | Regeltyp 11 (Tonziffer, Ziffer 4) | U+A4FB; Ton 4 (etwas tiefer als Ton 3); heute: `^4` | offen | Entwurf (2026-12-18) |
+| 45 | ꓽ | - | - | - | Regeltyp 11 (Tonziffer, Ziffer 5) | U+A4FD; Ton 5 (tief, gleichmäßig; Doppelpunkt), Fraser (1922), Bradley (2005); heute: `^6` | offen | bestätigt (Nutzer, 2026-12-18); Code folgt |
+| 46 | ꓼ | - | - | - | Regeltyp 11 (Tonziffer, Ziffer 6) | U+A4FC; Ton 6 (tief, abrupt; Semikolon), Fraser (1922), Bradley (2005); heute: `^5` | `bi26` → ꓐꓲꓹꓼ (Doppelton, Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
 | 47 | ꓾ | - | , | `,` | - | U+A4FE; Lisu-Komma; heute: `,` | offen | Entwurf (2026-12-18) |
 | 48 | ꓿ | - | . | `.` | - | U+A4FF; Lisu-Punkt; heute: `.` | offen | Entwurf (2026-12-18) |
 | 49 | 𑾰 | [ʝʰ] | - | - | - | U+11FB0 (Lisu Supplement); Naxi, laut fsymbols kein Lisu-Zeichen; heute: nicht erzeugt (F3) | - | Entwurf (2026-12-18) |
-| 50 | ʼ | - | - | `'` | - | U+02BC; Nasalzeichen (r12a); heute: `'` bleibt `'`, weil `convertGeneric` ʼ zu `'` normalisiert | `muh'^4` → ꓟꓶʼꓻ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
+| 50 | ʼ | - | - | `'` | - | U+02BC; Nasalzeichen (r12a); heute: `'` bleibt `'`, weil `convertGeneric` ʼ zu `'` normalisiert | `muh'4` → ꓟꓶʼꓻ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
 | 51 | ˍ | [ɑ] | - | `_` | - | U+02CD; Suffix für den zweiten Vokal (r12a); heute: nicht erzeugt | `yi_` → ꓬꓲˍ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
