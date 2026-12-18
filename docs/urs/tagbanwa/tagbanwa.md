@@ -1,12 +1,12 @@
 # Tagbanwa, Entscheidungen
 
 Stand: 2026-12-18. Status: Entwurf. Issue: #627. Branch: `docs-urs-philippinisch`.
-Alle Einträge sind Entwurf, Annahme oder offen, außer E2 und E3 (bestätigt).
+Alle Einträge sind Entwurf, Annahme oder offen, außer E2, E3, E4 und E5 (bestätigt).
 
 ## Kopf
 
 - Schema-Id: `tbw`, Bezeichnung "Tagbanwa", in `src/21-philippine.js` (Blob `b40f060e`). Ordner: `docs/urs/tagbanwa/` (AU-O2).
-- Zeichenliste: noch nicht angelegt.
+- Zeichenliste: `tagbanwa-zeichenliste.md`.
 
 ## Ist-Stand (Schema, aus dem Code gelesen, nicht mit der Engine berechnet)
 
@@ -20,8 +20,8 @@ Alle Einträge sind Entwurf, Annahme oder offen, außer E2 und E3 (bestätigt).
 | E1 | Umfang | 20 Zeilen: 3 Vokale (U+1760 bis U+1762), 13 Konsonanten (U+1763 bis U+1770, U+176D reserviert), 2 Vokalzeichen (U+1772, U+1773), 2 Satzzeichen (U+1735, U+1736, nach r12a); so auch Unicode 18, Codechart U+1760 und Wikipedia (en), Tagbanwa script | Annahme | 2026-12-18 |
 | E2 | Ordner und Schema-Id | Ordner `tagbanwa`, Id `tbw` (`docs/urs/tagalog/tagalog.md`, E2) | bestätigt (Nutzer: "Die Ordnernamen stimmen", 2026-12-18) | 2026-12-18 |
 | E3 | `ng` und `mga` als Wörter | Vollform wie in `docs/urs/tagalog/tagalog.md`, E6 | bestätigt (Nutzerauftrag, 2026-12-18); Parameter: Entwurf | 2026-12-18 |
-| E4 | Endkonsonanten | Eine Form ohne Endzeichen und ohne Umschalter: Ein Konsonant ohne folgenden Vokal entfällt. Regeltyp 12 (HS-W14, Branch `docs-regeltyp-12-endkonsonant`) mit dem Parameter "Zeichen: keines". Begründung: Wikipedia (en), Tagbanwa script (Silben auf einen Konsonanten werden ohne diesen geschrieben); r12a, Aborlan Tagbanwa orthography notes (Silbenausläute werden nie geschrieben); Unicode 18, Codechart U+1760 (kein Endzeichen). Entspricht der Entscheidung bei Buhid (`docs/urs/buhid/buhid.md`, E4) | Annahme (Nutzerauftrag "kläre die Endkonsonanten", 2026-12-18; keine ausdrückliche Bestätigung) | 2026-12-18 |
-| E5 | `h` und `r` | `h` erzeugt keine Ausgabe, `r` ergibt U+1767 (DA); das Schema bleibt unverändert. Beleg: r12a (13 Konsonantenbuchstaben, kein Buchstabe für `h`; U+1767 schreibt `d` und `r`, dort ausdrücklich als Annahme) | Annahme | 2026-12-18 |
+| E4 | Endkonsonanten | Eine Form ohne Endzeichen und ohne Umschalter: Ein Konsonant ohne folgenden Vokal entfällt. Regeltyp 12 (HS-W14, Branch `docs-regeltyp-12-endkonsonant`) mit dem Parameter "Zeichen: keines". Begründung: Wikipedia (en), Tagbanwa script (Silben auf einen Konsonanten werden ohne diesen geschrieben); r12a, Aborlan Tagbanwa orthography notes (Silbenausläute werden nie geschrieben); Unicode 18, Codechart U+1760 (kein Endzeichen). Entspricht der Entscheidung bei Buhid (`docs/urs/buhid/buhid.md`, E4) | bestätigt (Nutzer: "Ja, bestätige E4 und E5", 2026-12-18); Parameter: Entwurf | 2026-12-18 |
+| E5 | `h` und `r` | `h` erzeugt keine Ausgabe, `r` ergibt U+1767 (DA); das Schema bleibt unverändert. Beleg: r12a (13 Konsonantenbuchstaben, kein Buchstabe für `h`; U+1767 schreibt `d` und `r`, dort ausdrücklich als Annahme) | bestätigt (Nutzer: "Ja, bestätige E4 und E5", 2026-12-18) | 2026-12-18 |
 | E6 | IPA | Phoneme nach r12a, Aborlan Tagbanwa orthography notes; selbständige Vokale mit vorangestelltem Kehlkopfverschluss; das Zeichen für `i` steht auch für `ɨ` und `e` | Annahme | 2026-12-18 |
 | E7 | Beispielwörter | Die Wörter in den Tabellen unten sind als Beispiele für die Zeichenliste vorgesehen. Ein Wort ist in Schrift belegt (Wiktionary); die übrigen sind lateinisch belegt, ihre Schrift ist mit den Schema-Regeln berechnet. Für die Wortliste von Reid (1971) gilt: `ʔ` wird nicht geschrieben, `ɨ` wie `i` (r12a) | Annahme (Nutzer: "Übernehme die Wörter", 2026-12-18) | 2026-12-18 |
 
@@ -78,6 +78,5 @@ Die Schreibung folgt der Form *asu*, nicht der heutigen Aussprache.
 
 ## Offene Punkte
 
-- Zeichenliste `tagbanwa-zeichenliste.md` anlegen (neun Spalten, IPA, Beispiele).
-- E4 (Endkonsonanten) und E5 (`h`, `r`) stehen als Annahme und brauchen eine ausdrückliche Bestätigung.
 - Die Beispiele mit "berechnet" sind nur lateinisch belegt; die Schreibung von Wörtern mit `ʔ` und `ɨ` in der Schrift ist nur durch r12a gestützt.
+- Erstquellen in der Schrift lesen (ZL-B12 Punkt 2).
