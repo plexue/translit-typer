@@ -1,12 +1,12 @@
 # Hanunó'o, Entscheidungen
 
 Stand: 2026-12-18. Status: Entwurf. Issue: #627. Branch: `docs-urs-philippinisch`.
-Alle Einträge sind Entwurf, Annahme oder offen, außer E2 und E3 (bestätigt).
+Alle Einträge sind Entwurf, Annahme oder offen, außer E2, E3 und E4 (bestätigt).
 
 ## Kopf
 
 - Schema-Id: `hnn`, Bezeichnung "Hanunó'o (Mangyan)", in `src/21-philippine.js` (Blob `b40f060e`). Ordner: `docs/urs/hanunoo/` (AU-O2).
-- Zeichenliste: noch nicht angelegt.
+- Zeichenliste: `hanunoo-zeichenliste.md`.
 
 ## Ist-Stand (Schema, aus dem Code gelesen, nicht mit der Engine berechnet)
 
@@ -17,23 +17,25 @@ Alle Einträge sind Entwurf, Annahme oder offen, außer E2 und E3 (bestätigt).
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
-| E1 | Umfang | Zeichenliste noch nicht angelegt | offen | 2026-12-18 |
+| E1 | Umfang | 23 Zeilen: 3 Vokale, 15 Konsonanten, 2 Vokalzeichen, Pamudpod, 2 Satzzeichen; so auch Unicode 18, Codechart U+1720. Siehe `hanunoo-zeichenliste.md` | Annahme | 2026-12-18 |
 | E2 | Ordner und Schema-Id | Ordner `hanunoo`, Id `hnn` (`docs/urs/tagalog/tagalog.md`, E2) | bestätigt (Nutzer: "Die Ordnernamen stimmen", 2026-12-18) | 2026-12-18 |
 | E3 | `ng` und `mga` als Wörter | Vollform wie in `docs/urs/tagalog/tagalog.md`, E6 | bestätigt (Nutzerauftrag, 2026-12-18); Parameter: Entwurf | 2026-12-18 |
-| E4 | Endkonsonanten | Offen: gilt Regeltyp 12 (HS-W14, "später `hnn`") mit Varianten wie bei `bay`, oder nur das Pamudpod? | offen | 2026-12-18 |
+| E4 | Endkonsonanten und Varianten | Zwei Varianten, zwischen denen der Nutzer umschaltet: A (Pamudpod U+1734, Standard) und B (ohne Endkonsonanten). Regeltyp 12 (HS-W14, Branch `docs-regeltyp-12-endkonsonant`) | bestätigt (Nutzer: "Ja, A und B umschaltbar, A ist Standard", 2026-12-18); Parameter: Entwurf | 2026-12-18 |
+| E5 | IPA | Phoneme nach Wikipedia (en), Hanunoo script; selbständige Vokale mit vorangestelltem Kehlkopfverschluss | Annahme | 2026-12-18 |
 
 ## Quellen (Lesestand 2026-12-18)
 
 | Quelle | Stand |
 |---|---|
 | `src/21-philippine.js` | vollständig |
+| Unicode 18, Codechart U+1720 | vollständig |
 | Unicode 17, Kapitel 17 | Ausschnitt |
+| Wikipedia (en), Hanunoo script | Ausschnitt |
 | Omniglot, Hanunoo | Ausschnitt |
-| Wikipedia (en), Hanunoo script | nicht gelesen |
-| Unicode-Codechart U+1720 | nicht gelesen |
 | Erstquellen in der Schrift (ZL-B12 Punkt 2) | nicht gelesen |
 
 ## Offene Punkte
 
-- Zeichenliste `hanunoo-zeichenliste.md` anlegen (neun Spalten, IPA, Beispiele).
-- E4 klären.
+- Eingabe `q` als Kehlkopfverschluss (Wikipedia (en)) gegen den Alias `q` für `k` im Schema.
+- Belegte Wörter für `i` und `r` in der Zeichenliste; Erstquellen lesen.
+- Abweichung im Wikipedia-Beispieltext (*upadan*, ᜥ gegen ᜩ), siehe Zeichenliste, Hinweise.
