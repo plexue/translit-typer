@@ -20,12 +20,13 @@ Gelesen sind alle Quellen nur teilweise; der Lesestand steht in `miao-pollard.md
 | Nr. | Frage | Antwort oder Vorschlag | Status |
 |---|---|---|---|
 | F2 | Welche Sprachen? | Nur A-Hmao (`hmd`), siehe E6 | bestätigt (Nutzer, 2026-12-18) |
-| F3 | Welche Fassung der Schrift? | Beide Fassungen (1936 und Chuxiong 1988) als Varianten, siehe E7. Offen: archaische Zeichen; welche Fassung der erste Abschnitt (Standard) ist. | teilweise beantwortet (Nutzer, 2026-12-18) |
+| F3 | Welche Fassung der Schrift? | Beide Fassungen als Varianten (E7); Standard ist 1936 (E14); archaische und Reformzeichen in eigenem Abschnitt (E15) | bestätigt (Nutzer, 2026-12-18) |
 | F4 | Wie wird die Stellung des Vokalzeichens und damit der Ton eingegeben? | Pinyin-Tonbuchstaben am Silbenende, siehe E9 | bestätigt (Nutzer: Option A, 2026-12-18) |
 | F5 | Eingabeprinzip: Pinyin-Zuordnung oder Unicode-Namen als Eingabe? | Pinyin-Latein, siehe E8 | bestätigt (Nutzer, 2026-12-18) |
 | F6 | Welche Schriftart zeigt den Block? | nicht geprüft | offen |
-| F7 | Kommen Ziffern in die Zeichenliste? | Quellen: westliche Ziffern 0 bis 9, ASCII-Satzzeichen (UTN #56, r12a). Vorschlag: keine eigenen Ziffern. | offen |
+| F7 | Kommen Ziffern in die Zeichenliste? | Keine eigenen Ziffern, siehe E13 | bestätigt (Nutzer, 2026-12-18) |
 | F8 | Wie sind Zeichen außerhalb der BMP im Code zu schreiben und besteht `tests/ascii.test.js`? | nach Lesen von Test und `src/` | offen |
 | F9 | Einzelheiten der Pinyin-Eingabe: (a) j, q, x gegen zh, ch, sh; (b) Pinyin-Version; (c) Silbengrenzen und Kollision von x als Anlaut und Tonbuchstabe | (a) E11, (b) E10, (c) E12 | bestätigt (Nutzer: (a) Option A, (b) "Ja, der Vorschlag für b gilt", (c) Option A; 2026-12-18) |
-| F10 | Was ergibt eine Silbe ohne Tonbuchstaben? | offen. In der Fassung 1988 bedeutet ein fehlendes Tonzeichen Ton 3 (r12a). | offen |
-| F11 | Welches der Positionszeichen U+16F8F bis U+16F92 gehört in der Fassung 1936 zu welchem Tonbuchstaben? | Die gelesenen Quellen nennen die Zuordnung nicht (r12a). Nach Southampton teilen sich die Töne 2, 3 und 4 sowie 6 und 7 je eine Position. | offen |
+| F10 | Was ergibt eine Silbe ohne Tonbuchstaben? | Sie gilt als `d` (Ton 3), siehe E16 | bestätigt (Nutzer: Option A, 2026-12-18) |
+| F11 | Welches Positionszeichen (1936) und welches Tonzeichen (1988) gehört zu welchem Tonbuchstaben? | Vorschlag siehe E17 (hunterwb, EKI, UTN #56, L2/07-299). Offen: Prüfung bei Enwall (Volltext nicht ladbar); Southampton ordnet `x` anders ein. | Entwurf |
+| F12 | Die Fassung 1936 gibt `l`, `k`, `s` und `f` gleich aus. Welcher Buchstabe erscheint in der Rückrichtung? | offen | offen |
