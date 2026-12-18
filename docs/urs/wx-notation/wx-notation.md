@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W24.
+Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W25.
 
 ## Quellenstand
 
@@ -41,7 +41,7 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W13 | In `newx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥), weil Nepali den Danda als Satzzeichen nutzt. Beantwortet Frage 23 für Nepali. | 13.12.2026 | bestätigt |
 | W14 | `newx` behält den Kern unverändert (W2): ळ, ऌ, ॠ und die Nukta-Formen bleiben, auch wenn sie im Nepali-Alphabet (13 Vokale, 33 Konsonanten) fehlen. | 13.12.2026 | bestätigt |
 | W15 | In `newx` werden क्ष = `kR`, ज्ञ = `jF`, त्र = `wr` und श्र = `Sr` über die Konjunkt-Regel der Engine geschrieben, ohne eigene Taste. Hinweis: त ist in WX `w`, nicht `t`. | 13.12.2026 | bestätigt |
-| W16 | Ziffern 0 bis 9 bleiben in `newx` vorerst unverändert. Die Frage nach ०–९ gilt für alle Schemata und steht als Frage 26 offen. | 13.12.2026 | bestätigt |
+| W16 | Ziffern 0 bis 9 bleiben in `newx` vorerst unverändert. Die Frage nach ०–९ gilt für alle Schemata und steht als Frage 26 offen. | 13.12.2026 | bestätigt; ersetzt durch W25 (18.12.2026) |
 | W17 | Gurmukhi ਸ਼: Sowohl `S` als auch `sZ` ergeben ਸ਼. Beantwortet Frage 5. | 17.12.2026 | bestätigt |
 | W18 | ऱ hat in ISCII die Position D0 (Hard RA, Southern Scripts) direkt nach र. `rY` ergibt ऱ (belegt), `rZ` gilt zusätzlich. Die Begründung in Frage 6 (Unicode-Reihenfolge) war falsch; maßgeblich ist die ISCII-Reihenfolge. Beantwortet Frage 6. | 18.12.2026 | bestätigt |
 | W19 | `sawx`: ॡ = `IZ` (ISCII A7 mit Nukta), ॐ = `zZ` (ISCII A1 mit Nukta). Vedische Zeichen (ISCII Anhang G, Extension-Code) werden nicht umgesetzt, weil sie bei der Übertragung in andere Schriften ignoriert werden. Ersetzt die Annahme `LY`. Beantwortet Frage 21. | 18.12.2026 | bestätigt |
@@ -50,6 +50,7 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W22 | `EY` und `OY` ergeben ऍ und ऑ (ISCII AE und B2, jeweils das nächste Zeichen nach ऐ und औ). `oV` ergibt ऒ (ISCII AF, das vorherige Zeichen vor ओ). Schriften ohne das Zeichen lassen die Taste weg. Beantwortet Frage 7. | 18.12.2026 | bestätigt |
 | W23 | Malayalam: `lYY` ergibt ഴ (ISCII D3, ZHA, direkt nach ळ auf D2; belegt). `nZ` ergibt ഩ als Projektentscheidung, weil ISCII für ഩ keine Position hat; `nY` entfällt. Beantwortet Frage 16. | 18.12.2026 | bestätigt |
 | W24 | Kannada: `PZ` ergibt ೞ (ISCII C9 mit Nukta; belegt). Für alle übrigen Konsonanten ergibt das Nukta in Kannada weiter den Grundbuchstaben. Beantwortet Frage 15. | 18.12.2026 | bestätigt |
+| W25 | In allen WX-Schemata gilt ER-Z1 (`docs/urs-allgemein/eingabe-regeln.md`): Eine ASCII-Ziffer ergibt die Ziffer der Schrift, `#` unmittelbar vor einer Ziffer ergibt die westliche Ziffer, das `#` entfällt. Gilt für `hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`, `bnwx`, `knwx`, `mlwx` sowie `guwx`, `pawx` und `tewx` (Kürzel nach Frage 1). Die Ziffern je Schrift stehen in der Zeichenliste. Ersetzt W16. Beantwortet Frage 26. Offen bleiben ER-K1 (vorhandene Schemata), ER-K5 (Markdown-Modus) und ER-T2 (Trenner `+` gegen `Y`, `V`, `Z`). | 18.12.2026 | bestätigt (Nutzer, Option B) |
 
 ## Hinweise
 

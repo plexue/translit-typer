@@ -1,6 +1,6 @@
 # WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W24 in `wx-notation.md`).
+Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W25 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -60,6 +60,20 @@ Der Kern gilt vollständig, Offset 0, nichts entfällt. Alle acht Schemata (`hiw
 |---|---|---|
 | `hiwx` | Nukta-Formen kZ KZ gZ jZ dZ DZ PZ yZ = क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ (zerlegt, nicht vorkomponiert; W10). क्ष = `kR`, ज्ञ = `jF` (W12). Finales Virama: nein. | Teils bestätigt (W10 bis W12); Finales Virama Annahme |
 | `mrwx` | ळ = lY (belegt). ऱ = rY oder rZ (W18). ॉ und ॅ = OY und EY. ॲ hat keine Taste (W20). Danda `\|` und `\|\|` (W21). Finales Virama: nein. | Teils bestätigt (W18, W20, W21); Finales Virama Annahme |
-| `newx` | Kern unverändert (W14): ळ, ऌ, ॠ und Nukta-Formen bleiben. क्ष = `kR`, ज्ञ = `jF`, त्र = `wr`, श्र = `Sr` über die Konjunkt-Regel (W15). Ziffern unverändert (W16). Finales Virama: nein. | Teils bestätigt (W13 bis W16); Finales Virama Annahme |
+| `newx` | Kern unverändert (W14): ळ, ऌ, ॠ und Nukta-Formen bleiben. क्ष = `kR`, ज्ञ = `jF`, त्र = `wr`, श्र = `Sr` über die Konjunkt-Regel (W15). Ziffern ०–९ (W25). Finales Virama: nein. | Teils bestätigt (W13 bis W15, W25); Finales Virama Annahme |
 | `sawx` | Avagraha Z allein = ऽ. ॡ = IZ und ॐ = zZ (W19). Keine vedischen Zeichen (W19). Danda `\|` und `\|\|` (W21). Finales Virama: ja (Annahme). | Teils bestätigt (W19, W21); Finales Virama Annahme |
 | `maiwx`, `doiwx`, `hnewx`, `anpwx` | Keine Besonderheiten bekannt, nicht geprüft. Finales Virama: nein. | Annahme |
+
+## Ziffern (alle WX-Schemata, W25)
+
+Regel (ER-Z1): Eine ASCII-Ziffer 0 bis 9 ergibt die Ziffer der Schrift. `#` unmittelbar vor einer Ziffer ergibt die westliche Ziffer, das `#` entfällt. Wirkung auf die ganze folgende Ziffernfolge und `#` ohne Ziffer: ER-Z3 (Annahme).
+
+| Schema | Ziffern 0 bis 9 | Status |
+|---|---|---|
+| `hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx` | ०१२३४५६७८९ | Zuordnung bestätigt (W25); Zeichen Annahme (Unicode, nicht gelesen) |
+| `bnwx` | ০১২৩৪৫৬৭৮৯ | Zuordnung bestätigt (W25); Zeichen Annahme |
+| `guwx` | ૦૧૨૩૪૫૬૭૮૯ | Zuordnung bestätigt (W25); Zeichen Annahme |
+| `pawx` | ੦੧੨੩੪੫੬੭੮੯ | Zuordnung bestätigt (W25); Zeichen Annahme |
+| `tewx` | ౦౧౨౩౪౫౬౭౮౯ | Zuordnung bestätigt (W25); Zeichen Annahme |
+| `knwx` | ೦೧೨೩೪೫೬೭೮೯ | Zuordnung bestätigt (W25); Zeichen Annahme |
+| `mlwx` | ൦൧൨൩൪൫൬൭൮൯ | Zuordnung bestätigt (W25); Zeichen Annahme |
