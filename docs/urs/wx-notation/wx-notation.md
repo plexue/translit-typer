@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W29, W30 ist Entwurf (ebenso W28).
+Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W29, W31 und W32; W28 und W30 sind Entwurf.
 
 ## Quellenstand
 
@@ -17,6 +17,7 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | irshadbhat/indic-wx-converter (README, Sprachliste) | Ausschnitt |
 | Omniglot "Nepali", nepalilanguage.org (Alphabet), Lexilogos (Nepali-Tastatur), Eingabeseiten | Ausschnitt |
 | Unicode 17 Kapitel 12, W3C Gurmukhi Layout Requirements, Keyman ITRANS Gurmukhi (zu W29 und W30) | Ausschnitt |
+| ICANN Gurmukhi Referenz-LGR (2026) und Vorschlag (2019), Wikipedia "Gurmukhi" und "Gemination", A Reference Grammar of Punjabi, Punjabi-Wortlisten (zu W31 und W32) | Ausschnitt |
 
 ## Ist-Stand
 
@@ -57,6 +58,8 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W28 | Grundsatz zur Erreichbarkeit: In allen WX-Schemata ergibt dieselbe Taste das entsprechende Zeichen der jeweiligen Schrift (W2). Fehlt das Zeichen in einer Schrift, entfällt die Taste. Das übrige Verhalten (zum Beispiel Finales Virama, Nukta) folgt dem Standardverhalten der jeweiligen Sprache und Schrift. | 18.12.2026 | Entwurf (Nutzerwunsch, korrigiert am 18.12.2026; Wortlaut noch zu bestätigen) |
 | W29 | Gurmukhi: In `pawx` ergibt `uZ` ੳ (U+0A73) und `iZ` ergibt ੲ (U+0A72). Beide haben keine ISCII-Position; die Form folgt W19 und W23. ਇ, ਈ, ਉ, ਊ bleiben die Einzelzeichen (Unicode-Empfehlung), ੳ plus Vokalzeichen entsteht nicht. Beantwortet Frage 2. | 18.12.2026 | bestätigt (Nutzer, Option A) |
 | W30 | Gurmukhi: In `pawx` ergibt `M` Tippi (ੰ, U+0A70) oder Bindi (ਂ, U+0A02), je nach vorangehendem Zeichen. Tippi folgt auf bloßen Konsonanten, ਿ, ੁ, ੂ sowie ਅ und ਇ. Bindi folgt auf ਾ, ੀ, ੇ, ੈ, ੋ, ੌ sowie ਆ, ਈ, ਉ, ਊ, ਏ, ਐ, ਓ, ਔ. `MZ` ergibt die Gegenform. `z` bleibt Adak Bindi (ਁ), `MV` entfällt. Der Regeltyp ist HS-W11 (`docs/urs-allgemein/hilfe-und-schema.md`). Beantwortet Frage 3. | 18.12.2026 | Entwurf (Nutzer, Option C mit `MZ`; Wortlaut bestätigt, Eintrag bleibt Entwurf bis zur Prüfung im PR) |
+| W31 | Gurmukhi Addak (ੱ, U+0A71): In `pawx` gilt: (1) Ein doppelt getippter Konsonant ergibt Addak plus Konsonant, wenn der Kontext davor kurz ist (bloßer Konsonant, ਿ, ੁ, ਅ, ਇ, ਉ) und der Konsonant nicht zur Ausnahmemenge gehört; Beispiel `pattA` ergibt ਪੱਤਾ. (2) Ausnahmemenge: ਙ, ਞ, ਣ, ਹ, ੜ und ਰ; erlaubt sind unter anderem ਵ, ਖ਼, ਗ਼ und ਲ਼. (3) `mm` und `nn` nach kurzem Kontext ergeben Tippi plus ਮ oder ਨ (ਕੰਮ, ਕੰਨ). (4) Sonst ergibt ein doppelter Konsonant zwei Buchstaben, auch nach langem Vokal. (5) `Z` unmittelbar nach einem Vokal und vor einem Konsonanten ergibt Addak; der Konsonant wird nur einmal getippt, die Bedingungen aus (1) und (2) entfallen (`pAZtA` ergibt ਪਾੱਤਾ). (6) Nach einem Konsonanten bleibt `Z` Nukta (W4); am Wortanfang bleiben `uZ` und `iZ` ੳ und ੲ (W29). (7) `Z` ohne Folgekonsonant bleibt als ASCII-Zeichen stehen. (8) Rückumschrift: Ein Addak, das (1) und (2) entspricht, wird zum doppelten Buchstaben, sonst entsteht `Z` plus Buchstabe; ein Tippi vor ਮ oder ਨ wird zu `M` plus Buchstabe. Der Regeltyp ist HS-W11 (Regeltyp 9). Beantwortet Frage 4. | 18.12.2026 | bestätigt (Nutzer; Optionen und Wortlaut am 18.12.2026) |
+| W32 | Gurmukhi Addak vor Aspiraten: In `pawx` ergibt ein unaspirierter Konsonant plus sein Aspirat Addak plus Aspirat, unter den Bedingungen von W31 (`akK` ergibt ਅੱਖ, `pawWar` ergibt ਪੱਥਰ, `xuxX` ergibt ਦੁੱਧ). Zuordnung Aspirat zu Grundbuchstabe: `K`→`k`, `G`→`g`, `C`→`c`, `J`→`j`, `T`→`t`, `D`→`d`, `W`→`w`, `X`→`x`, `P`→`p`, `B`→`b`, auch für ਘ, ਝ, ਢ, ਧ, ਭ. `KK` ergibt zwei Buchstaben (ਖਖ). Die Folge ਕ plus ਖ nach kurzem Kontext braucht den Trenner `+` (ER-T2): `ak+Ka`. `Z` vor einem Aspirat ergibt Addak ohne die Bedingungen von W31 (`aZK` ergibt ਅੱਖ). Die Zuordnung ist ein Parameter von Regeltyp 9; die vorhandene `ASPIRATE_OF` kennt nur lateinische Schreibweisen und wird nicht genutzt. Rückumschrift: Addak vor einem Aspirat wird zu Grundbuchstabe plus Aspirat, wenn W31 zutrifft, sonst zu `Z` plus Aspirat. Beantwortet Frage 10. | 18.12.2026 | bestätigt (Nutzer, Option A; Wortlaut am 18.12.2026) |
 
 ## Hinweise
 
