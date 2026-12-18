@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W25.
+Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W27, W28 ist Entwurf.
 
 ## Quellenstand
 
@@ -51,6 +51,9 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W23 | Malayalam: `lYY` ergibt ഴ (ISCII D3, ZHA, direkt nach ळ auf D2; belegt). `nZ` ergibt ഩ als Projektentscheidung, weil ISCII für ഩ keine Position hat; `nY` entfällt. Beantwortet Frage 16. | 18.12.2026 | bestätigt |
 | W24 | Kannada: `PZ` ergibt ೞ (ISCII C9 mit Nukta; belegt). Für alle übrigen Konsonanten ergibt das Nukta in Kannada weiter den Grundbuchstaben. Beantwortet Frage 15. | 18.12.2026 | bestätigt |
 | W25 | In allen WX-Schemata gilt ER-Z1 (`docs/urs-allgemein/eingabe-regeln.md`): Eine ASCII-Ziffer ergibt die Ziffer der Schrift, `#` unmittelbar vor einer Ziffer ergibt die westliche Ziffer, das `#` entfällt. Gilt für `hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`, `bnwx`, `knwx`, `mlwx` sowie `guwx`, `pawx` und `tewx` (Kürzel nach Frage 1). Die Ziffern je Schrift stehen in der Zeichenliste. Ersetzt W16. Beantwortet Frage 26. Offen bleiben ER-K1 (vorhandene Schemata), ER-K5 (Markdown-Modus) und ER-T2 (Trenner `+` gegen `Y`, `V`, `Z`). | 18.12.2026 | bestätigt (Nutzer, Option B) |
+| W26 | `hiwx` hat für क्ष und ज्ञ nur die WX-Formen `kR` und `jF`, keine Aliase `x` und `GY`. Grund: `x` ist in WX द, und `GY` ergibt nach W3 घ plus `Y`, also ङ. Ergänzt W12. Beantwortet Frage 25. | 18.12.2026 | bestätigt (Nutzer) |
+| W27 | In `maiwx`, `doiwx`, `hnewx` und `anpwx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥), wie in `hiwx`, `newx`, `mrwx` und `sawx`. Ergänzt W21. Beantwortet Frage 23 für die übrigen vier Schemata. | 18.12.2026 | bestätigt (Nutzer, Option A) |
+| W28 | Grundsatz zur Erreichbarkeit: In allen WX-Schemata ergibt dieselbe Taste das entsprechende Zeichen der jeweiligen Schrift (W2). Fehlt das Zeichen in einer Schrift, entfällt die Taste. Das übrige Verhalten (zum Beispiel Finales Virama, Nukta) folgt dem Standardverhalten der jeweiligen Sprache und Schrift. | 18.12.2026 | Entwurf (Nutzerwunsch, korrigiert am 18.12.2026; Wortlaut noch zu bestätigen) |
 
 ## Hinweise
 

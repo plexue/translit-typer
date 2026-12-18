@@ -1,6 +1,6 @@
 # WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W25 in `wx-notation.md`).
+Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W28 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -54,15 +54,15 @@ Der Kern gilt, Offset 0x400. Entfällt: EY OY. e = ഏ, eV = എ, o = ഓ, oV = 
 
 ## Devanagari-Sprachen (Entwurf 13.12.2026)
 
-Der Kern gilt vollständig, Offset 0, nichts entfällt. Alle acht Schemata (`hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`) nutzen dieselbe Tabelle (W8, bestätigt 17.12.2026). Danda und Doppel-Danda: `|` = ।, `||` = ॥ (wie in `01-indic.js`; bestätigt für `hiwx` (W11), `newx` (W13), `mrwx` und `sawx` (W21), für die übrigen vier Schemata Annahme).
+Der Kern gilt vollständig, Offset 0, nichts entfällt. Alle acht Schemata (`hiwx`, `mrwx`, `newx`, `sawx`, `maiwx`, `doiwx`, `hnewx`, `anpwx`) nutzen dieselbe Tabelle (W8, bestätigt 17.12.2026). Danda und Doppel-Danda: `|` = ।, `||` = ॥ (wie in `01-indic.js`; bestätigt für `hiwx` (W11), `newx` (W13), `mrwx` und `sawx` (W21) sowie für die übrigen vier Schemata (W27)).
 
 | Schema | Besonderheit | Status |
 |---|---|---|
-| `hiwx` | Nukta-Formen kZ KZ gZ jZ dZ DZ PZ yZ = क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ (zerlegt, nicht vorkomponiert; W10). क्ष = `kR`, ज्ञ = `jF` (W12). Finales Virama: nein. | Teils bestätigt (W10 bis W12); Finales Virama Annahme |
+| `hiwx` | Nukta-Formen kZ KZ gZ jZ dZ DZ PZ yZ = क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ (zerlegt, nicht vorkomponiert; W10). क्ष = `kR`, ज्ञ = `jF` (W12); Aliase `x` und `GY` gibt es nicht (W26). Finales Virama: nein. | Teils bestätigt (W10 bis W12, W26); Finales Virama Annahme |
 | `mrwx` | ळ = lY (belegt). ऱ = rY oder rZ (W18). ॉ und ॅ = OY und EY. ॲ hat keine Taste (W20). Danda `\|` und `\|\|` (W21). Finales Virama: nein. | Teils bestätigt (W18, W20, W21); Finales Virama Annahme |
 | `newx` | Kern unverändert (W14): ळ, ऌ, ॠ und Nukta-Formen bleiben. क्ष = `kR`, ज्ञ = `jF`, त्र = `wr`, श्र = `Sr` über die Konjunkt-Regel (W15). Ziffern ०–९ (W25). Finales Virama: nein. | Teils bestätigt (W13 bis W15, W25); Finales Virama Annahme |
 | `sawx` | Avagraha Z allein = ऽ. ॡ = IZ und ॐ = zZ (W19). Keine vedischen Zeichen (W19). Danda `\|` und `\|\|` (W21). Finales Virama: ja (Annahme). | Teils bestätigt (W19, W21); Finales Virama Annahme |
-| `maiwx`, `doiwx`, `hnewx`, `anpwx` | Keine Besonderheiten bekannt, nicht geprüft. Finales Virama: nein. | Annahme |
+| `maiwx`, `doiwx`, `hnewx`, `anpwx` | Danda `\|` und `\|\|` (W27). Sonst keine Besonderheiten bekannt, nicht geprüft. Finales Virama: nein. | Teils bestätigt (W27); Rest Annahme |
 
 ## Ziffern (alle WX-Schemata, W25)
 
