@@ -4,7 +4,7 @@ Datum: 2026-12-11, geändert 2026-12-18. Status: Entwurf. Issue: #414 (Teil von 
 
 Zeichenliste: bergmari-zeichenliste.md. Fragen: bergmari-fragen.md.
 
-Grundlage: Wikipedia (en), Hill Mari language (Writing system, Alphabet). Für das IPA: Wikipedia (en), Mari language, und ein Aufsatz zum Hill-Mari-Alphabet (siehe Quellen). Omniglot wurde nur im Kopf gelesen. Die Eingabe folgt dem bestehenden Muster des Codes; der Nutzer hat das am 2026-12-17 bestätigt (MRJ1, F1). MRJ6 bis MRJ12 hat der Nutzer am 2026-12-15 bestätigt, MRJ13 am 2026-12-18; MRJ2 bis MRJ4 sind Annahme, MRJ5 teils (siehe dort).
+Grundlage: Wikipedia (en), Hill Mari language (Writing system, Alphabet). Für das IPA: Wikipedia (en), Mari language, und ein Aufsatz zum Hill-Mari-Alphabet (siehe Quellen). Omniglot wurde nur im Kopf gelesen. Die Eingabe folgt dem bestehenden Muster des Codes; der Nutzer hat das am 2026-12-17 bestätigt (MRJ1, F1). MRJ6 bis MRJ12 hat der Nutzer am 2026-12-15 bestätigt, MRJ13 am 2026-12-18 (Regeltyp 10, HS-W12 in PR #605); MRJ2 bis MRJ4 sind Annahme, MRJ5 teils (siehe dort).
 
 Gelesen am 2026-12-11: `mrj` in `src/32-cyrillic-kartvelian.js` (Blob-SHA 293a83917b192a7e7a69c96680494bc3cb4fc4e7, nur ein Ausschnitt) ist `cyrj(...)` mit `ae`/`ä` (ӓ), `oe`/`ö` (ӧ), `ue`/`ü` (ӱ), `ÿ`/`y:` (ӹ), `y` und `j`. Die Basis (Blob-SHA fca425194702fa0fdcb8de59737bda017486bcd9) liefert die übrigen russischen Buchstaben; `c` ist nicht belegt. Nicht gelesen: `engine.js`, Tests, Beispieltexte, Notizen, Hilfeseite, README.md, NOTICE.md.
 
@@ -32,7 +32,7 @@ Stand 2026-12-18: Entwurf. MRJ1 und MRJ6 bis MRJ13 sind bestätigt, MRJ2 bis MRJ
 | MRJ10 | Wie werden Ъ und Ь eingegeben? | Ъ über `''` und ``` `` ```, Ь über `'` und `` ` `` (wie MHR8) | bestätigt (2026-12-15) |
 | MRJ11 | Wie werden Jotierung, `j` und `y` eingegeben? | `je`, `ja`, `ju` ergeben е, я, ю, ebenso `ye`, `ya`, `yu`. `jo` bleibt й+о (MRJ7); `jö`, `jü`, `jy` ergeben й+ӧ, й+ӱ, й+ы. `y` ergibt й neben einem Vokalbuchstaben, sonst ы; die längeren Folgen `ya`, `yu`, `ye` haben Vorrang. Й+е, й+а, й+у brauchen einen Trenner (MRJ12). Nach einem Konsonanten gilt zusätzlich MRJ13. Der Regeltyp ist offen: F4 | bestätigt (2026-12-15); Regeltyp: offen |
 | MRJ12 | Welche Trenner gelten? | `\` und `+` trennen mit derselben Rolle (ER-T2), wo ein Kürzel mit zwei Einzelbuchstaben kollidiert: `a\e`, `o\e`, `u\e` (а+е, о+е, у+е statt Ӓ, Ӧ, Ӱ), `s\h`, `c\h`, `z\h`, `k\h` (Buchstabe plus х), `y\e`, `y\u`, `y\a`, `y\o` (ы plus Vokal), `j\e`, `j\u`, `j\a` (й plus Vokal). Ergänzt MRJ3, das wörtlich bleibt | bestätigt (2026-12-15) |
-| MRJ13 | Wann entsteht ъ automatisch? | Steht `ye`, `je`, `ya`, `ja`, `yu`, `ju`, `yo_` oder `jo_` (е, я, ю, Ё) unmittelbar nach einem Konsonanten der Ausgabe, entsteht davor ъ. Ausnahme: я und ю nach н und л bleiben ня, ню, ля, лю (Palatalisierung). Nach Vokal, ъ, ь und am Wortanfang entsteht kein ъ. Die Eingaben `''` und ``` `` ``` für ъ und `'` für ь bleiben. Entwurf: Ein Trenner (`\` oder `+`) zwischen Konsonant und Vokal unterdrückt das ъ (zum Beispiel `t\yu`). Annahme: Nach й entsteht kein ъ. Beispiele (Wiesenmari, Zorina, Introduction, Notes on individual letters 1 bis 3): `pöryeng` → пӧръеҥ, `jyryuzh` → йыръюж, `arnya` → арня, `lyuvyra` → лювыра, `kon'yak` → коньяк. Ein Beleg für das Bergmarische ist nicht gelesen. Regeltyp offen: F4 | bestätigt (2026-12-18): Regel und Ausnahme; Entwurf: Unterdrückung durch Trenner; Annahme: й |
+| MRJ13 | Wann entsteht ъ automatisch? | Steht `ye`, `je`, `ya`, `ja`, `yu`, `ju`, `yo_` oder `jo_` (е, я, ю, Ё) unmittelbar nach einem Konsonanten der Ausgabe, entsteht davor ъ. Ausnahme: я, ю und ё nach н und л bleiben ня, ню, ля, лю, нё, лё (Palatalisierung). Nach Vokal, ъ, ь, й und am Wortanfang entsteht kein ъ. Ein Trenner (`\` oder `+`) zwischen Konsonant und Vokal unterdrückt das ъ (zum Beispiel `t\yu`). Die Eingaben `''` und ``` `` ``` für ъ und `'` für ь bleiben. Belege (Wiesenmari, nicht Hill Mari): Marij orfografij pravil § 17 (Wiki FU-Lab, abgerufen 2026-12-18): ъ vor е, ю, я in Zusammensetzungen (оръеҥ, пӧръеҥ, йыръюж, Азъял, Торъял); Zorina (Introduction, Notes on individual letters 1 bis 4): пӧръеҥ, йыръюж, лювыра, ляпкаш, коля, арня, ё nur in Lehnwörtern (самолёт); Spoken Corpus of Meadow Mari: й steht in Wörtern ohne Lehnwortcharakter nur vor ы, ӧ, ӱ. Beispiele: `pöryeng` → пӧръеҥ, `jyryuzh` → йыръюж, `arnya` → арня, `lyuvyra` → лювыра, `samolyo_t` → самолёт, `kon'yak` → коньяк; Annahme (kein Beleg): `t\yu` → тю. Ein Beleg für das Bergmarische ist nicht gelesen. Regeltyp 10 (HS-W12, PR #605) | bestätigt (2026-12-18): Regel, Ausnahme (я, ю, ё nach н und л), Unterdrückung durch Trenner, kein ъ nach й |
 
 ## Hinweise
 
@@ -40,13 +40,12 @@ Stand 2026-12-18: Entwurf. MRJ1 und MRJ6 bis MRJ13 sind bestätigt, MRJ2 bis MRJ
 - Die Spalte "Latein" der Zeichenliste nennt die Grundform der Eingabe (ZL-Z10, Annahme). Die frühere Aussage, die Spalte entfalle, gilt nicht mehr.
 - Die Quellen weichen beim IPA ab: А ist [ɑ] bei WM und [a] bei O. Für Ы und Ӹ nennt WM [ə] und [ə̟], O für Ӹ [ə] (Ы dort als "[9]", vermutlich ein Codierfehler), und ein Abstract (Kukhto) ordnet Ӹ als vorderen Vokal /ɘ/ und Ы als hinteren /ə/ ein. Entschieden: Es gelten die Werte von WM (F3, MRJ5).
 - `je`, `ja`, `ju` ergeben heute й+Vokal (durch `cyrj`); neu ergeben sie е, я, ю wie `ye`, `ya`, `yu` (MRJ11). `yo` und `jo` ergeben neu beide й+о, Ё braucht `jo_` oder `yo_` (MRJ7). Die Taste `_` hat in `mrj` und in der Basis keine Rolle.
-- Nach einem Konsonanten ergeben `ye`, `ya`, `yu`, `je`, `ja`, `ju`, `yo_` und `jo_` neu ъ plus Vokal (MRJ13), ausgenommen я und ю nach н und л.
+- Nach einem Konsonanten ergeben `ye`, `ya`, `yu`, `je`, `ja`, `ju`, `yo_` und `jo_` neu ъ plus Vokal (MRJ13), ausgenommen я, ю und ё nach н und л; ein Trenner unterdrückt das ъ. Zusammensetzungen mit я oder ю nach н oder л brauchen `''`, weil die Ausnahme dort greift.
 - Der Code kennt für `mrj` bereits eine Kontextregel für `e` (`CTX.mrj = { e: eStart }`, `src/41-context.js`); der `CTX`-Handler bekommt die Ausgabe davor, den Text und die Position (`src/49-generic.js`) und kann die E-Regel, die y-Regel und MRJ13 tragen. `VOWELS` enthält Ӹ nicht; `e` nach Ӹ würde deshalb nicht zu э.
 
 ## Offene Punkte
 
-- Regeltyp für die E-Regel, die y-Regel und die ъ-Regel (MRJ13) nach HS-W6: erst Entscheidung in `docs/urs-allgemein/`, dann Code (F4). Vorschlag: neuer Regeltyp "Kontextbuchstabe"; der Code ist der vorhandene `CTX`-Mechanismus.
-- MRJ13: Unterdrückung des ъ durch einen Trenner (Entwurf) und kein ъ nach й (Annahme) bestätigen (F5).
+- Regeltyp für die E-Regel, die y-Regel und die ъ-Regel (MRJ13): Regeltyp 10 (HS-W12) ist in PR #605 entschieden; nach dem Merge die Verweise "Regeltyp offen" ersetzen (F4).
 - Prüfen, ob die Eingabefolgen nach Länge sortiert sind (`keysOf`, nicht gelesen), weil die längeren Folgen `ya`, `yu`, `ye` Vorrang haben.
 - Beispiele fehlen, weil kein Hill-Mari-Text gelesen wurde; aus einem gelesenen Text nachtragen (ZL-B11, ZL-B12).
 - Fragen F1 bis F5 in `bergmari-fragen.md`.
@@ -63,6 +62,8 @@ Stand 2026-12-18: Entwurf. MRJ1 und MRJ6 bis MRJ13 sind bestätigt, MRJ2 bis MRJ
 | Ocerints, About the importance of two Hill Mari phonemes: https://www.ocerints.org/adved20_e-publication/papers/78.pdf | Ausschnitt (Alphabet mit IPA, Konsonanten; Text teils fehlerhaft codiert) |
 | Kukhto, Front and center: Neutral vowels in Hill Mari: http://seas3.elte.hu/tmp/glowabstracts/glow41phon-Kukhto.pdf | Ausschnitt (Abstract, Vokale) |
 | Zorina, Krylova, Jakimova, Mari Language, A Comprehensive Introduction (Kapitel Introduction, Wiesenmari): https://mari-language.univie.ac.at/book/chapters/00B.pdf | Ausschnitt (е, э, ъ, ь, Palatalisierung; abgerufen 2026-12-18) |
+| Marij orfografij pravil (Wiki FU-Lab, Wiesenmari): http://wiki.fu-lab.ru/index.php/%D0%9E%D1%80%D1%84%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B9_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB | Ausschnitt (§ 17 zu ъ und ь; abgerufen 2026-12-18) |
+| Meadow Mari Spoken Corpus: https://lingconlab.ru/spoken_meadow_mari/ | Ausschnitt (Hinweis zu й vor Vokal; abgerufen 2026-12-18) |
 | Omniglot, Mari: https://www.omniglot.com/writing/mari.htm | Ausschnitt (Kopf; Tabelle "Hill Mari alphabet and pronunciation" nicht abgerufen) |
 | Fandom: https://languages.fandom.com/wiki/Mari | Kopfdaten, kein Alphabet |
 | Wikipedia (de), Mari (Sprache): https://de.wikipedia.org/wiki/Bergmari | Ausschnitt, kein Alphabet |
