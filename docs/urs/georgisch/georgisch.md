@@ -21,15 +21,17 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/32a-kartvelian.js`
 | G1 | Welche Sprachen gehören zum Thema? | Georgisch, Mingrelisch und Swanisch. | bestätigt (Nutzer) | 2026-12-18 |
 | G2 | Aufbau? | Option A: drei Themen mit je eigener Zeichenliste und Hilfeseite. Der Kopf verweist auf die beiden anderen. | bestätigt (Nutzer, Option A) | 2026-12-18 |
 | G3 | Großbuchstaben für Ejektive? | Entfallen (Text in #198). | Entwurf | 2026-12-18 |
-| G4 | `c'` als Alternative zu `ts'`? | Ja (Kommentar in #198). | Entwurf | 2026-12-18 |
+| G4 | `c'` als Alternative zu `ts'`? | Ja (Kommentar in #198). | bestätigt (Nutzer) | 2026-12-18 |
+| G5 | `q'` für ყ? | Ja, wie `q`. | bestätigt (Nutzer) | 2026-12-18 |
+| G6 | Typografischer Apostroph? | `’` (U+2019) gilt wie `'` in allen Ejektiv-Eingaben (`t’`, `k’`, `p’`, `ts’`, `c’`, `ch’`, `q’`). Die Zeichenliste führt nur die Formen mit `'` auf. | bestätigt (Nutzer) | 2026-12-18 |
 
 ## Hinweise
 
 - Die Tabelle `upper` im Code widerspricht G3. Die URS gilt; die Abweichung ist ein Befund für den Code.
+- Der Code (`src/00b-kartvelian-armenian.js`, Blob `461a9480`) erzeugt `c'`, `q'` und die Regel G6 nicht. Die URS gilt; die Abweichung ist ein Befund für den Code.
 
 ## Offene Punkte
 
-- `q'` für ყ (Entwurf der Frage, noch ohne Erstquelle).
 - Zeichenliste mit neun Spalten (ZL-Z10).
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Ob `c` allein ც ergibt.
