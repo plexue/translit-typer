@@ -1,7 +1,7 @@
 # Hanunó'o, Entscheidungen
 
 Stand: 2026-12-18. Status: Entwurf. Issue: #627. Branch: `docs-urs-philippinisch`.
-Alle Einträge sind Entwurf, Annahme oder offen, außer E2, E3, E4 und E6 (bestätigt).
+Alle Einträge sind Entwurf, Annahme oder offen, außer E2, E3, E4, E6 und E7 (bestätigt).
 
 ## Kopf
 
@@ -23,6 +23,7 @@ Alle Einträge sind Entwurf, Annahme oder offen, außer E2, E3, E4 und E6 (best�
 | E4 | Endkonsonanten und Varianten | Zwei Varianten, zwischen denen der Nutzer umschaltet: A (Pamudpod U+1734, Standard) und B (ohne Endkonsonanten). Regeltyp 12 (HS-W14, Branch `docs-regeltyp-12-endkonsonant`) | bestätigt (Nutzer: "Ja, A und B umschaltbar, A ist Standard", 2026-12-18); Parameter: Entwurf | 2026-12-18 |
 | E5 | IPA | Phoneme nach Wikipedia (en), Hanunoo script; selbständige Vokale mit vorangestelltem Kehlkopfverschluss | Annahme | 2026-12-18 |
 | E6 | Eingabe `q` | `q` bleibt Alias für `k` (Schema unverändert). Der Kehlkopfverschluss vor den selbständigen Vokalen hat keine eigene Eingabe. Begründung: Wikipedia (en), Hanunoo language, nennt das Hanunó'o ohne geschriebenen Kehlkopfverschluss; ein belegtes Wort mit `q` fehlt | bestätigt (Nutzer: "Übernehmen wir die Entscheidung für q", 2026-12-18) | 2026-12-18 |
+| E7 | Eingabe `r` | `r` bleibt U+172D (RA, Schema unverändert). Wiktionary schreibt *rukrok* (Sfiles) mit U+172E (LA); das Schema weicht davon ab. Die Wikipedia (en) nennt für `la` und `ra` dasselbe Zeichen | bestätigt (Nutzer: "A", 2026-12-18) | 2026-12-18 |
 
 ## Quellen (Lesestand 2026-12-18)
 
@@ -36,11 +37,12 @@ Alle Einträge sind Entwurf, Annahme oder offen, außer E2, E3, E4 und E6 (best�
 | Omniglot, Hanunoo | Ausschnitt |
 | Lexilogos, Hanunoo keyboard | Ausschnitt |
 | Library of Congress, Mangyan Bamboo Collection (Transkriptionen) | Ausschnitt |
+| Wiktionary, Hanunoo-Einträge *isda*, *rukrok*, *upat* | Ausschnitt |
 | Conklin 1953, Hanunoo-English Vocabulary (zorc.net) | nicht gelesen (abgeschnitten) |
 | Erstquellen in der Schrift (ZL-B12 Punkt 2) | nicht gelesen |
 
 ## Offene Punkte
 
-- Belegte Wörter für `i` und `r` in der Zeichenliste; Erstquellen lesen (Conklin 1953, Bambussammlung der Library of Congress).
+- Erstquellen lesen (Conklin 1953, Bambussammlung der Library of Congress).
 - Abweichung im Wikipedia-Beispieltext (*upadan*, ᜥ gegen ᜩ), siehe Zeichenliste, Hinweise.
 - Wikimedia Commons: "Hanunoo-Mangyan Alternative Letters Ra Wu" (abweichende Buchstabenformen?): nicht gelesen.
