@@ -17,9 +17,9 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 7 | ꓖ | [ɡ] | g | `g` | - | U+A4D6; heute: `g` | offen | Entwurf (2026-12-18) |
 | 8 | ꓗ | [k] | k | `k` | - | U+A4D7; heute: `k` | offen | Entwurf (2026-12-18) |
 | 9 | ꓘ | [kʰ] | kh | `kh` | - | U+A4D8; heute: `kh` | offen | Entwurf (2026-12-18) |
-| 10 | ꓙ | [d͡ʑ] | j | `j` | - | U+A4D9; IPA r12a, Wikipedia (en): [dʒ] (F2); heute: `j` | offen | Entwurf (2026-12-18) |
-| 11 | ꓚ | [t͡ɕ] | c | `c` | - | U+A4DA; IPA r12a, Wikipedia (en): [tʃ] (F2); heute: `c` | offen | Entwurf (2026-12-18) |
-| 12 | ꓛ | [t͡ɕʰ] | ch | `ch` | - | U+A4DB; IPA r12a, Wikipedia (en): [tʃʰ] (F2); heute: `ch` | offen | Entwurf (2026-12-18) |
+| 10 | ꓙ | [d͡ʑ] | j | `j` | - | U+A4D9; IPA r12a; Wikipedia (en): [dʒ], Dialekte siehe `lisu.md` Hinweise (F2); heute: `j` | `jue5` → ꓙꓵꓽ (r12a-Text; Eingabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
+| 11 | ꓚ | [t͡ɕ] | c | `c` | - | U+A4DA; IPA r12a; Wikipedia (en): [tʃ], Dialekte siehe `lisu.md` Hinweise (F2); heute: `c` | `c16` → ꓚꓸꓼ (r12a: [t͡ɕ́᷆]; Eingabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
+| 12 | ꓛ | [t͡ɕʰ] | ch | `ch` | - | U+A4DB; IPA r12a; Wikipedia (en): [tʃʰ], Dialekte siehe `lisu.md` Hinweise (F2); heute: `ch` | `chi` → ꓛꓲ (r12a-Text; Eingabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
 | 13 | ꓜ | [d͡z] | dz | `dz` | - | U+A4DC; heute: `dz` | offen | Entwurf (2026-12-18) |
 | 14 | ꓝ | [t͡s] | ts | `ts` | - | U+A4DD; heute: `ts` | offen | Entwurf (2026-12-18) |
 | 15 | ꓞ | [t͡sʰ] | tsh | `tsh` | - | U+A4DE; heute: `tsh` | offen | Entwurf (2026-12-18) |
@@ -30,7 +30,7 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 20 | ꓣ | [ʒ] | zh | `zh` | - | U+A4E3; heute: `zh` | offen | Entwurf (2026-12-18) |
 | 21 | ꓤ | [z] | z | `z` | - | U+A4E4; heute: `z` | offen | Entwurf (2026-12-18) |
 | 22 | ꓥ | [ŋ] | ng | `ng` | - | U+A4E5; heute: `ng` | offen | Entwurf (2026-12-18) |
-| 23 | ꓦ | [h] | h | `h` | - | U+A4E6; IPA r12a, Wikipedia (en): [h̃] (F2); heute: `h` | offen | Entwurf (2026-12-18) |
+| 23 | ꓦ | [h̃] | h | `h` | - | U+A4E6; IPA Tabain und Bradley (2018), Wikipedia (en); r12a: [h] (F2); nasaliert den folgenden Vokal; heute: `h` | `h4` → ꓦꓻ (Wikipedia (en), Südlich: [h̃ɑ˦]; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
 | 24 | ꓧ | [x] | x | `x` | - | U+A4E7; heute: `x` | offen | Entwurf (2026-12-18) |
 | 25 | ꓨ | [ɦ] | hh | `hh` | - | U+A4E8; heute: `hh` | offen | Entwurf (2026-12-18) |
 | 26 | ꓩ | [f] | f | `f` | - | U+A4E9; heute: `f` | offen | Entwurf (2026-12-18) |
@@ -43,7 +43,7 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 33 | ꓰ | [e] | e | `e` | - | U+A4F0; heute: `e` | offen | Entwurf (2026-12-18) |
 | 34 | ꓱ | [ø] | eu | `eu` | - | U+A4F1; heute: `eu` | offen | Entwurf (2026-12-18) |
 | 35 | ꓲ | [i] | i | `i` | - | U+A4F2; heute: `i` | `li-su` → ꓡꓲ-ꓢꓴ (Omniglot; Ausgabe Annahme) | Entwurf (2026-12-18) |
-| 36 | ꓳ | [o] | o | `o` | - | U+A4F3; IPA r12a, Wikipedia (en): [ʊ] (F2); heute: `o` | offen | Entwurf (2026-12-18) |
+| 36 | ꓳ | [o] | o | `o` | - | U+A4F3; IPA r12a, Tabain und Bradley (2018); Wikipedia (en) zur Fraser-Schrift: [ʊ] (F2); heute: `o` | `go` → ꓖꓳ (r12a-Text; Eingabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
 | 37 | ꓴ | [u] | u | `u` | - | U+A4F4; heute: `u` | `li-su` → ꓡꓲ-ꓢꓴ (Omniglot; Ausgabe Annahme) | Entwurf (2026-12-18) |
 | 38 | ꓵ | [y] | ue | `ue` | - | U+A4F5; heute: `ue` | offen | Entwurf (2026-12-18) |
 | 39 | ꓶ | [ɯ] | uh | `uh` | - | U+A4F6; heute: `uh` | offen | Entwurf (2026-12-18) |
