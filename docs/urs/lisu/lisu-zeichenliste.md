@@ -32,7 +32,7 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 22 | ꓥ | [ŋ] | ng | `ng` | - | U+A4E5; heute: `ng` | offen | Entwurf (2026-12-18) |
 | 23 | ꓦ | [h̃] | h | `h` | - | U+A4E6; IPA Tabain und Bradley (2018), Wikipedia (en); r12a: [h] (F2); nasaliert den folgenden Vokal; heute: `h` | `h4` → ꓦꓻ (Wikipedia (en), Südlich: [h̃ɑ˦]; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
 | 24 | ꓧ | [x] | x | `x` | - | U+A4E7; heute: `x` | offen | Entwurf (2026-12-18) |
-| 25 | ꓨ | [ɦ] | hh | `hh` | - | U+A4E8; heute: `hh` | offen | Entwurf (2026-12-18) |
+| 25 | ꓨ | [ɦ] | hh | `hh` | - | U+A4E8; IPA r12a, Wikipedia (en); Tabain und Bradley (2018): [h] oder [x], siehe `lisu.md` Hinweise (F8); nur in einer Imperativpartikel; heute: `hh` | `hhw` → ꓨꓪ (r12a-Text [ɦwɑ]; Eingabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
 | 26 | ꓩ | [f] | f | `f` | - | U+A4E9; heute: `f` | offen | Entwurf (2026-12-18) |
 | 27 | ꓪ | [w] | w | `w` | - | U+A4EA; heute: `w` | offen | Entwurf (2026-12-18) |
 | 28 | ꓫ | [ʃ] | sh | `sh` | - | U+A4EB; heute: `sh` | offen | Entwurf (2026-12-18) |

@@ -1,7 +1,7 @@
 # Lisu (Fraser), Entscheidungen
 
 Stand: 2026-12-18. Status: Entwurf. Issue: #618. Branch: `docs-urs-lisu`.
-Alle Einträge sind Entwurf oder Annahme, außer E3, E6 (fünf Zeichen), E7, E8, E9 und E10 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E3, E6 (sechs Zeichen), E7, E8, E9 und E10 (bestätigt).
 
 ## Kopf
 
@@ -26,7 +26,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E3, E6 (fünf Zeichen), E7, E8,
 | E3 | Zählung der Tonzeichen | `^1` bis `^6` entsprechen Frasers Tönen 1 bis 6: ꓸ ꓹ ꓺ ꓻ ꓽ ꓼ. Also `^5` = ꓽ (tief, gleichmäßig; Doppelpunkt) und `^6` = ꓼ (tief, abrupt; Semikolon). Beleg: Fraser (1922), Abschnitt "Tones" (OCR, Scribd); Bradley (2005, S. xxvii), zitiert in WG2 N3326. Die Reihenfolge im Unicode-Block (ꓼ vor ꓽ) ist nicht die Fraser-Zählung. Die Eingabe der Töne regelt E10 (Ziffern `1` bis `6` ohne `^`). | bestätigt (Nutzer, Option B, 2026-12-18) | 2026-12-18 |
 | E4 | Ziffern | ASCII-Ziffern bleiben unverändert (ER-Z4); r12a: Lisu nutzt ASCII-Ziffern. Ausnahme: Tonziffern nach E10 | Annahme; Ausnahme bestätigt (Nutzer, 2026-12-18) | 2026-12-18 |
 | E5 | Groß- und Kleinschreibung | Keine Unterscheidung (r12a: no case distinction) | Annahme | 2026-12-18 |
-| E6 | IPA | Nach r12a (Stand 18. Mai 2026), mit einer Ausnahme: ꓦ ist [h̃] (Tabain und Bradley 2018; Wikipedia (en)). Abweichungen der Quellen und Dialekte: `lisu-fragen.md` F2 und die Hinweise unten. Tonzeichen ohne IPA, weil die Tonhöhen dialektabhängig sind | bestätigt (Nutzer, F2, 2026-12-18) für ꓙ, ꓚ, ꓛ, ꓦ und ꓳ; übrige Zeichen: Entwurf | 2026-12-18 |
+| E6 | IPA | Nach r12a (Stand 18. Mai 2026), mit einer Ausnahme: ꓦ ist [h̃] (Tabain und Bradley 2018; Wikipedia (en)); ꓨ bleibt [ɦ] (F8). Abweichungen der Quellen und Dialekte: `lisu-fragen.md` F2 und die Hinweise unten. Tonzeichen ohne IPA, weil die Tonhöhen dialektabhängig sind | bestätigt (Nutzer, F2 und F8, 2026-12-18) für ꓙ, ꓚ, ꓛ, ꓦ, ꓨ und ꓳ; übrige Zeichen: Entwurf | 2026-12-18 |
 | E7 | Zeichen ohne Eingabe | 𑾰 (U+11FB0, Lisu Supplement, Naxi) bekommt die Eingabe `yh` (SG-G1). Die Folge ꓬ+ꓦ, die bisher `yh` ergab, braucht dann den Trenner `y+h` oder `y\h`. Belege: Unicode-Namensliste ("used for the Naxi language"), Skript Lisu seit Unicode 13.0, Antrag L2/18-338R (WG2 N5025) | bestätigt (Nutzer, F3, Option A, 2026-12-18) | 2026-12-18 |
 | E8 | Kombinierte Töne | Doppeltöne entstehen aus zwei Tonziffern (E10): erste Ziffer 1 bis 4, zweite Ziffer 5 oder 6, also acht Folgen `15 16 25 26 35 36 45 46`. Beispiel `bi26` → ꓐꓲꓹꓼ (Ausgabe Annahme). Nach Unicode ist ꓹꓼ die einzige noch gebräuchliche Kombination; die Option B2 mit nur `16 26 36 46` wurde nicht gewählt | bestätigt (Nutzer, Option B1, 2026-12-18) | 2026-12-18 |
 | E9 | Eingabe für ʼ und ˍ | `'` ergibt ʼ (U+02BC, Nasalierung), `_` ergibt ˍ (U+02CD, zweiter Vokal). Beleg: r12a (beide Zeichen gehören zur Orthografie). Offen: Prüfung im Markdown-Modus | bestätigt (Nutzer, Option A, 2026-12-18) | 2026-12-18 |
@@ -70,7 +70,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E3, E6 (fünf Zeichen), E7, E8,
 - E9 und der Markdown-Modus: Ob `_` am Wortende (`yi_`) dort als Kursivbeginn gedeutet wird, ist nicht geprüft (`script.js` nicht gelesen).
 - E10 und Zahlen: Eine Zahl direkt hinter einem Lisu-Buchstaben ohne Trenner (zum Beispiel `bi2026`) würde als Folge von Tonzeichen gelesen; der Trenner `+` oder `\` verhindert das.
 - E6 und Dialekte (F2): Im Zentral-Lisu stehen die retroflexen /tʂ tʂʰ dʐ/ vor den hinteren Vokalen /u o ɑ ɤ/, die alveolo-palatalen /tɕ tɕʰ dʑ/ vor Vordervokalen (Tabain und Bradley 2018). Im Südlichen Lisu sind es vor zentralen und hinteren Vokalen [tʃ tʃʰ dʒ] (Bradley 2005). Die Zeichenliste führt die palatalen Werte nach r12a. ꓳ ist [o] (Tabain und Bradley 2018, Wikipedia (en) zur Lisu-Sprache, eurphon.info); Wikipedia (en) zur Fraser-Schrift nennt [ʊ]. ꓦ ist das häufige /h/ und nasaliert den folgenden Vokal; Beleg: ꓦꓻ [h̃ɑ˦] im Südlichen Lisu (Wikipedia (en), Voiceless glottal fricative).
-- ꓨ: Das seltene /h/ einer Imperativpartikel ist nach Tabain und Bradley (2018) [h] oder [x], nach Wikipedia (en) zur Fraser-Schrift [ɦ]. Dass die Beschreibung bei Tabain und Bradley ꓨ meint, ist aus Wikipedia (en) geschlossen. Der Wert in der Zeichenliste bleibt unverändert und ist nicht entschieden.
+- ꓨ (F8): Das seltene /h/ einer Imperativpartikel ist nach Tabain und Bradley (2018) [h] oder [x] und nach Bradley (2005) [h], aus /x/ entstanden; r12a und Wikipedia (en) zur Fraser-Schrift nennen [ɦ]. Dass die Beschreibung bei Tabain und Bradley ꓨ meint, ist aus Wikipedia (en) geschlossen. Entschieden: [ɦ] bleibt (Nutzer, Option A, 2026-12-18); [ɦ] erscheint bei Tabain und Bradley nur als mögliche Aussprache von ꓦ.
 - E7 (F3): 𑾰 ist im Skript Lisu kodiert (Unicode 13.0) und nach der Unicode-Namensliste für Naxi gedacht. Der Antrag nennt Naxi-Texte aus den 1920er und 1930er Jahren (Markus-Evangelium: 360-mal 𑾰, 1.062-mal ꓬ). `yh` folgt der Aspiratkonvention (`ph`, `th`, `kh`, `ch`, `tsh`). Die Folge ꓬ+ꓦ ist wegen der Silbentrennung mit Leerzeichen vermutlich selten (nicht an Texten geprüft). E10 gilt auch nach 𑾰 (F7); Belege für Töne im Naxi-Text liegen nicht vor.
 
 ## Offene Punkte
