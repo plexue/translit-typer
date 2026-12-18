@@ -1,6 +1,6 @@
 # WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W30 in `wx-notation.md`).
+Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W32 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -34,7 +34,7 @@ Alle Zeichen des Kerns. Entfällt: eV, oV (kein kurzes e/o). ळ = ળ, ऍ = �
 
 ## Gurmukhi
 
-Entfällt: q Q L eV oV EY OY, R (kein ष), Z allein (kein Avagraha). ळ = ਲ਼, श = ਸ਼ (`S` und `sZ`, bestätigt W17). Nukta-Formen: kZ ergibt क mit Nukta. ੳ = `uZ`, ੲ = `iZ` (bestätigt W29). `M` ergibt Tippi (ੰ) oder Bindi (ਂ) nach dem vorangehenden Zeichen, `MZ` die Gegenform (Entwurf W30; Regeltyp 9 in HS-W11); `z` = Adak Bindi (ਁ). Addak: Verdopplung. Finales Virama: nein.
+Entfällt: q Q L eV oV EY OY, R (kein ष), Z allein (kein Avagraha). ळ = ਲ਼, श = ਸ਼ (`S` und `sZ`, bestätigt W17). Nukta-Formen: kZ ergibt क mit Nukta. ੳ = `uZ`, ੲ = `iZ` (bestätigt W29). `M` ergibt Tippi (ੰ) oder Bindi (ਂ) nach dem vorangehenden Zeichen, `MZ` die Gegenform (Entwurf W30; Regeltyp 9 in HS-W11); `z` = Adak Bindi (ਁ). Addak: automatisch aus doppeltem Konsonanten nach kurzem Kontext, mit `Z` erzwingbar (W31); vor Aspiraten Grundbuchstabe plus Aspirat (W32). Finales Virama: nein.
 
 ## Telugu
 
