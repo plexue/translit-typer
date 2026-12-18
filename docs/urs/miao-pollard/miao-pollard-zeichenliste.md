@@ -2,7 +2,7 @@
 
 Datum: 2026-12-18. Issue: #616. Status: Entwurf. Thema: `miao-pollard.md` (Entscheidungen E1 bis E24). Offene Punkte: `miao-pollard-fragen.md` (F16 bis F18).
 
-Quellen der Zuordnung: hunterwb.com/miao (Tabellen "A-Hmao initial consonants" und "A-Hmao final vowels"), r12a.github.io/scripts/plrd/hmd.html (Stand 28. April 2026, nach Enwall), ru.wikipedia.org (Письмо Полларда, Письменность ахмао), Enwall Band 2 (Tonpositionen, E17). Quellen der Beispielwörter: en.wikipedia.org (A-Hmao language, Abschnitt Morphologie): bat, box, bux, dent, daib, ent, et, ghob, git, gangt, hxangd, jox, kak, liax, lol, mongl, mongx, nenx, nial, qat, qut, wangs, wil, xed, yenl. Die Pollard-Schreibung aller Beispiele ist aus den Regeln dieser Liste abgeleitet; keine Quelle belegt sie als Text.
+Quellen der Zuordnung: hunterwb.com/miao (Tabellen "A-Hmao initial consonants" und "A-Hmao final vowels"), r12a.github.io/scripts/plrd/hmd.html (Stand 28. April 2026, nach Enwall), ru.wikipedia.org (Письмо Полларда, Письменность ахмао), arhiiv.eki.ee/knab/lat/kblhmd2.pdf (Reimliste der lateinischen Schreibung), Enwall Band 2 (Tonpositionen, E17). Quellen der Beispielwörter: en.wikipedia.org (A-Hmao language, Abschnitt Morphologie): bat, box, bux, dent, daib, ent, et, ghob, git, gangt, hxangd, jox, kak, liax, lol, mongl, mongx, nenx, nial, qat, qut, wangs, wil, xed, yenl. Die Pollard-Schreibung aller Beispiele ist aus den Regeln dieser Liste abgeleitet; keine Quelle belegt sie als Text.
 
 ## Hinweise
 
@@ -10,7 +10,7 @@ Quellen der Zuordnung: hunterwb.com/miao (Tabellen "A-Hmao initial consonants" u
 - Eine Silbe ohne Tonbuchstaben gilt als `d` (E16). Die Zeichen der Tonposition sind unsichtbar; der Reim wird dadurch verschoben.
 - Die Spalte Regel nennt Beschreibungen statt der Regeltypen von HS-W6 (nicht gelesen).
 - Je Zeile steht ein Beispiel statt zwei bis drei (ZL-B10; F18).
-- Reime ohne belegte lateinische Schreibung fehlen in dieser Liste (F17).
+- Die Reime Nr. 73 bis 82 sind aus der Reimliste des EKI (`an`, `ing`, `uo`, `ua`, `ui`) oder den Hanyu-Pinyin-Regeln (`ei`, `un`, `uang`, `ou`, `eng`) abgeleitet. Der Reim [z̩] fehlt (F17). Das EKI schreibt [ei] in der einfachen Schreibung als `ai`; `ei` ist hier ein Vorschlag ohne Beleg.
 - Die Ausnahme `Ad` im Namen "Ad Hmaob" steht in F1g.
 
 ## Fassung 1936 (Standard)
@@ -89,7 +89,17 @@ Quellen der Zuordnung: hunterwb.com/miao (Tabellen "A-Hmao initial consonants" u
 | 70 | 𖽪 (U+16F6A) | [u] | `u` | `u` | - | hunterwb, r12a; heute: neu | `bux` ergibt 𖼀𖽪𖾏; `qut` ergibt 𖼮𖽑𖽪𖾐 | Entwurf (2026-12-18) |
 | 71 | 𖽜 (U+16F5C) | [ɯ] | `w` | `w` | - | hunterwb, r12a; heute: neu, Beispiel Annahme | `bwd` ergibt 𖼀𖽜𖾑 | Annahme (2026-12-18) |
 | 72 | 𖽱 (U+16F71) | [y] | `yu` | `yu` | - | hunterwb, r12a; heute: neu, Beispiel Annahme | `byud` ergibt 𖼀𖽱𖾑 | Annahme (2026-12-18) |
-| 73 | 𖾑 (U+16F91, ABOVE) | - | `d` | `d` | Tonposition hinter dem Reim (Kopf) | E17, Enwall, hunterwb; heute: neu | `xed` ergibt 𖼳𖽳𖾑 | Entwurf (2026-12-18) |
-| 74 | 𖾐 (U+16F90, TOP RIGHT) | - | `b` | `b`, `t` | Tonposition hinter dem Reim (Schulter) | E17, Enwall, hunterwb; heute: neu | `bat` ergibt 𖼀𖽔𖾐 | Entwurf (2026-12-18) |
-| 75 | 𖾏 (U+16F8F, RIGHT) | - | `x` | `x` | Tonposition hinter dem Reim (Taille) | E17, Enwall, hunterwb; heute: neu | `box` ergibt 𖼀𖽙𖾏 | Entwurf (2026-12-18) |
-| 76 | - | - | `l` | `l`, `k`, `s`, `f` | Tonposition Grundlinie, keine Ausgabe | E17, Enwall, hunterwb; heute: neu | `lol` ergibt 𖼖𖽙; `kak` ergibt 𖼞𖽑𖽔 | Entwurf (2026-12-18) |
+| 73 | 𖽗 (U+16F57) | [an] | `an` | `an` | - | EKI; heute: neu, Beispiel Annahme | `band` ergibt 𖼀𖽗𖾑; `gand` ergibt 𖼞𖽗𖾑 | Annahme (2026-12-18) |
+| 74 | 𖽡𖽾 (U+16F61 U+16F7E) | [in] | `ing` | `ing` | Reim aus zwei Zeichen | EKI, hunterwb; heute: neu, Beispiel Annahme | `bingd` ergibt 𖼀𖽡𖽾𖾑; `gingd` ergibt 𖼞𖽡𖽾𖾑 | Annahme (2026-12-18) |
+| 75 | 𖽪𖽙 (U+16F6A U+16F59) | [uo] | `uo` | `uo` | Reim aus zwei Zeichen | EKI; heute: neu, Beispiel Annahme | `buod` ergibt 𖼀𖽪𖽙𖾑; `guod` ergibt 𖼞𖽪𖽙𖾑 | Annahme (2026-12-18) |
+| 76 | 𖽫 (U+16F6B) | [ua] | `ua` | `ua` | - | EKI; heute: neu, Beispiel Annahme | `buad` ergibt 𖼀𖽫𖾑; `guad` ergibt 𖼞𖽫𖾑 | Annahme (2026-12-18) |
+| 77 | 𖽪𖽺 (U+16F6A U+16F7A) | [uei] | `ui` | `ui` | Reim aus zwei Zeichen | EKI, hunterwb; heute: neu, Beispiel Annahme | `buid` ergibt 𖼀𖽪𖽺𖾑; `guid` ergibt 𖼞𖽪𖽺𖾑 | Annahme (2026-12-18) |
+| 78 | 𖽺 (U+16F7A) | [ei] | `ei` | `ei` | - | Pinyin-Regel (F17); heute: neu, Beispiel Annahme | `beid` ergibt 𖼀𖽺𖾑; `geid` ergibt 𖼞𖽺𖾑 | Annahme (2026-12-18) |
+| 79 | 𖽪𖽽 (U+16F6A U+16F7D) | [un] | `un` | `un` | Reim aus zwei Zeichen | Pinyin-Regel (F17); heute: neu, Beispiel Annahme | `bund` ergibt 𖼀𖽪𖽽𖾑; `gund` ergibt 𖼞𖽪𖽽𖾑 | Annahme (2026-12-18) |
+| 80 | 𖽭 (U+16F6D) | [uaŋ] | `uang` | `uang` | - | Pinyin-Regel (F17); heute: neu, Beispiel Annahme | `buangd` ergibt 𖼀𖽭𖾑; `guangd` ergibt 𖼞𖽭𖾑 | Annahme (2026-12-18) |
+| 81 | 𖽼 (U+16F7C) | [ou] | `ou` | `ou` | - | Pinyin-Regel (F17); heute: neu, Beispiel Annahme | `boud` ergibt 𖼀𖽼𖾑; `goud` ergibt 𖼞𖽼𖾑 | Annahme (2026-12-18) |
+| 82 | 𖽟 (U+16F5F) | [eŋ] | `eng` | `eng` | - | Pinyin-Regel (F17); heute: neu, Beispiel Annahme | `bengd` ergibt 𖼀𖽟𖾑; `gengd` ergibt 𖼞𖽟𖾑 | Annahme (2026-12-18) |
+| 83 | 𖾑 (U+16F91, ABOVE) | - | `d` | `d` | Tonposition hinter dem Reim (Kopf) | E17, Enwall, hunterwb; heute: neu | `xed` ergibt 𖼳𖽳𖾑 | Entwurf (2026-12-18) |
+| 84 | 𖾐 (U+16F90, TOP RIGHT) | - | `b` | `b`, `t` | Tonposition hinter dem Reim (Schulter) | E17, Enwall, hunterwb; heute: neu | `bat` ergibt 𖼀𖽔𖾐 | Entwurf (2026-12-18) |
+| 85 | 𖾏 (U+16F8F, RIGHT) | - | `x` | `x` | Tonposition hinter dem Reim (Taille) | E17, Enwall, hunterwb; heute: neu | `box` ergibt 𖼀𖽙𖾏 | Entwurf (2026-12-18) |
+| 86 | - | - | `l` | `l`, `k`, `s`, `f` | Tonposition Grundlinie, keine Ausgabe | E17, Enwall, hunterwb; heute: neu | `lol` ergibt 𖼖𖽙; `kak` ergibt 𖼞𖽑𖽔 | Entwurf (2026-12-18) |
