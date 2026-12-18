@@ -4,12 +4,13 @@ Stand: 2026-12-18. Status: Entwurf. Issue: #627. Branch: `docs-urs-philippinisch
 
 Schema-Id: `hnn` ("Hanunó'o (Mangyan)", `src/21-philippine.js`, Blob `b40f060e`). Ordner: `docs/urs/hanunoo/` (AU-O2). Format: neun Spalten nach ZL-Z10, IPA nach ZL-Z11. Die Schrift kennt keine Groß- und Kleinschreibung.
 
-Quellen (ZL-B12): Unicode 18, Codechart U+1720 (vollständig); Wikipedia (en), Hanunoo script (Ausschnitt: Struktur, Tabelle, Beispieltext); Omniglot, Hanunoo (Ausschnitt: Schreibregeln). Beispielwörter: Ambahan-Text und Transliteration bei Wikipedia (en), Hanunoo script; *hanunoo* aus dem Titel bei Omniglot, Hanunoo. Erstquellen in der Schrift (ZL-B12 Punkt 2): nicht gelesen.
+Quellen (ZL-B12): Unicode 18, Codechart U+1720 (vollständig); Wikipedia (en), Hanunoo script (Ausschnitt: Struktur, Tabelle, Beispieltext); Wikipedia (en), Hanunoo language (Ausschnitt); Omniglot, Hanunoo (Ausschnitt: Schreibregeln). Beispielwörter: Ambahan-Text und Transliteration bei Wikipedia (en), Hanunoo script; *hanunoo* aus dem Titel bei Omniglot, Hanunoo. Erstquellen in der Schrift (ZL-B12 Punkt 2): nicht gelesen.
 
 ## Hinweise zum Entwurf
 
 - Varianten (ZL-B9, HS-W10, HS-W14): A (Standard) schreibt Endkonsonanten mit dem Pamudpod U+1734, B lässt sie weg. Der Nutzer schaltet zwischen A und B um, A ist Standard (2026-12-18). Abschnitt B zeigt nur die abweichenden Zeilen.
 - IPA: Phoneme nach Wikipedia (en), Hanunoo script, in eckigen Klammern; die selbständigen Vokale tragen nach dieser Quelle einen vorangestellten Kehlkopfverschluss. Omniglot nennt keine Aussprachehinweise.
+- Eingabe `q`: bleibt Alias für `k` (bestellt in `hanunoo.md`, E6); für den Kehlkopfverschluss vor den selbständigen Vokalen gibt es keine eigene Eingabe.
 - Die Silben (Konsonant plus Vokalzeichen) entstehen aus den Zeilen 4 bis 18 und 19 bis 20; sie haben keine eigene Zeile.
 - `ñ` ergibt `ny`, `e` und `o` werden wie `i` und `u` geschrieben (Schema, aus dem Code gelesen).
 - `ra` (U+172D) und `la` (U+172E) sind getrennte Buchstaben (Unicode). Der Fließtext der Wikipedia nennt für `la` und `ra` dasselbe Zeichen, ihre Tabelle zeigt zwei; es gilt Unicode.
@@ -66,6 +67,5 @@ Quellen (ZL-B12): Unicode 18, Codechart U+1720 (vollständig); Wikipedia (en), H
 
 ## Offene Punkte
 
-- Eingabe `q` als Kehlkopfverschluss (Wikipedia (en)) gegen den Alias `q` für `k` im Schema: Entscheidung steht aus.
 - Belegte Wörter für Zeile 2 (`i`) und Zeile 14 (`r`) suchen (ZL-B4, ZL-B11); Erstquellen in der Schrift lesen (ZL-B12 Punkt 2).
 - IPA: Werte sind Phoneme; phonetiknähere Werte (wie Variante B beim Baybayin) nicht belegt.
