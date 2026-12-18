@@ -18,7 +18,7 @@ Stand 2026-12-18: Entwurf. Bestätigt sind nur die mit "bestätigt (Nutzer)" gek
 |-----|-------|--------------|--------|
 | KRL1 | Welche Eingabe gilt? | Bestehendes Muster: `ä` und `ae` für Ӓ, `ö` und `oe` für Ӧ, `ü` und `ue` für Ӱ, sonst die Eingabe des russischen Alphabets. Für х gilt `h` als einzige Eingabe; `x` und `kh` entfallen. Offen: F1 | `h` für х: bestätigt (Nutzer, F3, 2026-12-18); übrige Eingaben: Annahme (2026-12-11) |
 | KRL2 | Welche Zeichen stehen in der Zeichenliste? | Die 33 Buchstaben des russischen Alphabets und Ӓ, Ӧ, Ӱ (36 Zeilen, von Hand gezählt) nach dem 1937 angenommenen Vorschlag | Annahme (2026-12-11) |
-| KRL3 | Trenner | `\` und `+` trennen mit derselben Rolle (ER-T2), wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `a\e` für а+е statt Ӓ (Muster Tschetschenisch T7 und T8). Weil `h` allein х ist, trennen sie auch `s\h`, `c\h`, `z\h`, `k\h` (Buchstabe plus х, Muster Bergmari MRJ12) sowie `o\i` und `e\i` (о+и und е+и statt ой und ей, KRL9) | Annahme (2026-12-11); Ergänzung: Annahme (2026-12-18) |
+| KRL3 | Trenner | `\` und `+` trennen mit derselben Rolle (ER-T2), wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `a\e` für а+е statt Ӓ (Muster Tschetschenisch T7 und T8). Weil `h` allein х ist, trennen sie auch `s\h`, `c\h`, `z\h`, `k\h` (Buchstabe plus х, Muster Bergmari MRJ12) sowie `o\i`, `e\i` und `ä\i` (о+и, е+и und ӓ+и statt ой, ей und ӓй, KRL9, F8) | Annahme (2026-12-11); Ergänzung: Annahme (2026-12-18); `ä\i`: F8, Option A, Nutzer, 2026-12-18 |
 | KRL4 | Welche Schriften? | Nur die kyrillische Zeit 1937 bis 1940. Die Lateinschrift (1930, 2007) ist nicht Teil dieser URS | Annahme (2026-12-11) |
 | KRL5 | Wie werden Ъ und Ь eingegeben? | Ъ über `''` und zwei Backticks, Ь über `'` und einen Backtick (Muster Bergmari MRJ10 und Wiesenmari MHR8). Die bisherige Eingabe `"` für ъ entfällt | bestätigt (Nutzer, F5, 2026-12-18) |
 | KRL6 | Bleiben Ф, Ц, Щ, Ъ und Ы in der Liste? | Ja, mit Eingabe, für Lehnwörter (Omniglot: nur in Namen und Lehnwörtern; SG-G1) | bestätigt (Nutzer, F6, 2026-12-18) |
@@ -36,7 +36,7 @@ Stand 2026-12-18: Entwurf. Bestätigt sind nur die mit "bestätigt (Nutzer)" gek
 - Unterschied zwischen den Quellen bei и und й (ZL-B4): Der Omniglot-Beispielsatz schreibt nach einem Vokal и (оигевуксис, каи, куи, хеис). Die "Karielan tozi" von 1938 (Nr. 23, 25 und 30) und der Titel des Regelhefts von 1938 schreiben й (ойгейн, кайкин, куйн). Die Beispiele der Zeichenliste und KRL9 folgen den Zeitungstexten und dem Heft (Erstquellen, ZL-B12). Ob der Omniglot-Satz eine andere Fassung der Rechtschreibung zeigt oder nur anders umgeschrieben ist, ist nicht geklärt.
 - Belege für KRL8 bis KRL11: Geprüft wurden 187 Wörter aus dem Titel des Regelhefts von 1938, aus einem karelischen Satz in einer Studie und aus den Ausgaben Nr. 23, 25 und 30 der "Karielan tozi" von 1938. Die E-Regel stimmt an 122 von 124 Stellen, й nach Vokal an 75 von 76, и nicht nach Vokal an 107 von 111. Die Prüfung betraf die kyrillische Schreibung, nicht die lateinische Eingabe und nicht die Engine.
 - Beispiele für э: эй, энзиназесса, эдизех (Wortanfang); кариэлан, киэлен, тиэттава, газиэтойсса, кайккиэ, миэ, лашкиэ (nach и). Für е nach Konsonanten: оле, студентойн, ойгейлойсса, уввелла. Für й nach Vokal: ойгейн, пахойн, куйн, создайду, обсуждайях, книйга, биографийт. Für ь vor я, ё, ю: кирьюттав, кирьютуксен, статьёйлла, собраньёйлла, заведеньят, правописаньян.
-- Ausnahmen: проектан und проектуа (е nach о, russisches Lehnwort); эдäхäиä und пидäиäх (и nach ä vor ä statt й); членойкои, крестьянскоин und киэлеллй (wahrscheinlich Fehler der Texterkennung).
+- Ausnahmen: проектан und проектуа (е nach о, russisches Lehnwort); эдäхäиä und пидäиäх (и nach ä vor ä statt й); членойкои, крестьянскоин und киэлеллй (wahrscheinlich Fehler der Texterkennung). Entscheidung zu проект und zur Folge ä + и + ä: F7 und F8, Option A (Nutzer, 2026-12-18): keine Ausnahme in der Regel; проект über `proyekt` oder `pro\ekt`, ӓ+и über `ä\i`.
 - Kein Beleg gefunden (Verhalten folgt der allgemeinen Regel, Annahme): е nach а, о, у ohne Lehnwort; е nach й; Vokal + `je`; ь vor е; ь vor я, ё, ю nach Zischlauten. Es kann sein, dass diese Kombinationen im Karelischen nicht vorkommen.
 - Die Texterkennung der Scans mischt lateinische und kyrillische Zeichen (zum Beispiel ä statt ӓ); aus ihr lässt sich nicht ableiten, welches Zeichen gedruckt wurde.
 
@@ -44,8 +44,7 @@ Stand 2026-12-18: Entwurf. Bestätigt sind nur die mit "bestätigt (Nutzer)" gek
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
 - Beispiele: aus gelesenen Texten übernommen, die lateinischen Eingaben sind rekonstruiert (Annahme). Weitere Texte und die Regeln der Rechtschreibung im Wortlaut lesen: Artikel "Кариэлан литературнойн киэлен ухтехине орфография" in der "Karielan tozi" Nr. 26 vom 2. Februar 1938 und das Regelheft "Ӱхтенӓзен кариэлан литературнойн киэлен ойгейн кирьютуксен основнойт правилат уввелла алфавиталла" (1938). Beide waren nicht abrufbar.
-- Ausnahmen zu KRL8 und KRL9 klären: Lehnwörter wie "проект" und die Folge ä + и + ä.
-- Fragen F1 und F7 ff. in `karelisch-fragen.md`.
+- Fragen F1, F9 und F10 sind offen, in `karelisch-fragen.md`.
 - Hilfeseite und Schema aus der URS erzeugen; Ordnername "karelisch" mit dem Namen der Hilfeseite abgleichen (nicht gelesen).
 - Kontextregeln KRL8 bis KRL11 mit dem Regeltyp 10 in `docs/urs-allgemein/hilfe-und-schema.md` (HS-W12) verknüpfen.
 - Meilenstein für #409: keiner (Nutzer, F2, 2026-12-18).
