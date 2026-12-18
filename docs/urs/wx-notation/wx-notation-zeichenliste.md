@@ -1,6 +1,6 @@
 # WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W22 in `wx-notation.md`).
+Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W24 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -46,11 +46,11 @@ Der Kern gilt, Offset 0x80. Entfällt: eV oV EY OY (kein kurzes e/o, keine Candr
 
 ## Kannada (knwx, Entwurf 13.12.2026)
 
-Der Kern gilt, Offset 0x380. Entfällt: EY OY. e = ಏ, eV = ಎ, o = ಓ, oV = ಒ. lY = ಳ, rZ = ಱ (veraltet, Annahme). Nukta-Formen ergeben den Grundbuchstaben (wie Telugu, W6, Annahme). Finales Virama: ja. Offen: ೞ (siehe Fragen).
+Der Kern gilt, Offset 0x380. Entfällt: EY OY. e = ಏ, eV = ಎ, o = ಓ, oV = ಒ. lY = ಳ, rZ = ಱ (veraltet, Annahme). Nukta-Formen ergeben den Grundbuchstaben (wie Telugu, W6, Annahme), außer PZ = ೞ (ISCII C9 mit Nukta, bestätigt W24). Finales Virama: ja.
 
 ## Malayalam (mlwx, Entwurf 13.12.2026)
 
-Der Kern gilt, Offset 0x400. Entfällt: EY OY. e = ഏ, eV = എ, o = ഓ, oV = ഒ. lY = ള, rZ = റ, lYY = ഴ (zweites Y = nächstes ISCII-Zeichen nach ळ, Annahme), nZ = ഩ (Annahme). Nukta-Formen ergeben den Grundbuchstaben (Annahme). Finales Virama: ja. Offen: Chillu-Buchstaben (siehe Fragen).
+Der Kern gilt, Offset 0x400. Entfällt: EY OY. e = ഏ, eV = എ, o = ഓ, oV = ഒ. lY = ള, rZ = റ, lYY = ഴ (ISCII D3, belegt, bestätigt W23), nZ = ഩ (keine ISCII-Position, Projektentscheidung, bestätigt W23). Nukta-Formen ergeben den Grundbuchstaben (Annahme), außer nZ. Finales Virama: ja. Offen: Chillu-Buchstaben (siehe Fragen).
 
 ## Devanagari-Sprachen (Entwurf 13.12.2026)
 

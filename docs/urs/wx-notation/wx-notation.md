@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W22.
+Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W24.
 
 ## Quellenstand
 
@@ -48,6 +48,8 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W20 | `mrwx`: ॲ (U+0972) bekommt keine Taste, weil ISCII dafür keine Position hat. ऍ und ऑ bleiben `EY` und `OY`. Beantwortet Frage 22. | 18.12.2026 | bestätigt |
 | W21 | In `mrwx` und `sawx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥). Beantwortet Frage 23 für Marathi und Sanskrit; für `maiwx`, `doiwx`, `hnewx` und `anpwx` bleibt sie offen. | 18.12.2026 | bestätigt |
 | W22 | `EY` und `OY` ergeben ऍ und ऑ (ISCII AE und B2, jeweils das nächste Zeichen nach ऐ und औ). `oV` ergibt ऒ (ISCII AF, das vorherige Zeichen vor ओ). Schriften ohne das Zeichen lassen die Taste weg. Beantwortet Frage 7. | 18.12.2026 | bestätigt |
+| W23 | Malayalam: `lYY` ergibt ഴ (ISCII D3, ZHA, direkt nach ळ auf D2; belegt). `nZ` ergibt ഩ als Projektentscheidung, weil ISCII für ഩ keine Position hat; `nY` entfällt. Beantwortet Frage 16. | 18.12.2026 | bestätigt |
+| W24 | Kannada: `PZ` ergibt ೞ (ISCII C9 mit Nukta; belegt). Für alle übrigen Konsonanten ergibt das Nukta in Kannada weiter den Grundbuchstaben. Beantwortet Frage 15. | 18.12.2026 | bestätigt |
 
 ## Hinweise
 
