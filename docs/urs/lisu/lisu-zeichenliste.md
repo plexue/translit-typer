@@ -27,7 +27,7 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 17 | ꓠ | [n] | n | `n` | - | U+A4E0; heute: `n` | offen | Entwurf (2026-12-18) |
 | 18 | ꓡ | [l] | l | `l` | - | U+A4E1; heute: `l` | `li-su` → ꓡꓲ-ꓢꓴ (Omniglot; Ausgabe Annahme) | Entwurf (2026-12-18) |
 | 19 | ꓢ | [s] | s | `s` | - | U+A4E2; heute: `s` | `li-su` → ꓡꓲ-ꓢꓴ (Omniglot; Ausgabe Annahme) | Entwurf (2026-12-18) |
-| 20 | ꓣ | [ʒ] | zh | `zh` | - | U+A4E3; heute: `zh` | offen | Entwurf (2026-12-18) |
+| 20 | ꓣ | [ʒ] | zh | `zh` | - | U+A4E3; IPA [ʒ] nach der r12a-Konsonantentabelle (Annahme; die IPA-Zeile zu ꓣ in der Zuordnung nicht gelesen), siehe `lisu.md` Hinweise (F9); heute: `zh` | offen | Entwurf (2026-12-18) |
 | 21 | ꓤ | [z] | z | `z` | - | U+A4E4; heute: `z` | offen | Entwurf (2026-12-18) |
 | 22 | ꓥ | [ŋ] | ng | `ng` | - | U+A4E5; heute: `ng` | offen | Entwurf (2026-12-18) |
 | 23 | ꓦ | [h̃] | h | `h` | - | U+A4E6; IPA Tabain und Bradley (2018), Wikipedia (en); r12a: [h] (F2); nasaliert den folgenden Vokal; heute: `h` | `h4` → ꓦꓻ (Wikipedia (en), Südlich: [h̃ɑ˦]; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18) |
@@ -59,3 +59,5 @@ Quellen: r12a, Wikipedia (en), Wikipedia (de), Omniglot, Unicode 18 (Lesestand i
 | 49 | 𑾰 | [ʝʰ] | - | `yh` | - | U+11FB0 (Lisu Supplement, Unicode 13.0); Skript Lisu; Unicode-Namensliste: "used for the Naxi language"; IPA Wikipedia (en); `yh` kollidiert mit ꓬ+ꓦ, dafür `y+h` oder `y\h`; Tonziffer nach E10 (F7); heute: nicht erzeugt (F3) | `yh4` → 𑾰ꓻ (Annahme, nicht mit der Engine berechnet) | bestätigt (Nutzer, 2026-12-18); Code folgt |
 | 50 | ʼ | - | - | `'` | - | U+02BC; Nasalzeichen (r12a); heute: `'` bleibt `'`, weil `convertGeneric` ʼ zu `'` normalisiert | `muh'4` → ꓟꓶʼꓻ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
 | 51 | ˍ | [ɑ] | - | `_` | - | U+02CD; Suffix für den zweiten Vokal (r12a); heute: nicht erzeugt | `yi_` → ꓬꓲˍ (r12a; Ausgabe Annahme) | bestätigt (Nutzer, 2026-12-18); Code folgt |
+
+Hinweis (F9): Die Folge ꓠꓬ für das palatale [ɲ] (r12a) hat keine eigene Zeile. Die Eingabe `ny` ergibt ꓠꓬ aus Zeile 17 (ꓠ) und Zeile 29 (ꓬ); aus dem Schema gelesen, nicht ausgeführt. Siehe `lisu.md` Hinweise.
