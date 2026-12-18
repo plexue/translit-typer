@@ -1,6 +1,6 @@
 # Mingrelisch (Mchedruli): Zeichenliste
 
-Stand: 2026-12-18. Status: Entwurf. Issue: #198. Meilenstein: 1.8.8. Thema: `docs/urs/mingrelisch/mingrelisch.md`. Schema-Id: `xmf`.
+Stand: 2026-12-18. Status: Entwurf. Issue: #96. Meilenstein: 1.8.8. Thema: `docs/urs/mingrelisch/mingrelisch.md`. Schema-Id: `xmf`.
 
 Quelle dieser Fassung: das Schema `xmf` (`src/32a-kartvelian.js`, Blob `81835fe2`, erbt `ka` aus `src/00b-kartvelian-armenian.js`, Blob `461a9480`) und die Entscheidungen M3 bis M5 in `mingrelisch.md`. Die Spalte IPA folgt M4 (Wikipedia, Mingrelian language, Konsonantentabelle; Ausschnitt gelesen). Die Zeilen 1 bis 33 folgen der Reihenfolge der Georgisch-Liste, die Zeilen 34 bis 36 sind die mingrelischen Zusatzbuchstaben. Eingaben mit `'` gelten auch mit `’` (M3, G6).
 

@@ -1,6 +1,6 @@
 # Mingrelisch (Mchedruli)
 
-Stand: 2026-12-18. Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2026-12-18. Status: Entwurf. Issue: #96. Meilenstein: 1.8.8.
 
 Schema-Id: `xmf` (Datei `src/32a-kartvelian.js`, Blob `81835fe2`).
 Verwandte Themen: `docs/urs/georgisch/georgisch.md` (`ka`), `docs/urs/swanisch/swanisch.md` (`sva`).
