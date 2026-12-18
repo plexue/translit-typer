@@ -1,0 +1,35 @@
+# Georgisch (Mchedruli)
+
+Stand: 2026-12-18. Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+
+Schema-Id: `ka` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`).
+Verwandte Themen: `docs/urs/mingrelisch/mingrelisch.md` (`xmf`), `docs/urs/swanisch/swanisch.md` (`sva`).
+
+## Ist-Stand
+
+Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/32a-kartvelian.js`, Issue #198 mit einem Kommentar.
+
+- `ka` ist Mchedruli ohne Groß- und Kleinschreibung (`noCase`).
+- Die Tabelle `upper` macht T, K, P, TS und CH zu Ejektiven.
+- Ejektive stehen mit Apostroph: `t'`, `k'`, `p'`, `ts'`, `ch'`. `q` ergibt ყ ohne Apostroph.
+- Zusatzeingaben: `w` und `x`.
+
+## Entscheidungen
+
+| Nr. | Frage | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| G1 | Welche Sprachen gehören zum Thema? | Georgisch, Mingrelisch und Swanisch. | bestätigt (Nutzer) | 2026-12-18 |
+| G2 | Aufbau? | Option A: drei Themen mit je eigener Zeichenliste und Hilfeseite. Der Kopf verweist auf die beiden anderen. | bestätigt (Nutzer, Option A) | 2026-12-18 |
+| G3 | Großbuchstaben für Ejektive? | Entfallen (Text in #198). | Entwurf | 2026-12-18 |
+| G4 | `c'` als Alternative zu `ts'`? | Ja (Kommentar in #198). | Entwurf | 2026-12-18 |
+
+## Hinweise
+
+- Die Tabelle `upper` im Code widerspricht G3. Die URS gilt; die Abweichung ist ein Befund für den Code.
+
+## Offene Punkte
+
+- `q'` für ყ (Entwurf der Frage, noch ohne Erstquelle).
+- Zeichenliste mit neun Spalten (ZL-Z10).
+- Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
+- Ob `c` allein ც ergibt.
