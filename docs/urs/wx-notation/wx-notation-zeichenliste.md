@@ -1,6 +1,6 @@
 # WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W35 in `wx-notation.md`).
+Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W38 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -42,7 +42,7 @@ Entfällt: EY OY. e = ఏ, eV = ఎ (belegt), o = ఓ, oV = ఒ. lY = ళ (beleg
 
 ## Bengali (bnwx, Entwurf 13.12.2026)
 
-Der Kern gilt, Offset 0x80. Entfällt: eV oV EY OY (kein kurzes e/o, keine Candra-Vokale), lY und rZ (kein Pendant). Nukta-Formen: dZ = ড়, DZ = ঢ়, yZ = য় (Annahme). ব steht für b und v, beide Tasten ergeben ব (Annahme, Rückrichtung nicht eindeutig). Z allein = ঽ. Finales Virama: nein. Offen: ৎ, ৰ, ৱ (siehe Fragen).
+Der Kern gilt, Offset 0x80. Entfällt: eV oV EY OY (kein kurzes e/o, keine Candra-Vokale), lY und rZ (kein Pendant). Nukta-Formen: dZ = ড়, DZ = ঢ়, yZ = য় (Annahme). ব steht für b und v, beide Tasten ergeben ব, Rückumschrift `b` (bestätigt W36). wZ = ৎ (keine ISCII-Position, Projektentscheidung, bestätigt W37). Z allein = ঽ. Finales Virama: nein. ৰ und ৱ gehören zu `aswx` (zurückgestellt, W38).
 
 ## Kannada (knwx, Entwurf 13.12.2026)
 
