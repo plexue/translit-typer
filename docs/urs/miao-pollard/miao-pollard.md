@@ -17,7 +17,7 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | E1 | Ordnername | `miao-pollard` (Sprache A-Hmao, Schrift Pollard; AU-O2 nennt die Sprache, `ahom` den Namen der Schrift) | Annahme | 2026-12-18 |
-| E2 | Aufbau | Drei Dateien: `miao-pollard.md`, `miao-pollard-zeichenliste.md`, `miao-pollard-fragen.md`. Die Zeichenliste folgt, sobald das Omniglot-Chart gelesen ist. | Annahme (AU-G1) | 2026-12-18 |
+| E2 | Aufbau | Drei Dateien: `miao-pollard.md`, `miao-pollard-zeichenliste.md`, `miao-pollard-fragen.md`. Die Zeichenliste der Fassung 1936 liegt als Entwurf vor (E24); die Fassung 1988 folgt. | Annahme (AU-G1) | 2026-12-18 |
 | E3 | Spalten der Zeichenliste | Neun Spalten nach ZL-Z10 (`docs/urs-allgemein/zeichenlisten.md`) | Annahme | 2026-12-18 |
 | E4 | Zuordnung Zeichen zu Latein und IPA | Entwurf; vorgesehene Quellen: Omniglot-Chart (`omniglot.com/charts/ahmao.pdf`), Anhang 1 von L2/97-104 (IPA, Pinyin, Fassungen 1936 und 1988) und r12a (A-Hmao orthography notes). Alle drei sind noch nicht vollständig gelesen. | Entwurf | 2026-12-18 |
 | E5 | Aufnahme der Schrift | Miao (Pollard) wird als neue Schrift aufgenommen | bestätigt (Nutzer: "Miao (Pollard) – damit fangen wir an") | 2026-12-18 |
@@ -36,6 +36,10 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | E18 | Schriftart (F6) | Noto Sans Miao (Google; 365 Glyphen, 154 Zeichen des Blocks, nur Regular). Ein Layouttest der Positionszeichen im Browser steht aus. Lizenz und Einbindung (lokal oder Webfont) sind nicht geprüft. | bestätigt (Nutzer: Option A) | 2026-12-18 |
 | E19 | Schreibweise im Code (F8) | In `.js` steht jedes Nicht-ASCII-Zeichen als `\uXXXX` bis U+FFFF und als `\u{X...}` darüber (zum Beispiel `\u{16F00}`); `\uXXXXX` mit fünf Ziffern ist in JavaScript ungültig. In `.css` gilt `\XXXXXX`, in HTML außerhalb von `<script>` `&#xXXXXX;`. `tests/ascii.test.js` prüft nur ASCII, nicht die Schreibweise. Eine neue Datei in `src/` ohne Eintrag in ALTLASTEN muss vollständig ASCII sein. Die Projektanweisung (Zeichenregel) ist noch anzupassen; ob `docs/urs-allgemein/` dieselbe Regel enthält, ist nicht gelesen. | bestätigt (Nutzer: "Lass uns E19 so eintragen") | 2026-12-18 |
 | E20 | Aufbau der Zeichenliste | Eine Zeile je Eingabeelement (Variante A): die Zeile zeigt die fertige Ausgabe zu einer lateinischen Eingabe, auch wenn sie aus mehreren Unicode-Zeichen besteht (zum Beispiel `p` ergibt U+16F00 U+16F51; `nb` ergibt U+16F50 U+16F00). Die Ausgabe der Töne je Fassung steht in E17; in der Fassung 1936 haben `l`, `k`, `s`, `f` keine Ausgabe. Beispielwörter sind Annahme, solange kein belegtes Wort gefunden ist (ZL-B11). | bestätigt (Nutzer: "Nimm Variante A und trag sie ein") | 2026-12-18 |
+| E21 | `hx` (F13) | `h` und `hx` ergeben dasselbe Zeichen 𖼦 (U+16F26). r12a ordnet für 1936 `x` dem Zeichen 𖼦 zu; hunterwb und ru.wikipedia führen 𖼨 (U+16F28) für ɣ (F16). | bestätigt (Nutzer: "1. A") | 2026-12-18 |
+| E22 | `nr` (F14) | `n` und `nr` ergeben dasselbe Zeichen 𖼐 (U+16F10), wie in der Fassung 1936 (r12a). In der Fassung 1988 hat ɳ ein eigenes Zeichen. | bestätigt (Nutzer: "2. A") | 2026-12-18 |
+| E23 | `r` und `rr` (F15) | `r` ergibt 𖼻 (U+16F3B, [z]); `rr` ergibt 𖼵 (U+16F35, [ʐ]), das Zeichen für Lehnwörter. Die Eingabe `rr` ist ein Vorschlag ohne Beleg. | bestätigt (Nutzer: "Die Variante für Lehnwörter soll auch erreichbar sein"; "Nimm Option A für das dritte Zeichen") | 2026-12-18 |
+| E24 | Zeichenliste Fassung 1936 | Entwurf in `miao-pollard-zeichenliste.md` (76 Zeilen: Anlaute, Reime mit belegter lateinischer Schreibung, Tonpositionen). Zuordnungen, IPA und Beispiele sind Entwurf oder Annahme. Die Fassung 1988 und die archaischen Zeichen folgen. | Entwurf | 2026-12-18 |
 
 ## Hinweise
 
