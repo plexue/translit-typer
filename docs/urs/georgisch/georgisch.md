@@ -33,9 +33,9 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/32a-kartvelian.js`
 - Der Code (`src/00b-kartvelian-armenian.js`, Blob `461a9480`) erzeugt `c'`, `q'` und die Regel G6 nicht. Die URS gilt; die Abweichung ist ein Befund für den Code.
 - Der Code erzeugt auch `c` allein (G8) nicht. Die URS gilt; die Abweichung ist ein Befund für den Code.
 - IPA: EURPhon (Ausschnitt, nur Konsonanten gelesen) weicht von Wikipedia ab bei ღ (`[ʁ]` statt `[ɣ]`), რ (`[ɾ]` statt `[r]`), ვ (`[ʋ]` statt `[v]`), ლ (`[ɫ]` statt `[l]`) und ყ (`[qχʼ]` statt `[qʼ]`) und nennt dentale t̪, d̪, n̪. Wikipedia schreibt die Aspiration als optional (`/t⁽ʰ⁾/`).
+- Beispiele mit `q'`, `c` und `c'` in der Zeichenliste zeigen das Verhalten nach der URS; der Code erzeugt sie noch nicht (#636).
 
 ## Offene Punkte
 
 - Zeichenliste mit neun Spalten (ZL-Z10).
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
-- Beispiele (ZL-B11) fehlen in der Zeichenliste.
