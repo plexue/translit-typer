@@ -32,7 +32,7 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | E14 | Standard der Fassungen (F3) | Standard (erster Abschnitt der Zeichenliste) ist die Fassung 1936. Belege: r12a (Nutzer bevorzugen 1936), Dokumentation der Schriftart Miao Unicode (Position ist die häufigste Tonmarkierung), fsymbols, L2/97-104 (1936 stabil und in Gebrauch). Wikipedia und Find a Bible nennen 1988 als aktuelle Fassung, ohne Häufigkeit. Zahlen zur Verbreitung fehlen. | bestätigt (Nutzer: "Diese wird der Standard", nach Recherche) | 2026-12-18 |
 | E15 | Archaische und Reformzeichen (F3) | Archaische Zeichen und Reformzeichen der 1950er Jahre kommen in einen eigenen Abschnitt der Zeichenliste. Ihre Eingabe ist offen. | bestätigt (Nutzer: "B") | 2026-12-18 |
 | E16 | Silbe ohne Tonbuchstaben (F10) | Eine Silbe ohne Tonbuchstaben gilt als `d` (Ton 3). | bestätigt (Nutzer: "Nimm Vorschlag A") | 2026-12-18 |
-| E17 | Positionszeichen und Tonzeichen (F11) | Fassung 1936, Zeichen direkt hinter dem Vokal: `d` U+16F91 (ABOVE); `b` und `t` U+16F90 (TOP RIGHT); `x` U+16F8F (RIGHT); `l`, `k`, `s`, `f` kein Zeichen (Grundlinie). U+16F92 (BELOW) gehört zur Fassung 1917 und wird in 1936 nicht verwendet. Fassung 1988, Tonzeichen hinter dem Reim: `b` 𖾔, `x` 𖾓, `l` 𖾕, `t` 𖾖, `s` 𖾗, `k` 𖾘, `f` 𖾙; `d` kein Zeichen. Quellen: hunterwb, EKI (kblhmd2), UTN #56, L2/07-299. Southampton ordnet `x` anders ein. Enwall nicht geprüft. | bestätigt (Nutzer: Option A) | 2026-12-18 |
+| E17 | Positionszeichen und Tonzeichen (F11) | Fassung 1936, Zeichen direkt hinter dem Vokal: `d` U+16F91 (ABOVE); `b` und `t` U+16F90 (TOP RIGHT); `x` U+16F8F (RIGHT); `l`, `k`, `s`, `f` kein Zeichen (Grundlinie). U+16F92 (BELOW) gehört zur Fassung 1917 und wird in 1936 nicht verwendet. Fassung 1988, Tonzeichen hinter dem Reim: `b` 𖾔, `x` 𖾓, `l` 𖾕, `t` 𖾖, `s` 𖾗, `k` 𖾘, `f` 𖾙; `d` kein Zeichen. Quellen: hunterwb, EKI (kblhmd2), UTN #56, L2/07-299, Enwall Band 2 (Positionstabelle, Ausschnitt: Kategorie III Position 1, I und V Position 2, II Position 3, IV und VIa Position 4). Southampton ordnet `x` anders ein. Die Wikipedia-Kopfzeile widerspricht (F1g). | bestätigt (Nutzer: Option A); Beleg Enwall und F1g: Nutzer, "Das passt", 2026-12-18 | 2026-12-18 |
 | E18 | Schriftart (F6) | Noto Sans Miao (Google; 365 Glyphen, 154 Zeichen des Blocks, nur Regular). Ein Layouttest der Positionszeichen im Browser steht aus. Lizenz und Einbindung (lokal oder Webfont) sind nicht geprüft. | bestätigt (Nutzer: Option A) | 2026-12-18 |
 | E19 | Schreibweise im Code (F8) | In `.js` steht jedes Nicht-ASCII-Zeichen als `\uXXXX` bis U+FFFF und als `\u{X...}` darüber (zum Beispiel `\u{16F00}`); `\uXXXXX` mit fünf Ziffern ist in JavaScript ungültig. In `.css` gilt `\XXXXXX`, in HTML außerhalb von `<script>` `&#xXXXXX;`. `tests/ascii.test.js` prüft nur ASCII, nicht die Schreibweise. Eine neue Datei in `src/` ohne Eintrag in ALTLASTEN muss vollständig ASCII sein. Die Projektanweisung (Zeichenregel) ist noch anzupassen; ob `docs/urs-allgemein/` dieselbe Regel enthält, ist nicht gelesen. | bestätigt (Nutzer: "Lass uns E19 so eintragen") | 2026-12-18 |
 
@@ -69,9 +69,11 @@ Auftrag des Nutzers (2026-12-18): "Miao (Pollard) – damit fangen wir an". Herv
 | `tests/ascii.test.js` (main) | vollständig gelesen |
 | `src/13-osmanya.js` (main) | vollständig gelesen |
 | `src/` (Verzeichnisliste, main) | Namen gelesen; Inhalt außer `13-osmanya.js` nicht gelesen |
+| `docs/urs-allgemein/zeichenlisten.md` (main) | vollständig gelesen |
 | https://phjamr.github.io/miao.html | nur Suchausschnitt gelesen |
-| https://su.diva-portal.org/smash/get/diva2:796302/FULLTEXT02.pdf (Enwall, A Myth Become Reality) | nicht gelesen (Volltext nicht ladbar) |
-| https://www.omniglot.com/writing/ahmao.htm | nicht gelesen (nur Suchausschnitt) |
+| https://www.diva-portal.org/smash/get/diva2:796312/FULLTEXT02.pdf (Enwall, A Myth Become Reality, Band 2) | Ausschnitt gelesen (Tonkategorien, Positionstabelle, Reform 1988); der Rest nicht gelesen |
+| https://su.diva-portal.org/smash/get/diva2:796302/FULLTEXT02.pdf (Enwall, Band 1) | nicht gelesen (Volltext nicht ladbar) |
+| https://www.omniglot.com/writing/ahmao.htm | Ausschnitt gelesen (Suchausschnitt; Pollard-Beispieltext und Chart nicht lesbar) |
 | https://r12a.github.io/scripts/plrd/block.html | nicht gelesen (nur Titel) |
 
 ## Offene Punkte
