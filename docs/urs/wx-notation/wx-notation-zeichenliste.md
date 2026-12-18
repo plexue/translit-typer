@@ -1,6 +1,6 @@
 # WX-Notation: Zeichenliste (Gujarati, Gurmukhi, Telugu, Bengali, Kannada, Malayalam, Devanagari-Sprachen)
 
-Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W21 in `wx-notation.md`).
+Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen sind Annahme, bis die ISCII-Tabelle gelesen ist, außer wo "belegt" oder "bestätigt" steht (Wikipedia, WX notation; Entscheidungen W8 bis W22 in `wx-notation.md`).
 
 ## Konsonanten (Kern, gleich für gu, pa, te)
 
@@ -22,9 +22,9 @@ Stand: 18.12.2026. Status je Eintrag: Entwurf, bestätigt oder Annahme. Zeilen s
 |---|---|---|
 | a A i I u U | अ आ इ ई उ ऊ | belegt |
 | e E o O | ए ऐ ओ औ | belegt |
-| eV, oV | ऎ ऒ | belegt (eV), Annahme (oV) |
+| eV, oV | ऎ ऒ | belegt (ISCII AB und AF; oV bestätigt W22) |
 | q Q L | ऋ ॠ ऌ | belegt |
-| EY, OY | ऍ ऑ | Annahme |
+| EY, OY | ऍ ऑ | belegt (ISCII AE und B2; bestätigt W22) |
 | M H z | ं ः ँ | belegt |
 | Z (allein) | ऽ | belegt (Sanskrit) |
 

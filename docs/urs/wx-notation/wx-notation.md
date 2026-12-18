@@ -1,6 +1,6 @@
 # WX-Notation (Eingabe für indische Schriften)
 
-Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W21.
+Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 bis W22.
 
 ## Quellenstand
 
@@ -47,6 +47,7 @@ Issue: #97. Stand: 18.12.2026. Der Status steht je Eintrag; bestätigt sind W8 b
 | W19 | `sawx`: ॡ = `IZ` (ISCII A7 mit Nukta), ॐ = `zZ` (ISCII A1 mit Nukta). Vedische Zeichen (ISCII Anhang G, Extension-Code) werden nicht umgesetzt, weil sie bei der Übertragung in andere Schriften ignoriert werden. Ersetzt die Annahme `LY`. Beantwortet Frage 21. | 18.12.2026 | bestätigt |
 | W20 | `mrwx`: ॲ (U+0972) bekommt keine Taste, weil ISCII dafür keine Position hat. ऍ und ऑ bleiben `EY` und `OY`. Beantwortet Frage 22. | 18.12.2026 | bestätigt |
 | W21 | In `mrwx` und `sawx` bleiben `\|` und `\|\|` für Danda (।) und Doppel-Danda (॥). Beantwortet Frage 23 für Marathi und Sanskrit; für `maiwx`, `doiwx`, `hnewx` und `anpwx` bleibt sie offen. | 18.12.2026 | bestätigt |
+| W22 | `EY` und `OY` ergeben ऍ und ऑ (ISCII AE und B2, jeweils das nächste Zeichen nach ऐ und औ). `oV` ergibt ऒ (ISCII AF, das vorherige Zeichen vor ओ). Schriften ohne das Zeichen lassen die Taste weg. Beantwortet Frage 7. | 18.12.2026 | bestätigt |
 
 ## Hinweise
 
