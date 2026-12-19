@@ -2,6 +2,7 @@ import { EditorView, Decoration, keymap } from "@codemirror/view";
 import { StateField, StateEffect, Prec } from "@codemirror/state";
 
 const setBuf = StateEffect.define();
+const setPend = StateEffect.define();
 let lastMs = 0;
 
 const bufField = StateField.define({
@@ -19,11 +20,23 @@ const bufField = StateField.define({
       : Decoration.none)
 });
 
+const pendField = StateField.define({
+  create() { return null; },
+  update(v, tr) {
+    for (const e of tr.effects) if (e.is(setPend)) return e.value;
+    if (!v) return v;
+    if (tr.docChanged) return null;
+    if (tr.selection && tr.newSelection.main.head !== v.pos + 1) return null;
+    return v;
+  }
+});
+
 export function bufferInfo(view) {
   const st = view.state.field(bufField);
   return {
     latin: st ? st.latin : "",
     shown: st ? view.state.sliceDoc(st.from, st.to) : "",
+    pending: !!view.state.field(pendField),
     ms: lastMs
   };
 }
@@ -62,6 +75,12 @@ export function bufferExtension(opts) {
     return String(out);
   }
 
+  function sepFor(latin, ch) {
+    const base = conv(latin), cc = conv(ch), all = conv(latin + " " + ch);
+    if (all.length < base.length + cc.length || !all.startsWith(base) || !all.endsWith(cc)) return " ";
+    return all.slice(base.length, all.length - cc.length) || " ";
+  }
+
   function render(view, latin, from, to) {
     const out = conv(latin);
     view.dispatch({
@@ -82,19 +101,44 @@ export function bufferExtension(opts) {
 
   const handler = EditorView.inputHandler.of((view, from, to, text) => {
     const st = view.state.field(bufField);
+    const pd = view.state.field(pendField);
     const sel = view.state.selection.main;
     if (!sel.empty || from !== to || text.length !== 1) return false;
     const inBuf = !!st && from === st.to;
+    const silbe = opts.getUnit() === "silbe";
     if (/\s/.test(text)) {
-      if (!inBuf && opts.getSpace() === "roh") return false;
-      const sp = opts.getSpace() === "umgewandelt" ? (conv(text) || text) : text;
+      if (pd && from === pd.pos + 1) return true;
+      if (silbe && inBuf && text === " " && sepFor(st.latin, "a") !== " ") {
+        view.dispatch({
+          changes: { from, insert: " " },
+          selection: { anchor: from + 1 },
+          effects: [setBuf.of(null), setPend.of({ pos: from, latin: st.latin })],
+          userEvent: "input.type"
+        });
+        return true;
+      }
+      if (!inBuf) return false;
       view.dispatch({
-        changes: { from, insert: sp },
-        selection: { anchor: from + sp.length },
+        changes: { from, insert: text },
+        selection: { anchor: from + 1 },
         effects: setBuf.of(null),
         userEvent: "input.type"
       });
       return true;
+    }
+    if (pd && from === pd.pos + 1) {
+      const sep = sepFor(pd.latin, text);
+      if (sep !== " ") {
+        const out = conv(text);
+        const start = pd.pos + sep.length;
+        view.dispatch({
+          changes: [{ from: pd.pos, to: pd.pos + 1, insert: sep }, { from: pd.pos + 1, insert: out }],
+          selection: { anchor: start + out.length },
+          effects: [setBuf.of(out ? { from: start, to: start + out.length, latin: text } : null), setPend.of(null)],
+          userEvent: "input.type"
+        });
+        return true;
+      }
     }
     if (inBuf) render(view, st.latin + text, st.from, st.to);
     else render(view, text, from, from);
@@ -107,5 +151,5 @@ export function bufferExtension(opts) {
     { key: "Escape", run: commitLatin }
   ]));
 
-  return [bufField, handler, km];
+  return [bufField, pendField, handler, km];
 }
