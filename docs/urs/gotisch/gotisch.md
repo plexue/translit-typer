@@ -31,11 +31,12 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 | GO-E5 | Was geschieht mit 𐍁 (90) und 𐍊 (900) (GO-F5)? | Option A: Das Schema erzeugt beide Zeichen nicht (Code heute). In der Zeichenliste steht Eingabe "-" (ZL-Z9). Wer sie braucht, fügt sie direkt ein. | bestätigt (Nutzer, Option A, 2026-12-19); Weitergabe direkt eingefügter Zeichen: Annahme (nicht geprüft) | 2026-12-19 |
 | GO-E6 | Wie wird das Trema auf 𐌹 eingegeben (GO-F6)? | Option A: `ï` ergibt 𐌹 mit kombinierendem Trema (U+0308). Ohne `ï` bleibt 𐌹 ohne Trema. Der Code kennt `ï` heute nicht; das ist eine Abweichung (URS gilt). | bestätigt (Nutzer, Option A, 2026-12-19); Beispielwort: Annahme | 2026-12-19 |
 | GO-E7 | Wie werden Längenzeichen und Akzente der Umschrift behandelt (GO-F7)? | Option A: Makron (`ā`, `ē`, `ū`, `ō`) und Akut (`á`, `í`, `ú`, etwa in `aí`, `aú`, `ái`, `áu`) werden wie der Grundbuchstabe behandelt; Längen und Akzente gehen verloren. Der Code kennt diese Eingaben heute nicht; das ist eine Abweichung (URS gilt). Weitere Zeichen mit Makron oder Akut (`ī`, `é`, `ó`) sind nicht festgelegt. | bestätigt (Nutzer, Option A, 2026-12-19) | 2026-12-19 |
+| GO-E8 | Welche Schriftart gilt für Gotisch (GO-F4)? | Option A: Noto Sans Gothic bleibt, die Einbindung bleibt wie heute (Google Fonts in `index.html`, Familienliste `--serif` in `style.css`). Das Trema wird im Browser geprüft, sobald `ï` im Code umgesetzt ist; bei Fehlern wird ein Issue mit dem Label `darstellung` angelegt. | bestätigt (Nutzer, Option A, 2026-12-19) | 2026-12-19 |
 
 ## Hinweise
 
 - Der Unicode-Block ist U+10330 bis U+1034F in der Supplementary Multilingual Plane, 27 Zeichen zugewiesen (Wikipedia "Gothic (Unicode block)", Ausschnitt). Das betrifft die Zeichenregel für Code-Dateien. `src/30-historic-europe.js` enthält die Zeichen direkt; ob die Datei unter ALTLASTEN fällt, ist nicht gelesen.
-- Schriftart: Noto Sans Gothic (Google Fonts, 40 Glyphen). Ob das kombinierende Trema (U+0308) abgedeckt ist, ist nicht geprüft (GO-F4).
+- Schriftart: Noto Sans Gothic (OFL-1.1, 40 Glyphen) bleibt (GO-E8). Sie ist in `index.html` (Google Fonts) und in `style.css` (`--serif`) eingebunden. Ob sie das kombinierende Trema (U+0308) enthält, ist nicht belegt; in den gelesenen Quellen stehen von den kombinierenden Zeichen nur U+0302, U+0306 und U+0307 (7 von 112 Zeichen des Blocks). Fehlt U+0308, könnte der Browser das Trema aus einer anderen Schrift der Liste nehmen (Annahme).
 - Die Zeichenliste `gotisch-zeichenliste.md` besteht als Entwurf mit 30 Zeilen.
 - `th` und `hw` bilden immer den Digraph. Wer 𐍄𐌷 oder 𐌷𐍅 braucht, setzt einen Trenner (GO-E2).
 - Ziffern bleiben unverändert (GO-E3). Belegt ist die Schreibung von Zahlen als Buchstaben zwischen Mittelpunkten oder mit Überstrich, ohne Trennung bis 999; sie ist nicht Teil des Schemas.
@@ -56,3 +57,4 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 - GO-E5: Ob direkt eingefügte Zeichen 𐍁 und 𐍊 unverändert durchkommen, ist nicht geprüft.
 - GO-E6: Ein belegtes Wort mit Trema ist nicht gefunden; das Beispiel `ïddja` ist Annahme.
 - GO-E7: Ob die Eingaben mit zusammengesetztem oder getrenntem Makron (NFC) gleich behandelt werden, ist nicht geprüft.
+- GO-E8: Browsertest des Tremas (Prüfwort `ïddja`) nach Umsetzung von `ï`; bei Fehlern Issue mit dem Label `darstellung`. Das Selbst-Hosten der Google-Schriften steht als eigener Vorschlag in `TODO.md` und ist nicht Teil dieser Entscheidung.
