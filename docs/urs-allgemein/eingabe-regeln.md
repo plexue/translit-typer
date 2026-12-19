@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, 2026-12-19; übrige Einträge 2026-12-12). Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -101,6 +101,15 @@ Zentraler Hebel (Beobachtung, keine Entscheidung): `convertScheme` in `src/49-ge
 
 Nicht gelesen für die Bestandsaufnahme: `00*`, `02`, `04`, `05`, `06` bis `08`, `14`, `16`, `19` bis `21`, `30` bis `33b`, `35a`, `35b`, `35d`, `35i` bis `35k`, `35u` bis `35z`, `36a`, `41` bis `46`, `48*`, `engine.js`, die Tests außer den Fragmenten.
 
+## Puffer
+
+Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/editor/editor.md` E16 und E26). Der Puffer ist das Wort, das beim Tippen noch nicht festgeschrieben ist.
+
+| Nr. | Frage | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| ER-P1 | Wie wird die Einheit des Festschreibens je Schema festgelegt? | Im Kopf der Schrift-URS steht das Feld `Puffereinheit` mit den Werten `wort`, `silbe` und `wort-auswahl`. Ohne Eintrag gilt `wort`. Der Generator übernimmt das Feld in die Schemadaten. | bestätigt (Nutzer, F4 Option B; Feld Option A) | 2026-12-19 |
+| ER-P2 | Welche Schemata brauchen eine andere Einheit als `wort`? | Der Prototyp (F6) prüft Rota, Laotisch, Mongolisch, Hangul, Myanmar, Khmer und Thai; alle anderen Schemata gelten als `wort`. Das Ergebnis geht in die jeweilige Schrift-URS. Als Beispiele nennt `editor.md` E16 Tibetisch (`silbe`) und Thai Paiboon (`wort-auswahl`); Thai gilt im Prototyp zunächst wie `wort` mit dem ersten Treffer (E26). | bestätigt (Nutzer, F4 Frage 2 Option C) | 2026-12-19 |
+
 ## Offene Punkte
 
 - ER-T3: Zusammenspiel mit der N'Ko-Eingabe; Kollisionen mit der bestehenden Eingabe sind nicht geprüft (#212).
@@ -108,6 +117,7 @@ Nicht gelesen für die Bestandsaufnahme: `00*`, `02`, `04`, `05`, `06` bis `08`,
 - Ob die Regel in allen bestehenden Schriftsystemen gilt, ist nicht geprüft. Nicht gelesen: `convertPerso` (`sd`, `pnb`, `bsar`) und alle Konverter-Typen außer Generic, Abugida, Syllabic, Myanmar, Khmer, Mongolisch, Tibetisch, Meetei, Arabisch B und Persisch mit Vokalen.
 - ER-T10 und ER-T14 nennen unterschiedliche Listen von Schemata mit eigener Belegung von `+` (T10: `nko`, `si`; T14: `ko`). Abgleich nicht geprüft.
 - ER-T16: Code und Tests in Issue #330.
+- ER-P2: Ergebnis der Erhebung durch den Prototyp (`docs/urs/editor/editor-fragen.md` F4).
 - ER-K1: Die Schemata der zweiten Bestandstabelle (eigene Ziffern vorhanden, heute unverändert) auf eigene Ziffern umstellen, auch wo der Alltag westliche nutzt (Hindi, Telugu, Thai)? Oder nur eine Auswahl?
 - ER-K2: Arabisch (`ar`, `arn`): Gilt URS A3 (`#` ergibt Schriftziffern) oder ER-Z1 (`#` ergibt westliche)? Die Entscheidung ersetzt A3.
 - ER-K3: `hung`: Bleibt `#` plus Zahl für Rovás-Zahlzeichen, oder gilt ER-Z1, und die Rovás-Zahlen bekommen ein anderes Präfix?
