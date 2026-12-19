@@ -4,7 +4,7 @@ import { defaultKeymap } from "@codemirror/commands";
 import { bufferExtension, bufferInfo, commitLatin } from "./buffer.js";
 
 const $ = (id) => document.getElementById(id);
-const schemaEl = $("schema"), spaceEl = $("space"), statusEl = $("status"), logEl = $("log");
+const schemaEl = $("schema"), unitEl = $("unit"), statusEl = $("status"), logEl = $("log");
 const lines = [];
 
 function log(s) {
@@ -29,7 +29,8 @@ const logEvents = EditorView.domEventHandlers({
 
 function showStatus() {
   const b = bufferInfo(view);
-  statusEl.textContent = "Puffer: [" + b.latin + "] -> [" + b.shown + "]  convert: "
+  statusEl.textContent = "Puffer: [" + b.latin + "] -> [" + b.shown + "]  offenes Leerzeichen: "
+    + (b.pending ? "ja" : "nein") + "  convert: "
     + b.ms.toFixed(2) + " ms  Zeichen: " + view.state.doc.length;
 }
 
@@ -38,7 +39,7 @@ const view = new EditorView({
   state: EditorState.create({
     doc: "",
     extensions: [
-      bufferExtension({ getId: () => schemaEl.value, getSpace: () => spaceEl.value }),
+      bufferExtension({ getId: () => schemaEl.value, getUnit: () => unitEl.value }),
       keymap.of(defaultKeymap),
       EditorView.lineWrapping,
       EditorView.perLineTextDirection.of(true),
