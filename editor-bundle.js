@@ -16695,6 +16695,7 @@
 
   // tools/editor/buffer.js
   var setBuf = StateEffect.define();
+  var setPend = StateEffect.define();
   var lastMs = 0;
   var bufField = StateField.define({
     create() {
@@ -16709,11 +16710,24 @@
     },
     provide: (f) => EditorView.decorations.from(f, (v) => v && v.to > v.from ? Decoration.set([Decoration.mark({ class: "cm-puffer" }).range(v.from, v.to)]) : Decoration.none)
   });
+  var pendField = StateField.define({
+    create() {
+      return null;
+    },
+    update(v, tr) {
+      for (const e of tr.effects) if (e.is(setPend)) return e.value;
+      if (!v) return v;
+      if (tr.docChanged) return null;
+      if (tr.selection && tr.newSelection.main.head !== v.pos + 1) return null;
+      return v;
+    }
+  });
   function bufferInfo(view2) {
     const st = view2.state.field(bufField);
     return {
       latin: st ? st.latin : "",
       shown: st ? view2.state.sliceDoc(st.from, st.to) : "",
+      pending: !!view2.state.field(pendField),
       ms: lastMs
     };
   }
@@ -16751,6 +16765,11 @@
       lastMs = performance.now() - t0;
       return String(out);
     }
+    function sepFor(latin, ch) {
+      const base2 = conv(latin), cc = conv(ch), all = conv(latin + " " + ch);
+      if (all.length < base2.length + cc.length || !all.startsWith(base2) || !all.endsWith(cc)) return " ";
+      return all.slice(base2.length, all.length - cc.length) || " ";
+    }
     function render(view2, latin, from, to) {
       const out = conv(latin);
       view2.dispatch({
@@ -16769,19 +16788,44 @@
     }
     const handler = EditorView.inputHandler.of((view2, from, to, text) => {
       const st = view2.state.field(bufField);
+      const pd = view2.state.field(pendField);
       const sel = view2.state.selection.main;
       if (!sel.empty || from !== to || text.length !== 1) return false;
       const inBuf = !!st && from === st.to;
+      const silbe = opts.getUnit() === "silbe";
       if (/\s/.test(text)) {
-        if (!inBuf && opts.getSpace() === "roh") return false;
-        const sp = opts.getSpace() === "umgewandelt" ? conv(text) || text : text;
+        if (pd && from === pd.pos + 1) return true;
+        if (silbe && inBuf && text === " " && sepFor(st.latin, "a") !== " ") {
+          view2.dispatch({
+            changes: { from, insert: " " },
+            selection: { anchor: from + 1 },
+            effects: [setBuf.of(null), setPend.of({ pos: from, latin: st.latin })],
+            userEvent: "input.type"
+          });
+          return true;
+        }
+        if (!inBuf) return false;
         view2.dispatch({
-          changes: { from, insert: sp },
-          selection: { anchor: from + sp.length },
+          changes: { from, insert: text },
+          selection: { anchor: from + 1 },
           effects: setBuf.of(null),
           userEvent: "input.type"
         });
         return true;
+      }
+      if (pd && from === pd.pos + 1) {
+        const sep = sepFor(pd.latin, text);
+        if (sep !== " ") {
+          const out = conv(text);
+          const start = pd.pos + sep.length;
+          view2.dispatch({
+            changes: [{ from: pd.pos, to: pd.pos + 1, insert: sep }, { from: pd.pos + 1, insert: out }],
+            selection: { anchor: start + out.length },
+            effects: [setBuf.of(out ? { from: start, to: start + out.length, latin: text } : null), setPend.of(null)],
+            userEvent: "input.type"
+          });
+          return true;
+        }
       }
       if (inBuf) render(view2, st.latin + text, st.from, st.to);
       else render(view2, text, from, from);
@@ -16792,13 +16836,13 @@
       { key: "Mod-z", run: (view2) => popLatin(view2) || undoWord(view2) },
       { key: "Escape", run: commitLatin }
     ]));
-    return [bufField, handler, km];
+    return [bufField, pendField, handler, km];
   }
 
   // tools/editor/main.js
   var $ = (id) => document.getElementById(id);
   var schemaEl = $("schema");
-  var spaceEl = $("space");
+  var unitEl = $("unit");
   var statusEl = $("status");
   var logEl = $("log");
   var lines = [];
@@ -16830,14 +16874,14 @@
   });
   function showStatus() {
     const b = bufferInfo(view);
-    statusEl.textContent = "Puffer: [" + b.latin + "] -> [" + b.shown + "]  convert: " + b.ms.toFixed(2) + " ms  Zeichen: " + view.state.doc.length;
+    statusEl.textContent = "Puffer: [" + b.latin + "] -> [" + b.shown + "]  offenes Leerzeichen: " + (b.pending ? "ja" : "nein") + "  convert: " + b.ms.toFixed(2) + " ms  Zeichen: " + view.state.doc.length;
   }
   var view = new EditorView({
     parent: $("editor"),
     state: EditorState.create({
       doc: "",
       extensions: [
-        bufferExtension({ getId: () => schemaEl.value, getSpace: () => spaceEl.value }),
+        bufferExtension({ getId: () => schemaEl.value, getUnit: () => unitEl.value }),
         keymap.of(defaultKeymap),
         EditorView.lineWrapping,
         EditorView.perLineTextDirection.of(true),
