@@ -68,7 +68,7 @@ Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 3.
 
 ## Stufe 2 (Variante): abweichende Zeilen
 
-Uebrige Zeilen wie Standard. Die Anlautbuchstaben sind gleich; ein Nullanlaut (Nr. 18) fehlt in Stufe 2 (Wikipedia en: 19 statt 20 Anlaute). Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 2. Die Zeilen zeigen nur die Reimbuchstaben, deren Lesung von Stufe 3 abweicht.
+Uebrige Zeilen wie Standard. Die Anlautbuchstaben sind gleich; Nach Wikipedia en hat Stufe 2 nur 19 Anlaute (ohne Nullanlaut, Nr. 18); N4175 nennt die Anlaute in allen Stufen einheitlich (F10, ungeklaert). Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 2. Die Zeilen zeigen nur die Reimbuchstaben, deren Lesung von Stufe 3 abweicht.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -79,7 +79,7 @@ Uebrige Zeilen wie Standard. Die Anlautbuchstaben sind gleich; ein Nullanlaut (N
 | 5 | 𖬄 | [au̯ˀ˩] | kaum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 | 6 | 𖬅 | [au̯˧] | kau | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 | 7 | 𖬆 | [uˀ˩] | kum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 8 | 𖬇 | [u˧] | ku | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 8 | 𖬇 | [u˧] | ku | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); N4175 und Unicode-Chart nennen ke (F9); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 | 9 | 𖬈 | [eˀ˩] | kem | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 | 10 | 𖬊 | [ai̯ˀ˩] | kaim | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 | 11 | 𖬋 | [ai̯˧] | kai | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |

@@ -10,7 +10,7 @@ Auftrag des Nutzers (2026-12-19): "Urs pahawh Hmong erstellen" und "Erstelle den
 - Unicode-Block "Pahawh Hmong" (U+16B00 bis U+16B8F), seit Unicode 7.0 (Juni 2014). ISO 15924: Hmng. Schreibrichtung links nach rechts (en.wikipedia.org: Pahawh Hmong).
 - Erfunden 1959 von Shong Lue Yang fuer Hmong Daw und Hmong Njua. Es gibt vier Stufen; Stufe 2 (1965) und Stufe 3 (1970) sind in Gebrauch, Stufe 4 (1971) dient als Kurzschrift, Stufe 1 gilt als heilige Quellschrift (en.wikipedia.org).
 - Eine Silbe besteht aus Reim, Ton und Anlaut; die Schreibreihenfolge ist Reim vor Anlaut. Der Anlaut `k` und der Reim `au` auf mittlerem Ton werden nicht geschrieben; ein Nullanlaut hat ein eigenes Zeichen (en.wikipedia.org; omniglot.com).
-- 20 Anlautbuchstaben ergeben mit Punkt oder Haken 60 Anlaute; 26 Reimbuchstaben stehen fuer 13 Reime; Toene stehen als Diakritika U+16B30 bis U+16B36 (en.wikipedia.org).
+- 20 Anlautbuchstaben ergeben mit Punkt oder Haken 60 Anlaute; 28 Reimbuchstaben (U+16B00 bis U+16B1B) stehen fuer 14 Reime (N4175; Wikipedia en nennt 26 und 13, das passt nicht zu seinen eigenen Tabellen); Toene stehen als Diakritika U+16B30 bis U+16B36 (en.wikipedia.org).
 - Eigene Ziffern 0 bis 9 (U+16B50 bis U+16B59; die Null der Stufe 3 ist U+16B5A, N4175), Satzzeichen, Rechenzeichen, Logographen und Clanzeichen (en.wikipedia.org).
 - Schriftart laut en.wikipedia.org: Noto Sans Pahawh Hmong; nicht geprueft.
 
@@ -22,7 +22,7 @@ Auftrag des Nutzers (2026-12-19): "Urs pahawh Hmong erstellen" und "Erstelle den
 | E2 | Aufbau | Drei Dateien: `pahawh-hmong.md`, `pahawh-hmong-zeichenliste.md`, `pahawh-hmong-fragen.md` (AU-G1) | Annahme | 2026-12-19 |
 | E3 | Spalten der Zeichenliste | Neun Spalten nach ZL-Z10 | Annahme | 2026-12-19 |
 | E4 | Aufnahme der Schrift | Pahawh Hmong wird als neue Schrift aufgenommen (Nutzerauftrag, #638) | Annahme | 2026-12-19 |
-| E5 | Zeichenliste | Entwurf: 20 Anlautbuchstaben und 26 Reimbuchstaben (Stufe 3, Standard), dazu die abweichenden Zeilen der Stufe 2. Diakritika, Ziffern und Zeichen folgen. | Entwurf | 2026-12-19 |
+| E5 | Zeichenliste | Entwurf: 20 Anlautbuchstaben und 28 Reimbuchstaben (Stufe 3, Standard), dazu die abweichenden Zeilen der Stufe 2. Diakritika, Ziffern und Zeichen folgen. | Entwurf | 2026-12-19 |
 | E6 | Standard der Stufen (F1) | Standard (erster Abschnitt der Zeichenliste) ist Stufe 3 (Third Stage Reduced Version). Belege: Die Unicode-Namen folgen Stufe 3 (Unicode-Chart U16B00, Version 17.0), Wikipedia en nennt Stufe 3 pragmatischer. Zahlen zur Verbreitung fehlen. | bestaetigt (Nutzer: Option A) | 2026-12-19 |
 | E7 | Variante Stufe 2 (F1) | Stufe 2 (Second Stage Reduced Version) ist eine Variante (ZL-B9, HS-W10): eigener Abschnitt der Zeichenliste mit den abweichenden Zeilen. Stufe 1 und 4 sind nicht entschieden. | bestaetigt (Nutzer: Variante direkt anlegen); Stufe 1 und 4: offen | 2026-12-19 |
 

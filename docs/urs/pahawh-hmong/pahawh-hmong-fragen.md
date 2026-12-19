@@ -12,3 +12,5 @@ Datum: 2026-12-19. Issue: #638. Status: offen. Keine Frage ist entschieden. Vor 
 | F6 | Ton `-d` (nach Wikipedia nicht phonemisch): eigene Eingabe oder wie `-m`? | offen |
 | F7 | Schriftart: Noto Sans Pahawh Hmong; Lizenz, Einbindung und Layouttest der Diakritika sind nicht geprueft. | offen |
 | F8 | Reimbuchstaben mit Diakritikum und Toene: Quelle N4175, Abschnitt 6.0 vollstaendig lesen; r12a war nicht ladbar. | offen |
+| F9 | U+16B07 (𖬇) in Stufe 2: `ku` (Wikipedia en) oder `ke` (N4175 und Unicode-Chart, Version 17.0)? Alle anderen Stufe-2-Namen stimmen mit N4175 ueberein. Die Zeichenliste folgt vorerst Wikipedia. | offen |
+| F10 | Hat Stufe 2 19 Anlaute ohne Nullanlaut (Wikipedia en) oder 20 wie in allen Stufen (N4175: Anlaute einheitlich)? Der Omniglot-Chart (pahawh.xls) ist nicht gelesen. | offen |
