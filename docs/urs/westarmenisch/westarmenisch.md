@@ -1,6 +1,6 @@
 # Westarmenisch
 
-Stand: 2026-12-19. Status: Entwurf. Issue: folgt. Meilenstein: 1.8.8.
+Stand: 2026-12-19. Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
 
