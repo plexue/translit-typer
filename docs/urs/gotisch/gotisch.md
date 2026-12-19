@@ -26,6 +26,7 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 |---|---|---|---|---|
 | GO-E1 | Wird die URS für das Bestandssystem angelegt? | Ja. | Annahme (Vorschlag von Perplexity, Auftrag des Nutzers) | 2026-12-19 |
 | GO-E2 | Welche Eingabeumschrift gilt für 𐌸 und 𐍈 (GO-F1)? | Option A: `þ` und `ƕ` sowie die Digraphe `th` und `hw` (Code heute). Die Folgen 𐍄𐌷 und 𐌷𐍅 entstehen mit Trenner (`t+h`, `t\h`, `h+w`, `h\w`; ER-T1, ER-T2). | bestätigt (Nutzer, Option A, 2026-12-19); Trenner in `got`: Annahme (Gotisch steht nicht unter den Ausnahmen in ER-T10; nicht im Browser geprüft) | 2026-12-19 |
+| GO-E3 | Wie werden Zahlzeichen behandelt (GO-F2)? | Option A: Ziffern bleiben unverändert (ER-Z4, Code heute). Das Schema erzeugt keine Zahlzeichen; die Zahlenwerte der Buchstaben stehen nur in der Zeichenliste. | bestätigt (Nutzer, Option A, 2026-12-19) | 2026-12-19 |
 
 ## Hinweise
 
@@ -33,6 +34,7 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 - Schriftart: Noto Sans Gothic (Google Fonts, 40 Glyphen). Ob das kombinierende Trema (U+0308) abgedeckt ist, ist nicht geprüft (GO-F4).
 - Die Zeichenliste `gotisch-zeichenliste.md` besteht als Entwurf mit 30 Zeilen.
 - `th` und `hw` bilden immer den Digraph. Wer 𐍄𐌷 oder 𐌷𐍅 braucht, setzt einen Trenner (GO-E2).
+- Ziffern bleiben unverändert (GO-E3). Belegt ist die Schreibung von Zahlen als Buchstaben zwischen Mittelpunkten oder mit Überstrich, ohne Trennung bis 999; sie ist nicht Teil des Schemas.
 - Das Schema besteht bereits; die URS wird nach dem Bestand angelegt. Weicht der Code später von der URS ab, gilt die URS.
 
 ## Offene Punkte
