@@ -111,19 +111,163 @@ function leseDatei(pfad) {
   return leseZeichenliste(fs.readFileSync(pfad, "utf8"), pfad);
 }
 
-module.exports = { leseZeichenliste, leseDatei, zellen, eingaben };
+const ABSCHNITTE = ["Kopf", "Hinweise", "Regeln", "Beispiele"];
+const BEISPIELE_KOPF = ["Eingabe", "Ausgabe", "Quelle", "Status"];
+const KOPF_FELDER = { "Bezeichnung": "bezeichnung", "Region": "region", "Schriftgruppe": "schriftgruppe" };
+
+function abschnitte(zeilen, meld) {
+  const out = {};
+  let akt = null;
+  for (let i = 0; i < zeilen.length; i++) {
+    const h = /^##\s+(.*?)\s*$/.exec(zeilen[i]);
+    if (h) {
+      akt = ABSCHNITTE.includes(h[1]) ? h[1] : null;
+      if (akt && out[akt]) { meld(i + 1, "Abschnitt " + akt + " kommt mehrfach vor"); akt = null; }
+      else if (akt) out[akt] = { zeile: i + 1, zeilen: [] };
+      continue;
+    }
+    if (akt) out[akt].zeilen.push({ zeile: i + 1, text: zeilen[i] });
+  }
+  return out;
+}
+
+function leseKopf(ab, kopf, meld) {
+  for (const z of ab.zeilen) {
+    const m = /^- ([^:]+):\s*(.*)$/.exec(z.text);
+    if (!m) continue;
+    const feld = m[1].trim(), wert = m[2].trim();
+    if (feld === "Schema-Id") {
+      const s = /^`([^`]+)`(?:\s*\(([^)]+)\))?$/.exec(wert);
+      if (s) kopf.schemaIds.push({ id: s[1], variante: s[2] || "", zeile: z.zeile });
+      else meld(z.zeile, "Schema-Id nicht lesbar (erwartet `<id>` oder `<id>` (<Variante>)): " + wert);
+    } else if (KOPF_FELDER[feld]) {
+      const k = KOPF_FELDER[feld];
+      if (kopf[k] !== null) meld(z.zeile, feld + " kommt mehrfach vor");
+      else {
+        kopf[k] = wert;
+        if (!wert) meld(z.zeile, feld + " ist leer");
+      }
+    }
+  }
+  if (!kopf.schemaIds.length) meld(ab.zeile, "Kopf: Zeile Schema-Id fehlt");
+  for (const f of Object.keys(KOPF_FELDER)) if (kopf[KOPF_FELDER[f]] === null) meld(ab.zeile, "Kopf: Zeile " + f + " fehlt");
+}
+
+function leseHinweise(ab, hinweise, meld) {
+  for (const z of ab.zeilen) {
+    if (!z.text.trim()) continue;
+    const m = /^- (\S.*)$/.exec(z.text);
+    if (m) hinweise.push({ zeile: z.zeile, text: m[1].trim() });
+    else meld(z.zeile, "Hinweis: Zeile ohne Aufz\u00e4hlungszeichen (jeder Hinweis steht auf einer Zeile): " + z.text.trim());
+  }
+  if (!hinweise.length) meld(ab.zeile, "Abschnitt Hinweise ist leer");
+}
+
+function leseRegeln(ab, regeln, meld) {
+  let akt = null;
+  const sammel = [];
+  for (const z of ab.zeilen) {
+    const h = /^###\s+(.*?)\s*$/.exec(z.text);
+    if (h) {
+      const m = /^Regeltyp (\d+) \((.+)\)$/.exec(h[1]);
+      if (!m) { meld(z.zeile, "Regeln: \u00dcberschrift nicht lesbar (erwartet ### Regeltyp <Nr> (<Name>)): " + h[1]); akt = null; continue; }
+      const typ = Number(m[1]);
+      if (regeln.some((r) => r.typ === typ)) meld(z.zeile, "Regeln: Regeltyp " + typ + " kommt mehrfach vor");
+      akt = { typ, name: m[2], zeile: z.zeile, text: "" };
+      sammel.push({ regel: akt, zeilen: [] });
+      regeln.push(akt);
+      continue;
+    }
+    if (!z.text.trim()) { if (akt) sammel[sammel.length - 1].zeilen.push(""); continue; }
+    if (!akt) { meld(z.zeile, "Regeln: Text ohne Regeltyp-\u00dcberschrift: " + z.text.trim()); continue; }
+    sammel[sammel.length - 1].zeilen.push(z.text);
+  }
+  for (const s of sammel) s.regel.text = s.zeilen.join("\n").trim();
+}
+
+function leseBeispiele(ab, beispiele, meld) {
+  let stufe = 0;
+  for (const z of ab.zeilen) {
+    if (!z.text.trim()) continue;
+    if (!z.text.trim().startsWith("|")) { meld(z.zeile, "Beispiele: Zeile au\u00dferhalb der Tabelle: " + z.text.trim()); continue; }
+    const c = zellen(z.text);
+    if (stufe === 0) {
+      if (c.length === BEISPIELE_KOPF.length && BEISPIELE_KOPF.every((k, j) => c[j] === k)) stufe = 1;
+      else { meld(z.zeile, "Beispiele: Kopfzeile erwartet Eingabe | Ausgabe | Quelle | Status, gefunden: " + c.join(" | ")); stufe = 3; }
+      continue;
+    }
+    if (stufe === 3) continue;
+    if (stufe === 1) {
+      stufe = 2;
+      if (c.every((x) => /^:?-+:?$/.test(x))) continue;
+      meld(z.zeile, "Beispiele: Trennzeile unter der Kopfzeile fehlt");
+    }
+    if (c.length !== BEISPIELE_KOPF.length) { meld(z.zeile, "Beispiele: Zeile hat " + c.length + " statt " + BEISPIELE_KOPF.length + " Spalten"); continue; }
+    let schlecht = false;
+    const eing = eingaben(c[0], (t) => { schlecht = true; meld(z.zeile, "Beispiele: " + t); });
+    if (!schlecht && eing.length !== 1) { meld(z.zeile, "Beispiele: genau eine Eingabe in Backticks erwartet: " + c[0]); schlecht = true; }
+    if (schlecht) continue;
+    if (!c[1]) { meld(z.zeile, "Beispiele: Ausgabe ist leer"); continue; }
+    beispiele.push({ zeile: z.zeile, eingabe: eing[0], ausgabe: c[1], quelle: c[2], status: c[3] });
+  }
+  if (stufe === 0 || (stufe === 2 && !beispiele.length)) meld(ab.zeile, "Abschnitt Beispiele enth\u00e4lt keine Zeilen");
+}
+
+function leseThema(text, datei) {
+  const meldungen = [];
+  const meld = (zeile, t) => meldungen.push({ datei, zeile, text: t });
+  const zeilen = text.replace(/\r\n/g, "\n").split("\n");
+  const ab = abschnitte(zeilen, meld);
+  const thema = { kopf: { schemaIds: [], bezeichnung: null, region: null, schriftgruppe: null }, hinweise: [], regeln: [], beispiele: [], meldungen };
+  for (const n of ["Kopf", "Hinweise", "Beispiele"]) if (!ab[n]) meld(1, "Abschnitt " + n + " fehlt");
+  if (ab.Kopf) leseKopf(ab.Kopf, thema.kopf, meld);
+  if (ab.Hinweise) leseHinweise(ab.Hinweise, thema.hinweise, meld);
+  if (ab.Regeln) leseRegeln(ab.Regeln, thema.regeln, meld);
+  if (ab.Beispiele) leseBeispiele(ab.Beispiele, thema.beispiele, meld);
+  return thema;
+}
+
+function leseThemaDatei(pfad) {
+  return leseThema(fs.readFileSync(pfad, "utf8"), pfad);
+}
+
+function pruefeRegeltypen(thema, liste, datei) {
+  const meldungen = [];
+  const vorhanden = new Set(thema.regeln.map((r) => r.typ));
+  const gemeldet = new Set();
+  for (const v of liste.varianten) {
+    for (const z of v.zeilen) {
+      if (z.regel.art !== "regeltyp" || vorhanden.has(z.regel.typ) || gemeldet.has(z.regel.typ)) continue;
+      gemeldet.add(z.regel.typ);
+      meldungen.push({ datei, zeile: 1, text: "Regeltyp " + z.regel.typ + " steht in der Zeichenliste (Zeile " + z.zeile + "), aber \"### Regeltyp " + z.regel.typ + "\" fehlt im Abschnitt Regeln" });
+    }
+  }
+  return meldungen;
+}
+
+module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, zellen, eingaben };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
   const dateien = process.argv.slice(2);
-  if (!dateien.length) { console.log(rot("Aufruf: node tools/urs-lesen.js <zeichenliste.md> ...")); process.exit(2); }
+  if (!dateien.length) { console.log(rot("Aufruf: node tools/urs-lesen.js <thema.md oder thema-zeichenliste.md> ...")); process.exit(2); }
   let fehler = 0;
   for (const d of dateien) {
-    const r = leseDatei(d);
-    const n = r.varianten.reduce((a, v) => a + v.zeilen.length, 0);
-    console.log(gruen(d + ": " + r.varianten.length + " Variante(n), " + n + " Zeilen, " + r.meldungen.length + " Meldung(en)"));
-    for (const m of r.meldungen) console.log(rot("  Zeile " + m.zeile + ": " + m.text));
-    fehler += r.meldungen.length;
+    let meldungen;
+    if (/-zeichenliste\.md$/.test(d)) {
+      const r = leseDatei(d);
+      const n = r.varianten.reduce((a, v) => a + v.zeilen.length, 0);
+      console.log(gruen(d + ": " + r.varianten.length + " Variante(n), " + n + " Zeilen, " + r.meldungen.length + " Meldung(en)"));
+      meldungen = r.meldungen;
+    } else {
+      const t = leseThemaDatei(d);
+      meldungen = t.meldungen.slice();
+      const liste = d.replace(/\.md$/, "-zeichenliste.md");
+      if (fs.existsSync(liste)) meldungen.push(...pruefeRegeltypen(t, leseDatei(liste), d));
+      console.log(gruen(d + ": " + t.kopf.schemaIds.length + " Schema-Id(s), " + t.hinweise.length + " Hinweis(e), " + t.regeln.length + " Regeltyp(en), " + t.beispiele.length + " Beispiel(e), " + meldungen.length + " Meldung(en)"));
+    }
+    for (const m of meldungen) console.log(rot("  Zeile " + m.zeile + ": " + m.text));
+    fehler += meldungen.length;
   }
   process.exit(fehler ? 1 : 0);
 }
