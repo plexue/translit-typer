@@ -25,12 +25,14 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | GO-E1 | Wird die URS für das Bestandssystem angelegt? | Ja. | Annahme (Vorschlag von Perplexity, Auftrag des Nutzers) | 2026-12-19 |
+| GO-E2 | Welche Eingabeumschrift gilt für 𐌸 und 𐍈 (GO-F1)? | Option A: `þ` und `ƕ` sowie die Digraphe `th` und `hw` (Code heute). Die Folgen 𐍄𐌷 und 𐌷𐍅 entstehen mit Trenner (`t+h`, `t\h`, `h+w`, `h\w`; ER-T1, ER-T2). | bestätigt (Nutzer, Option A, 2026-12-19); Trenner in `got`: Annahme (Gotisch steht nicht unter den Ausnahmen in ER-T10; nicht im Browser geprüft) | 2026-12-19 |
 
 ## Hinweise
 
 - Der Unicode-Block ist U+10330 bis U+1034F in der Supplementary Multilingual Plane, 27 Zeichen zugewiesen (Wikipedia "Gothic (Unicode block)", Ausschnitt). Das betrifft die Zeichenregel für Code-Dateien. `src/30-historic-europe.js` enthält die Zeichen direkt; ob die Datei unter ALTLASTEN fällt, ist nicht gelesen.
 - Schriftart: Noto Sans Gothic (Google Fonts, 40 Glyphen). Ob das kombinierende Trema (U+0308) abgedeckt ist, ist nicht geprüft (GO-F4).
 - Die Zeichenliste `gotisch-zeichenliste.md` besteht als Entwurf mit 30 Zeilen.
+- `th` und `hw` bilden immer den Digraph. Wer 𐍄𐌷 oder 𐌷𐍅 braucht, setzt einen Trenner (GO-E2).
 - Das Schema besteht bereits; die URS wird nach dem Bestand angelegt. Weicht der Code später von der URS ab, gilt die URS.
 
 ## Offene Punkte
@@ -40,3 +42,4 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 - Abweichungen zwischen Code und URS werden bestimmt, sobald die Fragen entschieden sind.
 - Beispiele in der Zeichenliste: Zeilen mit "offen" brauchen ein belegtes Wort (ZL-B11).
 - Issue #666 nennt Gotisch "Neue Schrift" (Labels `enhancement`, `perplexity`); die URS behandelt es als Bestandssystem. Anpassung von Label und Text steht aus.
+- GO-E2: Wirkung der Trenner `+` und `\` in `got` im Browser nicht geprüft.
