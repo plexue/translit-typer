@@ -25,7 +25,7 @@ Issue: noch keines. Meilenstein: 1.9.9 (Auftrag des Nutzers, 2026-12-19; das Zie
 | E7 | Das aktuelle Wort ist ein Puffer und wird bei jedem Tastendruck mit `convert` umgewandelt angezeigt. Leerzeichen, Tab, Zeilenumbruch, Fokusverlust, Cursor-Sprung oder Einfügen schreiben es fest; Satzzeichen bleiben im Puffer (F11). Die Einheit des Festschreibens kann je Schema abweichen (F4). Danach ist es normaler Text, und Backspace löscht Zielschrift-Zeichen. | Annahme (angepasst an F4 und F11) | 2026-12-19 |
 | E8 | Markdown-Syntax bleibt ASCII im Dokument und wird nie umgewandelt; nur Text wird umgewandelt. Code und Linkadressen bleiben wie im bisherigen Markdown-Modus unverändert. | Annahme | 2026-12-19 |
 | E9 | Speichern und Kopieren liefern nur die Zielschrift mit der Markdown-Syntax; das Latein wird nicht gespeichert. | Annahme (folgt aus E2) | 2026-12-19 |
-| E10 | Technik: CodeMirror 6 mit selbst gebautem Bundle (eigene Erweiterung für den Puffer) oder `textarea` mit Overlay. Nicht entschieden, siehe F6. | Entwurf | 2026-12-19 |
+| E10 | Technik: CodeMirror 6 mit selbst gebautem Bundle (eigene Erweiterung für den Puffer), entschieden in F6. Der Test des Puffers auf Android- und iOS-Tastaturen steht aus. | bestätigt (Nutzer, F6 Option A) | 2026-12-19 |
 
 ## Hinweise
 
