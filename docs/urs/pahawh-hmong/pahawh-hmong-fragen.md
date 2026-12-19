@@ -21,4 +21,4 @@ Datum: 2026-12-19. Issue: #638. Status: teilweise entschieden. Vor jeder Frage l
 | F15 | Regeln der Stufe 4 (Endversion, Pahawh Tsa): Quellen lesen (Reime, Toene, Schreibung), dann Zeichenliste der Variante anlegen. | offen |
 | F16 | Heuristik zum Trennen zusammengeschriebener RPA-Woerter (E27): Bewertung, Schwelle, Ausnahmeliste, Umgang mit englischen Woertern. Vorbild: Konverter pahawh-platform (Quelltext der Heuristik nicht gelesen). | offen |
 | F17 | Reduplikation per `+` (E25): Was bei mehrfacher Wiederholung (zum Beispiel `zoo++`) und bei einem `+` hinter Satzzeichen oder Ziffern? ER-T5 und ER-T14 pruefen. | offen |
-| F18 | Escape-Bloecke `/* ... */` als allgemeine Regel fuer alle Schriften (E26): eigenes Issue; Issue-Nummer nach dem Anlegen eintragen. | offen |
+| F18 | Escape-Bloecke `/* ... */` als allgemeine Regel fuer alle Schriften (E26): eigenes Issue #645. Die Fragen dazu stehen dort, nicht in dieser Datei. | ausgelagert nach #645 |
