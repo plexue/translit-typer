@@ -23,14 +23,19 @@ Auftrag des Nutzers (2026-12-19): "Urs pahawh Hmong erstellen" und "Erstelle den
 | E3 | Spalten der Zeichenliste | Neun Spalten nach ZL-Z10 | Annahme | 2026-12-19 |
 | E4 | Aufnahme der Schrift | Pahawh Hmong wird als neue Schrift aufgenommen (Nutzerauftrag, #638) | Annahme | 2026-12-19 |
 | E5 | Zeichenliste | Entwurf: 20 Anlautbuchstaben und 28 Reimbuchstaben (Stufe 3, Standard), dazu die abweichenden Zeilen der Stufe 2. Diakritika, Ziffern und Zeichen folgen. | Entwurf | 2026-12-19 |
-| E6 | Standard der Stufen (F1) | Standard (erster Abschnitt der Zeichenliste) ist Stufe 3 (Third Stage Reduced Version). Belege: Die Unicode-Namen folgen Stufe 3 (Unicode-Chart U16B00, Version 17.0), Wikipedia en nennt Stufe 3 pragmatischer. Zahlen zur Verbreitung fehlen. | bestaetigt (Nutzer: Option A) | 2026-12-19 |
+| E6 | Standard der Stufen (F1) | Standard (erster Abschnitt der Zeichenliste) ist Stufe 3 (Third Stage Reduced Version). Belege: Die Unicode-Namen folgen Stufe 3 (Unicode-Chart U16B00, Version 17.0), Wikipedia en nennt Stufe 3 pragmatischer; pahawh.com bewirbt Stufe 3 als Standard. Zahlen zur Verbreitung fehlen. | bestaetigt (Nutzer: Option A) | 2026-12-19 |
 | E7 | Variante Stufe 2 (F1) | Stufe 2 (Second Stage Reduced Version) ist eine Variante (ZL-B9, HS-W10): eigener Abschnitt der Zeichenliste mit den abweichenden Zeilen. Stufe 1 und 4 sind nicht entschieden. | bestaetigt (Nutzer: Variante direkt anlegen); Stufe 1 und 4: offen | 2026-12-19 |
+| E8 | Eingabe (F2) | RPA (Romanized Popular Alphabet) in Lesereihenfolge: Anlaut, Reim, Tonbuchstabe am Ende. Das Schema stellt auf die Pahawh-Reihenfolge (Reim vor Anlaut) um und setzt stummes `k` und stummes `au` nach den Regeln der Quellen (Regeltyp: F4). Belegte Beispiele stehen in der Zeichenliste. | bestaetigt (Nutzer: Option A); Zuordnung der 60 Anlaute und 28 Reime: Entwurf | 2026-12-19 |
+| E9 | IPA-Quelle fuer Reime und Toene (F12) | Garellek und Esposito 2023 (JIPA 53(1), Tabelle 2 und Abschnitt 1.2): Toene als Chao-Werte -b 45, mittel 33, -s 22, -j 52, -v 24, -m 21 (knarrend), -g 42 (behaucht), -d 214; Vokale /i e a ɔ u ɨ ẽ õ/ und Diphthonge /ai au aɨ ia ua/. Der Reim `aa` ist in der Quelle nicht belegt (Wikipedia en, Annahme). Wikipedia en gilt nur fuer die Lesung der Zeichen (Reimtabellen) und die Anlaute. | Entwurf (Nutzer bat um Umstellung, 2026-12-19) | 2026-12-19 |
 
-Alle weiteren Fragen (Stufe 1 und 4, Eingabe, Sprache, Umfang, Regeltyp) stehen in `pahawh-hmong-fragen.md` und sind nicht entschieden.
+Alle weiteren Fragen (Stufe 1 und 4, Sprache, Umfang, Regeltyp, Zuordnung der Eingaben) stehen in `pahawh-hmong-fragen.md` und sind nicht entschieden.
 
 ## Hinweise
 
 - Der Kontextmechanismus (Reihenfolge, stummes `k`, stummes `au`) passt in keinen der Regeltypen 1 bis 11 aus `docs/urs-allgemein/hilfe-und-schema.md`. Ein neuer Regeltyp braucht erst eine Entscheidung dort, dann Code (HS-W6). Die Nummer ist offen, weil Branches `docs-regeltyp-*` bestehen (nicht gelesen).
+- Widerspruch `ku` oder `ke` bei U+16B07 in Stufe 2: Die Unicode-Annotation nennt in allen Versionen von 2009 bis 18.0 `ke`; Wikipedia en und der Omniglot-Chart (nach der Spaltenstruktur) nennen `ku`. Die Zeichenliste fuehrt `ku` als Entwurf (F9).
+- Widerspruch beim Reim `oo` in Wikipedia en: Die Tabelle der bloßen Reime nennt fuer U+16B0D `koov` (so auch N4175 und der Omniglot-Chart), die Phonologietabelle `Koo`. Die Zeichenliste folgt den drei uebereinstimmenden Quellen (F11).
+- Das Stufe-2-Satzbeispiel in Wikipedia en schreibt `tshais` mit U+16B1D plus Punkt (`ts`), Stufe 3 mit U+16B2A plus Punkt (`tsh`); die Anlaute gelten in allen Stufen als gleich. Das Beispiel gilt als fehlerhaft und wird nicht verwendet.
 - Die Hilfeseite entsteht aus dieser URS (HS-W1, HS-W9); sie wird nicht von Hand geschrieben.
 - Zeichenregel: `docs/` ist ausgenommen; Code schreibt Zeichen ab U+10000 als `\u{X...}` (siehe `docs/urs/miao-pollard/miao-pollard.md`, E19).
 
@@ -41,18 +46,21 @@ Alle weiteren Fragen (Stufe 1 und 4, Eingabe, Sprache, Umfang, Regeltyp) stehen 
 | https://en.wikipedia.org/wiki/Pahawh_Hmong | vollstaendig gelesen (bis Keyboard-Links); Bilder nicht lesbar |
 | https://www.omniglot.com/writing/pahawhhmong.htm | Text gelesen; die Charts sind Bilder und nicht lesbar |
 | https://de.wikipedia.org/wiki/Pahawh_Hmong | Ausschnitt gelesen (Ziffern, Unicode; nennt U+16B00 bis U+16B7F, abweichend von en und Chart) |
-| https://www.pahawh.com/ | nur Suchausschnitt |
-| http://scriptum.bplaced.net/indochina/pahawh.html | nur Suchausschnitt |
+| https://www.pahawh.com/ | Ausschnitt gelesen (Startseite: Stufe 3 als Standard, Titel in Pahawh) |
+| http://scriptum.bplaced.net/indochina/pahawh.html | Ausschnitt gelesen (Tonregeln, `au`-Regel); eigene Umschrift, kein RPA |
+| https://www.omniglot.com/charts/pahawh.xls | Text gelesen; Zeichen in Schriftcodes, nur die Zeilenstruktur der Reime nutzbar |
+| Garellek und Esposito 2023, JIPA 53(1), 213-232 (Cambridge Core) | Ausschnitt gelesen (Tabelle 2, Abschnitt 1.2, Teile von Tabelle 6) |
+| Unicode NamesList und Charts (Versionen 7.0 bis 18.0), N3667 und N3616R (2009) | Suchausschnitte; Annotation `ke` fuer U+16B07 in allen |
 | https://fsymbols.com/emoji/collections/hmong-daw/ | nur Suchausschnitt |
 | https://trymeshk.com/writing-systems/pahawh-hmong | nur Suchausschnitt |
 | https://literatureatlas.com/script/pahawh-hmong/ | nur Suchausschnitt |
 | http://hmonglessons.com/the-hmong/hmong-language/pahawh-writing-system/ | nur Suchausschnitt |
 | Everson N4175 (unicode.org/L2/L2012/12013-n4175-pahawh-hmong.pdf) | Ausschnitt gelesen (Einleitung, 3.1.7, 3.2.1, 3.3.4, 5.0, 6.0 teilweise); Reimtabellen nicht vollstaendig |
 | https://www.unicode.org/charts/PDF/U16B00.pdf (Version 17.0) | Ausschnitt gelesen (Vokale, Anlaute, Namenshinweis) |
-| https://en.wikipedia.org/wiki/Romanized_Popular_Alphabet | nur Suchausschnitt (Toene) |
+| https://en.wikipedia.org/wiki/Romanized_Popular_Alphabet | Ausschnitt gelesen (Anlaute, Vokale, Toene) |
 | Noto Sans Pahawh Hmong (Google Fonts, Fontsource, Alpine) | nur Suchausschnitte (135 Glyphen, OFL-1.1) |
 | Keyman Pahawh Hmong (Basic) | nur Suchausschnitt (nur Stufe 2) |
-| r12a (hmng), pahawh.com, Smalley et al. (1990) | nicht ladbar bzw. nicht gelesen |
+| r12a (hmng), writingsystems.info, cwjmemhmong.info, pahauhhmong.org, Smalley et al. (1990) | nicht ladbar bzw. nicht gelesen |
 | `docs/urs-allgemein/` (alle sieben Dateien), `TODO.md`, #615, #616, `docs/urs/miao-pollard/miao-pollard.md` | vollstaendig gelesen |
 
 ## Offene Punkte

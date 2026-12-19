@@ -2,9 +2,9 @@
 
 Datum: 2026-12-19. Issue: #638. Status: Entwurf. Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11.
 
-Quellen der Zuordnung: en.wikipedia.org: Pahawh Hmong (Tabellen "Consonants", "Tone values of bare rimes" und "Vowels"; Stufe 2 und 3). Stufe 3 ist Standard, Stufe 2 Variante (E6, E7 in `pahawh-hmong.md`). Quellen der Beispiele: noch keine gelesen (ZL-B12: Erstquellen in Pahawh fehlen). Links languages.fandom.com und eurphon.info: nicht geprueft.
+Quellen der Zuordnung: Garellek und Esposito 2023 (JIPA 53(1), 213-232; Ton und Vokale); en.wikipedia.org: Pahawh Hmong (Tabellen "Consonants", "Tone values of bare rimes" und "Vowels"; Stufe 2 und 3). Stufe 3 ist Standard, Stufe 2 Variante (E6, E7 in `pahawh-hmong.md`). Quellen der Beispiele: Wikipedia en, pahawh.com und de.wikipedia (Abschnitt "Belegte Beispiele"); eine Erstquelle in Pahawh-Schrift fehlt (ZL-B12). Links languages.fandom.com und eurphon.info: nicht geprueft.
 
-Die Spalte Eingabe steht auf "-", bis die Eingabe entschieden ist (F2). IPA steht ohne die Bindestriche der Quelle; das ASCII-g der Quelle ist als ɡ (U+0261) geschrieben (ZL-Z11).
+Die Spalte Eingabe steht auf "-", bis die Eingabe entschieden ist (F13). IPA der Anlaute steht ohne die Bindestriche der Quelle (Wikipedia en); IPA der Reime und Toene nach Garellek und Esposito 2023, JIPA 53(1), Tabelle 2 (E9); das ASCII-g der Quelle ist als ɡ (U+0261) geschrieben (ZL-Z11).
 
 ## Stufe 3 (Standard): Anlautbuchstaben (Grundform ohne Diakritikum)
 
@@ -33,65 +33,73 @@ Die Spalte Eingabe steht auf "-", bis die Eingabe entschieden ist (F2). IPA steh
 
 ## Stufe 3 (Standard): Reimbuchstaben ohne Diakritikum
 
-Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 3.
+Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 3. Tonbuchstaben der IPA-Spalte: -b ˦˥, mittel ˧, -s ˨, -j ˥˨, -v ˨˦, -m ˨˩ (knarrend), -g ˦˨ (behaucht), nach Garellek und Esposito 2023.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 21 | 𖬀 | [ẽ˥], [eŋ˥] | keeb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 22 | 𖬁 | [ẽ˨˦], [eŋ˨˦] | keev | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 23 | 𖬂 | [i˥] | kib | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 24 | 𖬃 | [i˨˦] | kiv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 25 | 𖬄 | [au̯˥] | kaub | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 26 | 𖬅 | [au̯˨˦] | kauv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 27 | 𖬆 | [u˥] | kub | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 28 | 𖬇 | [u˨˦] | kuv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 29 | 𖬈 | [e˥] | keb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 30 | 𖬉 | [e˨˦] | kev | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 31 | 𖬊 | [ai̯˥] | kaib | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 32 | 𖬋 | [ai̯˨˦] | kaiv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 33 | 𖬌 | [ɒ̃˥], [ɒŋ˥] | koob | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 34 | 𖬍 | [ɒ̃˨˦], [ɒŋ˨˦] | koov | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 35 | 𖬎 | [aɨ̯˥] | kawb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 36 | 𖬏 | [aɨ̯˨˦] | kawv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 37 | 𖬐 | [u̯ə˥] | kuab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 38 | 𖬑 | [u̯ə˨˦] | kuav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 39 | 𖬒 | [ɒ˥] | kob | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 40 | 𖬓 | [ɒ˨˦] | kov | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 41 | 𖬔 | [i̯ə˥] | kiab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 42 | 𖬕 | [i̯ə˨˦] | kiav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 43 | 𖬖 | [a˥] | kab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 44 | 𖬗 | [a˨˦] | kav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 45 | 𖬘 | [ɨ˥] | kwb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 46 | 𖬙 | [ɨ˨˦] | kwv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 47 | 𖬚 | [ã˥] | kaab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 48 | 𖬛 | [ã˨˦] | kaav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 21 | 𖬀 | [ẽ˦˥] | keeb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 22 | 𖬁 | [ẽ˨˦] | keev | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 23 | 𖬂 | [i˦˥] | kib | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 24 | 𖬃 | [i˨˦] | kiv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 25 | 𖬄 | [au˦˥] | kaub | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 26 | 𖬅 | [au˨˦] | kauv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 27 | 𖬆 | [u˦˥] | kub | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 28 | 𖬇 | [u˨˦] | kuv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 29 | 𖬈 | [e˦˥] | keb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 30 | 𖬉 | [e˨˦] | kev | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 31 | 𖬊 | [ai˦˥] | kaib | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 32 | 𖬋 | [ai˨˦] | kaiv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 33 | 𖬌 | [õ˦˥] | koob | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 34 | 𖬍 | [õ˨˦] | koov | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 35 | 𖬎 | [aɨ˦˥] | kawb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 36 | 𖬏 | [aɨ˨˦] | kawv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 37 | 𖬐 | [ua˦˥] | kuab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 38 | 𖬑 | [ua˨˦] | kuav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 39 | 𖬒 | [ɔ˦˥] | kob | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 40 | 𖬓 | [ɔ˨˦] | kov | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 41 | 𖬔 | [ia˦˥] | kiab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 42 | 𖬕 | [ia˨˦] | kiav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 43 | 𖬖 | [a˦˥] | kab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 44 | 𖬗 | [a˨˦] | kav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 45 | 𖬘 | [ɨ˦˥] | kwb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 46 | 𖬙 | [ɨ˨˦] | kwv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 47 | 𖬚 | [ã˦˥] | kaab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; Reim aa nicht in der Quelle, Wert Wikipedia en (Annahme); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 48 | 𖬛 | [ã˨˦] | kaav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; Reim aa nicht in der Quelle, Wert Wikipedia en (Annahme); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 
 ## Stufe 2 (Variante): abweichende Zeilen
 
-Uebrige Zeilen wie Standard. Die Anlautbuchstaben sind gleich; Nach Wikipedia en hat Stufe 2 nur 19 Anlaute (ohne Nullanlaut, Nr. 18); N4175 nennt die Anlaute in allen Stufen einheitlich (F10, ungeklaert). Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 2. Die Zeilen zeigen nur die Reimbuchstaben, deren Lesung von Stufe 3 abweicht.
+Uebrige Zeilen wie Standard. Die Anlautbuchstaben sind gleich. Nach Wikipedia en hat Stufe 2 nur 19 Anlaute (ohne Nullanlaut, Nr. 18); N4175 nennt die Anlaute in allen Stufen einheitlich (F10, ungeklaert). Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 2. Die Zeilen zeigen nur die Reimbuchstaben, deren Lesung von Stufe 3 abweicht.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 𖬀 | [ẽˀ˩], [eŋˀ˩] | keem | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 2 | 𖬁 | [ẽ˧], [eŋ˧] | kee | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 3 | 𖬂 | [iˀ˩] | kim | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 4 | 𖬃 | [i˧] | ki | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 5 | 𖬄 | [au̯ˀ˩] | kaum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 6 | 𖬅 | [au̯˧] | kau | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 7 | 𖬆 | [uˀ˩] | kum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 8 | 𖬇 | [u˧] | ku | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); N4175 und Unicode-Chart nennen ke (F9); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 9 | 𖬈 | [eˀ˩] | kem | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 10 | 𖬊 | [ai̯ˀ˩] | kaim | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 11 | 𖬋 | [ai̯˧] | kai | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 12 | 𖬏 | [aɨ̯˧] | kaw | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 13 | 𖬐 | [u̯əˀ˩] | kuam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 14 | 𖬑 | [u̯ə˧] | kua | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 15 | 𖬒 | [ɒˀ˩] | kom | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 16 | 𖬓 | [ɒ˨˩] | kog | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 17 | 𖬕 | [i̯ə˧] | kia | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 18 | 𖬖 | [aˀ˩] | kam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 19 | 𖬘 | [ɨˀ˩] | kwm | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
-| 20 | 𖬚 | [ãˀ˩] | kaam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 1 | 𖬀 | [ẽ˨˩] | keem | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 2 | 𖬁 | [ẽ˧] | kee | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 3 | 𖬂 | [i˨˩] | kim | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 4 | 𖬃 | [i˧] | ki | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 5 | 𖬄 | [au˨˩] | kaum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 6 | 𖬅 | [au˧] | kau | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 7 | 𖬆 | [u˨˩] | kum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 8 | 𖬇 | [u˧] | ku | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; N4175 und Unicode-Chart nennen ke (F9); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 9 | 𖬈 | [e˨˩] | kem | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 10 | 𖬊 | [ai˨˩] | kaim | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 11 | 𖬋 | [ai˧] | kai | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 12 | 𖬏 | [aɨ˧] | kaw | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 13 | 𖬐 | [ua˨˩] | kuam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 14 | 𖬑 | [ua˧] | kua | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 15 | 𖬒 | [ɔ˨˩] | kom | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 16 | 𖬓 | [ɔ˦˨] | kog | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; behaucht; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 17 | 𖬕 | [ia˧] | kia | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 18 | 𖬖 | [a˨˩] | kam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 19 | 𖬘 | [ɨ˨˩] | kwm | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 20 | 𖬚 | [ã˨˩] | kaam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2); IPA: Garellek und Esposito 2023, Tabelle 2 und Abschnitt 1.2; knarrend; Reim aa nicht in der Quelle, Wert Wikipedia en (Annahme); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+
+## Belegte Beispiele (RPA, Eingabe Option A)
+
+| Eingabe | Stufe 3 | Stufe 2 | Quelle |
+|---|---|---|---|
+| `kuv` | 𖬇 | 𖬆𖬲 | Wikipedia en, Satzbeispiel |
+| `kuv rau tshais rau koj noj` | 𖬇 𖬅𖬰𖬡 𖬋𖬲𖬪𖬰 𖬡 𖬒𖬲 𖬒𖬲𖬬 | siehe Hinweis in `pahawh-hmong.md` | Wikipedia en, Satzbeispiel; mit den Regeln aus scriptum.bplaced.net nachgebaut |
+| `phaj hauj hmoob` | 𖬖𖬲𖬝𖬵 𖬄𖬲𖬟 𖬌𖬣𖬵 | 𖬖𖬰𖬝𖬵 𖬄𖬶𖬟 𖬌𖬣𖬵 | pahawh.com, Wikipedia en, de.wikipedia |
 
 ## Noch nicht erfasst
 
