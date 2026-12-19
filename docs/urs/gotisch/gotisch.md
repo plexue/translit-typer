@@ -28,6 +28,7 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 | GO-E2 | Welche Eingabeumschrift gilt für 𐌸 und 𐍈 (GO-F1)? | Option A: `þ` und `ƕ` sowie die Digraphe `th` und `hw` (Code heute). Die Folgen 𐍄𐌷 und 𐌷𐍅 entstehen mit Trenner (`t+h`, `t\h`, `h+w`, `h\w`; ER-T1, ER-T2). | bestätigt (Nutzer, Option A, 2026-12-19); Trenner in `got`: Annahme (Gotisch steht nicht unter den Ausnahmen in ER-T10; nicht im Browser geprüft) | 2026-12-19 |
 | GO-E3 | Wie werden Zahlzeichen behandelt (GO-F2)? | Option A: Ziffern bleiben unverändert (ER-Z4, Code heute). Das Schema erzeugt keine Zahlzeichen; die Zahlenwerte der Buchstaben stehen nur in der Zeichenliste. | bestätigt (Nutzer, Option A, 2026-12-19) | 2026-12-19 |
 | GO-E4 | Wie werden Satzzeichen und Worttrenner behandelt (GO-F3)? | Option A: Satzzeichen bleiben unverändert (Code heute). Der Mittelpunkt · und der Doppelpunkt : kommen so durch, wie sie eingegeben werden; das Schema erzeugt keine eigenen Satzzeichen. | bestätigt (Nutzer, Option A, 2026-12-19) | 2026-12-19 |
+| GO-E5 | Was geschieht mit 𐍁 (90) und 𐍊 (900) (GO-F5)? | Option A: Das Schema erzeugt beide Zeichen nicht (Code heute). In der Zeichenliste steht Eingabe "-" (ZL-Z9). Wer sie braucht, fügt sie direkt ein. | bestätigt (Nutzer, Option A, 2026-12-19); Weitergabe direkt eingefügter Zeichen: Annahme (nicht geprüft) | 2026-12-19 |
 
 ## Hinweise
 
@@ -37,6 +38,7 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 - `th` und `hw` bilden immer den Digraph. Wer 𐍄𐌷 oder 𐌷𐍅 braucht, setzt einen Trenner (GO-E2).
 - Ziffern bleiben unverändert (GO-E3). Belegt ist die Schreibung von Zahlen als Buchstaben zwischen Mittelpunkten oder mit Überstrich, ohne Trennung bis 999; sie ist nicht Teil des Schemas.
 - Satzzeichen bleiben unverändert (GO-E4). Nach dem Unicode-Standard (Kapitel 8.9, Ausschnitt) hat Gotisch keine eigenen Satzzeichen; die Handschriften trennen Phrasen mit Leerzeichen, Mittelpunkt U+00B7 oder Doppelpunkt U+003A.
+- 𐍁 und 𐍊 haben keinen Lautwert und kommen nur in Zahlen vor; das Schema erzeugt sie nicht (GO-E5).
 - Das Schema besteht bereits; die URS wird nach dem Bestand angelegt. Weicht der Code später von der URS ab, gilt die URS.
 
 ## Offene Punkte
@@ -47,3 +49,4 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 - Beispiele in der Zeichenliste: Zeilen mit "offen" brauchen ein belegtes Wort (ZL-B11).
 - Issue #666 nennt Gotisch "Neue Schrift" (Labels `enhancement`, `perplexity`); die URS behandelt es als Bestandssystem. Anpassung von Label und Text steht aus.
 - GO-E2: Wirkung der Trenner `+` und `\` in `got` im Browser nicht geprüft.
+- GO-E5: Ob direkt eingefügte Zeichen 𐍁 und 𐍊 unverändert durchkommen, ist nicht geprüft.
