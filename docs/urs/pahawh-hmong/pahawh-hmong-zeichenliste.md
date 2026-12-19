@@ -2,11 +2,11 @@
 
 Datum: 2026-12-19. Issue: #638. Status: Entwurf. Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11.
 
-Quellen der Zuordnung: en.wikipedia.org: Pahawh Hmong (Tabelle "Consonants", vollstaendig gelesen). Quellen der Beispiele: noch keine gelesen (ZL-B12: Erstquellen in Pahawh fehlen). Links languages.fandom.com und eurphon.info: nicht geprueft.
+Quellen der Zuordnung: en.wikipedia.org: Pahawh Hmong (Tabellen "Consonants", "Tone values of bare rimes" und "Vowels"; Stufe 2 und 3). Stufe 3 ist Standard, Stufe 2 Variante (E6, E7 in `pahawh-hmong.md`). Quellen der Beispiele: noch keine gelesen (ZL-B12: Erstquellen in Pahawh fehlen). Links languages.fandom.com und eurphon.info: nicht geprueft.
 
 Die Spalte Eingabe steht auf "-", bis die Eingabe entschieden ist (F2). IPA steht ohne die Bindestriche der Quelle; das ASCII-g der Quelle ist als ɡ (U+0261) geschrieben (ZL-Z11).
 
-## Stufen 2 bis 4: Anlautbuchstaben (Grundform ohne Diakritikum)
+## Stufe 3 (Standard): Anlautbuchstaben (Grundform ohne Diakritikum)
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -31,8 +31,70 @@ Die Spalte Eingabe steht auf "-", bis die Eingabe entschieden ist (F2). IPA steh
 | 19 | 𖬮 | [s] | x | - | - | Wikipedia en, Consonants (Xau); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 | 20 | 𖬯 | [c] | c | - | - | Wikipedia en, Consonants (Cau); heute: nicht im Schema | - | Entwurf (2026-12-19) |
 
+## Stufe 3 (Standard): Reimbuchstaben ohne Diakritikum
+
+Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 3.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 21 | 𖬀 | [ẽ˥], [eŋ˥] | keeb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 22 | 𖬁 | [ẽ˨˦], [eŋ˨˦] | keev | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 23 | 𖬂 | [i˥] | kib | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 24 | 𖬃 | [i˨˦] | kiv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 25 | 𖬄 | [au̯˥] | kaub | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 26 | 𖬅 | [au̯˨˦] | kauv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 27 | 𖬆 | [u˥] | kub | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 28 | 𖬇 | [u˨˦] | kuv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 29 | 𖬈 | [e˥] | keb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 30 | 𖬉 | [e˨˦] | kev | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 31 | 𖬊 | [ai̯˥] | kaib | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 32 | 𖬋 | [ai̯˨˦] | kaiv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 33 | 𖬌 | [ɒ̃˥], [ɒŋ˥] | koob | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 34 | 𖬍 | [ɒ̃˨˦], [ɒŋ˨˦] | koov | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 35 | 𖬎 | [aɨ̯˥] | kawb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 36 | 𖬏 | [aɨ̯˨˦] | kawv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 37 | 𖬐 | [u̯ə˥] | kuab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 38 | 𖬑 | [u̯ə˨˦] | kuav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 39 | 𖬒 | [ɒ˥] | kob | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 40 | 𖬓 | [ɒ˨˦] | kov | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 41 | 𖬔 | [i̯ə˥] | kiab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 42 | 𖬕 | [i̯ə˨˦] | kiav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 43 | 𖬖 | [a˥] | kab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 44 | 𖬗 | [a˨˦] | kav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 45 | 𖬘 | [ɨ˥] | kwb | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 46 | 𖬙 | [ɨ˨˦] | kwv | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 47 | 𖬚 | [ã˥] | kaab | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 48 | 𖬛 | [ã˨˦] | kaav | - | - | Wikipedia en, Tone values of bare rimes (Stufe 3) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+
+## Stufe 2 (Variante): abweichende Zeilen
+
+Uebrige Zeilen wie Standard. Die Anlautbuchstaben sind gleich; ein Nullanlaut (Nr. 18) fehlt in Stufe 2 (Wikipedia en: 19 statt 20 Anlaute). Latein nennt das Tonlesen des Zeichens ohne Diakritikum in Stufe 2. Die Zeilen zeigen nur die Reimbuchstaben, deren Lesung von Stufe 3 abweicht.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖬀 | [ẽˀ˩], [eŋˀ˩] | keem | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 2 | 𖬁 | [ẽ˧], [eŋ˧] | kee | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 3 | 𖬂 | [iˀ˩] | kim | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 4 | 𖬃 | [i˧] | ki | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 5 | 𖬄 | [au̯ˀ˩] | kaum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 6 | 𖬅 | [au̯˧] | kau | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 7 | 𖬆 | [uˀ˩] | kum | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 8 | 𖬇 | [u˧] | ku | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 9 | 𖬈 | [eˀ˩] | kem | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 10 | 𖬊 | [ai̯ˀ˩] | kaim | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 11 | 𖬋 | [ai̯˧] | kai | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 12 | 𖬏 | [aɨ̯˧] | kaw | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 13 | 𖬐 | [u̯əˀ˩] | kuam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 14 | 𖬑 | [u̯ə˧] | kua | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 15 | 𖬒 | [ɒˀ˩] | kom | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 16 | 𖬓 | [ɒ˨˩] | kog | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 17 | 𖬕 | [i̯ə˧] | kia | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 18 | 𖬖 | [aˀ˩] | kam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 19 | 𖬘 | [ɨˀ˩] | kwm | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+| 20 | 𖬚 | [ãˀ˩] | kaam | - | - | Wikipedia en, Tone values of bare rimes (Stufe 2) und Vowels (IPA); heute: nicht im Schema | - | Entwurf (2026-12-19) |
+
 ## Noch nicht erfasst
 
-- Abschnitt je Stufe fuer die 26 Reimbuchstaben (Stufe 2 und 3) und die Reime der Stufe 4.
-- Toene und Diakritika (U+16B30 bis U+16B36), Anlautvarianten mit Punkt und Haken (60 Anlaute).
-- Ziffern, Zeichen, Rechenzeichen, Logographen, Clanzeichen (Umfang: F5).
+- Reime der Stufen 1 und 4 (F1: Stufe 1 und 4 nicht entschieden).
+- Reimbuchstaben mit Diakritikum (Stufe 2 und 3), Toene und Diakritika (U+16B30 bis U+16B36), Anlautvarianten mit Punkt und Haken (60 Anlaute). Quelle: N4175, Abschnitt 6.0 (nur Ausschnitt gelesen).
+- Ziffern, Zeichen, Rechenzeichen, Logographen, Clanzeichen (Umfang: F5). Die Null ist in Stufe 3 U+16B5A, in Stufe 2 U+16B50 (N4175).
