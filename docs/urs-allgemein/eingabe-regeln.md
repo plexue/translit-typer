@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-12. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, 2026-12-19; übrige Einträge 2026-12-12). Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern; siehe `README.md`.
 
 ## Trenner
 
@@ -9,9 +9,9 @@ Auftrag des Nutzers (2026-12-04) im Gespräch zur Fula-Zeichenliste (#210): "kol
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | ER-T1 | Wie werden Kollisionen bei Digraphen aufgelöst? | Ein Trenner zwischen den Tasten verhindert die Digraph-Bildung. Beispiel: `b+h` oder `b\h` ergibt b und h einzeln, nicht das Zeichen für `bh`. | bestätigt (Auftrag) | 2026-12-04 |
-| ER-T2 | Welche Zeichen sind Trenner? | `+` und der Backslash, beide mit derselben Rolle. Die Regel gilt global, nicht nur für Fula. | bestätigt (Auftrag) | 2026-12-04 |
+| ER-T2 | Welche Zeichen sind Trenner? | `+` und der Backslash, beide mit derselben Rolle. Die Regel gilt global, nicht nur für Fula. Im Editor gilt zuerst der Markdown-Escape (`docs/urs/editor/editor.md` E19). | bestätigt (Auftrag); Verweis ergänzt 2026-12-19 | 2026-12-04 |
 | ER-T3 | Wie verträgt sich der Trenner `+` mit dem Präfix `+` der N'Ko-Kürzel (`+dg`, `+nw`, `+h`, `+l` und weitere)? | Offen. Siehe Issue #212 (Meilenstein 1.8.7). | offen | 2026-12-04 |
-| ER-T4 | Ausnahmen von ER-T2 | X-SAMPA (`xs`): `+` und `\` sind dort eigene Zeichen (`_+`, `h\`). Zu Hangul und Kana siehe ER-T13. | bestätigt (X-SAMPA, Nutzer 2026-12-03) | 2026-12-04 |
+| ER-T4 | Ausnahmen von ER-T2 | X-SAMPA (`xs`): `+` und `\` sind dort eigene Zeichen (`_+`, `h\`). Zu Hangul und Kana siehe ER-T13. Im Editor folgt `xs` der allgemeinen Backslash-Regel (`docs/urs/editor/editor.md` E19). | bestätigt (X-SAMPA, Nutzer 2026-12-03); Verweis ergänzt 2026-12-19 | 2026-12-04 |
 | ER-T5 | Echtes Plus | `\+` oder `++` ergibt ein Pluszeichen. Ergänzt durch ER-T14. | Annahme (Nutzer nannte beides als möglich) | 2026-12-04 |
 | ER-T6 | Schemata, in denen `+` schon eine Aufgabe hat | Siehe Abschnitt "Belegung von `+` im Code". Dort gilt `+` nicht als Trenner, bis eine Lösung entschieden ist; `\` bleibt Trenner. Für die in ER-T8 bis ER-T10 genannten Schemata ist die Lösung entschieden. | Entwurf | 2026-12-04 |
 | ER-T7 | Arabisch (Chat-Alphabet), Persisch mit Vokalen und Meetei Mayek | Entschieden in ER-T8 und ER-T9, siehe Issue #216. | bestätigt (Nutzer) | 2026-12-04 |
@@ -90,7 +90,7 @@ Belegung von `#` im Code:
 | `hung` (`35l`, `47k`) | `#` plus Zahl 1 bis 999999 ergibt Rovás-Zahlzeichen (U+10CFA bis U+10CFF); kollidiert mit ER-Z1 |
 | `ar` (`25-near-east`) | `#k #y #T #D #r #n #h #e #H` sind persische und Urdu-Buchstaben; kollidiert nicht mit `#` vor Ziffern |
 | `bo` | `#` allein ist das Anfangszeichen ༅; kollidiert nicht mit `#` vor Ziffern |
-| Markdown-Modus | `#` am Zeilenanfang leitet eine Überschrift ein; Kollision bei `#12` am Zeilenanfang noch offen |
+| Markdown-Modus | `#` am Zeilenanfang leitet eine Überschrift ein; im Editor bleibt `#12` am Zeilenanfang Taste, und `# ` mit Leerzeichen ist die Überschrift (`docs/urs/editor/editor.md` E17) |
 
 Abweichungen zwischen URS und Code:
 
@@ -112,7 +112,7 @@ Nicht gelesen für die Bestandsaufnahme: `00*`, `02`, `04`, `05`, `06` bis `08`,
 - ER-K2: Arabisch (`ar`, `arn`): Gilt URS A3 (`#` ergibt Schriftziffern) oder ER-Z1 (`#` ergibt westliche)? Die Entscheidung ersetzt A3.
 - ER-K3: `hung`: Bleibt `#` plus Zahl für Rovás-Zahlzeichen, oder gilt ER-Z1, und die Rovás-Zahlen bekommen ein anderes Präfix?
 - ER-K4: Ziffernform für `kkar`, `shi`, `ks`, `sw`: erweitert (۰ bis ۹) oder arabisch-indisch (٠ bis ٩)? `ugar` bleibt bei ASCII.
-- ER-K5: Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus (`#` am Zeilenanfang).
+- ER-K5: Entschieden (Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus), siehe `docs/urs/editor/editor.md` E17.
 - ER-Z3 bis ER-Z6 bestätigen oder ändern.
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.
