@@ -16,5 +16,5 @@ Datum: 2026-12-19. Issue: #638. Status: offen. Keine Frage ist entschieden. Vor 
 | F10 | Hat Stufe 2 19 Anlaute ohne Nullanlaut (Wikipedia en) oder 20 wie in allen Stufen (N4175: Anlaute einheitlich)? Der Omniglot-Chart (pahawh.xls) ist nicht gelesen. | offen |
 | F11 | Reim `oo` in Stufe 2: U+16B0D bloß `koov` (Tabelle der bloßen Reime, N4175, Omniglot-Chart) oder `koo` (Phonologietabelle von Wikipedia en)? Die Zeichenliste folgt den drei uebereinstimmenden Quellen. | offen |
 | F12 | IPA fuer Reime und Toene: Garellek und Esposito 2023 (Tabelle 2) statt Wikipedia en. | Entwurf (E9); Bestaetigung steht aus |
-| F13 | RPA-Zuordnung der 60 Anlaute und 28 Reime (Spalte Eingabe): Entwurf mit Beispielen. | offen |
+| F13 | RPA-Zuordnung der 60 Anlaute und 28 Reime (Spalte Eingabe): Entwurf mit Beispielen. | teilweise entschieden: Vokalanfang automatisch (E10), vier Anlaute ohne RPA mit `ng`, `ndl`, `ndlh` (E11). Offen: `d` und `dl` (gleiche Zeichen?) und die Eingabespalte der 60 Anlaute und 28 Reime. |
 | F14 | Reim `aa` (U+16B1A, U+16B1B): Gehoert er nur zu Hmong Njua? Garellek und Esposito deckt White Hmong ab und nennt ihn nicht. | offen |
