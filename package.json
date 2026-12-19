@@ -7,7 +7,9 @@
     "test": "node --test tests/",
     "golden": "node tools/make-golden.js",
     "help": "node tools/build-help.js",
-    "help:check": "node tools/build-help.js --check"
+    "help:check": "node tools/build-help.js --check",
+    "build:editor": "node tools/build-editor.js",
+    "check:editor": "node tools/build-editor.js --check"
   },
   "version": "1.8.7",
   "license": "MIT",
