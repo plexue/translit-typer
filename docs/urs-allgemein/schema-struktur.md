@@ -1,6 +1,6 @@
 # Struktur von src/, Entscheidungen
 
-Stand: 2026-12-19 (SS-S1, SS-S3 und SS-S4 geändert, 2026-12-19; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
+Stand: 2026-12-19 (SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
 
 Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand `4f58d520`): Die Dateien sind nach Art statt nach Schrift sortiert, die Reihenfolge steckt in Nummernpräfixen (`35z-` kommt fünfmal vor), und eine Schrift liegt auf mehrere Dateien verteilt (Beispiel Thai-Paiboon: `35z-thai-paiboon.js`, `35z-thai-paiboon-dict.js`, `39x-thai-paiboon-texts.js`, `47s-thai-paiboon-register.js`). Auftrag des Nutzers (2026-12-16): Vorschläge 1 bis 4 "Ja", Umsetzung gewünscht (Termin siehe SS-S5).
 
@@ -13,6 +13,7 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 | SS-S3 | Wie wird die Ladereihenfolge festgelegt? | Für die JSON-Schemadateien gibt es keine Ladereihenfolge; sie laden unabhängig voneinander. Das Manifest `src/schemes/manifest.json` ist nur die Auswahlliste des Editors (`docs/urs/editor/editor.md` E12). Das Build-Manifest für Engines und noch bestehende Module bleibt davon getrennt. | bestätigt (Nutzer) 2026-12-16; geändert 2026-12-19 (Nutzer, `docs/urs/editor/editor-fragen.md` F1) | 2026-12-16 |
 | SS-S4 | Wo stehen `REGIONS` und `SCRIPTGROUPS`? | In der Schemadatei der Schrift, nicht in eigenen Sammeldateien. Region und Schriftgruppe stehen auch im Manifest-Eintrag (`docs/urs/editor/editor.md` E12). | bestätigt (Nutzer) 2026-12-16; geändert 2026-12-19 (Nutzer, `docs/urs/editor/editor-fragen.md` F1) | 2026-12-16 |
 | SS-S5 | Bis wann? | Zielwert 31.12.2026; das Datum ist sekundär (Nutzer, 2026-12-16). Meilenstein 1.8.6. | Annahme | 2026-12-16 |
+| SS-S6 | Wann wird auf JSON umgestellt? | Neue Schriften ab Meilenstein 1.8.6 als JSON, Bestandsschriften schrittweise bis 1.9.9; bis dahin gibt es im Editor zwei Ladewege (JSON und `engine.js`; `docs/urs/editor/editor.md` E11). Für die Bestandsschriften geht dieser Termin SS-S5 vor. | bestätigt (Nutzer, `docs/urs/editor/editor-fragen.md` F1, Option B) | 2026-12-19 |
 
 ## Hinweise
 
