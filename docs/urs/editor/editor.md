@@ -10,7 +10,7 @@ Issue: #647. Meilenstein: 1.9.9 (Auftrag des Nutzers, 2026-12-19). Das Ziel des 
 - Der Markdown-Modus nutzt dasselbe Eingabefeld; die Ausgabe ist eine gerenderte Vorschau (`mdOut`, eigener Parser in `script.js`). Nur der Text wird umgewandelt, nie die Syntax.
 - `convert(text, id, opts)` verarbeitet den ganzen Text und hat keinen Zustand zwischen Aufrufen. Der Worker (`worker.js`) lädt `engine.js`.
 - `engine.js` entsteht durch Aneinanderhängen aller Dateien in `src/` (`tools/build-engine.js`). Eine neue Schrift braucht heute einen Neubau.
-- Quellen, vollständig gelesen: README, `core.js`, `worker.js`, `tools/build-engine.js`, `src/47-interface.js`, `src/49-generic.js`, `src/26-tibetan.js`, `docs/urs-allgemein/eingabe-regeln.md`, `hilfe-und-schema.md`, `schema-struktur.md`, `schema-grundsaetze.md`, `docs/urs/editor/editor-fragen.md`. Ausschnitt: `index.html` (Blob 8f3d29d3, Ende abgeschnitten), `script.js` (Blob 498a5d4e; Markdown-Teil vollständig, ab dem Block "Sprachauswahl" abgeschnitten). Nicht gelesen: `docs/urs-allgemein/aufbau.md`, `zeichenlisten.md`, Build und Tests, Registrierdateien, `sw.js`, `style.css`.
+- Quellen, vollständig gelesen: README, `core.js`, `worker.js`, `tools/build-engine.js`, `src/47-interface.js`, `src/49-generic.js`, `src/26-tibetan.js`, `docs/urs-allgemein/eingabe-regeln.md`, `hilfe-und-schema.md`, `schema-struktur.md`, `schema-grundsaetze.md`, `aufbau.md` (Blob 8747b5af), `docs/urs/editor/editor-fragen.md`. Ausschnitt: `index.html` (Blob 8f3d29d3, Ende abgeschnitten), `script.js` (Blob 498a5d4e; Markdown-Teil vollständig, ab dem Block "Sprachauswahl" abgeschnitten). Nicht gelesen: `zeichenlisten.md`, Build und Tests, Registrierdateien, `sw.js`, `style.css`.
 
 ## Entscheidungen
 
