@@ -26,13 +26,18 @@ Belegt aus `src/05-syllabic.js` (SHA 7f8ddb6e, vollständig gelesen):
 
 ## Hinweise
 
-- Der Omniglot-Beispieltext (Ausschnitt gelesen) weicht vom Schema ab: w-Silben (Schema ᐏ, Omniglot ᐎ), `kw` (Schema ᑲᐧ, Omniglot ᑾ), `sh` (Schema nicht erzeugbar, Omniglot ᔑ) und der Punkt am Satzende (Omniglot ᙮). Siehe CR-F1 und CR-F3.
-- Omniglot nennt fünf Dialekte (East, Moose, Plains, Swampy, Woods). Welcher Dialekt Grundlage ist, ist nicht geklärt (CR-F2).
+Quellen (alle am 2026-12-19 nur als Ausschnitt gelesen): WP = Wikipedia, Western Cree syllabics; UR = University of Regina, "Cree: Language of the Plains"; ALA = Algonquian Linguistic Atlas, "nēhiýawēwin / Plains Cree"; OG = Omniglot, Cree Syllabics.
+
+- Die Zeichenreihen des Schemas stimmen mit der Tabelle der Western Cree syllabics (WP) überein: Vokale, die neun Konsonantenreihen einschließlich der w-Reihe (ᐍ ᐏ ᐑ ᐓ ᐕ ᐘ ᐚ) und die Endzeichen ᑊ ᐟ ᐠ ᐨ ᒼ ᐣ ᐢ ᐦ ᐤ. WP gilt für Plains, Woods und westliches Swampy Cree.
+- Abweichung bei finalem y: Das Schema erzeugt ᐩ, WP führt ᕀ (auch ᐝ). Siehe CR-F4.
+- Der Omniglot-Text schreibt wi als ᐎ; dieses Zeichen steht in der WP-Tabelle nicht, das Schema (ᐏ) stimmt mit WP überein. Bei `kw` schreibt Omniglot ᑾ. Der WP-Beispieltext schreibt w nach Konsonant als Teil eines Zeichens (ᒁ in pîkiskwâtikot, ᑘ in itwêyit); das Schema setzt dafür den Punkt (ᑳᐧ, ᑌᐧ). Der Punkt am Satzende ist in WP und OG ᙮, im Schema bleibt `.`. Siehe CR-F1 und CR-F3.
+- `sh` kommt in der WP-Tabelle nicht vor; Omniglot schreibt es mit ᔑ (CR-F1).
+- IPA nach WP: `i` /ɪ/, `a` /ə/, `o` /o~ʊ/, `ô` /oː~uː/, `c` /t͡s/. Die erste Fassung (`c` als /t͡ʃ/) war eine falsche Annahme und ist ersetzt.
+- Omniglot nennt fünf Dialekte (East, Moose, Plains, Swampy, Woods). Welcher Dialekt Grundlage ist, ist nicht geklärt (CR-F2); das Schema folgt der Tabelle der Western Cree syllabics.
+- Beispiele: 70 von 81 Zeilen haben ein belegtes Wort (SRO aus WP, UR, ALA oder OG); die Schreibung in Silbenschrift ist die Ausgabe des Schemas (ZL-B4), von Hand berechnet und in der App nicht geprüft. Für 11 Zeichen (Nr. 3, 17, 19, 32, 33, 34, 46, 50, 57, 59, 68) wurde in diesen Quellen kein Wort ohne w-Punkt gefunden; dort steht "-".
 
 ## Offene Punkte
 
-- Nicht gelesen: Wikipedia, Unicode-Block, Erstquellen nach ZL-B12, `hilfe-und-schema.md`, `schema-grundsaetze.md`. Omniglot nur als Ausschnitt.
-- IPA in der Zeichenliste ist Annahme.
+- Nicht gelesen: Unicode-Block, Erstquellen nach ZL-B12 (Medien in Cree-Silbenschrift), `hilfe-und-schema.md`, `schema-grundsaetze.md`. WP, UR, ALA und OG nur als Ausschnitt.
 - Die Spalte Regel enthält eine Beschreibung; die Regeltypen nach `HS-W6` sind nicht gelesen.
-- Beispiele stehen nur dort, wo der Omniglot-Text sie belegt; sonst "-" (Abweichung von ZL-B6).
 - Zeichenliste: `cree-zeichenliste.md`. Fragen: `cree-fragen.md`.
