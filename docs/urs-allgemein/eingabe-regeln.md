@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-12. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -9,9 +9,9 @@ Auftrag des Nutzers (2026-12-04) im Gespräch zur Fula-Zeichenliste (#210): "kol
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | ER-T1 | Wie werden Kollisionen bei Digraphen aufgelöst? | Ein Trenner zwischen den Tasten verhindert die Digraph-Bildung. Beispiel: `b+h` oder `b\h` ergibt b und h einzeln, nicht das Zeichen für `bh`. | bestätigt (Auftrag) | 2026-12-04 |
-| ER-T2 | Welche Zeichen sind Trenner? | `+` und der Backslash, beide mit derselben Rolle. Die Regel gilt global, nicht nur für Fula. | bestätigt (Auftrag) | 2026-12-04 |
+| ER-T2 | Welche Zeichen sind Trenner? | `+` und der Backslash, beide mit derselben Rolle. Die Regel gilt global, nicht nur für Fula. Im Editor gilt zuerst der Markdown-Escape (`docs/urs/editor/editor.md` E19). | bestätigt (Auftrag); Verweis ergänzt 2026-12-19 | 2026-12-04 |
 | ER-T3 | Wie verträgt sich der Trenner `+` mit dem Präfix `+` der N'Ko-Kürzel (`+dg`, `+nw`, `+h`, `+l` und weitere)? | Offen. Siehe Issue #212 (Meilenstein 1.8.7). | offen | 2026-12-04 |
-| ER-T4 | Ausnahmen von ER-T2 | X-SAMPA (`xs`): `+` und `\` sind dort eigene Zeichen (`_+`, `h\`). Zu Hangul und Kana siehe ER-T13. | bestätigt (X-SAMPA, Nutzer 2026-12-03) | 2026-12-04 |
+| ER-T4 | Ausnahmen von ER-T2 | X-SAMPA (`xs`): `+` und `\` sind dort eigene Zeichen (`_+`, `h\`). Zu Hangul und Kana siehe ER-T13. Im Editor folgt `xs` der allgemeinen Backslash-Regel (`docs/urs/editor/editor.md` E19). | bestätigt (X-SAMPA, Nutzer 2026-12-03); Verweis ergänzt 2026-12-19 | 2026-12-04 |
 | ER-T5 | Echtes Plus | `\+` oder `++` ergibt ein Pluszeichen. Ergänzt durch ER-T14. | Annahme (Nutzer nannte beides als möglich) | 2026-12-04 |
 | ER-T6 | Schemata, in denen `+` schon eine Aufgabe hat | Siehe Abschnitt "Belegung von `+` im Code". Dort gilt `+` nicht als Trenner, bis eine Lösung entschieden ist; `\` bleibt Trenner. Für die in ER-T8 bis ER-T10 genannten Schemata ist die Lösung entschieden. | Entwurf | 2026-12-04 |
 | ER-T7 | Arabisch (Chat-Alphabet), Persisch mit Vokalen und Meetei Mayek | Entschieden in ER-T8 und ER-T9, siehe Issue #216. | bestätigt (Nutzer) | 2026-12-04 |
@@ -90,7 +90,7 @@ Belegung von `#` im Code:
 | `hung` (`35l`, `47k`) | `#` plus Zahl 1 bis 999999 ergibt Rovás-Zahlzeichen (U+10CFA bis U+10CFF); kollidiert mit ER-Z1 |
 | `ar` (`25-near-east`) | `#k #y #T #D #r #n #h #e #H` sind persische und Urdu-Buchstaben; kollidiert nicht mit `#` vor Ziffern |
 | `bo` | `#` allein ist das Anfangszeichen ༅; kollidiert nicht mit `#` vor Ziffern |
-| Markdown-Modus | `#` am Zeilenanfang leitet eine Überschrift ein; Kollision bei `#12` am Zeilenanfang noch offen |
+| Markdown-Modus | `#` am Zeilenanfang leitet eine Überschrift ein; im Editor bleibt `#12` am Zeilenanfang Taste, und `# ` mit Leerzeichen ist die Überschrift (`docs/urs/editor/editor.md` E17) |
 
 Abweichungen zwischen URS und Code:
 
@@ -101,6 +101,15 @@ Zentraler Hebel (Beobachtung, keine Entscheidung): `convertScheme` in `src/49-ge
 
 Nicht gelesen für die Bestandsaufnahme: `00*`, `02`, `04`, `05`, `06` bis `08`, `14`, `16`, `19` bis `21`, `30` bis `33b`, `35a`, `35b`, `35d`, `35i` bis `35k`, `35u` bis `35z`, `36a`, `41` bis `46`, `48*`, `engine.js`, die Tests außer den Fragmenten.
 
+## Puffer
+
+Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/editor/editor.md` E16 und E26). Der Puffer ist das Wort, das beim Tippen noch nicht festgeschrieben ist.
+
+| Nr. | Frage | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| ER-P1 | Wie wird die Einheit des Festschreibens je Schema festgelegt? | Im Kopf der Schrift-URS steht das Feld `Puffereinheit` mit den Werten `wort`, `silbe` und `wort-auswahl`. Ohne Eintrag gilt `wort`. Der Generator übernimmt das Feld in die Schemadaten. | bestätigt (Nutzer, F4 Option B; Feld Option A) | 2026-12-19 |
+| ER-P2 | Welche Schemata brauchen eine andere Einheit als `wort`? | Der Prototyp (F6) prüft Rota, Laotisch, Mongolisch, Hangul, Myanmar, Khmer und Thai; alle anderen Schemata gelten als `wort`. Das Ergebnis geht in die jeweilige Schrift-URS. Als Beispiele nennt `editor.md` E16 Tibetisch (`silbe`) und Thai Paiboon (`wort-auswahl`); Thai gilt im Prototyp zunächst wie `wort` mit dem ersten Treffer (E26). | bestätigt (Nutzer, F4 Frage 2 Option C) | 2026-12-19 |
+
 ## Offene Punkte
 
 - ER-T3: Zusammenspiel mit der N'Ko-Eingabe; Kollisionen mit der bestehenden Eingabe sind nicht geprüft (#212).
@@ -108,11 +117,12 @@ Nicht gelesen für die Bestandsaufnahme: `00*`, `02`, `04`, `05`, `06` bis `08`,
 - Ob die Regel in allen bestehenden Schriftsystemen gilt, ist nicht geprüft. Nicht gelesen: `convertPerso` (`sd`, `pnb`, `bsar`) und alle Konverter-Typen außer Generic, Abugida, Syllabic, Myanmar, Khmer, Mongolisch, Tibetisch, Meetei, Arabisch B und Persisch mit Vokalen.
 - ER-T10 und ER-T14 nennen unterschiedliche Listen von Schemata mit eigener Belegung von `+` (T10: `nko`, `si`; T14: `ko`). Abgleich nicht geprüft.
 - ER-T16: Code und Tests in Issue #330.
+- ER-P2: Ergebnis der Erhebung durch den Prototyp (`docs/urs/editor/editor-fragen.md` F4).
 - ER-K1: Die Schemata der zweiten Bestandstabelle (eigene Ziffern vorhanden, heute unverändert) auf eigene Ziffern umstellen, auch wo der Alltag westliche nutzt (Hindi, Telugu, Thai)? Oder nur eine Auswahl?
 - ER-K2: Arabisch (`ar`, `arn`): Gilt URS A3 (`#` ergibt Schriftziffern) oder ER-Z1 (`#` ergibt westliche)? Die Entscheidung ersetzt A3.
 - ER-K3: `hung`: Bleibt `#` plus Zahl für Rovás-Zahlzeichen, oder gilt ER-Z1, und die Rovás-Zahlen bekommen ein anderes Präfix?
 - ER-K4: Ziffernform für `kkar`, `shi`, `ks`, `sw`: erweitert (۰ bis ۹) oder arabisch-indisch (٠ bis ٩)? `ugar` bleibt bei ASCII.
-- ER-K5: Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus (`#` am Zeilenanfang).
+- ER-K5: Entschieden (Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus), siehe `docs/urs/editor/editor.md` E17.
 - ER-Z3 bis ER-Z6 bestätigen oder ändern.
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.
