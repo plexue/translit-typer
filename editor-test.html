@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor-Prototyp (#648)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: 8px; }
+h1 { font-size: 16px; margin: 0 0 8px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.bar button, .bar select { font-size: 16px; padding: 6px 10px; }
+#editor { border: 1px solid #888; }
+#editor .cm-editor { min-height: 40vh; font-size: 20px; }
+.cm-puffer { text-decoration: underline; background: rgba(255, 200, 0, 0.3); }
+#status, #log { font-family: monospace; font-size: 12px; white-space: pre-wrap; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<h1>Editor-Prototyp (#648), nur Test, nicht Teil der App</h1>
+<div class="bar">
+  <label>Schema
+    <select id="schema">
+      <option value="hi">hi - Hindi (Devanagari)</option>
+      <option value="ar">ar - Arabisch</option>
+      <option value="fa">fa - Persisch</option>
+      <option value="he">he - Hebr&#xE4;isch</option>
+      <option value="ko">ko - Koreanisch (Hangul)</option>
+      <option value="th">th - Thai</option>
+      <option value="thp">thp - Thai (Paiboon)</option>
+      <option value="lo">lo - Laotisch</option>
+      <option value="mnt">mnt - Mongolisch</option>
+      <option value="my">my - Myanmar</option>
+      <option value="km">km - Khmer</option>
+      <option value="bo">bo - Tibetisch</option>
+    </select>
+  </label>
+  <label>Einheit
+    <select id="unit">
+      <option value="wort">wort</option>
+      <option value="silbe">silbe</option>
+    </select>
+  </label>
+  <button id="latin" type="button">Latein</button>
+  <button id="clear" type="button">Leeren</button>
+  <button id="copy" type="button">Kopieren</button>
+</div>
+<div id="editor"></div>
+<pre id="status"></pre>
+<pre id="log"></pre>
+<script src="engine.js"></script>
+<script src="editor-bundle.js"></script>
+</body>
+</html>

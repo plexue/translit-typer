@@ -7,9 +7,17 @@
     "test": "node --test tests/",
     "golden": "node tools/make-golden.js",
     "help": "node tools/build-help.js",
-    "help:check": "node tools/build-help.js --check"
+    "help:check": "node tools/build-help.js --check",
+    "build:editor": "node tools/build-editor.js",
+    "check:editor": "node tools/build-editor.js --check"
   },
   "version": "1.8.7",
   "license": "MIT",
-  "description": "Live transliteration from Latin into more than 200 scripts"
+  "description": "Live transliteration from Latin into more than 200 scripts",
+  "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
+    "esbuild": "0.28.2"
+  }
 }
