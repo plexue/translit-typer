@@ -16,7 +16,7 @@ const res = esbuild.buildSync({
   logLevel: "warning",
   write: false
 });
-const out = res.outputFiles[0].text;
+const out = res.outputFiles[0].text.replace(/[^\x00-\x7f]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
 const norm = (s) => s.replace(/\r\n/g, "\n");
 if (process.argv.includes("--check")) {
   const same = fs.existsSync(outFile) && norm(fs.readFileSync(outFile, "utf8")) === norm(out);
