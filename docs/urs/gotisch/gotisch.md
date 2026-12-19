@@ -13,6 +13,13 @@ Gelesen am 2026-12-19: `src/30-historic-europe.js` (vollständig), `src/35-scrip
 - Die Tabelle kennt `th` und `þ` für 𐌸, `hw` und `ƕ` für 𐍈, `q` für 𐌵 und `j` für 𐌾.
 - Zahlzeichen und Satzzeichen kommen in der Tabelle nicht vor.
 
+Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeichenliste: `gotisch-zeichenliste.md`):
+
+- Die Tabelle deckt 25 der 27 Buchstaben des Blocks ab. Es fehlen 𐍁 (90) und 𐍊 (900); beide haben keinen Lautwert.
+- Es fehlen das Trema auf 𐌹 (Umschrift ï), Zahlzeichen sowie Interpunkt und Doppelpunkt.
+- Die Digraphe `th` und `hw` können nach Wiktionary mit den Folgen 𐍄𐌷 und 𐌷𐍅 kollidieren (GO-F1).
+- Die Wiktionary-Seiten schreiben die Längen unterschiedlich: "Gothic transliteration" nennt ā, ē, ū und ō, der Appendix nennt a, e, u und o (GO-F7).
+
 ## Entscheidungen
 
 | Nr. | Frage | Entscheidung | Status | Datum |
@@ -21,12 +28,15 @@ Gelesen am 2026-12-19: `src/30-historic-europe.js` (vollständig), `src/35-scrip
 
 ## Hinweise
 
-- Der Unicode-Block liegt vermutlich außerhalb der Grundebene (Annahme, nicht belegt); das betrifft die Zeichenregel für Code-Dateien.
-- Eine Zeichenliste (`gotisch-zeichenliste.md`) entsteht erst, wenn die Quellen gelesen sind.
+- Der Unicode-Block ist U+10330 bis U+1034F in der Supplementary Multilingual Plane, 27 Zeichen zugewiesen (Wikipedia "Gothic (Unicode block)", Ausschnitt). Das betrifft die Zeichenregel für Code-Dateien. `src/30-historic-europe.js` enthält die Zeichen direkt; ob die Datei unter ALTLASTEN fällt, ist nicht gelesen.
+- Schriftart: Noto Sans Gothic (Google Fonts, 40 Glyphen). Ob das kombinierende Trema (U+0308) abgedeckt ist, ist nicht geprüft (GO-F4).
+- Die Zeichenliste `gotisch-zeichenliste.md` besteht als Entwurf mit 30 Zeilen.
 - Das Schema besteht bereits; die URS wird nach dem Bestand angelegt. Weicht der Code später von der URS ab, gilt die URS.
 
 ## Offene Punkte
 
-- Quellen nach ZL-B12 (Wikipedia, Omniglot, Unicode-Block, Noto-Schriftart) nicht gelesen.
+- Quellen nach ZL-B12: Wikipedia, Wiktionary und Google Fonts nur als Ausschnitt gelesen; Omniglot nur als Ausschnitt; Erstquelle (Codex Argenteus) nicht gelesen.
 - Fragen: `gotisch-fragen.md`.
-- Abweichungen zwischen Code und URS werden erst nach der Zeichenliste bestimmt.
+- Abweichungen zwischen Code und URS werden bestimmt, sobald die Fragen entschieden sind.
+- Beispiele in der Zeichenliste: Zeilen mit "offen" brauchen ein belegtes Wort (ZL-B11).
+- Issue #666 nennt Gotisch "Neue Schrift" (Labels `enhancement`, `perplexity`); die URS behandelt es als Bestandssystem. Anpassung von Label und Text steht aus.
