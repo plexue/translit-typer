@@ -48,6 +48,7 @@ Auftrag des Nutzers (2026-12-19): "Urs pahawh Hmong erstellen" und "Erstelle den
 | E28 | Rueckrichtung | Die Rueckrichtung Pahawh nach RPA ist nicht Teil dieser URS. | bestaetigt (Nutzer: Variante A) | 2026-12-19 |
 | E29 | Null in Stufe 3 (F5) | E14 bleibt: `0` ergibt in beiden Stufen U+16B50. Der Konverter belaesst in Stufe 3 die gewoehnliche `0`; das Zeichen U+16B5A der Stufe 3 wird nicht erzeugt. | bestaetigt (Nutzer: Variante A, nach Pruefung des Konverters) | 2026-12-19 |
 | E30 | Regeltyp (F4) | Pahawh bekommt einen eigenen neuen Regeltyp fuer die Umstellung auf Reim vor Anlaut, stummes `k`, stummes `au` und das Trennen zusammengeschriebener Woerter (E8, E27). Der Regeltyp 8 (`xej`, Silbentabelle mit Segmentierung) bleibt unveraendert. Die Nummer ist offen (voraussichtlich 13; der Branch `docs-regeltyp-12-endkonsonant` ist nicht gelesen). Der Eintrag in `docs/urs-allgemein/hilfe-und-schema.md` (HS-W-Eintrag und Regeltyp-Abschnitt) folgt spaeter, weil jener Branch dieselbe Datei aendern koennte. Die Parameter des Typs sind Entwurf (F16). | bestaetigt (Nutzer: Option A, Eintrag spaeter); Parameter: Entwurf | 2026-12-19 |
+| E31 | Eingabe der Stufe 4 (F15) | Stufe 4 (dritte Variante, E16) nutzt dieselbe RPA-Eingabe wie Stufe 3; nur die Ausgabetabelle der Variante unterscheidet sich, wie bei Stufe 2. Es gibt keine eigenen Kurzformen fuer die Eingabe. Belegt ist nur: ein Buchstabe je Reim, ein Diakritikum je Ton, die Toene -b, -m, -d und -j wie in Stufe 3, die Anlaute unveraendert (Wikipedia en). Offen und nicht belegt: welche Diakritika die Toene -v, -Ø, -s und -g tragen (Wikipedia en nennt Zirkumflex, unterstrichenen Punkt, Tack und Trema; ein Spiegel von Wikipedia nennt statt des Tacks einen unterstrichenen Strich) und welche Unicode-Zeichen sie sind (N4175, Abschnitte 4 und 6, nicht vollstaendig gelesen). | bestaetigt (Nutzer: Option A); Zuordnung der Diakritika: offen | 2026-12-19 |
 
 Alle weiteren Fragen (Zuordnung der Eingaben, Stufe 4, weitere Zeichen) stehen in `pahawh-hmong-fragen.md` und sind nicht entschieden.
 
@@ -81,7 +82,7 @@ Alle weiteren Fragen (Zuordnung der Eingaben, Stufe 4, weitere Zeichen) stehen i
 | https://trymeshk.com/writing-systems/pahawh-hmong | nur Suchausschnitt |
 | https://literatureatlas.com/script/pahawh-hmong/ | nur Suchausschnitt |
 | http://hmonglessons.com/the-hmong/hmong-language/pahawh-writing-system/ | nur Suchausschnitt |
-| Everson N4175 (unicode.org/L2/L2012/12013-n4175-pahawh-hmong.pdf) | Ausschnitt gelesen (Einleitung, 1.1 bis 1.4, 2.0, 3.1.0 bis 3.1.3, 3.2.1, 3.3.4, 5.0, 6.0 teilweise); Reimtabellen nicht vollstaendig |
+| Everson N4175 (unicode.org/L2/L2012/12013-n4175-pahawh-hmong.pdf) | Ausschnitt gelesen (Einleitung, 1.1 bis 1.4, 2.0, 3.1.0 bis 3.1.3, 3.2.1, 3.3.4, 4.1, 5.0, 6.0 teilweise); Reimtabellen nicht vollstaendig |
 | https://www.unicode.org/charts/PDF/U16B00.pdf (Version 17.0) | Ausschnitt gelesen (Vokale, Anlaute, Namenshinweis) |
 | https://en.wikipedia.org/wiki/Romanized_Popular_Alphabet | Ausschnitt gelesen (Anlaute, Vokale, Toene) |
 | https://en.wikipedia.org/wiki/Pahawh_Hmong_(Unicode_block) | nur Suchausschnitt |
