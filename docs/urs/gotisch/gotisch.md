@@ -30,6 +30,7 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 | GO-E4 | Wie werden Satzzeichen und Worttrenner behandelt (GO-F3)? | Option A: Satzzeichen bleiben unverändert (Code heute). Der Mittelpunkt · und der Doppelpunkt : kommen so durch, wie sie eingegeben werden; das Schema erzeugt keine eigenen Satzzeichen. | bestätigt (Nutzer, Option A, 2026-12-19) | 2026-12-19 |
 | GO-E5 | Was geschieht mit 𐍁 (90) und 𐍊 (900) (GO-F5)? | Option A: Das Schema erzeugt beide Zeichen nicht (Code heute). In der Zeichenliste steht Eingabe "-" (ZL-Z9). Wer sie braucht, fügt sie direkt ein. | bestätigt (Nutzer, Option A, 2026-12-19); Weitergabe direkt eingefügter Zeichen: Annahme (nicht geprüft) | 2026-12-19 |
 | GO-E6 | Wie wird das Trema auf 𐌹 eingegeben (GO-F6)? | Option A: `ï` ergibt 𐌹 mit kombinierendem Trema (U+0308). Ohne `ï` bleibt 𐌹 ohne Trema. Der Code kennt `ï` heute nicht; das ist eine Abweichung (URS gilt). | bestätigt (Nutzer, Option A, 2026-12-19); Beispielwort: Annahme | 2026-12-19 |
+| GO-E7 | Wie werden Längenzeichen und Akzente der Umschrift behandelt (GO-F7)? | Option A: Makron (`ā`, `ē`, `ū`, `ō`) und Akut (`á`, `í`, `ú`, etwa in `aí`, `aú`, `ái`, `áu`) werden wie der Grundbuchstabe behandelt; Längen und Akzente gehen verloren. Der Code kennt diese Eingaben heute nicht; das ist eine Abweichung (URS gilt). Weitere Zeichen mit Makron oder Akut (`ī`, `é`, `ó`) sind nicht festgelegt. | bestätigt (Nutzer, Option A, 2026-12-19) | 2026-12-19 |
 
 ## Hinweise
 
@@ -41,15 +42,17 @@ Abgleich mit den Quellen (2026-12-19, Quellen nur als Ausschnitt gelesen, Zeiche
 - Satzzeichen bleiben unverändert (GO-E4). Nach dem Unicode-Standard (Kapitel 8.9, Ausschnitt) hat Gotisch keine eigenen Satzzeichen; die Handschriften trennen Phrasen mit Leerzeichen, Mittelpunkt U+00B7 oder Doppelpunkt U+003A.
 - 𐍁 und 𐍊 haben keinen Lautwert und kommen nur in Zahlen vor; das Schema erzeugt sie nicht (GO-E5).
 - Das Trema auf 𐌹 (ï) steht am Wortanfang oder Silbenanfang (Wikipedia, Ausschnitt). Das Schema setzt es nur bei der Eingabe `ï` (GO-E6); eine automatische Setzung ist nicht vorgesehen.
+- 𐌴 und 𐍉 stehen immer für lange Vokale; 𐌰 und 𐌿 stehen für kurze oder lange (Wikipedia, Ausschnitt). Das Schema unterscheidet Längen und Akzente der Umschrift nicht (GO-E7).
 - Das Schema besteht bereits; die URS wird nach dem Bestand angelegt. Weicht der Code später von der URS ab, gilt die URS.
 
 ## Offene Punkte
 
 - Quellen nach ZL-B12: Wikipedia, Wiktionary und Google Fonts nur als Ausschnitt gelesen; Omniglot nur als Ausschnitt; Erstquelle (Codex Argenteus) nicht gelesen.
 - Fragen: `gotisch-fragen.md`.
-- Abweichungen zwischen Code und URS werden bestimmt, sobald die Fragen entschieden sind. Bekannt ist: `ï` fehlt im Code (GO-E6).
+- Abweichungen zwischen Code und URS werden bestimmt, sobald die Fragen entschieden sind. Bekannt ist: `ï` (GO-E6) und die Eingaben mit Makron und Akut (GO-E7) fehlen im Code.
 - Beispiele in der Zeichenliste: Zeilen mit "offen" brauchen ein belegtes Wort (ZL-B11).
 - Issue #666 nennt Gotisch "Neue Schrift" (Labels `enhancement`, `perplexity`); die URS behandelt es als Bestandssystem. Anpassung von Label und Text steht aus.
 - GO-E2: Wirkung der Trenner `+` und `\` in `got` im Browser nicht geprüft.
 - GO-E5: Ob direkt eingefügte Zeichen 𐍁 und 𐍊 unverändert durchkommen, ist nicht geprüft.
 - GO-E6: Ein belegtes Wort mit Trema ist nicht gefunden; das Beispiel `ïddja` ist Annahme.
+- GO-E7: Ob die Eingaben mit zusammengesetztem oder getrenntem Makron (NFC) gleich behandelt werden, ist nicht geprüft.
