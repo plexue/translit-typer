@@ -35,7 +35,7 @@ Quellen (ZL-B12), alle nur als Ausschnitt gelesen: Wikipedia "Gothic alphabet" (
 | 25 | 𐍈 (U+10348) | /hʷ/~/ʍ/ | ƕ | `hw`, `ƕ` | - | Wikipedia: ƕ (hw). Heute: `hw` und `ƕ` ergeben 𐍈. Digraph siehe GO-F1. | `hwar` ergibt 𐍈𐌰𐍂 (Wiktionary: `ƕar` und `hwar` sind Weiterleitungen auf 𐍈𐌰𐍂) | Entwurf (2026-12-19) |
 | 26 | 𐍉 (U+10349) | /oː/ | o | `o` | - | Wikipedia: o (ō). Heute: `o` ergibt 𐍉. | offen | Entwurf (2026-12-19) |
 | 27 | 𐍊 (U+1034A) | - | - | - | - | Wikipedia: kein Lautwert, Zahlenwert 900. Heute: nicht in `got`; das Schema erzeugt das Zeichen nicht (ZL-Z9). | - | Entwurf (2026-12-19) |
-| 28 | 𐌹̈ (U+10339 U+0308) | - | ï | - | - | Wikipedia: Trema auf 𐌹 am Wortanfang oder Silbenanfang, Umschrift ï. Heute: nicht in `got`; das Schema erzeugt das Zeichen nicht. Siehe GO-F6. | - | Entwurf (2026-12-19) |
+| 28 | 𐌹̈ (U+10339 U+0308) | - | ï | `ï` | - | Wikipedia: Trema auf 𐌹 am Wortanfang oder Silbenanfang, Umschrift ï. Heute: nicht in `got`; die Eingabe `ï` ist in GO-E6 festgelegt, der Code kennt sie nicht (Abweichung). | `ïddja` ergibt 𐌹̈𐌳𐌳𐌾𐌰 (Annahme; das Wort `iddja` ist belegt) | Entwurf (2026-12-19); Eingabe bestätigt (Nutzer, GO-E6) |
 | 29 | · (U+00B7) | - | - | - | - | Wikipedia: Interpunkt im Codex Argenteus. Heute: nicht in `got`. Siehe GO-F3. | - | Entwurf (2026-12-19) |
 | 30 | : (U+003A) | - | - | - | - | Wikipedia: Doppelpunkt im Codex Argenteus. Heute: nicht in `got`. Siehe GO-F3. | - | Entwurf (2026-12-19) |
 
