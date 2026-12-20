@@ -1,6 +1,6 @@
 # Armenisch
 
-Stand: 2026-12-20 (A10 und A11 ergänzt; zuvor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
+Stand: 2026-12-20 (A10, A11 und A17 ergänzt; zuvor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
 
 Schema-Id: `hy` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`). Die Variante `hyw` hat ein eigenes Thema: `docs/urs/westarmenisch/westarmenisch.md`.
 
@@ -31,6 +31,7 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 | A14 | Wo stehen die Intonationszeichen bei ու? | Auf ո, wie in den Quellen (`du?` → դո՞ւ). Gilt für ՞, ՜ und ՛. Der Code setzt sie heute hinter ւ; die Änderung folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option a") | 2026-12-19 |
 | A15 | Welche Eingaben haben ֊, ՟, ՚ und ․? | Keine. `-` bleibt der ASCII-Bindestrich, die vier Zeichen werden nur eingefügt. Die Zeichenliste vermerkt sie als nicht erzeugt. | bestätigt (Nutzer: "A") | 2026-12-19 |
 | A16 | Wie gibt man ein wörtliches `;` ein? | `\;` ergibt ein ASCII-`;` (nach dem Muster von ER-T14). Der Code entfernt den Backslash heute vor der Nachbearbeitung, die Wirkung ist Annahme; die Codeänderung folgt nach Einzelbestätigung. | bestätigt (Nutzer: "mit \") | 2026-12-19 |
+| A17 | Welche Vokale tragen die Intonationszeichen? | Zielvokal ist der letzte Vokal des Wortes aus ա ե է ի ո օ (Regeltyp 13). ը ist ausgenommen; im Code zählt ը heute als Vokal. Enthält das Wort keinen dieser Vokale, steht das Zeichen am Wortende. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "B") | 2026-12-20 |
 
 ## Hinweise
 
