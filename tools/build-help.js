@@ -290,8 +290,8 @@ function htmlPage(lang, md) {
 const MONO = "ui-monospace,Consolas,monospace";
 const TW = "table.g:not(:has(th:nth-child(3)))";
 const CSS = [
-  ":root{--bg:#faf7f2;--panel:#fffdf9;--panel2:#f6efe6;--line:#e6ded0;--text:#231f1a;--muted:#6e675d;--green:#14432a;--amber:#c8841a;--ring:rgba(20,67,42,.22);--serif:\"Noto Serif\",Georgia,\"Times New Roman\",serif;--sans:\"Noto Sans\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}",
-  "@media (prefers-color-scheme:dark){:root{--bg:#15120e;--panel:#1c1914;--panel2:#241f18;--line:#3a3328;--text:#ece6db;--muted:#a69d8d;--green:#6fcf9b;--ring:rgba(111,207,155,.28)}}",
+  ":root{--bg:#faf7f2;--panel:#fffdf9;--panel2:#f6efe6;--line:#e6ded0;--text:#231f1a;--muted:#6e675d;--green:#b5532a;--amber:#c8841a;--ring:rgba(181,83,42,.22);--serif:\"Noto Serif\",Georgia,\"Times New Roman\",serif;--sans:\"Noto Sans\",system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}",
+  "@media (prefers-color-scheme:dark){:root{--bg:#15120e;--panel:#1c1914;--panel2:#241f18;--line:#3a3328;--text:#ece6db;--muted:#a69d8d;--green:#e08a5f;--ring:rgba(224,138,95,.28)}}",
   "body{margin:0;color:var(--text);font:15px/1.5 var(--serif);background:var(--bg)}",
   ".top{max-width:1240px;margin:0 auto;padding:.9rem 1.25rem 0;font:700 1.05rem/1.2 var(--sans)}",
   ".top a{color:var(--text);text-decoration:none}",
