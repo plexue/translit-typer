@@ -230,24 +230,6 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
   .sl-grid { grid-template-columns: 1fr; }
 }
 
-  .md-toggle { font-family: var(--sans); font-weight: 650; font-size: .8rem; color: var(--green); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; touch-action: manipulation; transition: background-color .15s, color .15s, border-color .15s; }
-  .md-toggle:hover { border-color: var(--green); }
-  .md-toggle[aria-pressed="true"] { background: var(--green); color: var(--bg); border-color: var(--green); }
-  .md-opts { display: none; flex-wrap: wrap; gap: .3rem 1rem; margin: .6rem 0 0; font-family: var(--sans); font-size: .78rem; color: var(--muted); }
-  .md-opts label { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
-  .md-out { display: none; flex: 1; width: 100%; margin: .9rem 0; min-height: 10rem; max-height: 32rem; overflow: auto; font-family: var(--serif); font-size: 1.15rem; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
-  .md-out:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--ring); border-radius: 8px; }
-  #copyHtml { display: none; }
-  body.md-mode .md-opts { display: flex; } body.md-mode .md-out { display: block; } body.md-mode #out { display: none; } body.md-mode #copyHtml { display: inline-block; }
-  .md-out > :first-child { margin-top: 0; }
-  .md-out h1, .md-out h2, .md-out h3, .md-out h4, .md-out h5, .md-out h6 { line-height: 1.25; margin: 1.1em 0 .4em; }
-  .md-out h1 { font-size: 1.7em; } .md-out h2 { font-size: 1.45em; } .md-out h3 { font-size: 1.25em; } .md-out h4, .md-out h5, .md-out h6 { font-size: 1.05em; }
-  .md-out p { margin: .6em 0; } .md-out ul, .md-out ol { margin: .5em 0; padding-left: 1.5em; } .md-out li > ul, .md-out li > ol { margin: .2em 0; }
-  .md-out blockquote { margin: .7em 0; padding: .1em 0 .1em 1em; border-left: 3px solid var(--green); color: var(--muted); }
-  .md-out code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, var(--serif); font-size: .88em; background: var(--ring); border-radius: 5px; padding: .08em .35em; }
-  .md-out pre { background: var(--ring); border-radius: 10px; padding: .7em .9em; overflow: auto; margin: .7em 0; } .md-out pre code { background: transparent; padding: 0; }
-  .md-out a { color: var(--green); text-decoration: underline; text-underline-offset: .15em; } .md-out hr { border: 0; border-top: 1px solid var(--line); margin: 1.1em 0; } .md-out img { max-width: 100%; height: auto; border-radius: 8px; }
-
   .examples { margin-top: 1.75rem; }
   .examples > .eyebrow { color: var(--muted); margin-bottom: .5rem; }
   .region {
@@ -404,7 +386,6 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 
 /* Eingabefelder: feste Schriftgrößen. 12 pt ≈ 16 px (Haupt-Eingabefeld und Sprachsuche), 10 pt ≈ 13,3 px (Filter der Eingabeschema-Tabelle). */
 :root { --in-fs: 12pt; --in-fs-small: 10pt; }
-#in { font-size: var(--in-fs); line-height: 1.5; }
 .sl-input { font-size: var(--in-fs); }
 .rt-filter { font-size: var(--in-fs-small); }
 
@@ -427,16 +408,16 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 
 /* Swanisch: Noto Serif Georgian hat die Kombinationszeichen (U+0302, U+0304, U+0308) nicht in der cmap
    (notofonts/georgian #7), im Browser erscheinen Kästchen. Segoe UI zeichnet sie (Windows). */
-textarea:lang(sva), .md-out:lang(sva), #rules[data-lang="sva"] .rt-out { font-family: "Segoe UI", var(--serif); }
+#rules[data-lang="sva"] .rt-out { font-family: "Segoe UI", var(--serif); }
 @font-face { font-family: "Charis Tje"; src: url("fonts/charis/Charis-Regular.ttf") format("truetype"); unicode-range: U+1C89-1C8A; font-display: swap; }
-textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-family: "Charis Tje", var(--serif); }
+#rules[data-lang="kca"] .rt-out { font-family: "Charis Tje", var(--serif); }
 
 /* #182: Hinweistext im Desktoplayout 2 pt groesser (.8rem -> .97rem, Titel .7rem -> .87rem) */
 @media (min-width: 761px) {
 }
 
 /* ---------- Desktop-Layout (#281): Raster aus Ausgabe, Steuerzeile, Eingabe und Seitenspalte ---------- */
-.card.desk { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "out" "live" "ctl" "in" "side"; }
+.card.desk { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "ctl" "out" "live" "in" "side"; }
 .zone-out { grid-area: out; }
 .live-hint { grid-area: live; }
 .zone-ctl { grid-area: ctl; }
@@ -454,14 +435,16 @@ textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-fa
 .zone-side .side-hint h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
 .zone-in .examples { margin-top: .6rem; }
 @media (max-width: 760px) {
-  .zone-out { border-radius: 18px 18px 0 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .zone-out { border-radius: 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .zone-ctl { border-radius: 18px 18px 0 0; border-top: 0; }
   .zone-in { border-radius: 0; }
   .zone-ctl .primary { width: auto; min-height: 2.75rem; }
 }
 @media (min-width: 761px) {
   .wrap { max-width: none; }
-  .card.desk { grid-template-columns: minmax(0, 2fr) minmax(400px, 1fr); grid-template-areas: "out side" "live side" "ctl side" "in side"; }
-  .zone-out { border-radius: var(--radius) 0 0 0; border-left: 0; }
+  .card.desk { grid-template-columns: minmax(0, 2fr) minmax(400px, 1fr); grid-template-areas: "ctl side" "out side" "live side" "in side"; }
+  .zone-out { border-radius: 0; border-left: 0; }
+  .zone-ctl { border-radius: var(--radius) 0 0 0; border-top: 0; }
   .zone-in { border-radius: 0 0 0 var(--radius); }
   .zone-side { position: relative; padding: 0; border-left: 1px solid var(--line); background: var(--panel-right); border-radius: 0 var(--radius) var(--radius) 0; }
   .side-scroll { position: absolute; inset: 0; overflow: auto; padding: .9rem 1.1rem 1.2rem; }
@@ -479,7 +462,7 @@ textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-fa
 
 /* Desktop: Ausgabe fuellt den Rest der Fensterhoehe, Eingabe bleibt sichtbar */
 @media (min-width: 761px) {
-  .card.desk { height: calc(100vh - 5.5rem); height: calc(100dvh - 5.5rem); min-height: 34rem; grid-template-rows: minmax(0, 1fr) auto auto auto; }
+  .card.desk { height: calc(100vh - 5.5rem); height: calc(100dvh - 5.5rem); min-height: 34rem; grid-template-rows: auto minmax(0, 1fr) auto auto; }
   .card.desk .zone-out { min-height: 0; }
   .card.desk .zone-out textarea, .card.desk .zone-out .md-out { min-height: 5rem; max-height: none; }
 }
@@ -502,32 +485,15 @@ textarea:lang(kca), .md-out:lang(kca), #rules[data-lang="kca"] .rt-out { font-fa
 
 /* Desktop: Karte waechst mit, Hinweis scrollt */
 @media (min-width: 761px) {
-  .card.desk { height: auto; min-height: max(44rem, calc(100vh - 5.5rem)); min-height: max(44rem, calc(100dvh - 5.5rem)); grid-template-rows: minmax(15rem, 1fr) auto auto auto; }
+  .card.desk { height: auto; min-height: max(44rem, calc(100vh - 5.5rem)); min-height: max(44rem, calc(100dvh - 5.5rem)); grid-template-rows: auto minmax(15rem, 1fr) auto auto; }
 }
 
-/* Thai (Paiboon): Auswahl sekundaerer Treffer (E65) */
-.thp-pick { position: absolute; z-index: 35; left: 1.1rem; right: 1.1rem; max-height: 40vh; overflow: auto; padding: .35rem; background: var(--panel-left); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); font-family: var(--sans); font-size: .9rem; }
-.thp-pick[hidden] { display: none; }
-.thp-item { display: flex; align-items: baseline; gap: .6rem; width: 100%; padding: .3rem .6rem; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.thp-item:hover { background: var(--chip); }
-.thp-item.is-current { border-color: var(--line); }
-.thp-item.is-cursor { background: var(--chip); border-color: var(--green); }
-.thp-mark { width: 1rem; color: var(--green); font-weight: 700; }
-.thp-th { font-family: "Noto Serif Thai", serif; font-size: 1.15em; }
-.thp-var { margin-left: auto; font-size: .78rem; color: var(--muted); }
-.thp-keys { margin: .3rem .4rem .1rem; font-size: .75rem; color: var(--muted); }
-
-/* ---------- Mobil (#302): Ausgabe bei offener Tastatur im festen Rahmen (M1 bis M8, #316) ---------- */
-@media (max-width: 760px) {
-  body.kb-open { overflow: hidden; }
-  body.kb-open .card.desk { position: absolute; top: var(--vv-doc-top, 0px); left: 0; right: 0; height: var(--vv-h, 100dvh); margin: 0; border-radius: 0; display: flex; flex-direction: column; overflow: hidden; z-index: 30; }
-  body.kb-open .zone-out { flex: 0 0 auto; height: clamp(4.5rem, calc(var(--vv-h, 100dvh) * .6), 18rem); overflow: auto; border-radius: 0; }
-  body.kb-open .zone-out textarea, body.kb-open .zone-out .md-out { min-height: 0; }
-  body.kb-open .zone-out .panel-head { display: none; }
-  body.kb-open .zone-in { flex: 1 1 auto; min-height: 0; border-radius: 0; }
-  body.kb-open .zone-in textarea { flex: 1 1 auto; min-height: 3rem; }
-  body.kb-open .zone-ctl, body.kb-open .live-hint, body.kb-open .zone-side, body.kb-open .zone-in .examples { display: none; }
-}
-@media (max-width: 760px) and (orientation: landscape) {
-  body.kb-open .zone-out { height: calc(var(--vv-h, 100dvh) * .35); }
-}
+/* Editor (#652, E15, E24, E30): ein CodeMirror-Feld statt Eingabe- und Ausgabefeld */
+.editor { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 12rem; margin: .5rem 0; }
+.editor .cm-editor { flex: 1 1 auto; background: transparent; color: var(--text); font-size: 1.4rem; }
+.editor .cm-editor.cm-focused { outline: 0; }
+.editor .cm-scroller { font-family: var(--serif), "Segoe UI", "Charis Tje"; font-size: inherit; line-height: 1.55; overflow: auto; }
+.editor .cm-content { padding: 0; caret-color: var(--text); }
+.editor .cm-line { padding: 0; }
+.cm-puffer { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: .2em; }
+@media (min-width: 761px) { .card.desk .zone-out .editor { min-height: 15rem; } }
