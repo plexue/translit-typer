@@ -1,11 +1,15 @@
 # Lisu (Fraser), Entscheidungen
 
-Stand: 2026-12-18. Status: Entwurf. Issue: #618. Branch: `docs-urs-lisu`.
+Stand: 2026-12-18 (Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20). Status: Entwurf. Issue: #618. Branch: `docs-urs-lisu`.
 Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bestätigt).
 
 ## Kopf
 
-- Schema-Id: `lisu`, Bezeichnung "Lisu (Fraser)", in `src/31-bopomofo-lisu.js` (Blob `e79d74a5`), Region Ostasien (`src/34-regions.js`).
+- Schema-Id: `lisu`
+- Bezeichnung: Lisu (Fraser)
+- Region: Ostasien
+- Schriftgruppe: Bopomofo, Yi und Lisu
+- Code: Schema in `src/31-bopomofo-lisu.js` (Blob `e79d74a5`), Region in `src/34-regions.js`, Schriftgruppe in `src/35-scriptgroups.js` (Schriftgruppe: Annahme, aus dem Code gelesen, 2026-12-20).
 - Ordner: `docs/urs/lisu/` (AU-O2). Hilfeseite: keine in `docs/help/de/ostasien` (dort liegt nur `xiaoerjing.md`; nur die Dateiliste gelesen).
 - Zeichenliste: `lisu-zeichenliste.md`. Fragen: `lisu-fragen.md`.
 
@@ -75,6 +79,36 @@ Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bes
 - ꓠꓬ (F9): r12a nennt das palatale [ɲ] und führt die Folge ꓠꓬ in der Konsonantenübersicht auf. Sie hat keine eigene Zeile; die Eingabe `ny` ergibt ꓠꓬ aus ꓠ und ꓬ (aus dem Schema gelesen, nicht ausgeführt). Entschieden: Option A, nur Hinweis (Nutzer, 2026-12-18).
 - ꓣ (Zeile 20): [ʒ] nach r12a. Die Konsonantentabelle führt [ʒ] post-alveolar neben [ʃ] (ꓫ), und der Beispielabschnitt nennt [ʒɑ] mit dem Beispiel ꓣꓼ. Die Zuordnung ꓣꓼ = [ʒɑ] ist aus der Reihenfolge der Beispiele geschlossen; die IPA-Zelle zu ꓣ in der Zuordnung war im Abruf leer. Entschieden: bestätigt (Nutzer, 2026-12-18).
 - E7 (F3): 𑾰 ist im Skript Lisu kodiert (Unicode 13.0) und nach der Unicode-Namensliste für Naxi gedacht. Der Antrag nennt Naxi-Texte aus den 1920er und 1930er Jahren (Markus-Evangelium: 360-mal 𑾰, 1.062-mal ꓬ). `yh` folgt der Aspiratkonvention (`ph`, `th`, `kh`, `ch`, `tsh`). Die Folge ꓬ+ꓦ ist wegen der Silbentrennung mit Leerzeichen vermutlich selten (nicht an Texten geprüft). E10 gilt auch nach 𑾰 (F7); Belege für Töne im Naxi-Text liegen nicht vor.
+
+## Regeln
+
+### Regeltyp 11 (Tonziffer)
+
+Regeln: E3, E8 und E10 (oben) und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11). Die Parameter stehen dort und werden hier nicht wiederholt. Status: Entwurf (HS-W6, Parameter je Regeltyp).
+
+## Beispiele
+
+Die Ausgaben sind nicht mit der Engine berechnet. Die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `jue5` | ꓙꓵꓽ | r12a-Text; Eingabe Annahme (Zeichenliste Zeile 10) | Annahme |
+| `c16` | ꓚꓸꓼ | r12a ([t͡ɕ́᷆]); Eingabe Annahme (Zeile 11) | Annahme |
+| `chi` | ꓛꓲ | r12a-Text; Eingabe Annahme (Zeile 12) | Annahme |
+| `li-su` | ꓡꓲ-ꓢꓴ | Omniglot; Ausgabe Annahme (Zeilen 18, 19, 35, 37) | Annahme |
+| `zh6` | ꓣꓼ | r12a-Text [ʒɑ]; Eingabe Annahme (Zeile 20) | Annahme |
+| `h4` | ꓦꓻ | Wikipedia (en), Südlich [h̃ɑ˦]; Ausgabe Annahme (Zeile 23) | Annahme |
+| `hhw` | ꓨꓪ | r12a-Text [ɦwɑ]; Eingabe Annahme (Zeile 25) | Annahme |
+| `tsai` | ꓝꓮꓲ | r12a-Text [t͡sɑi]; Eingabe Annahme (Zeile 31) | Annahme |
+| `leo` | ꓡꓰꓳ | r12a-Text [leo]; Eingabe Annahme (Zeile 33) | Annahme |
+| `go` | ꓖꓳ | r12a-Text; Eingabe Annahme (Zeile 36) | Annahme |
+| `nuo` | ꓠꓴꓳ | r12a-Text [nuo]; Eingabe Annahme (Zeile 37) | Annahme |
+| `shueo` | ꓫꓵꓳ | r12a-Text [ʃyo]; Eingabe Annahme (Zeile 38) | Annahme |
+| `koeo` | ꓗꓷꓳ | r12a-Text [kəo]; Eingabe Annahme (Zeile 40) | Annahme |
+| `yh4` | 𑾰ꓻ | nicht belegt; nicht mit der Engine berechnet (Zeile 49) | Annahme |
+| `muh'4` | ꓟꓶʼꓻ | r12a; Ausgabe Annahme (Zeile 50) | Annahme |
+| `yi_` | ꓬꓲˍ | r12a; Ausgabe Annahme (Zeile 51) | Annahme |
+| `bi26` | ꓐꓲꓹꓼ | Doppelton, E8; Ausgabe Annahme (Zeile 46) | Annahme |
 
 ## Offene Punkte
 
