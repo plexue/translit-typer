@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
-const entry = path.join(__dirname, "editor", "main.js");
+const entry = path.join(__dirname, "editor", "app.js");
 const outFile = path.join(root, "editor-bundle.js");
 let esbuild;
 try { esbuild = require("esbuild"); }
