@@ -61,7 +61,7 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 | languages.fandom.com | nicht gefunden |
 | Erstquellen in Lisu (ZL-B12 Punkt 2) | nur der Beispieltext von Bible.is, wie ihn r12a zeigt |
 | `src/31-bopomofo-lisu.js`, `src/34-regions.js`, `src/49-generic.js` | vollständig |
-| `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11), Stand auf `main` (Blob `45d6f6a6`), gelesen 2026-12-20 | vollständig |
+| `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11), Stand auf `main` (Blob `6402e7e1`), gelesen 2026-12-20 | vollständig |
 | `script.js` (Blob `498a5d4e`) | Ausschnitt (Markdown-Teil vollständig; die Datei bricht in der Sprachauswahl ab) |
 | Hilfeseite, weitere Tests | nicht gelesen |
 
@@ -85,7 +85,16 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 
 ### Regeltyp 11 (Tonziffer)
 
-Regeln: E3, E8 und E10 (oben) und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11). Die Parameter stehen dort und werden hier nicht wiederholt. Status: Entwurf (HS-W6, Parameter je Regeltyp).
+Regeln: E3, E8 und E10 (oben) und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11). Status: je Zeile (HS-W6, Parameter je Regeltyp).
+
+| Parameter | Wert | Quelle | Status |
+|---|---|---|---|
+| Zuordnung | `1` ꓸ, `2` ꓹ, `3` ꓺ, `4` ꓻ, `5` ꓽ, `6` ꓼ | E3 | bestätigt (Nutzer, 2026-12-18) |
+| Auslöser | ASCII-Ziffer `1` bis `6` unmittelbar hinter einem Lisu-Buchstaben (U+A4D0 bis U+A4F7), hinter 𑾰 (U+11FB0), ʼ (U+02BC) oder ˍ (U+02CD) | E10 | bestätigt (Nutzer, 2026-12-18) |
+| Doppelton | Ziffer `5` oder `6` unmittelbar hinter einem Ton 1 bis 4; acht Folgen `15 16 25 26 35 36 45 46` | E8 | bestätigt (Nutzer, B1, 2026-12-18) |
+| Unterdrückung | `+` oder `\` vor der Ziffer; sie bleibt eine ASCII-Ziffer | E10 | bestätigt (Nutzer, 2026-12-18) |
+| Andere Stellen | Ziffern bleiben unverändert | E4, ER-Z4 | Annahme; Ausnahme bestätigt (Nutzer, 2026-12-18) |
+| Ziffer nach Ton 5 oder 6 oder nach einem Doppelton (`bi55`, `bi263`) | nicht geregelt | - | Entwurf (2026-12-20) |
 
 ## Beispiele
 
