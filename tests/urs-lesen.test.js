@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { dir } = require("./_helpers");
-const { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen } = require(path.join(dir, "tools", "urs-lesen.js"));
+const { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, grossKlein } = require(path.join(dir, "tools", "urs-lesen.js"));
 
 const KOPF = "| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begr\u00fcndung | Beispiel | Status |\n|---|---|---|---|---|---|---|---|---|\n";
 const liste = (...zeilen) => "# Test\n\n## Standard\n\n" + KOPF + zeilen.join("\n") + "\n";
@@ -214,4 +214,27 @@ test("Zeichenliste lesen: gew\u00f6hnliche Zeichen haben keine Positionsformen",
   assert.deepEqual(r.meldungen, []);
   assert.deepEqual(r.varianten[0].zeilen.map((x) => x.formen), [[], [], [], []]);
   assert.equal(r.varianten[0].zeilen[3].zeichen, "\u0300");
+});
+
+const zl = (nr, eingabe, zeichen) => "| " + nr + " | " + zeichen + " | - | - | `" + eingabe + "` | - | - | - | Entwurf (2026-12-20) |";
+
+test("Gross-/Kleinform: verschiedene Ausgaben ergeben exakte Eingaben, ganze Eingabe als Schluessel (HS-W5 (4))", () => {
+  const r = lies(zl(1, "sh", "\u0448"), zl(2, "Sh", "\u0428"), zl(3, "SH", "\u0428"), zl(4, "x", "\u0445"));
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(grossKlein(r.varianten[0]).map((x) => [x.eingabe, x.exakt]), [["sh", true], ["Sh", true], ["SH", true], ["x", false]]);
+});
+
+test("Gross-/Kleinform: Einzelform und gleiche Ausgaben bleiben ohne Unterschied (HS-W5 (4))", () => {
+  const a = lies(zl(1, "b", "\u0431"));
+  assert.deepEqual(grossKlein(a.varianten[0]).map((x) => x.exakt), [false]);
+  const b = lies(zl(1, "b", "\u0431"), zl(2, "B", "\u0431"));
+  assert.deepEqual(grossKlein(b.varianten[0]).map((x) => x.exakt), [false, false]);
+});
+
+test("Gross-/Kleinform: Lisu-Zeichenliste hat keine exakte Eingabe (HS-W5 (4))", () => {
+  const datei = path.join(dir, "docs", "urs", "lisu", "lisu-zeichenliste.md");
+  assert.ok(fs.existsSync(datei), "Datei fehlt: " + datei);
+  const g = grossKlein(leseDatei(datei).varianten[0]);
+  assert.ok(g.length > 0);
+  assert.ok(g.every((x) => x.exakt === false));
 });
