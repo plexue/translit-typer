@@ -13,7 +13,7 @@ function mkEl(id) {
     classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
     addEventListener(t, f) { (h[t] = h[t] || []).push(f); }, removeEventListener() {}, _h: h,
     setAttribute() {}, getAttribute() { return null; }, removeAttribute() {},
-    appendChild(c) { this.children.push(c); return c; }, append(...c) { this.children.push(...c); }, prepend() {}, insertBefore(c) { return c; },
+    appendChild(c) { this.children.push(c); return c; }, append(...c) { this.children.push(...c); }, prepend() {}, before() {}, after() {}, insertBefore(c) { return c; },
     querySelector(s) { return mkEl('q:' + s); }, querySelectorAll() { return []; }, closest() { return null; }, contains() { return false; },
     focus() {}, select() {}, click() {}, scrollIntoView() {}, cloneNode() { const c = mkEl('c'); c.dataset = { ...this.dataset }; c.hidden = this.hidden; return c; }, remove() {},
     get firstChild() { return this._fc || (this._fc = mkEl('fc')); }, get lastChild() { return this._lc || (this._lc = mkEl('lc')); },
@@ -22,7 +22,7 @@ function mkEl(id) {
 }
 const sel = {};
 const noteEls = [...html.matchAll(/<li data-for="([^"]*)">/g)].map((m) => { const e = mkEl('note'); e.dataset.for = m[1]; return e; });
-const doc = { getElementById(id) { return els[id] || (els[id] = mkEl(id)); }, createElement(tag) { const e = mkEl(tag); e.tag = tag; return e; }, createTextNode() { return mkEl('t'); },
+const doc = { getElementById(id) { return els[id] || (els[id] = mkEl(id)); }, createElement(tag) { const e = mkEl(tag); e.tag = tag; return e; }, createTextNode() { return mkEl('t'); }, createComment() { return mkEl('c'); },
   querySelector(s) { return sel[s] || (sel[s] = mkEl(s)); },
   querySelectorAll(s) { return s === "#allNotes > li" ? noteEls : []; },
   body: { classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } } }, documentElement: { dataset: {} },
@@ -45,7 +45,8 @@ const fakeEditor = { create(parent, cfg) {
 } };
 const mqs = [], ros = [];
 class FakeRO { constructor(cb) { this.cb = cb; ros.push(this); } observe() {} disconnect() {} }
-const ctx = { console, setTimeout, clearTimeout, document: doc, localStorage: ls, translitEditor: fakeEditor, ResizeObserver: FakeRO,
+class FakeMO { constructor(cb) { this.cb = cb; } observe() {} disconnect() {} }
+const ctx = { console, setTimeout, clearTimeout, document: doc, localStorage: ls, translitEditor: fakeEditor, ResizeObserver: FakeRO, MutationObserver: FakeMO,
   matchMedia: (q) => { const mq = { q, matches: false, _l: [], addEventListener(t, f) { this._l.push(f); } }; mqs.push(mq); return mq; },
   getComputedStyle: () => ({ fontSize: '16px' }), navigator: { clipboard: { writeText: async (t) => { clip.push(t); } } }, location: { protocol: 'file:' },
   addEventListener(t, f) { (winH[t] = winH[t] || []).push(f); } };
@@ -84,8 +85,23 @@ test('Editor-Anbindung: Optionen, Beispiel, Leeren, Latein, Kopieren und Hinweis
   fire(els['example'], 'click');
   const expected = run('convert(EXAMPLE_TEXTS.ru, "ru", convOpts())');
   ok(edCalls.setText.length === 1 && edCalls.setText[0] === expected && expected.length > 0, 'Beispiel: Zielschrift-Text ersetzt den Inhalt (E34)');
+  const dlg = doc.getElementById('confirmDlg'); let shown = 0;
+  dlg.showModal = () => { shown++; dlg.open = true; };
+  dlg.close = () => { dlg.open = false; };
   fire(els['clear'], 'click');
-  ok(edCalls.cleared === 1 && edCalls.text === '', 'Leeren ruft clear');
+  ok(shown === 1 && edCalls.cleared === 0, 'Leeren fragt bei nicht leerem Editor nach (E52)');
+  els['confirmNo'].onclick();
+  ok(edCalls.cleared === 0 && edCalls.text !== '', 'Abbrechen laesst den Text stehen (E52)');
+  fire(els['clear'], 'click'); els['confirmOk'].onclick();
+  ok(shown === 2 && edCalls.cleared === 1 && edCalls.text === '', 'Ersetzen leert den Editor (E52)');
+  fire(els['clear'], 'click');
+  ok(shown === 2 && edCalls.cleared === 2, 'Leerer Editor: keine Rueckfrage (E52)');
+  edCalls.text = 'x'; edCalls.setText.length = 0;
+  fire(els['example'], 'click');
+  ok(shown === 3 && edCalls.setText.length === 0, 'Beispiel fragt bei nicht leerem Editor nach (E52)');
+  els['confirmOk'].onclick();
+  ok(edCalls.setText.length === 1, 'Beispiel ersetzt nach Bestaetigung (E52)');
+  edCalls.text = '';
   fire(els['latin'], 'click');
   ok(edCalls.committed === 1, 'Taste Latein schreibt den Puffer als Latein fest');
   edCalls.text = '# Titel'; clip.length = 0;
@@ -155,7 +171,7 @@ test('Eingabeschema am Desktop: immer zwei Paare mit Kopf Zeichen und Code', () 
   dq.matches = false; dq._l.forEach((f) => f({ matches: false }));
   ok(wrap.children.length === 1, 'Wieder mobil: eine Tabelle');
 });
-test('Hinweis zur Schrift steht auch in der Seitenspalte, Sprachen-Schalter im Slot', () => {
+test('Hinweis zur Schrift steht auch in der Seitenspalte (E46: kein Sprachen-Schalter mehr)', () => {
   const lang = els['lang'], notes = run('NOTES');
   const id = Object.keys(notes).find((k) => String(notes[k]).trim() && run('SCHEMES')[k]);
   ok(id, 'Schrift mit Hinweis gefunden');
@@ -163,7 +179,7 @@ test('Hinweis zur Schrift steht auch in der Seitenspalte, Sprachen-Schalter im S
   ok(els['sideHint'].hidden === false, 'sideHint sichtbar');
   ok(els['sideHintText'].textContent === String(notes[id]).trim(), 'Text entspricht NOTES');
   ok(els['sideHintTitle'].textContent.startsWith('Hinweise zu '), 'Titel beginnt mit Hinweise zu');
-  ok(els['exSlot'].children.some((c) => c.id === 'exToggle'), 'exToggle liegt in exSlot');
+  ok(!('exSlot' in els), 'Kein Beispiel-Slot mehr (E46)');
 });
 test('Varianten-Schalter: nur bei Schemas mit Varianten, Wahl wird je Schrift gespeichert', async () => {
   const lang = els['lang'], box = els['variantOpt'], select = els['variantSelect'];
@@ -180,4 +196,45 @@ test('Varianten-Schalter: nur bei Schemas mit Varianten, Wahl wird je Schrift ge
   lang.value = 'uk'; fire(lang, 'change');
   ok(box.hidden === true, 'uk: Schalter wieder verborgen');
   run('delete SCHEMES.ru.variants; delete SCHEMES.ru.variantTitle');
+});
+
+test('Statuszeile: Schrift, Zeichenzahl ohne Zeilenumbrueche, Puffer, Offline (E43, E53, E54)', () => {
+  const lang = els['lang'];
+  lang.value = 'ru'; fire(lang, 'change');
+  edCalls.text = 'ab\ncd'; edCalls.latin = ''; run('update()');
+  const info = els['outInfo'].textContent;
+  ok(info.includes(run('SCHEMES.ru.label')) && info.includes(' 4 Zeichen'), 'Zeichenzahl ohne Zeilenumbruch: ' + info);
+  edCalls.text = 'e\u0301'; run('update()');
+  ok(els['outInfo'].textContent.includes(' 1 Zeichen'), 'Ein Graphem-Cluster zaehlt als ein Zeichen (E53)');
+  edCalls.latin = 'wort'; run('update()');
+  ok(els['outInfo'].textContent.includes('Puffer: wort'), 'Puffer-Text steht in der Statuszeile (E43)');
+  edCalls.latin = ''; edCalls.text = '';
+  ok(els['offlineInfo'].textContent === 'nicht offline', 'Ohne Service Worker: nicht offline (E43, E54)');
+});
+
+test('Menues und Leisten: Pfeil, Weiterleitung, Schema, Kopieren (E42, E47, E48, E50)', () => {
+  const ev = { stopPropagation() {}, target: { closest() { return null; } } };
+  for (const id of ['copyMenu', 'aaMenu', 'moreMenu']) els[id].hidden = true;
+  fire(els['copyMenuBtn'], 'click', ev);
+  ok(els['copyMenu'].hidden === false, 'Pfeil oeffnet das Kopiermenue (E42)');
+  fire(els['aaBtn'], 'click', ev);
+  ok(els['copyMenu'].hidden === true && els['aaMenu'].hidden === false, 'Es ist nur ein Menue offen');
+  fire(els['aaBtn'], 'click', ev);
+  ok(els['aaMenu'].hidden === true, 'Zweiter Klick schliesst das Menue');
+  const hits = [];
+  for (const [from, to] of [['moreClear', 'clear'], ['moreExample', 'example'], ['moreTheme', 'theme'], ['moreInstall', 'installBtn'], ['copyM', 'copy']]) {
+    els[to].click = () => hits.push(to);
+    fire(els[from], 'click');
+  }
+  ok(hits.join(',') === 'clear,example,theme,installBtn,copy', 'Menue-Eintraege leiten weiter (E48, E50): ' + hits);
+  let scrolled = 0; els['rules'].scrollIntoView = () => { scrolled++; };
+  fire(els['schemaUp'], 'click');
+  ok(scrolled === 1, 'Schema scrollt ins Bild (E48)');
+});
+
+test('index.html: Layout-Elemente nach E42 bis E52', () => {
+  for (const id of ['copy', 'copyMenuBtn', 'copyMenu', 'copyHtml', 'copyM', 'aaBtn', 'aaMenu', 'fsSlot', 'openBtn', 'saveBtn', 'moreBtn', 'moreMenu', 'outInfo', 'liveHint', 'offlineInfo', 'mbar', 'latin', 'schemaUp', 'clear', 'example', 'confirmDlg', 'confirmOk', 'confirmNo']) ok(html.includes('id="' + id + '"'), 'id ' + id + ' fehlt');
+  for (const id of ['examples', 'exSlot']) ok(!html.includes('id="' + id + '"'), 'id ' + id + ' soll entfallen (E46)');
+  ok(html.includes('Den Inhalt des Editors ersetzen? Der aktuelle Text geht verloren.'), 'Wortlaut der Rueckfrage (E52)');
+  ok(/id="openBtn"[^>]*disabled/.test(html) && /id="saveBtn"[^>]*disabled/.test(html), 'Oeffnen und Speichern sind Platzhalter bis #655');
 });

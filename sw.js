@@ -35,3 +35,12 @@ self.addEventListener("fetch", (e) => {
     }));
   }
 });
+self.addEventListener("message", (e) => {
+  if (!e.data || e.data.type !== "status" || !e.source) return;
+  const src = e.source;
+  e.waitUntil(caches.open(APP_CACHE).then(async (c) => {
+    const missing = [];
+    for (const u of APP_FILES) { if (!(await c.match(u, { ignoreSearch: true }))) missing.push(u); }
+    src.postMessage({ type: "status", missing });
+  }));
+});
