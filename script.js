@@ -68,48 +68,6 @@ document.addEventListener("click", (e) => {
 
 function nextExample(id) { return EXAMPLE_TEXTS[id] || ""; }
 
-let exRegion = null;
-function renderExamples() {
-  const box = $("examples");
-  const tabs = box.querySelector(".region-tabs"), chips = box.querySelector(".region-chips");
-  tabs.textContent = ""; chips.textContent = "";
-  for (const r of REGIONS) {
-    const t = document.createElement("button");
-    const on = r.name === exRegion;
-    t.type = "button"; t.className = "region-tab" + (on ? " active" : ""); t.textContent = r.name;
-    t.setAttribute("role", "tab"); t.setAttribute("aria-selected", String(on));
-    t.addEventListener("click", () => { exRegion = r.name; renderExamples(); });
-    tabs.appendChild(t);
-  }
-  const reg = REGIONS.find(r => r.name === exRegion) || REGIONS[0];
-  for (const id of reg.ids) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip" + (id === lang.value ? " active" : ""); b.dataset.id = id;
-    b.textContent = SCHEMES[id].label.replace(/ \(.*\)/, "");
-    b.addEventListener("click", () => {
-      lang.value = id;
-      onLangChange(); loadExample(id);
-    });
-    chips.appendChild(b);
-  }
-  const act = tabs.querySelector(".active");
-  if (act) { try { const l = act.offsetLeft - 8; if (tabs.scrollLeft > l || tabs.scrollLeft + tabs.clientWidth < l + act.offsetWidth) tabs.scrollLeft = l; } catch (e) {} }
-}
-function syncExamples() {
-  const r = REGIONS.find(r => r.ids.includes(lang.value));
-  if (r && r.name !== exRegion) { exRegion = r.name; renderExamples(); }
-  else document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.id === lang.value));
-}
-function buildExamples() {
-  const box = $("examples");
-  const tabs = document.createElement("div"); tabs.className = "region-tabs"; tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "Region");
-  const chips = document.createElement("div"); chips.className = "region-chips";
-  box.append(tabs, chips);
-  exRegion = (REGIONS.find(r => r.ids.includes(lang.value)) || REGIONS[0]).name;
-  renderExamples();
-}
-
 /* ---------- Eingabeschema als kompakte Tabelle ---------- */
 const RULE_LIMIT = 120;
 const deskQuery = window.matchMedia("(min-width: 761px)");
@@ -189,13 +147,15 @@ function ensureThaiDict() {
 }
 
 function update() {
-  $("outInfo").textContent = `${SCHEMES[lang.value].label} \u00B7 ${ed.getText().length} Zeichen`;
+  const txt = ed.getText().replace(/\r?\n/g, "");
+  const cnt = (typeof Intl !== "undefined" && Intl.Segmenter) ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(txt)).length : Array.from(txt).length;
+  const pbuf = ed.info().latin;
+  $("outInfo").textContent = SCHEMES[lang.value].label + " \u00B7 " + cnt + " Zeichen" + (pbuf ? " \u00B7 Puffer: " + pbuf : "");
   bus.emit("render");
 }
 
 const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddo": "ddo", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "bs": "bs", "sd": "sd", "pnb": "pa-Arab", "bsar": "bs-Arab", "bear": "be-Arab", "arn": "ar"};
 function onLangChange() {
-  syncExamples();
   langBtn.textContent = SCHEMES[lang.value].label;
   $("rules").dataset.lang = LANG_TAG[lang.value] || "";
   $("vowelOpt").hidden = !SCHEMES[lang.value].vocalize;
@@ -362,8 +322,28 @@ function keepFocus(btn, fn) {
   btn.addEventListener("click", () => { fn(); ed.focus(); });
 }
 keepFocus($("latin"), () => ed.commitLatin());
-$("clear").addEventListener("click", () => { ed.clear(); ed.focus(); });
-$("example").addEventListener("click", () => loadExample(lang.value));
+function askReplace(fn) {
+  if (ed.getText() === "") { fn(); return; }
+  const dlg = $("confirmDlg");
+  if (!dlg || typeof dlg.showModal !== "function") {
+    if (window.confirm("Den Inhalt des Editors ersetzen? Der aktuelle Text geht verloren.")) fn();
+    return;
+  }
+  const ok = $("confirmOk"), no = $("confirmNo");
+  const done = (yes) => { ok.onclick = null; no.onclick = null; dlg.onclose = null; if (dlg.open) dlg.close(); if (yes) fn(); else ed.focus(); };
+  ok.onclick = () => done(true);
+  no.onclick = () => done(false);
+  dlg.onclose = () => done(false);
+  dlg.showModal();
+}
+$("clear").addEventListener("click", () => askReplace(() => { ed.clear(); ed.focus(); }));
+$("example").addEventListener("click", () => askReplace(() => loadExample(lang.value)));
+$("copyM").addEventListener("click", () => {
+  $("copy").click();
+  const b = $("copyM"), t = b.textContent;
+  b.textContent = "Kopiert";
+  setTimeout(() => { b.textContent = t; }, 1500);
+});
 lang.addEventListener("change", onLangChange);
 $("vowelToggle").checked = vowelsFor(lang.value);
 $("vowelToggle").addEventListener("change", () => {
@@ -388,7 +368,6 @@ function buildVariantOpt() {
 $("variantSelect").addEventListener("change", () => { store.set(VARIANT_KEY(lang.value), $("variantSelect").value); update(); });
 
 buildSelect();
-buildExamples();
 let savedLang = null;
 try {
   savedLang = localStorage.getItem("translit.lang");
@@ -806,17 +785,6 @@ function choose(id) {
   bus.on("langchange", refreshHint);
   refreshHint();
 
-  const exBox = document.getElementById("examples"), exBtn = document.createElement("button");
-  const EKEY = "translit.ex";
-  let exOpen = false;
-  try { exOpen = localStorage.getItem(EKEY) === "1"; } catch (e) {}
-  exBtn.type = "button"; exBtn.className = "link"; exBtn.id = "exToggle"; exBtn.title = "Sprache und Beispiel wählen";
-  function applyEx() { exBox.classList.toggle("collapsed", !exOpen); exBtn.textContent = exOpen ? "Sprachen ▴" : "Sprachen ▾"; exBtn.setAttribute("aria-expanded", String(exOpen)); }
-  exBtn.addEventListener("click", () => { exOpen = !exOpen; store.set(EKEY, exOpen ? "1" : "0"); applyEx(); });
-  const actions = document.getElementById("exSlot");
-  if (actions) actions.appendChild(exBtn);
-  applyEx();
-
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); e.stopPropagation(); document.getElementById("copy").click(); }
   }, true);
@@ -841,8 +809,10 @@ function choose(id) {
     ed.dom.style.fontStyle = on ? "italic" : ""; ital.setAttribute("aria-pressed", String(on));
   });
   bar.append(ital, minus, range, plus, val);
-  const head = document.querySelector(".panel.right .panel-head");
-  if (head) head.appendChild(bar);
+  const fsSlot = document.getElementById("fsSlot"), aaMenuEl = document.getElementById("aaMenu");
+  function placeBar() { const t = deskQuery.matches ? fsSlot : aaMenuEl; if (t && bar.parentNode !== t) t.appendChild(bar); }
+  placeBar();
+  deskQuery.addEventListener("change", placeBar);
   function applyFs() {
     for (const el of fsTargets) {
       el.style.fontSize = "";
@@ -865,6 +835,64 @@ function choose(id) {
   let rz = 0;
   window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(applyFs, 120); });
   applyFs();
+
+  const menus = [["aaBtn", "aaMenu"], ["copyMenuBtn", "copyMenu"], ["moreBtn", "moreMenu"]].map((p) => ({ btn: document.getElementById(p[0]), menu: document.getElementById(p[1]) }));
+  function closeMenus(except) {
+    for (const x of menus) if (x.menu !== except && !x.menu.hidden) { x.menu.hidden = true; x.btn.setAttribute("aria-expanded", "false"); }
+  }
+  for (const x of menus) {
+    x.btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (typeof window.closeMenu === "function") window.closeMenu();
+      closeMenus(x.menu);
+      x.menu.hidden = !x.menu.hidden;
+      x.btn.setAttribute("aria-expanded", String(!x.menu.hidden));
+    });
+    x.menu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const b = e.target.closest("button");
+      if (b && !b.closest(".fs-bar")) closeMenus();
+    });
+  }
+  document.addEventListener("click", () => closeMenus());
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menus.some((x) => !x.menu.hidden)) { e.stopPropagation(); closeMenus(); }
+  }, true);
+
+  const fwd = (from, to) => document.getElementById(from).addEventListener("click", () => document.getElementById(to).click());
+  fwd("moreClear", "clear"); fwd("moreExample", "example"); fwd("moreTheme", "theme"); fwd("moreInstall", "installBtn");
+  const moreInst = document.getElementById("moreInstall"), instBtn = document.getElementById("installBtn");
+  const syncInst = () => { moreInst.hidden = instBtn.hidden; };
+  new MutationObserver(syncInst).observe(instBtn, { attributes: true, attributeFilter: ["hidden"] });
+  syncInst();
+  document.getElementById("schemaUp").addEventListener("click", () => document.getElementById("rules").scrollIntoView({ behavior: "smooth", block: "start" }));
+
+  const ctl = document.querySelector(".zone-ctl"), vOpt = document.getElementById("vowelOpt"), varOpt = document.getElementById("variantOpt"), moreMenuEl = document.getElementById("moreMenu");
+  const markV = document.createComment("vowelOpt"), markVar = document.createComment("variantOpt");
+  vOpt.before(markV); varOpt.before(markVar);
+  function fitCtl() {
+    markV.after(vOpt); markVar.after(varOpt);
+    if (deskQuery.matches) return;
+    if (ctl.scrollWidth > ctl.clientWidth) { moreMenuEl.prepend(varOpt); moreMenuEl.prepend(vOpt); }
+  }
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(fitCtl).observe(ctl);
+  else window.addEventListener("resize", fitCtl);
+  deskQuery.addEventListener("change", fitCtl);
+  bus.on("langchange", fitCtl);
+  fitCtl();
+
+  const offEl = document.getElementById("offlineInfo");
+  const setOff = (ok) => { offEl.textContent = ok ? "offline bereit" : "nicht offline"; };
+  setOff(false);
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "status") setOff(Array.isArray(e.data.missing) && e.data.missing.length === 0);
+    });
+    const askSw = () => { const c = navigator.serviceWorker.controller; if (c) c.postMessage({ type: "status" }); };
+    navigator.serviceWorker.ready.then(askSw).catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", askSw);
+    window.addEventListener("load", () => setTimeout(askSw, 1500));
+  }
 
   let deferred = null;
   const btn = document.getElementById("installBtn");
