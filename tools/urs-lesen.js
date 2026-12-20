@@ -58,6 +58,16 @@ function regel(zelle, meld) {
   return { art: "unbekannt", text: zelle };
 }
 
+function formen(zelle) {
+  const out = [];
+  for (const t of zelle.split(";").map((x) => x.trim())) {
+    const m = /^(\p{L}+):\s*(.+)$/u.exec(t);
+    if (!m) return [];
+    out.push({ name: m[1], wert: m[2] === "\u2205" ? "" : m[2] });
+  }
+  return out.length > 1 ? out : [];
+}
+
 function leseZeichenliste(text, datei) {
   const meldungen = [];
   const varianten = [];
@@ -98,6 +108,7 @@ function leseZeichenliste(text, datei) {
     vz.push({
       zeile: nr, nr: nummer,
       zeichen: c[1].replace(/^\u25cc\s*/, ""),
+      formen: formen(c[1].replace(/^\u25cc\s*/, "")),
       ipa: c[2], latein: c[3],
       eingaben: eingaben(c[4], meld),
       regel: regel(c[5], meld),
@@ -245,7 +256,7 @@ function pruefeRegeltypen(thema, liste, datei) {
   return meldungen;
 }
 
-module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, zellen, eingaben };
+module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, zellen, eingaben, formen };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";

@@ -194,3 +194,24 @@ test("Themendatei lesen: lisu.md wird gelesen, Abweichungen werden gemeldet", ()
   assert.ok(t.hinweise.length > 0);
   assert.ok(t.meldungen.every((m) => m.datei === datei && Number.isInteger(m.zeile)));
 });
+
+const zf = (nr, zeichen) => "| " + nr + " | " + zeichen + " | [b] | b | `b` | - | U+0431 | - | Entwurf (2026-12-19) |";
+
+test("Zeichenliste lesen: Positionsformen mit Beschriftung und leerer Form (HS-W5 (2), (3))", () => {
+  const r = lies(zf(1, "Anfang: \u0628; Mitte: \u0640\u0628\u0640; Ende: \u2205"));
+  assert.deepEqual(r.meldungen, []);
+  const zeile = r.varianten[0].zeilen[0];
+  assert.deepEqual(zeile.formen, [
+    { name: "Anfang", wert: "\u0628" },
+    { name: "Mitte", wert: "\u0640\u0628\u0640" },
+    { name: "Ende", wert: "" },
+  ]);
+  assert.equal(zeile.zeichen, "Anfang: \u0628; Mitte: \u0640\u0628\u0640; Ende: \u2205");
+});
+
+test("Zeichenliste lesen: gew\u00f6hnliche Zeichen haben keine Positionsformen", () => {
+  const r = lies(zf(1, "\u0431"), zf(2, ";"), zf(3, "Anfang: x"), zf(4, "\u25cc\u0300"));
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.varianten[0].zeilen.map((x) => x.formen), [[], [], [], []]);
+  assert.equal(r.varianten[0].zeilen[3].zeichen, "\u0300");
+});
