@@ -69,7 +69,7 @@ export function bufferExtension(opts) {
     if (!latin) return "";
     const t0 = performance.now();
     let out;
-    try { out = window.convert(latin, opts.getId(), {}); }
+    try { out = window.convert(latin, opts.getId(), opts.getOpts ? opts.getOpts() : {}); }
     catch (e) { out = latin; }
     lastMs = performance.now() - t0;
     return String(out);
