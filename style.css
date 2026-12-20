@@ -528,8 +528,6 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 .tb-menu .link { width: 100%; text-align: left; justify-content: flex-start; }
 .tb-menu .vowel-opt { padding: .3rem .6rem; }
 .tb-menu .fs-bar { margin: 0; padding: .2rem; flex-wrap: wrap; }
-.tb-file:disabled { opacity: .45; cursor: default; }
-.tb-file:disabled:hover { background: transparent; }
 .side-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .zone-side .side-doc { margin-top: 1.25rem; }
 .zone-side .side-doc h2 { font-size: 1.1rem; }
@@ -542,7 +540,7 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 @media (min-width: 761px) {
   .card.desk { grid-template-areas: "ctl side" "out side" "status side"; grid-template-rows: auto minmax(15rem, 1fr) auto; }
   .zone-status { border-radius: 0 0 0 var(--radius); }
-  .zone-mbar, .tb-aa, .tb-file, .tb-more, #moreMenu, #aaMenu { display: none; }
+  .zone-mbar, .tb-aa, .tb-more, #moreMenu, #aaMenu { display: none; }
 }
 @media (min-width: 1800px) {
   .zone-side .side-doc { grid-column: 1; }
@@ -561,4 +559,36 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
   .topbtns { display: none; }
   .zone-side .side-doc { display: none; }
   .zone-status { padding: .35rem .8rem; }
+}
+
+/* ---------- Dokumente (#655, E61 bis E72) ---------- */
+.zone-docs { grid-area: docs; display: none; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel-left); }
+.docs-head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; padding: .6rem .9rem .4rem; font-family: var(--sans); }
+.docs-head h2 { flex: 1 1 100%; margin: 0; font-size: 1.1rem; }
+.doc-list { flex: 1 1 auto; margin: 0; padding: 0 .5rem .8rem; list-style: none; overflow: auto; font-family: var(--sans); }
+.doc-row { display: flex; align-items: center; gap: .2rem; }
+.doc-open { flex: 1 1 auto; min-width: 0; text-align: left; font: inherit; font-size: .9rem; color: var(--text); background: transparent; border: 0; border-radius: 10px; padding: .45rem .6rem; min-height: 2.5rem; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-open:hover { background: var(--ring); }
+.doc-open[aria-current="true"] { background: var(--ring); font-weight: 650; box-shadow: inset 3px 0 0 var(--green); }
+.doc-del { flex: none; font-size: .78rem; }
+.docs-close, .tb-docs, .tb-side { display: none; }
+#deleteDlg { border: 1px solid var(--line); border-radius: 16px; background: var(--panel-left); color: var(--text); padding: 1.2rem 1.4rem; max-width: min(24rem, calc(100vw - 2rem)); font-family: var(--sans); box-shadow: var(--shadow); }
+#deleteDlg::backdrop { background: rgba(0,0,0,.4); }
+#deleteDlg p { margin: 0 0 1rem; }
+#deleteDlg button { font-family: var(--sans); font-weight: 650; font-size: .9rem; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1.1rem; min-height: 2.5rem; cursor: pointer; }
+#deleteDlg button + button { margin-left: .5rem; }
+#deleteDlg #deleteOk { background: var(--btn); border-color: var(--btn); color: #fff; }
+@media (min-width: 761px) {
+  .tb-docs, .tb-side { display: inline-block; }
+  .zone-docs { display: flex; border-right: 1px solid var(--line); border-radius: 0 0 0 var(--radius); }
+  .card.desk { grid-template-columns: 15rem minmax(0, 2fr) minmax(400px, 1fr); grid-template-areas: "ctl ctl side" "docs out side" "docs status side"; }
+  .card.desk.docs-off { grid-template-columns: minmax(0, 2fr) minmax(400px, 1fr); grid-template-areas: "ctl side" "out side" "status side"; }
+  .card.desk.side-off { grid-template-columns: 15rem minmax(0, 1fr); grid-template-areas: "ctl ctl" "docs out" "docs status"; }
+  .card.desk.docs-off.side-off { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ctl" "out" "status"; }
+  .card.desk.docs-off .zone-docs, .card.desk.side-off .zone-side { display: none; }
+  .card.desk:not(.docs-off) .zone-status { border-radius: 0; }
+}
+@media (max-width: 760px) {
+  .card.desk.docs-open .zone-docs { display: flex; position: fixed; z-index: 60; inset: 3.5rem .75rem auto; max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .docs-close { display: inline-block; }
 }

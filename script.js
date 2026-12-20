@@ -376,6 +376,176 @@ lang.value = SCHEMES[savedLang] ? savedLang : "ru";
 applyTheme();
 onLangChange();
 
+/* ---------- Dokumente (#655, E61 bis E72) ---------- */
+(function () {
+  "use strict";
+  const DOCS_KEY = "translit.docs", CUR_KEY = "translit.doc";
+  const desk = document.querySelector(".card.desk"), listEl = $("docList"), saveEl = $("saveInfo"), fileIn = $("fileIn");
+  const API = typeof window.showDirectoryPicker === "function";
+  const newId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const mkDoc = (name, text) => ({ id: newId(), name: name, text: text || "", mtime: Date.now(), file: "", fileText: null });
+  const baseName = (n) => String(n).replace(/\.(md|txt)$/i, "");
+  let docs = [], cur = null, dir = null, files = [], timer = 0, stored = true;
+  try {
+    const raw = JSON.parse(localStorage.getItem(DOCS_KEY) || "[]");
+    if (Array.isArray(raw)) docs = raw.filter((d) => d && typeof d.id === "string" && typeof d.text === "string").map((d) => ({ id: d.id, name: String(d.name || "Unbenannt"), text: d.text, mtime: Number(d.mtime) || 0, file: String(d.file || ""), fileText: typeof d.fileText === "string" ? d.fileText : null }));
+  } catch (e) {}
+  function persist() {
+    try { localStorage.setItem(DOCS_KEY, JSON.stringify(docs)); stored = true; } catch (e) { stored = false; }
+    return stored;
+  }
+  function status() {
+    let ok = !!cur && ed.getText() === cur.text;
+    if (ok) ok = API ? !!cur.file && cur.fileText === cur.text : stored;
+    saveEl.textContent = ok ? "gespeichert" : "nicht gespeichert";
+  }
+  function items() {
+    const byTime = (a, b) => b.mtime - a.mtime;
+    if (!API) return docs.slice().sort(byTime).map((d) => ({ label: d.name, doc: d }));
+    const loose = docs.filter((d) => !d.file).sort(byTime).map((d) => ({ label: d.name, doc: d }));
+    const named = files.slice().sort((a, b) => a.localeCompare(b, "de")).map((n) => ({ label: n, name: n, doc: docs.find((d) => d.file === n) || null }));
+    return loose.concat(named);
+  }
+  function renderList() {
+    listEl.textContent = "";
+    for (const it of items()) {
+      const li = document.createElement("li"), open = document.createElement("button");
+      li.className = "doc-row"; open.type = "button"; open.className = "doc-open"; open.textContent = it.label;
+      if (it.doc && it.doc === cur) open.setAttribute("aria-current", "true");
+      open.addEventListener("click", () => openItem(it));
+      li.appendChild(open);
+      if (it.doc && (!API || !it.doc.file)) {
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "link doc-del"; del.textContent = "L\u00F6schen";
+        del.setAttribute("aria-label", "Dokument " + it.label + " l\u00F6schen");
+        del.addEventListener("click", () => askDelete(it.doc));
+        li.appendChild(del);
+      }
+      listEl.appendChild(li);
+    }
+  }
+  function flush() {
+    clearTimeout(timer);
+    if (!cur) return;
+    const t = ed.getText();
+    if (t !== cur.text) { cur.text = t; cur.mtime = Date.now(); persist(); renderList(); }
+    status();
+  }
+  function openDoc(d, quiet) {
+    if (cur && !quiet) flush();
+    cur = d;
+    if (!quiet || d.text !== "") ed.setText(d.text);
+    if (!quiet) { try { localStorage.setItem(CUR_KEY, d.id); } catch (e) {} ed.focus(); }
+    renderList(); status();
+  }
+  const closeLayer = () => { if (!deskQuery.matches) desk.classList.remove("docs-open"); };
+  function newDoc() {
+    flush();
+    const d = mkDoc("Unbenannt");
+    docs.push(d); persist(); openDoc(d); closeLayer();
+  }
+  async function openItem(it) {
+    if (it.doc) openDoc(it.doc);
+    else {
+      try {
+        const f = await (await dir.getFileHandle(it.name)).getFile(), t = await f.text();
+        const d = mkDoc(it.name, t);
+        d.file = it.name; d.fileText = t;
+        docs.push(d); persist(); openDoc(d);
+      } catch (e) { saveEl.textContent = "Datei nicht lesbar"; return; }
+    }
+    closeLayer();
+  }
+  function deleteDoc(d) {
+    docs = docs.filter((x) => x !== d);
+    if (d === cur) { cur = null; const n = mkDoc("Unbenannt"); docs.push(n); persist(); openDoc(n); }
+    else { persist(); renderList(); status(); }
+  }
+  function askDelete(d) {
+    const dlg = $("deleteDlg");
+    if (!dlg || typeof dlg.showModal !== "function") {
+      if (window.confirm("Dokument l\u00F6schen? Es kann nicht wiederhergestellt werden.")) deleteDoc(d);
+      return;
+    }
+    const ok = $("deleteOk"), no = $("deleteNo");
+    const done = (yes) => { ok.onclick = null; no.onclick = null; dlg.onclose = null; if (dlg.open) dlg.close(); if (yes) deleteDoc(d); else ed.focus(); };
+    ok.onclick = () => done(true);
+    no.onclick = () => done(false);
+    dlg.onclose = () => done(false);
+    dlg.showModal();
+  }
+  async function readDir() {
+    files = [];
+    if (!dir) return;
+    for await (const [n, h] of dir.entries()) if (h.kind === "file" && /\.(md|txt)$/i.test(n)) files.push(n);
+  }
+  function applyCol(name, off) {
+    desk.classList.toggle(name === "docs" ? "docs-off" : "side-off", off);
+    $(name + "Btn").setAttribute("aria-pressed", String(!off));
+  }
+  function setCol(name, off) { applyCol(name, off); store.set("translit.col." + name, off ? "1" : "0"); }
+  async function pickDir() {
+    try {
+      dir = await window.showDirectoryPicker({ mode: "readwrite" });
+      await readDir(); renderList(); status(); setCol("docs", false);
+    } catch (e) {}
+  }
+  function download() {
+    const blob = new Blob([cur.text], { type: "text/markdown;charset=utf-8" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = baseName(cur.name) + ".md"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  async function saveDoc() {
+    flush();
+    if (!cur) return;
+    if (!API) { download(); return; }
+    try {
+      if (!dir) { await pickDir(); if (!dir) return; }
+      let name = cur.file;
+      if (!name) {
+        name = window.prompt("Dateiname:", baseName(cur.name) + ".md");
+        if (!name || !name.trim()) return;
+        name = name.trim();
+        if (!/\.(md|txt)$/i.test(name)) name += ".md";
+        if (files.includes(name) && !window.confirm("Datei \u201E" + name + "\u201C \u00FCberschreiben?")) return;
+      }
+      const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+      await w.write(cur.text); await w.close();
+      cur.file = name; cur.name = name; cur.fileText = cur.text; persist();
+      await readDir(); renderList(); status();
+    } catch (e) { if (!e || e.name !== "AbortError") saveEl.textContent = "Speichern fehlgeschlagen"; }
+  }
+  bus.on("render", () => {
+    if (!cur) return;
+    status();
+    if (ed.getText() !== cur.text) { clearTimeout(timer); timer = setTimeout(flush, 300); }
+  });
+  window.addEventListener("pagehide", flush);
+  $("docNew").addEventListener("click", newDoc);
+  $("dirBtn").hidden = !API;
+  $("dirBtn").addEventListener("click", pickDir);
+  $("openBtn").addEventListener("click", () => { if (API) pickDir(); else fileIn.click(); });
+  $("saveBtn").addEventListener("click", saveDoc);
+  fileIn.addEventListener("change", async () => {
+    const f = fileIn.files && fileIn.files[0];
+    if (!f) return;
+    try { const t = await f.text(), d = mkDoc(f.name, t); docs.push(d); persist(); openDoc(d); }
+    catch (e) { saveEl.textContent = "Datei nicht lesbar"; }
+    fileIn.value = "";
+  });
+  $("moreDocs").addEventListener("click", () => desk.classList.add("docs-open"));
+  $("docsClose").addEventListener("click", () => desk.classList.remove("docs-open"));
+  for (const n of ["docs", "side"]) {
+    applyCol(n, store.get("translit.col." + n, "0") === "1");
+    $(n + "Btn").addEventListener("click", () => setCol(n, !desk.classList.contains(n === "docs" ? "docs-off" : "side-off")));
+  }
+  let startId = "";
+  try { startId = localStorage.getItem(CUR_KEY) || ""; } catch (e) {}
+  cur = docs.find((d) => d.id === startId) || docs.slice().sort((a, b) => b.mtime - a.mtime)[0] || null;
+  if (!cur) { cur = mkDoc("Unbenannt"); docs.push(cur); }
+  openDoc(cur, true);
+})();
+
 /* ---------- Sprachauswahl mit Suche, Regionsleiste und Zuletzt-Liste ---------- */
 (function () {
   "use strict";
