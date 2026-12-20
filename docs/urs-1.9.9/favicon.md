@@ -9,7 +9,9 @@ Issue: #204 (Favicon bearbeiten)
 - Das Favicon wird vom App-Icon getrennt und bekommt eine eigene, klein lesbare Version (etwa 32 px). Das App-Icon (`icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-maskable-512.png`) bleibt in `manifest.webmanifest` und `sw.js` unverändert.
   Status: ersetzt am 2026-12-03 durch die Entscheidung "Icon ersetzt alle Icons" weiter unten (vorher: bestätigt, Nutzer, 2026-12-03, "ja zu beidem").
 - Farbschema wie die Akzentfarbe der App. Hell: Hintergrund `#14432a`, Zeichen `#faf7f2`. Dunkel: Hintergrund `#6fcf9b`, Zeichen `#15120e`. Die Werte entsprechen `--green` und `--bg` in `style.css`.
-  Status: bestätigt (Nutzer, 2026-12-03, "Das Grün passt. es gefällt mir" und "Das Farbschema bleibt").
+  Status: ersetzt am 2026-12-20 durch den folgenden Eintrag (vorher: bestätigt, Nutzer, 2026-12-03, "Das Grün passt. es gefällt mir" und "Das Farbschema bleibt").
+- Farbschema nach E74 (`docs/urs/editor/editor.md`): Hell: Hintergrund `#b5532a`, Zeichen `#faf7f2`. Dunkel: Hintergrund `#e08a5f`, Zeichen `#15120e`. Die Werte entsprechen `--green` in `style.css` nach E73. Die App-Icons tragen die helle Variante; das ersetzt auch den Hintergrund `#14432a` im Eintrag „Icon ersetzt alle Icons“.
+  Status: Entwurf (Nutzer, 2026-12-20, "Option B"; Werte Annahme).
 - Zeichen im Favicon ist das georgische მ (Mari, U+10DB).
   Status: bestätigt (Nutzer, 2026-12-03, "Mari sieht cool aus").
 - Icon ersetzt alle Icons: Das Mari-Icon ersetzt auch `icons/icon-192.png`, `icons/icon-512.png` und `icons/icon-maskable-512.png`. Die App-Icons tragen nur die helle Variante (Hintergrund `#14432a`, Zeichen `#faf7f2`), da ein App-Icon keine Dunkelvariante hat.
