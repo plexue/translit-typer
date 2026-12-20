@@ -1,6 +1,6 @@
 # Lisu (Fraser), Entscheidungen
 
-Stand: 2026-12-18 (Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20). Status: Entwurf. Issue: #618. Branch: `docs-urs-lisu`.
+Stand: 2026-12-18 (Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
 Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bestätigt).
 Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
@@ -61,7 +61,7 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 | languages.fandom.com | nicht gefunden |
 | Erstquellen in Lisu (ZL-B12 Punkt 2) | nur der Beispieltext von Bible.is, wie ihn r12a zeigt |
 | `src/31-bopomofo-lisu.js`, `src/34-regions.js`, `src/49-generic.js` | vollständig |
-| `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11), Branch `docs-regeltyp-11-tonziffer`, Commit `4419403` | vollständig |
+| `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11), Stand auf `main` (Blob `45d6f6a6`), gelesen 2026-12-20 | vollständig |
 | `script.js` (Blob `498a5d4e`) | Ausschnitt (Markdown-Teil vollständig; die Datei bricht in der Sprachauswahl ab) |
 | Hilfeseite, weitere Tests | nicht gelesen |
 
