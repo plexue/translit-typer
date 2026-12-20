@@ -506,3 +506,59 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 .editor .cm-iso { unicode-bidi: isolate; }
 .cm-puffer { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: .2em; }
 @media (min-width: 761px) { .card.desk .zone-out .editor { min-height: 15rem; } }
+
+/* ---------- Editor-Layout (#702, E39, E42 bis E54) ---------- */
+.card.desk { grid-template-areas: "ctl" "out" "status" "mbar" "side"; }
+.zone-status { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .9rem; padding: .35rem 1.1rem; border-top: 1px solid var(--line); background: var(--panel-right); }
+.zone-status .zone-info:last-child { margin-left: auto; }
+.zone-status .live-hint { order: 3; flex: 1 1 100%; margin: .1rem 0 .2rem; }
+.zone-mbar { grid-area: mbar; display: flex; align-items: center; gap: .5rem; padding: .5rem 1.1rem calc(.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel-left); position: sticky; bottom: 0; z-index: 20; }
+.zone-mbar .primary { flex: 1 1 auto; width: auto; }
+.zone-mbar .link { min-height: 2.75rem; }
+.zone-ctl { position: relative; }
+.tb-lang { position: relative; display: inline-block; }
+.tb-lang .lang-menu { left: 0; right: auto; }
+.tb-fs { display: flex; align-items: center; margin-left: auto; }
+.tb-fs .fs-bar { margin-left: 0; }
+.copy-group { display: inline-flex; align-items: stretch; }
+.zone-ctl .copy-group #copy { margin-left: 0; border-radius: 999px 0 0 999px; }
+.copy-arrow { border-radius: 0 999px 999px 0; padding: .35rem .8rem; margin-left: 1px; min-height: 2.2rem; }
+.tb-menu { position: absolute; z-index: 45; top: 100%; right: 1.1rem; display: flex; flex-direction: column; align-items: stretch; gap: .15rem; min-width: 11rem; padding: .4rem; background: var(--panel-left); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.tb-menu[hidden] { display: none; }
+.tb-menu .link { width: 100%; text-align: left; justify-content: flex-start; }
+.tb-menu .vowel-opt { padding: .3rem .6rem; }
+.tb-menu .fs-bar { margin: 0; padding: .2rem; flex-wrap: wrap; }
+.tb-file:disabled { opacity: .45; cursor: default; }
+.tb-file:disabled:hover { background: transparent; }
+.side-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.zone-side .side-doc { margin-top: 1.25rem; }
+.zone-side .side-doc h2 { font-size: 1.1rem; }
+#confirmDlg { border: 1px solid var(--line); border-radius: 16px; background: var(--panel-left); color: var(--text); padding: 1.2rem 1.4rem; max-width: min(24rem, calc(100vw - 2rem)); font-family: var(--sans); box-shadow: var(--shadow); }
+#confirmDlg::backdrop { background: rgba(0,0,0,.4); }
+#confirmDlg p { margin: 0 0 1rem; }
+#confirmDlg button { font-family: var(--sans); font-weight: 650; font-size: .9rem; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1.1rem; min-height: 2.5rem; cursor: pointer; }
+#confirmDlg button + button { margin-left: .5rem; }
+#confirmDlg #confirmOk { background: var(--btn); border-color: var(--btn); color: #fff; }
+@media (min-width: 761px) {
+  .card.desk { grid-template-areas: "ctl side" "out side" "status side"; grid-template-rows: auto minmax(15rem, 1fr) auto; }
+  .zone-status { border-radius: 0 0 0 var(--radius); }
+  .zone-mbar, .tb-aa, .tb-file, .tb-more, #moreMenu, #aaMenu { display: none; }
+}
+@media (min-width: 1800px) {
+  .zone-side .side-doc { grid-column: 1; }
+  .zone-side .info-notes { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 760px) {
+  .zone-ctl { flex-wrap: nowrap; gap: .4rem; padding: .4rem .8rem; }
+  .zone-ctl > * { flex: none; }
+  .zone-ctl .panel-label, .zone-ctl .copy-group, .zone-ctl .tb-fs { display: none; }
+  .tb-lang { max-width: 9.5rem; }
+  .tb-lang .lang-btn { max-width: 100%; flex: none; }
+  .lang-btn .sl-btn-region { display: none; }
+  .zone-ctl select { flex: none; max-width: 8rem; min-height: 2.2rem; }
+  .tb-more { margin-left: auto; }
+  .tb-menu { right: .8rem; }
+  .topbtns { display: none; }
+  .zone-side .side-doc { display: none; }
+  .zone-status { padding: .35rem .8rem; }
+}
