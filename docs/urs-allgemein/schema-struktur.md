@@ -32,4 +32,4 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 - Ob die Dateien beim Bau in Namensreihenfolge geladen werden, ist nicht gelesen (Build, Tests und Manifest-Format nicht geprüft). Gilt bis zur Umstellung auf JSON.
 - Ob der Generator (Issue B) bis zum Zielwert fertig sein soll, ist nicht entschieden.
 - Ob die Registrierdateien (`47a` bis `47s`) in die Schriftmodule aufgehen oder zunächst bleiben. Gilt bis zur Umstellung auf JSON.
-- `docs/urs/editor/editor.md` E12 (`lang` entfällt, SS-F2) und E16 (Kopfzeilen Richtung und Puffereinheit, SS-F3) anpassen, sobald die Datei vollständig gelesen ist. Die Namen der übrigen Felder (SS-F1) stehen noch nicht in einer Feldliste.
+- Die Namen der übrigen Felder (SS-F1) stehen noch nicht in einer Feldliste.
