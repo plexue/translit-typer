@@ -2,6 +2,7 @@
 
 Stand: 2026-12-18 (Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20). Status: Entwurf. Issue: #618. Branch: `docs-urs-lisu`.
 Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bestätigt).
+Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
 ## Kopf
 
@@ -87,8 +88,6 @@ Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bes
 Regeln: E3, E8 und E10 (oben) und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13, Regeltyp 11). Die Parameter stehen dort und werden hier nicht wiederholt. Status: Entwurf (HS-W6, Parameter je Regeltyp).
 
 ## Beispiele
-
-Die Ausgaben sind nicht mit der Engine berechnet. Die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|
