@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { dir } = require("./_helpers");
-const { leseZeichenliste, leseDatei } = require(path.join(dir, "tools", "urs-lesen.js"));
+const { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen } = require(path.join(dir, "tools", "urs-lesen.js"));
 
 const KOPF = "| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begr\u00fcndung | Beispiel | Status |\n|---|---|---|---|---|---|---|---|---|\n";
 const liste = (...zeilen) => "# Test\n\n## Standard\n\n" + KOPF + zeilen.join("\n") + "\n";
@@ -90,4 +90,107 @@ test("Zeichenliste lesen: Lisu-Zeichenliste ohne Meldungen", () => {
   assert.ok(zeilen.length > 0);
   assert.ok(zeilen.every((x, i) => x.nr === i + 1));
   assert.ok(zeilen.filter((x) => x.regel.art === "regeltyp").every((x) => x.eingaben.length === 0));
+});
+
+const THEMA = [
+  "# Test", "", "## Kopf", "",
+  "- Schema-Id: `tst`", "- Bezeichnung: Test (Schrift)", "- Region: Ostasien", "- Schriftgruppe: Alphabet", "",
+  "## Hinweise", "", "- Erster Hinweis.", "- Zweiter Hinweis.", "",
+  "## Regeln", "", "### Regeltyp 11 (Tonziffer)", "", "Ziffer 1 bis 6.", "",
+  "## Beispiele", "", "| Eingabe | Ausgabe | Quelle | Status |", "|---|---|---|---|",
+  "| `jue5` | \ua4d9\ua4f5 | r12a | Annahme |", "",
+].join("\n");
+const ersetze = (text, alt, neu) => { assert.ok(text.includes(alt), "Vorlage enth\u00e4lt nicht: " + alt); return text.replace(alt, neu); };
+const lies2 = (text) => leseThema(text, "thema.md");
+
+test("Themendatei lesen: alle vier Abschnitte", () => {
+  const t = lies2(THEMA);
+  assert.deepEqual(t.meldungen, []);
+  assert.deepEqual(t.kopf.schemaIds.map((s) => [s.id, s.variante]), [["tst", ""]]);
+  assert.equal(t.kopf.bezeichnung, "Test (Schrift)");
+  assert.equal(t.kopf.region, "Ostasien");
+  assert.equal(t.kopf.schriftgruppe, "Alphabet");
+  assert.deepEqual(t.hinweise.map((h) => h.text), ["Erster Hinweis.", "Zweiter Hinweis."]);
+  assert.deepEqual(t.regeln.map((r) => [r.typ, r.name, r.text]), [[11, "Tonziffer", "Ziffer 1 bis 6."]]);
+  assert.deepEqual(t.beispiele.map((b) => [b.eingabe, b.ausgabe, b.quelle, b.status]), [["jue5", "\ua4d9\ua4f5", "r12a", "Annahme"]]);
+});
+
+test("Themendatei lesen: Varianten im Kopf", () => {
+  const t = lies2(ersetze(THEMA, "- Schema-Id: `tst`", "- Schema-Id: `tst` (Arabisch)\n- Schema-Id: `tsk` (Kyrillisch)"));
+  assert.deepEqual(t.meldungen, []);
+  assert.deepEqual(t.kopf.schemaIds.map((s) => [s.id, s.variante]), [["tst", "Arabisch"], ["tsk", "Kyrillisch"]]);
+});
+
+test("Themendatei lesen: Sammelzeile im Kopf wird gemeldet", () => {
+  const kopf = "- Schema-Id: `tst`, Bezeichnung \"Test\", Region Ostasien";
+  const t = lies2(ersetze(THEMA, "- Schema-Id: `tst`\n- Bezeichnung: Test (Schrift)\n- Region: Ostasien\n- Schriftgruppe: Alphabet", kopf));
+  const texte = t.meldungen.map((m) => m.text);
+  assert.equal(texte.length, 5);
+  assert.match(texte[0], /Schema-Id nicht lesbar/);
+  assert.equal(t.meldungen[0].zeile, 5);
+  for (const f of ["Schema-Id", "Bezeichnung", "Region", "Schriftgruppe"]) assert.ok(texte.some((x) => x === "Kopf: Zeile " + f + " fehlt"), f);
+  assert.ok(t.meldungen.every((m) => m.datei === "thema.md"));
+});
+
+test("Themendatei lesen: fehlende Abschnitte, Regeln sind optional", () => {
+  const ohneRegeln = THEMA.slice(0, THEMA.indexOf("## Regeln")) + THEMA.slice(THEMA.indexOf("## Beispiele"));
+  const a = lies2(ohneRegeln);
+  assert.deepEqual(a.meldungen, []);
+  assert.deepEqual(a.regeln, []);
+  const b = lies2("# Test\n\n## Regeln\n\n### Regeltyp 11 (Tonziffer)\n\nText\n");
+  assert.deepEqual(b.meldungen.map((m) => m.text), ["Abschnitt Kopf fehlt", "Abschnitt Hinweise fehlt", "Abschnitt Beispiele fehlt"]);
+});
+
+test("Themendatei lesen: weitere Abschnitte werden ignoriert", () => {
+  const t = lies2(ersetze(THEMA, "## Regeln", "## Entscheidungen\n\n- E1 ignoriert\n\n## Offene Punkte\n\n- ignoriert\n\n## Regeln"));
+  assert.deepEqual(t.meldungen, []);
+  assert.equal(t.hinweise.length, 2);
+});
+
+test("Themendatei lesen: Hinweis mit Folgezeile wird gemeldet", () => {
+  const t = lies2(ersetze(THEMA, "- Erster Hinweis.", "- Erster Hinweis.\n  Folgezeile."));
+  assert.equal(t.meldungen.length, 1);
+  assert.match(t.meldungen[0].text, /ohne Aufz\u00e4hlungszeichen/);
+  assert.equal(t.hinweise.length, 2);
+});
+
+test("Themendatei lesen: Regeln mit unlesbarer \u00dcberschrift und doppeltem Regeltyp", () => {
+  const a = lies2(ersetze(THEMA, "### Regeltyp 11 (Tonziffer)", "### Tonziffer"));
+  assert.equal(a.meldungen.length, 2);
+  assert.match(a.meldungen[0].text, /\u00dcberschrift nicht lesbar/);
+  assert.match(a.meldungen[1].text, /Text ohne Regeltyp-\u00dcberschrift/);
+  const b = lies2(ersetze(THEMA, "## Beispiele", "### Regeltyp 11 (Nochmal)\n\n## Beispiele"));
+  assert.equal(b.meldungen.length, 1);
+  assert.match(b.meldungen[0].text, /kommt mehrfach vor/);
+});
+
+test("Themendatei lesen: Beispiele, Fehlerf\u00e4lle und maskiertes Pipe-Zeichen", () => {
+  const zeile = "| `jue5` | \ua4d9\ua4f5 | r12a | Annahme |";
+  const a = lies2(ersetze(THEMA, zeile, zeile + "\n| `\\|` | x | r | s |"));
+  assert.deepEqual(a.meldungen, []);
+  assert.deepEqual(a.beispiele.map((b) => b.eingabe), ["jue5", "|"]);
+  const b = lies2(ersetze(THEMA, zeile, "| `a`, `b` | x | r | s |\n| a | x | r | s |\n| `c` | | r | s |\n| `d` | x |"));
+  assert.equal(b.meldungen.length, 5);
+  assert.equal(b.beispiele.length, 0);
+  const c = lies2(ersetze(THEMA, "| Eingabe | Ausgabe | Quelle | Status |", "| Eingabe | Ausgabe |"));
+  assert.equal(c.meldungen.length, 1);
+  assert.match(c.meldungen[0].text, /Kopfzeile erwartet/);
+  assert.deepEqual(c.beispiele, []);
+});
+
+test("Themendatei lesen: Regeltyp der Zeichenliste fehlt in Regeln", () => {
+  const l = lies(z(1, "-", "Regeltyp 11 (Ton)"), z(2, "-", "Regeltyp 11 (Ton)"), z(3, "`a`", "-"));
+  const ohne = lies2(ersetze(THEMA, "### Regeltyp 11 (Tonziffer)", "### Regeltyp 5 (Vokalisierung)"));
+  const m = pruefeRegeltypen(ohne, l, "thema.md");
+  assert.equal(m.length, 1);
+  assert.match(m[0].text, /Regeltyp 11 steht in der Zeichenliste \(Zeile 7\)/);
+  assert.deepEqual(pruefeRegeltypen(lies2(THEMA), l, "thema.md"), []);
+});
+
+test("Themendatei lesen: lisu.md wird gelesen, Abweichungen werden gemeldet", () => {
+  const datei = path.join(dir, "docs", "urs", "lisu", "lisu.md");
+  assert.ok(fs.existsSync(datei), "Datei fehlt: " + datei);
+  const t = leseThemaDatei(datei);
+  assert.ok(t.hinweise.length > 0);
+  assert.ok(t.meldungen.every((m) => m.datei === datei && Number.isInteger(m.zeile)));
 });
