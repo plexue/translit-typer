@@ -63,6 +63,9 @@ Issue: #647. Meilenstein: 1.9.9 (Auftrag des Nutzers, 2026-12-19). Das Ziel des 
 | E45 | Layout, Markdown-Syntax: Die Syntax ist nur in der aktiven Zeile sichtbar; in den übrigen Zeilen erscheint nur die Formatierung. Offen: Umsetzung in CodeMirror, Auswahl über mehrere Zeilen, Handy, Umfang zu #654. | bestätigt (Nutzer, Layout, Option B) | 2026-12-20 |
 | E46 | Layout, Leeren und Beispiel: Beide stehen in der Seitenleiste unter dem Eingabeschema, getrennt von den Datei-Funktionen. Es gibt nur ein Beispiel, einen Knopf „Beispiel“ ohne Chips (ändert E15, E24 und E34). Offen: Handy, Rückfrage vor dem Ersetzen. | bestätigt (Nutzer, Layout, Option B) | 2026-12-20 |
 | E47 | Layout, Schrift: Schriftauswahl (E23) und Schriftgröße (E24) stehen in der Symbolleiste neben Zielschrift und Variante. Auf dem Handy öffnet ein Knopf „Aa“ oben neben der Zielschrift ein Menü mit beiden. Offen: Umbruch bei schmalen Fenstern. | bestätigt (Nutzer, Layout, Option A, Option A) | 2026-12-20 |
+| E48 | Layout, Handy, Leiste über der Bildschirmtastatur: Sie enthält die Taste „Latein“ (E39), „Kopieren“ (E42) und das Eingabeschema zum Hochziehen („Schema ▴“). „Öffnen“ und „Speichern“ stehen in der oberen Leiste (E49). Offen: Verhalten mit eingeblendeter Tastatur (#650, nicht gelesen). | bestätigt (Nutzer, Layout, Option A) | 2026-12-20 |
+| E49 | Layout, Handy, obere Leiste: Zielschrift, Variante und Vokalzeichen (nur bei Schriften, die sie brauchen, E24), „Aa“ (E47), „Öffnen“, „Speichern“ und ein Menüknopf „⋯“ (E50). Offen: Umbruch bei schmalen Fenstern (E47). | bestätigt (Nutzer, Layout, Option B) | 2026-12-20 |
+| E50 | Layout, Handy, Menü „⋯“: Es enthält „Leeren“ und „Beispiel“ (E46), „Hell/Dunkel“ und „App installieren“. Offen: Rückfrage vor dem Ersetzen (E46). | bestätigt (Nutzer, Layout, Option A) | 2026-12-20 |
 
 ## Konverter-Schemata (Entwurf)
 
