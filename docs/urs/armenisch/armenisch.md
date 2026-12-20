@@ -1,6 +1,6 @@
 # Armenisch
 
-Stand: 2026-12-19. Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
+Stand: 2026-12-20 (A10 und A11 ergänzt; zuvor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
 
 Schema-Id: `hy` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`). Die Variante `hyw` hat ein eigenes Thema: `docs/urs/westarmenisch/westarmenisch.md`.
 
@@ -24,8 +24,8 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 | A7 | Welche Satzzeichen erzeugt `hy`? | Bestand: `?` → ՞ und `!` → ՜ (je auf dem letzten Vokal des Wortes), `.` → ։, `...` → …, `"…"` → « ». Neu: `^` → ՛ (auf dem letzten Vokal wie `?`), `;` → ՝ (direkt hinter dem Wort). ֊, ՟, ՚ und ․ haben keine Eingabe (offen). | bestätigt (Nutzer: "Option B"; ՝ mit `;`; "Option a") | 2026-12-19 |
 | A8 | Was liefert `ew` in Großbuchstaben? | `ew` → և; `Ew` → Եվ; `EW` in Großschrift → ԵՎ (reformiert). Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "A für hy") | 2026-12-19 |
 | A9 | Welche Eingaben haben die behauchten Laute? | Zusätzlich zu `th`, `ph`, `q` und `ch`: `t'` → թ, `p'` → փ, `k'` → ք, `ts'` → ց und `ch'` → չ (wie `hyw`; BGN/PCGN). Die bisherigen Eingaben bleiben. | bestätigt (Nutzer: "Option A"; "ja, hinzufügen") | 2026-12-19 |
-| A10 | Wie werden ե und է eingegeben? | ե: `ye` am Wortanfang, `e` innen. է: `e` am Wortanfang, `eh` innen (`eh` gilt auch am Wortanfang, Annahme). `ye` innen fällt auf `y` plus `e` zurück (յե). Kontextregel; der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option a") | 2026-12-19 |
-| A11 | Wie werden ո und օ eingegeben? | Wie A10: ո: `vo` am Wortanfang, `o` innen. օ: `o` am Wortanfang, `oh` innen. Fremdwörter mit վո am Anfang brauchen `v+o`. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option A") | 2026-12-19 |
+| A10 | Wie werden ե und է eingegeben? | ե: `ye` am Wortanfang, `e` innen. է: `e` am Wortanfang, `eh` innen (`eh` gilt auch am Wortanfang). `ye` innen fällt auf `y` plus `e` zurück (յե). Kontextregel; der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option a"; `eh` am Wortanfang: Option A, 2026-12-20) | 2026-12-19 |
+| A11 | Wie werden ո und օ eingegeben? | Wie A10: ո: `vo` am Wortanfang, `o` innen. օ: `o` am Wortanfang, `oh` innen; `oh` gilt auch am Wortanfang. Fremdwörter mit վո am Anfang brauchen `v+o`. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option A"; `oh` am Wortanfang: Option A, 2026-12-20) | 2026-12-19 |
 | A12 | Welche Eingabe haben ծ und ց? | ծ: `ts` oder `c`. ց: `ts'` oder `c'`. `c` für ց entfällt; das bricht bestehende Eingaben (`baci` ergibt dann բածի, բացի heißt `bac'i`). Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Ja. Ich will das so") | 2026-12-19 |
 | A13 | Wie wird և eingegeben? | `ew` überall. Zusätzlich `yev` und `ev` als ganzes Wort, `ev` außerdem am Wortende und nach einem Konsonanten im Wort (`mijev`, `naev`). Innerhalb von Wörtern wie Եվրոպա bleibt `ev` gleich եվ; Fremdwörter wie Նեվադա brauchen `Ne+vada`. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option b") | 2026-12-19 |
 | A14 | Wo stehen die Intonationszeichen bei ու? | Auf ո, wie in den Quellen (`du?` → դո՞ւ). Gilt für ՞, ՜ und ՛. Der Code setzt sie heute hinter ւ; die Änderung folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option a") | 2026-12-19 |
