@@ -68,6 +68,25 @@ function formen(zelle) {
   return out.length > 1 ? out : [];
 }
 
+function grossKlein(variante) {
+  const gruppen = new Map();
+  for (const z of variante.zeilen) {
+    for (const e of z.eingaben) {
+      const k = e.toLowerCase();
+      if (!gruppen.has(k)) gruppen.set(k, []);
+      gruppen.get(k).push({ eingabe: e, zeichen: z.zeichen, zeile: z.zeile });
+    }
+  }
+  const out = [];
+  for (const eintraege of gruppen.values()) {
+    for (const a of eintraege) {
+      const exakt = eintraege.some((b) => b.eingabe !== a.eingabe && b.zeichen !== a.zeichen);
+      out.push({ eingabe: a.eingabe, zeile: a.zeile, exakt });
+    }
+  }
+  return out;
+}
+
 function leseZeichenliste(text, datei) {
   const meldungen = [];
   const varianten = [];
@@ -256,7 +275,7 @@ function pruefeRegeltypen(thema, liste, datei) {
   return meldungen;
 }
 
-module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, zellen, eingaben, formen };
+module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, zellen, eingaben, formen, grossKlein };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
