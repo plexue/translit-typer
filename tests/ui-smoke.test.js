@@ -233,8 +233,26 @@ test('Menues und Leisten: Pfeil, Weiterleitung, Schema, Kopieren (E42, E47, E48,
 });
 
 test('index.html: Layout-Elemente nach E42 bis E52', () => {
-  for (const id of ['copy', 'copyMenuBtn', 'copyMenu', 'copyHtml', 'copyM', 'aaBtn', 'aaMenu', 'fsSlot', 'openBtn', 'saveBtn', 'moreBtn', 'moreMenu', 'outInfo', 'liveHint', 'offlineInfo', 'mbar', 'latin', 'schemaUp', 'clear', 'example', 'confirmDlg', 'confirmOk', 'confirmNo']) ok(html.includes('id="' + id + '"'), 'id ' + id + ' fehlt');
+  for (const id of ['copy', 'copyMenuBtn', 'copyMenu', 'copyHtml', 'copyM', 'aaBtn', 'aaMenu', 'fsSlot', 'openBtn', 'saveBtn', 'moreBtn', 'moreMenu', 'outInfo', 'liveHint', 'offlineInfo', 'mbar', 'latin', 'schemaUp', 'clear', 'example', 'confirmDlg', 'confirmOk', 'confirmNo', 'docsZone', 'sideZone', 'docsBtn', 'sideBtn', 'docList', 'docNew', 'dirBtn', 'docsClose', 'moreDocs', 'saveInfo', 'fileIn', 'deleteDlg', 'deleteOk', 'deleteNo']) ok(html.includes('id="' + id + '"'), 'id ' + id + ' fehlt');
   for (const id of ['examples', 'exSlot']) ok(!html.includes('id="' + id + '"'), 'id ' + id + ' soll entfallen (E46)');
   ok(html.includes('Den Inhalt des Editors ersetzen? Der aktuelle Text geht verloren.'), 'Wortlaut der Rueckfrage (E52)');
-  ok(/id="openBtn"[^>]*disabled/.test(html) && /id="saveBtn"[^>]*disabled/.test(html), 'Oeffnen und Speichern sind Platzhalter bis #655');
+  ok(!/id="openBtn"[^>]*disabled/.test(html) && !/id="saveBtn"[^>]*disabled/.test(html), 'Oeffnen und Speichern sind aktiv (E61)');
+  ok(html.includes('Dokument l&#xF6;schen? Es kann nicht wiederhergestellt werden.'), 'Wortlaut der Rueckfrage zum Loeschen (E70)');
+});
+
+test('Dokumente (E69, E70, E72): Neu und Loeschen mit Rueckfrage', () => {
+  const dlg = doc.getElementById('deleteDlg'), list = els['docList']; let shown = 0;
+  dlg.showModal = () => { shown++; dlg.open = true; };
+  dlg.close = () => { dlg.open = false; };
+  const n0 = list.children.length;
+  fire(els['docNew'], 'click');
+  ok(list.children.length === n0 + 1, 'Neu legt ein Dokument an (E72)');
+  const n1 = list.children.length, del = list.children[0].children[1];
+  ok(del && del.textContent === 'L\u00F6schen', 'Eintrag hat den Knopf Loeschen (E69)');
+  fire(del, 'click');
+  ok(shown === 1 && list.children.length === n1, 'Rueckfrage vor dem Loeschen (E70)');
+  els['deleteNo'].onclick();
+  ok(list.children.length === n1, 'Abbrechen laesst das Dokument stehen (E70)');
+  fire(del, 'click'); els['deleteOk'].onclick();
+  ok(shown === 2 && (list.children.length === n1 || list.children.length === n1 - 1), 'Loeschen entfernt das Dokument (E70)');
 });
