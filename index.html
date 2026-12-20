@@ -129,8 +129,7 @@
         <select id="lang" hidden aria-hidden="true" tabindex="-1"></select>
         <span id="outInfo" class="zone-info"></span>
       </div>
-      <textarea id="out" readonly></textarea>
-      <div id="mdOut" class="md-out" tabindex="0" aria-live="polite" aria-label="Markdown-Vorschau"></div>
+      <div id="editor" class="editor" aria-label="Editor"></div>
     </section>
 
     <div class="live-hint" id="liveHint" role="status" aria-live="polite" hidden></div>
@@ -142,25 +141,18 @@
       <div id="variantOpt" class="vowel-opt" hidden>
         <label><span id="variantLabel"></span> <select id="variantSelect"></select></label>
       </div>
-      <button id="mdToggle" class="md-toggle" type="button" aria-pressed="false" title="Markdown-Modus: Eingabe als Markdown, Ausgabe als gerenderte Vorschau">Markdown</button>
-      <div id="mdOpts" class="md-opts" role="group" aria-label="Markdown-Optionen">
-        <label><input type="checkbox" id="mdText" checked> Text umwandeln</label>
-        <label><input type="checkbox" id="mdLinks" checked> Linktexte umwandeln</label>
-        <label><input type="checkbox" id="mdCode"> Code umwandeln</label>
-      </div>
+      <button id="latin" class="link" type="button" title="Esc: Wort als Latein festschreiben">Latein</button>
       <button id="example" class="link" type="button">Beispiel</button>
       <button id="clear" class="link" type="button">Leeren</button>
       <button id="copyHtml" class="link" type="button">HTML kopieren</button>
-      <button id="copy" class="primary" type="button" title="Strg+Enter">Text kopieren</button>
+      <button id="copy" class="primary" type="button" title="Strg+Enter">Markdown kopieren</button>
     </div>
 
     <section class="zone zone-in panel left">
       <div class="in-bar">
-        <span class="panel-label" id="panelLabelIn">Eingabe (Latein)</span>
-        <span id="inInfo" class="zone-info"></span>
+        <span class="panel-label">Beispiele</span>
         <div class="in-bar-actions" id="exSlot"></div>
       </div>
-      <textarea id="in" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" autofocus></textarea>
       <div class="examples" id="examples">
         <p class="eyebrow">Sprache und Beispiel wählen</p>
       </div>
@@ -232,6 +224,7 @@
 
 <script src="engine.js"></script>
 <script src="core.js"></script>
+<script src="editor-bundle.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
