@@ -14,13 +14,13 @@ test("Chantisch: @font-face \u201eCharis Tje\u201c gilt nur f\u00fcr U+1C89 bis 
   assert.match(m[1], /url\("fonts\/charis\/Charis-Regular\.ttf"\)/);
 });
 
-test("Chantisch: Regel mit :lang(kca) setzt Charis Tje f\u00fcr Ausgabe, Vorschau und Schema-Tabelle", () => {
-  const m = /([^{}]*:lang\(kca\)[^{}]*)\{([^}]*)\}/.exec(css);
-  assert.ok(m, "Regel mit :lang(kca) fehlt");
-  assert.match(m[1], /textarea:lang\(kca\)/);
-  assert.match(m[1], /\.md-out:lang\(kca\)/);
-  assert.match(m[1], /#rules\[data-lang="kca"\] \.rt-out/);
+test("Chantisch: Charis Tje steht in der Schema-Tabelle und am Ende der Schriftliste des Editors (E32)", () => {
+  const m = /([^{}]*#rules\[data-lang="kca"\] \.rt-out[^{}]*)\{([^}]*)\}/.exec(css);
+  assert.ok(m, "Regel fuer #rules[data-lang=\"kca\"] .rt-out fehlt");
   assert.match(m[2], /font-family:\s*"Charis Tje",\s*var\(--serif\)/);
+  const e = /\.editor \.cm-scroller\s*\{([^}]*)\}/.exec(css);
+  assert.ok(e, "Regel .editor .cm-scroller fehlt");
+  assert.match(e[1], /"Charis Tje"/);
 });
 
 test("Chantisch: Schriftdatei und OFL-Text liegen im Repository", () => {

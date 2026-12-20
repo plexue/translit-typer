@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('vm'), fs = require('fs');
 const { latest } = require('./_helpers');
-const engine = fs.readFileSync(latest('engine'), 'utf8'), core = fs.readFileSync(latest('core'), 'utf8'), ui = fs.readFileSync(latest('script'), 'utf8'), workerSrc = fs.readFileSync(latest('worker'), 'utf8');
+const engine = fs.readFileSync(latest('engine'), 'utf8'), core = fs.readFileSync(latest('core'), 'utf8'), ui = fs.readFileSync(latest('script'), 'utf8');
 const html = fs.readFileSync(latest('index', 'html'), 'utf8');
 const els = {};
 function mkEl(id) {
@@ -29,21 +29,25 @@ const doc = { getElementById(id) { return els[id] || (els[id] = mkEl(id)); }, cr
   addEventListener(t, f) { (doc._h[t] = doc._h[t] || []).push(f); }, _h: {}, activeElement: null, visibilityState: "visible" };
 const ls = { data: {}, sets: [], getItem(k) { return k in this.data ? this.data[k] : null; }, setItem(k, v) { this.sets.push(k); this.data[k] = String(v); } };
 const winH = {};
-class FakeWorker {
-  constructor(url) {
-    this.url = url; FakeWorker.made.push(url);
-    const wc = { console, setTimeout }; wc.self = wc; wc.postMessage = (m) => { setTimeout(() => this.onmessage && this.onmessage({ data: m }), 1); };
-    wc.importScripts = () => { vm.runInContext(engine, wc); }; vm.createContext(wc); vm.runInContext(workerSrc, wc); this.wc = wc;
-  }
-  postMessage(m) { FakeWorker.posted.push(m.type); setTimeout(() => this.wc.onmessage({ data: m }), 1); }
-  terminate() {}
-}
-FakeWorker.made = []; FakeWorker.posted = [];
+const edCalls = { cfg: null, created: 0, text: '', setText: [], cleared: 0, committed: 0, latin: '' };
+const clip = [];
+const fakeEditor = { create(parent, cfg) {
+  edCalls.cfg = cfg; edCalls.created++;
+  return {
+    view: { requestMeasure() {} }, dom: mkEl('editordom'),
+    getText() { return edCalls.text; },
+    setText(s) { edCalls.text = String(s); edCalls.setText.push(String(s)); },
+    clear() { edCalls.text = ''; edCalls.cleared++; },
+    focus() {},
+    commitLatin() { edCalls.committed++; return true; },
+    info() { return { latin: edCalls.latin, shown: '', pending: false, ms: 0 }; }
+  };
+} };
 const mqs = [], ros = [];
 class FakeRO { constructor(cb) { this.cb = cb; ros.push(this); } observe() {} disconnect() {} }
-const ctx = { console, setTimeout, clearTimeout, document: doc, localStorage: ls, Worker: FakeWorker, ResizeObserver: FakeRO,
+const ctx = { console, setTimeout, clearTimeout, document: doc, localStorage: ls, translitEditor: fakeEditor, ResizeObserver: FakeRO,
   matchMedia: (q) => { const mq = { q, matches: false, _l: [], addEventListener(t, f) { this._l.push(f); } }; mqs.push(mq); return mq; },
-  getComputedStyle: () => ({ fontSize: '16px' }), navigator: {}, location: { protocol: 'file:' },
+  getComputedStyle: () => ({ fontSize: '16px' }), navigator: { clipboard: { writeText: async (t) => { clip.push(t); } } }, location: { protocol: 'file:' },
   addEventListener(t, f) { (winH[t] = winH[t] || []).push(f); } };
 ctx.window = ctx; vm.createContext(ctx);
 vm.runInContext(engine + "\n" + core + "\n" + ui, ctx, { filename: 'bundle.js' });
@@ -53,34 +57,45 @@ const fire = (el, t, e) => (el._h[t] || []).forEach((f) => f(e || {}));
 const visible = () => noteEls.filter((n) => !n.hidden).map((n) => n.dataset.for);
 const ok = (c, m) => assert.ok(c, m);
 
-test('UI-Smoketest mit DOM-Attrappe: Bus, Worker, entprelltes Speichern', async () => {
-  ok(FakeWorker.made[0] === 'worker.js', 'Worker ohne Versionsnummer erzeugt: ' + FakeWorker.made[0]);
-  const inp = els['in'], outp = els['out'], lang = els['lang'];
+test('UI-Smoketest mit DOM-Attrappe: Bus, entprelltes Speichern der Sprache', async () => {
+  const lang = els['lang'];
   await sleep(450); ls.sets.length = 0;
-  lang.value = 'bo'; fire(lang, 'change');
-  ok(run('convClient.available'), 'Worker verfügbar');
-  const long = ("kha ga nga ca cha ja nya ta tha da na pa pha ba ma ").repeat(40);
-  inp.value = long; fire(inp, 'input');
-  ok(outp.value !== run('convert(inp.value,"bo")'), 'Lange Eingabe: Ausgabe noch nicht synchron gesetzt');
-  await sleep(500);
-  ok(outp.value === run('convert(inp.value,"bo")') && outp.value.length > 0, 'Lange Eingabe: Worker-Ergebnis übernommen');
-  const texts = [1, 2, 3, 4, 5].map((i) => long + " ka".repeat(i));
-  texts.forEach((t) => { inp.value = t; fire(inp, 'input'); }); await sleep(500);
-  ok(outp.value === run('convert("' + texts[4] + '","bo")'), 'Schnelle Folge: nur letzter Stand zählt');
-  inp.value = 'ka ga'; fire(inp, 'input');
-  ok(outp.value === run('convert("ka ga","bo")'), 'Kurze Eingabe wird sofort synchron umgewandelt');
-  await sleep(450); ls.sets.length = 0;
-  for (let i = 0; i < 20; i++) { inp.value = 'ka'.repeat(i + 1); fire(inp, 'input'); }
-  ok(ls.sets.length === 0, 'Nach 20 Tastendrücken noch kein Speichern');
+  for (const id of ['bo', 'ru', 'bo', 'ru']) { lang.value = id; fire(lang, 'change'); }
+  ok(ls.sets.length === 0, 'Nach vier Sprachwechseln noch kein Speichern');
   await sleep(450);
-  ok(ls.sets.filter((k) => k === 'translit.text').length === 1, 'Nach 300 ms genau ein Speichervorgang: ' + ls.sets.join(','));
-  ls.sets.length = 0; inp.value = 'abc'; fire(inp, 'input'); (winH.pagehide || []).forEach((f) => f());
-  ok(ls.data['translit.text'] === 'abc', 'pagehide speichert sofort');
+  ok(ls.sets.filter((k) => k === 'translit.lang').length === 1, 'Nach 300 ms genau ein Speichervorgang: ' + ls.sets.join(','));
+  ok(!ls.sets.includes('translit.text'), 'Der Text wird nicht gespeichert (E30)');
+  ls.sets.length = 0; lang.value = 'bo'; fire(lang, 'change'); (winH.pagehide || []).forEach((f) => f());
+  ok(ls.data['translit.lang'] === 'bo', 'pagehide speichert sofort');
   run('bus.on("langchange",()=>{globalThis.__n=(globalThis.__n||0)+1})'); lang.value = 'ru'; fire(lang, 'change');
   ok(run('globalThis.__n') === 1, 'Event "langchange" wird bei Sprachwechsel genau einmal gesendet');
-  FakeWorker.posted.length = 0;
-  const many = Array.from({ length: 200 }, (_, i) => 'wort' + i + 'q').join(' '); inp.value = many; fire(inp, 'input'); await sleep(300);
-  ok(FakeWorker.posted.includes('missing'), 'Live-Hinweis nutzt bei vielen Wörtern den Worker');
+});
+
+test('Editor-Anbindung: Optionen, Beispiel, Leeren, Latein, Kopieren und Hinweis (E15, E24, E34, E35)', async () => {
+  const lang = els['lang'], cfg = edCalls.cfg;
+  ok(edCalls.created === 1 && cfg, 'Editor wird genau einmal erzeugt');
+  lang.value = 'bo'; fire(lang, 'change');
+  ok(cfg.getId() === 'bo', 'getId liefert die gewaehlte Schrift');
+  ok(cfg.getUnit() === 'silbe', 'bo: Puffereinheit silbe (E35)');
+  lang.value = 'ru'; fire(lang, 'change');
+  ok(cfg.getUnit() === 'wort', 'ru: Puffereinheit wort (E35)');
+  ok(JSON.stringify(cfg.getOpts()) === JSON.stringify(run('convOpts()')), 'getOpts liefert convOpts');
+  edCalls.setText.length = 0;
+  fire(els['example'], 'click');
+  const expected = run('convert(EXAMPLE_TEXTS.ru, "ru", convOpts())');
+  ok(edCalls.setText.length === 1 && edCalls.setText[0] === expected && expected.length > 0, 'Beispiel: Zielschrift-Text ersetzt den Inhalt (E34)');
+  fire(els['clear'], 'click');
+  ok(edCalls.cleared === 1 && edCalls.text === '', 'Leeren ruft clear');
+  fire(els['latin'], 'click');
+  ok(edCalls.committed === 1, 'Taste Latein schreibt den Puffer als Latein fest');
+  edCalls.text = '# Titel'; clip.length = 0;
+  fire(els['copy'], 'click'); await sleep(10);
+  ok(clip[0] === '# Titel', 'Markdown kopieren liefert den Editortext');
+  fire(els['copyHtml'], 'click'); await sleep(10);
+  ok(clip.length === 2, 'HTML kopieren schreibt in die Zwischenablage');
+  edCalls.latin = 'wort0q'; run('bus.emit("render")'); await sleep(300);
+  ok(els['liveHint'].hidden === false, 'Hinweis: nicht umgewandeltes Wort im Puffer wird gemeldet (E24)');
+  edCalls.latin = '';
 });
 
 test('Bereich "Bedienung und Hinweise": allgemein immer, spezifisch nur bei gewählter Schrift', async () => {

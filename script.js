@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const inp = $("in"), outp = $("out"), lang = $("lang");
+const lang = $("lang");
 const langBtn = $("langBtn"), langMenu = $("langMenu");
 const root = document.documentElement;
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -9,14 +9,11 @@ const bus = createBus();
 const store = createStore(() => window.localStorage);
 const saver = createSaver({
   store,
-  collect: () => ({ "translit.text": inp.value, "translit.lang": lang.value }),
+  collect: () => ({ "translit.lang": lang.value }),
   delay: 300
 });
 window.addEventListener("pagehide", () => saver.flush());
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saver.flush(); });
-const ASYNC_MIN = 400;
-const convClient = createWorkerClient("worker.js", typeof Worker !== "undefined" ? Worker : null);
-let convSeq = 0;
 const VOWEL_KEY = "translit.vowels";
 let vowelsOn = store.get(VOWEL_KEY, "0") === "1";
 const VARIANT_KEY = (id) => "translit.variant." + id;
@@ -27,6 +24,13 @@ function vowelsFor(id) {
   return vowelsOn;
 }
 const convOpts = () => convOptions(lang.value, vowelsFor(lang.value), store.get(VARIANT_KEY(lang.value), ""));
+
+const ed = window.translitEditor.create($("editor"), {
+  getId: () => lang.value,
+  getOpts: convOpts,
+  getUnit: () => (lang.value === "bo" ? "silbe" : "wort"),
+  onChange: () => update()
+});
 
 function isDark() {
   const t = root.dataset.theme;
@@ -84,7 +88,7 @@ function renderExamples() {
     b.textContent = SCHEMES[id].label.replace(/ \(.*\)/, "");
     b.addEventListener("click", () => {
       lang.value = id;
-      inp.value = nextExample(id);onLangChange(); inp.focus();
+      onLangChange(); loadExample(id);
     });
     chips.appendChild(b);
   }
@@ -176,68 +180,36 @@ if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => measureRuleC
 else window.addEventListener("resize", () => measureRuleCols());
 deskQuery.addEventListener("change", () => measureRuleCols());
 
-function applyOutput(job, out) {
-  if (job.seq !== convSeq || mdOn) return;
-  outp.value = out;
-  $("inInfo").textContent = `${job.text.length} Zeichen`;
-  $("outInfo").textContent = `${SCHEMES[job.id].label} · ${out.length} Zeichen`;
-  bus.emit("render");
-}
-const convQueue = createLatestQueue(async (job) => {
-  let out;
-  try { out = (await convClient.call("convert", { id: job.id, text: job.text, opts: job.opts })).out; }
-  catch (e) { out = convert(job.text, job.id, job.opts); }
-  applyOutput(job, out);
-});
-
-/* Thai (Paiboon): Woerterbuch beim ersten Gebrauch laden (E52), im Hauptthread und im Worker, danach neu umwandeln */
+/* Thai (Paiboon): Woerterbuch beim ersten Gebrauch laden (E52), damit convert den ersten Treffer liefert (E30) */
 let thaiDictAsked = false;
 function ensureThaiDict() {
   if (thaiDictAsked) return;
   thaiDictAsked = true;
   thaiDictEnsure();
-  thaiDictWhenDone(() => update());
-  if (convClient.available) convClient.call("dict", {}).then(() => update(), () => {});
 }
 
 function update() {
-  const seq = ++convSeq;
-  saver.schedule();
-  if (SCHEMES[lang.value].type === "paiboon") ensureThaiDict();
-  if (mdOn) { renderMd(); bus.emit("render"); return; }
-  const job = { seq, id: lang.value, text: inp.value, opts: convOpts() };
-  if (job.text.length > ASYNC_MIN && convClient.available) {
-    $("inInfo").textContent = `${job.text.length} Zeichen`;
-    $("outInfo").textContent = `${SCHEMES[job.id].label} · wird berechnet …`;
-    convQueue.push(job);
-    return;
-  }
-  applyOutput(job, convert(job.text, job.id, job.opts));
+  $("outInfo").textContent = `${SCHEMES[lang.value].label} \u00B7 ${ed.getText().length} Zeichen`;
+  bus.emit("render");
 }
 
 const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddo": "ddo", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "bs": "bs", "sd": "sd", "pnb": "pa-Arab", "bsar": "bs-Arab", "bear": "be-Arab", "arn": "ar"};
 function onLangChange() {
-  inp.placeholder = (EXAMPLE_TEXTS[lang.value] || "").split("\n")[0];
   syncExamples();
   langBtn.textContent = SCHEMES[lang.value].label;
-  outp.dir = SCHEMES[lang.value].rtl ? "rtl" : "ltr";
-  outp.classList.toggle("vertical", !!SCHEMES[lang.value].vertical);
-  mdOut.dir = SCHEMES[lang.value].rtl ? "rtl" : "ltr";
-  /* lang-Attribut schaltet die OpenType-locl-Formen (bg, sr, mk) der Schriftart ein */
-  const tag = LANG_TAG[lang.value] || ""; outp.lang = tag; mdOut.lang = tag; $("rules").dataset.lang = tag;
+  $("rules").dataset.lang = LANG_TAG[lang.value] || "";
   $("vowelOpt").hidden = !SCHEMES[lang.value].vocalize;
   $("vowelToggle").checked = vowelsFor(lang.value);
   buildVariantOpt();
+  if (SCHEMES[lang.value].type === "paiboon") ensureThaiDict();
   renderRules(); update();
+  saver.schedule();
   bus.emit("langchange");
 }
 
 
-/* ---------- Markdown-Modus (eigener Parser, baut DOM ohne innerHTML) ---------- */
-const mdOut = $("mdOut");
-const MD_KEY = "translit.md", MD_OPT_KEY = "translit.mdopts";
-let mdOn = false;
-const mdOpts = { text:true, links:true, code:false };
+/* ---------- HTML kopieren: Markdown-Parser, rendert den Dokumenttext ohne Umwandlung (E30) ---------- */
+const mdOpts = { text: false, links: false, code: false };
 const mdSafeUrl = (u) => /^(https?:\/\/|mailto:|#|\/|\.\.?\/)/i.test(String(u).trim());
 function mdFindClose(s, i, open, close) { let depth = 0; for (let j = i; j < s.length; j++) { if (s[j] === "\\") { j++; continue; } if (s[j] === open) depth++; else if (s[j] === close) { depth--; if (depth === 0) return j; } } return -1; }
 function mdLinkTail(s, j) { if (s[j] !== "(") return null; const k = mdFindClose(s, j, "(", ")"); if (k < 0) return null; const inner = s.slice(j + 1, k).trim(); const m = /^<?([^\s>]*)>?(?:\s+"([^"]*)")?$/.exec(inner); if (!m) return null; return { url:m[1], title:m[2] || "", end:k + 1 }; }
@@ -362,87 +334,36 @@ function mdRenderBlocks(blocks, parent) {
     }
   }
 }
-const mdEsc = (s) => s.replace(/([\\`*_\[\]~])/g, "\\$1");
-function mdInlineStr(nodes, kind) {
-  let s = "";
-  for (const n of nodes) {
-    switch (n.t) {
-      case "text": s += mdOpts.text ? mdEsc(mdConv(n.v, kind)) : mdEsc(n.v); break;
-      case "raw": s += n.v; break;
-      case "br": s += "  \n"; break;
-      case "code": { const v = mdConv(n.v, "code"); const f = v.includes("`") ? "``" : "`"; s += f + v + f; break; }
-      case "em": s += "*" + mdInlineStr(n.c, kind) + "*"; break;
-      case "strong": s += "**" + mdInlineStr(n.c, kind) + "**"; break;
-      case "del": s += "~~" + mdInlineStr(n.c, kind) + "~~"; break;
-      case "link": s += "[" + mdInlineStr(n.c, "link") + "](" + n.href + (n.title ? ' "' + n.title + '"' : "") + ")"; break;
-      case "image": s += "![" + mdConv(n.alt, "link") + "](" + n.src + ")"; break;
-    }
-  }
-  return s;
+function docHtml() {
+  const box = document.createElement("div");
+  mdRenderBlocks(mdParse(ed.getText()), box);
+  return box.innerHTML;
 }
-function mdBlocksStr(blocks) {
-  const parts = [];
-  for (const b of blocks) {
-    switch (b.t) {
-      case "heading": parts.push("#".repeat(b.level) + " " + mdInlineStr(b.c)); break;
-      case "p": parts.push(mdInlineStr(b.c)); break;
-      case "hr": parts.push("---"); break;
-      case "codeblock": parts.push("```" + b.lang + "\n" + mdConv(b.v, "code") + "\n```"); break;
-      case "quote": parts.push(mdBlocksStr(b.c).split("\n").map(l => "> " + l).join("\n")); break;
-      case "list": {
-        const lines = [];
-        b.items.forEach((it, k) => {
-          const mark = b.ordered ? (b.start + k) + ". " : "- ";
-          const body = (mdTightItem(it) ? mdInlineStr(it[0].c) + (it.length > 1 ? "\n" + mdBlocksStr(it.slice(1)) : "") : mdBlocksStr(it)).split("\n");
-          lines.push(mark + body[0]);
-          for (const ln of body.slice(1)) lines.push(ln ? " ".repeat(mark.length) + ln : "");
-        });
-        parts.push(lines.join("\n")); break;
-      }
-    }
-  }
-  return parts.join("\n\n");
-}
-let mdLastSource = "";
-function renderMd() {
-  const blocks = mdParse(inp.value);
-  mdOut.textContent = ""; mdRenderBlocks(blocks, mdOut); mdLastSource = mdBlocksStr(blocks);
-  $("inInfo").textContent = `${inp.value.length} Zeichen`;
-  $("outInfo").textContent = `Markdown · ${SCHEMES[lang.value].label} · ${mdOut.textContent.length} Zeichen`;
-}
-function mdSample(id) {
-  const ex = EXAMPLES[id] || [""]; const e0 = ex[0], e1 = ex[1] || ex[0], e2 = ex[2] || ex[0];
-  const w = e0.split(/\s+/).filter(Boolean); const pick = (k) => w[k] || w[0] || e0;
-  return `# ${e0}\n\n${e1} **${pick(0)}** *${pick(1)}* ~~${pick(2)}~~ \`${pick(0)}\`\n\n- ${e0}\n- ${e1}\n  - ${e2}\n\n> ${e2}\n\n1. ${pick(0)}\n2. ${pick(1)}\n`;
-}
-function mdSave() { store.set(MD_KEY, mdOn ? "1" : "0"); store.set(MD_OPT_KEY, JSON.stringify(mdOpts)); }
-function setMdMode(on) {
-  mdOn = !!on; document.body.classList.toggle("md-mode", mdOn);
-  $("mdToggle").setAttribute("aria-pressed", String(mdOn));
-  $("copy").textContent = mdOn ? "Markdown kopieren" : "Text kopieren";
-  $("panelLabelIn").textContent = mdOn ? "Eingabe (Markdown, Latein)" : "Eingabe (Latein)";
-  mdSave(); update();
-}
-$("mdToggle").addEventListener("click", () => setMdMode(!mdOn));
-for (const [k, id] of [["text", "mdText"], ["links", "mdLinks"], ["code", "mdCode"]]) { $(id).addEventListener("change", () => { mdOpts[k] = $(id).checked; mdSave(); update(); }); }
 $("copyHtml").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(mdOut.innerHTML); } catch (e) {}
+  try { await navigator.clipboard.writeText(docHtml()); } catch (e) {}
   const b = $("copyHtml"), t = b.textContent; b.textContent = "Kopiert"; setTimeout(() => b.textContent = t, 1500);
 });
-try { const so = JSON.parse(localStorage.getItem(MD_OPT_KEY) || "null"); if (so) Object.assign(mdOpts, so); mdOn = localStorage.getItem(MD_KEY) === "1"; } catch (e) {}
-$("mdText").checked = mdOpts.text; $("mdLinks").checked = mdOpts.links; $("mdCode").checked = mdOpts.code;
 
+function loadExample(id) {
+  const src = nextExample(id);
+  let out = src;
+  try { out = convert(src, id, convOpts()); } catch (e) {}
+  ed.setText(out);
+  ed.focus();
+}
 $("copy").addEventListener("click", async () => {
-  const payload = mdOn ? mdLastSource : outp.value;
-  try { await navigator.clipboard.writeText(payload); }
-  catch { if (!mdOn) { outp.select(); document.execCommand("copy"); } }
+  try { await navigator.clipboard.writeText(ed.getText()); } catch (e) {}
   const b = $("copy"), t = b.textContent;
   b.textContent = "Kopiert";
   setTimeout(() => b.textContent = t, 1500);
 });
-$("clear").addEventListener("click", () => { inp.value = ""; update(); inp.focus(); });
-$("example").addEventListener("click", () => { inp.value = mdOn ? mdSample(lang.value) : nextExample(lang.value); update(); inp.focus(); });
-inp.addEventListener("input", update);
+function keepFocus(btn, fn) {
+  btn.addEventListener("pointerdown", (e) => e.preventDefault());
+  btn.addEventListener("click", () => { fn(); ed.focus(); });
+}
+keepFocus($("latin"), () => ed.commitLatin());
+$("clear").addEventListener("click", () => { ed.clear(); ed.focus(); });
+$("example").addEventListener("click", () => loadExample(lang.value));
 lang.addEventListener("change", onLangChange);
 $("vowelToggle").checked = vowelsFor(lang.value);
 $("vowelToggle").addEventListener("change", () => {
@@ -468,15 +389,12 @@ $("variantSelect").addEventListener("change", () => { store.set(VARIANT_KEY(lang
 
 buildSelect();
 buildExamples();
-let savedLang = null, savedText = "";
+let savedLang = null;
 try {
   savedLang = localStorage.getItem("translit.lang");
-  savedText = localStorage.getItem("translit.text") || "";
 } catch (e) {}
 lang.value = SCHEMES[savedLang] ? savedLang : "ru";
-inp.value = savedText;
 applyTheme();
-setMdMode(mdOn);
 onLangChange();
 
 /* ---------- Sprachauswahl mit Suche, Regionsleiste und Zuletzt-Liste ---------- */
@@ -749,9 +667,7 @@ onLangChange();
   }));
 
 function choose(id) {
-  const prev = lang.value;
   lang.value = id;
-  if (!mdOn && prev !== id && (inp.value === "" || inp.value === EXAMPLE_TEXTS[prev])) inp.value = nextExample(id);
   pushRecent(id);
   onLangChange();
   closeMenu();
@@ -844,36 +760,15 @@ function choose(id) {
   const SKIP = new Set(["vi"]);
   const LATIN = /\p{Script=Latin}/u;
   let timer = 0;
-  function cleanMarkdown(src) {
-    return src
-      .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:\n {0,3}\1[`~]*[ \t]*(?=\n|$)|$)/gm, " ")
-      .replace(/``[\s\S]*?``|`[^`\n]*`/g, " ")
-      .replace(/\]\([^)\n]*\)/g, "] ")
-      .replace(/<https?:\/\/[^>\s]+>|https?:\/\/\S+|mailto:\S+/gi, " ")
-      .replace(/^[ \t]{0,3}(?:#{1,6}|>+|[-*+]|\d{1,9}[.)])[ \t]+/gm, "")
-      .replace(/\*{1,2}|~~|!?\[|\]/g, " ");
-  }
   function collectWords() {
     const id = lang.value;
     if (SKIP.has(id) || !SCHEMES[id]) return null;
-    const md = document.body.classList.contains("md-mode");
-    if (md && !document.getElementById("mdText").checked) return null;
-    let src = inp.value;
-    if (md) src = cleanMarkdown(src);
-    const words = src.split(/\s+/).filter(Boolean).slice(0, 3000);
-    return { id, words: [...new Set(words)] };
+    const latin = ed.info().latin;
+    return latin ? { id, words: [latin] } : null;
   }
-  let hseq = 0;
   function show() {
-    const seq = ++hseq, job = collectWords();
-    if (!job) { paint([]); return; }
-    if (job.words.length > 150 && convClient.available) {
-      convClient.call("missing", { id: job.id, words: job.words })
-        .then((r) => r.list, () => findMissingWords(job.words, job.id))
-        .then((list) => { if (seq === hseq) paint(list); });
-    } else {
-      paint(findMissingWords(job.words, job.id));
-    }
+    const job = collectWords();
+    paint(job ? findMissingWords(job.words, job.id) : []);
   }
   function paint(miss) {
     box.textContent = "";
@@ -923,11 +818,11 @@ function choose(id) {
   applyEx();
 
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); document.getElementById("copy").click(); }
-  });
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); e.stopPropagation(); document.getElementById("copy").click(); }
+  }, true);
 
   const FS_KEY = "translit.fs", FS_MIN = 60, FS_MAX = 300, FS_STEP = 10;
-  const fsTargets = ["out", "mdOut"].map((id) => document.getElementById(id)).filter(Boolean);
+  const fsTargets = [ed.dom];
   let fs = 100;
   try { const v = parseInt(localStorage.getItem(FS_KEY), 10); if (v >= FS_MIN && v <= FS_MAX) fs = v; } catch (e) {}
   const bar = document.createElement("div");
@@ -942,8 +837,8 @@ function choose(id) {
   const ital = mk("K", "Ausgabe kursiv (zeigt serbische und makedonische Kursivformen)");
   ital.style.fontStyle = "italic"; ital.setAttribute("aria-pressed", "false");
   ital.addEventListener("click", () => {
-    const on = outp.style.fontStyle !== "italic";
-    outp.style.fontStyle = on ? "italic" : ""; ital.setAttribute("aria-pressed", String(on));
+    const on = ed.dom.style.fontStyle !== "italic";
+    ed.dom.style.fontStyle = on ? "italic" : ""; ital.setAttribute("aria-pressed", String(on));
   });
   bar.append(ital, minus, range, plus, val);
   const head = document.querySelector(".panel.right .panel-head");
@@ -955,6 +850,7 @@ function choose(id) {
       if (fs !== 100 && base) el.style.fontSize = (base * fs / 100) + "px";
     }
     range.value = String(fs); val.textContent = fs + " %";
+    try { ed.view.requestMeasure(); } catch (e) {}
     minus.disabled = fs <= FS_MIN; plus.disabled = fs >= FS_MAX;
   }
   function setFs(v) {
@@ -978,139 +874,4 @@ function choose(id) {
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
-})();
-
-/* ---------- Mobil (#302): Ausgabe bei offener Tastatur angeheftet (M3) ---------- */
-(function () {
-  var w = typeof window !== 'undefined' ? window : null;
-  var vv = w && w.visualViewport;
-  if (!vv) return;
-  function init() {
-    var inp = document.getElementById('in');
-    if (!inp) return;
-    var root = document.documentElement;
-    var KB_MIN = 150;
-    function update() {
-      var mobile = w.matchMedia('(max-width: 760px)').matches;
-      var open = mobile && document.activeElement === inp && (w.innerHeight - vv.height) > KB_MIN;
-      document.body.classList.toggle('kb-open', open);
-      if (open) {
-        root.style.setProperty('--vv-h', vv.height + 'px');
-        root.style.setProperty('--vv-top', vv.offsetTop + 'px');
-        root.style.setProperty('--vv-doc-top', ((w.pageYOffset || 0) + vv.offsetTop) + 'px');
-      } else {
-        root.style.removeProperty('--vv-h');
-        root.style.removeProperty('--vv-top');
-        root.style.removeProperty('--vv-doc-top');
-      }
-    }
-    vv.addEventListener('resize', update);
-    vv.addEventListener('scroll', update);
-    w.addEventListener('scroll', update, { passive: true });
-    inp.addEventListener('focus', update);
-    inp.addEventListener('blur', function () { setTimeout(update, 0); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-
-/* ---------- Thai (Paiboon): Auswahl sekundaerer Treffer (docs/urs/thai/thai.md E65) ---------- */
-(function () {
-  "use strict";
-  const zone = document.querySelector(".zone-in");
-  const pop = document.createElement("div");
-  pop.className = "thp-pick"; pop.hidden = true;
-  pop.setAttribute("role", "listbox"); pop.setAttribute("aria-label", "Weitere Schreibungen zum Wort");
-  pop.addEventListener("mousedown", (e) => e.preventDefault());
-  zone.appendChild(pop);
-  let cur = null, mode = false, idx = 0, gone = "";
-  const sig = () => inp.selectionStart + ":" + inp.value;
-
-  function hide() { cur = null; mode = false; pop.hidden = true; pop.textContent = ""; }
-  function activeOf(c) {
-    return c.num >= 1 && c.num <= c.items.length ? c.num - 1 : 0;
-  }
-  function paint() {
-    pop.textContent = "";
-    const btns = [];
-    cur.items.forEach((it, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "thp-item" + (i === cur.active ? " is-current" : "") + (mode && i === idx ? " is-cursor" : "");
-      b.setAttribute("role", "option");
-      b.setAttribute("aria-selected", String(mode ? i === idx : i === cur.active));
-      const mark = document.createElement("span"); mark.className = "thp-mark"; mark.textContent = i === cur.active ? "\u2713" : "";
-      const th = document.createElement("span"); th.className = "thp-th"; th.setAttribute("lang", "th"); th.textContent = it.thai;
-      b.append(mark, th);
-      if (it.variante) { const v = document.createElement("span"); v.className = "thp-var"; v.textContent = "Variante"; b.appendChild(v); }
-      b.addEventListener("click", () => choose(i));
-      pop.appendChild(b); btns.push(b);
-    });
-    const keys = document.createElement("div");
-    keys.className = "thp-keys"; keys.setAttribute("aria-hidden", "true");
-    keys.textContent = "Alt + Pfeil hoch/runter w\u00E4hlt, Leertaste schaltet weiter, Enter \u00FCbernimmt, Esc schlie\u00DFt";
-    pop.appendChild(keys);
-    const t = btns[mode ? idx : cur.active];
-    if (t && !pop.hidden && t.offsetTop !== undefined) {
-      if (t.offsetTop < pop.scrollTop) pop.scrollTop = t.offsetTop;
-      else if (t.offsetTop + t.offsetHeight > pop.scrollTop + pop.clientHeight) pop.scrollTop = t.offsetTop + t.offsetHeight - pop.clientHeight;
-    }
-  }
-  function refresh() {
-    if (lang.value !== "thp" || document.activeElement !== inp || inp.selectionStart !== inp.selectionEnd) { hide(); return; }
-    if (gone && sig() !== gone) gone = "";
-    if (gone) { hide(); return; }
-    const word = thaiDictWordAt(inp.value, inp.selectionStart);
-    const r = word === null ? null : thaiDictChoices(word);
-    if (!r || r.items.length < 2) { hide(); return; }
-    const same = cur !== null && cur.key === r.key;
-    cur = { key: r.key, num: r.num, items: r.items, active: 0 };
-    cur.active = activeOf(cur);
-    if (!same) mode = false;
-    if (!mode) idx = cur.active;
-    pop.style.bottom = Math.max(0, zone.clientHeight - inp.offsetTop) + "px";
-    pop.hidden = false;
-    paint();
-  }
-  function writeMark(i) {
-    const pos = inp.selectionStart, word = thaiDictWordAt(inp.value, pos);
-    if (word === null) return;
-    const base = word.replace(/=[0-9]+$/, "");
-    const from = pos - (word.length - base.length);
-    const mark = i === 0 ? "" : "=" + (i + 1);
-    if (inp.value.slice(from, pos) === mark) return;
-    inp.focus();
-    inp.setSelectionRange(from, pos);
-    let ok = false;
-    try { ok = mark === "" ? document.execCommand("delete") : document.execCommand("insertText", false, mark); } catch (e) {}
-    if (!ok) { inp.setRangeText(mark, from, pos, "end"); inp.dispatchEvent(new Event("input", { bubbles: true })); }
-  }
-  function choose(i) {
-    if (!cur || !cur.items[i]) return;
-    mode = false; gone = "";
-    writeMark(i);
-    refresh();
-  }
-
-  inp.addEventListener("keydown", (e) => {
-    if (e.isComposing || pop.hidden || !cur) return;
-    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
-      e.preventDefault();
-      const n = cur.items.length;
-      if (!mode) { mode = true; idx = cur.active; }
-      idx = (idx + (e.key === "ArrowDown" ? 1 : n - 1)) % n;
-      paint();
-      return;
-    }
-    if (!mode) return;
-    if (e.key === " " && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); const n = cur.items.length; idx = (idx + (e.shiftKey ? n - 1 : 1)) % n; paint(); return; }
-    if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { e.preventDefault(); choose(idx); return; }
-    if (e.key === "Escape") { e.preventDefault(); gone = sig(); hide(); }
-  });
-  inp.addEventListener("keyup", refresh);
-  inp.addEventListener("click", refresh);
-  inp.addEventListener("focus", refresh);
-  inp.addEventListener("blur", hide);
-  bus.on("render", refresh);
-  bus.on("langchange", () => { hide(); });
 })();
