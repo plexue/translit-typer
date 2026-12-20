@@ -121,49 +121,68 @@
   </div>
 
   <div class="card desk">
-    <section class="zone zone-out panel right">
-      <div class="panel-head">
-        <span class="panel-label">Zielschrift</span>
+    <div class="zone zone-ctl" role="group" aria-label="Symbolleiste">
+      <span class="panel-label">Zielschrift</span>
+      <div class="tb-lang">
         <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button>
         <div id="langMenu" class="lang-menu" role="group" aria-label="Zielschrift" hidden></div>
         <select id="lang" hidden aria-hidden="true" tabindex="-1"></select>
-        <span id="outInfo" class="zone-info"></span>
       </div>
-      <div id="editor" class="editor" aria-label="Editor"></div>
-    </section>
-
-    <div class="live-hint" id="liveHint" role="status" aria-live="polite" hidden></div>
-
-    <div class="zone zone-ctl" role="group" aria-label="Steuerzeile">
       <div id="vowelOpt" class="vowel-opt" hidden>
         <label><input type="checkbox" id="vowelToggle"> Vokalzeichen (Harakat) setzen</label>
       </div>
       <div id="variantOpt" class="vowel-opt" hidden>
         <label><span id="variantLabel"></span> <select id="variantSelect"></select></label>
       </div>
-      <button id="latin" class="link" type="button" title="Esc: Wort als Latein festschreiben">Latein</button>
-      <button id="example" class="link" type="button">Beispiel</button>
-      <button id="clear" class="link" type="button">Leeren</button>
-      <button id="copyHtml" class="link" type="button">HTML kopieren</button>
-      <button id="copy" class="primary" type="button" title="Strg+Enter">Markdown kopieren</button>
+      <div id="fsSlot" class="tb-fs"></div>
+      <button id="aaBtn" class="link tb-aa" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="aaMenu">Aa</button>
+      <div id="aaMenu" class="tb-menu" hidden></div>
+      <button id="openBtn" class="link tb-file" type="button" disabled title="Folgt mit #655">&#xD6;ffnen</button>
+      <button id="saveBtn" class="link tb-file" type="button" disabled title="Folgt mit #655">Speichern</button>
+      <div class="copy-group">
+        <button id="copy" class="primary" type="button" title="Strg+Enter">Kopieren</button>
+        <button id="copyMenuBtn" class="primary copy-arrow" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="copyMenu" aria-label="Weitere Formate">&#x25BE;</button>
+        <div id="copyMenu" class="tb-menu" hidden>
+          <button id="copyHtml" class="link" type="button">HTML kopieren</button>
+        </div>
+      </div>
+      <button id="moreBtn" class="link tb-more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu" aria-label="Mehr">&#x22EF;</button>
+      <div id="moreMenu" class="tb-menu" hidden>
+        <button id="moreClear" class="link" type="button">Leeren</button>
+        <button id="moreExample" class="link" type="button">Beispiel</button>
+        <button id="moreTheme" class="link" type="button">Hell/Dunkel</button>
+        <button id="moreInstall" class="link" type="button">App installieren</button>
+      </div>
     </div>
 
-    <section class="zone zone-in panel left">
-      <div class="in-bar">
-        <span class="panel-label">Beispiele</span>
-        <div class="in-bar-actions" id="exSlot"></div>
-      </div>
-      <div class="examples" id="examples">
-        <p class="eyebrow">Sprache und Beispiel wählen</p>
-      </div>
+    <section class="zone zone-out panel right">
+      <div id="editor" class="editor" aria-label="Editor"></div>
     </section>
 
+    <div class="zone zone-status" role="status">
+      <span id="outInfo" class="zone-info"></span>
+      <div class="live-hint" id="liveHint" aria-live="polite" hidden></div>
+      <span id="offlineInfo" class="zone-info"></span>
+    </div>
+
+    <div class="zone zone-mbar" id="mbar">
+      <button id="latin" class="link" type="button" title="Esc: Wort als Latein festschreiben">Latein</button>
+      <button id="copyM" class="primary" type="button">Kopieren</button>
+      <button id="schemaUp" class="link" type="button" aria-controls="rules">Schema &#x25B4;</button>
+    </div>
 
     <aside class="zone zone-side" aria-label="Eingabeschema und Hinweise">
       <div class="side-scroll">
         <div class="section info-rules">
           <h2>Eingabeschema</h2>
           <div class="rules" id="rules"></div>
+        </div>
+        <div class="section side-doc">
+          <h2>Dokument</h2>
+          <div class="side-actions">
+            <button id="clear" class="link" type="button">Leeren</button>
+            <button id="example" class="link" type="button">Beispiel</button>
+          </div>
         </div>
         <div class="section info-notes">
           <div class="side-hint" id="sideHint" hidden>
@@ -191,10 +210,10 @@
       <li data-for="run run2 fuh ogam got ital glag linb">Historische Schriften (Runen, Ogham, Gotisch, Alt-Italisch, Glagolitisch, Linear B): Eingabe in der in der Forschung üblichen lateinischen Umschrift. Das Jüngere Futhark fasst mehrere Laute in einer Rune zusammen (<code>k</code>/<code>g</code>, <code>t</code>/<code>d</code>), <code>ʀ</code> ergibt die Rune Yr. Ogham setzt mit <code>&lt;</code> und <code>&gt;</code> die Federmarken; Linear B nimmt Silben mit Bindestrichen (<code>wa-na-ka</code>); bei Glagolitisch liefern Großbuchstaben die großen Formen. Die Zuordnung ist eine pragmatische Transliteration, keine geprüfte Rechtschreibung.</li>
       <li data-for="phags olck dsrt">Phags-pa: tibetische Umschrift, der Vokal <code>a</code> steckt nach einem Konsonanten im Zeichen (<code>ka</code> → ꡀ) und wird nur am Silbenanfang oder nach <code>\</code> als Buchstabe geschrieben. Ol Chiki (Santali): Buchstabenschrift mit <code>aa</code>, <code>ng</code>, <code>ny</code>, <code>tt dd nn rr</code> für ṭ ḍ ṇ ṛ und <code>x</code> für das Aspirationszeichen. Deseret: phonetische Umschrift des Englischen, ein großer Buchstabe ergibt die große Form.</li>
       <li data-for="bopo lisu">Bopomofo: Eingabe in Pinyin mit Tonziffern (<code>ni3 hao3</code>) oder Tonzeichen (<code>nǐ hǎo</code>); <code>'</code> trennt Silben. Lisu (Fraser): Jeder Laut ist ein eigener Buchstabe (<code>lisu</code>), Töne mit <code>^1</code> bis <code>^6</code>.</li>
-      <li data-for="ui">Markdown: &#x201E;Markdown kopieren&#x201C; (Strg+Enter, Mac: Cmd+Enter) kopiert den Text des Editors, &#x201E;HTML kopieren&#x201C; das gerenderte HTML. Eine Vorschau gibt es nicht. Die Markdown-Syntax im Editor folgt sp&#xE4;ter.</li>
+      <li data-for="ui">Markdown: &#x201E;Kopieren&#x201C; (Strg+Enter, Mac: Cmd+Enter) kopiert den Text des Editors, das Men&#xFC; am Pfeil daneben bietet &#x201E;HTML kopieren&#x201C; mit dem gerenderten HTML. Eine Vorschau gibt es nicht. Die Markdown-Syntax im Editor folgt sp&#xE4;ter.</li>
       <li data-for="ui">Nicht umgewandelte Zeichen: Bleiben im aktuellen Wort lateinische Buchstaben &#xFC;brig, zeigt eine Zeile unter dem Editor das Wort. Das ist meist ein Tippfehler oder eine Kombination, die das Eingabeschema nicht kennt. Schon festgeschriebener Text wird nicht gepr&#xFC;ft. Vietnamesisch ist ausgenommen, weil dort lateinische Buchstaben das Ziel sind.</li>
-      <li data-for="ui">Schriftgr&#xF6;&#xDF;e: A&#x2212;, A+ und der Schieber in der Zeile der Zielschrift (60 bis 300 %) gelten f&#xFC;r den ganzen Editor. Ein Klick auf die Prozentzahl setzt auf 100 % zur&#xFC;ck, &#x201E;K&#x201C; schaltet die Anzeige auf kursiv (serbische und makedonische Kursivformen). Die Gr&#xF6;&#xDF;e bleibt gespeichert.</li>
-      <li data-for="ui">Layout und K&#xFC;rzel: Auf dem Desktop steht die Steuerzeile (Latein, Beispiel, Leeren, Kopieren) &#xFC;ber dem Editor, rechts die Seitenleiste mit Eingabeschema und Hinweisen; auf dem Handy stehen die Teile untereinander. &#x201E;Sprachen&#x201C; in der Zeile &#x201E;Beispiele&#x201C; unter dem Editor &#xF6;ffnet die Regionen und Sprach-Chips. Esc oder &#x201E;Latein&#x201C; schreibt das aktuelle Wort ohne Umwandlung fest. Die Hinweise passen zur gew&#xE4;hlten Sprache.</li>
+      <li data-for="ui">Schriftgr&#xF6;&#xDF;e: A&#x2212;, A+ und der Schieber in der Symbolleiste (auf dem Handy im Men&#xFC; &#x201E;Aa&#x201C;; 60 bis 300 %) gelten f&#xFC;r den ganzen Editor. Ein Klick auf die Prozentzahl setzt auf 100 % zur&#xFC;ck, &#x201E;K&#x201C; schaltet die Anzeige auf kursiv (serbische und makedonische Kursivformen). Die Gr&#xF6;&#xDF;e bleibt gespeichert.</li>
+      <li data-for="ui">Layout und K&#xFC;rzel: Auf dem Desktop steht die Symbolleiste (Zielschrift, Kopieren) &#xFC;ber dem Editor, darunter die Statuszeile, rechts die Seitenleiste mit Eingabeschema, &#x201E;Leeren&#x201C;, &#x201E;Beispiel&#x201C; und Hinweisen; auf dem Handy stehen die Teile untereinander, &#x201E;Latein&#x201C; und &#x201E;Kopieren&#x201C; in der Leiste &#xFC;ber der Tastatur. Esc schreibt das aktuelle Wort ohne Umwandlung fest, auf dem Handy auch &#x201E;Latein&#x201C;. Die Hinweise passen zur gew&#xE4;hlten Sprache.</li>
       <li data-for="ui">App: Auf Chrome, Edge und Android erscheint oben „App installieren“; auf dem iPhone über Teilen → „Zum Home-Bildschirm“. Die Seite muss dafür über https oder localhost geöffnet werden, nicht als Datei.</li>
       <li data-for="tfng">Tifinagh: Emphatische Laute schreibst du als <code>ḍ ḥ ṛ ṣ ṭ ẓ</code> oder als Großbuchstaben <code>D H R S T Z</code> innerhalb eines Wortes.</li>
       <li data-for="nko adlm gara mnd mrc mrh ar fa ur ps ckb he syr sam man phn thaa">N'Ko, Adlam, Garay, Mende Kikakui, Meroitisch und die Schriften des Nahen Ostens werden von rechts nach links geschrieben; der Editor stellt die Schreibrichtung je Zeile ein. Ziffern werden in die jeweiligen Ziffernformen umgewandelt.</li>
@@ -211,7 +230,7 @@
       <li data-for="ui">Die Beispielsätze zeigen typische Besonderheiten der jeweiligen Schrift; manche Beispiele sind reine Zeichenreihen, um Sondertasten zu demonstrieren. Jede Schrift hat einheitlich drei Beispiele: Sätze, weitere Sätze und die Sondertasten der Schrift. Artikel 1 der Allgemeinen Erklärung der Menschenrechte gibt es bei Russisch, Belarussisch, Ukrainisch, Bulgarisch, Serbisch, Makedonisch, Tatarisch und Baschkirisch; die übrigen Beispiele sind einfache Sätze, Ortsnamen und Zeichenreihen, die nicht von Muttersprachlern geprüft sind. Das Moldauische enthält vier Verse aus Eminescus „Luceafărul“ (gemeinfrei) mit der in Transnistrien üblichen Schreibung. Bei den kleineren Schriften sind einige davon aus bereits geprüften Wörtern neu zusammengesetzt.
 </li>
       <li data-for="thp">Thai (Paiboon), Auswahl: Hat ein Wort mehrere Eintr&#xE4;ge im W&#xF6;rterbuch, nimmt der Editor zurzeit den ersten Treffer; die Auswahl unter mehreren Schreibungen folgt sp&#xE4;ter.</li>
-      <li data-for="ui">Ein Klick auf einen Sprach-Chip oder „Beispiel“ lädt einen Beispielsatz; ein weiterer Klick zeigt den nächsten.</li>
+      <li data-for="ui">&#x201E;Beispiel&#x201C; ersetzt den Inhalt des Editors durch einen Beispielsatz; ist der Editor nicht leer, fragt er vorher nach. Strg+Z macht das Ersetzen nicht r&#xFC;ckg&#xE4;ngig.</li>
       <li data-for="ui">Sprache, Farbschema, Vokalzeichen, Variante, Schriftgr&#xF6;&#xDF;e und zuletzt benutzte Schriften werden lokal im Browser gespeichert; der Text im Editor nicht.</li>
     </ul>
           </details>
@@ -221,6 +240,12 @@
   </div>
 
 </div>
+
+<dialog id="confirmDlg">
+  <p>Den Inhalt des Editors ersetzen? Der aktuelle Text geht verloren.</p>
+  <button id="confirmOk" type="button">Ersetzen</button>
+  <button id="confirmNo" type="button">Abbrechen</button>
+</dialog>
 
 <script src="engine.js"></script>
 <script src="core.js"></script>
