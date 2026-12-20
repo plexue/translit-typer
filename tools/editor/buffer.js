@@ -4,6 +4,7 @@ import { StateField, StateEffect, Prec } from "@codemirror/state";
 const setBuf = StateEffect.define();
 const setPend = StateEffect.define();
 let lastMs = 0;
+const NBSP = "\u00a0";
 
 const bufField = StateField.define({
   create() { return null; },
@@ -99,7 +100,7 @@ export function bufferExtension(opts) {
     return true;
   }
 
-  const handler = EditorView.inputHandler.of((view, from, to, text) => {
+  function handleKey(view, from, to, text) {
     const st = view.state.field(bufField);
     const pd = view.state.field(pendField);
     const sel = view.state.selection.main;
@@ -143,6 +144,33 @@ export function bufferExtension(opts) {
     if (inBuf) render(view, st.latin + text, st.from, st.to);
     else render(view, text, from, from);
     return true;
+  }
+
+  const handler = EditorView.inputHandler.of((view, from, to, text) => {
+    const sel = view.state.selection.main;
+    if (sel.empty && text.length === 2 && text[0] === " " && from + 1 === to && to === sel.head) {
+      const prev = view.state.sliceDoc(from, to);
+      if (prev === " " || prev === NBSP) {
+        if (prev === NBSP) {
+          const pd = view.state.field(pendField);
+          view.dispatch({
+            changes: { from, to, insert: " " },
+            selection: { anchor: to },
+            effects: pd ? [setPend.of(pd)] : [],
+            userEvent: "input.type"
+          });
+        }
+        if (!handleKey(view, to, to, text[1])) {
+          view.dispatch({
+            changes: { from: to, insert: text[1] },
+            selection: { anchor: to + 1 },
+            userEvent: "input.type"
+          });
+        }
+        return true;
+      }
+    }
+    return handleKey(view, from, to, text);
   });
 
   const km = Prec.high(keymap.of([

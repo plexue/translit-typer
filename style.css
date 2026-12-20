@@ -495,5 +495,14 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 .editor .cm-scroller { font-family: var(--serif), "Segoe UI", "Charis Tje"; font-size: inherit; line-height: 1.55; overflow: auto; }
 .editor .cm-content { padding: 0; caret-color: var(--text); }
 .editor .cm-line { padding: 0; }
+/* Basisstile des Editors, unabhaengig von der Laufzeit-Einfuegung durch CodeMirror (E37, #695) */
+.editor .cm-editor { position: relative; display: flex; flex-direction: column; }
+.editor .cm-scroller { display: flex; align-items: flex-start; position: relative; z-index: 0; height: 100%; overflow-anchor: none; }
+.editor .cm-content { margin: 0; flex-grow: 2; flex-shrink: 0; display: block; white-space: pre; word-wrap: normal; box-sizing: border-box; min-height: 100%; outline: none; }
+.editor .cm-content[contenteditable="true"] { -webkit-user-modify: read-write-plaintext-only; }
+.editor .cm-content.cm-lineWrapping { white-space: break-spaces; word-break: break-word; overflow-wrap: anywhere; flex-shrink: 1; }
+.editor .cm-line { display: block; }
+.editor .cm-announced { position: fixed; top: -10000px; }
+.editor .cm-iso { unicode-bidi: isolate; }
 .cm-puffer { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: .2em; }
 @media (min-width: 761px) { .card.desk .zone-out .editor { min-height: 15rem; } }
