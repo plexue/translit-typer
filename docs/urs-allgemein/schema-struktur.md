@@ -1,6 +1,6 @@
 # Struktur von src/, Entscheidungen
 
-Stand: 2026-12-19 (SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
+Stand: 2026-12-19 (SS-F1 bis SS-F9 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
 
 Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand `4f58d520`): Die Dateien sind nach Art statt nach Schrift sortiert, die Reihenfolge steckt in Nummernpräfixen (`35z-` kommt fünfmal vor), und eine Schrift liegt auf mehrere Dateien verteilt (Beispiel Thai-Paiboon: `35z-thai-paiboon.js`, `35z-thai-paiboon-dict.js`, `39x-thai-paiboon-texts.js`, `47s-thai-paiboon-register.js`). Auftrag des Nutzers (2026-12-16): Vorschläge 1 bis 4 "Ja", Umsetzung gewünscht (Termin siehe SS-S5).
 
@@ -14,6 +14,15 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 | SS-S4 | Wo stehen `REGIONS` und `SCRIPTGROUPS`? | In der Schemadatei der Schrift, nicht in eigenen Sammeldateien. Region und Schriftgruppe stehen auch im Manifest-Eintrag (`docs/urs/editor/editor.md` E12). | bestätigt (Nutzer) 2026-12-16; geändert 2026-12-19 (Nutzer, `docs/urs/editor/editor-fragen.md` F1) | 2026-12-16 |
 | SS-S5 | Bis wann? | Zielwert 31.12.2026; das Datum ist sekundär (Nutzer, 2026-12-16). Meilenstein 1.8.6. | Annahme | 2026-12-16 |
 | SS-S6 | Wann wird auf JSON umgestellt? | Neue Schriften ab Meilenstein 1.8.6 als JSON, Bestandsschriften schrittweise bis 1.9.9; bis dahin gibt es im Editor zwei Ladewege (JSON und `engine.js`; `docs/urs/editor/editor.md` E11). Für die Bestandsschriften geht dieser Termin SS-S5 vor. | bestätigt (Nutzer, `docs/urs/editor/editor-fragen.md` F1, Option B) | 2026-12-19 |
+| SS-F1 | Wie heißen die Felder der Schemadatei und des Manifests? | Die Feldnamen sind englisch und in camelCase, wie im Code und wie `markdownReserved` (`docs/urs/editor/editor.md` E13), zum Beispiel `schemaVersion`, `scriptGroup`, `bufferUnit`. Die Werte von `bufferUnit` bleiben deutsch (`wort`, `silbe`, `wort-auswahl`, E16). Die vollständige Feldliste steht noch aus. | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F2 | Was geschieht mit dem Feld `lang`? | Das Feld `lang` entfällt in Manifest und Schemadatei. Die Schema-Tabelle nimmt wie heute die Schemakennung `id` für `data-lang` (`docs/urs/editor/editor.md` E32). | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F3 | Woher kommen Richtung und Puffereinheit? | Aus dem Kopf der Themendatei (HS-W14): Die Zeile "Richtung" (links-nach-rechts, rechts-nach-links, vertikal) ist Pflicht, der Generator schreibt daraus `rtl` und `vertical`. Die Zeile "Puffereinheit" (`wort`, `silbe`, `wort-auswahl`) ist optional; ohne Zeile gilt `wort` (E16). | bestätigt (Nutzer, Option A, Option A) | 2026-12-20 |
+| SS-F4 | Woher kommt `schemaVersion`? | Der Generator setzt `schemaVersion` auf die Formatversion, die er erzeugt. Sie steht in keiner Themendatei. | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F5 | Wo stehen die Varianten? | Die Schemadatei behält `variants`. Der Generator erzeugt das Feld aus den Zeichenlistenabschnitten und den "Schema-Id"-Zeilen im Kopf; die Hilfeseite liest es nicht daraus (HS-W10). | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F6 | Wie wird "kein Konverter" in `type` ausgedrückt? | Bei nur direkter Zuordnung fehlt das Feld `type`. Ein vorhandener Wert ist ein Regeltyp aus HS-W6. | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F7 | Wie heißen die Datenfelder der Schemadatei? | Die Datenfelder behalten die Namen aus dem Code (`src/49-generic.js`, `src/47-interface.js`): `map`, `upper`, `upperMid`, `noCase`, `finalSigma`, `type`, `rtl`, `vertical`. Fehlende Wahrheitswerte (`rtl`, `vertical`, `noCase`, `finalSigma`, `upperMid`) gelten als `false`. | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F8 | Wie heißen Region, Schriftgruppe und Anzeigename? | Die Region heißt `region` (im Code `group`, gesetzt aus `REGIONS` in `src/34-regions.js`), die Schriftgruppe `scriptGroup` (im Code `SCRIPT_OF` aus `SCRIPTGROUPS` in `src/35-scriptgroups.js`), der Anzeigename `label`. Das Feld `group` entfällt. Gilt für Schemadatei und Manifest (`docs/urs/editor/editor.md` E12). | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F9 | Wie heißen die Felder für Varianten, Vokalzeichen, Beispiele und Hinweise? | `variantTitle`, `variants` (Liste von `{ key, label }`, der erste Eintrag ist der Standard), `vocalize` und `latinOut` behalten die Namen aus dem Code (`src/47l-variants.js`, `src/50-helpers.js`). Die Tabellen `EXAMPLES` und `NOTES` werden je Schrift zu `examples` (Liste von Zeichenketten) und `notes` (Zeichenkette). `EXAMPLE_TEXTS` und `CTX` sind noch nicht entschieden. | bestätigt (Nutzer, Option A) | 2026-12-20 |
 
 ## Hinweise
 
@@ -26,3 +35,4 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 - Ob die Dateien beim Bau in Namensreihenfolge geladen werden, ist nicht gelesen (Build, Tests und Manifest-Format nicht geprüft). Gilt bis zur Umstellung auf JSON.
 - Ob der Generator (Issue B) bis zum Zielwert fertig sein soll, ist nicht entschieden.
 - Ob die Registrierdateien (`47a` bis `47s`) in die Schriftmodule aufgehen oder zunächst bleiben. Gilt bis zur Umstellung auf JSON.
+- Feldnamen für den Beispieltext (`EXAMPLE_TEXTS`, E34) und die Kontextregeln (`CTX`) sind nicht entschieden; die Feldliste steht noch nicht in einer eigenen Datei.
