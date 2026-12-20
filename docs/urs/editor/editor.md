@@ -87,6 +87,7 @@ Issue: #647. Meilenstein: 1.9.9 (Auftrag des Nutzers, 2026-12-19). Das Ziel des 
 | E69 | Layout, Dokumente löschen (#655): Im Fallback (E56) hat jeder Eintrag der Liste einen Knopf „Löschen“ mit Rückfrage. Mit der File System Access API löscht der Editor keine Dateien im Ordner (E40); Löschen ist dort Sache des Dateimanagers. Ergänzt E40 und E56. | bestätigt (Nutzer, Option A) | 2026-12-20 |
 | E70 | Layout, Löschen im Fallback (#655): Löscht der Nutzer das geöffnete Dokument, öffnet der Editor ein neues leeres „Unbenannt“ (E64). Wortlaut der Rückfrage (wie E52, Dialog mit zwei Knöpfen): „Dokument löschen? Es kann nicht wiederhergestellt werden.“ mit den Knöpfen „Löschen“ und „Abbrechen“. Ergänzt E69. | bestätigt (Nutzer, Option A); Wortlaut: bestätigt (Nutzer, Option A) | 2026-12-20 |
 | E71 | Layout, Reihenfolge der Liste (#655): Im Fallback (E56) steht das zuletzt geänderte Dokument oben. Mit der File System Access API sind die Dateien des Ordners (E40) alphabetisch nach Namen sortiert. Ergänzt E40 und E56. | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| E72 | Layout, Neues Dokument (#655): Die Spalte „Dokumente“ (E62) hat oben einen Knopf „Neu“. Er legt ein leeres Dokument „Unbenannt“ (E64) an und öffnet es. Am Handy steht der Knopf in der Ebene der Liste (E67). Das bisher geöffnete Dokument bleibt unverändert erhalten (E62). Ergänzt E64 und E70. | bestätigt (Nutzer, Option A) | 2026-12-20 |
 
 ## Konverter-Schemata (Entwurf)
 
