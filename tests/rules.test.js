@@ -58,6 +58,7 @@ test("Layout: Desktop-Raster mit Ausgabe, Steuerzeile, Eingabe und Seitenspalte"
   assert.ok(pos('zone zone-out ') > 0 && pos('zone zone-out ') < pos('zone zone-ctl"') && pos('zone zone-ctl"') < pos('zone zone-in ') && pos('zone zone-in ') < pos('class="side-scroll"'), "Reihenfolge der Zonen");
   assert.ok(pos("info-rules") > 0 && pos("info-rules") < pos("info-notes") && pos('id="rules"') < pos('id="allNotes"'), "Schema vor Hinweisen");
   assert.equal((html.match(/<div\b/g) || []).length, (html.match(/<\/div>/g) || []).length, "div-Klammerung");
-  assert.match(css, /\.card\.desk\s*\{[^}]*grid-template-areas:\s*"out side"/s);
+  assert.match(css, /\.card\.desk\s*\{[^}]*grid-template-areas:\s*"ctl side"\s*"out side"\s*"live side"\s*"in side"/s);
+  assert.match(css, /\.card\.desk\s*\{[^}]*grid-template-areas:\s*"ctl"\s*"out"\s*"live"\s*"in"\s*"side"/s);
   assert.match(css, /\.side-scroll\s*\{[^}]*grid-template-columns/s);
 });
