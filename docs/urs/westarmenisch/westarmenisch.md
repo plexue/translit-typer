@@ -33,7 +33,6 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 
 ## Offene Punkte
 
-- ֊, ՟, ՚ und ․: Eingaben festlegen (wie bei `hy`).
 - Code für ՛, ՝ und die Satzzeichen von `hyw`: Aufnahme in Issue #641.
 - Rechtschreibung W2 bestätigen.
 - Zeichenliste mit neun Spalten (ZL-Z10).
