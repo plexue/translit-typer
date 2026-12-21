@@ -1,0 +1,38 @@
+# Batak (Surat Batak)
+
+Datum: 2026-12-21. Issue: #716. Meilenstein: offen. Schema-Ids: `bbc` (Toba, Bestand); weitere Varianten: offen. Status: siehe Tabelle.
+
+Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. Wir müssen wohl mehrere Varianten anbieten (siehe Wikipedia)".
+
+## Ist-Stand
+
+- Batak (Toba, `bbc`) ist seit 1.8.0 im Bestand (`src/22a-batak.js`, Block U+1BC0 bis U+1BFF). Eine URS dazu fehlte auf `main` (Stand 2026-12-21).
+- Weitere Varianten (Karo, Simalungun, Angkola-Mandailing, Pakpak-Dairi) fehlen im Schema.
+- Batak ist eine Abugida, Schreibrichtung links nach rechts, inhärentes a.
+
+## Entscheidungen
+
+| Nr. | Frage | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| E1 | Zuschnitt | Ein Ordner `batak`, eine Zeichenliste, ein Abschnitt je Variante | bestätigt (Nutzer, Option A) | 2026-12-21 |
+| E2 | Varianten | Toba (Standard), Karo, Simalungun, Angkola-Mandailing, Pakpak-Dairi | Entwurf (nach de.wikipedia.org, Batak (Schrift)) | 2026-12-21 |
+| E3 | Quelle der Zuordnung | de.wikipedia.org (Batak (Schrift)); Abgleich mit r12a und Everson/Kozok steht aus | Annahme | 2026-12-21 |
+
+## Hinweise
+
+- Pangolat und Panongonan entfernen den inhärenten Vokal. Bei geschlossenen Silben stehen Vokalzeichen und Pangolat am Silbenende (en.wikipedia.org).
+- Das Zeichen Tompi (U+1BE6) unterscheidet in Angkola-Mandailing ka von ha und ca von sa (en.wikipedia.org).
+
+## Quellen und Lesestand
+
+| Quelle | Lesestand (2026-12-21) |
+|---|---|
+| https://de.wikipedia.org/wiki/Batak_(Schrift) | vollständig |
+| https://en.wikipedia.org/wiki/Batak_script | Ausschnitt (Glyphzellen der Tabellen leer) |
+| https://de.wikipedia.org/wiki/Unicodeblock_Batak | Ausschnitt |
+| `src/22a-batak.js` | Ausschnitt |
+| r12a (Ishida), Everson/Kozok N3320R, Omniglot, Kozok-Kurs | nicht gelesen |
+
+## Offene Punkte
+
+Siehe `batak-fragen.md`.
