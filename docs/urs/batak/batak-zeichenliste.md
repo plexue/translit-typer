@@ -27,7 +27,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 | 17 | ᯝ | /ŋa/ | nga | `nga` | - | U+1BDD | - | Entwurf (2026-12-21) |
 | 18 | ᯞ | /la/ | la | `la` | - | U+1BDE | - | Entwurf (2026-12-21) |
 | 19 | ᯠ | /ɲa/ | nya | `nya` | - | U+1BE0 | - | Entwurf (2026-12-21) |
-| 20 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; Toba hat laut de.wikipedia kein ca (F1e); heute: c ergibt ᯚ᯦ | - | Annahme (2026-12-21) |
+| 20 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; Kongress 2022 übernimmt ca aus Angkola-Mandailing (r12a); de.wikipedia führt für Toba kein ca (F1e); heute: c ergibt ᯚ᯦ | - | bestätigt (2026-12-21) |
 | 21 | ᯤ | /i/ | i | `i` | - | U+1BE4; heute: ind i | - | Entwurf (2026-12-21) |
 | 22 | ᯥ | /u/ | u | `u` | - | U+1BE5; heute: ind u | - | Entwurf (2026-12-21) |
 | 23 | ᯩ | /e/ | e | `e`, `é`, `è`, `ê` | - | U+1BE9 (VOWEL SIGN EE); heute: Notiztext, nicht geprüft | - | Entwurf (2026-12-21) |
