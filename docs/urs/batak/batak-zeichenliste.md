@@ -36,9 +36,9 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 | 26 | ᯪ | /i/ | i | `i` | - | U+1BEA, Zeichen hinter Konsonant | - | Entwurf (2026-12-21) |
 | 27 | ᯬ | /o/ | o | `o` | - | U+1BEC | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
 | 28 | ᯮ | /u/ | u | `u` | - | U+1BEE | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
-| 29 | ᯰ | /ŋ/ | ng | `ng` | - | U+1BF0, nur am Silbenende | - | Entwurf (2026-12-21) |
-| 30 | ᯱ | /h/ | h | `h` | - | U+1BF1, nur am Silbenende | - | Entwurf (2026-12-21) |
-| 31 | ᯲ | - | - | - | offen (F1f) | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Annahme (2026-12-21) |
+| 29 | ᯰ | /ŋ/ | ng | `ng` | Regeltyp 14 | U+1BF0, nur am Silbenende | - | Entwurf (2026-12-21) |
+| 30 | ᯱ | /h/ | h | `h` | Regeltyp 14 | U+1BF1, nur am Silbenende | - | Entwurf (2026-12-21) |
+| 31 | ᯲ | - | - | - | Regeltyp 14 | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Annahme (2026-12-21) |
 | 32 | ᯼ | - | - | - | - | U+1BFC; Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-21) |
 | 33 | ᯽ | - | - | - | - | U+1BFD; wie 32 | - | Entwurf (2026-12-21) |
 | 34 | ᯾ | - | - | - | - | U+1BFE; wie 32 | - | Entwurf (2026-12-21) |
@@ -63,7 +63,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 11 | ᯨ | /o/ | o | - | - | U+1BE8; Alternative für o (r12a) | - | Entwurf (2026-12-21) |
 | 12 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o | - | Entwurf (2026-12-21) |
 | 13 | ᯬ | /u/ | u | `u` | - | U+1BEC; Karo u (de.wikipedia, r12a) | - | Entwurf (2026-12-21) |
-| 14 | ᯳ | - | - | - | offen (F1f) | U+1BF3 Panongonan; Karo und Simalungun | - | Entwurf (2026-12-21) |
+| 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; Karo und Simalungun | - | Entwurf (2026-12-21) |
 
 ## Simalungun
 
@@ -85,7 +85,7 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt gegenüber Toba: ᯀ, ᯂ, �
 | 12 | ᯫ | /i/ | i | - | - | U+1BEB; r12a: Simalungun-i; de.wikipedia nennt ᯪ (F1i) | - | Entwurf (2026-12-21) |
 | 13 | ᯙᯯ | /su/ | su | `su` | - | U+1BD9 + U+1BEF; Vokalzeichen nur bei Simalungun sa | - | Entwurf (2026-12-21) |
 | 14 | ᯭ | /ou/ | ou | `ou` | - | U+1BED | - | Entwurf (2026-12-21) |
-| 15 | ᯳ | - | - | - | offen (F1f) | U+1BF3 Panongonan | - | Entwurf (2026-12-21) |
+| 15 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan | - | Entwurf (2026-12-21) |
 
 ## Angkola-Mandailing
 

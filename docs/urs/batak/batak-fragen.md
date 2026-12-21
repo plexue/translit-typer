@@ -13,7 +13,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 | F1c | Name "neunzehn Buchstaben" gegen 23 Grundzeichen | de.wikipedia.org; en.wikipedia.org | nur im Hinweis nennen | Entwurf |
 | F1d | Pangolat und Panongonan je Variante: Zuordnung nur in de.wikipedia.org lesbar | de.wikipedia.org; en.wikipedia.org; r12a | keine Änderung: r12a nennt ᯲ für Mandailing, Pakpak und Toba, ᯳ für Karo und Simalungun | geklärt (r12a, 2026-12-21) |
 | F1e | ca (Toba): Der Code erzeugt ᯚ᯦; de.wikipedia führt für Toba kein ca; r12a erlaubt U+1BE6 in Toba für fremde Laute | `src/22a-batak.js`; de.wikipedia.org; r12a | ᯚ᯦ in Toba (Kongress 2022) | geklärt (Nutzer, Option A, 2026-12-21) |
-| F1f | Der Pangolat nach Konsonant ohne Vokal hat in HS-W6 keinen passenden Regeltyp | `docs/urs-allgemein/hilfe-und-schema.md` | Regeltyp prüfen | offen |
+| F1f | Der Pangolat nach Konsonant ohne Vokal hat in HS-W6 keinen passenden Regeltyp | `docs/urs-allgemein/hilfe-und-schema.md` | Regeltyp 14 (HS-W17) | geklärt (Nutzer, Option A, 2026-12-21) |
 | F1g | Tompi auf ba (Karo ᯆ᯦, Pakpak ᯅ᯦, Simalungun ᯅ᯦) steht nur in de.wikipedia; Unicode und r12a erwähnen es nicht | de.wikipedia.org; Unicode 18.0 Nameslist; r12a | offen | offen |
 | F1h | Pakpak ĕ: de.wikipedia nennt ᯧᯨ, r12a nur ᯨ | de.wikipedia.org; r12a | offen | offen |
 | F1i | Simalungun i: de.wikipedia nennt ᯪ, r12a ᯫ | de.wikipedia.org; r12a | offen | offen |

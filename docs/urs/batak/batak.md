@@ -19,11 +19,21 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E3 | Quelle der Zuordnung | de.wikipedia.org (Batak (Schrift)); Abgleich mit r12a und Everson/Kozok steht aus | Annahme | 2026-12-21 |
 | E4 | ca in Toba | `ca` ergibt ᯚ᯦ (Kongress 2022 nach r12a) | bestätigt (Nutzer, Option A) | 2026-12-21 |
 | E5 | ha und ka in Toba | `ha` ergibt ᯄ, `ka` ergibt ᯄ᯦ (Kongress 2022 nach r12a); ᯂ wird nicht erzeugt | bestätigt (Nutzer, Option B) | 2026-12-21 |
+| E6 | Pangolat und Endzeichen | Regeltyp 14 (Silbenbildung), `docs/urs-allgemein/hilfe-und-schema.md` HS-W17 | bestätigt (Nutzer, Option A) | 2026-12-21 |
 
 ## Hinweise
 
 - Pangolat und Panongonan entfernen den inhärenten Vokal. Bei geschlossenen Silben stehen Vokalzeichen und Pangolat am Silbenende (en.wikipedia.org).
 - Das Zeichen Tompi (U+1BE6) unterscheidet in Angkola-Mandailing ka von ha und ca von sa (en.wikipedia.org).
+
+## Regeln
+
+### Regeltyp 14 (Silbenbildung)
+
+- Virama: ᯲ (Pangolat) in Toba, Angkola-Mandailing und Pakpak-Dairi, ᯳ (Panongonan) in Karo und Simalungun; es steht hinter einem Konsonanten ohne Vokal (Entwurf, aus dem Code `src/22-nusantara.js`).
+- Endzeichen: ng ergibt ᯰ und h ergibt ᯱ nur am Silbenende; vor einem Vokal gelten die Buchstaben ᯝ (nga) und ᯄ (ha, nach E5) (Entwurf; Toba nach `bbc`).
+- Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf).
+- Trenner: `\` trennt Silben (Entwurf).
 
 ## Quellen und Lesestand
 
@@ -35,6 +45,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | https://en.wikipedia.org/wiki/Batak_script | Ausschnitt (Glyphzellen der Tabellen leer) |
 | https://de.wikipedia.org/wiki/Unicodeblock_Batak | Ausschnitt |
 | `src/22a-batak.js` | vollständig |
+| `src/22-nusantara.js` | vollständig |
 | Everson/Kozok N3320R, Omniglot, Kozok-Kurs | nicht gelesen |
 
 ## Offene Punkte
