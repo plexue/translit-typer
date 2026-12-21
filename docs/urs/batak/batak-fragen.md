@@ -4,16 +4,20 @@ Datum: 2026-12-21. Issue: #716. Status: Entwurf. Nur diese Datei und `batak.md` 
 
 ## Frage 1: Widersprüche in den Quellen
 
-Gelesen: de.wikipedia.org (Batak (Schrift), vollständig); Ausschnitt: en.wikipedia.org (Glyphzellen leer), Unicode 18.0 Nameslist, r12a. Nicht gelesen: Everson/Kozok vollständig, Omniglot.
+Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslist (vollständig); Ausschnitt: en.wikipedia.org (Glyphzellen leer), r12a. Nicht gelesen: Everson/Kozok vollständig, Omniglot.
 
 | Nr. | Widerspruch | Fundstellen | Vorschlag | Status |
 |---|---|---|---|---|
 | F1a | ta (Toba): zwei Formen ᯖ und ᯗ gegen ᯖ im Code (Annahme nach r12a) | de.wikipedia.org; Unicode 18.0 Nameslist; `TODO-1.8.5.md` | beide Formen gleichwertig, der Code erzeugt ᯖ | geklärt (Unicode 18.0 Nameslist, 2026-12-21) |
 | F1b | Kongressform ka (ᯄ᯦) und ha (ᯄ) für Toba gegen ᯄ nur unter Angkola-Mandailing | `TODO-1.8.5.md`; de.wikipedia.org | offen | offen |
 | F1c | Name "neunzehn Buchstaben" gegen 23 Grundzeichen | de.wikipedia.org; en.wikipedia.org | nur im Hinweis nennen | Entwurf |
-| F1d | Pangolat und Panongonan je Variante: Zuordnung nur in de.wikipedia.org lesbar | de.wikipedia.org; en.wikipedia.org | gegen r12a prüfen | offen |
+| F1d | Pangolat und Panongonan je Variante: Zuordnung nur in de.wikipedia.org lesbar | de.wikipedia.org; en.wikipedia.org; r12a | keine Änderung: r12a nennt ᯲ für Mandailing, Pakpak und Toba, ᯳ für Karo und Simalungun | geklärt (r12a, 2026-12-21) |
 | F1e | ca (Toba): Der Code erzeugt ᯚ᯦; de.wikipedia führt für Toba kein ca; r12a erlaubt U+1BE6 in Toba für fremde Laute | `src/22a-batak.js`; de.wikipedia.org; r12a | offen | offen |
 | F1f | Der Pangolat nach Konsonant ohne Vokal hat in HS-W6 keinen passenden Regeltyp | `docs/urs-allgemein/hilfe-und-schema.md` | Regeltyp prüfen | offen |
+| F1g | Tompi auf ba (Karo ᯆ᯦, Pakpak ᯅ᯦, Simalungun ᯅ᯦) steht nur in de.wikipedia; Unicode und r12a erwähnen es nicht | de.wikipedia.org; Unicode 18.0 Nameslist; r12a | offen | offen |
+| F1h | Pakpak ĕ: de.wikipedia nennt ᯧᯨ, r12a nur ᯨ | de.wikipedia.org; r12a | offen | offen |
+| F1i | Simalungun i: de.wikipedia nennt ᯪ, r12a ᯫ | de.wikipedia.org; r12a | offen | offen |
+| F1j | Karo und Pakpak sa: die r12a-Liste führt ᯙ, de.wikipedia und Unicode ᯘ | r12a; de.wikipedia.org; Unicode 18.0 Nameslist | ᯘ nach de.wikipedia und Unicode | Entwurf |
 
 ## Verhaltensfragen
 

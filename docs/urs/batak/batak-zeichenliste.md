@@ -44,20 +44,67 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 
 ## Karo
 
+Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Ausschnitt). Übrige Zeilen wie Toba. Entfallen gegenüber Toba: ᯖ, ᯠ (nya), ᯚ᯦, ᯮ, ᯲ (ersetzt durch ᯳). Eingabe: Vorschlag, bis F2 entschieden ist.
+
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
+| 1 | ᯀ | /ha/ | ha | `ha` | - | U+1BC0; Unicode: a oder ha für Karo und Pakpak | - | Entwurf (2026-12-21) |
+| 2 | ᯆ᯦ | /ba/ | ba | `ba` | - | U+1BC6 + U+1BE6; de.wikipedia (F1g) | - | Entwurf (2026-12-21) |
+| 3 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7; de.wikipedia | - | Entwurf (2026-12-21) |
+| 4 | ᯠ | /t͡ʃa/ | ca | `ca` | - | U+1BE0; Unicode: Karo ca als ᯠ oder ᯡ | - | Entwurf (2026-12-21) |
+| 5 | ᯡ | /t͡ʃa/ | ca | - | - | U+1BE1; gleichwertig mit Nr. 4 | - | Entwurf (2026-12-21) |
+| 6 | ᯢ | /nda/ | nda | `nda` | - | U+1BE2; nur Karo | - | Entwurf (2026-12-21) |
+| 7 | ᯣ | /mba/ | mba | `mba` | - | U+1BE3; nur Karo | - | Entwurf (2026-12-21) |
+| 8 | ᯧ | /ə/ | ĕ | `ĕ` | - | U+1BE7; de.wikipedia, r12a | - | Entwurf (2026-12-21) |
+| 9 | ᯫ | /i/ | i | - | - | U+1BEB; Alternative zu ᯪ (r12a) | - | Entwurf (2026-12-21) |
+| 10 | ᯨ | /o/ | o | - | - | U+1BE8; Alternative für o (r12a) | - | Entwurf (2026-12-21) |
+| 11 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o | - | Entwurf (2026-12-21) |
+| 12 | ᯬ | /u/ | u | `u` | - | U+1BEC; Karo u (de.wikipedia, r12a) | - | Entwurf (2026-12-21) |
+| 13 | ᯳ | - | - | - | offen (F1f) | U+1BF3 Panongonan; Karo und Simalungun | - | Entwurf (2026-12-21) |
 
 ## Simalungun
 
+Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt gegenüber Toba: ᯀ, ᯂ, ᯇ, ᯋ, ᯎ, ᯒ, ᯔ, ᯘ, ᯛ, ᯞ, ᯲ (durch ᯳). Entfällt: ᯚ᯦.
+
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
+| 1 | ᯁ | /a/ | a | `a` | - | U+1BC1; r12a: Träger der Vokalzeichen | - | Entwurf (2026-12-21) |
+| 2 | ᯃ | /ha/, /ka/ | ha | `ha`, `ka` | - | U+1BC3; Unicode: auch Simalungun ka | - | Entwurf (2026-12-21) |
+| 3 | ᯅ᯦ | /ba/ | ba | `ba` | - | U+1BC5 + U+1BE6; de.wikipedia (F1g) | - | Entwurf (2026-12-21) |
+| 4 | ᯈ | /pa/ | pa | `pa` | - | U+1BC8 | - | Entwurf (2026-12-21) |
+| 5 | ᯌ | /wa/ | wa | `wa` | - | U+1BCC | - | Entwurf (2026-12-21) |
+| 6 | ᯏ | /ɡa/ | ga | `ga` | - | U+1BCF | - | Entwurf (2026-12-21) |
+| 7 | ᯓ | /ra/ | ra | `ra` | - | U+1BD3 | - | Entwurf (2026-12-21) |
+| 8 | ᯕ | /ma/ | ma | `ma` | - | U+1BD5 | - | Entwurf (2026-12-21) |
+| 9 | ᯙ | /sa/ | sa | `sa` | - | U+1BD9 | - | Entwurf (2026-12-21) |
+| 10 | ᯜ | /ja/ | ya | `ya` | - | U+1BDC | - | Entwurf (2026-12-21) |
+| 11 | ᯟ | /la/ | la | `la` | - | U+1BDF | - | Entwurf (2026-12-21) |
+| 12 | ᯫ | /i/ | i | - | - | U+1BEB; r12a: Simalungun-i; de.wikipedia nennt ᯪ (F1i) | - | Entwurf (2026-12-21) |
+| 13 | ᯙᯯ | /su/ | su | `su` | - | U+1BD9 + U+1BEF; Vokalzeichen nur bei Simalungun sa | - | Entwurf (2026-12-21) |
+| 14 | ᯭ | /ou/ | ou | `ou` | - | U+1BED | - | Entwurf (2026-12-21) |
+| 15 | ᯳ | - | - | - | offen (F1f) | U+1BF3 Panongonan | - | Entwurf (2026-12-21) |
 
 ## Angkola-Mandailing
 
+Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt: ᯂ (ha, ka), ᯉ, ᯘ.
+
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
+| 1 | ᯄ | /ha/ | ha | `ha` | - | U+1BC4; r12a: nur am Silbenende | - | Entwurf (2026-12-21) |
+| 2 | ᯄ᯦ | /ka/ | ka | `ka` | - | U+1BC4 + U+1BE6; r12a: Tompi ändert h zu k | - | Entwurf (2026-12-21) |
+| 3 | ᯊ | /na/ | na | `na` | - | U+1BCA | - | Entwurf (2026-12-21) |
+| 4 | ᯚ | /sa/ | sa | `sa` | - | U+1BDA | - | Entwurf (2026-12-21) |
+| 5 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; r12a: Tompi ändert s zu t͡ʃ | - | Entwurf (2026-12-21) |
 
 ## Pakpak-Dairi
 
+Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ᯦, ᯱ (nicht belegt).
+
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
+| 1 | ᯀ | /ha/ | ha | `ha` | - | U+1BC0; Unicode: a oder ha für Karo und Pakpak | - | Entwurf (2026-12-21) |
+| 2 | ᯅ᯦ | /ba/ | ba | `ba` | - | U+1BC5 + U+1BE6; de.wikipedia (F1g) | - | Entwurf (2026-12-21) |
+| 3 | ᯍ | /wa/ | wa | `wa` | - | U+1BCD (Pakpak-WA) | - | Entwurf (2026-12-21) |
+| 4 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7 | - | Entwurf (2026-12-21) |
+| 5 | ᯘ | /t͡ʃa/ | ca | `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca | - | Entwurf (2026-12-21) |
+| 6 | ᯨ | /ə/ | ĕ | `ĕ` | - | U+1BE8; r12a; de.wikipedia nennt ᯧᯨ (F1h) | - | Entwurf (2026-12-21) |

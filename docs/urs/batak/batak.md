@@ -28,10 +28,12 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | Quelle | Lesestand (2026-12-21) |
 |---|---|
 | https://de.wikipedia.org/wiki/Batak_(Schrift) | vollständig |
+| https://www.unicode.org/Public/UCD/latest/charts/nameslist/1bc0/ | vollständig |
+| https://r12a.github.io/scripts/batk/btk.html | Ausschnitt |
 | https://en.wikipedia.org/wiki/Batak_script | Ausschnitt (Glyphzellen der Tabellen leer) |
 | https://de.wikipedia.org/wiki/Unicodeblock_Batak | Ausschnitt |
-| `src/22a-batak.js` | Ausschnitt |
-| r12a (Ishida), Everson/Kozok N3320R, Omniglot, Kozok-Kurs | nicht gelesen |
+| `src/22a-batak.js` | vollständig |
+| Everson/Kozok N3320R, Omniglot, Kozok-Kurs | nicht gelesen |
 
 ## Offene Punkte
 
