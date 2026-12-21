@@ -1,6 +1,6 @@
 # Westarmenisch
 
-Stand: 2026-12-19. Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
+Stand: 2026-12-21 (W7 ergänzt; zuvor 2026-12-19). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
 
@@ -21,6 +21,7 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | W4 | Welche IPA-Ebene gilt? | Wie A6, zum Beispiel `[pʰ]` für բ und `[t͡sʰ]` für ձ. | bestätigt (Nutzer: "Punkt 3: a") | 2026-12-19 |
 | W5 | Welche Satzzeichen erzeugt `hyw`? | Wie A7 in `docs/urs/armenisch/armenisch.md`. Das ist Code, den `hyw` noch nicht hat. | bestätigt (Nutzer: "Option B") | 2026-12-19 |
 | W6 | Was liefert `&`? | `&` → և (Bestand). Die Quellen schreiben im Westarmenischen եւ; das steht als Hinweis. | bestätigt (Nutzer: "Option A" für `hyw`) | 2026-12-19 |
+| W7 | Übernimmt `hyw` die Regeln von `hy`? | Eingaben: Nein. `hyw` behält seine Bestandseingaben, weil sie nach der westarmenischen Aussprache angelegt sind; A10, A11 und A13 gelten nicht für `hyw`. Satzzeichen: Ja. `hyw` hat dieselben Satzzeichen wie `hy` (A7, A14, A15, A16 und A17; siehe W5). | bestätigt (Nutzer: "Option A"; Satzzeichen wie `hy`, 2026-12-21) | 2026-12-21 |
 
 ## Hinweise
 
