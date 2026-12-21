@@ -18,6 +18,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E2 | Varianten | Toba (Standard), Karo, Simalungun, Angkola-Mandailing, Pakpak-Dairi | Entwurf (nach de.wikipedia.org, Batak (Schrift)) | 2026-12-21 |
 | E3 | Quelle der Zuordnung | de.wikipedia.org (Batak (Schrift)); Abgleich mit r12a und Everson/Kozok steht aus | Annahme | 2026-12-21 |
 | E4 | ca in Toba | `ca` ergibt ᯚ᯦ (Kongress 2022 nach r12a) | bestätigt (Nutzer, Option A) | 2026-12-21 |
+| E5 | ha und ka in Toba | `ha` ergibt ᯄ, `ka` ergibt ᯄ᯦ (Kongress 2022 nach r12a); ᯂ wird nicht erzeugt | bestätigt (Nutzer, Option B) | 2026-12-21 |
 
 ## Hinweise
 

@@ -9,7 +9,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 | Nr. | Widerspruch | Fundstellen | Vorschlag | Status |
 |---|---|---|---|---|
 | F1a | ta (Toba): zwei Formen ᯖ und ᯗ gegen ᯖ im Code (Annahme nach r12a) | de.wikipedia.org; Unicode 18.0 Nameslist; `TODO-1.8.5.md` | beide Formen gleichwertig, der Code erzeugt ᯖ | geklärt (Unicode 18.0 Nameslist, 2026-12-21) |
-| F1b | Kongressform ka (ᯄ᯦) und ha (ᯄ) für Toba gegen ᯄ nur unter Angkola-Mandailing | `TODO-1.8.5.md`; de.wikipedia.org | offen | offen |
+| F1b | Kongressform ka (ᯄ᯦) und ha (ᯄ) für Toba gegen ᯄ nur unter Angkola-Mandailing | `TODO-1.8.5.md`; de.wikipedia.org | ha ᯄ, ka ᯄ᯦ in Toba (Kongress 2022) | geklärt (Nutzer, Option B, 2026-12-21) |
 | F1c | Name "neunzehn Buchstaben" gegen 23 Grundzeichen | de.wikipedia.org; en.wikipedia.org | nur im Hinweis nennen | Entwurf |
 | F1d | Pangolat und Panongonan je Variante: Zuordnung nur in de.wikipedia.org lesbar | de.wikipedia.org; en.wikipedia.org; r12a | keine Änderung: r12a nennt ᯲ für Mandailing, Pakpak und Toba, ᯳ für Karo und Simalungun | geklärt (r12a, 2026-12-21) |
 | F1e | ca (Toba): Der Code erzeugt ᯚ᯦; de.wikipedia führt für Toba kein ca; r12a erlaubt U+1BE6 in Toba für fremde Laute | `src/22a-batak.js`; de.wikipedia.org; r12a | ᯚ᯦ in Toba (Kongress 2022) | geklärt (Nutzer, Option A, 2026-12-21) |
@@ -18,6 +18,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 | F1h | Pakpak ĕ: de.wikipedia nennt ᯧᯨ, r12a nur ᯨ | de.wikipedia.org; r12a | offen | offen |
 | F1i | Simalungun i: de.wikipedia nennt ᯪ, r12a ᯫ | de.wikipedia.org; r12a | offen | offen |
 | F1j | Karo und Pakpak sa: die r12a-Liste führt ᯙ, de.wikipedia und Unicode ᯘ | r12a; de.wikipedia.org; Unicode 18.0 Nameslist | ᯘ nach de.wikipedia und Unicode | Entwurf |
+| F1k | ka am Silbenende in Toba (ᯄ᯦ mit Pangolat) und Beispiel "batak": die gelesenen Quellen geben keine Regel | r12a; `tests/batak.test.js` | offen | offen |
 
 ## Verhaltensfragen
 
