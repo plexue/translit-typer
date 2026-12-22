@@ -22,6 +22,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E6 | Pangolat und Endzeichen | Regeltyp 14 (Silbenbildung), `docs/urs-allgemein/hilfe-und-schema.md` HS-W17 | bestätigt (Nutzer, Option A) | 2026-12-21 |
 | E7 | ba in Karo, Pakpak-Dairi, Simalungun | ba ohne Tompi: Karo ᯆ, Pakpak-Dairi und Simalungun ᯅ wie Toba; Beispiel batak: Karo ᯆᯗᯂ᯳, Pakpak ᯅᯗᯂ᯲, Simalungun ᯅᯖᯃ᯳ (id.wikipedia, Unicode N3320r) | bestätigt (Nutzer, Option A) | 2026-12-21 |
 | E8 | ĕ in Pakpak-Dairi | `ĕ` ergibt ᯨ (U+1BE8); die gleichwertige Form ᯧ (U+1BE7) ist über `ĕĕ` erreichbar | bestätigt (Nutzer, Option A mit Alternative; Eingabe Option B) | 2026-12-22 |
+| E9 | i in Simalungun | `i` ergibt ᯫ (U+1BEB); ᯪ wird für Simalungun nicht erzeugt | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
@@ -51,6 +52,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | https://www.unicode.org/L2/L2008/08011r-n3320r-batak.pdf (Everson/Kozok N3320R) | Ausschnitt (Alphabete 7.1 bis 7.3, Tompi-Absatz) |
 | https://www.csmc.uni-hamburg.de/publications/mc/files/articles/mc14-2-1.pdf | Ausschnitt |
 | https://aksara-batak.com/lessons/?lang=en | Ausschnitt |
+| https://aksara-batak.com/lessons/lesson-8/?lang=en | Ausschnitt (Diakritik i, Beispielwörter) |
 | https://www.omniglot.com/writing/batak.htm | Ausschnitt |
 | `src/22a-batak.js` | vollständig |
 | `src/22-nusantara.js` | vollständig |

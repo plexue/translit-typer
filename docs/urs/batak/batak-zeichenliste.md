@@ -67,7 +67,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 
 ## Simalungun
 
-Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt gegenüber Toba: ᯀ, ᯂ, ᯇ, ᯋ, ᯎ, ᯒ, ᯔ, ᯘ, ᯛ, ᯞ, ᯲ (durch ᯳). Entfällt: ᯚ᯦. ba wie Toba (ᯅ, F1g); Beispiel batak: ᯅᯖᯃ᯳ (id.wikipedia).
+Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie Toba. Ersetzt gegenüber Toba: ᯀ, ᯂ, ᯇ, ᯋ, ᯎ, ᯒ, ᯔ, ᯘ, ᯛ, ᯞ, ᯪ, ᯲ (durch ᯳). Entfällt: ᯚ᯦. ba wie Toba (ᯅ, F1g); Beispiel batak: ᯅᯖᯃ᯳ (id.wikipedia).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -81,7 +81,7 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt gegenüber Toba: ᯀ, ᯂ, �
 | 8 | ᯙ | /sa/ | sa | `sa` | - | U+1BD9 | - | Entwurf (2026-12-21) |
 | 9 | ᯜ | /ja/ | ya | `ya` | - | U+1BDC | - | Entwurf (2026-12-21) |
 | 10 | ᯟ | /la/ | la | `la` | - | U+1BDF | - | Entwurf (2026-12-21) |
-| 11 | ᯫ | /i/ | i | - | - | U+1BEB; r12a: Simalungun-i; de.wikipedia nennt ᯪ (F1i) | - | Entwurf (2026-12-21) |
+| 11 | ᯫ | /i/ | i | `i` | - | U+1BEB (Karo I); r12a: Simalungun-i; Unicode-Anmerkung "haluan"; de.wikipedia nennt ᯪ (verworfen, F1i) | sirang: ᯙᯫᯓᯰ | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 12 | ᯙᯯ | /su/ | su | `su` | - | U+1BD9 + U+1BEF; Vokalzeichen nur bei Simalungun sa | - | Entwurf (2026-12-21) |
 | 13 | ᯭ | /ou/ | ou | `ou` | - | U+1BED | - | Entwurf (2026-12-21) |
 | 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan | - | Entwurf (2026-12-21) |

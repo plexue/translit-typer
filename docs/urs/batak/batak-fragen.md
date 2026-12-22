@@ -16,9 +16,10 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 | F1f | Der Pangolat nach Konsonant ohne Vokal hat in HS-W6 keinen passenden Regeltyp | `docs/urs-allgemein/hilfe-und-schema.md` | Regeltyp 14 (HS-W17) | geklärt (Nutzer, Option A, 2026-12-21) |
 | F1g | Tompi auf ba (Karo ᯆ᯦, Pakpak ᯅ᯦, Simalungun ᯅ᯦) steht nur in de.wikipedia; Unicode und r12a erwähnen es nicht | de.wikipedia.org; Unicode 18.0 Nameslist; r12a; id.wikipedia.org; Unicode N3320r; Hamburger Studie | ba ohne Tompi in Karo (ᯆ), Pakpak und Simalungun (ᯅ) | geklärt (Nutzer, Option A, 2026-12-21) |
 | F1h | Pakpak ĕ: de.wikipedia nennt ᯧᯨ, r12a nur ᯨ | de.wikipedia.org; r12a; Unicode N3320r | ᯨ (U+1BE8) erzeugt, ᯧ (U+1BE7) gleichwertig und über `ĕĕ` erreichbar | geklärt (Nutzer, Option A mit Alternative, Eingabe Option B, 2026-12-22) |
-| F1i | Simalungun i: de.wikipedia nennt ᯪ, r12a ᯫ | de.wikipedia.org; r12a | offen | offen |
+| F1i | Simalungun i: de.wikipedia nennt ᯪ, r12a ᯫ | de.wikipedia.org; r12a; aksara-batak.com (Lektion 8); Unicode 18.0 Nameslist | ᯫ (U+1BEB) erzeugt, ᯪ für Simalungun verworfen | geklärt (Nutzer, Option A, 2026-12-22) |
 | F1j | Karo und Pakpak sa: die r12a-Liste führt ᯙ, de.wikipedia und Unicode ᯘ | r12a; de.wikipedia.org; Unicode 18.0 Nameslist | ᯘ nach de.wikipedia und Unicode | Entwurf |
 | F1k | ka am Silbenende in Toba (ᯄ᯦ mit Pangolat) und Beispiel "batak": die gelesenen Quellen geben keine Regel | r12a; `tests/batak.test.js` | offen | offen |
+| F1l | Simalungun ga: die Tabelle führt ᯏ, im Wort *tiga* (aksara-batak.com, Lektion 8) steht ᯎ | aksara-batak.com; de.wikipedia.org; Unicode 18.0 Nameslist | offen | offen |
 
 ## Verhaltensfragen
 
