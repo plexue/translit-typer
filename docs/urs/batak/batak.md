@@ -24,6 +24,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E8 | ĕ in Pakpak-Dairi | `ĕ` ergibt ᯨ (U+1BE8); die gleichwertige Form ᯧ (U+1BE7) ist über `ĕĕ` erreichbar | bestätigt (Nutzer, Option A mit Alternative; Eingabe Option B) | 2026-12-22 |
 | E9 | i in Simalungun | `i` ergibt ᯫ (U+1BEB); ᯪ wird für Simalungun nicht erzeugt | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E10 | sa in Karo und Pakpak-Dairi | `sa` ergibt ᯘ (U+1BD8); ᯙ (U+1BD9) gilt nur für Simalungun; die Angabe ᯙ in der r12a-Liste "Basic consonants" ist als Fehler der Quelle vermerkt | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E11 | ga in Simalungun | `ga` ergibt ᯏ (U+1BCF); ᯎ wird für Simalungun nicht erzeugt; das Wort *tiga* mit ᯎ in aksara-batak.com (Lektion 8) ist als Abweichung der Quelle vermerkt | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 

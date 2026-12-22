@@ -75,7 +75,7 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 | 2 | ᯃ | /ha/, /ka/ | ha | `ha`, `ka` | - | U+1BC3; Unicode: auch Simalungun ka | - | Entwurf (2026-12-21) |
 | 3 | ᯈ | /pa/ | pa | `pa` | - | U+1BC8 | - | Entwurf (2026-12-21) |
 | 4 | ᯌ | /wa/ | wa | `wa` | - | U+1BCC | - | Entwurf (2026-12-21) |
-| 5 | ᯏ | /ɡa/ | ga | `ga` | - | U+1BCF | - | Entwurf (2026-12-21) |
+| 5 | ᯏ | /ɡa/ | ga | `ga` | - | U+1BCF (Simalungun GA); Unicode, lontar.eu; F1l: ᯎ im Wort tiga (aksara-batak.com, Lektion 8) ist eine Abweichung der Quelle | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 6 | ᯓ | /ra/ | ra | `ra` | - | U+1BD3 | - | Entwurf (2026-12-21) |
 | 7 | ᯕ | /ma/ | ma | `ma` | - | U+1BD5 | - | Entwurf (2026-12-21) |
 | 8 | ᯙ | /sa/ | sa | `sa` | - | U+1BD9 | - | Entwurf (2026-12-21) |
