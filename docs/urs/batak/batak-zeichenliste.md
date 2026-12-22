@@ -106,4 +106,5 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ�
 | 3 | ᯍ | /wa/ | wa | `wa` | - | U+1BCD (Pakpak-WA) | - | Entwurf (2026-12-21) |
 | 4 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7 | - | Entwurf (2026-12-21) |
 | 5 | ᯘ | /t͡ʃa/ | ca | `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca | - | Entwurf (2026-12-21) |
-| 6 | ᯨ | /ə/ | ĕ | `ĕ` | - | U+1BE8; r12a; de.wikipedia nennt ᯧᯨ (F1h) | - | Entwurf (2026-12-21) |
+| 6 | ᯨ | /ə/ | ĕ | `ĕ` | - | U+1BE8 (Pakpak E); r12a; N3320r nennt es als gelegentliche Form (F1h) | kĕ: ᯂᯨ | bestätigt (Nutzer, 2026-12-22) |
+| 7 | ᯧ | /ə/ | ĕ | `ĕĕ` | - | U+1BE7; gleichwertig mit Nr. 6 (N3320r, F1h) | kĕĕ: ᯂᯧ | bestätigt (Nutzer, 2026-12-22) |

@@ -21,6 +21,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E5 | ha und ka in Toba | `ha` ergibt ᯄ, `ka` ergibt ᯄ᯦ (Kongress 2022 nach r12a); ᯂ wird nicht erzeugt | bestätigt (Nutzer, Option B) | 2026-12-21 |
 | E6 | Pangolat und Endzeichen | Regeltyp 14 (Silbenbildung), `docs/urs-allgemein/hilfe-und-schema.md` HS-W17 | bestätigt (Nutzer, Option A) | 2026-12-21 |
 | E7 | ba in Karo, Pakpak-Dairi, Simalungun | ba ohne Tompi: Karo ᯆ, Pakpak-Dairi und Simalungun ᯅ wie Toba; Beispiel batak: Karo ᯆᯗᯂ᯳, Pakpak ᯅᯗᯂ᯲, Simalungun ᯅᯖᯃ᯳ (id.wikipedia, Unicode N3320r) | bestätigt (Nutzer, Option A) | 2026-12-21 |
+| E8 | ĕ in Pakpak-Dairi | `ĕ` ergibt ᯨ (U+1BE8); die gleichwertige Form ᯧ (U+1BE7) ist über `ĕĕ` erreichbar | bestätigt (Nutzer, Option A mit Alternative; Eingabe Option B) | 2026-12-22 |
 
 ## Hinweise
 
