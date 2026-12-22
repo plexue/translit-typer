@@ -20,11 +20,13 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E4 | ca in Toba | `ca` ergibt ᯚ᯦ (Kongress 2022 nach r12a) | bestätigt (Nutzer, Option A) | 2026-12-21 |
 | E5 | ha und ka in Toba | `ha` ergibt ᯄ, `ka` ergibt ᯄ᯦ (Kongress 2022 nach r12a); ᯂ wird nicht erzeugt | bestätigt (Nutzer, Option B) | 2026-12-21 |
 | E6 | Pangolat und Endzeichen | Regeltyp 14 (Silbenbildung), `docs/urs-allgemein/hilfe-und-schema.md` HS-W17 | bestätigt (Nutzer, Option A) | 2026-12-21 |
+| E7 | ba in Karo, Pakpak-Dairi, Simalungun | ba ohne Tompi: Karo ᯆ, Pakpak-Dairi und Simalungun ᯅ wie Toba; Beispiel batak: Karo ᯆᯗᯂ᯳, Pakpak ᯅᯗᯂ᯲, Simalungun ᯅᯖᯃ᯳ (id.wikipedia, Unicode N3320r) | bestätigt (Nutzer, Option A) | 2026-12-21 |
 
 ## Hinweise
 
 - Pangolat und Panongonan entfernen den inhärenten Vokal. Bei geschlossenen Silben stehen Vokalzeichen und Pangolat am Silbenende (en.wikipedia.org).
 - Das Zeichen Tompi (U+1BE6) unterscheidet in Angkola-Mandailing ka von ha und ca von sa (en.wikipedia.org).
+- Tompi (U+1BE6) steht nach Unicode N3320r und der Hamburger Studie nur in Angkola-Mandailing (ha zu ka, sa zu ca); die de.wikipedia-Tabelle nennt es zusätzlich auf ba in Karo, Pakpak-Dairi und Simalungun (verworfen, F1g).
 
 ## Regeln
 
@@ -44,9 +46,14 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | https://r12a.github.io/scripts/batk/btk.html | Ausschnitt |
 | https://en.wikipedia.org/wiki/Batak_script | Ausschnitt (Glyphzellen der Tabellen leer) |
 | https://de.wikipedia.org/wiki/Unicodeblock_Batak | Ausschnitt |
+| https://id.wikipedia.org/wiki/Surat_Batak | Ausschnitt (Schriftbeispiele je Variante) |
+| https://www.unicode.org/L2/L2008/08011r-n3320r-batak.pdf (Everson/Kozok N3320R) | Ausschnitt (Alphabete 7.1 bis 7.3, Tompi-Absatz) |
+| https://www.csmc.uni-hamburg.de/publications/mc/files/articles/mc14-2-1.pdf | Ausschnitt |
+| https://aksara-batak.com/lessons/?lang=en | Ausschnitt |
+| https://www.omniglot.com/writing/batak.htm | Ausschnitt |
 | `src/22a-batak.js` | vollständig |
 | `src/22-nusantara.js` | vollständig |
-| Everson/Kozok N3320R, Omniglot, Kozok-Kurs | nicht gelesen |
+| Kozok-Kurs | nicht gelesen |
 
 ## Offene Punkte
 
