@@ -37,6 +37,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E21 | ka in Karo | `ka` ergibt ᯂ (U+1BC2); `qa` wird für Karo nicht belegt (Unicode: ka für Karo und Pakpak); Beispiel ku: ᯂᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E22 | ta in Karo | `ta` ergibt ᯗ (U+1BD7); ᯖ (U+1BD6) wird für Karo nicht erzeugt (de.wikipedia); Beispiel tu: ᯗᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E23 | ca in Karo | `ca` ergibt ᯠ (U+1BE0); ᯡ (U+1BE1) wird für Karo nicht erzeugt und bleibt als gleichwertige Form dokumentiert (Unicode Nameslist); nya ist in Karo nicht belegt; Beispiel cu: ᯠᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E24 | nda in Karo | `nda` ergibt ᯢ (U+1BE2); der Trenner `\` erzwingt die Folge n, d, a, Beispiel n\da: ᯉ᯳ᯑ (Annahme); Beispiel ndu: ᯢᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
