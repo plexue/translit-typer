@@ -60,8 +60,8 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 8 | ᯣ | /mba/ | mba | `mba` | - | U+1BE3; nur Karo | - | Entwurf (2026-12-21) |
 | 9 | ᯧ | /ə/ | ĕ | `ĕ` | - | U+1BE7; de.wikipedia, r12a | - | Entwurf (2026-12-21) |
 | 10 | ᯫ | /i/ | i | - | - | U+1BEB (Karo I); r12a: Alternative zu ᯪ in Karo; gleichwertig, Schema erzeugt es nicht (ZL-Z9, E18) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
-| 11 | ᯨ | /o/ | o | - | - | U+1BE8; Alternative für o (r12a) | - | Entwurf (2026-12-21) |
-| 12 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o | - | Entwurf (2026-12-21) |
+| 11 | ᯨ | /o/ | o | - | - | U+1BE8 (Unicode: Pakpak E); r12a: in Karo Alternative für o; gleichwertig, Schema erzeugt es nicht (ZL-Z9, E19) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
+| 12 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o | ko: ᯂᯭ | Entwurf (2026-12-21) |
 | 13 | ᯬ | /u/ | u | `u` | - | U+1BEC; Karo u (de.wikipedia, r12a) | - | Entwurf (2026-12-21) |
 | 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; Karo und Simalungun | - | Entwurf (2026-12-21) |
 

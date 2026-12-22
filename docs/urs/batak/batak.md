@@ -32,6 +32,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E16 | Schlüssel und Bezeichnungen der Varianten (F3) | `variantTitle` "Batak-Sprache"; Schlüssel und Bezeichnungen in dieser Reihenfolge: `toba` "Toba (Standard)", `karo` "Karo", `simalungun` "Simalungun", `angkola-mandailing` "Angkola-Mandailing", `pakpak-dairi` "Pakpak-Dairi"; die Zeichenlistenabschnitte tragen die Namen ohne den Zusatz "(Standard)" | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E17 | Schriftart (F4) | Noto Sans Batak für alle Varianten; sie unterstützt 64 Zeichen des Blocks U+1BC0 bis U+1BFF (Noto-Dokumentation); die Darstellung der Karo-, Simalungun- und Pakpak-Zeichen ist nicht geprüft; Einbindung im Repo: nicht gelesen (Label darstellung) | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E18 | Karo i als ᯫ | ᯫ (U+1BEB) wird für Karo nicht erzeugt; `ki` ergibt ᯂᯪ, ᯫ bleibt als gleichwertige Form dokumentiert (r12a, Unicode Nameslist) | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E19 | Karo o als ᯨ | ᯨ (U+1BE8) wird für Karo nicht erzeugt; `ko` ergibt ᯂᯭ, ᯨ bleibt als gleichwertige Form dokumentiert (r12a; Unicode-Name "Pakpak E") | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
