@@ -30,6 +30,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E14 | Endungs-h in Toba (F1m) | ᯱ (U+1BF1) wird für Toba nicht erzeugt; h am Silbenende ergibt ᯄ mit Pangolat, Beispiel kah: ᯄ᯦ᯄ᯲ (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E15 | Variantenwahl bei der Eingabe (F2) | Ein Schema `bbc` mit Variantenschalter (`variantTitle`, `variants`; erster Eintrag Toba ist der Standard), Mechanismus wie `xej` (`src/47l-variants.js`); Beispiel batak: Toba ᯅᯖᯂ᯲, Karo ᯆᯗᯂ᯳, Simalungun ᯅᯖᯃ᯳, Pakpak-Dairi ᯅᯗᯂ᯲ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E16 | Schlüssel und Bezeichnungen der Varianten (F3) | `variantTitle` "Batak-Sprache"; Schlüssel und Bezeichnungen in dieser Reihenfolge: `toba` "Toba (Standard)", `karo` "Karo", `simalungun` "Simalungun", `angkola-mandailing` "Angkola-Mandailing", `pakpak-dairi` "Pakpak-Dairi"; die Zeichenlistenabschnitte tragen die Namen ohne den Zusatz "(Standard)" | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E17 | Schriftart (F4) | Noto Sans Batak für alle Varianten; sie unterstützt 64 Zeichen des Blocks U+1BC0 bis U+1BFF (Noto-Dokumentation); die Darstellung der Karo-, Simalungun- und Pakpak-Zeichen ist nicht geprüft; Einbindung im Repo: nicht gelesen (Label darstellung) | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
@@ -63,6 +64,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | https://aksara-batak.com/lessons/lesson-8/?lang=en | Ausschnitt (Diakritik i, Beispielwörter) |
 | https://lontar.eu/en/notes/constructing-fonts-for-batak/index.html | Ausschnitt (Zeichentabelle je Variante) |
 | https://www.omniglot.com/writing/batak.htm | Ausschnitt |
+| https://notofonts.github.io/noto-docs/specimen/NotoSansBatak/ | Ausschnitt (Suchausschnitt) |
 | `src/22a-batak.js` | vollständig |
 | `src/22-nusantara.js` | vollständig |
 | `src/47l-variants.js`, `src/35m-xiaoerjing.js` | Ausschnitt (Codesuche) |
