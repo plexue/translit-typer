@@ -1,6 +1,6 @@
 # Batak (Surat Batak)
 
-Datum: 2026-12-21. Issue: #716. Meilenstein: offen. Schema-Ids: `bbc` (Toba, Bestand); weitere Varianten: offen. Status: siehe Tabelle.
+Datum: 2026-12-21. Issue: #716. Meilenstein: offen. Schema-Ids: `bbc` (Bestand, mit Variantenschalter nach E15); Schlüssel der Varianten: offen (F3). Status: siehe Tabelle.
 
 Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. Wir müssen wohl mehrere Varianten anbieten (siehe Wikipedia)".
 
@@ -28,6 +28,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E12 | k am Silbenende in Toba (F1k) | k am Silbenende ergibt ᯂ (U+1BC2) vor dem Pangolat, Beispiel batak ᯅᯖᯂ᯲; ᯄ᯦ (E5) nur am Silbenanfang | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E13 | Name "neunzehn Buchstaben" (F1c) | Hinweis zum Namen, siehe Hinweise | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E14 | Endungs-h in Toba (F1m) | ᯱ (U+1BF1) wird für Toba nicht erzeugt; h am Silbenende ergibt ᯄ mit Pangolat, Beispiel kah: ᯄ᯦ᯄ᯲ (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E15 | Variantenwahl bei der Eingabe (F2) | Ein Schema `bbc` mit Variantenschalter (`variantTitle`, `variants`; erster Eintrag Toba ist der Standard), Mechanismus wie `xej` (`src/47l-variants.js`); Beispiel batak: Toba ᯅᯖᯂ᯲, Karo ᯆᯗᯂ᯳, Simalungun ᯅᯖᯃ᯳, Pakpak-Dairi ᯅᯗᯂ᯲ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
@@ -63,6 +64,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | https://www.omniglot.com/writing/batak.htm | Ausschnitt |
 | `src/22a-batak.js` | vollständig |
 | `src/22-nusantara.js` | vollständig |
+| `src/47l-variants.js`, `src/35m-xiaoerjing.js` | Ausschnitt (Codesuche) |
 | Kozok-Kurs | nicht gelesen |
 
 ## Offene Punkte
