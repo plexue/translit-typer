@@ -34,6 +34,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E18 | Karo i als ᯫ | ᯫ (U+1BEB) wird für Karo nicht erzeugt; `ki` ergibt ᯂᯪ, ᯫ bleibt als gleichwertige Form dokumentiert (r12a, Unicode Nameslist) | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E19 | Karo o als ᯨ | ᯨ (U+1BE8) wird für Karo nicht erzeugt; `ko` ergibt ᯂᯭ, ᯨ bleibt als gleichwertige Form dokumentiert (r12a; Unicode-Name "Pakpak E") | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E20 | a und ha in Karo | `a` und `ha` ergeben ᯀ (U+1BC0); ᯄ wird für Karo nicht erzeugt (Unicode: a oder ha für Karo und Pakpak); Beispiel hu: ᯀᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E21 | ka in Karo | `ka` ergibt ᯂ (U+1BC2); `qa` wird für Karo nicht belegt (Unicode: ka für Karo und Pakpak); Beispiel ku: ᯂᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
