@@ -27,6 +27,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E11 | ga in Simalungun | `ga` ergibt ᯏ (U+1BCF); ᯎ wird für Simalungun nicht erzeugt; das Wort *tiga* mit ᯎ in aksara-batak.com (Lektion 8) ist als Abweichung der Quelle vermerkt | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E12 | k am Silbenende in Toba (F1k) | k am Silbenende ergibt ᯂ (U+1BC2) vor dem Pangolat, Beispiel batak ᯅᯖᯂ᯲; ᯄ᯦ (E5) nur am Silbenanfang | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E13 | Name "neunzehn Buchstaben" (F1c) | Hinweis zum Namen, siehe Hinweise | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E14 | Endungs-h in Toba (F1m) | ᯱ (U+1BF1) wird für Toba nicht erzeugt; h am Silbenende ergibt ᯄ mit Pangolat, Beispiel kah: ᯄ᯦ᯄ᯲ (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
@@ -40,7 +41,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 ### Regeltyp 14 (Silbenbildung)
 
 - Virama: ᯲ (Pangolat) in Toba, Angkola-Mandailing und Pakpak-Dairi, ᯳ (Panongonan) in Karo und Simalungun; es steht hinter einem Konsonanten ohne Vokal (Entwurf, aus dem Code `src/22-nusantara.js`).
-- Endzeichen: ng ergibt ᯰ und h ergibt ᯱ nur am Silbenende; vor einem Vokal gelten die Buchstaben ᯝ (nga) und ᯄ (ha, nach E5) (Entwurf; Toba nach `bbc`).
+- Endzeichen: ng ergibt ᯰ nur am Silbenende; vor einem Vokal gilt der Buchstabe ᯝ (nga). h am Silbenende ergibt in Toba ᯄ mit Pangolat (E14, Annahme); ᯱ gilt für Toba nicht, die Zuordnung der übrigen Varianten ist offen (Entwurf; Toba nach `bbc`).
 - Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf).
 - Trenner: `\` trennt Silben (Entwurf).
 

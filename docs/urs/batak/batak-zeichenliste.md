@@ -37,7 +37,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 | 27 | ᯬ | /o/ | o | `o` | - | U+1BEC | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
 | 28 | ᯮ | /u/ | u | `u` | - | U+1BEE | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
 | 29 | ᯰ | /ŋ/ | ng | `ng` | Regeltyp 14 | U+1BF0, nur am Silbenende | - | Entwurf (2026-12-21) |
-| 30 | ᯱ | /h/ | h | `h` | Regeltyp 14 | U+1BF1, nur am Silbenende; r12a: Endungs-h kommt in Toba nicht vor (F1m) | - | Entwurf (2026-12-21) |
+| 30 | ᯱ | /h/ | h | - | - | U+1BF1; r12a: Endungs-h kommt in Toba nicht vor (F1m, E14); Schema erzeugt es nicht (ZL-Z9) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 31 | ᯲ | - | - | - | Regeltyp 14 | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Annahme (2026-12-21) |
 | 32 | ᯼ | - | - | - | - | U+1BFC; Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-21) |
 | 33 | ᯽ | - | - | - | - | U+1BFD; wie 32 | - | Entwurf (2026-12-21) |
