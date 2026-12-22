@@ -57,7 +57,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 5 | ᯠ | /t͡ʃa/ | ca | `ca` | - | U+1BE0; Unicode: Karo ca als ᯠ oder ᯡ; in Karo kein nya (E23) | cu: ᯠᯬ | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 6 | ᯡ | /t͡ʃa/ | ca | - | - | U+1BE1; gleichwertig mit Nr. 5; Schema erzeugt es nicht (ZL-Z9, E23) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 7 | ᯢ | /nda/ | nda | `nda` | - | U+1BE2; nur Karo; `\` trennt n, d, a (E24, Annahme) | ndu: ᯢᯬ | bestätigt (Nutzer, Option A, 2026-12-22) |
-| 8 | ᯣ | /mba/ | mba | `mba` | - | U+1BE3; nur Karo | - | Entwurf (2026-12-21) |
+| 8 | ᯣ | /mba/ | mba | `mba` | - | U+1BE3; nur Karo; `\` trennt m, b, a (E25, Annahme) | mbu: ᯣᯬ | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 9 | ᯧ | /ə/ | ĕ | `ĕ` | - | U+1BE7; de.wikipedia, r12a | - | Entwurf (2026-12-21) |
 | 10 | ᯫ | /i/ | i | - | - | U+1BEB (Karo I); r12a: Alternative zu ᯪ in Karo; gleichwertig, Schema erzeugt es nicht (ZL-Z9, E18) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 11 | ᯨ | /o/ | o | - | - | U+1BE8 (Unicode: Pakpak E); r12a: in Karo Alternative für o; gleichwertig, Schema erzeugt es nicht (ZL-Z9, E19) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
