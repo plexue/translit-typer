@@ -27,5 +27,5 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 | Nr. | Frage | Antwort oder Vorschlag | Status |
 |---|---|---|---|
 | F2 | Wie wählt man die Variante bei der Eingabe (Schalter oder eigene Schema-Ids)? | Ein Schema `bbc` mit Variantenschalter (E15) | geklärt (Nutzer, Option A, 2026-12-22) |
-| F3 | Welche Schlüssel (`key`) und Bezeichnungen bekommen die Varianten im Schalter von `bbc`? | offen | offen |
+| F3 | Welche Schlüssel (`key`) und Bezeichnungen bekommen die Varianten im Schalter von `bbc`? | Sprechende Schlüssel `toba`, `karo`, `simalungun`, `angkola-mandailing`, `pakpak-dairi` (E16) | geklärt (Nutzer, Option A, 2026-12-22) |
 | F4 | Welche Schriftart zeigt Batak (Noto Sans Batak, laut Noto-Dokumentation 64 Zeichen des Blocks)? | nicht geprüft | offen |
