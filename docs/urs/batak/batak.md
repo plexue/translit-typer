@@ -33,6 +33,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E17 | Schriftart (F4) | Noto Sans Batak für alle Varianten; sie unterstützt 64 Zeichen des Blocks U+1BC0 bis U+1BFF (Noto-Dokumentation); die Darstellung der Karo-, Simalungun- und Pakpak-Zeichen ist nicht geprüft; Einbindung im Repo: nicht gelesen (Label darstellung) | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E18 | Karo i als ᯫ | ᯫ (U+1BEB) wird für Karo nicht erzeugt; `ki` ergibt ᯂᯪ, ᯫ bleibt als gleichwertige Form dokumentiert (r12a, Unicode Nameslist) | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E19 | Karo o als ᯨ | ᯨ (U+1BE8) wird für Karo nicht erzeugt; `ko` ergibt ᯂᯭ, ᯨ bleibt als gleichwertige Form dokumentiert (r12a; Unicode-Name "Pakpak E") | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E20 | a und ha in Karo | `a` und `ha` ergeben ᯀ (U+1BC0); ᯄ wird für Karo nicht erzeugt (Unicode: a oder ha für Karo und Pakpak); Beispiel hu: ᯀᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 

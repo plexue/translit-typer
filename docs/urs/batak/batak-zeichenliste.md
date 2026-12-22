@@ -50,7 +50,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ᯀ | /ha/ | ha | `ha` | - | U+1BC0; Unicode: a oder ha für Karo und Pakpak | - | Entwurf (2026-12-21) |
+| 1 | ᯀ | /a/, /ha/ | ha | `a`, `ha` | - | U+1BC0; Unicode: a oder ha für Karo und Pakpak; kein eigenes ᯄ in Karo (E20) | hu: ᯀᯬ | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 2 | ᯂ | /ka/ | ka | `ka` | - | U+1BC2; Unicode: ka für Karo und Pakpak | - | Entwurf (2026-12-21) |
 | 3 | ᯆ | /ba/ | ba | `ba` | - | U+1BC6; kein Tompi (N3320r, id.wikipedia, F1g) | batak: ᯆᯗᯂ᯳ | bestätigt (Nutzer, Option A, 2026-12-21) |
 | 4 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7; de.wikipedia | - | Entwurf (2026-12-21) |
