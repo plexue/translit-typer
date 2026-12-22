@@ -23,6 +23,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E7 | ba in Karo, Pakpak-Dairi, Simalungun | ba ohne Tompi: Karo ᯆ, Pakpak-Dairi und Simalungun ᯅ wie Toba; Beispiel batak: Karo ᯆᯗᯂ᯳, Pakpak ᯅᯗᯂ᯲, Simalungun ᯅᯖᯃ᯳ (id.wikipedia, Unicode N3320r) | bestätigt (Nutzer, Option A) | 2026-12-21 |
 | E8 | ĕ in Pakpak-Dairi | `ĕ` ergibt ᯨ (U+1BE8); die gleichwertige Form ᯧ (U+1BE7) ist über `ĕĕ` erreichbar | bestätigt (Nutzer, Option A mit Alternative; Eingabe Option B) | 2026-12-22 |
 | E9 | i in Simalungun | `i` ergibt ᯫ (U+1BEB); ᯪ wird für Simalungun nicht erzeugt | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E10 | sa in Karo und Pakpak-Dairi | `sa` ergibt ᯘ (U+1BD8); ᯙ (U+1BD9) gilt nur für Simalungun; die Angabe ᯙ in der r12a-Liste "Basic consonants" ist als Fehler der Quelle vermerkt | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
@@ -53,6 +54,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | https://www.csmc.uni-hamburg.de/publications/mc/files/articles/mc14-2-1.pdf | Ausschnitt |
 | https://aksara-batak.com/lessons/?lang=en | Ausschnitt |
 | https://aksara-batak.com/lessons/lesson-8/?lang=en | Ausschnitt (Diakritik i, Beispielwörter) |
+| https://lontar.eu/en/notes/constructing-fonts-for-batak/index.html | Ausschnitt (Zeichentabelle je Variante) |
 | https://www.omniglot.com/writing/batak.htm | Ausschnitt |
 | `src/22a-batak.js` | vollständig |
 | `src/22-nusantara.js` | vollständig |

@@ -46,7 +46,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 
 ## Karo
 
-Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Ausschnitt); id.wikipedia.org (Surat Batak, Ausschnitt); Unicode N3320r (Ausschnitt). Übrige Zeilen wie Toba. Entfallen gegenüber Toba: ᯖ, ᯠ (nya), ᯚ᯦, ᯮ, ᯲ (ersetzt durch ᯳). Eingabe: Vorschlag, bis F2 entschieden ist.
+Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Ausschnitt); id.wikipedia.org (Surat Batak, Ausschnitt); Unicode N3320r (Ausschnitt). Übrige Zeilen wie Toba. Entfallen gegenüber Toba: ᯖ, ᯠ (nya), ᯚ᯦, ᯮ, ᯲ (ersetzt durch ᯳). sa wie Toba (ᯘ, F1j). Eingabe: Vorschlag, bis F2 entschieden ist.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -105,6 +105,6 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ�
 | 2 | ᯂ | /ka/ | ka | `ka` | - | U+1BC2; Unicode: ka für Karo und Pakpak | - | Entwurf (2026-12-21) |
 | 3 | ᯍ | /wa/ | wa | `wa` | - | U+1BCD (Pakpak-WA) | - | Entwurf (2026-12-21) |
 | 4 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7 | - | Entwurf (2026-12-21) |
-| 5 | ᯘ | /t͡ʃa/ | ca | `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca | - | Entwurf (2026-12-21) |
+| 5 | ᯘ | /t͡ʃa/ | ca | `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca; F1j: ᯙ in der r12a-Liste verworfen | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 6 | ᯨ | /ə/ | ĕ | `ĕ` | - | U+1BE8 (Pakpak E); r12a; N3320r nennt es als gelegentliche Form (F1h) | kĕ: ᯂᯨ | bestätigt (Nutzer, 2026-12-22) |
 | 7 | ᯧ | /ə/ | ĕ | `ĕĕ` | - | U+1BE7; gleichwertig mit Nr. 6 (N3320r, F1h) | kĕĕ: ᯂᯧ | bestätigt (Nutzer, 2026-12-22) |
