@@ -59,7 +59,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 7 | ᯢ | /nda/ | nda | `nda` | - | U+1BE2; nur Karo | - | Entwurf (2026-12-21) |
 | 8 | ᯣ | /mba/ | mba | `mba` | - | U+1BE3; nur Karo | - | Entwurf (2026-12-21) |
 | 9 | ᯧ | /ə/ | ĕ | `ĕ` | - | U+1BE7; de.wikipedia, r12a | - | Entwurf (2026-12-21) |
-| 10 | ᯫ | /i/ | i | - | - | U+1BEB; Alternative zu ᯪ (r12a) | - | Entwurf (2026-12-21) |
+| 10 | ᯫ | /i/ | i | - | - | U+1BEB (Karo I); r12a: Alternative zu ᯪ in Karo; gleichwertig, Schema erzeugt es nicht (ZL-Z9, E18) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 11 | ᯨ | /o/ | o | - | - | U+1BE8; Alternative für o (r12a) | - | Entwurf (2026-12-21) |
 | 12 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o | - | Entwurf (2026-12-21) |
 | 13 | ᯬ | /u/ | u | `u` | - | U+1BEC; Karo u (de.wikipedia, r12a) | - | Entwurf (2026-12-21) |
