@@ -25,12 +25,15 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E9 | i in Simalungun | `i` ergibt ᯫ (U+1BEB); ᯪ wird für Simalungun nicht erzeugt | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E10 | sa in Karo und Pakpak-Dairi | `sa` ergibt ᯘ (U+1BD8); ᯙ (U+1BD9) gilt nur für Simalungun; die Angabe ᯙ in der r12a-Liste "Basic consonants" ist als Fehler der Quelle vermerkt | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E11 | ga in Simalungun | `ga` ergibt ᯏ (U+1BCF); ᯎ wird für Simalungun nicht erzeugt; das Wort *tiga* mit ᯎ in aksara-batak.com (Lektion 8) ist als Abweichung der Quelle vermerkt | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E12 | k am Silbenende in Toba (F1k) | k am Silbenende ergibt ᯂ (U+1BC2) vor dem Pangolat, Beispiel batak ᯅᯖᯂ᯲; ᯄ᯦ (E5) nur am Silbenanfang | bestätigt (Nutzer, Option A) | 2026-12-22 |
+| E13 | Name "neunzehn Buchstaben" (F1c) | Hinweis zum Namen, siehe Hinweise | bestätigt (Nutzer, Option A) | 2026-12-22 |
 
 ## Hinweise
 
 - Pangolat und Panongonan entfernen den inhärenten Vokal. Bei geschlossenen Silben stehen Vokalzeichen und Pangolat am Silbenende (en.wikipedia.org).
 - Das Zeichen Tompi (U+1BE6) unterscheidet in Angkola-Mandailing ka von ha und ca von sa (en.wikipedia.org).
 - Tompi (U+1BE6) steht nach Unicode N3320r und der Hamburger Studie nur in Angkola-Mandailing (ha zu ka, sa zu ca); die de.wikipedia-Tabelle nennt es zusätzlich auf ba in Karo, Pakpak-Dairi und Simalungun (verworfen, F1g).
+- Der Name Surat na Sampulu Sia nennt "neunzehn Buchstaben" (de.wikipedia.org, en.wikipedia.org). Die Grundzeichentabelle bei en.wikipedia.org hat 23 Spalten, id.wikipedia.org nennt 19 Grundzeichen für alle Varianten. Toba hat nach E4 und E5 zusätzlich ka und ca, also 21 (Annahme).
 
 ## Regeln
 

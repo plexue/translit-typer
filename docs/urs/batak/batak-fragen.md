@@ -10,7 +10,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 |---|---|---|---|---|
 | F1a | ta (Toba): zwei Formen ᯖ und ᯗ gegen ᯖ im Code (Annahme nach r12a) | de.wikipedia.org; Unicode 18.0 Nameslist; `TODO-1.8.5.md` | beide Formen gleichwertig, der Code erzeugt ᯖ | geklärt (Unicode 18.0 Nameslist, 2026-12-21) |
 | F1b | Kongressform ka (ᯄ᯦) und ha (ᯄ) für Toba gegen ᯄ nur unter Angkola-Mandailing | `TODO-1.8.5.md`; de.wikipedia.org | ha ᯄ, ka ᯄ᯦ in Toba (Kongress 2022) | geklärt (Nutzer, Option B, 2026-12-21) |
-| F1c | Name "neunzehn Buchstaben" gegen 23 Grundzeichen | de.wikipedia.org; en.wikipedia.org | nur im Hinweis nennen | Entwurf |
+| F1c | Name "neunzehn Buchstaben" gegen 23 Grundzeichen | de.wikipedia.org; en.wikipedia.org; id.wikipedia.org | Hinweis in `batak.md` (E13) | geklärt (Nutzer, Option A, 2026-12-22) |
 | F1d | Pangolat und Panongonan je Variante: Zuordnung nur in de.wikipedia.org lesbar | de.wikipedia.org; en.wikipedia.org; r12a | keine Änderung: r12a nennt ᯲ für Mandailing, Pakpak und Toba, ᯳ für Karo und Simalungun | geklärt (r12a, 2026-12-21) |
 | F1e | ca (Toba): Der Code erzeugt ᯚ᯦; de.wikipedia führt für Toba kein ca; r12a erlaubt U+1BE6 in Toba für fremde Laute | `src/22a-batak.js`; de.wikipedia.org; r12a | ᯚ᯦ in Toba (Kongress 2022) | geklärt (Nutzer, Option A, 2026-12-21) |
 | F1f | Der Pangolat nach Konsonant ohne Vokal hat in HS-W6 keinen passenden Regeltyp | `docs/urs-allgemein/hilfe-und-schema.md` | Regeltyp 14 (HS-W17) | geklärt (Nutzer, Option A, 2026-12-21) |
@@ -18,8 +18,9 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 | F1h | Pakpak ĕ: de.wikipedia nennt ᯧᯨ, r12a nur ᯨ | de.wikipedia.org; r12a; Unicode N3320r | ᯨ (U+1BE8) erzeugt, ᯧ (U+1BE7) gleichwertig und über `ĕĕ` erreichbar | geklärt (Nutzer, Option A mit Alternative, Eingabe Option B, 2026-12-22) |
 | F1i | Simalungun i: de.wikipedia nennt ᯪ, r12a ᯫ | de.wikipedia.org; r12a; aksara-batak.com (Lektion 8); Unicode 18.0 Nameslist | ᯫ (U+1BEB) erzeugt, ᯪ für Simalungun verworfen | geklärt (Nutzer, Option A, 2026-12-22) |
 | F1j | Karo und Pakpak sa: die r12a-Liste führt ᯙ, de.wikipedia und Unicode ᯘ | r12a; de.wikipedia.org; Unicode 18.0 Nameslist; lontar.eu; aksara-batak.com (Lektion 8); id.wikipedia.org | ᯘ in Karo und Pakpak, ᯙ nur Simalungun; ᯙ in der r12a-Liste als Fehler der Quelle vermerkt | geklärt (Nutzer, Option A, 2026-12-22) |
-| F1k | ka am Silbenende in Toba (ᯄ᯦ mit Pangolat) und Beispiel "batak": die gelesenen Quellen geben keine Regel | r12a; `tests/batak.test.js` | offen | offen |
+| F1k | ka am Silbenende in Toba: Code und Test erzeugen ᯂ mit Pangolat (batak: ᯅᯖᯂ᯲); die Kongressform wäre ᯄ᯦ mit Pangolat; r12a nennt ᯂ in Toba nur am Silbenende | r12a; `tests/batak.test.js`; id.wikipedia.org; omniglot.com | ᯂ mit Pangolat am Silbenende, ᯄ᯦ nur am Silbenanfang (E12) | geklärt (Nutzer, Option A, 2026-12-22) |
 | F1l | Simalungun ga: die Tabelle führt ᯏ, im Wort *tiga* (aksara-batak.com, Lektion 8) steht ᯎ | aksara-batak.com; de.wikipedia.org; Unicode 18.0 Nameslist; lontar.eu | ᯏ in Simalungun, ᯎ im Wort tiga als Abweichung der Quelle vermerkt | geklärt (Nutzer, Option A, 2026-12-22) |
+| F1m | Endungs-h in Toba: die Tabelle erzeugt ᯱ (Test `kah`), r12a nennt: Endungs-h kommt in Toba und Mandailing nicht vor | r12a; `tests/batak.test.js` | offen | offen |
 
 ## Verhaltensfragen
 

@@ -10,8 +10,8 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 |---|---|---|---|---|---|---|---|---|
 | 1 | ᯀ | /a/ | a | `a` | - | U+1BC0; heute: ind a | - | Entwurf (2026-12-21) |
 | 2 | ᯄ | /ha/ | ha | `ha` | - | U+1BC4; Kongress 2022: ha als ᯄ (r12a, F1b); heute: h ergibt ᯂ | - | bestätigt (2026-12-21) |
-| 3 | ᯄ᯦ | /ka/ | ka | `ka`, `qa` | - | U+1BC4 + U+1BE6; Kongress 2022: ka als ᯄ᯦ (r12a, F1b); heute: k, q ergeben ᯂ | - | bestätigt (2026-12-21) |
-| 4 | ᯂ | /ha/, /ka/ | ha | - | - | U+1BC2, Unicode: "Toba letter ha or ka"; herkömmliche Form, Schema erzeugt sie nicht (ZL-Z9, F1b) | - | Entwurf (2026-12-21) |
+| 3 | ᯄ᯦ | /ka/ | ka | `ka`, `qa` | - | U+1BC4 + U+1BE6; Kongress 2022: ka als ᯄ᯦ (r12a, F1b); nur am Silbenanfang (F1k, E12); heute: k, q ergeben ᯂ | - | bestätigt (2026-12-21) |
+| 4 | ᯂ | /ha/, /ka/ | ha | `k` (am Silbenende) | Regeltyp 14 | U+1BC2, Unicode: "Toba letter ha or ka"; r12a: in Toba nur am Silbenende (F1k, E12); am Silbenanfang erzeugt das Schema es nicht (ZL-Z9, F1b) | batak: ᯅᯖᯂ᯲ | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 5 | ᯅ | /ba/ | ba | `ba` | - | U+1BC5 | - | Entwurf (2026-12-21) |
 | 6 | ᯇ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC7; heute: f, v ergeben ᯇ | - | Entwurf (2026-12-21) |
 | 7 | ᯉ | /na/ | na | `na` | - | U+1BC9 | - | Entwurf (2026-12-21) |
@@ -37,7 +37,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 | 27 | ᯬ | /o/ | o | `o` | - | U+1BEC | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
 | 28 | ᯮ | /u/ | u | `u` | - | U+1BEE | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
 | 29 | ᯰ | /ŋ/ | ng | `ng` | Regeltyp 14 | U+1BF0, nur am Silbenende | - | Entwurf (2026-12-21) |
-| 30 | ᯱ | /h/ | h | `h` | Regeltyp 14 | U+1BF1, nur am Silbenende | - | Entwurf (2026-12-21) |
+| 30 | ᯱ | /h/ | h | `h` | Regeltyp 14 | U+1BF1, nur am Silbenende; r12a: Endungs-h kommt in Toba nicht vor (F1m) | - | Entwurf (2026-12-21) |
 | 31 | ᯲ | - | - | - | Regeltyp 14 | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Annahme (2026-12-21) |
 | 32 | ᯼ | - | - | - | - | U+1BFC; Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-21) |
 | 33 | ᯽ | - | - | - | - | U+1BFD; wie 32 | - | Entwurf (2026-12-21) |
