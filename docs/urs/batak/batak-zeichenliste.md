@@ -54,8 +54,8 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 2 | ᯂ | /ka/ | ka | `ka` | - | U+1BC2; Unicode: ka für Karo und Pakpak; `qa` nicht belegt (E21) | ku: ᯂᯬ | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 3 | ᯆ | /ba/ | ba | `ba` | - | U+1BC6; kein Tompi (N3320r, id.wikipedia, F1g) | batak: ᯆᯗᯂ᯳ | bestätigt (Nutzer, Option A, 2026-12-21) |
 | 4 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7; de.wikipedia; ᯖ entfällt in Karo (E22) | tu: ᯗᯬ | bestätigt (Nutzer, Option A, 2026-12-22) |
-| 5 | ᯠ | /t͡ʃa/ | ca | `ca` | - | U+1BE0; Unicode: Karo ca als ᯠ oder ᯡ | - | Entwurf (2026-12-21) |
-| 6 | ᯡ | /t͡ʃa/ | ca | - | - | U+1BE1; gleichwertig mit Nr. 5 | - | Entwurf (2026-12-21) |
+| 5 | ᯠ | /t͡ʃa/ | ca | `ca` | - | U+1BE0; Unicode: Karo ca als ᯠ oder ᯡ; in Karo kein nya (E23) | cu: ᯠᯬ | bestätigt (Nutzer, Option A, 2026-12-22) |
+| 6 | ᯡ | /t͡ʃa/ | ca | - | - | U+1BE1; gleichwertig mit Nr. 5; Schema erzeugt es nicht (ZL-Z9, E23) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 7 | ᯢ | /nda/ | nda | `nda` | - | U+1BE2; nur Karo | - | Entwurf (2026-12-21) |
 | 8 | ᯣ | /mba/ | mba | `mba` | - | U+1BE3; nur Karo | - | Entwurf (2026-12-21) |
 | 9 | ᯧ | /ə/ | ĕ | `ĕ` | - | U+1BE7; de.wikipedia, r12a | - | Entwurf (2026-12-21) |
