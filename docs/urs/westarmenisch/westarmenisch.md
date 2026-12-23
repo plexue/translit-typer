@@ -1,6 +1,6 @@
 # Westarmenisch
 
-Stand: 2026-12-23 (W2 bestätigt, W8 bis W10 neu; zuvor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
+Stand: 2026-12-23 (W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; zuvor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
 
@@ -24,7 +24,7 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | W7 | Übernimmt `hyw` die Regeln von `hy`? | Eingaben: Nein. Im Westarmenischen gibt es die Unterscheidung nach der Stellung im Wort nicht; jeder Vokal kann an jeder Stelle vorkommen. `hyw` behält seine Bestandseingaben, weil sie nach der westarmenischen Aussprache angelegt sind; A10, A11 und A13 gelten nicht für `hyw`. Satzzeichen: Ja. `hyw` hat dieselben Satzzeichen wie `hy` (A7, A14, A15, A16 und A17; siehe W5). | bestätigt (Nutzer: "Option A"; Satzzeichen wie `hy`, 2026-12-21; Begründung der Eingaben, 2026-12-21) | 2026-12-21 |
 | W8 | Gibt es `ew` für և? | Nein. `hyw` hat kein `ew`; և entsteht nur über `&` (W6). | bestätigt (Nutzer: "Option B") | 2026-12-23 |
 | W9 | Welche Großform hat և? | Keine eigene Regel. Die Großform bleibt ԵՒ (Unicode); `hy` hat dagegen Եվ und ԵՎ (A8). | bestätigt (Nutzer: "Option A") | 2026-12-23 |
-| W10 | Welche Eingabe hat ց? | `c` entfällt wie bei `hy` (A12); ց heißt `ts'`. Das bricht bestehende Eingaben. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option B") | 2026-12-23 |
+| W10 | Welche Eingabe hat ց? | `c` entfällt wie bei `hy` (A12); ց heißt `ts'` oder `c'`. Das bricht bestehende Eingaben. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option B"; `c'`: "Option A", 2026-12-23) | 2026-12-23 |
 
 ## Hinweise
 
@@ -40,7 +40,6 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 
 - Code für ՛, ՝ und die Satzzeichen von `hyw`: Aufnahme in Issue #641.
 - Code für den Wegfall von `c` (W10): Issue nicht belegt.
-- `c'` für ց (bei `hy` vorhanden, A12): für `hyw` nicht entschieden.
 - Zeichenliste mit neun Spalten (ZL-Z10).
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele nach ZL-B11 (echte Wörter) fehlen.
