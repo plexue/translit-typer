@@ -44,6 +44,17 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E28 | u in Karo | `u` ergibt nach Konsonant ᯬ (U+1BEC); ᯮ (U+1BEE) wird für Karo nicht erzeugt; Beispiel bu: ᯆᯬ; Anlautvokale in Karo sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E29 | Panongonan in Karo | ᯳ (U+1BF3) entsteht nur hinter einem Konsonanten ohne Vokal (Regeltyp 14), ohne eigene Eingabe; Beispiel bak: ᯆᯂ᯳ (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E30 | a in Simalungun | `a` ergibt ᯁ (U+1BC1); `ha` ergibt ᯃ (Nr. 2); Anlautvokale über den Träger ᯁ sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E31 | ha und ka in Simalungun | `ha` und `ka` ergeben ᯃ (U+1BC3) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E32 | pa in Simalungun | `pa`, `fa` und `va` ergeben ᯈ (U+1BC8), f und v wie in Toba (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E33 | wa in Simalungun | `wa` ergibt ᯌ (U+1BCC) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E34 | ra in Simalungun | `ra` ergibt ᯓ (U+1BD3) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E35 | ma in Simalungun | `ma` ergibt ᯕ (U+1BD5) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E36 | sa in Simalungun | `sa` ergibt ᯙ (U+1BD9) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E37 | ya in Simalungun | `ya` ergibt ᯜ (U+1BDC) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E38 | la in Simalungun | `la` ergibt ᯟ (U+1BDF) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E39 | su in Simalungun | `su` ergibt ᯙᯯ (U+1BD9 + U+1BEF); allgemeines u für Simalungun offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E40 | ou in Simalungun | `ou` ergibt ᯭ (U+1BED); Quellenbeleg fehlt | Annahme (Nutzer, Option A) | 2026-12-23 |
+| E41 | Panongonan in Simalungun | ᯳ (U+1BF3) entsteht nur hinter einem Konsonanten ohne Vokal (Regeltyp 14), ohne eigene Eingabe; Beispiel batak: ᯅᯖᯃ᯳ (id.wikipedia) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 
 ## Hinweise
 

@@ -72,19 +72,19 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
 | 1 | ᯁ | /a/ | a | `a` | - | U+1BC1; r12a: Träger der Vokalzeichen; nur für `a`, ha bleibt ᯃ (E30) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 2 | ᯃ | /ha/, /ka/ | ha | `ha`, `ka` | - | U+1BC3; Unicode: auch Simalungun ka | - | Entwurf (2026-12-21) |
-| 3 | ᯈ | /pa/ | pa | `pa` | - | U+1BC8 | - | Entwurf (2026-12-21) |
-| 4 | ᯌ | /wa/ | wa | `wa` | - | U+1BCC | - | Entwurf (2026-12-21) |
+| 2 | ᯃ | /ha/, /ka/ | ha | `ha`, `ka` | - | U+1BC3; Unicode: auch Simalungun ka (E31) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 3 | ᯈ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC8; f und v wie Toba (E32, Annahme) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 4 | ᯌ | /wa/ | wa | `wa` | - | U+1BCC (E33) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 5 | ᯏ | /ɡa/ | ga | `ga` | - | U+1BCF (Simalungun GA); Unicode, lontar.eu; F1l: ᯎ im Wort tiga (aksara-batak.com, Lektion 8) ist eine Abweichung der Quelle | - | bestätigt (Nutzer, Option A, 2026-12-22) |
-| 6 | ᯓ | /ra/ | ra | `ra` | - | U+1BD3 | - | Entwurf (2026-12-21) |
-| 7 | ᯕ | /ma/ | ma | `ma` | - | U+1BD5 | - | Entwurf (2026-12-21) |
-| 8 | ᯙ | /sa/ | sa | `sa` | - | U+1BD9 | - | Entwurf (2026-12-21) |
-| 9 | ᯜ | /ja/ | ya | `ya` | - | U+1BDC | - | Entwurf (2026-12-21) |
-| 10 | ᯟ | /la/ | la | `la` | - | U+1BDF | - | Entwurf (2026-12-21) |
+| 6 | ᯓ | /ra/ | ra | `ra` | - | U+1BD3 (E34) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 7 | ᯕ | /ma/ | ma | `ma` | - | U+1BD5 (E35) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 8 | ᯙ | /sa/ | sa | `sa` | - | U+1BD9 (E36) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 9 | ᯜ | /ja/ | ya | `ya` | - | U+1BDC (E37) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 10 | ᯟ | /la/ | la | `la` | - | U+1BDF (E38) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 11 | ᯫ | /i/ | i | `i` | - | U+1BEB (Karo I); r12a: Simalungun-i; Unicode-Anmerkung "haluan"; de.wikipedia nennt ᯪ (verworfen, F1i) | sirang: ᯙᯫᯓᯰ | bestätigt (Nutzer, Option A, 2026-12-22) |
-| 12 | ᯙᯯ | /su/ | su | `su` | - | U+1BD9 + U+1BEF; Vokalzeichen nur bei Simalungun sa | - | Entwurf (2026-12-21) |
-| 13 | ᯭ | /ou/ | ou | `ou` | - | U+1BED | - | Entwurf (2026-12-21) |
-| 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan | - | Entwurf (2026-12-21) |
+| 12 | ᯙᯯ | /su/ | su | `su` | - | U+1BD9 + U+1BEF; Vokalzeichen nur bei Simalungun sa; allgemeines u offen (E39) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 13 | ᯭ | /ou/ | ou | `ou` | - | U+1BED; Quellenbeleg fehlt (E40) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; nur hinter Konsonant ohne Vokal, keine eigene Eingabe (E41) | batak: ᯅᯖᯃ᯳ | bestätigt (Nutzer, Option A, 2026-12-23) |
 
 ## Angkola-Mandailing
 
