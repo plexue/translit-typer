@@ -40,10 +40,10 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E24 | nda in Karo | `nda` ergibt ᯢ (U+1BE2); der Trenner `\` erzwingt die Folge n, d, a, Beispiel n\da: ᯉ᯳ᯑ (Annahme); Beispiel ndu: ᯢᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E25 | mba in Karo | `mba` ergibt ᯣ (U+1BE3); der Trenner `\` erzwingt die Folge m, b, a, Beispiel m\ba: ᯔ᯳ᯆ (Annahme); Beispiel mbu: ᯣᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E26 | ĕ in Karo | `ĕ` ergibt ᯧ (U+1BE7); eine zweite Eingabe für ᯨ gibt es in Karo nicht (E19); Beispiel kĕ: ᯂᯧ | bestätigt (Nutzer, Option A) | 2026-12-23 |
-| E27 | o in Karo | `o` ergibt nach Konsonant ᯭ (U+1BED); Beispiele ko: ᯂᯭ, to: ᯗᯭ; Anlautvokale in Karo sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
-| E28 | u in Karo | `u` ergibt nach Konsonant ᯬ (U+1BEC); ᯮ (U+1BEE) wird für Karo nicht erzeugt; Beispiel bu: ᯆᯬ; Anlautvokale in Karo sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E27 | o in Karo | `o` ergibt nach Konsonant ᯭ (U+1BED); Beispiele ko: ᯂᯭ, to: ᯗᯭ; Anlautvokale in Karo siehe E48 | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E28 | u in Karo | `u` ergibt nach Konsonant ᯬ (U+1BEC); ᯮ (U+1BEE) wird für Karo nicht erzeugt; Beispiel bu: ᯆᯬ; Anlautvokale in Karo siehe E48 | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E29 | Panongonan in Karo | ᯳ (U+1BF3) entsteht nur hinter einem Konsonanten ohne Vokal (Regeltyp 14), ohne eigene Eingabe; Beispiel bak: ᯆᯂ᯳ (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-23 |
-| E30 | a in Simalungun | `a` ergibt ᯁ (U+1BC1); `ha` ergibt ᯃ (Nr. 2); Anlautvokale über den Träger ᯁ sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E30 | a in Simalungun | `a` ergibt ᯁ (U+1BC1); `ha` ergibt ᯃ (Nr. 2); Anlautvokale über den Träger ᯁ siehe E49 | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E31 | ha und ka in Simalungun | `ha` und `ka` ergeben ᯃ (U+1BC3) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E32 | pa in Simalungun | `pa`, `fa` und `va` ergeben ᯈ (U+1BC8), f und v wie in Toba (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E33 | wa in Simalungun | `wa` ergibt ᯌ (U+1BCC) | bestätigt (Nutzer, Option A) | 2026-12-23 |
@@ -52,7 +52,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E36 | sa in Simalungun | `sa` ergibt ᯙ (U+1BD9) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E37 | ya in Simalungun | `ya` ergibt ᯜ (U+1BDC) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E38 | la in Simalungun | `la` ergibt ᯟ (U+1BDF) | bestätigt (Nutzer, Option A) | 2026-12-23 |
-| E39 | su in Simalungun | `su` ergibt ᯙᯯ (U+1BD9 + U+1BEF); allgemeines u für Simalungun offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E39 | su in Simalungun | `su` ergibt ᯙᯯ (U+1BD9 + U+1BEF); allgemeines u für Simalungun siehe E50 | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E40 | ou in Simalungun | `ou` ergibt ᯭ (U+1BED); Quellenbeleg fehlt | Annahme (Nutzer, Option A) | 2026-12-23 |
 | E41 | Panongonan in Simalungun | ᯳ (U+1BF3) entsteht nur hinter einem Konsonanten ohne Vokal (Regeltyp 14), ohne eigene Eingabe; Beispiel batak: ᯅᯖᯃ᯳ (id.wikipedia) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E42 | na in Angkola-Mandailing | `na` ergibt ᯊ (U+1BCA) | bestätigt (Nutzer, Option A) | 2026-12-23 |
@@ -61,6 +61,11 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E45 | ka in Pakpak-Dairi | `ka` ergibt ᯂ (U+1BC2); `qa` ist nicht belegt (Unicode: ka für Karo und Pakpak) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E46 | wa in Pakpak-Dairi | `wa` ergibt ᯍ (U+1BCD) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E47 | ta in Pakpak-Dairi | `ta` ergibt ᯗ (U+1BD7); ᯖ (U+1BD6) wird für Pakpak-Dairi nicht erzeugt; Beispiel batak: ᯅᯗᯂ᯲ (id.wikipedia) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E48 | Anlautvokale o und u in Karo | `o` und `u` am Wortanfang ergeben ᯀ plus ᯭ bzw. ᯬ | Annahme (Nutzer, Option A) | 2026-12-23 |
+| E49 | Anlaut-i in Simalungun | `i` am Wortanfang ergibt ᯁᯫ (Träger U+1BC1 plus U+1BEB) | Annahme (Nutzer, Option A) | 2026-12-23 |
+| E50 | u in Simalungun | `u` hinter Konsonant außer sa ergibt ᯮ (U+1BEE); bei sa gilt E39 | Annahme (Nutzer, Option A) | 2026-12-23 |
+| E51 | ng am Silbenende | `ng` am Silbenende ergibt in allen Varianten ᯰ (U+1BF0); belegt für Toba und Simalungun, Annahme für Karo, Angkola-Mandailing und Pakpak-Dairi | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E52 | h am Silbenende | ᯱ (U+1BF1) wird in Karo, Simalungun und Angkola-Mandailing nicht erzeugt (wie Toba E14 und Pakpak-Dairi); h am Silbenende bleibt dort offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
 
 ## Hinweise
 
@@ -74,8 +79,8 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 ### Regeltyp 14 (Silbenbildung)
 
 - Virama: ᯲ (Pangolat) in Toba, Angkola-Mandailing und Pakpak-Dairi, ᯳ (Panongonan) in Karo und Simalungun; es steht hinter einem Konsonanten ohne Vokal (Entwurf, aus dem Code `src/22-nusantara.js`).
-- Endzeichen: ng ergibt ᯰ nur am Silbenende; vor einem Vokal gilt der Buchstabe ᯝ (nga). h am Silbenende ergibt in Toba ᯄ mit Pangolat (E14, Annahme); ᯱ gilt für Toba nicht, die Zuordnung der übrigen Varianten ist offen (Entwurf; Toba nach `bbc`).
-- Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf).
+- Endzeichen: ng ergibt ᯰ nur am Silbenende (alle Varianten, E51); vor einem Vokal gilt der Buchstabe ᯝ (nga). h am Silbenende ergibt in Toba ᯄ mit Pangolat (E14, Annahme); ᯱ wird in Toba, Karo, Simalungun und Angkola-Mandailing nicht erzeugt, in Pakpak-Dairi entfällt es (E52); die Zuordnung von h am Silbenende außer Toba ist offen (Entwurf; Toba nach `bbc`).
+- Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf); Karo o und u: Träger ᯀ plus Vokalzeichen (E48, Annahme); Simalungun i: Träger ᯁ plus ᯫ (E49, Annahme).
 - Trenner: `\` trennt Silben (Entwurf).
 
 ## Quellen und Lesestand
