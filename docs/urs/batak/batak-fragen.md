@@ -42,3 +42,4 @@ Stand 2026-12-23, nach `batak.md` E3, E32, E48, E50, E51, E52.
 | O4 | h am Silbenende in Karo, Simalungun, Angkola-Mandailing (E52) | ᯱ wird nicht erzeugt, Ersatz nicht festgelegt | offen |
 | O5 | Simalungun: f und v (E32) | wie Toba, Quellenbeleg fehlt | offen (Annahme) |
 | O6 | Abgleich mit Everson/Kozok vollständig (E3) | nicht gelesen | offen |
+| O7 | `docs/urs-allgemein/hilfe-und-schema.md`: HS-W17 und Regeltyp 14 nennen ᯱ als Endzeichen für h (Widerspruch zu E14 und E52) | unverändert gelassen (Nutzer, 2026-12-23) | offen |
