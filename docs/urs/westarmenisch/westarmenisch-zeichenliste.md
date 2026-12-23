@@ -22,7 +22,7 @@ Quelle dieser Fassung: das Schema `hyw` (`src/35b-western-armenian.js`, Blob `40
 | 14 | Ծ ծ | `[d͡z]` | c | `dz` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `dzidzagh` → ծիծաղ; `yohtuadzner` → յօդուածներ | Entwurf (2026-12-24) |
 | 15 | Կ կ | `[ɡ]` | k | `g` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `garravarut'iwne'` → կառավարութիւնը; `gadu` → կատու | Entwurf (2026-12-24) |
 | 16 | Հ հ | `[h]` | h | `h` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `hayasdan` → հայաստան; `hanrak'ueh` → հանրաքուէ | Entwurf (2026-12-24) |
-| 17 | Ձ ձ | `[t͡sʰ]` | j | `ts` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `tsew` → ձեւ | Entwurf (2026-12-24) |
+| 17 | Ձ ձ | `[t͡sʰ]` | j | `ts`, `c` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `tsew` → ձեւ | Entwurf (2026-12-24) |
 | 18 | Ղ ղ | `[ʁ]` | ł | `gh` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `gheg` → ղեկ; `khaghogh` → խաղող | Entwurf (2026-12-24) |
 | 19 | Ճ ճ | `[d͡ʒ]` | č | `j` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `janj` → ճանճ | Entwurf (2026-12-24) |
 | 20 | Մ մ | `[m]` | m | `m` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `mamuli` → մամուլի; `mehch` → մէջ | Entwurf (2026-12-24) |
