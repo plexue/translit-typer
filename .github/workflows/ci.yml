@@ -1,0 +1,91 @@
+name: ci
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'LICENSE'
+      - 'icons/**'
+      - '.githooks/**'
+      - '.github/pull_request_template.md'
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'LICENSE'
+      - 'icons/**'
+      - '.githooks/**'
+      - '.github/pull_request_template.md'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests und Engine-Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v7
+
+      - name: Node einrichten
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: engine.js entspricht src/
+        id: check
+        run: npm run check 2>&1 | tee check.log; exit ${PIPESTATUS[0]}
+
+      - name: Tests
+        id: test
+        if: ${{ !cancelled() }}
+        run: npm test 2>&1 | tee test.log; exit ${PIPESTATUS[0]}
+
+      - name: Ergebnis als PR-Kommentar
+        if: ${{ always() && github.event_name == 'pull_request' }}
+        uses: actions/github-script@v8
+        env:
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+          TEST_OUTCOME: ${{ steps.test.outcome }}
+        with:
+          script: |
+            const fs = require('fs');
+            const read = (f) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+            const tail = (f, n) => read(f).split('\n').slice(-n).join('\n');
+            const count = (name) => {
+              const m = read('test.log').match(new RegExp('^\\S*\\s*' + name + '\\s+(\\d+)', 'm'));
+              return m ? m[1] : '?';
+            };
+            const checkOk = process.env.CHECK_OUTCOME === 'success';
+            const testOk = process.env.TEST_OUTCOME === 'success';
+            const marker = '<!-- ci-ergebnis -->';
+            const lines = [
+              marker,
+              (checkOk && testOk ? 'CI bestanden' : 'CI fehlgeschlagen')
+                + ' (Lauf ' + context.runId + ', Commit ' + context.sha.slice(0, 7) + ')',
+              '',
+              '- engine-check: ' + (checkOk ? 'OK' : 'FEHLER (' + process.env.CHECK_OUTCOME + ')'),
+              '- npm test: ' + (testOk ? 'OK' : 'FEHLER (' + process.env.TEST_OUTCOME + ')')
+                + ', Tests ' + count('tests') + ', bestanden ' + count('pass') + ', fehlgeschlagen ' + count('fail')
+            ];
+            if (!checkOk) lines.push('', 'check.log:', '```', tail('check.log', 40), '```');
+            if (!testOk) lines.push('', 'test.log (letzte 80 Zeilen):', '```', tail('test.log', 80), '```');
+            const body = lines.join('\n').slice(0, 60000);
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const all = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const old = all.find((c) => c.body && c.body.startsWith(marker));
+            if (old) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
