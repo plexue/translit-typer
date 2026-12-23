@@ -91,6 +91,7 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 | 15 | ᯤ | /i/ | i | `i` (am Wortanfang) | - | U+1BE4; Buchstabe I wie in Toba; Beleg: Unicode N3320r 7.3, Simalungun-Alphabet (E49) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.3, 2026-12-23) |
 | 16 | ᯮ | /u/ | u | `u` (hinter Konsonant außer sa) | - | U+1BEE; wie Toba, Quellenbeleg fehlt (E50) | - | Annahme (Nutzer, Option A, 2026-12-23) |
 | 17 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; belegt durch sirang (E51) | sirang: ᯙᯫᯓᯰ | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 18 | ᯥ | /u/ | u | `u` (am Wortanfang) | - | U+1BE5; Buchstabe U wie in Toba; Beleg: Unicode N3320r 7.3, Simalungun-Alphabet (E53) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.3, 2026-12-23) |
 
 ## Angkola-Mandailing
 

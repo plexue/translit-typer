@@ -63,9 +63,10 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E47 | ta in Pakpak-Dairi | `ta` ergibt ᯗ (U+1BD7); ᯖ (U+1BD6) wird für Pakpak-Dairi nicht erzeugt; Beispiel batak: ᯅᯗᯂ᯲ (id.wikipedia) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E48 | Anlautvokale o und u in Karo | `o` und `u` am Wortanfang ergeben ᯀ plus ᯭ bzw. ᯬ | Annahme (Nutzer, Option A) | 2026-12-23 |
 | E49 | Anlaut-i in Simalungun | `i` am Wortanfang ergibt ᯤ (U+1BE4), den Buchstaben I wie in Toba; Beleg: Unicode N3320r 7.3 (Simalungun-Alphabet führt i als eigenen Buchstaben); ersetzt die frühere Annahme ᯁᯫ | bestätigt (Nutzer, Option A; Quelle N3320r 7.3) | 2026-12-23 |
-| E50 | u in Simalungun | `u` hinter Konsonant außer sa ergibt ᯮ (U+1BEE); bei sa gilt E39 | Annahme (Nutzer, Option A) | 2026-12-23 |
+| E50 | u in Simalungun | `u` hinter Konsonant außer sa ergibt ᯮ (U+1BEE); bei sa gilt E39; Anlaut-u siehe E53 | Annahme (Nutzer, Option A) | 2026-12-23 |
 | E51 | ng am Silbenende | `ng` am Silbenende ergibt in allen Varianten ᯰ (U+1BF0); belegt für Toba und Simalungun, Annahme für Karo, Angkola-Mandailing und Pakpak-Dairi | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E52 | h am Silbenende | ᯱ (U+1BF1) wird in Karo, Simalungun und Angkola-Mandailing nicht erzeugt (wie Toba E14 und Pakpak-Dairi); h am Silbenende bleibt dort offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E53 | Anlaut-u in Simalungun | `u` am Wortanfang ergibt ᯥ (U+1BE5), den Buchstaben U wie in Toba; Beleg: Unicode N3320r 7.3 (Simalungun-Alphabet führt u als eigenen Buchstaben) | bestätigt (Nutzer, Option A; Quelle N3320r 7.3) | 2026-12-23 |
 
 ## Hinweise
 
@@ -80,7 +81,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 
 - Virama: ᯲ (Pangolat) in Toba, Angkola-Mandailing und Pakpak-Dairi, ᯳ (Panongonan) in Karo und Simalungun; es steht hinter einem Konsonanten ohne Vokal (Entwurf, aus dem Code `src/22-nusantara.js`).
 - Endzeichen: ng ergibt ᯰ nur am Silbenende (alle Varianten, E51); vor einem Vokal gilt der Buchstabe ᯝ (nga). h am Silbenende ergibt in Toba ᯄ mit Pangolat (E14, Annahme); ᯱ wird in Toba, Karo, Simalungun und Angkola-Mandailing nicht erzeugt, in Pakpak-Dairi entfällt es (E52); die Zuordnung von h am Silbenende außer Toba ist offen (Entwurf; Toba nach `bbc`).
-- Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf); Karo o und u: Träger ᯀ plus Vokalzeichen (E48, Annahme); Simalungun i: ᯤ (E49).
+- Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf); Karo o und u: Träger ᯀ plus Vokalzeichen (E48, Annahme); Simalungun i: ᯤ (E49), u: ᯥ (E53).
 - Trenner: `\` trennt Silben (Entwurf).
 
 ## Quellen und Lesestand
