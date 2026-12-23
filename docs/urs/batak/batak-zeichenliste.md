@@ -88,7 +88,7 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 | 12 | ᯙᯯ | /su/ | su | `su` | - | U+1BD9 + U+1BEF; Vokalzeichen nur bei Simalungun sa; allgemeines u siehe Nr. 16 (E39) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 13 | ᯭ | /ou/ | ou | `ou` | - | U+1BED; Beleg: Unicode N3320r Abschnitt 3, VOWEL SIGN KARO O für ou bei den Simalungun (E40) | - | bestätigt (Nutzer, Option A; Quelle N3320r Abschnitt 3, 2026-12-23) |
 | 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; nur hinter Konsonant ohne Vokal, keine eigene Eingabe (E41) | batak: ᯅᯖᯃ᯳ | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 15 | ᯁᯫ | /i/ | i | `i` (am Wortanfang) | - | U+1BC1 + U+1BEB; Träger plus Vokalzeichen, Quellenbeleg fehlt (E49) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 15 | ᯤ | /i/ | i | `i` (am Wortanfang) | - | U+1BE4; Buchstabe I wie in Toba; Beleg: Unicode N3320r 7.3, Simalungun-Alphabet (E49) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.3, 2026-12-23) |
 | 16 | ᯮ | /u/ | u | `u` (hinter Konsonant außer sa) | - | U+1BEE; wie Toba, Quellenbeleg fehlt (E50) | - | Annahme (Nutzer, Option A, 2026-12-23) |
 | 17 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; belegt durch sirang (E51) | sirang: ᯙᯫᯓᯰ | bestätigt (Nutzer, Option A, 2026-12-23) |
 
