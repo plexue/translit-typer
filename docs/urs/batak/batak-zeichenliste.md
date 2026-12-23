@@ -86,7 +86,7 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 | 10 | ᯟ | /la/ | la | `la` | - | U+1BDF (E38) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 11 | ᯫ | /i/ | i | `i` | - | U+1BEB (Karo I); r12a: Simalungun-i; Unicode-Anmerkung "haluan"; de.wikipedia nennt ᯪ (verworfen, F1i) | sirang: ᯙᯫᯓᯰ | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 12 | ᯙᯯ | /su/ | su | `su` | - | U+1BD9 + U+1BEF; Vokalzeichen nur bei Simalungun sa; allgemeines u siehe Nr. 16 (E39) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 13 | ᯭ | /ou/ | ou | `ou` | - | U+1BED; Quellenbeleg fehlt (E40) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 13 | ᯭ | /ou/ | ou | `ou` | - | U+1BED; Beleg: Unicode N3320r Abschnitt 3, VOWEL SIGN KARO O für ou bei den Simalungun (E40) | - | bestätigt (Nutzer, Option A; Quelle N3320r Abschnitt 3, 2026-12-23) |
 | 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; nur hinter Konsonant ohne Vokal, keine eigene Eingabe (E41) | batak: ᯅᯖᯃ᯳ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 15 | ᯁᯫ | /i/ | i | `i` (am Wortanfang) | - | U+1BC1 + U+1BEB; Träger plus Vokalzeichen, Quellenbeleg fehlt (E49) | - | Annahme (Nutzer, Option A, 2026-12-23) |
 | 16 | ᯮ | /u/ | u | `u` (hinter Konsonant außer sa) | - | U+1BEE; wie Toba, Quellenbeleg fehlt (E50) | - | Annahme (Nutzer, Option A, 2026-12-23) |

@@ -53,7 +53,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E37 | ya in Simalungun | `ya` ergibt ᯜ (U+1BDC) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E38 | la in Simalungun | `la` ergibt ᯟ (U+1BDF) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E39 | su in Simalungun | `su` ergibt ᯙᯯ (U+1BD9 + U+1BEF); allgemeines u für Simalungun siehe E50 | bestätigt (Nutzer, Option A) | 2026-12-23 |
-| E40 | ou in Simalungun | `ou` ergibt ᯭ (U+1BED); Quellenbeleg fehlt | Annahme (Nutzer, Option A) | 2026-12-23 |
+| E40 | ou in Simalungun | `ou` ergibt ᯭ (U+1BED); Beleg: Unicode N3320r Abschnitt 3 (VOWEL SIGN KARO O wird von den Simalungun für ou verwendet) | bestätigt (Nutzer, Option A; Quelle N3320r Abschnitt 3) | 2026-12-23 |
 | E41 | Panongonan in Simalungun | ᯳ (U+1BF3) entsteht nur hinter einem Konsonanten ohne Vokal (Regeltyp 14), ohne eigene Eingabe; Beispiel batak: ᯅᯖᯃ᯳ (id.wikipedia) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E42 | na in Angkola-Mandailing | `na` ergibt ᯊ (U+1BCA) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E43 | sa und ca in Angkola-Mandailing | `sa` ergibt ᯚ (U+1BDA), `ca` ergibt ᯚ᯦ (U+1BDA + U+1BE6) wie in Toba (E4) | bestätigt (Nutzer, Option A) | 2026-12-23 |
