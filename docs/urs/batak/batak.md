@@ -57,6 +57,10 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E41 | Panongonan in Simalungun | ᯳ (U+1BF3) entsteht nur hinter einem Konsonanten ohne Vokal (Regeltyp 14), ohne eigene Eingabe; Beispiel batak: ᯅᯖᯃ᯳ (id.wikipedia) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E42 | na in Angkola-Mandailing | `na` ergibt ᯊ (U+1BCA) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E43 | sa und ca in Angkola-Mandailing | `sa` ergibt ᯚ (U+1BDA), `ca` ergibt ᯚ᯦ (U+1BDA + U+1BE6) wie in Toba (E4) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E44 | a und ha in Pakpak-Dairi | `a` und `ha` ergeben ᯀ (U+1BC0); ᯄ wird für Pakpak-Dairi nicht erzeugt (Unicode: a oder ha für Karo und Pakpak) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E45 | ka in Pakpak-Dairi | `ka` ergibt ᯂ (U+1BC2); `qa` ist nicht belegt (Unicode: ka für Karo und Pakpak) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E46 | wa in Pakpak-Dairi | `wa` ergibt ᯍ (U+1BCD) | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E47 | ta in Pakpak-Dairi | `ta` ergibt ᯗ (U+1BD7); ᯖ (U+1BD6) wird für Pakpak-Dairi nicht erzeugt; Beispiel batak: ᯅᯗᯂ᯲ (id.wikipedia) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 
 ## Hinweise
 

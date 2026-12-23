@@ -102,10 +102,10 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ�
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ᯀ | /ha/ | ha | `ha` | - | U+1BC0; Unicode: a oder ha für Karo und Pakpak | - | Entwurf (2026-12-21) |
-| 2 | ᯂ | /ka/ | ka | `ka` | - | U+1BC2; Unicode: ka für Karo und Pakpak | - | Entwurf (2026-12-21) |
-| 3 | ᯍ | /wa/ | wa | `wa` | - | U+1BCD (Pakpak-WA) | - | Entwurf (2026-12-21) |
-| 4 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7 | - | Entwurf (2026-12-21) |
+| 1 | ᯀ | /a/, /ha/ | ha | `a`, `ha` | - | U+1BC0; Unicode: a oder ha für Karo und Pakpak; kein eigenes ᯄ in Pakpak-Dairi (E44) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 2 | ᯂ | /ka/ | ka | `ka` | - | U+1BC2; Unicode: ka für Karo und Pakpak; `qa` nicht belegt (E45) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 3 | ᯍ | /wa/ | wa | `wa` | - | U+1BCD (Pakpak-WA) (E46) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 4 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7; ᯖ entfällt in Pakpak-Dairi (E47) | batak: ᯅᯗᯂ᯲ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 5 | ᯘ | /t͡ʃa/ | ca | `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca; F1j: ᯙ in der r12a-Liste verworfen | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 6 | ᯨ | /ə/ | ĕ | `ĕ` | - | U+1BE8 (Pakpak E); r12a; N3320r nennt es als gelegentliche Form (F1h) | kĕ: ᯂᯨ | bestätigt (Nutzer, 2026-12-22) |
 | 7 | ᯧ | /ə/ | ĕ | `ĕĕ` | - | U+1BE7; gleichwertig mit Nr. 6 (N3320r, F1h) | kĕĕ: ᯂᯧ | bestätigt (Nutzer, 2026-12-22) |
