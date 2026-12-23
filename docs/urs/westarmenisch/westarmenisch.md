@@ -1,6 +1,6 @@
 # Westarmenisch
 
-Stand: 2026-12-21 (W7 ergänzt und begründet; zuvor 2026-12-19). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
+Stand: 2026-12-23 (W2 bestätigt, W8 bis W10 neu; zuvor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
 
@@ -16,25 +16,31 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | W1 | Aufbau und Ordnernamen? | Eigenes Thema `westarmenisch` neben `armenisch` (`hy`); siehe A2 und A3 in `docs/urs/armenisch/armenisch.md`. | bestätigt (Nutzer: "Option B" und "A") | 2026-12-19 |
-| W2 | Welche Rechtschreibung gilt für `hyw`? | Klassische Rechtschreibung. | Annahme | 2026-12-19 |
+| W2 | Welche Rechtschreibung gilt für `hyw`? | Klassische Rechtschreibung. | bestätigt (Nutzer: "Option A", 2026-12-23) | 2026-12-19 |
 | W3 | Wie werden Kollisionen aufgelöst? | Wie A5 in `docs/urs/armenisch/armenisch.md`. | bestätigt (Nutzer: "Option A") | 2026-12-19 |
 | W4 | Welche IPA-Ebene gilt? | Wie A6, zum Beispiel `[pʰ]` für բ und `[t͡sʰ]` für ձ. | bestätigt (Nutzer: "Punkt 3: a") | 2026-12-19 |
 | W5 | Welche Satzzeichen erzeugt `hyw`? | Wie A7 in `docs/urs/armenisch/armenisch.md`. Das ist Code, den `hyw` noch nicht hat. | bestätigt (Nutzer: "Option B") | 2026-12-19 |
 | W6 | Was liefert `&`? | `&` → և (Bestand). Die Quellen schreiben im Westarmenischen եւ; das steht als Hinweis. | bestätigt (Nutzer: "Option A" für `hyw`) | 2026-12-19 |
 | W7 | Übernimmt `hyw` die Regeln von `hy`? | Eingaben: Nein. Im Westarmenischen gibt es die Unterscheidung nach der Stellung im Wort nicht; jeder Vokal kann an jeder Stelle vorkommen. `hyw` behält seine Bestandseingaben, weil sie nach der westarmenischen Aussprache angelegt sind; A10, A11 und A13 gelten nicht für `hyw`. Satzzeichen: Ja. `hyw` hat dieselben Satzzeichen wie `hy` (A7, A14, A15, A16 und A17; siehe W5). | bestätigt (Nutzer: "Option A"; Satzzeichen wie `hy`, 2026-12-21; Begründung der Eingaben, 2026-12-21) | 2026-12-21 |
+| W8 | Gibt es `ew` für և? | Nein. `hyw` hat kein `ew`; և entsteht nur über `&` (W6). | bestätigt (Nutzer: "Option B") | 2026-12-23 |
+| W9 | Welche Großform hat և? | Keine eigene Regel. Die Großform bleibt ԵՒ (Unicode); `hy` hat dagegen Եվ und ԵՎ (A8). | bestätigt (Nutzer: "Option A") | 2026-12-23 |
+| W10 | Welche Eingabe hat ց? | `c` entfällt wie bei `hy` (A12); ց heißt `ts'`. Das bricht bestehende Eingaben. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option B") | 2026-12-23 |
 
 ## Hinweise
 
 - `hy` und `hyw` ordnen ճ und ջ gegensätzlich zu, weil sie unterschiedliche Aussprachen abbilden (Ost- und Westarmenisch; Omniglot, zuletzt geändert 14.04.2024, nur als Ausschnitt gelesen). Zu `hy` siehe `docs/urs/armenisch/armenisch.md`.
-- Rechtschreibung (W2): Das Westarmenische schreibt klassisch (Wikipedia, Western Armenian; Ausschnitt gelesen).
+- Rechtschreibung (W2): Das Westarmenische schreibt klassisch (Wikipedia, Western Armenian; Ausschnitt gelesen). Die klassische Rechtschreibung nutzt die Diaspora einschließlich aller Sprecher des Westarmenischen, `hy` dagegen die reformierte (Wikipedia, Classical Armenian orthography und Armenian orthography reform; Ausschnitte, abgerufen 2026-12-23).
 - IPA (W4): Quelle ist Wikipedia, Help:IPA/Armenian (Ausschnitt, abgerufen 2026-12-19). Die im Osten stimmhaften Plosive und Affrikaten sind im Westen behaucht, zum Beispiel բ → `[pʰ]`.
 - Satzzeichen (W5): Das Westarmenische nutzt dieselben Zeichen (Universal Dependencies, hyw). Im Code setzt `src/48-punctuation.js` Armenisch nur für `hy`.
 - Ligatur (W6): Die deutsche Wikipedia (Եւ, 2025-03-16) nennt և im Westarmenischen nicht vorkommend; Reddit, r/armenian (2024-10-14), nennt ԵՒ für "und" in Großschrift.
+- Großform (W9): և hat keine eigene Großform; klassisch steht Եւ, reformiert Եվ (Wikipedia, Armenian alphabet und Yew (letter); r12a, Armenian orthography notes; Ausschnitte, abgerufen 2026-12-23).
+- Unterschiede zu `hy`: Rechtschreibung (W2, A4), kein `ew` (W8, A13) und keine Großform Եվ/ԵՎ (W9, A8). Gleich ist der Wegfall von `c` für ց (W10, A12).
 
 ## Offene Punkte
 
 - Code für ՛, ՝ und die Satzzeichen von `hyw`: Aufnahme in Issue #641.
-- Rechtschreibung W2 bestätigen.
+- Code für den Wegfall von `c` (W10): Issue nicht belegt.
+- `c'` für ց (bei `hy` vorhanden, A12): für `hyw` nicht entschieden.
 - Zeichenliste mit neun Spalten (ZL-Z10).
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele nach ZL-B11 (echte Wörter) fehlen.
