@@ -41,6 +41,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E25 | mba in Karo | `mba` ergibt ᯣ (U+1BE3); der Trenner `\` erzwingt die Folge m, b, a, Beispiel m\ba: ᯔ᯳ᯆ (Annahme); Beispiel mbu: ᯣᯬ | bestätigt (Nutzer, Option A) | 2026-12-22 |
 | E26 | ĕ in Karo | `ĕ` ergibt ᯧ (U+1BE7); eine zweite Eingabe für ᯨ gibt es in Karo nicht (E19); Beispiel kĕ: ᯂᯧ | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E27 | o in Karo | `o` ergibt nach Konsonant ᯭ (U+1BED); Beispiele ko: ᯂᯭ, to: ᯗᯭ; Anlautvokale in Karo sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E28 | u in Karo | `u` ergibt nach Konsonant ᯬ (U+1BEC); ᯮ (U+1BEE) wird für Karo nicht erzeugt; Beispiel bu: ᯆᯬ; Anlautvokale in Karo sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
 
 ## Hinweise
 
