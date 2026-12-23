@@ -92,8 +92,9 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt: ᯉ, ᯘ.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ᯊ | /na/ | na | `na` | - | U+1BCA | - | Entwurf (2026-12-21) |
-| 2 | ᯚ | /sa/ | sa | `sa` | - | U+1BDA | - | Entwurf (2026-12-21) |
+| 1 | ᯊ | /na/ | na | `na` | - | U+1BCA (E42) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 2 | ᯚ | /sa/ | sa | `sa` | - | U+1BDA (E43) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 3 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; wie Toba (E4, E43); Unicode N3320r: sa zu ca | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 
 ## Pakpak-Dairi
 
