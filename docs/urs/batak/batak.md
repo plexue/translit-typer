@@ -42,6 +42,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E26 | ĕ in Karo | `ĕ` ergibt ᯧ (U+1BE7); eine zweite Eingabe für ᯨ gibt es in Karo nicht (E19); Beispiel kĕ: ᯂᯧ | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E27 | o in Karo | `o` ergibt nach Konsonant ᯭ (U+1BED); Beispiele ko: ᯂᯭ, to: ᯗᯭ; Anlautvokale in Karo sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
 | E28 | u in Karo | `u` ergibt nach Konsonant ᯬ (U+1BEC); ᯮ (U+1BEE) wird für Karo nicht erzeugt; Beispiel bu: ᯆᯬ; Anlautvokale in Karo sind offen | bestätigt (Nutzer, Option A) | 2026-12-23 |
+| E29 | Panongonan in Karo | ᯳ (U+1BF3) entsteht nur hinter einem Konsonanten ohne Vokal (Regeltyp 14), ohne eigene Eingabe; Beispiel bak: ᯆᯂ᯳ (Annahme) | bestätigt (Nutzer, Option A) | 2026-12-23 |
 
 ## Hinweise
 

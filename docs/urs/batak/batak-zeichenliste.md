@@ -63,7 +63,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 11 | ᯨ | /o/ | o | - | - | U+1BE8 (Unicode: Pakpak E); r12a: in Karo Alternative für o; gleichwertig, Schema erzeugt es nicht (ZL-Z9, E19) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 12 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o; nach Konsonant (E27); Anlautvokale offen | ko: ᯂᯭ; to: ᯗᯭ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 13 | ᯬ | /u/ | u | `u` | - | U+1BEC; Karo u (de.wikipedia, r12a); nach Konsonant (E28); ᯮ entfällt in Karo; Anlautvokale offen | bu: ᯆᯬ | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; Karo und Simalungun | - | Entwurf (2026-12-21) |
+| 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; Karo und Simalungun; nur hinter Konsonant ohne Vokal, keine eigene Eingabe (E29) | bak: ᯆᯂ᯳ (Annahme) | bestätigt (Nutzer, Option A, 2026-12-23) |
 
 ## Simalungun
 
