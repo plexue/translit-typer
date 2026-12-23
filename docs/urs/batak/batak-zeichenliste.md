@@ -71,7 +71,7 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ᯁ | /a/ | a | `a` | - | U+1BC1; r12a: Träger der Vokalzeichen | - | Entwurf (2026-12-21) |
+| 1 | ᯁ | /a/ | a | `a` | - | U+1BC1; r12a: Träger der Vokalzeichen; nur für `a`, ha bleibt ᯃ (E30) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 2 | ᯃ | /ha/, /ka/ | ha | `ha`, `ka` | - | U+1BC3; Unicode: auch Simalungun ka | - | Entwurf (2026-12-21) |
 | 3 | ᯈ | /pa/ | pa | `pa` | - | U+1BC8 | - | Entwurf (2026-12-21) |
 | 4 | ᯌ | /wa/ | wa | `wa` | - | U+1BCC | - | Entwurf (2026-12-21) |
