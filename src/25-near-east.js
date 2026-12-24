@@ -15,13 +15,23 @@ for (const id in ME_DATA.cmap) {
   SCHEMES[id] = { group:"", label:ME_META[id].label, type:"cmap", rtl:ME_META[id].rtl, map,
     ckeys: Object.keys(map).sort(byLen) };
 }
+function cmapFoldFind(s, t, i) {
+  const at = (k, f) => Array.from(k).every((ch, n) => t[i + n] !== undefined && (t[i + n] === ch || (f && t[i + n].toLowerCase() === ch)));
+  let found = null;
+  for (const k of s.ckeys) {
+    if (found && Array.from(k).length < Array.from(found).length) break;
+    if (at(k, false)) return k;
+    if (!found && at(k, true)) found = k;
+  }
+  return found || undefined;
+}
 function convertCmap(text, id) {
   const s = SCHEMES[id];
   const t = Array.from(text.normalize("NFC"));
   let out = "", i = 0;
   while (i < t.length) {
     if (t[i] === "\\") { i++; continue; }
-    const k = s.ckeys.find(k => Array.from(k).every((ch, n) => t[i + n] === ch));
+    const k = s.fold ? cmapFoldFind(s, t, i) : s.ckeys.find(k => Array.from(k).every((ch, n) => t[i + n] === ch));
     if (k) { out += s.map[k]; i += Array.from(k).length; continue; }
     out += t[i]; i++;
   }
