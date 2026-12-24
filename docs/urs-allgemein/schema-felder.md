@@ -1,6 +1,6 @@
 # Felder der Schemadatei und des Manifests
 
-Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F24 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F24), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14, HS-W18, HS-W19), `docs/urs/schemaliste/schemaliste.md`.
+Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F24 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F24), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14, HS-W18, HS-W19), `docs/urs/schemaliste/schemaliste.md`. Ergänzt 2026-12-24: SS-F25 bis SS-F28 (Annahme).
 
 Quellen, vollständig gelesen am 2026-12-24 (Stand `main` 1880c023): `src/49-generic.js`, `src/47-interface.js`, `src/47l-variants.js`, `src/50-helpers.js` und 36 Dateien mit Konvertern (`src/03-thai-lao.js`, `src/06-hangul.js`, `src/07-kana.js`, `src/09-nko.js`, `src/10-adlam.js`, `src/14-bassa.js`, `src/15-garay.js`, `src/18-medefaidrin.js`, `src/21-philippine.js`, `src/22-nusantara.js`, `src/23-myanmar-khmer.js`, `src/24-tai.js`, `src/25-near-east.js`, `src/26-tibetan.js`, `src/27-sinhala.js`, `src/29c-kitab.js`, `src/31-bopomofo-lisu.js`, `src/32-cyrillic-kartvelian.js`, `src/44-abugida-engine.js`, `src/45-telex-engine.js` und die Dateien `src/35a-` bis `src/35z-` aus `docs/urs/schemaliste/schemaliste.md` SL5). Zusätzlich vollständig gelesen am 2026-12-24: `src/01-indic.js` (`buildIndic`), `src/33-south-asia-more.js`, `src/41-context.js`, `src/43-keysof.js`, `src/42-slawisch-akzent.js`, `src/42a-bulgarisch-jo.js`, `src/42b-gagausisch.js`, `src/42c-tschetschenisch.js`, `src/42d-awarisch.js`, `src/42e-tsesisch.js`, `src/42f-karatschai-balkarisch.js`. Ausschnitt: `src/47h-vowels-register.js`, `script.js` und `src/35r-swahili-ajami.js` (nur zu `vowelsDefault`), `src/35m-xiaoerjing.js` (nur zu `XEJ_LINXIA`).
 
@@ -42,7 +42,8 @@ Eintrag in `schemes`:
 | `upperMid` | Wahrheitswert | `false` | `upperMid` | SS-F7 | bestätigt |
 | `noCase` | Wahrheitswert | `false` | `noCase` | SS-F7 | bestätigt |
 | `finalSigma` | Wahrheitswert | `false` | `finalSigma` | SS-F7 | bestätigt |
-| `type` | Zeichenkette (Konverter-Typ, HS-W6) | fehlt = nur direkte Zuordnung | `type` | SS-F6, SS-F7 | bestätigt |
+| `type` | Zeichenkette (Konvertername wie im Code, SS-F28) | fehlt = nur direkte Zuordnung | `type` | SS-F6, SS-F7, SS-F28 | bestätigt (Feld); Bedeutung: Annahme |
+| `ruleType` | ganze Zahl (Regeltyp nach HS-W6) | fehlt = nur direkte Zuordnung | neu | SS-F28 | Annahme |
 | `rtl` | Wahrheitswert | `false` | `rtl` | SS-F3, SS-F7 | bestätigt |
 | `vertical` | Wahrheitswert | `false` | `vertical` | SS-F3, SS-F7 | bestätigt |
 | `bufferUnit` | `wort`, `silbe` oder `wort-auswahl` | `wort` | im Code nicht gelesen | SS-F1, SS-F3, E16 | bestätigt |
@@ -51,12 +52,33 @@ Eintrag in `schemes`:
 | `vocalize` | Wahrheitswert | `false` | `vocalize` | SS-F9 | bestätigt |
 | `vowelsDefault` | Wahrheitswert (Vokalzeichen-Schalter je Schrift gespeichert, anfangs an) | `false` | `vowelsDefault` | SS-F23, SS-F7 | bestätigt |
 | `latinOut` | Wahrheitswert | `false` | `latinOut` | SS-F9 | bestätigt |
-| `examples` | Liste von Zeichenketten | fehlt | `EXAMPLES` | SS-F9 | bestätigt |
+| `examples` | Liste von Zeichenketten: die Eingaben der Tabelle "Beispiele" der Themendatei (HS-W14), in Tabellenreihenfolge, ohne Backticks; die Ausgabe steht nicht in der Schemadatei | fehlt | `EXAMPLES` | SS-F9, SS-F25 | bestätigt (Feld); Abbildung: Annahme |
 | `notes` | Zeichenkette | fehlt | `NOTES` | SS-F9 | bestätigt |
 | `exampleText` | Zeichenkette | fehlt | `EXAMPLE_TEXTS` | SS-F11 | bestätigt |
 | `rules` | Objekt (Parameter des Regeltyps; bei Regeltyp 15 `sets` und `table`, HS-W19) | fehlt | `CTX` (Regeltyp 10: `mhr`, `mrj`; Regeltyp 15: übrige Kennungen mit `CTX`, außer Palochka) | SS-F10, SS-F22 | bestätigt; Aufbau bei Regeltyp 15: bestätigt (HS-W19); Werte je Schrift: Entwurf |
 | `markdownReserved` | Liste der belegten Markdown-Zeichen | fehlt | neu | E13 | bestätigt |
 | `data` | Objekt (Konverterdaten, Aufbau je Typ im nächsten Abschnitt) | fehlt | je Typ verschieden | SS-F18 | bestätigt (Nutzer, Option A, 2026-12-24) |
+
+## Abbildung URS zu Schemadatei
+
+Status aller Zeilen: Annahme (Nutzer, 2026-12-24).
+
+| URS | Schemafeld | Quelle |
+|---|---|---|
+| Kopf, "Schema-Id" | `id` | HS-W14 |
+| Kopf, "Bezeichnung" | `label` | SS-F26 |
+| Kopf, "Region" | `region` | SS-F26 |
+| Kopf, "Schriftgruppe" | `scriptGroup` | SS-F26 |
+| Kopf, "Richtung" | `rtl`, `vertical` | SS-F3 |
+| Kopf, "Puffereinheit" | `bufferUnit` | SS-F3, SS-F26 |
+| Kopf, "Variante", "Variantentitel" | `variants`, `variantTitle` | SS-F27 |
+| Zeichenliste, Zeilen mit Regel "-" | `map` | HS-W5 (1) |
+| Zeichenliste, Zeilen mit Regeltyp | `ruleType`, `rules` | HS-W6, SS-F28 |
+| Hinweise | `notes` | SS-F9 |
+| Beispiele, Spalte Eingabe | `examples` | SS-F25 |
+| `docs/beispieltexte/<region>/<id>.txt` | `exampleText` | SS-F11 |
+| Generator (nicht aus der URS) | `schemaVersion` | SS-F4 |
+| Generator, abgeleitet aus `map` | `markdownReserved` | E13, E18 |
 
 ## Konverterdaten (`data`) je Typ
 
@@ -88,3 +110,7 @@ Typen, deren Daten im Code als Konstanten stehen und nur über `map` in das Sche
 - Zusatzdaten der Typen mit Konstanten im Code (siehe oben, außer `xej`) haben noch kein Format in `data`.
 - `bufferUnit` kommt im gelesenen Code nicht vor; der Wert wird vom Generator aus dem Kopf der Themendatei geschrieben (SS-F3).
 - Die Kennungen mit `CTX` sind nicht vollständig gezählt (mindestens 36). Die frühere Angabe "29 Kennungen außerhalb von `mhr` und `mrj`" galt nur für `src/41-context.js` und ist berichtigt.
+- Verbindung der Hinweiszeilen zur Zeichenkette `notes`: nicht entschieden.
+- Herkunft von `upper`, `upperMid`, `noCase`, `finalSigma`, `vocalize`, `latinOut` und `vowelsDefault`: in HS-W14 nicht genannt, nicht entschieden.
+- Parameter in `rules` außer Regeltyp 15: nicht festgelegt (HS-W6, Entwurf).
+- Köpfe der Themendateien: Nur `docs/urs/lisu/lisu.md` ist im Format HS-W14; Generator-Termin: HS-W9 (4) und (5).
