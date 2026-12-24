@@ -1,13 +1,13 @@
-# Hilfeseite einer Schrift: Layout
+# Hilfeseite einer Schrift
 
-Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9). Es gilt die Projektanweisung. Quellen: `docs/urs-1.8.4/hilfedateien.md` (H6, H7, H8, H16, H18, H19), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24.
+Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9) und Issue #235 "Hilfedateien pro Schrift in docs" (Meilenstein 1.8.4). Es gilt die Projektanweisung. Zusammengeführt am 2026-12-24 aus `docs/urs-1.8.4/hilfedateien.md`, `docs/urs-1.8.4/hilfedateien-fragen.md` und `docs/urs-1.9.9/hilfeseiten.md`. Weitere Quellen: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24. Kennungen HE1 bis HE9 und H1 bis H19: nicht geprüft.
 
 ## Ist-Stand
 
 - H7 (bestätigt): Seitenaufbau Kopf, Eingabetabelle, Erklärung, Hinweise, Links.
-- H19 (Annahme): Die Tabelle wird zum Raster mit zwei bis drei Zeilen nebeneinander.
+- H19 (Annahme): Raster abgelöst durch HP-L2; Theme und Druckregeln gelten weiter (HP-G1, HP-G2).
 - H18 ist durch HS-W8 abgelöst; die Tabelle entsteht aus der Zeichenliste (HS-W2).
-- Nicht gelesen: `docs/urs-1.8.4/hilfedateien-fragen.md`, `tools/build-help.js`, `help/help.css`.
+- Nicht gelesen: `tools/build-help.js`, `help/help.css`, `engine.js`.
 
 ## Entscheidungen
 
@@ -22,10 +22,131 @@ Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenst
 | HP-L7 | Quellen der Hilfeseite? | HS-W2 wird um den Abschnitt "Beispiele" (HS-W14) als Quelle des Schnellstarts erweitert. Die Änderung steht in `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2). | bestätigt (Nutzer, 2026-12-24); Änderung an `hilfe-und-schema.md` umgesetzt (Commit 491049b, 2026-12-24) | 2026-12-24 |
 | HP-L8 | Kopf über allen Spalten? | Schriftname, Sprache, Link "Zurück zum Typer", Schrift-Auswahl. | bestätigt (Nutzer, Option A) | 2026-12-24 |
 
+## Gestaltung der HTML-Seite
+
+| Nr. | Frage | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| HP-G1 | Theme? | CSS-Variablen, hell und dunkel über `prefers-color-scheme`, ruhige Grautöne, gedämpfter Akzent, Zeilenstreifen. Nicht an die Themefarben der App gekoppelt (2.3.0). Quelle: H19 ohne Raster. | Annahme | 2026-12-24 |
+| HP-G2 | PDF und Druck? | Über den Browser-Druck mit Print-CSS; kein PDF-Bestand im Repository. Quelle: H3, H19. | bestätigt (Nutzer, 2026-12-05) | 2026-12-24 |
+| HP-G3 | Dateien und Größe? | Ein gemeinsames Stylesheet `help/help.css` (nur ASCII), keine Bilder, kein JavaScript, Systemschriften; Ziel unter 20 KB je Seite (nicht gemessen). Quelle: H9, H16. | Annahme | 2026-12-24 |
+
+## Erzeugung und Ablage
+
+Wörtlich übernommen, Status und Datum unverändert.
+
+### Aus hilfeseiten.md (#136, Datum 2026-12-02), Kennungen HE1 bis HE9
+
+Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.9.9. Pilot mit Hausa-Ajami, Mende und Lepcha.
+
+#### HE1. Ablageort
+
+- Status: bestätigt
+- Entscheidung: Die Hilfeseiten liegen unter `docs/help/`.
+- Hinweis: Die Schreibweise "DOCS/help" im Ursprungstext von #136 wird damit zu `docs/help` (der Ordner `docs` existiert im Repo klein geschrieben).
+
+#### HE2. Erzeugung der Tabelle
+
+- Status: bestätigt
+- Entscheidung: Die Tabelle der Umwandlungen wird per Skript aus dem Quellcode erzeugt.
+
+#### HE3. Sprachen
+
+- Status: bestätigt
+- Entscheidung: Die Seiten erscheinen auf Deutsch und Englisch. Der Aufbau soll weitere Sprachen später ermöglichen.
+
+#### HE4. Verlinkung aus der App
+
+- Status: bestätigt
+- Entscheidung: Im Pilot werden die Seiten nicht aus der App verlinkt, sondern nur aus der README.
+
+#### HE5. Widersprechende Quellen
+
+- Status: bestätigt
+- Entscheidung: Für die Tabelle gilt der Quellcode (was die App tatsächlich tut). Für den Hintergrund stehen Wikipedia und Omniglot nebeneinander, bei Abweichungen mit Hinweis auf der Seite.
+
+#### HE6. Ordnerstruktur nach Sprache und Region
+
+- Status: bestätigt (Variante B)
+- Entscheidung: Oberster Ordner ist die Sprache, darunter folgt die Region, darunter die Seite der Schrift. Beispiel: `docs/help/de/suedasien/lepcha.md` und `docs/help/en/suedasien/lepcha.md`.
+- Regionsordner (bestätigt): Die Ordnernamen sind kleingeschriebene ASCII-Namen mit Bindestrich und stehen im Skript als feste Zuordnung zu den Regionen in `REGIONS` (`src/34-regions.js`).
+
+| Region in der App | Ordnername |
+|---|---|
+| Osteuropa | `osteuropa` |
+| Wolga und Ural | `wolga-und-ural` |
+| Balkan und Südeuropa | `balkan-und-suedeuropa` |
+| Historisches Europa | `historisches-europa` |
+| Kaukasus | `kaukasus` |
+| Naher Osten | `naher-osten` |
+| Sibirien | `sibirien` |
+| Zentralasien | `zentralasien` |
+| Ostasien | `ostasien` |
+| Südasien | `suedasien` |
+| Südostasien | `suedostasien` |
+| Afrika | `afrika` |
+| Nordamerika | `nordamerika` |
+
+#### HE7. Hinweise der App
+
+- Status: bestätigt
+- Entscheidung: Das Skript liest zusätzlich zur Tabelle die Hinweise (Notes) der App aus.
+
+#### HE8. Hinweise nur in einer Sprache
+
+- Status: bestätigt (Variante A)
+- Entscheidung: Die Hinweise der App liegen nur auf Deutsch vor. Die englische Seite übernimmt den deutschen Hinweistext unverändert und trägt oben den Vermerk "Notes available in German only".
+
+#### HE9. Prüfzeichenfolgen und Ziffern
+
+- Status: bestätigt
+- Entscheidung Lepcha: Cluster (`kl`, `gl`, `pl`, `fl`, `bl`, `ml`, `hl`) werden mit nachgestelltem `a` geprüft und stehen als `kla`, `gla` usw. in der Tabelle, weil die App sie nur vor einem Vokal als eigenes Zeichen schreibt.
+- Entscheidung Hausa Ajami: Konsonanten stehen blank in der Tabelle (ohne Fatha und ohne Sukun). Der Wert stammt aus der Map im Quellcode. Die Vokale stammen weiter aus der Umwandlung.
+- Entscheidung Ziffern: Eingaben, die nur aus Ziffern bestehen, stehen in einer eigenen Tabelle nach den Buchstaben.
+- Bezug: Diese Festlegungen ergänzen Entscheidung 2 und 5. Die Tabelle bleibt aus dem Quellcode abgeleitet, zeigt aber nicht in jeder Zeile die unmittelbare Ausgabe von `convert()` für die Eingabe allein.
+
+Offen (aus hilfeseiten.md): Keine.
+
+### Aus hilfedateien.md (#235, Stand 2026-12-05), Kennungen H1 bis H19
+
+Bezug: Issue #235 "Hilfedateien Pro Schift in docs" (Titel seit 2026-12-05: "Hilfedateien pro Schrift in docs"), Meilenstein 1.8.4. Erweitert die Hilfeseiten aus #136. Der Pilot (Hausa Ajami, Mende, Lepcha) ist ueber PR #143 und #144 in `main`; #136 selbst ist offen (Meilenstein 1.9.9). Die Entscheidungen 1 bis 9 aus #136 (`docs/urs-1.9.9/hilfeseiten.md` auf `main`, verschoben am 2026-12-05 von `docs/urs-1.8.5/`; Blob vor der Verschiebung `07e13e6`) bleiben unveraendert gueltig; diese Datei enthaelt nur Neues.
+
+Auftrag des Nutzers (2026-12-05), Text von #235: Pro Schrift (aber inklusive ihrer Varianten) Eingabetabelle, Erklaerungen, Hinweise, Links. Vielleicht mit LaTeX > PDF. Moeglichst kleine Dateien. Sollen auf Server bereitstehen.
+
+Auftrag des Nutzers (2026-12-05): "Nimm alle Entwuerfe an und leg die Dateien an".
+
+| Nr. | Frage | Entscheidung | Status | Datum |
+|-----|-------|--------------|--------|-------|
+| H1 | Quelle der Wahrheit | Markdown-Datei pro Schrift unter `docs/help/<sprache>/<region>/<schrift>.md` (Ort und Struktur nach #136, Entscheidungen 1 und 6) | bestaetigt | 2026-12-05 |
+| H2 | Ausgabeformat | Statische HTML-Seite pro Schrift, aus der Markdown-Datei erzeugt. Kein LaTeX | bestaetigt | 2026-12-05 |
+| H3 | PDF | Ueber den Browser-Druck mit Print-CSS. Kein PDF-Bestand im Repository | bestaetigt | 2026-12-05 |
+| H4 | Erzeugung | `tools/build-help.js` wird erweitert: Liste der Schriften (bisher feste Zuordnung `PILOT`), HTML-Ausgabe, Erklaerung und Links | bestaetigt | 2026-12-05 |
+| H5 | Zeichenregel | Liegt die HTML-Ausgabe ausserhalb der vom ASCII-Test ausgenommenen Ordner, schreibt der Generator Nicht-ASCII-Zeichen als `&#xXXXX;`, im CSS als `\XXXX` | bestaetigt | 2026-12-05 |
+| H6 | Varianten | Varianten einer Schrift stehen in derselben Datei, je Variante eine Ueberschrift, oben eine Variantenuebersicht. Die Standardvariante (erster Eintrag in `variants`) hat die volle Eingabetabelle, jede weitere Variante nur die Zeilen, die vom Standard abweichen, mit dem Hinweis "uebrige Zeilen wie Standard" | bestaetigt (Fassung vom 2026-12-05); Verfeinerung "nur abweichende Zeilen" Annahme | 2026-12-05 |
+| H7 | Aufbau einer Seite | Kopf (Name, Region, Schreibrichtung, Varianten, Status), Eingabetabelle, Erklaerung, Hinweise, Links | bestaetigt | 2026-12-05 |
+| H8 | Quellen und Links | Wikipedia und Omniglot; dazu Links zu languages.fandom.com und eurphon.info, wenn vorhanden; IPA, falls verfuegbar | bestaetigt | 2026-12-05 |
+| H9 | Dateigroesse | Ein gemeinsames CSS, keine Bilder, kein JavaScript; Ziel unter 20 KB pro Seite (nicht gemessen) | Annahme | 2026-12-05 |
+| H10 | Bereitstellung auf dem Server | Der Build schreibt die HTML-Seiten nach `help/<sprache>/<region>/<schrift>.html` im Wurzelverzeichnis (der Name `help` ist dort nicht vorhanden). Der ASCII-Test prueft diesen Ordner, deshalb gilt H5. `.htaccess` setzt fuer `.html` bereits `no-cache`. Ob der Server `docs/` ausliefert, ist nicht belegt. Der Pilot aus #136 (Entscheidung 4: kein Link aus der App) bleibt unberuehrt | Annahme | 2026-12-05 |
+| H11 | Pilotschriften (ersetzt die erste Liste) | Zehn Schemata, die laut Codesuche in `src/` vorhanden sind und eine Region (`group`) tragen: Mende Kikakui (mnd), Hausa Ajami (hau), Lepcha (lep), Swahili Ajami (sw), Wolofal (wol), Berber Tashelhit arabisch (shi), Kaschmiri arabisch (ks), Uigurisch arabisch (ugar), Kasachisch China arabisch (kkar), Xiaoerjing (xej, mit den Varianten Moschee-System und Linxia). Abchasisch (ab) und Kabardinisch (kbd) (Region Kaukasus) sowie Arabisch DIN 31635 (arn) (Region Naher Osten) bekommen ihre Region ueber `REGIONS` in `src/34-regions.js` und sind ebenfalls geeignet; sie stehen nicht in der Liste, damit sie bei zehn Schriften bleibt. Khinalug, Kaitag und der Akzent-Eintrag (#128) folgen, sobald sie in der App vorhanden sind | Annahme | 2026-12-05 |
+| H12 | Umfang von 1.8.4 | `docs/urs-1.8.4/umfang.md` bleibt unveraendert (Projektanweisung: Dateien offener Versionen werden spaeter migriert und bleiben bis dahin unveraendert). Umfang ist der Meilenstein 1.8.4; #235 traegt ihn bereits | Annahme | 2026-12-05 |
+| H13 | Hinweise und Sprachen | #136 Entscheidung 8 gilt auch fuer die HTML-Seiten: Hinweise nur Deutsch, die englische Seite traegt den Vermerk "Notes available in German only" | Annahme | 2026-12-05 |
+| H14 | Varianten erkennen | Der Generator liest `variantTitle` und `variants` (je `key` und `label`) aus dem Schema (belegt in `src/47l-variants.js` und `src/35m-xiaoerjing.js`). `variantTitle` ist eine Ueberschrift zweiter Ebene, jede Variante eine Ueberschrift dritter Ebene mit dem `label`. Fuer jede weitere Variante werden dieselben Schluessel aus `sc.map` mit der Option `variant: <key>` durchgerechnet; der Standard braucht die Option nicht (`convOptions` setzt sie nur fuer Nicht-Standard). Bei Xiaoerjing haben beide Tabellen dieselben Schluessel, `sc.map` enthaelt nur die Standardtabelle. Offen: mit welcher Signatur `sc.convert` im Skript die Option annimmt (`engine.js` nicht gelesen); die Pruefung erfolgt an der Xiaoerjing-Seite | Annahme | 2026-12-05 |
+| H15 | Region fuer den Ordner | Fuer die Pilotschriften genuegt `sc.group`. Fuer den spaeteren Rollout auf alle Schriften leitet der Generator die Region aus `REGIONS` ab (`REGIONS.find(r => r.ids.includes(id))`), weil nachtraeglich angehaengte IDs mit `group: ''` sonst ohne Region blieben (z. B. ota, otm). Offen: ob `engine.js` `REGIONS` exportiert (nicht gelesen) | Annahme | 2026-12-05 |
+| H16 | Ausgabe-Pfade und Stylesheet | HTML-Seiten unter `help/<sprache>/<region>/<schrift>.html`, gemeinsames Stylesheet `help/help.css` (nur ASCII, eingebunden als `../../help.css`). Die HTML-Seite entsteht aus der Markdown-Seite durch einen kleinen eigenen Umwandler im Generator (Ueberschriften, Listen, Tabellen, Zitat, Absaetze, `code`, Links, Kommentar), ohne Abhaengigkeit. Schritt 1 umfasst nur hau, mnd und lep; die sieben weiteren aus H11 folgen in einem eigenen Schritt. Schriftarten fuer die Zeichen sind nicht eingebunden, es gelten die Systemschriften | Annahme | 2026-12-05 |
+| H17 | Schritt 2: sieben weitere Schriften | Aufgenommen werden sw, wol, shi, ks, ugar, kkar und xej mit den Dateinamen swahili-ajami, wolofal, berber-tashelhit-arabisch, kaschmiri-arabisch, uigurisch-arabisch, kasachisch-china-arabisch und xiaoerjing. Die Eingabetabelle zeigt bei sw, wol, shi, ks, ugar und kkar den Wert aus `map` statt `convert(Eingabe)`, weil `convert` vom Wortkontext abhaengt (Anfangsformen, Sukun, Hamza, Wortmarke); reine Kombinationszeichen stehen mit vorangestelltem U+25CC. Xiaoerjing (Region Ostasien) rechnet mit `convert`; die Variantentabellen folgen H6 und H14 (Ueberschrift zweiter Ebene aus `variantTitle`, je Variante eine Ueberschrift dritter Ebene, weitere Varianten nur mit abweichenden Zeilen und dem Satz "Uebrige Zeilen wie Standard"). Variantenbezeichnungen und `variantTitle` bleiben deutsch. Die Xiaoerjing-Seite (400 Silben) wird voraussichtlich ueber 20 KB liegen (H9); nicht gemessen | Annahme | 2026-12-05 |
+| H18 | Daten und Spalten (Muster Wolofal) | Zusaetzliche Spalten IPA und Hinweis; Pilot ist nur `wol`. Die Daten stehen je Schema in `docs/help/daten/<id>.json`. Die Datei hat einen Block `quellen` (Kurzname, Titel, URL) und je Eingabe `ipa` (Liste aus `wert` und `quelle`), `hinweis` (kurzer deutscher Text, optional), `status` und `datum`. IPA steht in eckigen Klammern wie in den Quellen. Weichen Quellen voneinander ab, stehen beide Werte mit hochgestellten Zahlen, die auf den Abschnitt "Quellen" am Seitenende verweisen. Bei `wol` sind das `a` ([a] Wikipedia Wolofal alphabet, [ɐ] Wikipedia Wolof language) und `f` ([ɸ] Wolofal alphabet, [f] Wolof language). Schemata ohne Datei behalten ihre zwei Spalten. Alle Werte der Datei sind zunaechst Entwurf | bestaetigt | 2026-12-05 |
+| H19 | Layout und Theme | In der HTML-Seite wird die Tabelle zum Raster, das je nach Breite zwei bis drei Zeilen nebeneinander zeigt, zeilenweise geordnet. Die Markdown-Seite bleibt eine Tabelle. Das Theme in `help.css` besteht aus CSS-Variablen, hell und dunkel ueber `prefers-color-scheme`, ruhigen Grautoenen, gedaempftem Akzent und Zeilenstreifen; die Druckregeln bleiben. Es ist nicht an die Themefarben der App gekoppelt (2.3.0) | Annahme | 2026-12-05 |
+
+Offen (aus hilfedateien.md): siehe `hilfeseite-fragen.md`.
+
 ## Hinweise
 
 - Die Spalten und Breakpoints gelten für die HTML-Seite; die Markdown-Seite bleibt eine Tabelle (H19).
+- H19: Raster abgelöst durch HP-L2. H18: abgelöst durch HS-W8. H7: erweitert durch HP-L3.
+- H1 (Markdown-Datei als Quelle) und HS-W2 (Hilfeseite aus der URS): Abgleich nicht gelesen.
 
 ## Offene Punkte
 
-- Abschnitt Darstellung: URS-Quelle fehlt.
+- Abschnitt Darstellung: URS-Quelle fehlt (HP-L3).
+- Kennungen HE1 bis HE9 und H1 bis H19 gegen README prüfen.
+- Abgleich H1 und H2 mit HS-W1 und HS-W2.
+- Weitere Fragen: siehe `hilfeseite-fragen.md`.
