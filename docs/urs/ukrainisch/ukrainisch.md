@@ -8,7 +8,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 - Schema `uk` in `src/00-cyrillic-basis.js` (Blob `fca4251`), Basis `mk` (Grundtabelle `CORE`).
 - Tasten: `c` → ц, `h` → г, `g` → ґ, `i` → і, `y` → и, `j` → й, `x` → кс, `w` → в, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `shch`/`sch` → щ, `ye`/`ie` → є, `yi`/`ji` → ї, `yu`/`ju` → ю, `ya`/`ja` → я, `'` → ь, `''` → ’ (U+2019).
 - `yo`/`jo` und `eh` kommen nicht vor; eine Taste `ts` ebenfalls nicht.
-- Die Jotierungs- und Akzentregeln (#313, #306, `docs/urs-1.8.5/akzent-jotiert.md`) und der Code dazu sind nicht gelesen. Sie gelten über diese Liste hinaus.
+- Die Jotierungs- und Akzentregeln (#313, #306, `docs/urs/akzent-slawisch/akzent-slawisch.md`) und der Code dazu sind nicht gelesen. Sie gelten über diese Liste hinaus.
 
 ## Entscheidungen
 
