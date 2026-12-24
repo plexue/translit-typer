@@ -1,6 +1,6 @@
 # Struktur von src/, Entscheidungen
 
-Stand: 2026-12-19 (SS-F1 bis SS-F17 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; SS-S1 angeglichen und SS-F11 ergänzt, 2026-12-24; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
+Stand: 2026-12-19 (SS-F1 bis SS-F17 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; SS-S1 angeglichen, SS-F11 und SS-F15 ergänzt, 2026-12-24; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
 
 Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand `4f58d520`): Die Dateien sind nach Art statt nach Schrift sortiert, die Reihenfolge steckt in Nummernpräfixen (`35z-` kommt fünfmal vor), und eine Schrift liegt auf mehrere Dateien verteilt (Beispiel Thai-Paiboon: `35z-thai-paiboon.js`, `35z-thai-paiboon-dict.js`, `39x-thai-paiboon-texts.js`, `47s-thai-paiboon-register.js`). Auftrag des Nutzers (2026-12-16): Vorschläge 1 bis 4 "Ja", Umsetzung gewünscht (Termin siehe SS-S5).
 
@@ -28,7 +28,7 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 | SS-F12 | Wie heißt der Dateiname im Manifest? | Es gibt kein Feld für den Dateinamen; die Schemadatei heißt immer `<id>.json` (`docs/urs/editor/editor.md` E11). | bestätigt (Nutzer, Option A) | 2026-12-20 |
 | SS-F13 | Wo steht `schemaVersion`? | Einmal im Manifest (oberste Ebene) und in jeder Schemadatei, nicht in den Einträgen von `schemes`. | bestätigt (Nutzer, Option A) | 2026-12-20 |
 | SS-F14 | Wie ist das Manifest aufgebaut? | Ein Objekt mit `schemaVersion` und der Liste `schemes`; dazu `regions` und `scriptGroups` (SS-F15). | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F15 | Wo stehen Namen und Reihenfolge von Region und Schriftgruppe? | Im Manifest als Listen `regions` und `scriptGroups` (Namen in Menü-Reihenfolge, wie `REGIONS` in `src/34-regions.js` und `SCRIPTGROUPS` in `src/35-scriptgroups.js`). Ein Eintrag in `schemes` verweist mit `region` und `scriptGroup` per Name darauf. Die Reihenfolge von `schemes` ist die Menü-Reihenfolge innerhalb einer Gruppe, in beiden Ansichten (heute sind die Reihenfolgen je Ansicht verschieden). | bestätigt (Nutzer, Option A) | 2026-12-20 |
+| SS-F15 | Wo stehen Namen und Reihenfolge von Region und Schriftgruppe? | Im Manifest als Listen `regions` und `scriptGroups` (Namen in Menü-Reihenfolge, wie `REGIONS` in `src/34-regions.js` und `SCRIPTGROUPS` in `src/35-scriptgroups.js`). Ein Eintrag in `schemes` verweist mit `region` und `scriptGroup` per Name darauf. Die Reihenfolge von `schemes` ist die Menü-Reihenfolge innerhalb einer Gruppe, in beiden Ansichten (heute sind die Reihenfolgen je Ansicht verschieden). Namen und Reihenfolge stehen in `docs/urs/schemaliste/schemaliste.md` (SL1, SL2). | bestätigt (Nutzer, Option A); Ort in der URS: bestätigt (Nutzer, Option A, 2026-12-24) | 2026-12-20 |
 | SS-F16 | Was enthält die Schemadatei an Kopffeldern? | `id`, `label`, `region`, `scriptGroup` und `schemaVersion`, damit lokale Schemata (`docs/urs/editor/editor.md` E41) ohne Manifest ins Menü kommen. | bestätigt (Nutzer, Option A) | 2026-12-20 |
 | SS-F17 | Wie stehen Bestandsschriften ohne Schemadatei im Manifest? | Das Manifest führt sie als Einträge mit `builtin: true` (Wahrheitswert, fehlt = `false`, SS-F7); ihr Code steckt in `engine.js`, der Editor lädt keine Schemadatei (`docs/urs/editor/editor.md` E11). | bestätigt (Nutzer, Option B; Feldname Option A) | 2026-12-20 |
 
@@ -45,5 +45,4 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 - Ob die Registrierdateien (`47a` bis `47s`) in die Schriftmodule aufgehen oder zunächst bleiben. Gilt bis zur Umstellung auf JSON.
 - Kontextregeln der 29 Kennungen außerhalb von `mhr` und `mrj` (SS-F10): nicht entschieden.
 - Die Feldliste steht noch nicht in einer eigenen Datei.
-- Woher der Generator `regions`, `scriptGroups` und die Reihenfolge von `schemes` nimmt (Ort in der URS), ist nicht entschieden (SS-F15).
 - Die Zahl 29 in SS-F10 ist nicht belegt: Sie stammt nur aus `src/41-context.js`; `editor.md` führt `lisu` mit `CTX` auf, das dort fehlt.
