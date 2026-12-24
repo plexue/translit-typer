@@ -1124,13 +1124,23 @@ for (const id in ME_DATA.cmap) {
   SCHEMES[id] = { group:"", label:ME_META[id].label, type:"cmap", rtl:ME_META[id].rtl, map,
     ckeys: Object.keys(map).sort(byLen) };
 }
+function cmapFoldFind(s, t, i) {
+  const at = (k, f) => Array.from(k).every((ch, n) => t[i + n] !== undefined && (t[i + n] === ch || (f && t[i + n].toLowerCase() === ch)));
+  let found = null;
+  for (const k of s.ckeys) {
+    if (found && Array.from(k).length < Array.from(found).length) break;
+    if (at(k, false)) return k;
+    if (!found && at(k, true)) found = k;
+  }
+  return found || undefined;
+}
 function convertCmap(text, id) {
   const s = SCHEMES[id];
   const t = Array.from(text.normalize("NFC"));
   let out = "", i = 0;
   while (i < t.length) {
     if (t[i] === "\\") { i++; continue; }
-    const k = s.ckeys.find(k => Array.from(k).every((ch, n) => t[i + n] === ch));
+    const k = s.fold ? cmapFoldFind(s, t, i) : s.ckeys.find(k => Array.from(k).every((ch, n) => t[i + n] === ch));
     if (k) { out += s.map[k]; i += Array.from(k).length; continue; }
     out += t[i]; i++;
   }
@@ -3385,10 +3395,10 @@ SCRIPTGROUPS.find((g) => g.name === "Runen und Ogham").ids.push("otk");
 SCRIPT_OF.otk = "Runen und Ogham";
 /* ---------- Imperial Aramaic (Reichsaramäisch): rechts nach links, Eingabe wie Phönizisch ---------- */
 /* Block U+10840 bis U+10855 (ausserhalb der Basisebene). Zahlzeichen und Abschnittszeichen sind nicht umgesetzt. */
-const ARMI_ORDER = ["'", "b", "g", "d", "h", "w", "z", "H", "T", "y", "k", "l", "m", "n", "s", "`", "p", "C", "q", "r", "sh", "t"];
+const ARMI_ORDER = ["'", "b", "g", "d", "h", "w", "z", "H", "T", "y", "k", "l", "m", "n", "s", "`", "p", "c", "q", "r", "sh", "t"];
 const ARMI_MAP = {};
 ARMI_ORDER.forEach((k, n) => { ARMI_MAP[k] = String.fromCodePoint(0x10840 + n); });
-SCHEMES.armi = { group: "Naher Osten", label: "Imperial Aramaic (Reichsaramäisch)", type: "cmap", rtl: true, map: ARMI_MAP,
+SCHEMES.armi = { group: "Naher Osten", label: "Imperial Aramaic (Reichsaramäisch)", type: "cmap", rtl: true, fold: true, map: ARMI_MAP,
   ckeys: Object.keys(ARMI_MAP).sort(byLen) };
 REGIONS.find((r) => r.name === "Naher Osten").ids.push("armi");
 SCRIPTGROUPS.find((g) => g.name === "Hebräisch, Syrisch und Verwandte").ids.push("armi");
@@ -4900,7 +4910,7 @@ Object.assign(EXAMPLES, {
   cprt: ["a-to-ro-po-se", "pa-po-se, ku-ri-o-ne, ta-ma-so-se, sa-la-mi-ne, ki-ti-o-ne", "a e i o u ja jo ka ke ki ko ku la le li lo lu ma me mi mo mu na ne ni no nu pa pe pi po pu ra re ri ro ru sa se si so su ta te ti to tu wa we wi wo xa xe za zo"]
 });
 Object.assign(NOTES, {
-  armi: "Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \\ trennt (s\\h). Nicht von Muttersprachlern geprüft.",
+  armi: "Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Gro\u00df- und Kleinschreibung wird nur bei h und H sowie t und T unterschieden. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \\ trennt (s\\h). Nicht von Muttersprachlern geprüft.",
   cprt: "Kyprische Silbenschrift, von rechts nach links. Eingabe silbenweise wie bei Linear B (a-to-ro-po-se); - und \\ werden nicht ausgegeben. 55 Zeichen: a e i o u, ja jo und die Reihen k l m n p r s t w (wu fehlt), xa xe, za zo. Bei Silben ohne Zeichen (ze) bleibt der Konsonant lateinisch, der Vokal wird zum Zeichen (z𐠁). Nicht von Muttersprachlern geprüft."
 });
 /* ---------- Selkupisch (sel): Beispiele und Hinweis, Runde 3 (#67) ---------- */

@@ -1,0 +1,42 @@
+{
+  "id": "armi",
+  "label": "Imperial Aramaic (Reichsaramäisch)",
+  "region": "Naher Osten",
+  "scriptGroup": "Hebräisch, Syrisch und Verwandte",
+  "schemaVersion": 1,
+  "rtl": true,
+  "bufferUnit": "wort",
+  "map": {
+    "'": "𐡀",
+    "b": "𐡁",
+    "g": "𐡂",
+    "d": "𐡃",
+    "h": "𐡄",
+    "w": "𐡅",
+    "z": "𐡆",
+    "H": "𐡇",
+    "T": "𐡈",
+    "y": "𐡉",
+    "k": "𐡊",
+    "l": "𐡋",
+    "m": "𐡌",
+    "n": "𐡍",
+    "s": "𐡎",
+    "`": "𐡏",
+    "p": "𐡐",
+    "c": "𐡑",
+    "q": "𐡒",
+    "r": "𐡓",
+    "sh": "𐡔",
+    "t": "𐡕"
+  },
+  "markdownReserved": [
+    "`"
+  ],
+  "examples": [
+    "'rm, mlk, byt, 'b, 'm",
+    "dmsq, bbl, nynwh, 'shwr",
+    "' b g d h w z H T y k l m n s ` p C q r sh t"
+  ],
+  "notes": "Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Groß- und Kleinschreibung wird nur bei h und H sowie t und T unterschieden. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \\ trennt (s\\h). Nicht von Muttersprachlern geprüft."
+}

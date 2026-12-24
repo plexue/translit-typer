@@ -642,8 +642,7 @@
       "id": "armi",
       "label": "Imperial Aramaic (Reichsaramäisch)",
       "region": "Naher Osten",
-      "scriptGroup": "Hebräisch, Syrisch und Verwandte",
-      "builtin": true
+      "scriptGroup": "Hebräisch, Syrisch und Verwandte"
     },
     {
       "id": "sah",
