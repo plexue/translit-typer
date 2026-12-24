@@ -27,6 +27,12 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 - In der Eingabe des Russischen ergibt `x` die Folge кс, nicht х.
 - Die Spalte "Latein" der Zeichenliste entfällt (Abweichung von Z1): Es wurde keine Latein-Quelle für die Eingabe festgelegt.
 
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Wie `ru`: Die Parameter für `e`, `ye` und `je` stehen in `docs/urs/russisch/russisch.md` (Regeln, Regeltyp 15). Der Code setzt `CTX.myv` gleich `CTX.ru` (`src/41-context.js`, gelesen, nicht ausgeführt). Status: Annahme (Nutzer, Option A, 2026-12-24).
+
 ## Offene Punkte
 
 - Eingabe- und Ausgabelogik gegen `engine.js` prüfen (nicht gelesen).
