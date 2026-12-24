@@ -9,7 +9,7 @@ Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Russian alphabet (Au
 | 3 | В в | v, vʲ | v | v, w | heute: v, w | - | Entwurf |
 | 4 | Г г | ɡ, ɡʲ | g | g | heute: g | - | Entwurf |
 | 5 | Д д | d, dʲ | d | d | heute: d | - | Entwurf |
-| 6 | Е е | je, ʲe, e | ye, je, e | e, ye, je | heute: e, ye, je | - | Entwurf |
+| 6 | Е е | je, ʲe, e | ye, je, e | e, ye, je | heute: e (э am Wortanfang und nach Vokal, sonst е), ye, je (ье nach Konsonant) | - | Entwurf |
 | 7 | Ё ё | jo, ʲo | yo, jo, ë | yo, jo | heute: yo, jo | - | Entwurf |
 | 8 | Ж ж | ʐ | zh, ž | zh | heute: zh | - | Entwurf |
 | 9 | З з | z, zʲ | z | z | heute: z | - | Entwurf |
@@ -34,6 +34,6 @@ Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Russian alphabet (Au
 | 28 | Ъ ъ | ∅ | ʺ | " | heute: " | - | Entwurf |
 | 29 | Ы ы | ɨ, i | y | y | heute: y | - | Entwurf |
 | 30 | Ь ь | ʲ | ʹ | ' | heute: ' | - | Entwurf |
-| 31 | Э э | ɛ, e | e, è | eh | heute: eh (e ergibt е) | - | Entwurf |
+| 31 | Э э | ɛ, e | e, è | eh | heute: eh (e ergibt э am Wortanfang und nach Vokal, sonst е) | - | Entwurf |
 | 32 | Ю ю | ju, ʲu | yu, ju | yu, ju | heute: yu, ju | - | Entwurf |
 | 33 | Я я | ja, ʲa | ya, ja | ya, ja | heute: ya, ja | - | Entwurf |
