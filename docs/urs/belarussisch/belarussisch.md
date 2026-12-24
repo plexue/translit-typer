@@ -6,7 +6,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
 - Schema `be` in `src/00-cyrillic-basis.js` (Blob `fca4251`), Basis `mk` (Grundtabelle `CORE`).
-- Tasten: `c` → ц, `h` → г, `g` → ґ, `i` → і, `j` → й, `y` → ы, `w`/`ŭ` → ў, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `dz` → дз, `dzh` → дж, `yo`/`jo`/`io` → ё, `yu`/`ju`/`iu` → ю, `ya`/`ja`/`ia` → я, `eh` → э, `ie`/`ye`/`je` → е, `yje`/`yye` → ые, `'` → ь, `''` → ’ (U+2019).
+- Tasten: `c` → ц, `h` → г, `g` → ґ, `i` → і, `j` → й, `y` → ы, `w`/`ŭ` → ў, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `dz` → дз, `dzh` → дж, `yo`/`jo`/`io` → ё, `yu`/`ju`/`iu` → ю, `ya`/`ja`/`ia` → я, `eh` → э, `ie` → е, `ye`/`je` → е am Wortanfang, nach Vokal, ь oder ъ, sonst ье, `e` → э, `yje`/`yye` → ые, `'` → ь, `''` → ’ (U+2019).
 - Die Tasten `shch`, `sch` und `ts` kommen in der Tabelle nicht vor.
 
 ## Entscheidungen

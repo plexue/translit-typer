@@ -6,7 +6,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
 - Schema `ru` in `src/00-cyrillic-basis.js` (Blob `fca4251`), Basis `mk` (Grundtabelle `CORE`).
-- Tasten: `c` → ц, `g` → г, `h` → х, `i` → и, `j` → й, `y` → ы, `x` → кс, `w` → в, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `shch`/`sch` → щ, `yo`/`jo` → ё, `yu`/`ju` → ю, `ya`/`ja` → я, `eh` → э, `'` → ь, `"` → ъ, `ye`/`je` → е, `yje`/`yye` → ые.
+- Tasten: `c` → ц, `g` → г, `h` → х, `i` → и, `j` → й, `y` → ы, `x` → кс, `w` → в, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `shch`/`sch` → щ, `yo`/`jo` → ё, `yu`/`ju` → ю, `ya`/`ja` → я, `eh` → э, `'` → ь, `"` → ъ, `ye`/`je` → е am Wortanfang, nach Vokal, ь oder ъ, sonst ье (J2), `e` → э am Wortanfang und nach Vokal, sonst е, `yje`/`yye` → ые.
 - Eine Taste `ts` kommt in der Tabelle nicht vor; ц entsteht nur über `c`.
 - Die Jotierungs- und Akzentregeln (#313, #306, `docs/urs/akzent-slawisch/akzent-slawisch.md`) und der Code dazu (`src/41-context.js`, `src/42-slawisch-akzent.js`) sind nicht gelesen. Sie gelten über diese Liste hinaus.
 

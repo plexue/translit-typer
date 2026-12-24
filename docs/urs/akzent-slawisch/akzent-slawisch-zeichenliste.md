@@ -125,7 +125,8 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 | `yo´`, `jo´`, `io´` | `ё` + U+0301 | bestätigt |
 | `yu´`, `ju´`, `iu´` | `ю` + U+0301 | bestätigt |
 | `ya´`, `ja´`, `ia´` | `я` + U+0301 | bestätigt |
-| `ye´`, `je´`, `ie´` | `е` + U+0301 | bestätigt |
+| `ie´` | `е` + U+0301 | bestätigt |
+| `ye´`, `je´` | `е` + U+0301 am Wortanfang, nach Vokal, `ь`, `ъ`; sonst `ье`, U+0301 auf `е` (ruYe) | bestätigt (Nutzer, Option A, 2026-12-24) |
 | `eh´` | `э` + U+0301 | bestätigt |
 | `yje´`, `yye´` | `ые`, Akut auf `е` | bestätigt (E24) |
 | `y´je` | `ы` + U+0301, dann `е` | bestätigt (E24) |
