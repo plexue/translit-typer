@@ -21,6 +21,7 @@ Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenst
 | HP-L6 | Breakpoints und Spalten? | Ab 1000 px drei Spalten: Spalte 1 Inhaltsverzeichnis (mitlaufend) und Kopfdaten (Region, Schreibrichtung, Variantenübersicht, Status); Spalte 2 Schnellstart, Erklärung, Hinweise, Links (H8); Spalte 3 Eingabetabelle. Von 700 bis 1000 px zwei Spalten: links Inhaltsverzeichnis, Kopfdaten und Text, rechts die Eingabetabelle. Unter 700 px eine Spalte, Inhaltsverzeichnis einklappbar oben; Reihenfolge: Kopfdaten, Schnellstart, Eingabetabelle, Erklärung, Hinweise, Links. | bestätigt (Nutzer, Option B, Option A, 2026-12-24); unter 700 px: bestätigt (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
 | HP-L7 | Quellen der Hilfeseite? | HS-W2 wird um den Abschnitt "Beispiele" (HS-W14) als Quelle des Schnellstarts erweitert. Die Änderung steht in `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2). | bestätigt (Nutzer, 2026-12-24); Änderung an `hilfe-und-schema.md` umgesetzt (Commit 491049b, 2026-12-24) | 2026-12-24 |
 | HP-L8 | Kopf über allen Spalten? | Schriftname, Sprache, Link "Zurück zum Typer", Schrift-Auswahl. | bestätigt (Nutzer, Option A) | 2026-12-24 |
+| HP-L9 | Bekommt die Hilfeseite einen Abschnitt Darstellung? | Nein. Der Abschnitt entfällt dauerhaft; Schriftart und Browsertest bleiben Einträge der Themendatei. Die URS kennt dafür keine Quelle (HS-W14 nennt nur Kopf, Hinweise, Regeln, Beispiele). | bestätigt (Nutzer, Option A) | 2026-12-24 |
 | HP-P1 | Gilt die Liste der zehn Pilotschriften (H11) neben HS-W9 (3)? | Nein. H11 ist abgelöst. Die Hilfeseiten der Bestandsschriften werden in 2.5.0 aus der URS umgestellt (HS-W9 (3)); für `armi` gilt HS-W9 (4). | bestätigt (Nutzer, Option A) | 2026-12-24 |
 
 ## Gestaltung der HTML-Seite
@@ -154,9 +155,9 @@ Offen (aus hilfedateien.md): siehe `hilfeseite-fragen.md`.
 - H19: Raster abgelöst durch HP-L2. H18: abgelöst durch HS-W8. H7: erweitert durch HP-L3.
 - Abgleich mit `docs/urs-allgemein/hilfe-und-schema.md` (Blob 2074b658ffc6ec9d6b82b1c048b8ed6bad708e98), 2026-12-24: HS-W8 löst ab (bestätigt, Nutzer): H1, H4 (teilweise: die Quelle ändert sich, die HTML-Ausgabe bleibt), H6 (teilweise: bei verschiedener Schrift volle Tabelle), H14, H15, H17, H18 sowie HE2, HE5, HE7 und HE9 (in HS-W8: Entscheidung 2, 5, 7 und 9 von `hilfeseiten.md`). H2: Das Format (statische HTML-Seite) bleibt; die Quelle ist nach HS-W2 die Zeichenliste samt Abschnitt "Hinweise" statt der Markdown-Datei. H11 (zehn Pilotschriften): in HS-W8 nicht genannt.
 - H11: abgelöst durch HP-P1.
+- HP-L3, Teil Darstellung: durch HP-L9 endgültig.
 
 ## Offene Punkte
 
-- Abschnitt Darstellung: URS-Quelle fehlt (HP-L3).
 - HE1 bis HE9: Datum je Eintrag fehlt (README, Abschnitt Kennungen); Entscheidung offen, da wörtlich übernommen.
 - Weitere Fragen: siehe `hilfeseite-fragen.md`.
