@@ -5,6 +5,7 @@ const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein } = require("./u
 const SCHEMA_VERSION = 1;
 const root = path.join(__dirname, "..");
 const hex = (s) => String.fromCodePoint(parseInt(s, 16));
+const INLINE = ["*", "~", "`", "_"];
 
 function leseTonziffer(regel, meld) {
   const wert = (name) => {
@@ -32,6 +33,11 @@ function leseTonziffer(regel, meld) {
   let first = "";
   for (let d = Number(bis[1]); d <= Number(bis[2]); d++) first += d;
   return { digits, after: { ranges, chars }, double: { first, second: zweite }, suppress: unterdr };
+}
+
+function markdownReserviert(map) {
+  const keys = Object.keys(map);
+  return INLINE.filter((c) => keys.some((k) => k.startsWith(c) || k.endsWith(c)));
 }
 
 function erzeugeSchema(thema, liste) {
@@ -72,6 +78,8 @@ function erzeugeSchema(thema, liste) {
   schema.bufferUnit = kopf.puffereinheit;
   schema.map = map;
   if (ruleType !== null) { schema.ruleType = ruleType; schema.rules = rules; }
+  const belegt = markdownReserviert(map);
+  if (belegt.length) schema.markdownReserved = belegt;
   schema.examples = thema.beispiele.map((b) => b.eingabe);
   if (thema.hinweise.length) schema.notes = thema.hinweise.map((h) => h.text).join(" \u00b7 ");
   return { schema, meldungen };
@@ -95,7 +103,7 @@ function erzeugeDatei(themaPfad) {
   return { thema, liste, schema: r.schema, meldungen };
 }
 
-module.exports = { erzeugeSchema, serialisiere, erzeugeDatei };
+module.exports = { erzeugeSchema, serialisiere, erzeugeDatei, markdownReserviert };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
