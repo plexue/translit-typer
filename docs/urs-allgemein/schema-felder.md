@@ -111,5 +111,5 @@ Typen, deren Daten im Code als Konstanten stehen und nur über `map` in das Sche
 - `bufferUnit` kommt im gelesenen Code nicht vor; der Wert wird vom Generator aus dem Kopf der Themendatei geschrieben (SS-F3).
 - Die Kennungen mit `CTX` sind nicht vollständig gezählt (mindestens 36). Die frühere Angabe "29 Kennungen außerhalb von `mhr` und `mrj`" galt nur für `src/41-context.js` und ist berichtigt.
 - Herkunft von `upper`, `upperMid`, `noCase`, `finalSigma`, `vocalize`, `latinOut` und `vowelsDefault`: in HS-W14 nicht genannt, nicht entschieden.
-- Parameter in `rules` außer Regeltyp 15: nicht festgelegt (HS-W6, Entwurf).
+- Parameter in `rules` außer Regeltyp 11 (SS-F32) und 15: nicht festgelegt (HS-W6, Entwurf).
 - Köpfe der Themendateien: Nur `docs/urs/lisu/lisu.md` ist im Format HS-W14; Generator-Termin: HS-W9 (4) und (5).
