@@ -38,6 +38,8 @@ function statusUndStand(zeilen) {
   return { status: [...status], stand: daten.sort().pop() || "" };
 }
 
+const eingabeZelle = (z) => z.eingaben.length ? z.eingaben.join(", ") : (z.regel && z.regel.art === "regeltyp" ? z.regel.text : "-");
+
 function seite(thema, liste, lang) {
   const L = LANGS[lang], k = thema.kopf, meldungen = [];
   if (liste.varianten.length !== 1) meldungen.push("Zeichenliste: genau ein Abschnitt erwartet, gefunden " + liste.varianten.length + " (Varianten werden noch nicht erzeugt, HS-W10)");
@@ -53,7 +55,7 @@ function seite(thema, liste, lang) {
     "## " + L.quick, "", "| " + L.input + " | " + L.output + " |", "|---|---|"];
   for (const b of thema.beispiele.slice(0, 3)) out.push("| " + esc(b.eingabe) + " | " + esc(b.ausgabe) + " |");
   out.push("", "## " + L.table, "", "| " + [L.input, L.sign, L.ipa, L.example].join(" | ") + " |", "|---|---|---|---|");
-  for (const z of zeilen) out.push("| " + [z.eingaben.length ? z.eingaben.join(", ") : "-", z.zeichen, z.ipa, z.beispiel].map(esc).join(" | ") + " |");
+  for (const z of zeilen) out.push("| " + [eingabeZelle(z), z.zeichen, z.ipa, z.beispiel].map(esc).join(" | ") + " |");
   out.push("", "## " + L.notes, "");
   for (const h of thema.hinweise) out.push("- " + h.text);
   out.push("", "<!-- " + L.gen + " -->", "");
