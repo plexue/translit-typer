@@ -11,7 +11,9 @@
     "build:editor": "node tools/build-editor.js",
     "check:editor": "node tools/build-editor.js --check",
     "schema": "node tools/schema-erzeugen.js docs/urs/lisu/lisu.md",
-    "schema:check": "node tools/schema-erzeugen.js docs/urs/lisu/lisu.md --check"
+    "schema:check": "node tools/schema-erzeugen.js docs/urs/lisu/lisu.md --check",
+    "manifest": "node tools/manifest-erzeugen.js",
+    "manifest:check": "node tools/manifest-erzeugen.js --check"
   },
   "version": "1.8.7",
   "license": "MIT",
