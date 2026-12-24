@@ -1,0 +1,92 @@
+"use strict";
+const fs = require("fs"), path = require("path");
+const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein } = require("./urs-lesen.js");
+
+const SCHEMA_VERSION = 1;
+const root = path.join(__dirname, "..");
+
+function erzeugeSchema(thema, liste) {
+  const meldungen = [];
+  const meld = (zeile, text) => meldungen.push({ zeile, text });
+  const kopf = thema.kopf;
+  const ausgelassen = [];
+  if (kopf.schemaIds.length !== 1) meld(1, "Kopf: genau eine Schema-Id erwartet, gefunden " + kopf.schemaIds.length + " (SS-F29)");
+  else if (kopf.schemaIds[0].variante) meld(kopf.schemaIds[0].zeile, "Schema-Id mit Variante wird noch nicht erzeugt (SS-F29)");
+  if (kopf.varianten.length || kopf.variantentitel !== null) meld(1, "Variante und Variantentitel werden noch nicht erzeugt (SS-F29)");
+  if (liste.varianten.length !== 1) meld(1, "Zeichenliste: genau ein Abschnitt erwartet, gefunden " + liste.varianten.length + " (SS-F29)");
+  const map = {};
+  for (const v of liste.varianten) {
+    if (grossKlein(v).some((x) => x.exakt)) meld(v.zeile, "Gro\u00df- und Kleinschreibung (exakte Eingabe) wird noch nicht erzeugt (SS-F29)");
+    for (const z of v.zeilen) {
+      if (z.formen.length) { meld(z.zeile, "Positionsformen werden noch nicht erzeugt (Zeichenliste Zeile " + z.zeile + ")"); continue; }
+      if (z.regel.art === "regeltyp") { if (!ausgelassen.includes(z.regel.typ)) ausgelassen.push(z.regel.typ); continue; }
+      if (z.regel.art !== "direkt") continue;
+      for (const e of z.eingaben) {
+        const key = e.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(map, key)) meld(z.zeile, "Eingabe `" + e + "` kommt mehrfach vor (Zeichenliste Zeile " + z.zeile + ")");
+        else map[key] = z.zeichen;
+      }
+    }
+  }
+  ausgelassen.sort((a, b) => a - b);
+  if (meldungen.length) return { schema: null, meldungen, ausgelassen };
+  const schema = { id: kopf.schemaIds[0].id, label: kopf.bezeichnung, region: kopf.region, scriptGroup: kopf.schriftgruppe, schemaVersion: SCHEMA_VERSION };
+  if (kopf.richtung === "rechts-nach-links") schema.rtl = true;
+  if (kopf.richtung === "vertikal") schema.vertical = true;
+  schema.bufferUnit = kopf.puffereinheit;
+  schema.map = map;
+  schema.examples = thema.beispiele.map((b) => b.eingabe);
+  if (thema.hinweise.length) schema.notes = thema.hinweise.map((h) => h.text).join(" \u00b7 ");
+  return { schema, meldungen, ausgelassen };
+}
+
+function serialisiere(schema) {
+  return JSON.stringify(schema, null, 2) + "\n";
+}
+
+function erzeugeDatei(themaPfad) {
+  const thema = leseThemaDatei(themaPfad);
+  const listePfad = themaPfad.replace(/\.md$/, "-zeichenliste.md");
+  const meldungen = thema.meldungen.slice();
+  let liste = { varianten: [], meldungen: [] };
+  if (fs.existsSync(listePfad)) {
+    liste = leseDatei(listePfad);
+    meldungen.push(...liste.meldungen, ...pruefeRegeltypen(thema, liste, themaPfad));
+  } else meldungen.push({ datei: listePfad, zeile: 1, text: "Zeichenliste fehlt" });
+  const r = erzeugeSchema(thema, liste);
+  for (const m of r.meldungen) meldungen.push({ datei: themaPfad, zeile: m.zeile, text: m.text });
+  return { thema, liste, schema: r.schema, ausgelassen: r.ausgelassen, meldungen };
+}
+
+module.exports = { erzeugeSchema, serialisiere, erzeugeDatei };
+
+if (require.main === module) {
+  const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
+  const args = process.argv.slice(2);
+  const pruefen = args.includes("--check");
+  const dateien = args.filter((a) => a !== "--check");
+  if (!dateien.length) { console.log(rot("Aufruf: node tools/schema-erzeugen.js <thema.md> ... [--check]")); process.exit(2); }
+  let fehler = 0;
+  for (const d of dateien) {
+    const r = erzeugeDatei(d);
+    if (r.meldungen.length || !r.schema) {
+      console.log(rot(d + ": " + r.meldungen.length + " Meldung(en), kein Schema erzeugt"));
+      for (const m of r.meldungen) console.log(rot("  " + path.basename(m.datei) + " Zeile " + m.zeile + ": " + m.text));
+      fehler += Math.max(1, r.meldungen.length);
+      continue;
+    }
+    const ziel = path.join(root, "src", "schemes", r.schema.id + ".json");
+    const text = serialisiere(r.schema);
+    if (pruefen) {
+      const gleich = fs.existsSync(ziel) && fs.readFileSync(ziel, "utf8") === text;
+      console.log(gleich ? gruen("OK: " + path.relative(root, ziel) + " entspricht der URS") : rot("ABWEICHUNG: " + path.relative(root, ziel) + " entspricht nicht der URS"));
+      if (!gleich) fehler++;
+    } else {
+      fs.mkdirSync(path.dirname(ziel), { recursive: true });
+      fs.writeFileSync(ziel, text, "utf8");
+      console.log(gruen(path.relative(root, ziel) + " geschrieben (" + Object.keys(r.schema.map).length + " Zuordnungen, " + r.schema.examples.length + " Beispiele)"));
+    }
+    if (r.ausgelassen.length) console.log("  Hinweis: Regeltyp " + r.ausgelassen.join(", ") + " wird noch nicht erzeugt (SS-F29)");
+  }
+  process.exit(fehler ? 1 : 0);
+}
