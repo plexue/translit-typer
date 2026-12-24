@@ -79,6 +79,25 @@ E4, E6 bis E12 und E18 bis E20 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 - Umsetzung der Kontextregeln (`y`, `yy`, `e` am Wortanfang): wie Gagausisch (`CTX.gag`) und Tschetschenisch (`CTX.ce`) über `CTX.<id>` in `convertGeneric` (`src/49-generic.js`), in einer neuen Datei `src/42f-karatschai-balkarisch.js` (Name frei, 42c bis 42e belegt; Annahme). Die Engine zählt auch den Bindestrich als Wortanfang; damit ergibt `e` nach einem Bindestrich э (F7, Option A), ohne eigene Prüfung. `CTX.krc` mit `e` besteht bereits in `src/41-context.js`.
 - Die Bedingung aus E13 (Variante nach #246) entfällt mit E19.
 
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Stand: 2026-12-24. Status: Entwurf (aus `src/42f-karatschai-balkarisch.js`, `src/41-context.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E7, E8, E20. Die Einordnung in einen Regeltyp ersetzt für `krc` die Zurückstellung in E18 (Abweichung, noch nicht entschieden).
+
+Mengen (`sets`): keine benannte Menge. `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). Menge für `vowelAfter` (Eingabezeichen): a e i o u ı İ ä ö ü а е ё и о у ы э ю я. Der Code enthält İ (U+0130); E7 nennt es nicht.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `e` | 1 | `wordStart` | э |
+| `e` | 2 | (immer) | е |
+| `y` | 1 | `vowelBefore` (`exceptBefore` = w); `vowelAfter` | й |
+| `y` | 2 | (immer) | ы |
+| `yy` | 1 | `wordStart`; `vowelBefore` (`exceptBefore` = w) | йы |
+| `yy` | 2 | (immer) | ый |
+
+Hinweise: `wordStart` zählt auch nach einem Bindestrich (E8). `exceptBefore` überspringt `\` und vergleicht das Eingabezeichen ohne Beachtung der Groß- und Kleinschreibung. `vowelAfter` prüft nur das Zeichen unmittelbar nach `y`. Ein `w` vor `y` zählt nicht als Vokalbuchstabe (E7).
+
 ## Offene Punkte
 
 Siehe `karatschai-balkarisch-fragen.md`.
