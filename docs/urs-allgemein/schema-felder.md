@@ -1,0 +1,89 @@
+# Felder der Schemadatei und des Manifests
+
+Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F17 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F18), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14), `docs/urs/schemaliste/schemaliste.md`.
+
+Quellen, vollständig gelesen am 2026-12-24 (Stand `main` 1880c023): `src/49-generic.js`, `src/47-interface.js`, `src/47l-variants.js`, `src/50-helpers.js` und 36 Dateien mit Konvertern (`src/03-thai-lao.js`, `src/06-hangul.js`, `src/07-kana.js`, `src/09-nko.js`, `src/10-adlam.js`, `src/14-bassa.js`, `src/15-garay.js`, `src/18-medefaidrin.js`, `src/21-philippine.js`, `src/22-nusantara.js`, `src/23-myanmar-khmer.js`, `src/24-tai.js`, `src/25-near-east.js`, `src/26-tibetan.js`, `src/27-sinhala.js`, `src/29c-kitab.js`, `src/31-bopomofo-lisu.js`, `src/32-cyrillic-kartvelian.js`, `src/44-abugida-engine.js`, `src/45-telex-engine.js` und die Dateien `src/35a-` bis `src/35z-` aus `docs/urs/schemaliste/schemaliste.md` SL5). Nicht gelesen: `src/41-context.js`, `src/33-south-asia-more.js` (`buildIndic`), `src/43-keysof.js`; Ausschnitt: `src/47h-vowels-register.js`, `src/42-slawisch-akzent.js`.
+
+## Manifest
+
+| Feld | Typ | Pflicht | Standard | Quelle | Status |
+|---|---|---|---|---|---|
+| `schemaVersion` | ganze Zahl | ja | - | SS-F13, SS-F4 | bestätigt |
+| `schemes` | Liste von Einträgen, Reihenfolge wie `docs/urs/schemaliste/schemaliste.md` | ja | - | SS-F14, SS-F15 | bestätigt |
+| `regions` | Liste von Namen | ja | - | SS-F15 | bestätigt |
+| `scriptGroups` | Liste von Namen | ja | - | SS-F15 | bestätigt |
+
+Eintrag in `schemes`:
+
+| Feld | Typ | Pflicht | Standard | Quelle | Status |
+|---|---|---|---|---|---|
+| `id` | Zeichenkette | ja | - | SS-F12 | bestätigt |
+| `label` | Zeichenkette | ja | - | SS-F8 | bestätigt |
+| `region` | Name aus `regions` | ja | - | SS-F8, SS-F15 | bestätigt |
+| `scriptGroup` | Name aus `scriptGroups` | ja | - | SS-F8, SS-F15 | bestätigt |
+| `builtin` | Wahrheitswert (Bestandsschrift ohne Schemadatei) | nein | `false` | SS-F17 | bestätigt |
+
+## Schemadatei: Kopf
+
+| Feld | Typ | Pflicht | Quelle | Status |
+|---|---|---|---|---|
+| `id` | Zeichenkette | ja | SS-F16 | bestätigt |
+| `label` | Zeichenkette | ja | SS-F16 | bestätigt |
+| `region` | Name | ja | SS-F16 | bestätigt |
+| `scriptGroup` | Name | ja | SS-F16 | bestätigt |
+| `schemaVersion` | ganze Zahl | ja | SS-F13, SS-F16 | bestätigt |
+
+## Schemadatei: Felder
+
+| Feld | Typ | Standard | Code-Name | Quelle | Status |
+|---|---|---|---|---|---|
+| `map` | Objekt Eingabe zu Ausgabe | - | `map` | SS-F7 | bestätigt |
+| `upper` | Objekt Eingabe zu Ausgabe für Großschreibung | fehlt | `upper` | SS-F7 | bestätigt |
+| `upperMid` | Wahrheitswert | `false` | `upperMid` | SS-F7 | bestätigt |
+| `noCase` | Wahrheitswert | `false` | `noCase` | SS-F7 | bestätigt |
+| `finalSigma` | Wahrheitswert | `false` | `finalSigma` | SS-F7 | bestätigt |
+| `type` | Zeichenkette (Konverter-Typ, HS-W6) | fehlt = nur direkte Zuordnung | `type` | SS-F6, SS-F7 | bestätigt |
+| `rtl` | Wahrheitswert | `false` | `rtl` | SS-F3, SS-F7 | bestätigt |
+| `vertical` | Wahrheitswert | `false` | `vertical` | SS-F3, SS-F7 | bestätigt |
+| `bufferUnit` | `wort`, `silbe` oder `wort-auswahl` | `wort` | im Code nicht gelesen | SS-F1, SS-F3, E16 | bestätigt |
+| `variantTitle` | Zeichenkette | fehlt | `variantTitle` | SS-F9 | bestätigt |
+| `variants` | Liste von `{ key, label }`, erster Eintrag ist der Standard | fehlt | `variants` | SS-F5, SS-F9 | bestätigt |
+| `vocalize` | Wahrheitswert | `false` | `vocalize` | SS-F9 | bestätigt |
+| `latinOut` | Wahrheitswert | `false` | `latinOut` | SS-F9 | bestätigt |
+| `examples` | Liste von Zeichenketten | fehlt | `EXAMPLES` | SS-F9 | bestätigt |
+| `notes` | Zeichenkette | fehlt | `NOTES` | SS-F9 | bestätigt |
+| `exampleText` | Zeichenkette | fehlt | `EXAMPLE_TEXTS` | SS-F11 | bestätigt |
+| `rules` | Objekt (Parameter des Regeltyps) | fehlt | `CTX` (nur `mhr`, `mrj`) | SS-F10 | bestätigt |
+| `markdownReserved` | Liste der belegten Markdown-Zeichen | fehlt | neu | E13 | bestätigt |
+| `data` | Objekt (Konverterdaten, Aufbau je Typ im nächsten Abschnitt) | fehlt | je Typ verschieden | SS-F18 | bestätigt (Nutzer, Option A, 2026-12-24) |
+
+## Konverterdaten (`data`) je Typ
+
+Die Namen in `data` sind die Feldnamen aus dem Code. Abgeleitete Felder (`keys`, `ckeys`, `vkeys`, `fkeys`, `skeys`, `keysOf`) stehen nicht in der Schemadatei (SS-F18). Status aller Zeilen: Annahme (Lesen des Codes am 2026-12-24).
+
+| Typ | Schemata | Felder in `data` | Datei |
+|---|---|---|---|
+| `rota` | `th`, `lo` | `rota` (Taste zu Liste von Zeichen), `ng` (Zeichen), `zwsp` (Wahrheitswert, nur `th`) | `src/03-thai-lao.js` |
+| `kana` | `hira`, `kata` | `kana` (Tabelle), `kata` (Wahrheitswert) | `src/07-kana.js` |
+| `cmap` | `he`, `ar`, `syr`, `sam`, `man`, `phn`, `uga`, `peo`, `armi` | keine; Zuordnung steht in `map` | `src/25-near-east.js`, `src/35w-imperial-aramaic.js` |
+| `phil` | `bay`, `hnn`, `buh`, `tbw` | `cons`, `vow`, `si`, `su`, `kill` | `src/21-philippine.js` |
+| `abugida` | Schriften der Abugida-Engine (nicht gelesen) | `cons`, `vow` (Liste aus Anlautzeichen und Vokalzeichen), `signs`, `startAlt`, `punct`, `virama`, `finalVirama`, `range`, `addak`, `conjAlt`, `tippi` | `src/44-abugida-engine.js` |
+| `ntl` | `ntl` | `cons`, `pre`, `post`, `fin`, `tone`, `short` | `src/24-tai.js` |
+| `tham` | `tth` | `cons`, `vow`, `sign`, `sakot`, `dig` | `src/24-tai.js` |
+| `myanmar` | `my` | `cons`, `vow`, `fin` | `src/23-myanmar-khmer.js` |
+| `khmer` | `km` | `cons`, `vow`, `sign` | `src/23-myanmar-khmer.js` |
+| `sinhala` | `si` | `cons`, `ind`, `sign`, `hal`, `anu`, `vis` | `src/27-sinhala.js` |
+| `tibetan` | `bo` | `cons`, `sub`, `vow`, `sign`, `tsheg`, `shad`, `nyis`, `dig`, `marks`; die Mengen `TB_PREFIX`, `TB_SUPER`, `TB_SUB` stehen im Code | `src/26-tibetan.js` |
+| `thaana` | `thaa` | `cons`, `vow`, `sukun`, `alifu`, `punct` | `src/25-near-east.js` |
+| `nusa` | `jv`, `ban`, `sun`, `rej`, `bug` | `cons`, `murda`, `ind`, `sign`, `fin`, `vir`, `med`, `dig`, `punct`, `indE`, `dropCoda` | `src/22-nusantara.js` |
+
+Typen, deren Daten im Code als Konstanten stehen und nur über `map` in das Schema kommen (Beispiele: `hangul`, `adlam`, `bassa`, `nko`, `medef`, `garay`, `cprt`, `otk`, `todhri`, `perso`, `kitab`, `wolofal`, `hausa`, `jawipegon`, `xej`, `paiboon`): Das Format der Zusatzdaten ist offen.
+
+## Offene Punkte
+
+- `vowelsDefault` (`sw`) steht in keiner SS-Entscheidung; es ist nicht entschieden, ob es ein Feld der Schemadatei wird.
+- `src/33-south-asia-more.js` (`buildIndic`) ist nicht gelesen; die Schriften des Typs `abugida` und ihre Datenfelder sind nicht vollständig belegt.
+- Zusatzdaten der Typen mit Konstanten im Code (siehe oben) und die Varianten-Tabelle von `xej` (`XEJ_LINXIA`) haben noch kein Format in `data`.
+- `bufferUnit` kommt im gelesenen Code nicht vor; der Wert wird vom Generator aus dem Kopf der Themendatei geschrieben (SS-F3).
+- Kontextregeln `rules` für die 29 Kennungen außerhalb von `mhr` und `mrj` (SS-F10): nicht entschieden.
+- `src/41-context.js` und `src/43-keysof.js` sind nicht gelesen.
