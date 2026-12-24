@@ -37,6 +37,22 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 - Die Quelle nennt weitere Umschriftsysteme (ISO 9 und andere); sie sind nicht übernommen.
 - Beispiele fehlen, bis Quellen dafür gelesen sind.
 
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Stand: 2026-12-24. Status: Entwurf (aus `src/42a-bulgarisch-jo.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regel: E33 in `docs/urs-1.8.4/akzent-vor-vokal.md`.
+
+Mengen (`sets`): `vokale` = а е и о у ъ ю я.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `jo`, `yo` | 1 | `letterBeforeExcept` = `vokale` | ьо |
+
+Trifft kein Fall zu (Wortanfang, Vokal oder Nichtbuchstabe davor), gilt die kürzere Eingabe: `jo` ergibt й plus о, `yo` ergibt ъ plus о (E33). Ь und Й davor zählen als Konsonanten (Ist-Stand, in E33 offen).
+
+Nicht Teil von Regeltyp 15: `´` und der Backtick vor einem Vokal (E32) setzen U+0300 in einer Nachbearbeitung (`src/48c-slawisch-akzent-vor.js`). `´` und der Backtick hinter einem Vokal der Menge `vokale` ergeben U+0300 (E15, E17); diese Funktion steht in `src/42-slawisch-akzent.js` und folgt mit den Akzentregeln von `ru`, `be`, `mk`.
+
 ## Offene Punkte
 
 Siehe `bulgarisch-fragen.md`.
