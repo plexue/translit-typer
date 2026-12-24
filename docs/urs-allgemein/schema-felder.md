@@ -1,6 +1,6 @@
 # Felder der Schemadatei und des Manifests
 
-Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F17 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F18), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14), `docs/urs/schemaliste/schemaliste.md`.
+Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F19 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F19), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14), `docs/urs/schemaliste/schemaliste.md`.
 
 Quellen, vollständig gelesen am 2026-12-24 (Stand `main` 1880c023): `src/49-generic.js`, `src/47-interface.js`, `src/47l-variants.js`, `src/50-helpers.js` und 36 Dateien mit Konvertern (`src/03-thai-lao.js`, `src/06-hangul.js`, `src/07-kana.js`, `src/09-nko.js`, `src/10-adlam.js`, `src/14-bassa.js`, `src/15-garay.js`, `src/18-medefaidrin.js`, `src/21-philippine.js`, `src/22-nusantara.js`, `src/23-myanmar-khmer.js`, `src/24-tai.js`, `src/25-near-east.js`, `src/26-tibetan.js`, `src/27-sinhala.js`, `src/29c-kitab.js`, `src/31-bopomofo-lisu.js`, `src/32-cyrillic-kartvelian.js`, `src/44-abugida-engine.js`, `src/45-telex-engine.js` und die Dateien `src/35a-` bis `src/35z-` aus `docs/urs/schemaliste/schemaliste.md` SL5). Zusätzlich vollständig gelesen am 2026-12-24: `src/01-indic.js` (`buildIndic`), `src/33-south-asia-more.js`, `src/41-context.js`, `src/43-keysof.js`. Ausschnitt: `src/47h-vowels-register.js`, `src/42-slawisch-akzent.js`.
 
@@ -77,14 +77,13 @@ Die Namen in `data` sind die Feldnamen aus dem Code. Abgeleitete Felder (`keys`,
 | `thaana` | `thaa` | `cons`, `vow`, `sukun`, `alifu`, `punct` | `src/25-near-east.js` |
 | `nusa` | `jv`, `ban`, `sun`, `rej`, `bug` | `cons`, `murda`, `ind`, `sign`, `fin`, `vir`, `med`, `dig`, `punct`, `indE`, `dropCoda` | `src/22-nusantara.js` |
 
-`mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp` sind im Code Kopien von `hi` mit eigenem `label` (`src/33-south-asia-more.js`). `keysOf` entsteht in `src/43-keysof.js` aus den Schlüsseln von `map`, nach Länge absteigend sortiert, und steht deshalb nicht in der Schemadatei (SS-F18).
+`mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp` sind im Code Kopien von `hi` mit eigenem `label` (`src/33-south-asia-more.js`). Ihre Daten stehen nach SS-F19 vollständig in der eigenen Schemadatei. `keysOf` entsteht in `src/43-keysof.js` aus den Schlüsseln von `map`, nach Länge absteigend sortiert, und steht deshalb nicht in der Schemadatei (SS-F18).
 
 Typen, deren Daten im Code als Konstanten stehen und nur über `map` in das Schema kommen (Beispiele: `hangul`, `adlam`, `bassa`, `nko`, `medef`, `garay`, `cprt`, `otk`, `todhri`, `perso`, `kitab`, `wolofal`, `hausa`, `jawipegon`, `xej`, `paiboon`): Das Format der Zusatzdaten ist offen.
 
 ## Offene Punkte
 
 - `vowelsDefault` (`sw`) steht in keiner SS-Entscheidung; es ist nicht entschieden, ob es ein Feld der Schemadatei wird.
-- Abugida-Zeichen stehen im Code als Devanagari-Basiswerte und werden in `buildIndic` um `off` verschoben (außer `ta` mit `native: true`). Offen: Die Datei speichert die aufgelösten Zeichen oder die Basiswerte mit Verschiebung. Für `mr` bis `anp` gilt dasselbe.
 - `range` entsteht in `buildIndic` aus `off` bzw. `lo` und `map` aus `cons`, den Anlautzeichen von `vow`, `signs`, `punct` und `^` für `virama`. Offen: Stehen beide in der Datei oder werden sie erzeugt?
 - `src/41-context.js` enthält Funktionen mit den Parametern (Wortanfang, nach Vokal, voriger Buchstabe) für 31 Kennungen. `ru` und `be` haben `e`, `ye`, `je`; `tt`, `myv`, `mdf` sind Kopien von `ru`; `el` hat `b`; 25 Kennungen (`uz`, `ky`, `tg` und 22 weitere, darunter `mhr`, `mrj`) haben nur `e` (Wortanfang `э`, sonst `е`). Offen: Wie beschreibt `rules` Funktionen als Parameter (SS-F10 deckt nur `mhr`, `mrj`)?
 - Zusatzdaten der Typen mit Konstanten im Code (siehe oben) und die Varianten-Tabelle von `xej` (`XEJ_LINXIA`) haben noch kein Format in `data`.
