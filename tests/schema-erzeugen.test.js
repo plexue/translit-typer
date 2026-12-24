@@ -171,3 +171,31 @@ test("lisu: Beispiele ergeben die URS-Ausgabe (SS-F31)", () => {
   }
   assert.equal(geprueft, 17);
 });
+
+const armiThema = path.join(dir, "docs", "urs", "imperial-aramaic", "imperial-aramaic.md");
+const armiJson = path.join(dir, "src", "schemes", "armi.json");
+
+test("armi: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F35, SS-F36)", () => {
+  assert.ok(fs.existsSync(armiJson), "Datei fehlt: " + armiJson);
+  const r = erzeugeDatei(armiThema);
+  assert.deepEqual(r.meldungen, []);
+  assert.equal(fs.readFileSync(armiJson, "utf8"), serialisiere(r.schema));
+  assert.equal(Object.keys(r.schema.map).length, 22);
+  assert.equal(r.schema.map.c, "\u{10851}");
+  assert.ok(!("C" in r.schema.map));
+  assert.equal(r.schema.rtl, true);
+  assert.equal(r.schema.examples.length, 3);
+  assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
+  assert.deepEqual(r.schema.markdownReserved, ["`"]);
+});
+
+test("armi: Beispiele ergeben die URS-Ausgabe (SS-F31, SS-F36)", () => {
+  const { SCHEMES } = require(path.join(dir, "engine.js"));
+  const r = erzeugeDatei(armiThema);
+  let geprueft = 0;
+  for (const b of r.thema.beispiele) {
+    assert.equal(SCHEMES.armi.convert(b.eingabe), b.ausgabe, b.eingabe);
+    geprueft++;
+  }
+  assert.equal(geprueft, 3);
+});
