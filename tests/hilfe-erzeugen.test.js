@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs"), path = require("path");
 const { dir } = require("./_helpers");
 const { zellen } = require("../tools/urs-lesen.js");
-const { erzeugeDatei } = require("../tools/hilfe-erzeugen.js");
+const { erzeugeDatei, seite } = require("../tools/hilfe-erzeugen.js");
 
 const THEMA = path.join(dir, "docs", "urs", "imperial-aramaic", "imperial-aramaic.md");
 const r = erzeugeDatei(THEMA, "de");
@@ -25,7 +25,23 @@ test("Hilfeseite armi: Tabelle entspricht der Zeichenliste", () => {
   const zeilen = r.liste.varianten[0].zeilen;
   const tab = tabelle(r.text, "## Umwandlungstabelle");
   assert.equal(tab.length, zeilen.length);
-  zeilen.forEach((z, i) => assert.deepEqual(tab[i], [z.eingaben.length ? z.eingaben.join(", ") : "-", z.zeichen, z.ipa, z.beispiel]));
+  zeilen.forEach((z, i) => assert.deepEqual(tab[i], [z.eingaben.length ? z.eingaben.join(", ") : (z.regel.art === "regeltyp" ? z.regel.text : "-"), z.zeichen, z.ipa, z.beispiel]));
+});
+
+test("Hilfeseite: Eingabezelle bei Regeltyp zeigt die Regel (HS-W5 (5))", () => {
+  const zeile = (eingaben, regel) => ({ eingaben, regel, zeichen: "x", ipa: "y", beispiel: "z", status: "Entwurf (2026-12-24)" });
+  const thema = {
+    kopf: { bezeichnung: "T", region: "Naher Osten", richtung: "links-nach-rechts" },
+    hinweise: [{ text: "H" }],
+    beispiele: [1, 2, 3].map((n) => ({ eingabe: "e" + n, ausgabe: "a" + n }))
+  };
+  const liste = { varianten: [{ zeilen: [
+    zeile([], { art: "regeltyp", text: "Regeltyp 11 (Tonziffer, Ziffer 1)" }),
+    zeile([], { art: "direkt", text: "-" }),
+    zeile(["a", "b"], { art: "direkt", text: "-" })
+  ] }] };
+  const t = seite(thema, liste, "de").text;
+  assert.deepEqual(tabelle(t, "## Umwandlungstabelle").map((x) => x[0]), ["Regeltyp 11 (Tonziffer, Ziffer 1)", "-", "a, b"]);
 });
 
 test("Hilfeseite armi: Schnellstart sind die ersten drei Beispiele, Hinweise stehen vollst\u00e4ndig da", () => {
