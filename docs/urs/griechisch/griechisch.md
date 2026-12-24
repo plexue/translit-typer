@@ -27,6 +27,21 @@ Datum: 30.11.2026. Status je Punkt in der Zeile. Gelesen am 30.11.2026: `src/00-
 - E13 bis E16 auf dem Branch `docs/griechisch-au-eu` (von `main` abgezweigt): Commit `d9107615d141a9e7e955f2543ef2fa8c23fc5b23` (E13 und E14; laut Werkzeug 22 hinzugefügt, 15 gelöscht), Commit `18510fbf8c06cf7a345a9ee377f5fc23a0d7ea9b` (E15 und E16; laut Werkzeug 23 hinzugefügt, 14 gelöscht), Commit `e862cbc` (`engine.js` und `tests/golden.json` neu erzeugt; laut Ausgabe des Nutzers 2 Dateien, 9 hinzugefügt, 9 gelöscht), letzter Commit `27549126f43d16360b4423c3ce1e55dc6d8acd11` (diese Datei). Über PR #30 nach `main` gemergt (laut Werkzeug gemergt am 30.11.2026 um 18:47 UTC, 4 Commits, 7 Dateien, 41 hinzugefügt, 26 gelöscht); Branch laut Nutzer gelöscht. Laut Nutzer auf diesem Branch: `npm test` 256 von 256 bestanden, Browsertest erfolgreich. Die Ausgabe von `git diff --numstat` liegt nicht vor (nicht belegt).
 - Nachtrag auf dem Branch `docs/griechisch-nachtrag` (von `main`): E15 bestätigt in dieser Datei und der Griechisch-Eingabe-Punkt in `TODO-1.8.2.md` aktualisiert.
 
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Stand: 2026-12-24. Status: Entwurf (aus `src/00a-greek.js`, `src/41-context.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regel: E2 in diesem Dokument.
+
+Mengen (`sets`): keine benannte Menge; `letterBeforeExcept` mit leerer Menge.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `b` | 1 | `letterBeforeExcept` = (leere Menge) | β |
+| `b` | 2 | (immer) | μπ |
+
+Hinweise: Das Zeichen davor ist der vorige Ausgabebuchstabe (`\p{L}`); am Wortanfang, nach Ziffer, Leerzeichen und Satzzeichen gilt Fall 2. Das Verhalten entspricht dem Ist-Stand, es gibt keine Änderung. Nicht Teil von Regeltyp 15: die Versalregeln (ΜΠ, ΟΥ, ΑΥ, ΕΥ) in `POSTPROCESS.el` (`src/48-punctuation.js`, nicht gelesen). Tsakonisch (`tsa`, `tsc`) erbt die Tabelle ohne Kontext: `b` ist dort immer β (E8).
+
 ## Offen
 
 - Weitere Diphthonge (ωυ und andere): ob sie eigene Tasten bekommen, ist offen.
