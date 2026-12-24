@@ -62,6 +62,23 @@ Kyrillisch (1957 bis 1993, 37 Buchstaben) und Latein (seit 1993, 31 Buchstaben, 
 | gagauz.online (Startseite) | Ausschnitt |
 | znayshov.com, laf.md, ACL-Anthology L18-1411, DBS-Bibel, KDU-PDF, dokumen.pub (Regeln der Orthographie 2014) | nicht gelesen (Abruf fehlgeschlagen) |
 
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Stand: 2026-12-24. Status: Entwurf (aus `src/42b-gagausisch.js` und `src/48d-gagausisch.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regel: F4 und Abschnitt B der Zeichenliste.
+
+Mengen (`sets`): keine benannte Menge. `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). Menge für `vowelAfter` (Eingabezeichen): a e i o u ı İ ä ö ü ê (Annahme, nicht in der URS genannt).
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `y` | 1 | `vowelBefore`; `vowelAfter` | й |
+| `y` | 2 | (immer) | ы |
+| `yy` | 1 | `wordStart`; `vowelBefore` | йы |
+| `yy` | 2 | (immer) | ый |
+
+Hinweise: `vowelAfter` prüft nur das Zeichen unmittelbar nach `y`; Groß- und Kleinschreibung zählt gleich. Das große İ wandelt der Konverter vor der Umwandlung zu I (`src/48d-gagausisch.js`), es erreicht Regeltyp 15 nicht. Die Nachbearbeitung für Kc und Kv (XEROX, QATAR) bleibt im Code.
+
 ## Offene Punkte
 
 Siehe gagausisch-fragen.md.
