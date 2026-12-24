@@ -4,12 +4,41 @@ const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein } = require("./u
 
 const SCHEMA_VERSION = 1;
 const root = path.join(__dirname, "..");
+const hex = (s) => String.fromCodePoint(parseInt(s, 16));
+
+function leseTonziffer(regel, meld) {
+  const wert = (name) => {
+    const p = regel.parameter.find((x) => x.name === name);
+    if (!p) meld(regel.zeile, "Regeltyp 11: Parameter " + name + " fehlt (SS-F32)");
+    return p ? p.wert : null;
+  };
+  const nichtLesbar = (name, w) => meld(regel.zeile, "Regeltyp 11: Parameter " + name + " nicht lesbar: " + w);
+  const zuordnung = wert("Zuordnung"), ausloeser = wert("Ausl\u00f6ser"), doppelton = wert("Doppelton"), unterdrueckung = wert("Unterdr\u00fcckung");
+  if ([zuordnung, ausloeser, doppelton, unterdrueckung].includes(null)) return null;
+  let ok = true;
+  const digits = {};
+  for (const m of zuordnung.matchAll(/`(\d)`\s+([^\s,]+)/g)) digits[m[1]] = m[2];
+  if (!Object.keys(digits).length || Object.values(digits).some((v) => [...v].length !== 1)) { nichtLesbar("Zuordnung", zuordnung); ok = false; }
+  const ranges = [];
+  const rest = ausloeser.replace(/U\+([0-9A-Fa-f]{4,6}) bis U\+([0-9A-Fa-f]{4,6})/g, (_, a, b) => { ranges.push([hex(a), hex(b)]); return ""; });
+  const chars = [...rest.matchAll(/U\+([0-9A-Fa-f]{4,6})/g)].map((m) => hex(m[1])).join("");
+  if (!ranges.length && !chars) { nichtLesbar("Ausl\u00f6ser", ausloeser); ok = false; }
+  const bis = /Ton (\d) bis (\d)/.exec(doppelton);
+  const zweite = [...doppelton.split("unmittelbar")[0].matchAll(/`(\d)`/g)].map((m) => m[1]).join("");
+  if (!bis || !zweite) { nichtLesbar("Doppelton", doppelton); ok = false; }
+  const unterdr = [...unterdrueckung.split(" vor ")[0].matchAll(/`([^`]+)`/g)].map((m) => m[1]).join("");
+  if (!unterdr) { nichtLesbar("Unterdr\u00fcckung", unterdrueckung); ok = false; }
+  if (!ok) return null;
+  let first = "";
+  for (let d = Number(bis[1]); d <= Number(bis[2]); d++) first += d;
+  return { digits, after: { ranges, chars }, double: { first, second: zweite }, suppress: unterdr };
+}
 
 function erzeugeSchema(thema, liste) {
   const meldungen = [];
   const meld = (zeile, text) => meldungen.push({ zeile, text });
   const kopf = thema.kopf;
-  const ausgelassen = [];
+  const typen = [];
   if (kopf.schemaIds.length !== 1) meld(1, "Kopf: genau eine Schema-Id erwartet, gefunden " + kopf.schemaIds.length + " (SS-F29)");
   else if (kopf.schemaIds[0].variante) meld(kopf.schemaIds[0].zeile, "Schema-Id mit Variante wird noch nicht erzeugt (SS-F29)");
   if (kopf.varianten.length || kopf.variantentitel !== null) meld(1, "Variante und Variantentitel werden noch nicht erzeugt (SS-F29)");
@@ -19,7 +48,7 @@ function erzeugeSchema(thema, liste) {
     if (grossKlein(v).some((x) => x.exakt)) meld(v.zeile, "Gro\u00df- und Kleinschreibung (exakte Eingabe) wird noch nicht erzeugt (SS-F29)");
     for (const z of v.zeilen) {
       if (z.formen.length) { meld(z.zeile, "Positionsformen werden noch nicht erzeugt (Zeichenliste Zeile " + z.zeile + ")"); continue; }
-      if (z.regel.art === "regeltyp") { if (!ausgelassen.includes(z.regel.typ)) ausgelassen.push(z.regel.typ); continue; }
+      if (z.regel.art === "regeltyp") { if (!typen.includes(z.regel.typ)) typen.push(z.regel.typ); continue; }
       if (z.regel.art !== "direkt") continue;
       for (const e of z.eingaben) {
         const key = e.toLowerCase();
@@ -28,16 +57,24 @@ function erzeugeSchema(thema, liste) {
       }
     }
   }
-  ausgelassen.sort((a, b) => a - b);
-  if (meldungen.length) return { schema: null, meldungen, ausgelassen };
+  let ruleType = null, rules = null;
+  for (const t of typen.sort((a, b) => a - b)) {
+    if (t !== 11) { meld(1, "Regeltyp " + t + " wird noch nicht erzeugt (SS-F29)"); continue; }
+    const regel = thema.regeln.find((r) => r.typ === 11);
+    if (!regel) { meld(1, "Regeltyp 11 steht in der Zeichenliste, aber der Abschnitt Regeln fehlt (SS-F32)"); continue; }
+    ruleType = 11;
+    rules = leseTonziffer(regel, meld);
+  }
+  if (meldungen.length) return { schema: null, meldungen };
   const schema = { id: kopf.schemaIds[0].id, label: kopf.bezeichnung, region: kopf.region, scriptGroup: kopf.schriftgruppe, schemaVersion: SCHEMA_VERSION };
   if (kopf.richtung === "rechts-nach-links") schema.rtl = true;
   if (kopf.richtung === "vertikal") schema.vertical = true;
   schema.bufferUnit = kopf.puffereinheit;
   schema.map = map;
+  if (ruleType !== null) { schema.ruleType = ruleType; schema.rules = rules; }
   schema.examples = thema.beispiele.map((b) => b.eingabe);
   if (thema.hinweise.length) schema.notes = thema.hinweise.map((h) => h.text).join(" \u00b7 ");
-  return { schema, meldungen, ausgelassen };
+  return { schema, meldungen };
 }
 
 function serialisiere(schema) {
@@ -55,7 +92,7 @@ function erzeugeDatei(themaPfad) {
   } else meldungen.push({ datei: listePfad, zeile: 1, text: "Zeichenliste fehlt" });
   const r = erzeugeSchema(thema, liste);
   for (const m of r.meldungen) meldungen.push({ datei: themaPfad, zeile: m.zeile, text: m.text });
-  return { thema, liste, schema: r.schema, ausgelassen: r.ausgelassen, meldungen };
+  return { thema, liste, schema: r.schema, meldungen };
 }
 
 module.exports = { erzeugeSchema, serialisiere, erzeugeDatei };
@@ -86,7 +123,6 @@ if (require.main === module) {
       fs.writeFileSync(ziel, text, "utf8");
       console.log(gruen(path.relative(root, ziel) + " geschrieben (" + Object.keys(r.schema.map).length + " Zuordnungen, " + r.schema.examples.length + " Beispiele)"));
     }
-    if (r.ausgelassen.length) console.log("  Hinweis: Regeltyp " + r.ausgelassen.join(", ") + " wird noch nicht erzeugt (SS-F29)");
   }
   process.exit(fehler ? 1 : 0);
 }
