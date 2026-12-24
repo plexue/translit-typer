@@ -36,6 +36,28 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 - Die Quelle nennt für viele Konsonanten harte und weiche Werte (zum Beispiel [b] oder [bʲ]); die Liste führt beide.
 - Beispiele fehlen, bis Quellen dafür gelesen sind.
 
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Stand: 2026-12-24. Status: Entwurf (aus `src/41-context.js`, `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E19, E30, J2 und J10 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
+
+Mengen (`sets`): `vokale` = а е ё и о у ы э ю я.
+
+Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `e` | 1 | `wordStart`; `vowelBefore` | э |
+| `e` | 2 | (immer) | е |
+| `ye`, `je` | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е |
+| `ye`, `je` | 2 | (immer) | ье |
+| `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
+| `jé`, `yé` (U+00E9) | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е + U+0301 |
+| `jé`, `yé` (U+00E9) | 2 | (immer) | ье + U+0301 |
+
+Hinweise: `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). Nach U+0301 gilt `wordStart`, darum ergibt `y´e` ы + U+0301 + э (E30). ь und ъ werden ohne Umwandlung in Kleinbuchstaben geprüft (Code, nicht ausgeführt). `tt`, `myv` und `mdf` erben `e`, `ye` und `je` von der alten Funktion, aber weder `´` noch `jé` und `yé`. Nicht Teil von Regeltyp 15: die direkten Zuordnungen `á`, `é`, `í`, `ó`, `ú`, `ý`, `eh` sowie `ja´`, `ju´`, `jo´` (Tabelle).
+
 ## Offene Punkte
 
 Siehe `russisch-fragen.md`.
