@@ -1,6 +1,6 @@
 # Felder der Schemadatei und des Manifests
 
-Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F24 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F24), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14, HS-W18, HS-W19), `docs/urs/schemaliste/schemaliste.md`. Ergänzt 2026-12-24: SS-F25 bis SS-F28 und SS-F30 (Annahme). Ergänzt 2026-12-24: SS-F32 (Annahme). Ergänzt 2026-12-24: SS-F33 (Annahme). Ergänzt 2026-12-24: SS-F34 (Annahme).
+Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F24 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F24), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14, HS-W18, HS-W19), `docs/urs/schemaliste/schemaliste.md`. Ergänzt 2026-12-24: SS-F25 bis SS-F28 und SS-F30 (Annahme). Ergänzt 2026-12-24: SS-F32 (Annahme). Ergänzt 2026-12-24: SS-F33 (Annahme). Ergänzt 2026-12-24: SS-F34 (Annahme). Ergänzt 2026-12-24: SS-F35 (Annahme).
 
 Quellen, vollständig gelesen am 2026-12-24 (Stand `main` 1880c023): `src/49-generic.js`, `src/47-interface.js`, `src/47l-variants.js`, `src/50-helpers.js` und 36 Dateien mit Konvertern (`src/03-thai-lao.js`, `src/06-hangul.js`, `src/07-kana.js`, `src/09-nko.js`, `src/10-adlam.js`, `src/14-bassa.js`, `src/15-garay.js`, `src/18-medefaidrin.js`, `src/21-philippine.js`, `src/22-nusantara.js`, `src/23-myanmar-khmer.js`, `src/24-tai.js`, `src/25-near-east.js`, `src/26-tibetan.js`, `src/27-sinhala.js`, `src/29c-kitab.js`, `src/31-bopomofo-lisu.js`, `src/32-cyrillic-kartvelian.js`, `src/44-abugida-engine.js`, `src/45-telex-engine.js` und die Dateien `src/35a-` bis `src/35z-` aus `docs/urs/schemaliste/schemaliste.md` SL5). Zusätzlich vollständig gelesen am 2026-12-24: `src/01-indic.js` (`buildIndic`), `src/33-south-asia-more.js`, `src/41-context.js`, `src/43-keysof.js`, `src/42-slawisch-akzent.js`, `src/42a-bulgarisch-jo.js`, `src/42b-gagausisch.js`, `src/42c-tschetschenisch.js`, `src/42d-awarisch.js`, `src/42e-tsesisch.js`, `src/42f-karatschai-balkarisch.js`. Ausschnitt: `src/47h-vowels-register.js`, `script.js` und `src/35r-swahili-ajami.js` (nur zu `vowelsDefault`), `src/35m-xiaoerjing.js` (nur zu `XEJ_LINXIA`).
 
@@ -56,7 +56,7 @@ Eintrag in `schemes`:
 | `notes` | Zeichenkette | fehlt | `NOTES` | SS-F9 | bestätigt |
 | `exampleText` | Zeichenkette | fehlt | `EXAMPLE_TEXTS` | SS-F11 | bestätigt |
 | `rules` | Objekt (Parameter des Regeltyps; bei Regeltyp 15 `sets` und `table`, HS-W19; bei Regeltyp 11 `digits`, `after`, `double`, `suppress`) | fehlt | `CTX` (Regeltyp 10: `mhr`, `mrj`; Regeltyp 15: übrige Kennungen mit `CTX`, außer Palochka) | SS-F10, SS-F22, SS-F32 | bestätigt; Aufbau bei Regeltyp 15: bestätigt (HS-W19); Werte je Schrift: Entwurf; Aufbau bei Regeltyp 11: Annahme (SS-F32) |
-| `markdownReserved` | Liste der belegten Markdown-Zeichen | fehlt | neu | E13 | bestätigt |
+| `markdownReserved` | Liste von Zeichenketten: die belegten Inline-Zeichen aus `*`, `~`, `` ` `` und `_`, je ein Zeichen, in dieser Reihenfolge; belegt heißt erstes oder letztes Zeichen eines Schlüssels von `map` (E18) | fehlt | neu | E13, E18, SS-F35 | bestätigt (Feld, E13); Ableitung: Annahme (SS-F35) |
 | `data` | Objekt (Konverterdaten, Aufbau je Typ im nächsten Abschnitt) | fehlt | je Typ verschieden | SS-F18 | bestätigt (Nutzer, Option A, 2026-12-24) |
 
 ## Abbildung URS zu Schemadatei
@@ -78,7 +78,7 @@ Status aller Zeilen: Annahme (Nutzer, 2026-12-24).
 | Beispiele, Spalte Eingabe | `examples` | SS-F25 |
 | `docs/beispieltexte/<region>/<id>.txt` | `exampleText` | SS-F11 |
 | Generator (nicht aus der URS) | `schemaVersion` | SS-F4 |
-| Generator, abgeleitet aus `map` | `markdownReserved` | E13, E18 |
+| Generator, abgeleitet aus `map` | `markdownReserved` | E13, E18, SS-F35 |
 | `schemaliste.md`, Tabelle "Regionen" | Manifest: `regions` | SL1, SS-F15 |
 | `schemaliste.md`, Tabelle "Schriftgruppen" | Manifest: `scriptGroups` | SL1, SS-F15 |
 | `schemaliste.md`, Tabelle "Schemata" (Reihenfolge, Bezeichnung, Region, Schriftgruppe) und Kopffelder der Schemadateien | Manifest: `schemes` mit `id`, `label`, `region`, `scriptGroup`; bei Ids ohne Schemadatei zusätzlich `builtin: true` | SL2, SL6, SS-F16, SS-F34 |
@@ -117,3 +117,4 @@ Typen, deren Daten im Code als Konstanten stehen und nur über `map` in das Sche
 - Herkunft von `upper`, `upperMid`, `noCase`, `finalSigma`, `vocalize`, `latinOut` und `vowelsDefault`: in HS-W14 nicht genannt, nicht entschieden.
 - Parameter in `rules` außer Regeltyp 11 (SS-F32) und 15: nicht festgelegt (HS-W6, Entwurf).
 - Köpfe der Themendateien: Nur `docs/urs/lisu/lisu.md` ist im Format HS-W14; Generator-Termin: HS-W9 (4) und (5).
+- `markdownReserved` bei Schemata, deren `map` die belegten Zeichen nicht vollständig enthält (E18: `xej`, `thp`, `th`, `lo`, `mnt`, `mnc`, `sib`, `tod`): Der Generator leitet das Feld dort nicht ab (SS-F35); der Abschnitt "Konverter-Schemata" in `docs/urs/editor/editor.md` ist nicht gelesen.
