@@ -143,7 +143,10 @@ function leseDatei(pfad) {
 
 const ABSCHNITTE = ["Kopf", "Hinweise", "Regeln", "Beispiele"];
 const BEISPIELE_KOPF = ["Eingabe", "Ausgabe", "Quelle", "Status"];
-const KOPF_FELDER = { "Bezeichnung": "bezeichnung", "Region": "region", "Schriftgruppe": "schriftgruppe" };
+const KOPF_FELDER = { "Bezeichnung": "bezeichnung", "Region": "region", "Schriftgruppe": "schriftgruppe", "Richtung": "richtung", "Puffereinheit": "puffereinheit", "Variantentitel": "variantentitel" };
+const KOPF_OPTIONAL = ["Puffereinheit", "Variantentitel"];
+const RICHTUNGEN = ["links-nach-rechts", "rechts-nach-links", "vertikal"];
+const PUFFEREINHEITEN = ["wort", "silbe", "wort-auswahl"];
 
 function abschnitte(zeilen, meld) {
   const out = {};
@@ -170,17 +173,25 @@ function leseKopf(ab, kopf, meld) {
       const s = /^`([^`]+)`(?:\s*\(([^)]+)\))?$/.exec(wert);
       if (s) kopf.schemaIds.push({ id: s[1], variante: s[2] || "", zeile: z.zeile });
       else meld(z.zeile, "Schema-Id nicht lesbar (erwartet `<id>` oder `<id>` (<Variante>)): " + wert);
+    } else if (feld === "Variante") {
+      const v = /^`([^`]+)`\s*\(([^)]+)\)$/.exec(wert);
+      if (!v) meld(z.zeile, "Variante nicht lesbar (erwartet `<key>` (<Name>)): " + wert);
+      else if (kopf.varianten.some((x) => x.key === v[1])) meld(z.zeile, "Variante `" + v[1] + "` kommt mehrfach vor");
+      else kopf.varianten.push({ key: v[1], name: v[2].trim(), zeile: z.zeile });
     } else if (KOPF_FELDER[feld]) {
       const k = KOPF_FELDER[feld];
       if (kopf[k] !== null) meld(z.zeile, feld + " kommt mehrfach vor");
       else {
         kopf[k] = wert;
         if (!wert) meld(z.zeile, feld + " ist leer");
+        else if (feld === "Richtung" && !RICHTUNGEN.includes(wert)) meld(z.zeile, "Richtung nicht lesbar (erwartet " + RICHTUNGEN.join(", ") + "): " + wert);
+        else if (feld === "Puffereinheit" && !PUFFEREINHEITEN.includes(wert)) meld(z.zeile, "Puffereinheit nicht lesbar (erwartet " + PUFFEREINHEITEN.join(", ") + "): " + wert);
       }
     }
   }
   if (!kopf.schemaIds.length) meld(ab.zeile, "Kopf: Zeile Schema-Id fehlt");
-  for (const f of Object.keys(KOPF_FELDER)) if (kopf[KOPF_FELDER[f]] === null) meld(ab.zeile, "Kopf: Zeile " + f + " fehlt");
+  for (const f of Object.keys(KOPF_FELDER)) if (!KOPF_OPTIONAL.includes(f) && kopf[KOPF_FELDER[f]] === null) meld(ab.zeile, "Kopf: Zeile " + f + " fehlt");
+  if (kopf.puffereinheit === null) kopf.puffereinheit = "wort";
 }
 
 function leseHinweise(ab, hinweise, meld) {
@@ -248,7 +259,7 @@ function leseThema(text, datei) {
   const meld = (zeile, t) => meldungen.push({ datei, zeile, text: t });
   const zeilen = text.replace(/\r\n/g, "\n").split("\n");
   const ab = abschnitte(zeilen, meld);
-  const thema = { kopf: { schemaIds: [], bezeichnung: null, region: null, schriftgruppe: null }, hinweise: [], regeln: [], beispiele: [], meldungen };
+  const thema = { kopf: { schemaIds: [], bezeichnung: null, region: null, schriftgruppe: null, richtung: null, puffereinheit: null, variantentitel: null, varianten: [] }, hinweise: [], regeln: [], beispiele: [], meldungen };
   for (const n of ["Kopf", "Hinweise", "Beispiele"]) if (!ab[n]) meld(1, "Abschnitt " + n + " fehlt");
   if (ab.Kopf) leseKopf(ab.Kopf, thema.kopf, meld);
   if (ab.Hinweise) leseHinweise(ab.Hinweise, thema.hinweise, meld);
