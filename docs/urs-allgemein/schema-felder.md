@@ -1,6 +1,6 @@
 # Felder der Schemadatei und des Manifests
 
-Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F24 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F24), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14, HS-W18, HS-W19), `docs/urs/schemaliste/schemaliste.md`. Ergänzt 2026-12-24: SS-F25 bis SS-F28 und SS-F30 (Annahme). Ergänzt 2026-12-24: SS-F32 (Annahme). Ergänzt 2026-12-24: SS-F33 (Annahme). Ergänzt 2026-12-24: SS-F34 (Annahme). Ergänzt 2026-12-24: SS-F35 (Annahme).
+Datum: 2026-12-24. Status: Entwurf; die Felder aus SS-F1 bis SS-F24 stehen als bestätigt, alles andere als Annahme. Bezug: `docs/urs-allgemein/schema-struktur.md` (SS-F1 bis SS-F24), `docs/urs/editor/editor.md` (E11 bis E13, E16), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W14, HS-W18, HS-W19), `docs/urs/schemaliste/schemaliste.md`. Ergänzt 2026-12-24: SS-F25 bis SS-F28 und SS-F30 (Annahme). Ergänzt 2026-12-24: SS-F32 (Annahme). Ergänzt 2026-12-24: SS-F33 (Annahme). Ergänzt 2026-12-24: SS-F34 (Annahme). Ergänzt 2026-12-24: SS-F35 (Annahme). Ergänzt 2026-12-24: SS-F36 (Annahme).
 
 Quellen, vollständig gelesen am 2026-12-24 (Stand `main` 1880c023): `src/49-generic.js`, `src/47-interface.js`, `src/47l-variants.js`, `src/50-helpers.js` und 36 Dateien mit Konvertern (`src/03-thai-lao.js`, `src/06-hangul.js`, `src/07-kana.js`, `src/09-nko.js`, `src/10-adlam.js`, `src/14-bassa.js`, `src/15-garay.js`, `src/18-medefaidrin.js`, `src/21-philippine.js`, `src/22-nusantara.js`, `src/23-myanmar-khmer.js`, `src/24-tai.js`, `src/25-near-east.js`, `src/26-tibetan.js`, `src/27-sinhala.js`, `src/29c-kitab.js`, `src/31-bopomofo-lisu.js`, `src/32-cyrillic-kartvelian.js`, `src/44-abugida-engine.js`, `src/45-telex-engine.js` und die Dateien `src/35a-` bis `src/35z-` aus `docs/urs/schemaliste/schemaliste.md` SL5). Zusätzlich vollständig gelesen am 2026-12-24: `src/01-indic.js` (`buildIndic`), `src/33-south-asia-more.js`, `src/41-context.js`, `src/43-keysof.js`, `src/42-slawisch-akzent.js`, `src/42a-bulgarisch-jo.js`, `src/42b-gagausisch.js`, `src/42c-tschetschenisch.js`, `src/42d-awarisch.js`, `src/42e-tsesisch.js`, `src/42f-karatschai-balkarisch.js`. Ausschnitt: `src/47h-vowels-register.js`, `script.js` und `src/35r-swahili-ajami.js` (nur zu `vowelsDefault`), `src/35m-xiaoerjing.js` (nur zu `XEJ_LINXIA`).
 
@@ -37,7 +37,7 @@ Eintrag in `schemes`:
 
 | Feld | Typ | Standard | Code-Name | Quelle | Status |
 |---|---|---|---|---|---|
-| `map` | Objekt Eingabe zu Ausgabe | - | `map` | SS-F7 | bestätigt |
+| `map` | Objekt Eingabe zu Ausgabe; Schlüssel in Kleinschreibung, bei exakten Eingaben (HS-W5 (4)) wie in der Zeichenliste | - | `map` | SS-F7, SS-F36 | bestätigt (Feld); Schlüssel: Annahme (SS-F36) |
 | `upper` | Objekt Eingabe zu Ausgabe für Großschreibung | fehlt | `upper` | SS-F7 | bestätigt |
 | `upperMid` | Wahrheitswert | `false` | `upperMid` | SS-F7 | bestätigt |
 | `noCase` | Wahrheitswert | `false` | `noCase` | SS-F7 | bestätigt |
@@ -72,7 +72,7 @@ Status aller Zeilen: Annahme (Nutzer, 2026-12-24).
 | Kopf, "Richtung" | `rtl`, `vertical` | SS-F3 |
 | Kopf, "Puffereinheit" | `bufferUnit` | SS-F3, SS-F26 |
 | Kopf, "Variante", "Variantentitel" | `variants`, `variantTitle` | SS-F27 |
-| Zeichenliste, Zeilen mit Regel "-" | `map` | HS-W5 (1) |
+| Zeichenliste, Zeilen mit Regel "-" | `map` | HS-W5 (1), HS-W5 (4), SS-F36 |
 | Zeichenliste, Zeilen mit Regeltyp | `ruleType`, `rules` | HS-W6, SS-F28 |
 | Hinweise | `notes` | SS-F9, SS-F30 |
 | Beispiele, Spalte Eingabe | `examples` | SS-F25 |

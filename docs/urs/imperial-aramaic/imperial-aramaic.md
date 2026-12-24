@@ -1,6 +1,6 @@
 # Imperial Aramaic (`armi`), Entscheidungen Version 1.8.1
 
-Stand: 2026-11-29 (Kopf, Hinweise, Beispiele und Entscheidung 8 neu, 2026-12-24). Status: bestätigt (alle Vorschläge A1 bis A6 angenommen am 2026-11-29).
+Stand: 2026-11-29 (Kopf, Hinweise, Beispiele und Entscheidung 8 neu, Regel 1 ergänzt, 2026-12-24). Status: bestätigt (alle Vorschläge A1 bis A6 angenommen am 2026-11-29).
 Schema-ID: `armi` (frei, vom Nutzer lokal bestätigt am 2026-11-29). Region: Naher Osten. Schriftgruppe: „Hebräisch, Syrisch und Verwandte“ (A5). Typ `cmap` wie Phönizisch (`phn`) in `src/25-near-east.js`; von rechts nach links.
 Block: U+10840 bis U+1085F, 31 vergebene Zeichen (U+10856 ist nicht vergeben). Einfache Buchstabenschrift ohne Groß- und Kleinschreibung: 22 Konsonantenbuchstaben, keine Vokalzeichen.
 Quellen: Unicode-Standard Kapitel 10.4 (nur als Auszug gelesen: 22 Konsonantenbuchstaben, keine Vokalzeichen), Unicode-Zeichendatenbank (Namen und Codepunkte, mit Python `unicodedata` in Unicode 15.0 geprüft), Wikipedia (Imperial Aramaic (Unicode block)), `src/25-near-east.js` (Eingabe von `phn`). Schriftart: Noto Sans Imperial Aramaic (bei Google Fonts vorhanden).
@@ -40,7 +40,7 @@ Quellen: Unicode-Standard Kapitel 10.4 (nur als Auszug gelesen: 22 Konsonantenbu
 
 ## Regeln (nach dem vorhandenen Konverter `convertCmap`)
 
-1. Von links nach rechts gilt die längste Übereinstimmung zuerst (`sh` vor `s`).
+1. Von links nach rechts gilt die längste Übereinstimmung zuerst (`sh` vor `s`). Bei gleicher Länge zählt zuerst der Text wie getippt, danach der Text in Kleinschreibung (SS-F36): `H` findet den Schlüssel `H`, `C` und `Sh` finden die Schlüssel `c` und `sh`.
 2. `\` verhindert die Übereinstimmung und wird nicht ausgegeben (`s\h` ergibt SAMEKH und HE).
 3. Alles andere (Vokale, Ziffern, Satzzeichen, Leerzeichen) bleibt unverändert; die Eingabe wird zuerst NFC-normalisiert.
 

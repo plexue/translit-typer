@@ -11,12 +11,14 @@ test("Imperial Aramaic: jeder der 22 Buchstaben ergibt allein getippt sein Zeich
   ARMI_ORDER.forEach((k, n) => assert.equal(ar(k), A(n), k));
 });
 
-test("Imperial Aramaic: sh vor s, Backslash trennt, Großbuchstaben sind eigene Buchstaben", () => {
+test("Imperial Aramaic: sh vor s, Backslash trennt, nur h und t unterscheiden Groß- und Kleinschreibung (SS-F36)", () => {
   assert.equal(ar("sh"), A(20));
   assert.equal(ar("s"), A(14));
   assert.equal(ar("s\\h"), A(14) + A(4));
   assert.equal(ar("H T C"), A(7) + " " + A(8) + " " + A(17));
-  assert.equal(ar("h t c"), A(4) + " " + A(21) + " c");
+  assert.equal(ar("h t c"), A(4) + " " + A(21) + " " + A(17));
+  assert.equal(ar("C"), A(17));
+  assert.equal(ar("B Sh SH sH"), A(1) + " " + A(20) + " " + A(20) + " " + A(20));
   assert.equal(ar("`'"), A(15) + A(0));
 });
 

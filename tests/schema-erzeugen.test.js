@@ -66,12 +66,19 @@ test("Schema erzeugen: map nur aus direkten Zeilen, Schl\u00fcssel in Kleinschre
   assert.deepEqual(Object.keys(r.schema.map), ["x", "y", "yy"]);
 });
 
+test("Schema erzeugen: exakte Eingaben behalten den Schl\u00fcssel der Zeichenliste (HS-W5 (4), SS-F36)", () => {
+  const l = liste(zeile(1, "\u0428", "`Sh`", "-"), zeile(2, "\u0448", "`sh`", "-"), zeile(3, "\u0427", "`C`", "-"), zeile(4, "\u0436", "`Zh`", "-"));
+  const r = erzeugeSchema(thema(), l);
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.schema.map, { Sh: "\u0428", sh: "\u0448", c: "\u0427", zh: "\u0436" });
+  assert.deepEqual(Object.keys(r.schema.map), ["Sh", "sh", "c", "zh"]);
+});
+
 test("Schema erzeugen: nicht unterst\u00fctzte F\u00e4lle werden gemeldet, kein Schema (SS-F29)", () => {
   const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
   assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Variante: `a` (A)"] }), einfach()), /Variante/));
   assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Schema-Id: `tsk` (Zweite)"] }), einfach()), /genau eine Schema-Id/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "Y", "`x`", "-"))), /mehrfach/));
-  assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "\u0428", "`Sh`", "-"), zeile(2, "\u0448", "`sh`", "-"))), /exakte Eingabe/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "Anfang: a; Mitte: b", "`x`", "-"))), /Positionsformen/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 15 (Kontextfunktion)"))), /Regeltyp 15 wird noch nicht erzeugt/));
   assert.ok(treffer(erzeugeSchema(thema(), mitTon()), /Abschnitt Regeln fehlt/));
@@ -163,4 +170,32 @@ test("lisu: Beispiele ergeben die URS-Ausgabe (SS-F31)", () => {
     geprueft++;
   }
   assert.equal(geprueft, 17);
+});
+
+const armiThema = path.join(dir, "docs", "urs", "imperial-aramaic", "imperial-aramaic.md");
+const armiJson = path.join(dir, "src", "schemes", "armi.json");
+
+test("armi: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F35, SS-F36)", () => {
+  assert.ok(fs.existsSync(armiJson), "Datei fehlt: " + armiJson);
+  const r = erzeugeDatei(armiThema);
+  assert.deepEqual(r.meldungen, []);
+  assert.equal(fs.readFileSync(armiJson, "utf8"), serialisiere(r.schema));
+  assert.equal(Object.keys(r.schema.map).length, 22);
+  assert.equal(r.schema.map.c, "\u{10851}");
+  assert.ok(!("C" in r.schema.map));
+  assert.equal(r.schema.rtl, true);
+  assert.equal(r.schema.examples.length, 3);
+  assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
+  assert.deepEqual(r.schema.markdownReserved, ["`"]);
+});
+
+test("armi: Beispiele ergeben die URS-Ausgabe (SS-F31, SS-F36)", () => {
+  const { SCHEMES } = require(path.join(dir, "engine.js"));
+  const r = erzeugeDatei(armiThema);
+  let geprueft = 0;
+  for (const b of r.thema.beispiele) {
+    assert.equal(SCHEMES.armi.convert(b.eingabe), b.ausgabe, b.eingabe);
+    geprueft++;
+  }
+  assert.equal(geprueft, 3);
 });
