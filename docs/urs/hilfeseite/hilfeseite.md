@@ -114,6 +114,15 @@ Auftrag des Nutzers (2026-12-05), Text von #235: Pro Schrift (aber inklusive ihr
 
 Auftrag des Nutzers (2026-12-05): "Nimm alle Entwuerfe an und leg die Dateien an".
 
+#### Ist-Stand aus hilfedateien.md (Stand 2026-12-05)
+
+- Gelesen (Stand `main` 24cdf51 am 2026-12-05): `tools/build-help.js` (Blob `ebd03d8`, vollstaendig), `tests/ascii.test.js` (Blob `e1f73f7`, vollstaendig), `.htaccess` (vollstaendig), `docs/help/de/afrika/mende.md` (vollstaendig), `src/47l-variants.js` (Blob `63a36e9`, vollstaendig), `src/35m-xiaoerjing.js` (Blob `869490a`, vollstaendig), `src/34-regions.js` (Blob `f036927`, vollstaendig), Wurzelverzeichnis, Verzeichnis `src/` (Auflistung) und die Verzeichnisse `docs/help/`, `docs/help/de/`, `docs/help/de/afrika/`, `docs/help/de/suedasien/` (Auflistung).
+- Ausschnitt (Codesuche, nicht ganze Dateien): `src/04-cyrillic-more.js` (ab, kbd), `src/25-near-east.js`, `src/29e-arabic-b.js` (arn), `src/35c-ottoman.js` (ota, otm), `src/35g-hausa-ajami.js`, `src/35f-wolofal.js`, `src/35n-uyghur-arabic.js`, `src/35o-kazakh-arabic.js`, `src/35p-berber.js`, `src/35q-kashmiri.js`, `src/35r-swahili-ajami.js`.
+- `tools/build-help.js` kennt nur drei Schemata in einer festen Zuordnung (`PILOT`), erzeugt nur Markdown und hat weder Varianten noch Erklaerungen noch Links. Es bricht ab, wenn `sc.group` eines Schemas nicht in `REGION_DIR` steht.
+- `src/34-regions.js` setzt `SCHEMES[id].group` fuer alle IDs in `REGIONS` beim Laden. IDs, die spaeter per `REGIONS.find(...).ids.push(...)` angehaengt werden (Dateien nach 34), bekommen die Region dadurch nicht; ohne eigenes `group` bleibt es leer (gesehen bei ota und otm).
+- Codesuche in `src/` ohne Treffer: Khinalug, Kaitag (Issues #125 und #126 tragen den Meilenstein 1.8.8). Armi-Zahlzeichen wurde nicht gesucht.
+- Nicht gelesen: `engine.js`, `docs/help/en/` (nur Ordner), `sw.js`, `docker/`.
+
 | Nr. | Frage | Entscheidung | Status | Datum |
 |-----|-------|--------------|--------|-------|
 | H1 | Quelle der Wahrheit | Markdown-Datei pro Schrift unter `docs/help/<sprache>/<region>/<schrift>.md` (Ort und Struktur nach #136, Entscheidungen 1 und 6) | bestaetigt | 2026-12-05 |
