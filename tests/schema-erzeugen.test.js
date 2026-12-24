@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { dir } = require("./_helpers");
 const { leseThema, leseZeichenliste } = require(path.join(dir, "tools", "urs-lesen.js"));
-const { erzeugeSchema, erzeugeDatei, serialisiere } = require(path.join(dir, "tools", "schema-erzeugen.js"));
+const { erzeugeSchema, erzeugeDatei, serialisiere, markdownReserviert } = require(path.join(dir, "tools", "schema-erzeugen.js"));
 
 const KOPF = "| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begr\u00fcndung | Beispiel | Status |\n|---|---|---|---|---|---|---|---|---|\n";
 const zeile = (nr, zeichen, eingabe, regel) => "| " + nr + " | " + zeichen + " | - | - | " + eingabe + " | " + regel + " | - | - | Entwurf |";
@@ -98,6 +98,23 @@ test("Schema erzeugen: JSON mit Zeichen direkt, zwei Leerzeichen, Zeilenende (E1
   assert.equal(serialisiere({ a: "\u00e4" }), "{\n  \"a\": \"\u00e4\"\n}\n");
 });
 
+test("markdownReserved: erstes oder letztes Zeichen eines map-Schl\u00fcssels, feste Reihenfolge (SS-F35)", () => {
+  assert.deepEqual(markdownReserviert({}), []);
+  assert.deepEqual(markdownReserviert({ a: "A", "c~c": "C", "x*y*z": "Z" }), []);
+  assert.deepEqual(markdownReserviert({ "_": "A", "b*": "B", "d`": "D" }), ["*", "`", "_"]);
+  assert.deepEqual(markdownReserviert({ "~1": "A", "a**": "B" }), ["*", "~"]);
+  assert.deepEqual(markdownReserviert({ "[": "A", "#": "B", "<": "C" }), []);
+});
+
+test("Schema erzeugen: markdownReserved steht nach map und rules, vor examples, und fehlt ohne belegte Zeichen (SS-F35)", () => {
+  const mit = erzeugeSchema(thema(), liste(zeile(1, "X", "`x_`", "-"))).schema;
+  assert.deepEqual(mit.markdownReserved, ["_"]);
+  assert.deepEqual(Object.keys(mit), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "markdownReserved", "examples", "notes"]);
+  const ton = erzeugeSchema(thema({ regeln: REGELN11 }), liste(zeile(1, "X", "`x_`", "-"), zeile(2, "T", "-", "Regeltyp 11 (Tonziffer, Ziffer 1)"))).schema;
+  assert.deepEqual(Object.keys(ton), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "markdownReserved", "examples", "notes"]);
+  assert.ok(!("markdownReserved" in erzeugeSchema(thema(), einfach()).schema));
+});
+
 const lisuThema = path.join(dir, "docs", "urs", "lisu", "lisu.md");
 const lisuJson = path.join(dir, "src", "schemes", "lisu.json");
 
@@ -123,7 +140,7 @@ function umschreiben(schema, text) {
   return out.join("");
 }
 
-test("lisu: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F32)", () => {
+test("lisu: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F32, SS-F35)", () => {
   assert.ok(fs.existsSync(lisuJson), "Datei fehlt: " + lisuJson);
   const r = erzeugeDatei(lisuThema);
   assert.deepEqual(r.meldungen, []);
@@ -134,6 +151,7 @@ test("lisu: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F32)", () => {
   assert.equal(r.schema.notes.split(" \u00b7 ").length, 13);
   assert.equal(r.schema.ruleType, 11);
   assert.deepEqual(r.schema.rules, { digits: { 1: "\ua4f8", 2: "\ua4f9", 3: "\ua4fa", 4: "\ua4fb", 5: "\ua4fd", 6: "\ua4fc" }, after: { ranges: [["\ua4d0", "\ua4f7"]], chars: "\ud807\udfb0\u02bc\u02cd" }, double: { first: "1234", second: "56" }, suppress: "+\\" });
+  assert.deepEqual(r.schema.markdownReserved, ["_"]);
 });
 
 test("lisu: Beispiele ergeben die URS-Ausgabe (SS-F31)", () => {
