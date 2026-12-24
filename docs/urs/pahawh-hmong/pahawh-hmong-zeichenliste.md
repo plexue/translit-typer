@@ -1,8 +1,8 @@
 # Pahawh Hmong: Zeichenliste
 
-Datum: 2026-12-19. Issue: #638. Status: Entwurf. Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11.
+Datum: 2026-12-19. Issue: #638. Status: Entwurf; die Abschnitte Anlaute, Reime (Stufe 2 und 3) und Toene und Diakritika hat der Nutzer am 2026-12-24 durchgesehen und bestaetigt. Format: ZL-Z10 (neun Spalten), IPA nach ZL-Z11.
 
-Quellen der Zuordnung: Garellek und Esposito 2023 (JIPA 53(1), 213-232; Ton und Vokale); en.wikipedia.org: Pahawh Hmong (Tabellen "Consonants", "Tone values of bare rimes" und "Vowels"; Stufe 2 und 3). Stufe 3 ist Standard, Stufe 2 Variante (E6, E7 in `pahawh-hmong.md`). Quellen der Beispiele: Wikipedia en, pahawh.com und de.wikipedia (Abschnitt "Belegte Beispiele"); eine Erstquelle in Pahawh-Schrift fehlt (ZL-B12). Links languages.fandom.com und eurphon.info: nicht geprueft.
+Quellen der Zuordnung: Garellek und Esposito 2023 (JIPA 53(1), 213-232; Ton und Vokale); en.wikipedia.org: Pahawh Hmong (Tabellen "Consonants", "Tone values of bare rimes" und "Vowels"; Stufe 2 und 3); Unicode NamesList 18.0 (Zeichen ab U+16B37). Stufe 3 ist Standard, Stufe 2 Variante (E6, E7 in `pahawh-hmong.md`). Quellen der Beispiele: Wikipedia en, pahawh.com und de.wikipedia (Abschnitt "Belegte Beispiele"); eine Erstquelle in Pahawh-Schrift fehlt (ZL-B12). Links languages.fandom.com und eurphon.info: nicht geprueft.
 
 Die Spalte Eingabe nennt die RPA-Eingabe als Entwurf (E8, E46). Bei den Anlauten stehen drei Eingaben je Buchstabe: ohne Zeichen, mit Dot und mit Tack (die beiden Tonzeichen aus dem Abschnitt "Toene und Diakritika"); bei den Reimen steht die Schreibung der Spalte Latein. Der Reim `aa` hat keine Eingabe (E44). IPA der Anlaute steht ohne die Bindestriche der Quelle (Wikipedia en); IPA der Reime und Toene nach Garellek und Esposito 2023, JIPA 53(1), Tabelle 2 (E9); das ASCII-g der Quelle ist als ɡ (U+0261) geschrieben (ZL-Z11).
 
@@ -160,6 +160,123 @@ Die Zuordnung ist unregelmaessig. `d` ergibt wie `v` dasselbe Zeichen (E23). Die
 
 Die Reime der Stufe 4 (13 Buchstaben, ein Zeichen je Reim) sind nicht einzeln erfasst; die Regel gilt fuer die Reime der Stufe 3.
 
+## Ziffern (Entwurf)
+
+Beide Stufen nutzen dieselben Ziffern (E14, E29). `#` vor einer Ziffer ergibt die westliche Ziffer (ER-Z1). Die Null der Stufe 3, die N4175 an U+16B5A vorsah, ist in Unicode 18.0 nicht zugewiesen und wird nicht erzeugt; die Unicode-Annotation nennt nur, dass manche Nutzer fuer U+16B50 ein rundes Glyph bevorzugen.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖭐 | - | 0 | `0` | - | Unicode NamesList 18.0 (DIGIT ZERO); E14; einige Nutzer bevorzugen ein rundes Glyph (Unicode-Annotation); heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 2 | 𖭑 | - | 1 | `1` | - | Unicode NamesList 18.0 (DIGIT ONE); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 3 | 𖭒 | - | 2 | `2` | - | Unicode NamesList 18.0 (DIGIT TWO); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 4 | 𖭓 | - | 3 | `3` | - | Unicode NamesList 18.0 (DIGIT THREE); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 5 | 𖭔 | - | 4 | `4` | - | Unicode NamesList 18.0 (DIGIT FOUR); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 6 | 𖭕 | - | 5 | `5` | - | Unicode NamesList 18.0 (DIGIT FIVE); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 7 | 𖭖 | - | 6 | `6` | - | Unicode NamesList 18.0 (DIGIT SIX); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 8 | 𖭗 | - | 7 | `7` | - | Unicode NamesList 18.0 (DIGIT SEVEN); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 9 | 𖭘 | - | 8 | `8` | - | Unicode NamesList 18.0 (DIGIT EIGHT); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 10 | 𖭙 | - | 9 | `9` | - | Unicode NamesList 18.0 (DIGIT NINE); E14; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+
+## Satzzeichen (Entwurf)
+
+Nur U+16B37 hat eine Eingabe, und nur in Stufe 2 (E17). Alle anderen Satzzeichen bleiben in beiden Stufen wie getippt. Fuer U+16B38, U+16B3A und U+16B3B fehlt ein Beleg fuer den Gebrauch.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖬷 | - | vos thom | Stufe 2: `?`; Stufe 3: bleibt `?` | - | Unicode NamesList 18.0, SIGN VOS THOM, Fragezeichen; N4175, 3.1.0 bis 3.1.3; E17; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 2 | 𖬸 | - | vos tshab ceeb | - | - | Unicode NamesList 18.0, SIGN VOS TSHAB CEEB, Ausrufezeichen; Eingabe `!` bleibt wie getippt; E17; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 3 | 𖬹 | - | cim cheem | - | - | Unicode NamesList 18.0, SIGN CIM CHEEM, Komma; nur in mathematischen Texten der Stufe 2 (N4175); Eingabe `,` bleibt wie getippt; E17; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 4 | 𖬺 | - | vos thiab | - | - | Unicode NamesList 18.0, SIGN VOS THIAB, kaufmaennisches Und; Eingabe `&` bleibt wie getippt; E17; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 5 | 𖬻 | - | vos feem | - | - | Unicode NamesList 18.0, SIGN VOS FEEM, Prozentzeichen; Eingabe `%` bleibt wie getippt; E17; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+
+## Rechenzeichen (nur dokumentiert, E24)
+
+Die Zeichen `+`, `-`, `×` und `÷` bleiben wie getippt.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖬼 | - | xyeem ntxiv | - | - | Unicode NamesList 18.0 (SIGN XYEEM NTXIV, Pluszeichen); E24; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 2 | 𖬽 | - | xyeem rho | - | - | Unicode NamesList 18.0 (SIGN XYEEM RHO, Minuszeichen); E24; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 3 | 𖬾 | - | xyeem tov | - | - | Unicode NamesList 18.0 (SIGN XYEEM TOV, Malzeichen); E24; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 4 | 𖬿 | - | xyeem faib | - | - | Unicode NamesList 18.0 (SIGN XYEEM FAIB, Teilungszeichen); E24; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+
+## Hilfs- und Wiederholungszeichen (E25, E38)
+
+Nur U+16B42 hat eine Eingabe: `+` unmittelbar hinter einer Silbe ergibt Leerzeichen und U+16B42 (E25).
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖭀 | - | vos seev | - | - | Unicode NamesList 18.0 (SIGN VOS SEEV), Singsang (Chanting); E38; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 2 | 𖭁 | - | meej suab | - | - | Unicode NamesList 18.0 (SIGN MEEJ SUAB), nicht-hmongische Aussprache der folgenden Silbe; E38; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 3 | 𖭂 | - | vos nrua | `+` am Silbenende | - | Unicode NamesList 18.0 (SIGN VOS NRUA), Reduplikation; E25; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 4 | 𖭃 | - | ib yam | - | - | Unicode NamesList 18.0 (SIGN IB YAM), Wiederholung, Dittozeichen; E25; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 5 | 𖭄 | - | xaus | - | - | Unicode NamesList 18.0 (SIGN XAUS), Ende eines Abschnitts; E38; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 6 | 𖭅 | - | cim tsov rog | - | - | Unicode NamesList 18.0 (SIGN CIM TSOV ROG), militaerisches Thema; E38; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+
+## Zahlzeichen (nur dokumentiert, E20)
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖭛 | - | caum | - | - | Unicode NamesList 18.0 (NUMBER TENS (Zehner)); einige Nutzer bevorzugen einen senkrechten Strich; E20; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 2 | 𖭜 | - | pua | - | - | Unicode NamesList 18.0 (NUMBER HUNDREDS (Hunderter)); E20; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 3 | 𖭝 | - | vam | - | - | Unicode NamesList 18.0 (NUMBER TEN THOUSANDS (Zehntausender)); E20; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 4 | 𖭞 | - | roob | - | - | Unicode NamesList 18.0 (NUMBER MILLIONS (Millionen)); E20; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 5 | 𖭟 | - | neev | - | - | Unicode NamesList 18.0 (NUMBER HUNDRED MILLIONS (Hundertmillionen)); E20; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 6 | 𖭠 | - | ruav | - | - | Unicode NamesList 18.0 (NUMBER TEN BILLIONS (Zehnmilliarden)); E20; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 7 | 𖭡 | - | tas | - | - | Unicode NamesList 18.0 (NUMBER TRILLIONS (Billionen)); E20; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+
+## Logographen (nur dokumentiert, E18)
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖭣 | - | vos lub | - | - | Unicode NamesList 18.0 (SIGN VOS LUB), Bedeutung: Klassifikator; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 2 | 𖭤 | - | xyoo | - | - | Unicode NamesList 18.0 (SIGN XYOO), Bedeutung: Jahr; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 3 | 𖭥 | - | hli | - | - | Unicode NamesList 18.0 (SIGN HLI), Bedeutung: Monat; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 4 | 𖭦 | - | third-stage hli | - | - | Unicode NamesList 18.0 (SIGN THIRD-STAGE HLI), Bedeutung: Monat (Stufe 3); E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 5 | 𖭧 | - | zwj thaj | - | - | Unicode NamesList 18.0 (SIGN ZWJ THAJ), Bedeutung: Datum; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 6 | 𖭨 | - | hnub | - | - | Unicode NamesList 18.0 (SIGN HNUB), Bedeutung: Tag; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 7 | 𖭩 | - | nqig | - | - | Unicode NamesList 18.0 (SIGN NQIG), Bedeutung: abnehmender Mond; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 8 | 𖭪 | - | xiab | - | - | Unicode NamesList 18.0 (SIGN XIAB), Bedeutung: zunehmender Mond; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 9 | 𖭫 | - | ntuj | - | - | Unicode NamesList 18.0 (SIGN NTUJ), Bedeutung: Jahreszeit; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 10 | 𖭬 | - | av | - | - | Unicode NamesList 18.0 (SIGN AV), Bedeutung: Erde; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 11 | 𖭭 | - | txheej ceev | - | - | Unicode NamesList 18.0 (SIGN TXHEEJ CEEV), Bedeutung: dringend; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 12 | 𖭮 | - | meej tseeb | - | - | Unicode NamesList 18.0 (SIGN MEEJ TSEEB), Bedeutung: Tatsachen; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 13 | 𖭯 | - | tau | - | - | Unicode NamesList 18.0 (SIGN TAU), Bedeutung: erhalten; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 14 | 𖭰 | - | los | - | - | Unicode NamesList 18.0 (SIGN LOS), Bedeutung: kommen; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 15 | 𖭱 | - | mus | - | - | Unicode NamesList 18.0 (SIGN MUS), Bedeutung: gehen; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 16 | 𖭲 | - | cim hais lus ntog ntog | - | - | Unicode NamesList 18.0 (SIGN CIM HAIS LUS NTOG NTOG), Bedeutung: glatt; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 17 | 𖭳 | - | cim cuam tshooj | - | - | Unicode NamesList 18.0 (SIGN CIM CUAM TSHOOJ), Bedeutung: Bruch; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 18 | 𖭴 | - | cim txwv | - | - | Unicode NamesList 18.0 (SIGN CIM TXWV), Bedeutung: nicht oeffnen; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 19 | 𖭵 | - | cim txwv chwv | - | - | Unicode NamesList 18.0 (SIGN CIM TXWV CHWV), Bedeutung: nicht beruehren; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 20 | 𖭶 | - | cim pub dawb | - | - | Unicode NamesList 18.0 (SIGN CIM PUB DAWB), Bedeutung: umsonst geben; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 21 | 𖭷 | - | cim nres tos | - | - | Unicode NamesList 18.0 (SIGN CIM NRES TOS), Bedeutung: anhalten; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+
+## Clanzeichen (nur dokumentiert, E18)
+
+Unicode 18.0 fuehrt 19 Clanzeichen (U+16B7D bis U+16B8F); Wikipedia en nennt 18.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begruendung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 𖭽 | - | tsheej | - | - | Unicode NamesList 18.0 (CLAN SIGN TSHEEJ), Clan Cheng; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 2 | 𖭾 | - | yeeg | - | - | Unicode NamesList 18.0 (CLAN SIGN YEEG), Clan Yeng; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 3 | 𖭿 | - | lis | - | - | Unicode NamesList 18.0 (CLAN SIGN LIS), Clan Lee; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 4 | 𖮀 | - | lauj | - | - | Unicode NamesList 18.0 (CLAN SIGN LAUJ), Clan Lor; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 5 | 𖮁 | - | xyooj | - | - | Unicode NamesList 18.0 (CLAN SIGN XYOOJ), Clan Xiong; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 6 | 𖮂 | - | koo | - | - | Unicode NamesList 18.0 (CLAN SIGN KOO), Clan Kong; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 7 | 𖮃 | - | hawj | - | - | Unicode NamesList 18.0 (CLAN SIGN HAWJ), Clan Her; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 8 | 𖮄 | - | muas | - | - | Unicode NamesList 18.0 (CLAN SIGN MUAS), Clan Moua; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 9 | 𖮅 | - | thoj | - | - | Unicode NamesList 18.0 (CLAN SIGN THOJ), Clan Thao; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 10 | 𖮆 | - | tsab | - | - | Unicode NamesList 18.0 (CLAN SIGN TSAB), Clan Chang; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 11 | 𖮇 | - | phab | - | - | Unicode NamesList 18.0 (CLAN SIGN PHAB), Clan Pha; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 12 | 𖮈 | - | khab | - | - | Unicode NamesList 18.0 (CLAN SIGN KHAB), Clan Khang; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 13 | 𖮉 | - | ham | - | - | Unicode NamesList 18.0 (CLAN SIGN HAM), Clan Hang; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 14 | 𖮊 | - | vaj | - | - | Unicode NamesList 18.0 (CLAN SIGN VAJ), Clan Vang; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 15 | 𖮋 | - | faj | - | - | Unicode NamesList 18.0 (CLAN SIGN FAJ), Clan Fang; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 16 | 𖮌 | - | yaj | - | - | Unicode NamesList 18.0 (CLAN SIGN YAJ), Clan Yang; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 17 | 𖮍 | - | tswb | - | - | Unicode NamesList 18.0 (CLAN SIGN TSWB), Clan Chue; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 18 | 𖮎 | - | kwm | - | - | Unicode NamesList 18.0 (CLAN SIGN KWM), Clan Kw; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+| 19 | 𖮏 | - | vwj | - | - | Unicode NamesList 18.0 (CLAN SIGN VWJ), Clan Vue; E18; heute: nicht im Schema | - | Entwurf (2026-12-24) |
+
 ## Belegte Beispiele (RPA, Eingabe Option A)
 
 | Eingabe | Stufe 3 | Stufe 2 | Quelle |
@@ -171,4 +288,4 @@ Die Reime der Stufe 4 (13 Buchstaben, ein Zeichen je Reim) sind nicht einzeln er
 ## Noch nicht erfasst
 
 - Stufe 1 wird nicht umgesetzt (E16). Die Reime der Stufe 4 sind nur als Regel im Abschnitt "Toene und Diakritika" erfasst.
-- Ziffern, Zeichen, Rechenzeichen, Logographen, Clanzeichen (Umfang: F5, entschieden in E14, E17, E18, E20, E24, E25, E38; Zeilen fehlen noch). Die Null ist in Stufe 3 U+16B5A, in Stufe 2 U+16B50 (N4175).
+- Alle Zeichen des Blocks mit Zuordnung sind erfasst. Laut Unicode NamesList 18.0 nicht zugewiesen sind U+16B46 bis U+16B4F, U+16B5A, U+16B62 und U+16B78 bis U+16B7C.
