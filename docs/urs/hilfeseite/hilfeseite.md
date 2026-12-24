@@ -1,6 +1,6 @@
 # Hilfeseite einer Schrift
 
-Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9) und Issue #235 "Hilfedateien pro Schrift in docs" (Meilenstein 1.8.4). Es gilt die Projektanweisung. Zusammengeführt am 2026-12-24 aus `docs/urs-1.8.4/hilfedateien.md`, `docs/urs-1.8.4/hilfedateien-fragen.md` und `docs/urs-1.9.9/hilfeseiten.md`. Weitere Quellen: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24. Kennungen HE1 bis HE9 und H1 bis H19: nicht geprüft.
+Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9) und Issue #235 "Hilfedateien pro Schrift in docs" (Meilenstein 1.8.4). Es gilt die Projektanweisung. Zusammengeführt am 2026-12-24 aus `docs/urs-1.8.4/hilfedateien.md`, `docs/urs-1.8.4/hilfedateien-fragen.md` und `docs/urs-1.9.9/hilfeseiten.md`. Weitere Quellen: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24. Kennungen HE1 bis HE9 und H1 bis H19: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24; als Kennungen einer Themendatei zulässig; Abweichung: HE1 bis HE9 tragen kein Datum je Eintrag.
 
 ## Ist-Stand
 
@@ -156,6 +156,6 @@ Offen (aus hilfedateien.md): siehe `hilfeseite-fragen.md`.
 ## Offene Punkte
 
 - Abschnitt Darstellung: URS-Quelle fehlt (HP-L3).
-- Kennungen HE1 bis HE9 und H1 bis H19 gegen README prüfen.
+- HE1 bis HE9: Datum je Eintrag fehlt (README, Abschnitt Kennungen); Entscheidung offen, da wörtlich übernommen.
 - Abgleich H1 und H2 mit HS-W1 und HS-W2.
 - Weitere Fragen: siehe `hilfeseite-fragen.md`.
