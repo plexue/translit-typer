@@ -1,6 +1,6 @@
 # Struktur von src/, Entscheidungen
 
-Stand: 2026-12-19 (SS-F19 neu, 2026-12-24; SS-F18 neu, SS-F1 und SS-F7 geändert, 2026-12-24; SS-F1 bis SS-F17 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; SS-S1 angeglichen, SS-F11 und SS-F15 ergänzt, 2026-12-24; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
+Stand: 2026-12-19 (SS-F20 und SS-F21 neu, 2026-12-24; SS-F19 neu, 2026-12-24; SS-F18 neu, SS-F1 und SS-F7 geändert, 2026-12-24; SS-F1 bis SS-F17 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; SS-S1 angeglichen, SS-F11 und SS-F15 ergänzt, 2026-12-24; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
 
 Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand `4f58d520`): Die Dateien sind nach Art statt nach Schrift sortiert, die Reihenfolge steckt in Nummernpräfixen (`35z-` kommt fünfmal vor), und eine Schrift liegt auf mehrere Dateien verteilt (Beispiel Thai-Paiboon: `35z-thai-paiboon.js`, `35z-thai-paiboon-dict.js`, `39x-thai-paiboon-texts.js`, `47s-thai-paiboon-register.js`). Auftrag des Nutzers (2026-12-16): Vorschläge 1 bis 4 "Ja", Umsetzung gewünscht (Termin siehe SS-S5).
 
@@ -33,6 +33,8 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 | SS-F17 | Wie stehen Bestandsschriften ohne Schemadatei im Manifest? | Das Manifest führt sie als Einträge mit `builtin: true` (Wahrheitswert, fehlt = `false`, SS-F7); ihr Code steckt in `engine.js`, der Editor lädt keine Schemadatei (`docs/urs/editor/editor.md` E11). | bestätigt (Nutzer, Option B; Feldname Option A) | 2026-12-20 |
 | SS-F18 | Wo stehen die Daten der Konverter? | Die Konverterdaten (zum Beispiel cons, vow, sign, fin) stehen als Objekt `data` in der Schemadatei, mit den Feldnamen aus dem Code je Konverter-Typ. Die Feldliste (`docs/urs-allgemein/schema-felder.md`) führt sie je Typ auf. Abgeleitete Felder (`keys`, `ckeys`, `keysOf`) stehen nicht in der Schemadatei. | bestätigt (Nutzer, Option A) | 2026-12-24 |
 | SS-F19 | Wie stehen die Zeichen der Abugida-Schriften in `data`? | Als aufgelöste Zeichen der Zielschrift, nicht als Devanagari-Basiswerte mit Verschiebung `off`; die Verschiebung aus `buildIndic` (`src/01-indic.js`) steht nicht in der Schemadatei. Schriften, die im Code Kopien von `hi` sind (`mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp`), tragen eigene vollständige Daten: Annahme. | bestätigt (Nutzer, Option A); Kopien: Annahme | 2026-12-24 |
+| SS-F20 | Steht `map` bei Abugida-Schriften in der Schemadatei? | Ja: `map` steht in der Schemadatei zusätzlich zu `data` (SS-F7); `keysOf` wird daraus abgeleitet (`src/43-keysof.js`). Dass `map` zu `data` passt (Schlüssel aus `cons`, den Anlautzeichen von `vow`, `signs`, `punct` und `^`), prüft der Test zwischen URS und Schema: Annahme. | bestätigt (Nutzer, Option A); Prüfung: Annahme | 2026-12-24 |
+| SS-F21 | Wie steht `range` bei Abugida-Schriften? | Als Feld `range` in `data` mit zwei Zahlen `[von, bis]`, wie im Code (`buildIndic`: `[lo, lo + 0x7F]`); der Lader leitet es nicht aus `virama` ab. | bestätigt (Nutzer, Option A) | 2026-12-24 |
 
 ## Hinweise
 
