@@ -151,11 +151,11 @@ Offen (aus hilfedateien.md): siehe `hilfeseite-fragen.md`.
 
 - Die Spalten und Breakpoints gelten für die HTML-Seite; die Markdown-Seite bleibt eine Tabelle (H19).
 - H19: Raster abgelöst durch HP-L2. H18: abgelöst durch HS-W8. H7: erweitert durch HP-L3.
-- H1 (Markdown-Datei als Quelle) und HS-W2 (Hilfeseite aus der URS): Abgleich nicht gelesen.
+- Abgleich mit `docs/urs-allgemein/hilfe-und-schema.md` (Blob 2074b658ffc6ec9d6b82b1c048b8ed6bad708e98), 2026-12-24: HS-W8 löst ab (bestätigt, Nutzer): H1, H4 (teilweise: die Quelle ändert sich, die HTML-Ausgabe bleibt), H6 (teilweise: bei verschiedener Schrift volle Tabelle), H14, H15, H17, H18 sowie HE2, HE5, HE7 und HE9 (in HS-W8: Entscheidung 2, 5, 7 und 9 von `hilfeseiten.md`). H2: Das Format (statische HTML-Seite) bleibt; die Quelle ist nach HS-W2 die Zeichenliste samt Abschnitt "Hinweise" statt der Markdown-Datei. H11 (zehn Pilotschriften): in HS-W8 nicht genannt.
 
 ## Offene Punkte
 
 - Abschnitt Darstellung: URS-Quelle fehlt (HP-L3).
 - HE1 bis HE9: Datum je Eintrag fehlt (README, Abschnitt Kennungen); Entscheidung offen, da wörtlich übernommen.
-- Abgleich H1 und H2 mit HS-W1 und HS-W2.
+- H11: Gilt die Liste der zehn Pilotschriften neben HS-W9 (3) (Umstellung der Bestandsschriften in 2.5.0)?
 - Weitere Fragen: siehe `hilfeseite-fragen.md`.
