@@ -1,6 +1,6 @@
 # Hilfeseite einer Schrift
 
-Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9) und Issue #235 "Hilfedateien pro Schrift in docs" (Meilenstein 1.8.4). Es gilt die Projektanweisung. Zusammengeführt am 2026-12-24 aus `docs/urs-1.8.4/hilfedateien.md`, `docs/urs-1.8.4/hilfedateien-fragen.md` und `docs/urs-1.9.9/hilfeseiten.md`. Weitere Quellen: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24. Kennungen HE1 bis HE9 und H1 bis H19: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24; als Kennungen einer Themendatei zulässig; Abweichung: HE1 bis HE9 tragen kein Datum je Eintrag.
+Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9) und Issue #235 "Hilfedateien pro Schrift in docs" (Meilenstein 1.8.4). Es gilt die Projektanweisung. Zusammengeführt am 2026-12-24 aus `docs/urs-1.8.4/hilfedateien.md`, `docs/urs-1.8.4/hilfedateien-fragen.md` und `docs/urs-1.9.9/hilfeseiten.md`. Weitere Quellen: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24. Kennungen HE1 bis HE9 und H1 bis H19: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24; als Kennungen einer Themendatei zulässig; HE1 bis HE9 tragen ein Datum je Eintrag (Abschnittsdatum 2026-12-02, je Eintrag nicht belegt; Nutzer, Option A, 2026-12-24).
 
 ## Ist-Stand
 
@@ -43,32 +43,38 @@ Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.9.9. Pilot mit Hausa-Ajami, Mende
 #### HE1. Ablageort
 
 - Status: bestätigt
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Die Hilfeseiten liegen unter `docs/help/`.
 - Hinweis: Die Schreibweise "DOCS/help" im Ursprungstext von #136 wird damit zu `docs/help` (der Ordner `docs` existiert im Repo klein geschrieben).
 
 #### HE2. Erzeugung der Tabelle
 
 - Status: bestätigt
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Die Tabelle der Umwandlungen wird per Skript aus dem Quellcode erzeugt.
 
 #### HE3. Sprachen
 
 - Status: bestätigt
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Die Seiten erscheinen auf Deutsch und Englisch. Der Aufbau soll weitere Sprachen später ermöglichen.
 
 #### HE4. Verlinkung aus der App
 
 - Status: bestätigt
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Im Pilot werden die Seiten nicht aus der App verlinkt, sondern nur aus der README.
 
 #### HE5. Widersprechende Quellen
 
 - Status: bestätigt
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Für die Tabelle gilt der Quellcode (was die App tatsächlich tut). Für den Hintergrund stehen Wikipedia und Omniglot nebeneinander, bei Abweichungen mit Hinweis auf der Seite.
 
 #### HE6. Ordnerstruktur nach Sprache und Region
 
 - Status: bestätigt (Variante B)
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Oberster Ordner ist die Sprache, darunter folgt die Region, darunter die Seite der Schrift. Beispiel: `docs/help/de/suedasien/lepcha.md` und `docs/help/en/suedasien/lepcha.md`.
 - Regionsordner (bestätigt): Die Ordnernamen sind kleingeschriebene ASCII-Namen mit Bindestrich und stehen im Skript als feste Zuordnung zu den Regionen in `REGIONS` (`src/34-regions.js`).
 
@@ -91,16 +97,19 @@ Bezug: Issue #136 "Hilfeseiten", Meilenstein 1.9.9. Pilot mit Hausa-Ajami, Mende
 #### HE7. Hinweise der App
 
 - Status: bestätigt
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Das Skript liest zusätzlich zur Tabelle die Hinweise (Notes) der App aus.
 
 #### HE8. Hinweise nur in einer Sprache
 
 - Status: bestätigt (Variante A)
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung: Die Hinweise der App liegen nur auf Deutsch vor. Die englische Seite übernimmt den deutschen Hinweistext unverändert und trägt oben den Vermerk "Notes available in German only".
 
 #### HE9. Prüfzeichenfolgen und Ziffern
 
 - Status: bestätigt
+- Datum: 2026-12-02 (Abschnittsdatum; je Eintrag nicht belegt)
 - Entscheidung Lepcha: Cluster (`kl`, `gl`, `pl`, `fl`, `bl`, `ml`, `hl`) werden mit nachgestelltem `a` geprüft und stehen als `kla`, `gla` usw. in der Tabelle, weil die App sie nur vor einem Vokal als eigenes Zeichen schreibt.
 - Entscheidung Hausa Ajami: Konsonanten stehen blank in der Tabelle (ohne Fatha und ohne Sukun). Der Wert stammt aus der Map im Quellcode. Die Vokale stammen weiter aus der Umwandlung.
 - Entscheidung Ziffern: Eingaben, die nur aus Ziffern bestehen, stehen in einer eigenen Tabelle nach den Buchstaben.
@@ -159,5 +168,4 @@ Offen (aus hilfedateien.md): siehe `hilfeseite-fragen.md`.
 
 ## Offene Punkte
 
-- HE1 bis HE9: Datum je Eintrag fehlt (README, Abschnitt Kennungen); Entscheidung offen, da wörtlich übernommen.
 - Weitere Fragen: siehe `hilfeseite-fragen.md`.
