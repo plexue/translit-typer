@@ -61,7 +61,7 @@ Grundverhalten ohne Regeltyp: längster Treffer; Trenner `+` und `\` (ER-T2, Aus
 - Regeltyp 11 (Tonziffer): Parameter prüfen, vor allem Zahlen direkt hinter einem Lisu-Buchstaben ohne Trenner (zum Beispiel `bi2026`) und die Wirkung auf vorhandene Beispieltexte.
 - Regeltyp 13 (Intonationszeichen): Zielvokal im Wort aus dem Code lesen und bestätigen; Konsonantenmenge von `hy` für Regeltyp 10 festlegen (HS-W15).
 - Regeltyp 14 (Silbenbildung): Parameter bestätigen. Javanisch, Balinesisch, Sundanesisch, Rejang und Lontara nutzen im Code denselben Konverter (`src/22-nusantara.js`); ihre URS fehlt.
-- Regeltyp 15 (Kontextfunktion): Parameter je Schrift (HS-W19) befüllen und bestätigen, Kennungenliste vervollständigen; `el` braucht keine Codeänderung (HS-W19); Palochka (`av`, `ddo`) braucht einen eigenen Regeltyp (HS-W18). Für HS-W20: Abweichung des Codes bei `kbd` und `abq` beheben (Issue folgt); den Wortanfang von `wordStart` gegen AV8 (`docs/urs/awarisch/awarisch.md`) abgleichen.
+- Regeltyp 15 (Kontextfunktion): Parameter je Schrift (HS-W19) befüllen und bestätigen, Kennungenliste vervollständigen; `el` braucht keine Codeänderung (HS-W19); Palochka (`av`, `ddo`) braucht einen eigenen Regeltyp (HS-W18). Für HS-W20: Abweichung des Codes bei `kbd` und `abq` beheben (Issue #745); den Wortanfang von `wordStart` gegen AV8 (`docs/urs/awarisch/awarisch.md`) abgleichen.
 - Form des Hinweises auf HS-W1 in den abgelösten Dateien festlegen: in der Zeile oder am Kopf der Datei (HS-W8).
 - Generator-Termin festlegen (Meilenstein im Generator-Issue); HS-W9 (4) und (5).
 - Generator als eigenes Issue (`technik`, `perplexity`) anlegen.

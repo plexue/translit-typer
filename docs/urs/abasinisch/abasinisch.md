@@ -20,7 +20,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | ABQ2 | Welche Eingabe gilt? | Nach Kabardinisch: `'` für die Palochka (K9), Backtick für ь (K13), `\` als Trenner (K10), ъ-Buchstaben über `"` (K11). Labialisierung mit `w` (в, wie im Code). Vokale wie die Basis (А `a`, Е `e`, Э `eh`), nicht wie Kabardinisch (dort А `aa`, Э `a`). Offen: F1 | Annahme (2026-12-11) |
 | ABQ3 | Digraph-Buchstaben | Die meisten (Гв, Жв, Кв, Хв, Чв, Шв, Тл, Ль) ergeben sich als Folge der Einzelbuchstaben (`g`+`w`, `t`+`l`) und brauchen keine eigene Taste. Die ь-Formen entstehen mit dem Backtick, ъ-Formen mit `"` | Annahme (2026-12-11) |
 | ABQ4 | Welche Schriften? | Nur das heutige Kyrillisch. Das lateinische Alphabet von 1932 bis 1938 ist nicht Teil dieser URS | Annahme (2026-12-11) |
-| ABQ5 | `e` bei Regeltyp 15 (HS-W20) | `e` ergibt е ohne Kontext (wie `kbd` K17 und ABQ2); `abq` gehört nicht zum Standardfall der `e`-Regel. Der Code (`src/41-context.js`) gibt `e` am Wortanfang als э; Abweichung, Issue folgt | bestätigt (Nutzer, Option A, 2026-12-24) |
+| ABQ5 | `e` bei Regeltyp 15 (HS-W20) | `e` ergibt е ohne Kontext (wie `kbd` K17 und ABQ2); `abq` gehört nicht zum Standardfall der `e`-Regel. Der Code (`src/41-context.js`) gibt `e` am Wortanfang als э; Abweichung, Issue #745 | bestätigt (Nutzer, Option A, 2026-12-24) |
 
 ## Hinweise
 
