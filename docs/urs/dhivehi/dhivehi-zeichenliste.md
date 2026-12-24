@@ -10,6 +10,7 @@ Quellen (ZL-B11), Lesestand 2026-12-24:
 - GL = Glosbe (Dhivehi-Arabisch), nur Seitentitel
 - Code = `src/25-near-east.js` (Blob `e86f192e`), vollständig gelesen
 Erstquellen in Dhivehi (Zeitungen, Rundfunk, ZL-B12) nicht gelesen.
+IPA: Zeilen 39, 40, 47 und 48 nach R12a (bestätigt, Nutzer, Option A, 2026-12-24, DV3 in `dhivehi.md`), die übrigen Zeilen nach WP.
 Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnung des Codes). Die Ausgabe ist mit einem Nachbau des Konverters geprüft, nicht mit der Engine; sie ist bei allen genannten Wörtern gleich dem Wort der Quelle. Ausnahmen: Zeile 52 und 53 (Annahme).
 
 ## Thaana (Standard)
@@ -54,16 +55,16 @@ Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnu
 | 36 | ޤ | [q] | q | `q` | - | WP; heute: Code | `quruaan` → ޤުރުއާން (NB); `qaafu` → ޤާފު (WT) | Entwurf (2026-12-24) |
 | 37 | ޥ | [w] | w | `w` | - | WP; heute: Code | `waavu` → ޥާވު (WT) | Entwurf (2026-12-24) |
 | 38 | ޱ | [ɳ] | ṇ | `N` | - | WP; Abw. siehe Offene Punkte; heute: Code | `Naviyani` → ޱަވިޔަނި (WT) | Entwurf (2026-12-24) |
-| 39 | ަ | [a] | a | `a` | - | WP; Abw. siehe Offene Punkte; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hamahama` → ހަމަހަމަ (R12a) | Entwurf (2026-12-24) |
-| 40 | ާ | [aː] | ā | `aa` | - | WP; Abw. siehe Offene Punkte; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
+| 39 | ަ | [ə~a] | a | `a` | - | R12a (WP: [a]); heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hamahama` → ހަމަހަމަ (R12a) | Entwurf (2026-12-24) |
+| 40 | ާ | [əː~aː] | ā | `aa` | - | R12a (WP: [aː]); heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
 | 41 | ި | [i] | i | `i` | - | WP; heute: Code | `inzaaru` → އިންޒާރު (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
 | 42 | ީ | [iː] | ī | `ee` | - | WP; heute: Code | `kiyanee` → ކިޔަނީ (WV); `Ghaazee` → ޣާޒީ (NB) | Entwurf (2026-12-24) |
 | 43 | ު | [u] | u | `u` | - | WP; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
 | 44 | ޫ | [uː] | ū | `oo` | - | WP; heute: Code | `noon` → ނޫން (WV); `noonu` → ނޫނު (WT) | Entwurf (2026-12-24) |
 | 45 | ެ | [e] | e | `e` | - | WP; heute: Code | `name'` → ނަމެއް (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
 | 46 | ޭ | [eː] | ē | `ey` | - | WP; heute: Code | `kurey` → ކުރޭ (WV) | Entwurf (2026-12-24) |
-| 47 | ޮ | [o] | o | `o` | - | WP; Abw. siehe Offene Punkte; heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `kobaithoa` → ކޮބައިތޯ (WV) | Entwurf (2026-12-24) |
-| 48 | ޯ | [oː] | ō | `oa` | - | WP; Abw. siehe Offene Punkte; heute: Code | `kobaithoa` → ކޮބައިތޯ (WV); `hoama` → ހޯމަ (WV) | Entwurf (2026-12-24) |
+| 47 | ޮ | [o~ɔ] | o | `o` | - | R12a (WP: [o]); heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `kobaithoa` → ކޮބައިތޯ (WV) | Entwurf (2026-12-24) |
+| 48 | ޯ | [oː~ɔː] | ō | `oa` | - | R12a (WP: [oː]); heute: Code | `kobaithoa` → ކޮބައިތޯ (WV); `hoama` → ހޯމަ (WV) | Entwurf (2026-12-24) |
 | 49 | ް | - | - | - | Konsonant ohne folgenden Vokal (kein Regeltyp, offen) | WP (sukun); heute: Code | `bandhu` → ބަންދު (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
 | 50 | އ | [ʔ] | - | - | Vokal ohne Konsonant steht auf Alifu (kein Regeltyp, offen) | WP (alifu); heute: Code | `aharenge` → އަހަރެންގެ (WV); `aailaa` → އާއިލާ (R12a) | Entwurf (2026-12-24) |
 | 51 | އް | [ʔ] | - | `'` | - | WP (alifu mit sukun); heute: Code | `name'` → ނަމެއް (WV); `eke'` → އެކެއް (R12a) | Entwurf (2026-12-24) |
@@ -73,7 +74,7 @@ Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnu
 
 ## Offene Punkte
 
-- IPA-Abweichungen zwischen den Quellen: r12a nennt für ަ [ə~a], für ާ [əː~aː], für ޮ [o~ɔ] und für ޯ [oː~ɔː]; die Liste folgt WP. Zu ނ nennen Wiktionary und Wikivoyage [n̪] (WP: [n]), zu ޡ nennt Wiktionary [zˤ] (WP: [ðˤ]), zu ށ nennt Wikivoyage [ʃ] (WP: [ʂ]). Entscheidung steht aus (ZL-Z4).
+- IPA-Abweichungen zwischen den Quellen: Zu ނ nennen Wiktionary und Wikivoyage [n̪] (WP: [n]), zu ޡ nennt Wiktionary [zˤ] (WP: [ðˤ]), zu ށ nennt Wikivoyage [ʃ] (WP: [ʂ]). Die Liste folgt WP; Entscheidung steht aus (ZL-Z4). Für ަ ާ ޮ ޯ gilt R12a (DV3).
 - ޱ: Wiktionary nennt den Laut veraltet; die Eingabe `N` bleibt im Schema.
 - Vornasalierung: r12a beschreibt ނ ohne Vokalzeichen und ohne Sukun vor einem Verschlusslaut (zum Beispiel ކަނޑު). Der Nachbau des Konverters erzeugt dort ން (ކަންޑު); ކަނޑު, ރޭގަނޑެއް und ހެނދުނެއް sind damit nicht erzeugbar.
 - Alifu mit Sukun: r12a nennt die Verdopplung vor dem Konsonanten (nach Nasal ން), Wikivoyage und Omniglot ein "eh" oder "h" am Wortende, r12a einen Glottalverschluss. Das Schema bildet nur `'` ab.
