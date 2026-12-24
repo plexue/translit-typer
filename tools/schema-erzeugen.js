@@ -51,13 +51,13 @@ function erzeugeSchema(thema, liste) {
   if (liste.varianten.length !== 1) meld(1, "Zeichenliste: genau ein Abschnitt erwartet, gefunden " + liste.varianten.length + " (SS-F29)");
   const map = {};
   for (const v of liste.varianten) {
-    if (grossKlein(v).some((x) => x.exakt)) meld(v.zeile, "Gro\u00df- und Kleinschreibung (exakte Eingabe) wird noch nicht erzeugt (SS-F29)");
+    const exakt = new Set(grossKlein(v).filter((x) => x.exakt).map((x) => x.eingabe));
     for (const z of v.zeilen) {
       if (z.formen.length) { meld(z.zeile, "Positionsformen werden noch nicht erzeugt (Zeichenliste Zeile " + z.zeile + ")"); continue; }
       if (z.regel.art === "regeltyp") { if (!typen.includes(z.regel.typ)) typen.push(z.regel.typ); continue; }
       if (z.regel.art !== "direkt") continue;
       for (const e of z.eingaben) {
-        const key = e.toLowerCase();
+        const key = exakt.has(e) ? e : e.toLowerCase();
         if (Object.prototype.hasOwnProperty.call(map, key)) meld(z.zeile, "Eingabe `" + e + "` kommt mehrfach vor (Zeichenliste Zeile " + z.zeile + ")");
         else map[key] = z.zeichen;
       }

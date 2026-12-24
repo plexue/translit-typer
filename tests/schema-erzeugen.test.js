@@ -66,12 +66,19 @@ test("Schema erzeugen: map nur aus direkten Zeilen, Schl\u00fcssel in Kleinschre
   assert.deepEqual(Object.keys(r.schema.map), ["x", "y", "yy"]);
 });
 
+test("Schema erzeugen: exakte Eingaben behalten den Schl\u00fcssel der Zeichenliste (HS-W5 (4), SS-F36)", () => {
+  const l = liste(zeile(1, "\u0428", "`Sh`", "-"), zeile(2, "\u0448", "`sh`", "-"), zeile(3, "\u0427", "`C`", "-"), zeile(4, "\u0436", "`Zh`", "-"));
+  const r = erzeugeSchema(thema(), l);
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.schema.map, { Sh: "\u0428", sh: "\u0448", c: "\u0427", zh: "\u0436" });
+  assert.deepEqual(Object.keys(r.schema.map), ["Sh", "sh", "c", "zh"]);
+});
+
 test("Schema erzeugen: nicht unterst\u00fctzte F\u00e4lle werden gemeldet, kein Schema (SS-F29)", () => {
   const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
   assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Variante: `a` (A)"] }), einfach()), /Variante/));
   assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Schema-Id: `tsk` (Zweite)"] }), einfach()), /genau eine Schema-Id/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "Y", "`x`", "-"))), /mehrfach/));
-  assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "\u0428", "`Sh`", "-"), zeile(2, "\u0448", "`sh`", "-"))), /exakte Eingabe/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "Anfang: a; Mitte: b", "`x`", "-"))), /Positionsformen/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 15 (Kontextfunktion)"))), /Regeltyp 15 wird noch nicht erzeugt/));
   assert.ok(treffer(erzeugeSchema(thema(), mitTon()), /Abschnitt Regeln fehlt/));
