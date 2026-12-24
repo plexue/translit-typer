@@ -1,6 +1,6 @@
 # Struktur von src/, Entscheidungen
 
-Stand: 2026-12-19 (SS-F18 neu, SS-F1 und SS-F7 geändert, 2026-12-24; SS-F1 bis SS-F17 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; SS-S1 angeglichen, SS-F11 und SS-F15 ergänzt, 2026-12-24; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
+Stand: 2026-12-19 (SS-F19 neu, 2026-12-24; SS-F18 neu, SS-F1 und SS-F7 geändert, 2026-12-24; SS-F1 bis SS-F17 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; SS-S1 angeglichen, SS-F11 und SS-F15 ergänzt, 2026-12-24; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
 
 Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand `4f58d520`): Die Dateien sind nach Art statt nach Schrift sortiert, die Reihenfolge steckt in Nummernpräfixen (`35z-` kommt fünfmal vor), und eine Schrift liegt auf mehrere Dateien verteilt (Beispiel Thai-Paiboon: `35z-thai-paiboon.js`, `35z-thai-paiboon-dict.js`, `39x-thai-paiboon-texts.js`, `47s-thai-paiboon-register.js`). Auftrag des Nutzers (2026-12-16): Vorschläge 1 bis 4 "Ja", Umsetzung gewünscht (Termin siehe SS-S5).
 
@@ -32,6 +32,7 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 | SS-F16 | Was enthält die Schemadatei an Kopffeldern? | `id`, `label`, `region`, `scriptGroup` und `schemaVersion`, damit lokale Schemata (`docs/urs/editor/editor.md` E41) ohne Manifest ins Menü kommen. | bestätigt (Nutzer, Option A) | 2026-12-20 |
 | SS-F17 | Wie stehen Bestandsschriften ohne Schemadatei im Manifest? | Das Manifest führt sie als Einträge mit `builtin: true` (Wahrheitswert, fehlt = `false`, SS-F7); ihr Code steckt in `engine.js`, der Editor lädt keine Schemadatei (`docs/urs/editor/editor.md` E11). | bestätigt (Nutzer, Option B; Feldname Option A) | 2026-12-20 |
 | SS-F18 | Wo stehen die Daten der Konverter? | Die Konverterdaten (zum Beispiel cons, vow, sign, fin) stehen als Objekt `data` in der Schemadatei, mit den Feldnamen aus dem Code je Konverter-Typ. Die Feldliste (`docs/urs-allgemein/schema-felder.md`) führt sie je Typ auf. Abgeleitete Felder (`keys`, `ckeys`, `keysOf`) stehen nicht in der Schemadatei. | bestätigt (Nutzer, Option A) | 2026-12-24 |
+| SS-F19 | Wie stehen die Zeichen der Abugida-Schriften in `data`? | Als aufgelöste Zeichen der Zielschrift, nicht als Devanagari-Basiswerte mit Verschiebung `off`; die Verschiebung aus `buildIndic` (`src/01-indic.js`) steht nicht in der Schemadatei. Schriften, die im Code Kopien von `hi` sind (`mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp`), tragen eigene vollständige Daten: Annahme. | bestätigt (Nutzer, Option A); Kopien: Annahme | 2026-12-24 |
 
 ## Hinweise
 
@@ -45,5 +46,5 @@ Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand 
 - Ob der Generator (Issue B) bis zum Zielwert fertig sein soll, ist nicht entschieden.
 - Ob die Registrierdateien (`47a` bis `47s`) in die Schriftmodule aufgehen oder zunächst bleiben. Gilt bis zur Umstellung auf JSON.
 - Kontextregeln der 29 Kennungen außerhalb von `mhr` und `mrj` (SS-F10): nicht entschieden.
-- Offene Felder (`vowelsDefault`, Abugida-Daten aus `buildIndic`, Zusatzdaten der Konstanten-Typen, `XEJ_LINXIA`): siehe `docs/urs-allgemein/schema-felder.md`, Offene Punkte.
-- Die Zahl 29 in SS-F10 ist nicht belegt: Sie stammt nur aus `src/41-context.js`; `editor.md` führt `lisu` mit `CTX` auf, das dort fehlt.
+- Offene Felder (`vowelsDefault`, Zusatzdaten der Konstanten-Typen, `XEJ_LINXIA`): siehe `docs/urs-allgemein/schema-felder.md`, Offene Punkte.
+- Die Zahl 29 in SS-F10 ist belegt: `src/41-context.js` (gelesen 2026-12-24) führt 31 Kennungen mit `CTX`, davon 29 außerhalb von `mhr` und `mrj`; `lisu`, das `editor.md` mit `CTX` aufführt, fehlt dort.
