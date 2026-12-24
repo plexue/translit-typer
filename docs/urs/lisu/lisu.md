@@ -1,6 +1,6 @@
 # Lisu (Fraser), Entscheidungen
 
-Stand: 2026-12-18 (Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
+Stand: 2026-12-18 (Schemafelder für Regeltyp 11 ergänzt, Annahme, 2026-12-24; Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
 Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bestätigt).
 Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
@@ -96,6 +96,8 @@ Regeln: E3, E8 und E10 (oben) und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W
 | Unterdrückung | `+` oder `\` vor der Ziffer; sie bleibt eine ASCII-Ziffer | E10 | bestätigt (Nutzer, 2026-12-18) |
 | Andere Stellen | Ziffern bleiben unverändert | E4, ER-Z4 | Annahme; Ausnahme bestätigt (Nutzer, 2026-12-18) |
 | Ziffer nach Ton 5 oder 6 oder nach einem Doppelton (`bi55`, `bi263`) | nicht geregelt | - | Entwurf (2026-12-20) |
+
+Schemafelder (SS-F32): Zuordnung `digits`, Auslöser `after`, Doppelton `double`, Unterdrückung `suppress`. Status: Annahme (2026-12-24).
 
 ## Beispiele
 
