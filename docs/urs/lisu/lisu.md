@@ -1,6 +1,6 @@
 # Lisu (Fraser), Entscheidungen
 
-Stand: 2026-12-18 (Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
+Stand: 2026-12-18 (Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
 Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bestätigt).
 Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
@@ -10,6 +10,7 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 - Bezeichnung: Lisu (Fraser)
 - Region: Ostasien
 - Schriftgruppe: Bopomofo, Yi und Lisu
+- Richtung: links-nach-rechts
 - Code: Schema in `src/31-bopomofo-lisu.js` (Blob `e79d74a5`), Region in `src/34-regions.js`, Schriftgruppe in `src/35-scriptgroups.js` (Schriftgruppe: Annahme, aus dem Code gelesen, 2026-12-20).
 - Ordner: `docs/urs/lisu/` (AU-O2). Hilfeseite: keine in `docs/help/de/ostasien` (dort liegt nur `xiaoerjing.md`; nur die Dateiliste gelesen).
 - Zeichenliste: `lisu-zeichenliste.md`. Fragen: `lisu-fragen.md`.

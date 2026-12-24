@@ -94,7 +94,7 @@ test("Zeichenliste lesen: Lisu-Zeichenliste ohne Meldungen", () => {
 
 const THEMA = [
   "# Test", "", "## Kopf", "",
-  "- Schema-Id: `tst`", "- Bezeichnung: Test (Schrift)", "- Region: Ostasien", "- Schriftgruppe: Alphabet", "",
+  "- Schema-Id: `tst`", "- Bezeichnung: Test (Schrift)", "- Region: Ostasien", "- Schriftgruppe: Alphabet", "- Richtung: links-nach-rechts", "",
   "## Hinweise", "", "- Erster Hinweis.", "- Zweiter Hinweis.", "",
   "## Regeln", "", "### Regeltyp 11 (Tonziffer)", "", "Ziffer 1 bis 6.", "",
   "## Beispiele", "", "| Eingabe | Ausgabe | Quelle | Status |", "|---|---|---|---|",
@@ -110,6 +110,10 @@ test("Themendatei lesen: alle vier Abschnitte", () => {
   assert.equal(t.kopf.bezeichnung, "Test (Schrift)");
   assert.equal(t.kopf.region, "Ostasien");
   assert.equal(t.kopf.schriftgruppe, "Alphabet");
+  assert.equal(t.kopf.richtung, "links-nach-rechts");
+  assert.equal(t.kopf.puffereinheit, "wort");
+  assert.deepEqual(t.kopf.varianten, []);
+  assert.equal(t.kopf.variantentitel, null);
   assert.deepEqual(t.hinweise.map((h) => h.text), ["Erster Hinweis.", "Zweiter Hinweis."]);
   assert.deepEqual(t.regeln.map((r) => [r.typ, r.name, r.text]), [[11, "Tonziffer", "Ziffer 1 bis 6."]]);
   assert.deepEqual(t.beispiele.map((b) => [b.eingabe, b.ausgabe, b.quelle, b.status]), [["jue5", "\ua4d9\ua4f5", "r12a", "Annahme"]]);
@@ -119,6 +123,29 @@ test("Themendatei lesen: Varianten im Kopf", () => {
   const t = lies2(ersetze(THEMA, "- Schema-Id: `tst`", "- Schema-Id: `tst` (Arabisch)\n- Schema-Id: `tsk` (Kyrillisch)"));
   assert.deepEqual(t.meldungen, []);
   assert.deepEqual(t.kopf.schemaIds.map((s) => [s.id, s.variante]), [["tst", "Arabisch"], ["tsk", "Kyrillisch"]]);
+});
+
+test("Themendatei lesen: Richtung, Puffereinheit, Varianten und Variantentitel im Kopf (HS-W14)", () => {
+  const kopf = "- Richtung: rechts-nach-links\n- Puffereinheit: silbe\n- Variantentitel: Schreibung von q und j\n- Variante: `moschee` (Moschee-System)\n- Variante: `linxia` (Linxia)";
+  const t = lies2(ersetze(THEMA, "- Richtung: links-nach-rechts", kopf));
+  assert.deepEqual(t.meldungen, []);
+  assert.equal(t.kopf.richtung, "rechts-nach-links");
+  assert.equal(t.kopf.puffereinheit, "silbe");
+  assert.equal(t.kopf.variantentitel, "Schreibung von q und j");
+  assert.deepEqual(t.kopf.varianten.map((v) => [v.key, v.name]), [["moschee", "Moschee-System"], ["linxia", "Linxia"]]);
+});
+
+test("Themendatei lesen: Kopf, F\u00e4lle f\u00fcr Richtung, Puffereinheit und Variante", () => {
+  const ohne = lies2(ersetze(THEMA, "- Richtung: links-nach-rechts\n", ""));
+  assert.deepEqual(ohne.meldungen.map((m) => m.text), ["Kopf: Zeile Richtung fehlt"]);
+  const falsch = lies2(ersetze(THEMA, "- Richtung: links-nach-rechts", "- Richtung: oben\n- Puffereinheit: satz"));
+  assert.equal(falsch.meldungen.length, 2);
+  assert.match(falsch.meldungen[0].text, /Richtung nicht lesbar/);
+  assert.match(falsch.meldungen[1].text, /Puffereinheit nicht lesbar/);
+  const v = lies2(ersetze(THEMA, "- Richtung: links-nach-rechts", "- Richtung: links-nach-rechts\n- Variante: moschee\n- Variante: `a` (A)\n- Variante: `a` (B)"));
+  assert.equal(v.meldungen.length, 2);
+  assert.match(v.meldungen[0].text, /Variante nicht lesbar/);
+  assert.match(v.meldungen[1].text, /kommt mehrfach vor/);
 });
 
 test("Themendatei lesen: Sammelzeile im Kopf wird gemeldet", () => {
