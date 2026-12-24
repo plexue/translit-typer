@@ -1,6 +1,6 @@
 # Hilfeseite einer Schrift: Layout
 
-Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9). Es gilt die Projektanweisung. Quellen: `docs/urs-1.8.4/hilfedateien.md` (H6, H7, H8, H16, H18, H19), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: vorläufig (`docs/urs-allgemein/README.md` nicht gelesen).
+Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenstein 1.9.9). Es gilt die Projektanweisung. Quellen: `docs/urs-1.8.4/hilfedateien.md` (H6, H7, H8, H16, H18, H19), `docs/urs-allgemein/hilfe-und-schema.md` (HS-W2, HS-W8, HS-W10, HS-W14), `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10). Kennungen HP-L1 bis HP-L8: geprüft gegen `docs/urs-allgemein/README.md` (Blob aa70cd4c71226c5506bb7a7be19b4f838e2e5431), 2026-12-24.
 
 ## Ist-Stand
 
@@ -29,4 +29,3 @@ Stand: 2026-12-24. Status: je Eintrag. Bezug: Issue #136 "Hilfeseiten" (Meilenst
 ## Offene Punkte
 
 - Abschnitt Darstellung: URS-Quelle fehlt.
-- Kennungen HP-L1 bis HP-L8 gegen `docs/urs-allgemein/README.md` prüfen.
