@@ -12,7 +12,7 @@ Datum: 2026-12-19. Issue: #638. Status: teilweise entschieden. Vor jeder Frage l
 | F6 | Ton `-d` (nach Wikipedia nicht phonemisch): eigene Eingabe oder wie `-m`? | entschieden: Stufe 3 `d` ergibt das linke Zeichen mit Strich (E13), Stufe 2 `d` wie `v` (E23) |
 | F7 | Schriftart: Noto Sans Pahawh Hmong; Lizenz, Einbindung und Layouttest der Diakritika sind nicht geprueft. Der Konverter nennt dieselbe Schrift und gibt an, sie stelle Stufe 2 und 3 richtig dar (Herstellerangabe). | teilweise entschieden: Noto Sans Pahawh Hmong (OFL-1.1), geladen von den Google-Fonts-Servern wie die anderen Noto-Schriften (E40, Option A). Offen: Layouttest der Kombinationszeichen im Browser. |
 | F8 | Reimbuchstaben mit Diakritikum und Toene: Quelle N4175, Abschnitt 6.0 vollstaendig lesen; r12a war nicht ladbar. | offen |
-| F9 | U+16B07 (𖬇) in Stufe 2: `ku` oder `ke`? | entschieden als Entwurf: `ku` (E21). Offen bis eine unabhaengige Erstquelle (Smalley 1990 oder eine Woerterbuchseite) vorliegt. |
+| F9 | U+16B07 (𖬇) in Stufe 2: `ku` oder `ke`? | entschieden: `ku` (E21, bestaetigt 2026-12-24, Option A). |
 | F10 | Hat Stufe 2 19 Anlaute ohne Nullanlaut (Wikipedia en) oder 20 wie in allen Stufen (N4175: Anlaute einheitlich)? Der Omniglot-Chart (pahawh.xls) ist nicht gelesen. Der Konverter fuehrt fuer Stufe 2 dieselben 60 Anlaute wie fuer Stufe 3. | offen |
 | F11 | Reim `oo` in Stufe 2: U+16B0D bloß `koov` (Tabelle der bloßen Reime, N4175, Omniglot-Chart, Konverter v2.2.2) oder `koo` (Phonologietabelle von Wikipedia en)? Die Zeichenliste folgt den uebereinstimmenden Quellen. | offen |
 | F12 | IPA fuer Reime und Toene: Garellek und Esposito 2023 (Tabelle 2) statt Wikipedia en. | entschieden: Hauptquelle (E9) |
