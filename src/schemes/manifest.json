@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "schemes": [
+    {
+      "id": "lisu",
+      "label": "Lisu (Fraser)",
+      "region": "Ostasien",
+      "scriptGroup": "Bopomofo, Yi und Lisu"
+    }
+  ],
+  "regions": [
+    "Osteuropa",
+    "Wolga und Ural",
+    "Balkan und Südeuropa",
+    "Historisches Europa",
+    "Kaukasus",
+    "Naher Osten",
+    "Sibirien",
+    "Zentralasien",
+    "Ostasien",
+    "Südasien",
+    "Südostasien",
+    "Afrika",
+    "Nordamerika",
+    "Phonetik"
+  ],
+  "scriptGroups": [
+    "Kyrillisch",
+    "Griechisch",
+    "Georgisch und Armenisch",
+    "Arabische Schrift",
+    "Hebräisch, Syrisch und Verwandte",
+    "Altorientalische Schriften",
+    "Indische Schriften (Brahmi)",
+    "Festlandsüdostasien",
+    "Indonesische Schriften",
+    "Philippinische Schriften",
+    "Koreanisch und Japanisch",
+    "Mongolisch und Phags-pa",
+    "Bopomofo, Yi und Lisu",
+    "Nordafrika und Äthiopien",
+    "Ägypten und Nubien",
+    "Neuere afrikanische Schriften",
+    "Silbenschriften Nordamerikas",
+    "Runen und Ogham",
+    "Antike und frühe Alphabete",
+    "Weitere Schriften"
+  ]
+}
