@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-24 (DV3 bis DV6 ergänzt, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-24 (DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -72,7 +72,15 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 - Ein Konsonant ohne folgendes Vokalzeichen bekommt Sukun.
 - Ein Vokalzeichen ohne Konsonant steht auf Alifu.
 - `'` ergibt Alifu mit Sukun.
-- Parameter: Entwurf, nicht mit der Engine geprüft.
+- Die Parameter verweisen auf Zeilen der Zeichenliste `dhivehi-zeichenliste.md`; sie sind Entwurf und nicht mit der Engine geprüft.
+
+| Parameter | Wert | Quelle | Status |
+|---|---|---|---|
+| Konsonanten | Zeichen der Zeilen 1 bis 38 | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
+| Vokalzeichen | Zeichen der Zeilen 39 bis 48 | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
+| Sukun | Zeichen der Zeile 49; steht hinter einem Konsonanten, auf den kein Vokalzeichen folgt | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
+| Alifu | Zeichen der Zeile 50; steht vor einem Vokalzeichen, vor dem kein Konsonant steht | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
+| Trenner | `\` | Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
 
 ## Beispiele
 
@@ -87,3 +95,4 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 - Regeltyp 16 (Thaana-Vokalisierung): Parameter bestätigen (HS-W21); `convertThaana` in `src/25-near-east.js` bleibt bis zur Umsetzung.
 - Vornasalierung und Verdopplung mit Alifu im Schema (siehe Hinweise und `dhivehi-zeichenliste.md`).
 - Erstquellen in Dhivehi lesen; Hilfeseite und `tests/golden.json` lesen.
+- Regeltyp 16: Ob ein Konsonant direkt vor `'` (Zeile 51, direkte Zuordnung) Sukun bekommt, ist nicht geprüft; Annahme: ja, wie vor jedem Zeichen, das kein Vokalzeichen ist.
