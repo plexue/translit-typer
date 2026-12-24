@@ -2,10 +2,1494 @@
   "schemaVersion": 1,
   "schemes": [
     {
+      "id": "ru",
+      "label": "Russisch",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "be",
+      "label": "Belarussisch",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "uk",
+      "label": "Ukrainisch",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "rue",
+      "label": "Rusinisch (Karpatorusinisch)",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "rsk",
+      "label": "Rusinisch (Pannonisch)",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "mol",
+      "label": "Moldauisch (Kyrillisch, rumänische Eingabe)",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "crh",
+      "label": "Krimtatarisch (Kyrillisch)",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "krl",
+      "label": "Karelisch (Kyrillisch, 1938)",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "sjd",
+      "label": "Kildin-Samisch",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "gag",
+      "label": "Gagausisch (Kyrillisch)",
+      "region": "Osteuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tt",
+      "label": "Tatarisch",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ba",
+      "label": "Baschkirisch",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "cv",
+      "label": "Tschuwaschisch",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "xal",
+      "label": "Kalmückisch",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kv",
+      "label": "Komi",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "udm",
+      "label": "Udmurtisch",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "mhr",
+      "label": "Mari (Wiesenmari)",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "mrj",
+      "label": "Mari (Bergmari)",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "myv",
+      "label": "Ersja (Mordwinisch)",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "mdf",
+      "label": "Mokscha (Mordwinisch)",
+      "region": "Wolga und Ural",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "bg",
+      "label": "Bulgarisch",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "sr",
+      "label": "Serbisch",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "cnr",
+      "label": "Montenegrinisch",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "mk",
+      "label": "Makedonisch",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "el",
+      "label": "Neugriechisch",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Griechisch",
+      "builtin": true
+    },
+    {
+      "id": "bs",
+      "label": "Bosnisch (Kyrillisch)",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tsa",
+      "label": "Tsakonisch (Digraphen)",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Griechisch",
+      "builtin": true
+    },
+    {
+      "id": "tsc",
+      "label": "Tsakonisch (Costakis)",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Griechisch",
+      "builtin": true
+    },
+    {
+      "id": "aat",
+      "label": "Arvanitisch",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Griechisch",
+      "builtin": true
+    },
+    {
+      "id": "pnt",
+      "label": "Pontisch",
+      "region": "Balkan und Südeuropa",
+      "scriptGroup": "Griechisch",
+      "builtin": true
+    },
+    {
+      "id": "run",
+      "label": "Runen (Älteres Futhark)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Runen und Ogham",
+      "builtin": true
+    },
+    {
+      "id": "run2",
+      "label": "Runen (Jüngeres Futhark)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Runen und Ogham",
+      "builtin": true
+    },
+    {
+      "id": "fuh",
+      "label": "Runen (Angelsächsisches Futhorc)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Runen und Ogham",
+      "builtin": true
+    },
+    {
+      "id": "ogam",
+      "label": "Ogham",
+      "region": "Historisches Europa",
+      "scriptGroup": "Runen und Ogham",
+      "builtin": true
+    },
+    {
+      "id": "got",
+      "label": "Gotisch",
+      "region": "Historisches Europa",
+      "scriptGroup": "Antike und frühe Alphabete",
+      "builtin": true
+    },
+    {
+      "id": "ital",
+      "label": "Alt-Italisch (Etruskisch)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Antike und frühe Alphabete",
+      "builtin": true
+    },
+    {
+      "id": "glag",
+      "label": "Glagolitisch",
+      "region": "Historisches Europa",
+      "scriptGroup": "Antike und frühe Alphabete",
+      "builtin": true
+    },
+    {
+      "id": "cu",
+      "label": "Altkirchenslawisch (Kirchenslawisch)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "linb",
+      "label": "Linear B (Mykenisch)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Antike und frühe Alphabete",
+      "builtin": true
+    },
+    {
+      "id": "bsar",
+      "label": "Bosnisch-Arabisch (Arebica)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "bear",
+      "label": "Belarussisch-Arabisch (Kitab)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "shaw",
+      "label": "Shavian (Shaw-Alphabet, Englisch)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
+    },
+    {
+      "id": "hung",
+      "label": "Altungarisch (Rovás)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Runen und Ogham",
+      "builtin": true
+    },
+    {
+      "id": "todr",
+      "label": "Todhri (Albanisch)",
+      "region": "Historisches Europa",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
+    },
+    {
+      "id": "cprt",
+      "label": "Kyprische Silbenschrift",
+      "region": "Historisches Europa",
+      "scriptGroup": "Antike und frühe Alphabete",
+      "builtin": true
+    },
+    {
+      "id": "ka",
+      "label": "Georgisch (Mchedruli)",
+      "region": "Kaukasus",
+      "scriptGroup": "Georgisch und Armenisch",
+      "builtin": true
+    },
+    {
+      "id": "xmf",
+      "label": "Mingrelisch (Mchedruli)",
+      "region": "Kaukasus",
+      "scriptGroup": "Georgisch und Armenisch",
+      "builtin": true
+    },
+    {
+      "id": "sva",
+      "label": "Swanisch (Mchedruli)",
+      "region": "Kaukasus",
+      "scriptGroup": "Georgisch und Armenisch",
+      "builtin": true
+    },
+    {
+      "id": "hy",
+      "label": "Armenisch (phonetisch)",
+      "region": "Kaukasus",
+      "scriptGroup": "Georgisch und Armenisch",
+      "builtin": true
+    },
+    {
+      "id": "ab",
+      "label": "Abchasisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "abq",
+      "label": "Abasinisch (Abasa)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ady",
+      "label": "Adygeisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kbd",
+      "label": "Kabardinisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ce",
+      "label": "Tschetschenisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "inh",
+      "label": "Inguschisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "av",
+      "label": "Awarisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "dar",
+      "label": "Darginisch (Dargwa)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "lbe",
+      "label": "Lakisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "lez",
+      "label": "Lesgisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "agx",
+      "label": "Agulisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "rut",
+      "label": "Rutulisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tab",
+      "label": "Tabasaranisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "nog",
+      "label": "Nogaisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "os",
+      "label": "Ossetisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "krc",
+      "label": "Karatschai-Balkarisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kum",
+      "label": "Kumykisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kmr",
+      "label": "Kurdisch (Kyrillisch)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "az",
+      "label": "Aserbaidschanisch (Kyrillisch)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tkr",
+      "label": "Tsachurisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ddo",
+      "label": "Tsesisch (Dido)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kjj",
+      "label": "Chinalugisch (Kyrillisch)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ani",
+      "label": "Andisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "udi",
+      "label": "Udisch (Kyrillisch)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ttt",
+      "label": "Tatisch und Juhuri (Dagestan-Kyrillisch)",
+      "region": "Kaukasus",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "hyw",
+      "label": "Westarmenisch",
+      "region": "Kaukasus",
+      "scriptGroup": "Georgisch und Armenisch",
+      "builtin": true
+    },
+    {
+      "id": "ar",
+      "label": "Arabisch (Buckwalter)",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "arn",
+      "label": "Arabisch, Umschrift (DIN 31635)",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "fa",
+      "label": "Persisch (Farsi)",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "ur",
+      "label": "Urdu",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "ps",
+      "label": "Paschto",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "ckb",
+      "label": "Kurdisch (Sorani)",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "he",
+      "label": "Hebräisch",
+      "region": "Naher Osten",
+      "scriptGroup": "Hebräisch, Syrisch und Verwandte",
+      "builtin": true
+    },
+    {
+      "id": "syr",
+      "label": "Syrisch",
+      "region": "Naher Osten",
+      "scriptGroup": "Hebräisch, Syrisch und Verwandte",
+      "builtin": true
+    },
+    {
+      "id": "thaa",
+      "label": "Thaana (Dhivehi)",
+      "region": "Naher Osten",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
+    },
+    {
+      "id": "sam",
+      "label": "Samaritanisch",
+      "region": "Naher Osten",
+      "scriptGroup": "Hebräisch, Syrisch und Verwandte",
+      "builtin": true
+    },
+    {
+      "id": "man",
+      "label": "Mandäisch",
+      "region": "Naher Osten",
+      "scriptGroup": "Hebräisch, Syrisch und Verwandte",
+      "builtin": true
+    },
+    {
+      "id": "phn",
+      "label": "Phönizisch",
+      "region": "Naher Osten",
+      "scriptGroup": "Altorientalische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "uga",
+      "label": "Ugaritisch",
+      "region": "Naher Osten",
+      "scriptGroup": "Altorientalische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "peo",
+      "label": "Altpersisch (Keilschrift)",
+      "region": "Naher Osten",
+      "scriptGroup": "Altorientalische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "ota",
+      "label": "Ottomanisch (Umschrift)",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "otm",
+      "label": "Ottomanisch (modernes Türkisch)",
+      "region": "Naher Osten",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "armi",
+      "label": "Imperial Aramaic (Reichsaramäisch)",
+      "region": "Naher Osten",
+      "scriptGroup": "Hebräisch, Syrisch und Verwandte",
+      "builtin": true
+    },
+    {
+      "id": "sah",
+      "label": "Jakutisch (Sacha)",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "bua",
+      "label": "Burjatisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tyv",
+      "label": "Tuwinisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "alt",
+      "label": "Altaisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kjh",
+      "label": "Chakassisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "cjs",
+      "label": "Schorisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "evn",
+      "label": "Ewenkisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ckt",
+      "label": "Tschuktschisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "yrk",
+      "label": "Nenzisch (Tundra)",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kca",
+      "label": "Chantisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "mns",
+      "label": "Mansisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "sel",
+      "label": "Selkupisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "eve",
+      "label": "Ewenisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "gld",
+      "label": "Nanaisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "itl",
+      "label": "Itelmenisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "dlg",
+      "label": "Dolganisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kpy",
+      "label": "Korjakisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "alr",
+      "label": "Alutorisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "niv",
+      "label": "Niwchisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "neg",
+      "label": "Negidalisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ude",
+      "label": "Udegeisch (Petersburger Alphabet)",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tof",
+      "label": "Tofalarisch",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ess",
+      "label": "Zentralsibirisches Yupik (Tschaplino)",
+      "region": "Sibirien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "uz",
+      "label": "Usbekisch (Kyrillisch)",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kk",
+      "label": "Kasachisch",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ky",
+      "label": "Kirgisisch",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tg",
+      "label": "Tadschikisch",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "tk",
+      "label": "Turkmenisch (Kyrillisch)",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "kaa",
+      "label": "Karakalpakisch (Kyrillisch)",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ug",
+      "label": "Uigurisch (Kyrillisch)",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "dng",
+      "label": "Dunganisch",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "mn",
+      "label": "Mongolisch",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "wbl",
+      "label": "Wachi (Kyrillisch)",
+      "region": "Zentralasien",
+      "scriptGroup": "Kyrillisch",
+      "builtin": true
+    },
+    {
+      "id": "ugar",
+      "label": "Uigurisch (arabisch)",
+      "region": "Zentralasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "kkar",
+      "label": "Kasachisch, China (arabisch)",
+      "region": "Zentralasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "otk",
+      "label": "Alttürkisch (Orkhon)",
+      "region": "Zentralasien",
+      "scriptGroup": "Runen und Ogham",
+      "builtin": true
+    },
+    {
+      "id": "ko",
+      "label": "Hangul (Koreanisch)",
+      "region": "Ostasien",
+      "scriptGroup": "Koreanisch und Japanisch",
+      "builtin": true
+    },
+    {
+      "id": "hira",
+      "label": "Hiragana (Japanisch)",
+      "region": "Ostasien",
+      "scriptGroup": "Koreanisch und Japanisch",
+      "builtin": true
+    },
+    {
+      "id": "kata",
+      "label": "Katakana (Japanisch)",
+      "region": "Ostasien",
+      "scriptGroup": "Koreanisch und Japanisch",
+      "builtin": true
+    },
+    {
+      "id": "bopo",
+      "label": "Bopomofo (Zhuyin, aus Pinyin)",
+      "region": "Ostasien",
+      "scriptGroup": "Bopomofo, Yi und Lisu",
+      "builtin": true
+    },
+    {
+      "id": "mnt",
+      "label": "Mongolisch (traditionell, vertikal)",
+      "region": "Ostasien",
+      "scriptGroup": "Mongolisch und Phags-pa",
+      "builtin": true
+    },
+    {
+      "id": "mnc",
+      "label": "Mandschu (traditionell, vertikal)",
+      "region": "Ostasien",
+      "scriptGroup": "Mongolisch und Phags-pa",
+      "builtin": true
+    },
+    {
+      "id": "sib",
+      "label": "Sibe (traditionell, vertikal)",
+      "region": "Ostasien",
+      "scriptGroup": "Mongolisch und Phags-pa",
+      "builtin": true
+    },
+    {
+      "id": "tod",
+      "label": "Todo (Oiratisch, vertikal)",
+      "region": "Ostasien",
+      "scriptGroup": "Mongolisch und Phags-pa",
+      "builtin": true
+    },
+    {
+      "id": "phags",
+      "label": "Phags-pa (tibetische Umschrift)",
+      "region": "Ostasien",
+      "scriptGroup": "Mongolisch und Phags-pa",
+      "builtin": true
+    },
+    {
       "id": "lisu",
       "label": "Lisu (Fraser)",
       "region": "Ostasien",
       "scriptGroup": "Bopomofo, Yi und Lisu"
+    },
+    {
+      "id": "ii",
+      "label": "Yi (Nuosu)",
+      "region": "Ostasien",
+      "scriptGroup": "Bopomofo, Yi und Lisu",
+      "builtin": true
+    },
+    {
+      "id": "xej",
+      "label": "Xiao'erjing (Pinyin)",
+      "region": "Ostasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "hi",
+      "label": "Hindi (Devanagari)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "bn",
+      "label": "Bengalisch",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "pa",
+      "label": "Punjabi (Gurmukhi)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "gu",
+      "label": "Gujarati",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "or",
+      "label": "Odia",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "ta",
+      "label": "Tamil",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "te",
+      "label": "Telugu",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "kn",
+      "label": "Kannada",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "ml",
+      "label": "Malayalam",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "si",
+      "label": "Singhalesisch (Sinhala)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "bo",
+      "label": "Tibetisch (Wylie)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "olck",
+      "label": "Ol Chiki (Santali)",
+      "region": "Südasien",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
+    },
+    {
+      "id": "mr",
+      "label": "Marathi",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "ne",
+      "label": "Nepalesisch",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "sa",
+      "label": "Sanskrit (Devanagari)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "mai",
+      "label": "Maithili",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "doi",
+      "label": "Dogri (Devanagari)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "hne",
+      "label": "Chhattisgarhi",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "anp",
+      "label": "Angika",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "as",
+      "label": "Assamesisch",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "sd",
+      "label": "Sindhi (Arabische Schrift)",
+      "region": "Südasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "pnb",
+      "label": "Shahmukhi (Punjabi)",
+      "region": "Südasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "mni",
+      "label": "Meetei Mayek (Manipuri)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "ks",
+      "label": "Kaschmiri (arabisch)",
+      "region": "Südasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "new",
+      "label": "Newa (Nepal Bhasa)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "lep",
+      "label": "Lepcha (Róng)",
+      "region": "Südasien",
+      "scriptGroup": "Indische Schriften (Brahmi)",
+      "builtin": true
+    },
+    {
+      "id": "th",
+      "label": "Thai (Rota, QWERTY Farang)",
+      "region": "Südostasien",
+      "scriptGroup": "Festlandsüdostasien",
+      "builtin": true
+    },
+    {
+      "id": "lo",
+      "label": "Laotisch (Rota)",
+      "region": "Südostasien",
+      "scriptGroup": "Festlandsüdostasien",
+      "builtin": true
+    },
+    {
+      "id": "my",
+      "label": "Myanmar (Birmanisch)",
+      "region": "Südostasien",
+      "scriptGroup": "Festlandsüdostasien",
+      "builtin": true
+    },
+    {
+      "id": "km",
+      "label": "Khmer",
+      "region": "Südostasien",
+      "scriptGroup": "Festlandsüdostasien",
+      "builtin": true
+    },
+    {
+      "id": "tth",
+      "label": "Tai Tham (Lanna)",
+      "region": "Südostasien",
+      "scriptGroup": "Festlandsüdostasien",
+      "builtin": true
+    },
+    {
+      "id": "ntl",
+      "label": "New Tai Lue (Tai Lü)",
+      "region": "Südostasien",
+      "scriptGroup": "Festlandsüdostasien",
+      "builtin": true
+    },
+    {
+      "id": "vi",
+      "label": "Vietnamesisch (Telex)",
+      "region": "Südostasien",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
+    },
+    {
+      "id": "jv",
+      "label": "Javanisch (Hanacaraka)",
+      "region": "Südostasien",
+      "scriptGroup": "Indonesische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "ban",
+      "label": "Balinesisch",
+      "region": "Südostasien",
+      "scriptGroup": "Indonesische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "sun",
+      "label": "Sundanesisch",
+      "region": "Südostasien",
+      "scriptGroup": "Indonesische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "rej",
+      "label": "Rejang",
+      "region": "Südostasien",
+      "scriptGroup": "Indonesische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "bug",
+      "label": "Lontara (Bugis)",
+      "region": "Südostasien",
+      "scriptGroup": "Indonesische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "bay",
+      "label": "Baybayin (Tagalog)",
+      "region": "Südostasien",
+      "scriptGroup": "Philippinische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "hnn",
+      "label": "Hanunó'o (Mangyan)",
+      "region": "Südostasien",
+      "scriptGroup": "Philippinische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "buh",
+      "label": "Buhid (Mangyan)",
+      "region": "Südostasien",
+      "scriptGroup": "Philippinische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "tbw",
+      "label": "Tagbanwa",
+      "region": "Südostasien",
+      "scriptGroup": "Philippinische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "jawi",
+      "label": "Jawi (Malaiisch)",
+      "region": "Südostasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "pegj",
+      "label": "Pegon (Javanisch)",
+      "region": "Südostasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "pegs",
+      "label": "Pegon (Sundanesisch)",
+      "region": "Südostasien",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "thp",
+      "label": "Thai (Paiboon)",
+      "region": "Südostasien",
+      "scriptGroup": "Festlandsüdostasien",
+      "builtin": true
+    },
+    {
+      "id": "bbc",
+      "label": "Batak (Toba)",
+      "region": "Südostasien",
+      "scriptGroup": "Indonesische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "tfng",
+      "label": "Tifinagh (Neo-Tifinagh)",
+      "region": "Afrika",
+      "scriptGroup": "Nordafrika und Äthiopien",
+      "builtin": true
+    },
+    {
+      "id": "gez",
+      "label": "Ge'ez (Amharisch/Tigrinya)",
+      "region": "Afrika",
+      "scriptGroup": "Nordafrika und Äthiopien",
+      "builtin": true
+    },
+    {
+      "id": "cop",
+      "label": "Koptisch",
+      "region": "Afrika",
+      "scriptGroup": "Ägypten und Nubien",
+      "builtin": true
+    },
+    {
+      "id": "egy",
+      "label": "Ägyptische Hieroglyphen",
+      "region": "Afrika",
+      "scriptGroup": "Ägypten und Nubien",
+      "builtin": true
+    },
+    {
+      "id": "mrc",
+      "label": "Meroitisch (Kursiv)",
+      "region": "Afrika",
+      "scriptGroup": "Ägypten und Nubien",
+      "builtin": true
+    },
+    {
+      "id": "mrh",
+      "label": "Meroitisch (Hieroglyphen)",
+      "region": "Afrika",
+      "scriptGroup": "Ägypten und Nubien",
+      "builtin": true
+    },
+    {
+      "id": "nko",
+      "label": "N'Ko (Manding)",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "adlm",
+      "label": "Adlam (Fulfulde)",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "vai",
+      "label": "Vai (Silbenschrift)",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "bam",
+      "label": "Bamum (Silbenschrift)",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "osm",
+      "label": "Osmanya (Somali)",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "bass",
+      "label": "Bassa Vah (Bassa)",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "gara",
+      "label": "Garay (Wolof)",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "mnd",
+      "label": "Mende Kikakui",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "med",
+      "label": "Medefaidrin",
+      "region": "Afrika",
+      "scriptGroup": "Neuere afrikanische Schriften",
+      "builtin": true
+    },
+    {
+      "id": "wol",
+      "label": "Wolofal (Wolof)",
+      "region": "Afrika",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "hau",
+      "label": "Hausa Ajami",
+      "region": "Afrika",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "shi",
+      "label": "Berber, Tashelhit (arabisch)",
+      "region": "Afrika",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "sw",
+      "label": "Swahili Ajami (arabisch)",
+      "region": "Afrika",
+      "scriptGroup": "Arabische Schrift",
+      "builtin": true
+    },
+    {
+      "id": "chr",
+      "label": "Cherokee (Silbenschrift)",
+      "region": "Nordamerika",
+      "scriptGroup": "Silbenschriften Nordamerikas",
+      "builtin": true
+    },
+    {
+      "id": "cr",
+      "label": "Cree (Silbenschrift)",
+      "region": "Nordamerika",
+      "scriptGroup": "Silbenschriften Nordamerikas",
+      "builtin": true
+    },
+    {
+      "id": "oj",
+      "label": "Ojibwe (Silbenschrift)",
+      "region": "Nordamerika",
+      "scriptGroup": "Silbenschriften Nordamerikas",
+      "builtin": true
+    },
+    {
+      "id": "iu",
+      "label": "Inuktitut (Silbenschrift)",
+      "region": "Nordamerika",
+      "scriptGroup": "Silbenschriften Nordamerikas",
+      "builtin": true
+    },
+    {
+      "id": "dsrt",
+      "label": "Deseret",
+      "region": "Nordamerika",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
+    },
+    {
+      "id": "osge",
+      "label": "Osage",
+      "region": "Nordamerika",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
+    },
+    {
+      "id": "xs",
+      "label": "IPA (Eingabe in X-SAMPA)",
+      "region": "Phonetik",
+      "scriptGroup": "Weitere Schriften",
+      "builtin": true
     }
   ],
   "regions": [

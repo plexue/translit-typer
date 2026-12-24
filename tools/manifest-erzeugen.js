@@ -47,14 +47,15 @@ function leseSchemaliste(text) {
   };
   const regions = namen("Regionen"), scriptGroups = namen("Schriftgruppen");
   const schemata = [];
-  for (const r of leseTabelle(zeilen, "Schemata", ["Nr.", "Id", "Region", "Schriftgruppe"], meld)) {
+  for (const r of leseTabelle(zeilen, "Schemata", ["Nr.", "Id", "Bezeichnung", "Region", "Schriftgruppe"], meld)) {
     const roh = r.c[1];
     const id = roh.length > 2 && roh.startsWith("`") && roh.endsWith("`") ? roh.slice(1, -1) : "";
     if (!id || id.includes(" ") || id.includes("`")) { meld(r.zeile, "Tabelle Schemata: Id " + roh + " nicht in Backticks"); continue; }
     if (schemata.some((s) => s.id === id)) { meld(r.zeile, "Tabelle Schemata: Id " + id + " kommt mehrfach vor"); continue; }
-    if (!regions.includes(r.c[2])) meld(r.zeile, "Tabelle Schemata: Region " + r.c[2] + " steht nicht in der Tabelle Regionen");
-    if (!scriptGroups.includes(r.c[3])) meld(r.zeile, "Tabelle Schemata: Schriftgruppe " + r.c[3] + " steht nicht in der Tabelle Schriftgruppen");
-    schemata.push({ id, region: r.c[2], scriptGroup: r.c[3], zeile: r.zeile });
+    if (!r.c[2]) meld(r.zeile, "Tabelle Schemata: Bezeichnung fehlt bei Id " + id + " (SL6)");
+    if (!regions.includes(r.c[3])) meld(r.zeile, "Tabelle Schemata: Region " + r.c[3] + " steht nicht in der Tabelle Regionen");
+    if (!scriptGroups.includes(r.c[4])) meld(r.zeile, "Tabelle Schemata: Schriftgruppe " + r.c[4] + " steht nicht in der Tabelle Schriftgruppen");
+    schemata.push({ id, label: r.c[2], region: r.c[3], scriptGroup: r.c[4], zeile: r.zeile });
   }
   return { regions, scriptGroups, schemata, meldungen };
 }
@@ -73,12 +74,14 @@ function erzeugeManifest(liste, schemas) {
     }
     if (schema.schemaVersion !== SCHEMA_VERSION) meld(datei, "schemaVersion " + schema.schemaVersion + " statt " + SCHEMA_VERSION + " (HS-W3)");
     if (typeof schema.label !== "string" || !schema.label) meld(datei, "label fehlt (SS-F16)");
+    else if (schema.label !== eintrag.label) meld(datei, "label weicht ab: Schemadatei " + schema.label + ", Tabelle " + eintrag.label + " (SL6)");
     nachId.set(schema.id, schema);
   }
   const schemes = [];
   for (const s of liste.schemata) {
     const sc = nachId.get(s.id);
     if (sc) schemes.push({ id: sc.id, label: sc.label, region: sc.region, scriptGroup: sc.scriptGroup });
+    else schemes.push({ id: s.id, label: s.label, region: s.region, scriptGroup: s.scriptGroup, builtin: true });
   }
   if (meldungen.length) return { manifest: null, meldungen };
   return { manifest: { schemaVersion: SCHEMA_VERSION, schemes, regions: liste.regions, scriptGroups: liste.scriptGroups }, meldungen };
