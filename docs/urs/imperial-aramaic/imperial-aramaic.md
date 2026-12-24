@@ -1,9 +1,29 @@
 # Imperial Aramaic (`armi`), Entscheidungen Version 1.8.1
 
-Stand: 2026-11-29. Status: bestätigt (alle Vorschläge A1 bis A6 angenommen am 2026-11-29).
+Stand: 2026-11-29 (Kopf, Hinweise, Beispiele und Entscheidung 8 neu, 2026-12-24). Status: bestätigt (alle Vorschläge A1 bis A6 angenommen am 2026-11-29).
 Schema-ID: `armi` (frei, vom Nutzer lokal bestätigt am 2026-11-29). Region: Naher Osten. Schriftgruppe: „Hebräisch, Syrisch und Verwandte“ (A5). Typ `cmap` wie Phönizisch (`phn`) in `src/25-near-east.js`; von rechts nach links.
 Block: U+10840 bis U+1085F, 31 vergebene Zeichen (U+10856 ist nicht vergeben). Einfache Buchstabenschrift ohne Groß- und Kleinschreibung: 22 Konsonantenbuchstaben, keine Vokalzeichen.
 Quellen: Unicode-Standard Kapitel 10.4 (nur als Auszug gelesen: 22 Konsonantenbuchstaben, keine Vokalzeichen), Unicode-Zeichendatenbank (Namen und Codepunkte, mit Python `unicodedata` in Unicode 15.0 geprüft), Wikipedia (Imperial Aramaic (Unicode block)), `src/25-near-east.js` (Eingabe von `phn`). Schriftart: Noto Sans Imperial Aramaic (bei Google Fonts vorhanden).
+
+## Kopf
+
+- Schema-Id: `armi`
+- Bezeichnung: Imperial Aramaic (Reichsaramäisch)
+- Region: Naher Osten
+- Schriftgruppe: Hebräisch, Syrisch und Verwandte
+- Richtung: rechts-nach-links
+
+## Hinweise
+
+- Imperial Aramaic (Reichsaramäisch), von rechts nach links. Eingabe wie bei Phönizisch: ' b g d h w z H T y k l m n s ` p C q r sh t; H T C stehen für ḥ ṭ ṣ, Backtick für ʿ, ' für ʾ. Groß- und Kleinschreibung wird nur bei h und H sowie t und T unterschieden. Die Schrift hat keine Vokalzeichen; Vokale bleiben unverändert. \ trennt (s\h). Nicht von Muttersprachlern geprüft.
+
+## Beispiele
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `'rm, mlk, byt, 'b, 'm` | 𐡀𐡓𐡌, 𐡌𐡋𐡊, 𐡁𐡉𐡕, 𐡀𐡁, 𐡀𐡌 | A6, eigene Wörter, Ausgabe aus Tabelle 1 abgeleitet | Annahme |
+| `dmsq, bbl, nynwh, 'shwr` | 𐡃𐡌𐡎𐡒, 𐡁𐡁𐡋, 𐡍𐡉𐡍𐡅𐡄, 𐡀𐡔𐡅𐡓 | A6, eigene Ortsnamen, Ausgabe aus Tabelle 1 abgeleitet | Annahme |
+| `` ' b g d h w z H T y k l m n s ` p C q r sh t `` | 𐡀 𐡁 𐡂 𐡃 𐡄 𐡅 𐡆 𐡇 𐡈 𐡉 𐡊 𐡋 𐡌 𐡍 𐡎 𐡏 𐡐 𐡑 𐡒 𐡓 𐡔 𐡕 | A6, das Alphabet in der Eingabeschreibung | Annahme |
 
 ## Entscheidungen
 
@@ -16,6 +36,7 @@ Quellen: Unicode-Standard Kapitel 10.4 (nur als Auszug gelesen: 22 Konsonantenbu
 | A5 | Schriftgruppe | „Hebräisch, Syrisch und Verwandte“ (`he syr sam man`); Alternative „Altorientalische Schriften“ (`phn uga peo`) | bestätigt | 2026-11-29 |
 | A6 | Beispiele und Hinweis | wie unten | bestätigt | 2026-11-29 |
 | 7 | Schriftart | Noto Sans Imperial Aramaic; Link in `index.html`, Eintrag in `style.css` und `NOTICE.md` | Annahme | 2026-11-29 |
+| 8 | Groß- und Kleinschreibung der Eingabe | `HS-W5` (4) gilt unverändert: Nur `h` und `H` sowie `t` und `T` werden unterschieden, alle übrigen Eingaben gelten ohne Unterschied. Damit ergeben auch `c`, `B` und `Sh` Buchstaben (`c` wie `C` ṣ, `B` wie `b`, `Sh` wie `sh`). Die Aussage von A1, `H T C` seien andere Buchstaben als `h t c`, gilt nur noch für `h` und `H` sowie `t` und `T`. Das Verhalten ändert sich gegenüber Version 1.8.1 (`src/35w-imperial-aramaic.js` und `convertCmap` nicht gelesen). | bestätigt (Nutzer, Option B) | 2026-12-24 |
 
 ## Regeln (nach dem vorhandenen Konverter `convertCmap`)
 
