@@ -143,6 +143,7 @@ function leseDatei(pfad) {
 
 const ABSCHNITTE = ["Kopf", "Hinweise", "Regeln", "Beispiele"];
 const BEISPIELE_KOPF = ["Eingabe", "Ausgabe", "Quelle", "Status"];
+const PARAMETER_KOPF = ["Parameter", "Wert", "Quelle", "Status"];
 const KOPF_FELDER = { "Bezeichnung": "bezeichnung", "Region": "region", "Schriftgruppe": "schriftgruppe", "Richtung": "richtung", "Puffereinheit": "puffereinheit", "Variantentitel": "variantentitel" };
 const KOPF_OPTIONAL = ["Puffereinheit", "Variantentitel"];
 const RICHTUNGEN = ["links-nach-rechts", "rechts-nach-links", "vertikal"];
@@ -204,6 +205,29 @@ function leseHinweise(ab, hinweise, meld) {
   if (!hinweise.length) meld(ab.zeile, "Abschnitt Hinweise ist leer");
 }
 
+function leseParameter(zeilen, nummern, meld) {
+  const out = [];
+  let stufe = 0;
+  for (let i = 0; i < zeilen.length; i++) {
+    const t = zeilen[i].trim();
+    if (!t.startsWith("|")) { stufe = 0; continue; }
+    const c = zellen(t);
+    if (stufe === 0) {
+      stufe = c.length === PARAMETER_KOPF.length && PARAMETER_KOPF.every((k, j) => c[j] === k) ? 1 : 3;
+      continue;
+    }
+    if (stufe === 3) continue;
+    if (stufe === 1) {
+      stufe = 2;
+      if (c.every((x) => /^:?-+:?$/.test(x))) continue;
+      meld(nummern[i], "Regeln: Trennzeile unter der Kopfzeile der Parametertabelle fehlt");
+    }
+    if (c.length !== PARAMETER_KOPF.length) { meld(nummern[i], "Regeln: Parameterzeile hat " + c.length + " statt " + PARAMETER_KOPF.length + " Spalten"); continue; }
+    out.push({ zeile: nummern[i], name: c[0], wert: c[1], quelle: c[2], status: c[3] });
+  }
+  return out;
+}
+
 function leseRegeln(ab, regeln, meld) {
   let akt = null;
   const sammel = [];
@@ -214,16 +238,21 @@ function leseRegeln(ab, regeln, meld) {
       if (!m) { meld(z.zeile, "Regeln: \u00dcberschrift nicht lesbar (erwartet ### Regeltyp <Nr> (<Name>)): " + h[1]); akt = null; continue; }
       const typ = Number(m[1]);
       if (regeln.some((r) => r.typ === typ)) meld(z.zeile, "Regeln: Regeltyp " + typ + " kommt mehrfach vor");
-      akt = { typ, name: m[2], zeile: z.zeile, text: "" };
-      sammel.push({ regel: akt, zeilen: [] });
+      akt = { typ, name: m[2], zeile: z.zeile, text: "", parameter: [] };
+      sammel.push({ regel: akt, zeilen: [], nummern: [] });
       regeln.push(akt);
       continue;
     }
-    if (!z.text.trim()) { if (akt) sammel[sammel.length - 1].zeilen.push(""); continue; }
+    if (!z.text.trim()) { if (akt) { const s = sammel[sammel.length - 1]; s.zeilen.push(""); s.nummern.push(z.zeile); } continue; }
     if (!akt) { meld(z.zeile, "Regeln: Text ohne Regeltyp-\u00dcberschrift: " + z.text.trim()); continue; }
-    sammel[sammel.length - 1].zeilen.push(z.text);
+    const s = sammel[sammel.length - 1];
+    s.zeilen.push(z.text);
+    s.nummern.push(z.zeile);
   }
-  for (const s of sammel) s.regel.text = s.zeilen.join("\n").trim();
+  for (const s of sammel) {
+    s.regel.text = s.zeilen.join("\n").trim();
+    s.regel.parameter = leseParameter(s.zeilen, s.nummern, meld);
+  }
 }
 
 function leseBeispiele(ab, beispiele, meld) {
