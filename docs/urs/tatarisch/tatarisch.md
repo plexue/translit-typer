@@ -33,6 +33,12 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 - Die Spalte Latein folgt Zamanälif (Standard-Romanisierung seit 2012 laut Quelle). Bei mehreren Werten hängt die Wahl von der Silbe ab.
 - Beispiele fehlen, bis Quellen dafür gelesen sind.
 
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Wie `ru`: Die Parameter für `e`, `ye` und `je` stehen in `docs/urs/russisch/russisch.md` (Regeln, Regeltyp 15). Der Code setzt `CTX.tt` gleich `CTX.ru` (`src/41-context.js`, gelesen, nicht ausgeführt). Status: Annahme (Nutzer, Option A, 2026-12-24).
+
 ## Offene Punkte
 
 Siehe `tatarisch-fragen.md`.
