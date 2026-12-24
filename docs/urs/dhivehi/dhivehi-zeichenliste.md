@@ -1,72 +1,84 @@
 # Dhivehi (Thaana), Zeichenliste
 
 Stand: 2026-12-24. Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
-Quellen (ZL-B11): WP = Wikipedia (en), Thaana, Ausschnitt (Konsonanten, Vokale, IPA-Werte), gelesen 2026-12-24; Code = `src/25-near-east.js` (Blob `e86f192e`), vollständig gelesen. Erstquellen in Dhivehi (ZL-B12) nicht gelesen.
-Beispiele: Die Ausgaben sind aus dem Code gelesen, nicht mit der Engine berechnet. Die Beispiele sind Annahmen (keine echten Wörter, ZL-B11); die Suche nach belegten Wörtern steht aus.
+Quellen (ZL-B11), Lesestand 2026-12-24:
+- WP = Wikipedia (en), Thaana, Ausschnitt (Buchstaben, Vokale, IPA)
+- R12a = r12a, Dhivehi and Thaana orthography summary, Ausschnitt (Beispielwörter, IPA)
+- WV = Wikivoyage, Dhivehi phrasebook, Ausschnitt (Wörter in Thaana)
+- WT = Buchstabennamen aus Wiktionary (Kategorie "Thaana letter names"), gelesen über kaikki.org (Daten vom 2025-08-23)
+- NB = thatmaldivesblog, Lesson 1 gelesen, "New Dhivehi Latin" nur Suchausschnitt
+- GL = Glosbe (Dhivehi-Arabisch), nur Seitentitel
+- Code = `src/25-near-east.js` (Blob `e86f192e`), vollständig gelesen
+Erstquellen in Dhivehi (Zeitungen, Rundfunk, ZL-B12) nicht gelesen.
+Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnung des Codes). Die Ausgabe ist mit einem Nachbau des Konverters geprüft, nicht mit der Engine; sie ist bei allen genannten Wörtern gleich dem Wort der Quelle. Ausnahmen: Zeile 52 und 53 (Annahme).
 
 ## Thaana (Standard)
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ހ | [h] | h | `h` | - | WP (haa); heute: Code; Beispiel Annahme | `ha` → ހަ | Entwurf (2026-12-24) |
-| 2 | ށ | [ʂ] | ṣ | `sh` | - | WP (shaviyani); heute: Code; Beispiel Annahme | `sha` → ށަ | Entwurf (2026-12-24) |
-| 3 | ނ | [n] | n | `n` | - | WP (noonu); heute: Code; Beispiel Annahme | `na` → ނަ | Entwurf (2026-12-24) |
-| 4 | ރ | [ɾ] | r | `r` | - | WP (raa); heute: Code; Beispiel Annahme | `ra` → ރަ | Entwurf (2026-12-24) |
-| 5 | ބ | [b] | b | `b` | - | WP (baa); heute: Code; Beispiel Annahme | `ba` → ބަ | Entwurf (2026-12-24) |
-| 6 | ޅ | [ɭ] | ḷ | `lh` | - | WP (lhaviyani); heute: Code; Beispiel Annahme | `lha` → ޅަ | Entwurf (2026-12-24) |
-| 7 | ކ | [k] | k | `k` | - | WP (kaafu); heute: Code; Beispiel Annahme | `ka` → ކަ | Entwurf (2026-12-24) |
-| 8 | ވ | [ʋ] | v | `v` | - | WP (vaavu); heute: Code; Beispiel Annahme | `va` → ވަ | Entwurf (2026-12-24) |
-| 9 | މ | [m] | m | `m` | - | WP (meemu); heute: Code; Beispiel Annahme | `ma` → މަ | Entwurf (2026-12-24) |
-| 10 | ފ | [f] | f | `f` | - | WP (faafu); heute: Code; Beispiel Annahme | `fa` → ފަ | Entwurf (2026-12-24) |
-| 11 | ދ | [d̪] | d | `dh` | - | WP (dhaalu); heute: Code; Beispiel Annahme | `dha` → ދަ | Entwurf (2026-12-24) |
-| 12 | ތ | [t̪] | t | `th` | - | WP (thaa); heute: Code; Beispiel Annahme | `tha` → ތަ | Entwurf (2026-12-24) |
-| 13 | ލ | [l] | l | `l` | - | WP (laamu); heute: Code; Beispiel Annahme | `la` → ލަ | Entwurf (2026-12-24) |
-| 14 | ގ | [ɡ] | g | `g` | - | WP (gaafu); heute: Code; Beispiel Annahme | `ga` → ގަ | Entwurf (2026-12-24) |
-| 15 | ޏ | [ɲ] | ñ | `gn` | - | WP (gnaviyani); heute: Code; Beispiel Annahme | `gna` → ޏަ | Entwurf (2026-12-24) |
-| 16 | ސ | [s̺] | s | `s` | - | WP (seenu); heute: Code; Beispiel Annahme | `sa` → ސަ | Entwurf (2026-12-24) |
-| 17 | ޑ | [ɖ] | ḍ | `d` | - | WP (daviyani); heute: Code; Beispiel Annahme | `da` → ޑަ | Entwurf (2026-12-24) |
-| 18 | ޒ | [z̺] | z | `z` | - | WP (zaviyani); heute: Code; Beispiel Annahme | `za` → ޒަ | Entwurf (2026-12-24) |
-| 19 | ޓ | [ʈ] | ṭ | `t` | - | WP (taviyani); heute: Code; Beispiel Annahme | `ta` → ޓަ | Entwurf (2026-12-24) |
-| 20 | ޔ | [j] | y | `y` | - | WP (yaa); heute: Code; Beispiel Annahme | `ya` → ޔަ | Entwurf (2026-12-24) |
-| 21 | ޕ | [p] | p | `p` | - | WP (paviyani); heute: Code; Beispiel Annahme | `pa` → ޕަ | Entwurf (2026-12-24) |
-| 22 | ޖ | [dʒ] | j | `j` | - | WP (javiyani); heute: Code; Beispiel Annahme | `ja` → ޖަ | Entwurf (2026-12-24) |
-| 23 | ޗ | [tʃ] | c | `ch` | - | WP (chaviyani); heute: Code; Beispiel Annahme | `cha` → ޗަ | Entwurf (2026-12-24) |
-| 24 | ޘ | [θ] | s̱ | `Th` | - | WP (Arabisch ث); heute: Code; Beispiel Annahme | `Tha` → ޘަ | Entwurf (2026-12-24) |
-| 25 | ޙ | [ħ] | h̤ | `H` | - | WP (Arabisch ح); heute: Code; Beispiel Annahme | `Ha` → ޙަ | Entwurf (2026-12-24) |
-| 26 | ޚ | [x] | k͟h | `kh` | - | WP (Arabisch خ); heute: Code; Beispiel Annahme | `kha` → ޚަ | Entwurf (2026-12-24) |
-| 27 | ޛ | [ð] | ẕ | `Dh` | - | WP (Arabisch ذ); heute: Code; Beispiel Annahme | `Dha` → ޛަ | Entwurf (2026-12-24) |
-| 28 | ޜ | [ʒ] | ž | `Z` | - | WP (Arabisch ژ); heute: Code; Beispiel Annahme | `Za` → ޜަ | Entwurf (2026-12-24) |
-| 29 | ޝ | [ʃ] | ś | `Sh` | - | WP (Arabisch ش); heute: Code; Beispiel Annahme | `Sha` → ޝަ | Entwurf (2026-12-24) |
-| 30 | ޞ | [sˤ] | s̤ | `S` | - | WP (Arabisch ص); heute: Code; Beispiel Annahme | `Sa` → ޞަ | Entwurf (2026-12-24) |
-| 31 | ޟ | [dˤ] | ż | `D` | - | WP (Arabisch ض); heute: Code; Beispiel Annahme | `Da` → ޟަ | Entwurf (2026-12-24) |
-| 32 | ޠ | [tˤ] | t̤ | `T` | - | WP (Arabisch ط); heute: Code; Beispiel Annahme | `Ta` → ޠަ | Entwurf (2026-12-24) |
-| 33 | ޡ | [ðˤ] | ẓ | `Zh` | - | WP (Arabisch ظ); heute: Code; Beispiel Annahme | `Zha` → ޡަ | Entwurf (2026-12-24) |
-| 34 | ޢ | [ʕ] | ‘ | `A` | - | WP (Arabisch ع); heute: Code; Beispiel Annahme | `Aa` → ޢަ | Entwurf (2026-12-24) |
-| 35 | ޣ | [ɣ] | ġ | `Gh` | - | WP (Arabisch غ); heute: Code; Beispiel Annahme | `Gha` → ޣަ | Entwurf (2026-12-24) |
-| 36 | ޤ | [q] | q | `q` | - | WP (Arabisch ق); heute: Code; Beispiel Annahme | `qa` → ޤަ | Entwurf (2026-12-24) |
-| 37 | ޥ | [w] | w | `w` | - | WP (Arabisch و); heute: Code; Beispiel Annahme | `wa` → ޥަ | Entwurf (2026-12-24) |
-| 38 | ޱ | [ɳ] | ṇ | `N` | - | WP (naṽiyani); heute: Code; Beispiel Annahme | `Na` → ޱަ | Entwurf (2026-12-24) |
-| 39 | ަ | [a] | a | `a` | - | WP (abafili); heute: Code; Beispiel Annahme | `ba` → ބަ | Entwurf (2026-12-24) |
-| 40 | ާ | [aː] | ā | `aa` | - | WP (ābāfili); heute: Code; Beispiel Annahme | `baa` → ބާ | Entwurf (2026-12-24) |
-| 41 | ި | [i] | i | `i` | - | WP (ibifili); heute: Code; Beispiel Annahme | `bi` → ބި | Entwurf (2026-12-24) |
-| 42 | ީ | [iː] | ī | `ee` | - | WP (ībīfili); heute: Code; Beispiel Annahme | `bee` → ބީ | Entwurf (2026-12-24) |
-| 43 | ު | [u] | u | `u` | - | WP (ubufili); heute: Code; Beispiel Annahme | `bu` → ބު | Entwurf (2026-12-24) |
-| 44 | ޫ | [uː] | ū | `oo` | - | WP (ūbūfili); heute: Code; Beispiel Annahme | `boo` → ބޫ | Entwurf (2026-12-24) |
-| 45 | ެ | [e] | e | `e` | - | WP (ebefili); heute: Code; Beispiel Annahme | `be` → ބެ | Entwurf (2026-12-24) |
-| 46 | ޭ | [eː] | ē | `ey` | - | WP (ēbēfili); heute: Code; Beispiel Annahme | `bey` → ބޭ | Entwurf (2026-12-24) |
-| 47 | ޮ | [o] | o | `o` | - | WP (obofili); heute: Code; Beispiel Annahme | `bo` → ބޮ | Entwurf (2026-12-24) |
-| 48 | ޯ | [oː] | ō | `oa` | - | WP (ōbōfili); heute: Code; Beispiel Annahme | `boa` → ބޯ | Entwurf (2026-12-24) |
-| 49 | ް | - | - | - | Konsonant ohne folgenden Vokal (kein Regeltyp, offen) | WP (sukun); heute: Code; Beispiel Annahme | `b` → ބް | Entwurf (2026-12-24) |
-| 50 | އ | [ʔ] | - | - | Vokal ohne Konsonant steht auf Alifu (kein Regeltyp, offen) | WP (alifu); heute: Code; Beispiel Annahme | `a` → އަ | Entwurf (2026-12-24) |
-| 51 | އް | [ʔ] | - | `'` | - | WP (alifu mit sukun); heute: Code; Beispiel Annahme | `'` → އް | Entwurf (2026-12-24) |
-| 52 | ، | - | - | `,` | - | heute: Code; Beispiel Annahme | `,` → ، | Entwurf (2026-12-24) |
-| 53 | ؛ | - | - | `;` | - | heute: Code; Beispiel Annahme | `;` → ؛ | Entwurf (2026-12-24) |
-| 54 | ؟ | - | - | `?` | - | heute: Code; Beispiel Annahme | `?` → ؟ | Entwurf (2026-12-24) |
+| 1 | ހ | [h] | h | `h` | - | WP; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
+| 2 | ށ | [ʂ] | ṣ | `sh` | - | WP; Abw. siehe Offene Punkte; heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `rash` → ރަށް (R12a) | Entwurf (2026-12-24) |
+| 3 | ނ | [n] | n | `n` | - | WP; Abw. siehe Offene Punkte; heute: Code | `bandhu` → ބަންދު (WV); `dhuniye` → ދުނިޔެ (R12a) | Entwurf (2026-12-24) |
+| 4 | ރ | [ɾ] | r | `r` | - | WP; heute: Code | `inzaaru` → އިންޒާރު (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
+| 5 | ބ | [b] | b | `b` | - | WP; heute: Code | `bandhu` → ބަންދު (WV); `ba'te'` → ބައްޓެއް (R12a) | Entwurf (2026-12-24) |
+| 6 | ޅ | [ɭ] | ḷ | `lh` | - | WP; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `lhaviyani` → ޅަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 7 | ކ | [k] | k | `k` | - | WP; heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `eke'` → އެކެއް (R12a) | Entwurf (2026-12-24) |
+| 8 | ވ | [ʋ] | v | `v` | - | WP; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
+| 9 | މ | [m] | m | `m` | - | WP; heute: Code | `dhamaalaa` → ދަމާލާ (WV); `hamahama` → ހަމަހަމަ (R12a) | Entwurf (2026-12-24) |
+| 10 | ފ | [f] | f | `f` | - | WP; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hanifaru` → ހަނިފަރު (NB) | Entwurf (2026-12-24) |
+| 11 | ދ | [d̪] | d | `dh` | - | WP; heute: Code | `bandhu` → ބަންދު (WV); `dhuniye` → ދުނިޔެ (R12a) | Entwurf (2026-12-24) |
+| 12 | ތ | [t̪] | t | `th` | - | WP; heute: Code | `kobaithoa` → ކޮބައިތޯ (WV); `rath` → ރަތް (R12a) | Entwurf (2026-12-24) |
+| 13 | ލ | [l] | l | `l` | - | WP; heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `aailaa` → އާއިލާ (R12a) | Entwurf (2026-12-24) |
+| 14 | ގ | [ɡ] | g | `g` | - | WP; heute: Code | `angaara` → އަންގާރަ (WV); `irugai` → އިރުގައި (R12a) | Entwurf (2026-12-24) |
+| 15 | ޏ | [ɲ] | ñ | `gn` | - | WP; heute: Code | `gnaviyani` → ޏަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 16 | ސ | [s̺] | s | `s` | - | WP; heute: Code | `dhuvas` → ދުވަސް (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
+| 17 | ޑ | [ɖ] | ḍ | `d` | - | WP; heute: Code | `daviyani` → ޑަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 18 | ޒ | [z̺] | z | `z` | - | WP; heute: Code | `inzaaru` → އިންޒާރު (WV); `Ghaazee` → ޣާޒީ (NB) | Entwurf (2026-12-24) |
+| 19 | ޓ | [ʈ] | ṭ | `t` | - | WP; heute: Code | `ba'te'` → ބައްޓެއް (R12a); `taviyani` → ޓަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 20 | ޔ | [j] | y | `y` | - | WP; heute: Code | `kiyanee` → ކިޔަނީ (WV); `dhuniye` → ދުނިޔެ (R12a) | Entwurf (2026-12-24) |
+| 21 | ޕ | [p] | p | `p` | - | WP; heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `paviyani` → ޕަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 22 | ޖ | [dʒ] | j | `j` | - | WP; heute: Code | `baa'javeri` → ބާއްޖަވެރި (WV); `javiyani` → ޖަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 23 | ޗ | [tʃ] | c | `ch` | - | WP; heute: Code | `chaviyani` → ޗަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 24 | ޘ | [θ] | s̱ | `Th` | - | WP; heute: Code | `Thaa` → ޘާ (WT) | Entwurf (2026-12-24) |
+| 25 | ޙ | [ħ] | h̤ | `H` | - | WP; heute: Code | `maruHabaa` → މަރުޙަބާ (WV); `Haa` → ޙާ (WT) | Entwurf (2026-12-24) |
+| 26 | ޚ | [x] | k͟h | `kh` | - | WP; heute: Code | `faakhaanaa` → ފާޚާނާ (WV); `khidhumath` → ޚިދުމަތް (NB) | Entwurf (2026-12-24) |
+| 27 | ޛ | [ð] | ẕ | `Dh` | - | WP; heute: Code | `Dhaalu` → ޛާލު (WT) | Entwurf (2026-12-24) |
+| 28 | ޜ | [ʒ] | ž | `Z` | - | WP; heute: Code | `Zaa` → ޜާ (WT) | Entwurf (2026-12-24) |
+| 29 | ޝ | [ʃ] | ś | `Sh` | - | WP; heute: Code | `Shukuri'yaa` → ޝުކުރިއްޔާ (WV); `lakShadheebu` → ލަކްޝަދީބު (R12a) | Entwurf (2026-12-24) |
+| 30 | ޞ | [sˤ] | s̤ | `S` | - | WP; heute: Code | `quSTanTeeni'yaa` → ޤުޞްޠަންޠީނިއްޔާ (GL); `Saadhu` → ޞާދު (WT) | Entwurf (2026-12-24) |
+| 31 | ޟ | [dˤ] | ż | `D` | - | WP; heute: Code | `Daadhu` → ޟާދު (WT) | Entwurf (2026-12-24) |
+| 32 | ޠ | [tˤ] | t̤ | `T` | - | WP; heute: Code | `TabeeAathu` → ޠަބީޢަތު (GL); `To` → ޠޮ (WT) | Entwurf (2026-12-24) |
+| 33 | ޡ | [ðˤ] | ẓ | `Zh` | - | WP; Abw. siehe Offene Punkte; heute: Code | `Zho` → ޡޮ (WT) | Entwurf (2026-12-24) |
+| 34 | ޢ | [ʕ] | ‘ | `A` | - | WP; heute: Code | `maAaaf` → މަޢާފް (WV); `Ailmu` → ޢިލްމު (NB) | Entwurf (2026-12-24) |
+| 35 | ޣ | [ɣ] | ġ | `Gh` | - | WP; heute: Code | `Ghaazee` → ޣާޒީ (NB) | Entwurf (2026-12-24) |
+| 36 | ޤ | [q] | q | `q` | - | WP; heute: Code | `quruaan` → ޤުރުއާން (NB); `qaafu` → ޤާފު (WT) | Entwurf (2026-12-24) |
+| 37 | ޥ | [w] | w | `w` | - | WP; heute: Code | `waavu` → ޥާވު (WT) | Entwurf (2026-12-24) |
+| 38 | ޱ | [ɳ] | ṇ | `N` | - | WP; Abw. siehe Offene Punkte; heute: Code | `Naviyani` → ޱަވިޔަނި (WT) | Entwurf (2026-12-24) |
+| 39 | ަ | [a] | a | `a` | - | WP; Abw. siehe Offene Punkte; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hamahama` → ހަމަހަމަ (R12a) | Entwurf (2026-12-24) |
+| 40 | ާ | [aː] | ā | `aa` | - | WP; Abw. siehe Offene Punkte; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
+| 41 | ި | [i] | i | `i` | - | WP; heute: Code | `inzaaru` → އިންޒާރު (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
+| 42 | ީ | [iː] | ī | `ee` | - | WP; heute: Code | `kiyanee` → ކިޔަނީ (WV); `Ghaazee` → ޣާޒީ (NB) | Entwurf (2026-12-24) |
+| 43 | ު | [u] | u | `u` | - | WP; heute: Code | `hulhuvaafa` → ހުޅުވާފަ (WV); `hurihaa` → ހުރިހާ (R12a) | Entwurf (2026-12-24) |
+| 44 | ޫ | [uː] | ū | `oo` | - | WP; heute: Code | `noon` → ނޫން (WV); `noonu` → ނޫނު (WT) | Entwurf (2026-12-24) |
+| 45 | ެ | [e] | e | `e` | - | WP; heute: Code | `name'` → ނަމެއް (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
+| 46 | ޭ | [eː] | ē | `ey` | - | WP; heute: Code | `kurey` → ކުރޭ (WV) | Entwurf (2026-12-24) |
+| 47 | ޮ | [o] | o | `o` | - | WP; Abw. siehe Offene Punkte; heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `kobaithoa` → ކޮބައިތޯ (WV) | Entwurf (2026-12-24) |
+| 48 | ޯ | [oː] | ō | `oa` | - | WP; Abw. siehe Offene Punkte; heute: Code | `kobaithoa` → ކޮބައިތޯ (WV); `hoama` → ހޯމަ (WV) | Entwurf (2026-12-24) |
+| 49 | ް | - | - | - | Konsonant ohne folgenden Vokal (kein Regeltyp, offen) | WP (sukun); heute: Code | `bandhu` → ބަންދު (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
+| 50 | އ | [ʔ] | - | - | Vokal ohne Konsonant steht auf Alifu (kein Regeltyp, offen) | WP (alifu); heute: Code | `aharenge` → އަހަރެންގެ (WV); `aailaa` → އާއިލާ (R12a) | Entwurf (2026-12-24) |
+| 51 | އް | [ʔ] | - | `'` | - | WP (alifu mit sukun); heute: Code | `name'` → ނަމެއް (WV); `eke'` → އެކެއް (R12a) | Entwurf (2026-12-24) |
+| 52 | ، | - | - | `,` | - | heute: Code; Beispiel Annahme | `ves,` → ވެސް، (Annahme) | Entwurf (2026-12-24) |
+| 53 | ؛ | - | - | `;` | - | heute: Code; Beispiel Annahme | `ves;` → ވެސް؛ (Annahme) | Entwurf (2026-12-24) |
+| 54 | ؟ | - | - | `?` | - | WV; heute: Code | `kihine'?` → ކިހިނެއް؟ (WV); `haalukihine'?` → ހާލުކިހިނެއް؟ (WV) | Entwurf (2026-12-24) |
 
 ## Offene Punkte
 
-- Echte, belegte Wörter als Beispiele (ZL-B10, ZL-B11) und Erstquellen in Dhivehi (ZL-B12) suchen; bis dahin stehen die Beispiele als Annahme.
+- IPA-Abweichungen zwischen den Quellen: r12a nennt für ަ [ə~a], für ާ [əː~aː], für ޮ [o~ɔ] und für ޯ [oː~ɔː]; die Liste folgt WP. Zu ނ nennen Wiktionary und Wikivoyage [n̪] (WP: [n]), zu ޡ nennt Wiktionary [zˤ] (WP: [ðˤ]), zu ށ nennt Wikivoyage [ʃ] (WP: [ʂ]). Entscheidung steht aus (ZL-Z4).
+- ޱ: Wiktionary nennt den Laut veraltet; die Eingabe `N` bleibt im Schema.
+- Vornasalierung: r12a beschreibt ނ ohne Vokalzeichen und ohne Sukun vor einem Verschlusslaut (zum Beispiel ކަނޑު). Der Nachbau des Konverters erzeugt dort ން (ކަންޑު); ކަނޑު, ރޭގަނޑެއް und ހެނދުނެއް sind damit nicht erzeugbar.
+- Alifu mit Sukun: r12a nennt die Verdopplung vor dem Konsonanten (nach Nasal ން), Wikivoyage und Omniglot ein "eh" oder "h" am Wortende, r12a einen Glottalverschluss. Das Schema bildet nur `'` ab.
+- Beispiele: Je Zeile stehen ein bis zwei Wörter statt zwei bis drei (ZL-B10). Zeilen 15, 17, 23, 24, 27, 28, 31, 33, 35, 37 und 38 haben nur Buchstabennamen (WT) oder ein einziges Wort als Beleg; Zeile 46 hat ein Wort.
+- Zeilen 52 und 53: kein belegtes Wort mit diesem Satzzeichen gefunden (Annahme).
+- Erstquellen in Dhivehi (ZL-B12) lesen.
 - Regeltyp für Zeile 49 und 50 klären (siehe `dhivehi.md`, Offene Punkte).
-- Latein-Spalte: Die Umschrift der Spalte folgt WP; ob ein Buchstabe ohne Umschrift in WP (Zeile 8, 20, 36, 37 u. a.) die Eingabe als Latein bekommt, ist nicht entschieden.
-- WP nennt weitere Eigenschaften des Alifu (Verdopplung des folgenden Konsonanten, Träger im Diphthong); das Schema bildet sie nicht ab. Abgleich mit `dhivehi.md` und Quellen steht aus.
-- IPA-Werte sind nach WP übernommen, nicht gegen Erstquellen geprüft (ZL-Z4).
+- Latein-Spalte: Die Umschrift folgt WP; ob ein Buchstabe ohne Umschrift in WP (Zeile 8, 20, 36, 37 u. a.) die Eingabe als Latein bekommt, ist nicht entschieden.
