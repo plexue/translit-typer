@@ -97,3 +97,5 @@ F7: entschieden, siehe khmer.md E11 (Option A: `km` wird umgebaut, kein `kmp`). 
 F8: Vokalnamen entschieden, siehe khmer.md E12 (Option A, Huffman-ähnlich wie Thai). Die Konsonanten folgen E8 (Huffman-ASCII). Die Wiktionary-Romanisierung in F8 ist nach `Module:km-translit` UNGEGN-nah (â, ô, œ), nicht ɑ, ə, ɨ.
 
 F9: Zählzeichen entschieden, siehe khmer.md E13 (Option A: `#` schaltet im Kreis durch wie bei Thai E23). Offen bleiben die Gruppen im Einzelnen, die Reihenfolge nach Häufigkeit, die Eingabe der Fußformen (bisher `_`, E11) und die selbstständigen Vokale (F5).
+
+F1: Quellenvorrang entschieden, siehe khmer.md E14 (Option A: Wiktionary vor Wikipedia). Der Teil zu den Tasten der bisherigen Schrifteingabe (ដ, ឋ, ឍ, ឆ, ជ, ឈ, ង) entfällt mit E11; die Konsonanten folgen E8 und sind noch zu belegen.
