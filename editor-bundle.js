@@ -16693,11 +16693,46 @@
     { key: "Ctrl-m", mac: "Shift-Alt-m", run: toggleTabFocusMode }
   ].concat(standardKeymap);
 
+  // tools/editor/auswahl.js
+  var MARK = /=([0-9]+)$/;
+  function stripMark(latin) {
+    return String(latin).replace(MARK, "");
+  }
+  function markOf(latin) {
+    const m = MARK.exec(String(latin));
+    return m ? Number(m[1]) : 0;
+  }
+  function setMark(latin, n) {
+    const base2 = stripMark(latin);
+    return n > 1 ? base2 + "=" + n : base2;
+  }
+  function appendChar(latin, ch) {
+    const s = String(latin);
+    if (MARK.test(s) && !/^[0-9]$/.test(ch)) return stripMark(s) + ch;
+    return s + ch;
+  }
+  function numberFromCode(code2) {
+    const m = /^Digit([1-9])$/.exec(String(code2 || ""));
+    return m ? Number(m[1]) : 0;
+  }
+  function choose(num, count) {
+    return num >= 1 && num <= count ? num : 0;
+  }
+  function stepCursor(cur, dir, n) {
+    if (n < 1) return 0;
+    const c = cur >= 1 && cur <= n ? cur : 1;
+    return (c - 1 + dir + n) % n + 1;
+  }
+
   // tools/editor/buffer.js
   var setBuf = StateEffect.define();
   var setPend = StateEffect.define();
+  var setSel2 = StateEffect.define();
   var lastMs = 0;
   var NBSP = "\xA0";
+  var SEL_OFF = { mode: false, cursor: 0, closed: false };
+  var SEL_CLOSED = { mode: false, cursor: 0, closed: true };
+  var apiFacet = Facet.define({ combine: (v) => v.length ? v[0] : null });
   var bufField = StateField.define({
     create() {
       return null;
@@ -16723,6 +16758,16 @@
       return v;
     }
   });
+  var selField = StateField.define({
+    create() {
+      return SEL_OFF;
+    },
+    update(v, tr) {
+      for (const e of tr.effects) if (e.is(setSel2)) return e.value;
+      if (tr.docChanged || tr.selection) return SEL_OFF;
+      return v;
+    }
+  });
   function bufferInfo(view) {
     const st = view.state.field(bufField);
     return {
@@ -16735,12 +16780,41 @@
   function commitLatin(view) {
     const st = view.state.field(bufField);
     if (!st) return false;
+    const api = view.state.facet(apiFacet);
+    const latin = api && api.hasMark(st.latin) ? stripMark(st.latin) : st.latin;
     view.dispatch({
-      changes: { from: st.from, to: st.to, insert: st.latin },
-      selection: { anchor: st.from + st.latin.length },
+      changes: { from: st.from, to: st.to, insert: latin },
+      selection: { anchor: st.from + latin.length },
       effects: setBuf.of(null),
       userEvent: "input.type"
     });
+    return true;
+  }
+  function choiceInfo(view) {
+    const st = view.state.field(bufField), api = view.state.facet(apiFacet);
+    if (!st || !api || !api.opts.getChoices) return null;
+    const r = api.opts.getChoices(st.latin);
+    if (!r || r.items.length < 2) return null;
+    const sel = view.state.field(selField);
+    return {
+      items: r.items,
+      num: r.num >= 1 && r.num <= r.items.length ? r.num : 1,
+      mode: sel.mode,
+      cursor: sel.cursor,
+      closed: sel.closed,
+      pos: st.to
+    };
+  }
+  function chooseNumber(view, n) {
+    const st = view.state.field(bufField), api = view.state.facet(apiFacet), info = choiceInfo(view);
+    if (!st || !api || !info || !choose(n, info.items.length)) return false;
+    api.render(view, setMark(st.latin, n), st.from, st.to, [setSel2.of(SEL_CLOSED)]);
+    return true;
+  }
+  function refreshBuffer(view) {
+    const st = view.state.field(bufField), api = view.state.facet(apiFacet);
+    if (!st || !api) return false;
+    api.render(view, st.latin, st.from, st.to);
     return true;
   }
   function undoWord(view) {
@@ -16771,14 +16845,25 @@
       if (all.length < base2.length + cc.length || !all.startsWith(base2) || !all.endsWith(cc)) return " ";
       return all.slice(base2.length, all.length - cc.length) || " ";
     }
-    function render(view, latin, from, to) {
+    function render(view, latin, from, to, extra) {
       const out = conv(latin);
       view.dispatch({
         changes: { from, to, insert: out },
         selection: { anchor: from + out.length },
-        effects: setBuf.of(latin && out ? { from, to: from + out.length, latin } : null),
+        effects: [setBuf.of(latin && out ? { from, to: from + out.length, latin } : null)].concat(extra || []),
         userEvent: "input.type"
       });
+    }
+    function hasMark(latin) {
+      if (!opts.getChoices || markOf(latin) < 1) return false;
+      try {
+        return opts.getChoices(latin) !== null;
+      } catch (e) {
+        return false;
+      }
+    }
+    function appendLatin(latin, ch) {
+      return hasMark(latin) ? appendChar(latin, ch) : latin + ch;
     }
     function popLatin(view) {
       const st = view.state.field(bufField);
@@ -16828,7 +16913,7 @@
           return true;
         }
       }
-      if (inBuf) render(view, st.latin + text, st.from, st.to);
+      if (inBuf) render(view, appendLatin(st.latin, text), st.from, st.to);
       else render(view, text, from, from);
       return true;
     }
@@ -16858,30 +16943,124 @@
       }
       return handleKey(view, from, to, text);
     });
+    function selectKey(dir) {
+      return (view) => {
+        const info = choiceInfo(view);
+        if (!info) return false;
+        const cur = info.mode ? stepCursor(info.cursor, dir, info.items.length) : info.num;
+        view.dispatch({ effects: setSel2.of({ mode: true, cursor: cur, closed: false }) });
+        return true;
+      };
+    }
+    function enterKey(view) {
+      const info = choiceInfo(view);
+      if (!info || !info.mode) return false;
+      return chooseNumber(view, info.cursor);
+    }
+    function escKey(view) {
+      const info = choiceInfo(view);
+      if (info && info.mode) {
+        view.dispatch({ effects: setSel2.of(SEL_CLOSED) });
+        return true;
+      }
+      return commitLatin(view);
+    }
     const km = Prec.high(keymap.of([
       { key: "Backspace", run: popLatin },
       { key: "Mod-z", run: (view) => popLatin(view) || undoWord(view) },
-      { key: "Escape", run: commitLatin }
+      { key: "Escape", run: escKey },
+      { key: "Enter", run: enterKey },
+      { key: "Alt-ArrowDown", run: selectKey(1) },
+      { key: "Alt-ArrowUp", run: selectKey(-1) }
     ]));
-    return [bufField, pendField, handler, km];
+    const altDigits = Prec.high(EditorView.domEventHandlers({
+      keydown(e, view) {
+        if (!e.altKey || e.ctrlKey || e.metaKey) return false;
+        const n = numberFromCode(e.code);
+        if (!n || !chooseNumber(view, n)) return false;
+        e.preventDefault();
+        return true;
+      }
+    }));
+    const api = { opts, render, hasMark };
+    return [apiFacet.of(api), bufField, pendField, selField, handler, km, altDigits];
   }
 
   // tools/editor/app.js
   function create(parent, cfg) {
     const onChange = cfg.onChange || function() {
     };
-    const view = new EditorView({
+    const popup = document.createElement("div");
+    popup.className = "choice-win";
+    popup.hidden = true;
+    popup.setAttribute("role", "listbox");
+    document.body.appendChild(popup);
+    let view = null;
+    function place(c) {
+      if (!c) {
+        popup.hidden = true;
+        return;
+      }
+      popup.hidden = false;
+      popup.style.left = "0px";
+      popup.style.top = "0px";
+      const w = popup.offsetWidth, h = popup.offsetHeight;
+      const left = Math.min(c.left, window.innerWidth - w - 4);
+      let top2 = c.bottom + 2;
+      if (top2 + h > window.innerHeight && c.top - h - 2 > 0) top2 = c.top - h - 2;
+      popup.style.left = Math.max(4, left) + "px";
+      popup.style.top = Math.max(4, top2) + "px";
+    }
+    function paint() {
+      const info = view ? choiceInfo(view) : null;
+      if (!info || info.closed || !view.hasFocus) {
+        popup.hidden = true;
+        return;
+      }
+      popup.textContent = "";
+      info.items.forEach((it, i2) => {
+        const row = document.createElement("div");
+        row.className = "choice-item";
+        row.setAttribute("role", "option");
+        if (i2 + 1 === info.num) row.setAttribute("aria-selected", "true");
+        if (info.mode && i2 + 1 === info.cursor) row.classList.add("choice-cursor");
+        const nr = document.createElement("span");
+        nr.className = "choice-nr";
+        nr.textContent = String(i2 + 1);
+        const th = document.createElement("span");
+        th.className = "choice-th";
+        th.textContent = it.thai;
+        row.append(nr, th);
+        if (it.variante) {
+          const v = document.createElement("span");
+          v.className = "choice-var";
+          v.textContent = "Variante";
+          row.appendChild(v);
+        }
+        row.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          chooseNumber(view, i2 + 1);
+        });
+        popup.appendChild(row);
+      });
+      view.requestMeasure({
+        read: () => view.coordsAtPos(info.pos),
+        write: (c) => place(c)
+      });
+    }
+    view = new EditorView({
       parent,
       state: EditorState.create({
         doc: cfg.doc || "",
         extensions: [
-          bufferExtension({ getId: cfg.getId, getOpts: cfg.getOpts, getUnit: cfg.getUnit }),
+          bufferExtension({ getId: cfg.getId, getOpts: cfg.getOpts, getUnit: cfg.getUnit, getChoices: cfg.getChoices }),
           keymap.of(defaultKeymap),
           EditorView.lineWrapping,
           EditorView.perLineTextDirection.of(true),
           EditorView.contentAttributes.of({ autocapitalize: "off", autocorrect: "off", spellcheck: "false" }),
           EditorView.updateListener.of((u) => {
             if (u.docChanged || u.selectionSet) onChange(bufferInfo(view));
+            if (u.transactions.length || u.focusChanged) paint();
           })
         ]
       })
@@ -16903,6 +17082,9 @@
       },
       commitLatin() {
         return commitLatin(view);
+      },
+      refresh() {
+        return refreshBuffer(view);
       },
       info() {
         return bufferInfo(view);
