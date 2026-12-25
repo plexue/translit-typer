@@ -23,3 +23,7 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 26. entschieden, siehe thai.md E71 (`#` ersetzt die Rota-Wiederholungstasten ganz, Option A, 2026-12-25).
 27. entschieden, siehe thai.md E73 (Ton mit Ziffer oder Akzent angeben, Tonzeichen automatisch aus Klasse und Silbentyp, Option A, 2026-12-25).
 28. entschieden, siehe thai.md E72 (Zeichen ohne Paiboon-Eingabe mit `%`, `&` und `*`, Option A, 2026-12-25).
+29. entschieden, siehe thai.md E74 (Label "Thai (Paiboon-Rota)", Option A, 2026-12-25).
+30. entschieden, siehe thai.md E75 (Ziffern: `#` vor Ziffer westlich, hinter Silbe Ton, Option A, 2026-12-25).
+31. entschieden, siehe thai.md E76 (einzelne Konsonanten ohne Vokal in `th` tippbar, Option A, 2026-12-25).
+32. entschieden, siehe thai.md E77 (`+` ergibt ๆ in `th`, Option A, 2026-12-25).
