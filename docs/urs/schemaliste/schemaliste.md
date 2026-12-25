@@ -1,6 +1,6 @@
 # Schemaliste (Regionen, Schriftgruppen, Reihenfolge)
 
-Datum: 2026-12-24. Status: Entwurf. Bezug: SS-F15 in `docs/urs-allgemein/schema-struktur.md`, HS-W14 in `docs/urs-allgemein/hilfe-und-schema.md`, E12 in `docs/urs/editor/editor.md`. Ergänzt 2026-12-24: SL6 und Spalte Bezeichnung (Annahme).
+Datum: 2026-12-24. Status: Entwurf. Bezug: SS-F15 in `docs/urs-allgemein/schema-struktur.md`, HS-W14 in `docs/urs-allgemein/hilfe-und-schema.md`, E12 in `docs/urs/editor/editor.md`. Ergänzt 2026-12-24: SL6 und Spalte Bezeichnung (Annahme). Ergänzt 2026-12-25: Zeile `th` (Bezeichnung) und Zeile `thp` (entfällt) nach `docs/urs/thai/thai.md` E74 und E78 (Annahme; Code noch nicht umgestellt).
 
 Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scriptgroups.js` (Blob c726ec36), Stand `main` 5d0f6002. Ausschnitte (Codesuche am 2026-12-24): die 27 Dateien aus SL5. Nicht gelesen: der Kopf der Themendateien (Zeilen "Region" und "Schriftgruppe"), außer `docs/urs/lisu/lisu.md` (Ausschnitt). Bezeichnungen (SL6), gelesen am 2026-12-24 (Stand `main` b5af8692): vollständig `src/00-cyrillic-basis.js`, `src/01-indic.js`, `src/04-cyrillic-more.js`, `src/05-syllabic.js`, `src/07-kana.js`, `src/11-vai.js`, `src/12-bamum.js`, `src/13-osmanya.js`, `src/16-coptic.js`, `src/17-mende.js`, `src/19-meroitic.js`, `src/20-hieroglyphs.js`, `src/25-near-east.js`, `src/28-mongolian-yi.js`, `src/29-perso-arabic.js`, `src/30-historic-europe.js`, `src/32-cyrillic-kartvelian.js`, `src/33a-cyrillic-v65.js`; als Ausschnitt (Codesuche nach `label`) 50 weitere Dateien; nicht gelesen: `src/06-hangul.js`, `src/29d-perso-vowels.js`, `src/32b-montenegrin.js`, `src/33b-slavic-q.js`, `src/35l-hungarian-extra.js`, `src/35z-evenki.js`, `src/35z-khanty.js`, `src/36a-selkup.js`. Ein späteres Überschreiben von `label` in nicht gelesenen Dateien ist nicht ausgeschlossen.
 
@@ -11,7 +11,7 @@ Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scri
 | SL1 | Wo stehen Namen und Reihenfolge von Regionen und Schriftgruppen? | In dieser Datei, in den Tabellen "Regionen" und "Schriftgruppen". Der Generator schreibt daraus `regions` und `scriptGroups` im Manifest (SS-F15). | bestätigt (Nutzer, Option A) | 2026-12-24 |
 | SL2 | Wo steht die Reihenfolge der Schemata? | In der Tabelle "Schemata", einmal für beide Ansichten. Grundlage ist die Reihenfolge von `REGIONS`. Der Generator schreibt `schemes` in dieser Reihenfolge. | bestätigt (Nutzer, Option A) | 2026-12-24 |
 | SL3 | Woher kommen Region und Schriftgruppe je Schrift? | Aus dem Kopf der Themendatei (HS-W14). Die Spalten in der Tabelle "Schemata" sind Prüfwerte; ein Test vergleicht beides. | bestätigt (Nutzer, Option A) | 2026-12-24 |
-| SL4 | Inhalt der Tabellen | Aus dem Code übernommen: 14 Regionen, 20 Schriftgruppen, 213 Schemata. Nicht gegen die Themendateien geprüft. | Annahme | 2026-12-24 |
+| SL4 | Inhalt der Tabellen | Aus dem Code übernommen: 14 Regionen, 20 Schriftgruppen, 213 Schemata. Nicht gegen die Themendateien geprüft. Seit 2026-12-25 hat die Tabelle 212 Schemata, weil `thp` nach E78 entfällt; der Code zählt bis zur Umsetzung 213. | Annahme | 2026-12-24 |
 | SL5 | Welche Schemata ergänzen die Basisliste? | 31 Schemata, die 27 Quelldateien (`src/35a-` bis `src/35z-*`, `src/40f-texts-batak.js`) per `ids.push` ergänzen, dazu die Region "Phonetik" (`src/35a-xsampa.js`, `REGIONS.push`). Sie stehen am Ende ihrer Region, in der Ladereihenfolge der Dateinamen. | Annahme (Ausschnitte einer Codesuche am 2026-12-24) | 2026-12-24 |
 | SL6 | Woher kommt die Bezeichnung der Bestandsschriften? | Aus dem Code (`label` in `SCHEMES`), als Spalte "Bezeichnung" der Tabelle "Schemata". Der Generator schreibt sie als `label` der Manifest-Einträge ohne Schemadatei (SS-F34). Bei Ids mit Schemadatei muss das `label` der Schemadatei der Bezeichnung entsprechen. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
 
@@ -229,7 +229,7 @@ Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scri
 | 164 | `ks` | Kaschmiri (arabisch) | Südasien | Arabische Schrift |
 | 165 | `new` | Newa (Nepal Bhasa) | Südasien | Indische Schriften (Brahmi) |
 | 166 | `lep` | Lepcha (Róng) | Südasien | Indische Schriften (Brahmi) |
-| 167 | `th` | Thai (Rota, QWERTY Farang) | Südostasien | Festlandsüdostasien |
+| 167 | `th` | Thai (Paiboon-Rota) | Südostasien | Festlandsüdostasien |
 | 168 | `lo` | Laotisch (Rota) | Südostasien | Festlandsüdostasien |
 | 169 | `my` | Myanmar (Birmanisch) | Südostasien | Festlandsüdostasien |
 | 170 | `km` | Khmer | Südostasien | Festlandsüdostasien |
@@ -248,34 +248,33 @@ Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scri
 | 183 | `jawi` | Jawi (Malaiisch) | Südostasien | Arabische Schrift |
 | 184 | `pegj` | Pegon (Javanisch) | Südostasien | Arabische Schrift |
 | 185 | `pegs` | Pegon (Sundanesisch) | Südostasien | Arabische Schrift |
-| 186 | `thp` | Thai (Paiboon) | Südostasien | Festlandsüdostasien |
-| 187 | `bbc` | Batak (Toba) | Südostasien | Indonesische Schriften |
-| 188 | `tfng` | Tifinagh (Neo-Tifinagh) | Afrika | Nordafrika und Äthiopien |
-| 189 | `gez` | Ge'ez (Amharisch/Tigrinya) | Afrika | Nordafrika und Äthiopien |
-| 190 | `cop` | Koptisch | Afrika | Ägypten und Nubien |
-| 191 | `egy` | Ägyptische Hieroglyphen | Afrika | Ägypten und Nubien |
-| 192 | `mrc` | Meroitisch (Kursiv) | Afrika | Ägypten und Nubien |
-| 193 | `mrh` | Meroitisch (Hieroglyphen) | Afrika | Ägypten und Nubien |
-| 194 | `nko` | N'Ko (Manding) | Afrika | Neuere afrikanische Schriften |
-| 195 | `adlm` | Adlam (Fulfulde) | Afrika | Neuere afrikanische Schriften |
-| 196 | `vai` | Vai (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
-| 197 | `bam` | Bamum (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
-| 198 | `osm` | Osmanya (Somali) | Afrika | Neuere afrikanische Schriften |
-| 199 | `bass` | Bassa Vah (Bassa) | Afrika | Neuere afrikanische Schriften |
-| 200 | `gara` | Garay (Wolof) | Afrika | Neuere afrikanische Schriften |
-| 201 | `mnd` | Mende Kikakui | Afrika | Neuere afrikanische Schriften |
-| 202 | `med` | Medefaidrin | Afrika | Neuere afrikanische Schriften |
-| 203 | `wol` | Wolofal (Wolof) | Afrika | Arabische Schrift |
-| 204 | `hau` | Hausa Ajami | Afrika | Arabische Schrift |
-| 205 | `shi` | Berber, Tashelhit (arabisch) | Afrika | Arabische Schrift |
-| 206 | `sw` | Swahili Ajami (arabisch) | Afrika | Arabische Schrift |
-| 207 | `chr` | Cherokee (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 208 | `cr` | Cree (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 209 | `oj` | Ojibwe (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 210 | `iu` | Inuktitut (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 211 | `dsrt` | Deseret | Nordamerika | Weitere Schriften |
-| 212 | `osge` | Osage | Nordamerika | Weitere Schriften |
-| 213 | `xs` | IPA (Eingabe in X-SAMPA) | Phonetik | Weitere Schriften |
+| 186 | `bbc` | Batak (Toba) | Südostasien | Indonesische Schriften |
+| 187 | `tfng` | Tifinagh (Neo-Tifinagh) | Afrika | Nordafrika und Äthiopien |
+| 188 | `gez` | Ge'ez (Amharisch/Tigrinya) | Afrika | Nordafrika und Äthiopien |
+| 189 | `cop` | Koptisch | Afrika | Ägypten und Nubien |
+| 190 | `egy` | Ägyptische Hieroglyphen | Afrika | Ägypten und Nubien |
+| 191 | `mrc` | Meroitisch (Kursiv) | Afrika | Ägypten und Nubien |
+| 192 | `mrh` | Meroitisch (Hieroglyphen) | Afrika | Ägypten und Nubien |
+| 193 | `nko` | N'Ko (Manding) | Afrika | Neuere afrikanische Schriften |
+| 194 | `adlm` | Adlam (Fulfulde) | Afrika | Neuere afrikanische Schriften |
+| 195 | `vai` | Vai (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
+| 196 | `bam` | Bamum (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
+| 197 | `osm` | Osmanya (Somali) | Afrika | Neuere afrikanische Schriften |
+| 198 | `bass` | Bassa Vah (Bassa) | Afrika | Neuere afrikanische Schriften |
+| 199 | `gara` | Garay (Wolof) | Afrika | Neuere afrikanische Schriften |
+| 200 | `mnd` | Mende Kikakui | Afrika | Neuere afrikanische Schriften |
+| 201 | `med` | Medefaidrin | Afrika | Neuere afrikanische Schriften |
+| 202 | `wol` | Wolofal (Wolof) | Afrika | Arabische Schrift |
+| 203 | `hau` | Hausa Ajami | Afrika | Arabische Schrift |
+| 204 | `shi` | Berber, Tashelhit (arabisch) | Afrika | Arabische Schrift |
+| 205 | `sw` | Swahili Ajami (arabisch) | Afrika | Arabische Schrift |
+| 206 | `chr` | Cherokee (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 207 | `cr` | Cree (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 208 | `oj` | Ojibwe (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 209 | `iu` | Inuktitut (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 210 | `dsrt` | Deseret | Nordamerika | Weitere Schriften |
+| 211 | `osge` | Osage | Nordamerika | Weitere Schriften |
+| 212 | `xs` | IPA (Eingabe in X-SAMPA) | Phonetik | Weitere Schriften |
 
 ## Offene Punkte
 
