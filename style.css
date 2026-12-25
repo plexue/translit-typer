@@ -506,6 +506,16 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 .editor .cm-announced { position: fixed; top: -10000px; }
 .editor .cm-iso { unicode-bidi: isolate; }
 .cm-puffer { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: .2em; }
+.choice-win { position: fixed; z-index: 70; min-width: 9rem; max-width: min(24rem, calc(100vw - 1rem)); max-height: 14rem; overflow: auto; padding: .25rem; font-family: var(--sans); font-size: .95rem; color: var(--text); background: var(--panel-left); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.choice-win[hidden] { display: none; }
+.choice-item { display: flex; align-items: baseline; gap: .6rem; padding: .35rem .6rem; border-radius: 8px; cursor: pointer; min-height: 2.2rem; touch-action: manipulation; }
+.choice-item:hover { background: var(--ring); }
+.choice-item[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--green); }
+.choice-item.choice-cursor { background: var(--green); color: var(--bg); }
+.choice-nr { flex: none; min-width: 1.2rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.choice-item.choice-cursor .choice-nr { color: inherit; }
+.choice-th { font-family: var(--serif); font-size: 1.25rem; }
+.choice-var { margin-left: auto; font-size: .75rem; color: var(--muted); }
 @media (min-width: 761px) { .card.desk .zone-out .editor { min-height: 15rem; } }
 
 /* ---------- Editor-Layout (#702, E39, E42 bis E54) ---------- */

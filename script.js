@@ -29,6 +29,7 @@ const ed = window.translitEditor.create($("editor"), {
   getId: () => lang.value,
   getOpts: convOpts,
   getUnit: () => (lang.value === "bo" ? "silbe" : "wort"),
+  getChoices: (w) => (SCHEMES[lang.value].type === "paiboon" ? thaiDictChoices(w) : null),
   onChange: () => update()
 });
 
@@ -144,6 +145,7 @@ function ensureThaiDict() {
   if (thaiDictAsked) return;
   thaiDictAsked = true;
   thaiDictEnsure();
+  thaiDictWhenDone((ok) => { if (ok && ed.refresh) ed.refresh(); });
 }
 
 function update() {

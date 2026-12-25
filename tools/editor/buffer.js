@@ -1,10 +1,15 @@
 import { EditorView, Decoration, keymap } from "@codemirror/view";
-import { StateField, StateEffect, Prec } from "@codemirror/state";
+import { StateField, StateEffect, Prec, Facet } from "@codemirror/state";
+import { stripMark, markOf, setMark, appendChar, numberFromCode, choose, stepCursor } from "./auswahl.js";
 
 const setBuf = StateEffect.define();
 const setPend = StateEffect.define();
+const setSel = StateEffect.define();
 let lastMs = 0;
 const NBSP = "\u00a0";
+const SEL_OFF = { mode: false, cursor: 0, closed: false };
+const SEL_CLOSED = { mode: false, cursor: 0, closed: true };
+const apiFacet = Facet.define({ combine: (v) => (v.length ? v[0] : null) });
 
 const bufField = StateField.define({
   create() { return null; },
@@ -32,6 +37,15 @@ const pendField = StateField.define({
   }
 });
 
+const selField = StateField.define({
+  create() { return SEL_OFF; },
+  update(v, tr) {
+    for (const e of tr.effects) if (e.is(setSel)) return e.value;
+    if (tr.docChanged || tr.selection) return SEL_OFF;
+    return v;
+  }
+});
+
 export function bufferInfo(view) {
   const st = view.state.field(bufField);
   return {
@@ -45,12 +59,44 @@ export function bufferInfo(view) {
 export function commitLatin(view) {
   const st = view.state.field(bufField);
   if (!st) return false;
+  const api = view.state.facet(apiFacet);
+  const latin = api && api.hasMark(st.latin) ? stripMark(st.latin) : st.latin;
   view.dispatch({
-    changes: { from: st.from, to: st.to, insert: st.latin },
-    selection: { anchor: st.from + st.latin.length },
+    changes: { from: st.from, to: st.to, insert: latin },
+    selection: { anchor: st.from + latin.length },
     effects: setBuf.of(null),
     userEvent: "input.type"
   });
+  return true;
+}
+
+export function choiceInfo(view) {
+  const st = view.state.field(bufField), api = view.state.facet(apiFacet);
+  if (!st || !api || !api.opts.getChoices) return null;
+  const r = api.opts.getChoices(st.latin);
+  if (!r || r.items.length < 2) return null;
+  const sel = view.state.field(selField);
+  return {
+    items: r.items,
+    num: r.num >= 1 && r.num <= r.items.length ? r.num : 1,
+    mode: sel.mode,
+    cursor: sel.cursor,
+    closed: sel.closed,
+    pos: st.to
+  };
+}
+
+export function chooseNumber(view, n) {
+  const st = view.state.field(bufField), api = view.state.facet(apiFacet), info = choiceInfo(view);
+  if (!st || !api || !info || !choose(n, info.items.length)) return false;
+  api.render(view, setMark(st.latin, n), st.from, st.to, [setSel.of(SEL_CLOSED)]);
+  return true;
+}
+
+export function refreshBuffer(view) {
+  const st = view.state.field(bufField), api = view.state.facet(apiFacet);
+  if (!st || !api) return false;
+  api.render(view, st.latin, st.from, st.to);
   return true;
 }
 
@@ -82,14 +128,23 @@ export function bufferExtension(opts) {
     return all.slice(base.length, all.length - cc.length) || " ";
   }
 
-  function render(view, latin, from, to) {
+  function render(view, latin, from, to, extra) {
     const out = conv(latin);
     view.dispatch({
       changes: { from, to, insert: out },
       selection: { anchor: from + out.length },
-      effects: setBuf.of(latin && out ? { from, to: from + out.length, latin } : null),
+      effects: [setBuf.of(latin && out ? { from, to: from + out.length, latin } : null)].concat(extra || []),
       userEvent: "input.type"
     });
+  }
+
+  function hasMark(latin) {
+    if (!opts.getChoices || markOf(latin) < 1) return false;
+    try { return opts.getChoices(latin) !== null; } catch (e) { return false; }
+  }
+
+  function appendLatin(latin, ch) {
+    return hasMark(latin) ? appendChar(latin, ch) : latin + ch;
   }
 
   function popLatin(view) {
@@ -141,7 +196,7 @@ export function bufferExtension(opts) {
         return true;
       }
     }
-    if (inBuf) render(view, st.latin + text, st.from, st.to);
+    if (inBuf) render(view, appendLatin(st.latin, text), st.from, st.to);
     else render(view, text, from, from);
     return true;
   }
@@ -173,11 +228,50 @@ export function bufferExtension(opts) {
     return handleKey(view, from, to, text);
   });
 
+  function selectKey(dir) {
+    return (view) => {
+      const info = choiceInfo(view);
+      if (!info) return false;
+      const cur = info.mode ? stepCursor(info.cursor, dir, info.items.length) : info.num;
+      view.dispatch({ effects: setSel.of({ mode: true, cursor: cur, closed: false }) });
+      return true;
+    };
+  }
+
+  function enterKey(view) {
+    const info = choiceInfo(view);
+    if (!info || !info.mode) return false;
+    return chooseNumber(view, info.cursor);
+  }
+
+  function escKey(view) {
+    const info = choiceInfo(view);
+    if (info && info.mode) {
+      view.dispatch({ effects: setSel.of(SEL_CLOSED) });
+      return true;
+    }
+    return commitLatin(view);
+  }
+
   const km = Prec.high(keymap.of([
     { key: "Backspace", run: popLatin },
     { key: "Mod-z", run: (view) => popLatin(view) || undoWord(view) },
-    { key: "Escape", run: commitLatin }
+    { key: "Escape", run: escKey },
+    { key: "Enter", run: enterKey },
+    { key: "Alt-ArrowDown", run: selectKey(1) },
+    { key: "Alt-ArrowUp", run: selectKey(-1) }
   ]));
 
-  return [bufField, pendField, handler, km];
+  const altDigits = Prec.high(EditorView.domEventHandlers({
+    keydown(e, view) {
+      if (!e.altKey || e.ctrlKey || e.metaKey) return false;
+      const n = numberFromCode(e.code);
+      if (!n || !chooseNumber(view, n)) return false;
+      e.preventDefault();
+      return true;
+    }
+  }));
+
+  const api = { opts, render, hasMark };
+  return [apiFacet.of(api), bufField, pendField, selField, handler, km, altDigits];
 }
