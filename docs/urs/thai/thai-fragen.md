@@ -15,7 +15,7 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 18. entschieden, siehe thai.md E65 (Lauftext-Anzeige: #557).
 19. entschieden, siehe thai.md E66 (Marke `=` plus Zahl im Eingabetext statt Merkliste; betrifft Fragen 15 bis 17).
 20. entschieden, siehe thai.md E67 (Leertaste im Auswahlmodus, Option B).
-21. offen, siehe thai.md E68 (1): Fenster am Cursor im Editor (Annahme).
-22. offen, siehe thai.md E68: Verhalten auf dem Handy (Fenster, Marke, virtuelle Tastatur), nicht geprüft.
-23. offen, siehe thai.md E68: Schließt das Fenster nach der Wahl, oder bleibt es sichtbar, bis der Puffer festgeschrieben wird?
-24. offen, siehe thai.md E68 (4): Alt+Ziffer auf macOS (Alt+Zahl erzeugt dort Zeichen), nicht geprüft.
+21. entschieden, siehe thai.md E68 (1): Fenster am Cursor im Editor (Option A, 2026-12-25).
+22. entschieden, siehe thai.md E68 (7): Handy wie Desktop, Antippen wählt, Gerätetest offen (Option A, Annahme, 2026-12-25).
+23. entschieden, siehe thai.md E68 (8): Das Fenster schließt nach der Wahl (Option A, 2026-12-25).
+24. entschieden, siehe thai.md E68 (4): Alt+1 bis Alt+9 auch auf macOS über event.code (Option A, Annahme bis Test am Mac, 2026-12-25).
