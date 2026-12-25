@@ -39,7 +39,7 @@
     if (z.backtick) ctx["`"] = onVowel;
     CTX[id] = ctx;
   }
-  /* Jotierung bei ru und uk (#306, #313, docs/urs-1.8.5/akzent-jotiert.md, J1 bis J10).
+  /* Jotierung bei ru und uk (#306, #313, docs/urs/akzent-slawisch/akzent-slawisch.md, J1 bis J10).
      ia, iu und io sind keine Schluessel mehr (J5). ru: ie ergibt i und e getrennt. uk: je ergibt das Zeichen fuer je,
      ie ergibt i und e getrennt, ii ergibt i und das Zeichen fuer ji (J9). Die Formen mit Akzent (ja, ju, jo, je, ji)
      werden vorkomponiert zerlegt; bei ru folgen je und ye dem Kontext je (ruYe). */

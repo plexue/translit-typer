@@ -1,5 +1,5 @@
 "use strict";
-// W bei ru und uk wie v, Entscheidungen W1 bis W3 (docs/urs-1.8.5/w-wie-v.md).
+// W bei ru und uk wie v, Entscheidungen W1 bis W3 (docs/urs/w-wie-v/w-wie-v.md).
 // Zeichen als Codepoints.
 const test = require("node:test");
 const assert = require("node:assert/strict");
