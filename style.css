@@ -603,3 +603,10 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
   .card.desk.docs-open .zone-docs { display: flex; position: fixed; z-index: 60; inset: 3.5rem .75rem auto; max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
   .docs-close { display: inline-block; }
 }
+.ico { display: none; width: 1.3rem; height: 1.3rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  .zone-ctl .tb-aa .ico, .zone-ctl .tb-file .ico { display: block; }
+  .zone-ctl .tb-file .tb-txt { display: none; }
+  .zone-ctl .tb-menu .tb-file .ico { display: none; }
+  .zone-ctl .tb-menu .tb-file .tb-txt { display: inline; }
+}
