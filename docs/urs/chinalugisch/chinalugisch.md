@@ -23,6 +23,7 @@ Stand 2026-12-11: Entwurf. Alle Einträge sind Annahme oder Entwurf, nichts ist 
 | KJJ5 | Palochka und Ausgabe | Eingabe `\|`. Ausgabe nach `docs/urs-1.8.8/palochka.md` B3: Standard Groß- und Kleinschreibung (Ӏ U+04C0, ӏ U+04CF), Dropdown mit "Nur groß" und "Nur klein" als Alternativen. Heute gibt der Code immer ӏ aus | Annahme (2026-12-11) |
 | KJJ6 | Trenner | `\` trennt, wo ein Kürzel mit zwei Einzelbuchstaben kollidiert, zum Beispiel `k\h` für к+х statt Кх, `t\s` für т+с statt ц (Muster Tschetschenisch T7 und T8) | Annahme (2026-12-11) |
 | KJJ7 | Welche Schriften? | Nur Kyrillisch. Die lateinischen Alphabete (2007 und 2013) sind nicht Teil dieser URS | Annahme (2026-12-11) |
+| KJJ8 | Gehört „Khinalug Language“ (#126) in den Umfang, und wann? | Ja. Quelle laut Issue: `https://www.omniglot.com/writing/khinalug.htm` (nicht gelesen). Meilenstein 1.8.8 (gelesen am 2026-12-25 in #126). Das Verhältnis zu #404 (diese URS) ist nicht gelesen. | bestätigt (Nutzer: „Alle drei meine ich“, 2026-12-02; Meilenstein 1.8.8: „Ich nehme alle so an“, 2026-12-05) |
 
 ## Hinweise
 
