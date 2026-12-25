@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-24 (DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-25 (DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -36,6 +36,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV4 | Zählen Buchstabennamen aus Wiktionary (WT) als Beispiele? | Ja, sie zählen als echte Wörter | bestätigt (Nutzer, Option A) | 2026-12-24 |
 | DV5 | Regeltyp für Sukun und Alifu (Zeilen 49 und 50) | Neuer Regeltyp 16 (Thaana-Vokalisierung), HS-W21 | bestätigt (Nutzer, Option B) | 2026-12-24 |
 | DV6 | IPA der Zeilen 39 und 40 | Bleibt nach r12a ([ə~a], [əː~aː]); Wikipedia (en) und Gnanadesikan nennen [a], [aː] | bestätigt (Nutzer, Option B) | 2026-12-24 |
+| DV7 | Gehört `'` (Alifu mit Sukun) zu Regeltyp 16? | Nein, direkte Zuordnung in `map` (SS-F37); HS-W21 und Regeltyp 16 sind angeglichen | bestätigt (Nutzer, Option A) | 2026-12-25 |
 
 ## Quellen (Lesestand 2026-12-24)
 
@@ -71,7 +72,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 
 - Ein Konsonant ohne folgendes Vokalzeichen bekommt Sukun.
 - Ein Vokalzeichen ohne Konsonant steht auf Alifu.
-- `'` ergibt Alifu mit Sukun.
+- `'` ergibt Alifu mit Sukun als direkte Zuordnung (Zeichenliste Zeile 51), nicht als Parameter des Regeltyps.
 - Die Parameter verweisen auf Zeilen der Zeichenliste `dhivehi-zeichenliste.md`; sie sind Entwurf und nicht mit der Engine geprüft.
 
 | Parameter | Wert | Quelle | Status |
