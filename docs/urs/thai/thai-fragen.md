@@ -20,5 +20,6 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 23. entschieden, siehe thai.md E68 (8): Das Fenster schließt nach der Wahl (Option A, 2026-12-25).
 24. entschieden, siehe thai.md E68 (4): Alt+1 bis Alt+9 auch auf macOS über event.code (Option A, Annahme bis Test am Mac, 2026-12-25).
 25. entschieden, siehe thai.md E68 (9): Weitertippen nach der Wahl entfernt die Marke (Option A, 2026-12-25).
-26. offen, thai.md E70: Bleiben die Rota-Wiederholungstasten (dieselbe Taste mehrmals) als zweiter Weg erhalten, oder ersetzt `#` sie ganz?
-27. offen, thai.md E70: Was bedeutet "Ton Automatik"? Ohne Wörterbuch lässt sich der Ton nicht aus dem Wort ableiten; E37 sagt: ohne Tonziffer kein Tonzeichen.
+26. entschieden, siehe thai.md E71 (`#` ersetzt die Rota-Wiederholungstasten ganz, Option A, 2026-12-25).
+27. entschieden, siehe thai.md E73 (Ton mit Ziffer oder Akzent angeben, Tonzeichen automatisch aus Klasse und Silbentyp, Option A, 2026-12-25).
+28. entschieden, siehe thai.md E72 (Zeichen ohne Paiboon-Eingabe mit `%`, `&` und `*`, Option A, 2026-12-25).
