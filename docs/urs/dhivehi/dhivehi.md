@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-25 (DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-25 (DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -40,6 +40,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV8 | Gelten `Gh` und `Zh` ohne Unterschied (HS-W5 (4))? | Ja: `gh` und `zh` ergeben ޣ und ޡ wie `Gh` und `Zh`; alle übrigen Eingaben mit Großbuchstaben bleiben exakt, weil ihre Kleinform eine andere Ausgabe hat; der Code folgt nach der URS (heute nur `Gh` und `Zh`) | bestätigt (Nutzer, Option B) | 2026-12-25 |
 | DV9 | Wie steht die Spalte Regel bei Sukun und Alifu (Zeilen 49 und 50)? | `Regeltyp 16 (Thaana-Vokalisierung, Sukun)` und `Regeltyp 16 (Thaana-Vokalisierung, Alifu)`, damit der Generator die Zelle liest (Form `Regeltyp <Zahl> (...)`); die Erklärung steht in Regeln, Regeltyp 16 | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV10 | Wie setzt der Lader Großbuchstaben um, für die die Zeichenliste keinen Großschlüssel hat (zum Beispiel `W`, `B`)? | SS-F36 gilt: Der Lader findet den Schlüssel in Kleinschreibung (`W` ergibt ޥ wie `w`, `B` ergibt ބ wie `b`). Vorhandene Großschlüssel (`H`, `Th`, `Dh`, `Sh`, `S`, `D`, `T`, `Z`, `A`, `N`) bleiben exakt (DV8). Der Code lässt solche Großbuchstaben heute unverändert (Probe `Hello World 123` in `tests/golden.json`); er folgt nach der URS, `golden.json` ändert sich für `thaa` bewusst. | bestätigt (Nutzer, Option A) | 2026-12-25 |
+| DV11 | Gelten die Parameter von Regeltyp 16 (Konsonanten Zeilen 1 bis 38, Vokalzeichen Zeilen 39 bis 48, Sukun Zeile 49, Alifu Zeile 50, Trenner `\`) so, wie die Parameter-Tabelle sie nennt? | Ja; sie entsprechen `src/schemes/thaa.json` (`rules`) und der Zeichenliste. Ob ein Konsonant direkt vor `'` Sukun bekommt, bleibt offen (Annahme: ja). | bestätigt (Nutzer, Option A) | 2026-12-25 |
 
 ## Quellen (Lesestand 2026-12-24)
 
@@ -77,15 +78,15 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 - Ein Konsonant ohne folgendes Vokalzeichen bekommt Sukun.
 - Ein Vokalzeichen ohne Konsonant steht auf Alifu.
 - `'` ergibt Alifu mit Sukun als direkte Zuordnung (Zeichenliste Zeile 51), nicht als Parameter des Regeltyps.
-- Die Parameter verweisen auf Zeilen der Zeichenliste `dhivehi-zeichenliste.md`; sie sind Entwurf und nicht mit der Engine geprüft.
+- Die Parameter verweisen auf Zeilen der Zeichenliste `dhivehi-zeichenliste.md` und sind bestätigt (DV11).
 
 | Parameter | Wert | Quelle | Status |
 |---|---|---|---|
-| Konsonanten | Zeichen der Zeilen 1 bis 38 | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
-| Vokalzeichen | Zeichen der Zeilen 39 bis 48 | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
-| Sukun | Zeichen der Zeile 49; steht hinter einem Konsonanten, auf den kein Vokalzeichen folgt | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
-| Alifu | Zeichen der Zeile 50; steht vor einem Vokalzeichen, vor dem kein Konsonant steht | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
-| Trenner | `\` | Code `src/25-near-east.js` (Blob `e86f192e`) | Entwurf |
+| Konsonanten | Zeichen der Zeilen 1 bis 38 | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
+| Vokalzeichen | Zeichen der Zeilen 39 bis 48 | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
+| Sukun | Zeichen der Zeile 49; steht hinter einem Konsonanten, auf den kein Vokalzeichen folgt | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
+| Alifu | Zeichen der Zeile 50; steht vor einem Vokalzeichen, vor dem kein Konsonant steht | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
+| Trenner | `\` | Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
 
 ## Beispiele
 
@@ -97,7 +98,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 
 ## Offene Punkte
 
-- Regeltyp 16 (Thaana-Vokalisierung): Parameter bestätigen (HS-W21); `convertThaana` in `src/25-near-east.js` bleibt bis zur Umsetzung.
+- Regeltyp 16 (Thaana-Vokalisierung): `convertThaana` in `src/25-near-east.js` bleibt bis zur Umsetzung.
 - Vornasalierung und Verdopplung mit Alifu im Schema (siehe Hinweise und `dhivehi-zeichenliste.md`).
 - Erstquellen in Dhivehi lesen; Hilfeseite und `tests/golden.json` lesen.
 - Regeltyp 16: Ob ein Konsonant direkt vor `'` (Zeile 51, direkte Zuordnung) Sukun bekommt, ist nicht geprüft; Annahme: ja, wie vor jedem Zeichen, das kein Vokalzeichen ist.
