@@ -1,7 +1,7 @@
 # Thai, Zeichenliste Paiboon (Stand 2026-12-25, Entwurf)
 
 Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingaben sind Vorschläge. Issue #366, Meilenstein 1.8.8.
-Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen und nicht verwendet; die Paiboon-Werte stammen aus Wiktionary (thai.md E18). Das Wiktionary-Feld Paiboon ist eine Mischform aus Paiboon und Paiboon+ (bestätigt, thai.md E20, thai-fragen.md Frage 13). Die Reihenfolge beim Durchzählen der Anlaute ist eine Annahme (geschätzte Häufigkeit, nicht belegt); die der Auslaute k, t, p, n, m, ng, j ist gemessen (thai.md E16). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
+Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen und nicht verwendet; die Paiboon-Werte stammen aus Wiktionary (thai.md E18). Das Wiktionary-Feld Paiboon ist eine Mischform aus Paiboon und Paiboon+ (bestätigt, thai.md E20, thai-fragen.md Frage 13). Die Reihenfolge beim Durchzählen der Anlaute ist eine Annahme (geschätzte Häufigkeit, nicht belegt); die der Auslaute k, t, p, n, m, ng, j ist gemessen (thai.md E16). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 (2026-12-09).
 
 ## Durchzählen
 Das Zählzeichen steht direkt hinter der Grundeingabe: ohne Zeichen gilt der erste Buchstabe, jedes Zählzeichen schaltet zur nächsten Variante weiter, nach der letzten wieder zur ersten (bestätigt 2026-12-10, thai.md E23); ein Kleinbuchstabe dreht durch alle Varianten, ein Großbuchstabe durch die der hohen Klasse. Zählzeichen: # (bestätigt 2026-12-10, thai.md E13). Silbentrenner ist - (bestätigt 2026-12-09, thai.md E1). Der Ton wird aus Klasse, Silbentyp und Ton berechnet; die Klasse ergibt sich aus dem gewählten Buchstaben; ein Kleinbuchstabe ohne # kann bei nicht schreibbarem Ton die Klasse wechseln (E28). Alternativ wählt ein Großbuchstabe am Silbenanfang die hohe Klasse (bestätigt 2026-12-09, thai.md E6).
@@ -158,7 +158,7 @@ Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eing
 
 Die Reihenfolge folgt der Häufigkeit (Messung 2026-12-10 an 2.282 einsilbigen Wörtern der Rohdaten, thai.md E17). Bei mehrsilbigen Wörtern ist nur die letzte Silbe gemessen (Messung 2026-12-12, thai.md E63, Abschnitt Messwerte Auslaute). Der Zähler bei `n` läuft durch น ร ญ ณ ล ฬ und beginnt danach wieder bei น (thai.md E63). ็ entfällt nur vor l, f und ch; in den Daten steht es nur vor k, t, p, n, m und ng.
 
-## Leerzeichen und Satzzeichen (Z8, thai.md E29, E30)
+## Leerzeichen und Satzzeichen (Z8, thai.md E29, E30, E69)
 Quellen (Lesestand 2026-12-11): Unicode-Spezifikation (Format Characters), Ausschnitt; Issue #385. IPA entfällt (Eintrag "–"). Beispiele: aus den Regeln abgeleitet (Annahme). ‹ZWSP› steht für U+200B.
 
 | Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
