@@ -1,0 +1,153 @@
+# Khmer
+
+Stand 2026-12-16. Status: Entwurf. Issue #466, Meilenstein 1.8.5.
+
+Schema: `km` in `src/23-myanmar-khmer.js` (Funktion `convertKhmer`). Weitere Dateien: `khmer-fragen.md` (offene Fragen), `khmer-zeichenliste.md` (Zeichen und Zuordnungen).
+
+## Ist-Stand
+
+Gelesen am 2026-12-11 auf `main` (25a0a9c0), Blob 576c4af1, vollständig.
+
+- Das Schema ist eine Schrifteingabe: Jeder Buchstabe hat eine eigene Eingabe. Groß- und Kleinschreibung unterscheidet die Reihen (klein: â-Reihe, groß: ô-Reihe). Die Eingabe wird nicht in Kleinbuchstaben umgewandelt.
+- 33 verschiedene Konsonanten, 16 abhängige Vokalzeichen, 6 Diakritika (`@ : ' ` ^ ~`), Fußformen mit `_` vor dem Konsonanten, Ziffern 0 bis 9 als Khmer-Ziffern, Punkt am Wortende oder vor Leerraum als ។.
+- Es fehlen: ឝ und ឞ, die unabhängigen Vokale, weitere Diakritika und Zeichen (siehe `khmer-zeichenliste.md`).
+- Auffälligkeiten: `ng` und `Ng` ergeben beide ង, wobei `ng` (Kleinbuchstabe) nicht zur ô-Reihe passt. ណ wird mit `Nn` (Großbuchstabe) eingegeben, gehört aber zur â-Reihe.
+- Altlast: `tests/ascii.test.js` erlaubt in der Datei höchstens 119 Nicht-ASCII-Zeichen (Ausschnitt aus der Codesuche). Die Zahl darf nur sinken.
+- Trenner `+`: Laut `trenner-plus.md` (T10) ist `+` in Khmer frei und trennt (T12). Für `km` nicht geprüft. `\` wird im Code übersprungen.
+
+## Entscheidungen
+
+Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
+
+| Nr. | Gegenstand | Inhalt | Status | Datum |
+|---|---|---|---|---|
+| E1 | ណ | Gehört zur â-Reihe (UNGEGN `nâ`, Sak-Humphry erste Reihe). Die Zeichenliste ist entsprechend zu korrigieren. | Entwurf (Quellenbefund) | 2026-12-15 |
+| E2 | Ziel der Eingabe | Entschieden in E11. | bestätigt (Nutzer, Option A) | 2026-12-25 |
+| E3 | Konsonantentasten | Offen, siehe F1. | offen | 2026-12-15 |
+| E4 | Unabhängige Vokale und Zeichen | Offen, siehe F5 und F6. | offen | 2026-12-15 |
+| E5 | Aussprachemodus mit Wörterbuch | Ersetzt durch E11: Der Aussprachemodus und das Wörterbuch gehören zu #466. | ersetzt durch E11 | 2026-12-25 |
+| E6 | Silbentrenner (Aussprache-Eingabe) | `-` wie bei Thai (E1 in thai.md). | bestätigt | 2026-12-16 |
+| E7 | Vokallänge | Die Länge wird durch Doppelung des ersten Vokalbuchstabens eingegeben (`aa`, `ii`, `ee`), wie E9 in thai.md. | bestätigt | 2026-12-16 |
+| E8 | ASCII-Laute | `ng` für ŋ, `ny` für ɲ, `q` für den Knacklaut (Huffman-Transkription in ASCII). Die Abbildung der übrigen Zeichen folgt mit F8. | bestätigt | 2026-12-16 |
+| E9 | Konverter | Die Konverter ៉ und ៊ entstehen automatisch: Verlangt der Vokalwert eine Reihe, in der der Konsonant kein eigenes Zeichen hat, setzt die Regel den Konverter (`my` → ម៉ី, `sii` → ស៊ី, `paa` → ប៉ា). Ausnahmen aus dem Wörterbuch (Stufe 2) sind eine Annahme. | bestätigt, Ausnahmen Annahme | 2026-12-16 |
+| E10 | Unlesbare Silbe | Eine nicht lesbare Silbe bleibt lateinisch stehen, die übrigen Silben desselben Worts werden umgewandelt (wie E42 in thai.md). | bestätigt | 2026-12-16 |
+| E11 | Umbau von `km` | `km` wird wie `th` in E70 (thai.md, Branch thai-paiboon-rota, Issue #813) zur Paiboon-Rota-Eingabe umgebaut: Aussprache-Eingabe mit Silbenregeln und Wörterbuch (Stufe 2), `#` als Zählzeichen. Die bisherige Schrifteingabe (Groß- und Kleinschreibung für die Reihen, `_` für Fußformen) entfällt. Kein eigenes Schema `kmp`. Einzelheiten (Eingabesystem F8, Zählgruppen F9, Wörterbuchquelle und Lizenz F10, Zeichen ohne Aussprache-Eingabe) bleiben offen. Der Wortlaut von E70 bis E77 in thai.md ist nicht gelesen. | bestätigt (Nutzer, Option A); Einzelheiten offen | 2026-12-25 |
+| E12 | Vokalnamen | Die Vokale der Eingabe heißen Huffman-ähnlich wie bei Thai (`eu`, `oe`, `ae`, `or` und weitere, E9 und E19 in thai.md), mit Doppelung für die Länge nach E7. Die GD-Namen der Vokaltabelle (Entwurf) gelten nicht mehr als Eingabenamen; die Tabelle ist neu zu fassen. Die Kollisionen der GD-Namen (`eu`, `ou`, `e`) löst die Wörterbuchstufe oder `#` (Einzelheiten offen). Die genauen Namen je Vokal sind noch nicht festgelegt. | bestätigt (Nutzer, Option A); Namen offen | 2026-12-25 |
+| E13 | Zählzeichen `#` | `#` hinter einem Konsonanten schaltet dessen Varianten im Kreis durch, am Silbenanfang und am Silbenende, wie E23 in thai.md. Die Gruppen kommen aus F9 (Auslaut `p`, `t`, `c`, `k` oder `q`, Anlaut `tʰ`) und werden um `n` und `h` aus Huffman Chart 3 ergänzt. Die Reihenfolge je Gruppe folgt zunächst der Zeichenliste, bis eine Häufigkeitsmessung vorliegt (F10, F11). Offen: weitere Anlautgruppen, Fußformen, selbstständige Vokale, Konverter (E9) und die Reihe von ណ (E1). | bestätigt (Nutzer, Option A); Gruppen und Reihenfolge offen | 2026-12-25 |
+
+## Vokaltabelle (Entwurf)
+
+Stand 2026-12-16, Status je Zeile: Entwurf. Die Eingabenamen sind ein Vorschlag, nicht entschieden (Frage: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai, siehe offene Punkte). Die Reihe richtet sich nach dem Vokalwert (E9). Die IPA-Werte stammen aus Wikipedia (Khmer script), die ASCII-Namen aus GD (Geographic Department).
+
+| Zeichen | a-Reihe IPA | o-Reihe IPA | Eingabe a-Reihe | Eingabe o-Reihe | Quellenlage |
+|---|---|---|---|---|---|
+| ា | aː | iːə | `aa` | `ea` | Wikipedia, GD |
+| ិ | ə, e | ɨ, i | `e` | `i` | Wikipedia, GD, Sok |
+| ី | ej | iː | `ei` | `ii` | alle Quellen übereinstimmend |
+| ឹ | ə | ɨ | `oe` | `ue` | Wikipedia, GD |
+| ឺ | əː | ɨː | `eu` | `ueu` | Wikipedia, GD |
+| ុ | o | u | `o` | `u` | Wikipedia, GD, Sok, Huffman |
+| ូ | oː | uː | `ou` | `uu` | Wikipedia, GD, Huffman |
+| ួ | uə | uə | `uo` | `uo` | Wikipedia, GD |
+| ើ | aə | əː | `aeu` | `eu` | Wikipedia, GD; Kollision mit ឺ (a-Reihe `eu`) |
+| ឿ | ɨə | ɨə | `oea` | `oea` | Wikipedia, GD |
+| ៀ | iə | iə | `ie` | `ie` | Wikipedia, GD |
+| េ | eː | eː | `e` | `e` | Wikipedia, GD, Sok (beide Reihen gleich); Huffman unlesbar |
+| ែ | ae | ɛː | `ae` | `eae` | Wikipedia, GD |
+| ៃ | aj | ej | `ai` | `ey` | GD, Sok, Huffman; die IPA-Spalte bei Wikipedia ist vertauscht |
+| ោ | ao | oː | `ao` | `ou` | Wikipedia, GD; `ou` kollidiert mit ូ (a-Reihe) |
+| ៅ | aɨ | əɨ | `au` | `ov` | Wikipedia, GD; Huffman `aw`/`iw` |
+
+Hinweise zur Tabelle:
+- Die Namen sind noch ohne Doppelung nach E7. Zu klären ist, wie lange und kurze Formen unterschieden werden (GD kennt keine Doppelung).
+- Inhärenter Vokal: ɑː (a-Reihe) und ɔː (o-Reihe) sind von aː (ា) und oː (ោ) verschieden (Wikipedia, Khmer language; Huffman führt zwei `aa` unter den langen Vokalen). Namen offen.
+- Kontextwerte (bei Auslaut oder Diakritikum, nach Huffman Kapitel IV und VII): ុំ `om`/`um`, ាំ `am`/`om`, ំ `am`/`um`, ះ `ah`/`eh`, ិះ `eh`/`ih`, ុះ `oh`/`uh`, ោះ `ah`/`uh`. Sie gehören in die Silbenregeln, nicht in diese Tabelle.
+
+## Testwörter Silbeneingabe (Entwurf)
+
+Stand 2026-12-16, Status: Entwurf. Die Eingaben nutzen die Namen der Vokaltabelle. Abweichend vom Prototyp (Python, nicht im Browser) steht in der Tabelle `e` für េ; der Prototyp nahm `ee`, weil `e` in der a-Reihe auch ិ heißt (Namenskonflikt, offen). Die Doppelung nach E7 ist im Prototyp noch nicht eingebaut. Die Transkriptionen der zweiten Tabelle stammen aus Huffman (Übungen und Charts in Klammern); die Khmer-Schreibung dazu ist gegen Wiktionary (kaikki.org) zu prüfen.
+
+### Im Prototyp simuliert
+
+| Eingabe | Ergebnis | Erwartet | Bewertung |
+|---|---|---|---|
+| `kei` / `kii` | កី / គី | gleich | stimmt |
+| `mei` / `mii` | ម៉ី / មី | gleich | stimmt (Konverter automatisch) |
+| `sei` / `sii` | សី / ស៊ី | gleich | stimmt |
+| `paa` / `pii` | ប៉ា / ពី | gleich | stimmt |
+| `dai` / `bei` / `mae` | ដៃ / បី / ម៉ែ | gleich | stimmt |
+| `tuu` / `kuu` | ទូ / គូ | gleich | stimmt |
+| `tau` / `tov` | តៅ / ទៅ | gleich | stimmt |
+| `kou` | កូ und គោ | beide | zwei Kandidaten (Redundanz) |
+| `keu` | កឺ und គើ | beide | zwei Kandidaten (Redundanz) |
+| `ke` | កិ und គេ | គេ | Namenskonflikt `e` |
+| `tuek` | ទឹក | gleich | stimmt (4 Auslautvarianten) |
+| `saal` / `baat` / `baan` | សាល / បាត / បាន | gleich | stimmt |
+| `mean` / `tean` / `ngeay` | មាន / ទាន / ងាយ | gleich | stimmt |
+| `kit` / `ket` | គិត / កិត | gleich | stimmt (Reihe über den Vokal) |
+| `kon` / `kun` | កុន / គុន | gleich | stimmt |
+| `luy` / `tuk` / `kaak` | លុយ / ទុក / កាក | gleich | stimmt |
+| `sok` | សុក | សុខ | Auslaut `k` hat 4 Zeichen |
+| `cuop` | ចួប und ជួប | ជួប | zwei Kandidaten (ួ gleich in beiden Reihen) |
+| `cap` | ចប់ und ចាប់ | beide | zwei echte Schreibungen (Huffman Übungen 64 und 72) |
+| `cup` | ជុប und ជប់ | beide | zwei echte Schreibungen (Huffman Übung 88) |
+
+Auslautvarianten im Prototyp (Huffman Chart 3): `k` 4 Zeichen, `p` 4, `t` 8, `c` 2, `n` 2, `h` 2, die übrigen eines. Die Reihenfolge nach Häufigkeit ist nicht gemessen.
+
+### Noch nicht simuliert
+
+| Gruppe | Beispiele (Huffman-Transkription) | Was sie prüft |
+|---|---|---|
+| Diakritika ំ ះ | `cam`, `cum`, `kham`, `tum`, `qam`; `tah`, `teh`, `pah`, `pheh` | Anusvara und Reahmuk, Vokalwert je Reihe (Übungen 101 bis 108) |
+| Verbundene Vokale | `dom`, `tum`, `kom` (ុំ); `cam`, `com`, `kam` (ាំ); `ceh`, `cih`, `puh` (ិះ, ុះ); `seh`, `nih` (េះ); `kah`, `kuh` (ោះ) | Vokal, Anusvara und ះ zusammen (Übungen 103 bis 113) |
+| Auslaut `q` oder `k` | `kaaq`, `niq`, `miq`, `caaq`, `saaq` gegen `ciik`, `riik`, `meek`, `leek` | Velarer Auslaut nach kurzem oder langem Vokal (Übungen 58 bis 60) |
+| Kurzer Vokal mit Bantâk | `caap` gegen `cap`, `lup` gegen `luup`, `kat` gegen `kaat` | Länge nach E7 gegen Bantâk (Übungen 64 bis 78) |
+| Stumme Endzeichen | `pii` (ពី und ពីរ), `kaa` (ការ), `kuu` (គូ und គូរ) | Was nur das Wörterbuch weiß (Übung 54, Chart 2) |
+| Konverter-Sonderfälle | `faa`, `fei`, `maa`, `naa`, `laa` (ហ្វ, ហ្ម, ហ្ន, ហ្ល), `paccay` (ប ohne Konverter als `p`) | Grenzen von E9 (Übungen 50 und 183) |
+| Cluster und Fußformen | `kmae` gegen `kmein`, `pteah`, `kbaal`, `psaa`, `sthaanii` | Aspirierte oder nicht aspirierte Schreibung, Fußformen (Übungen 155 bis 160) |
+| Mehrere Silben | `kaafei`, `prateeh`, `kakaay`, `babul`, `qarun` | Trenner `-` (E6), unausgesprochene Vokale und Vorsilben (Übungen 140 bis 143, 185 bis 189) |
+| Unabhängige Vokale | `qaoy`, `qwpuk`, `lii`, `rik`, `qout` | F5, `#`-Umschalten (Übungen 123 bis 139) |
+| Inhärenter Vokal | `kaa` für ក allein, `koo` für គ allein | Namen für ɑː und ɔː offen |
+| Doppelung | `aa` gegen `a`, `ii` gegen `i` | E7 im Prototyp noch nicht eingebaut |
+| Randfälle | unlesbare Silbe (E10), Großbuchstaben, Zahlen, ។ ៗ | Rückfall und Zeichen (F6, E10) |
+
+## Hinweise
+
+Umschriftsysteme (Stand der Recherche):
+- UNGEGN (1972, Bericht Version 4.0 von 2013): aussprachenah, mit Diakritika, nicht umkehrbar. Vokalwerte je Reihe.
+- Geographic Department (GD): wie UNGEGN ohne Diakritika, in Kambodscha gebräuchlich.
+- ALA-LC (2013): Zeichen für Zeichen, mit vielen Sonderzeichen, gibt die indischen Lautwerte wieder.
+- Lehrbücher: Sak-Humphry (IPA-basiert, eigene Umschrift), Paiboon (Gilbert und Hang), Huffman, Filippi (IPA). Sie folgen der Aussprache und sind nicht umkehrbar.
+- Wiktionary `Module:km-translit`: UNGEGN-nah, vereinfacht (Arbeitsquelle, keine Norm).
+
+Quellen mit Stand:
+
+| Quelle | Stand |
+|---|---|
+| `src/23-myanmar-khmer.js` (main) | vollständig |
+| UNGEGN-Bericht, https://eki.ee/wgrs/rom1_km.htm | gelesen (HTML, mit Auslassungen im Abruf) |
+| LOC, Khmer Romanization Table 2013, https://www.loc.gov/catdir/cpso/romanization/khmer.doc | gelesen |
+| Sak-Humphry, Colloquial Cambodian (Vorschau, S. xi bis 36) | vollständig bis S. 36, Table 3 (Vokale) nicht enthalten |
+| Wikipedia de, https://de.wikipedia.org/wiki/Khmer-Schrift | Ausschnitt |
+| Wikipedia en, https://en.wikipedia.org/wiki/Khmer_script und https://en.wikipedia.org/wiki/Romanization_of_Khmer | Ausschnitt (Vokaltabelle gelesen) |
+| Wikipedia en, https://en.wikipedia.org/wiki/Khmer_language | Ausschnitt (Vokaltabelle) |
+| Sok, Basic Khmer, https://openbooks.lib.msu.edu/basickhmer/chapter/vowel-sounds-with-first-and-second-series/ | Ausschnitt (Kapitel 6.5) |
+| Omniglot, https://omniglot.com/writing/khmer.htm | Ausschnitt |
+| Fandom, https://languages.fandom.com/wiki/Khmer | Ausschnitt (ohne Schriftinhalt) |
+| eurphon, https://eurphon.info/languages/html?lang_id=126 | Ausschnitt |
+| Wiktionary, https://en.wiktionary.org/wiki/Module:km-translit | Ausschnitt |
+| Paiboon, Cambodian for Beginners | OCR-Ausschnitt, nicht vollständig |
+| Huffman, Cambodian System of Writing and Beginning Reader (PDF, 153 Seiten) | Ausschnitt (Glyphen in der Textextraktion teilweise unlesbar) |
+| kaikki.org, Khmer machine-readable dictionary, https://kaikki.org/dictionary/Khmer/index.html | Ausschnitt (Indexseite und einzelne Einträge) |
+| Filippi | nicht gelesen |
+
+Testwörter (Eingabe im Ist-Stand, in einer Python-Nachbildung von `convertKhmer` geprüft, nicht im Browser): អក្សរ `qk_sR`; ខ្មែរ `kh_MaeR`; កម្ពុជា `kM_PuJaa`; មណ្ឌល `MNn_DdL`; ពន្លឺ `PN_Loee`; សន្តិភាព `sN_tiPhaaP`; ជំនឿ `J@Noea`; ទៅ `Tau`.
+
+## Offene Punkte
+
+- F1 bis F11 in `khmer-fragen.md`, davon zuerst F1 und F2.
+- Vokalnamen: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai (`eu`, `oe`, `ae`, `or`); Namen für den inhärenten Vokal; Kollisionen (ើ o-Reihe und ឺ a-Reihe `eu`, ោ o-Reihe und ូ a-Reihe `ou`); Namenskonflikt `e` (ិ a-Reihe gegen េ).
+- Testwörter: Die Gruppen der zweiten Tabelle sind noch nicht simuliert; die Khmer-Schreibung der Huffman-Beispiele ist gegen Wiktionary zu prüfen.
+- Tabellen von Paiboon, Sak-Humphry (Table 3), Huffman (Vokaltabelle, Anhang B) und Filippi fehlen oder sind nur als Ausschnitt gelesen.
+- Code-Branch: Ein Branch `version/1.8.5` existiert nicht.
+- Hilfeseite und Schema werden erst nach der URS geändert.
