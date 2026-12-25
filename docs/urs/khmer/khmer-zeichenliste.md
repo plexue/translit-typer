@@ -36,8 +36,8 @@ Spalte "Eingabe (Ist)" stammt aus src/23-myanmar-khmer.js (Blob 576c4af1). Vorsc
 | រ | ô | R | |
 | ល | ô | L | |
 | វ | ô | V | |
-| ឝ | â | fehlt | ungebräuchlich (F3) |
-| ឞ | â | fehlt | ungebräuchlich (F3) |
+| ឝ | â | fehlt | E17: im `#`-Kreis von `s` (ស ឝ ឞ) |
+| ឞ | â | fehlt | E17: im `#`-Kreis von `s` (ស ឝ ឞ) |
 | ស | â | s | |
 | ហ | â | h | |
 | ឡ | â | ll | hat keine Fußform |
