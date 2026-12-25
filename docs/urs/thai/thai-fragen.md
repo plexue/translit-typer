@@ -32,3 +32,6 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 35. offen, siehe thai.md E79: Ort und Beschriftung des Schalters.
 36. entschieden, siehe thai.md E80 (`#` im Cluster wählt die hohe Variante, Option B, 2026-12-25).
 37. entschieden, siehe thai.md E81 (Auslaut-Alias `d#` und `dt#`, Option A, 2026-12-25).
+38. entschieden, siehe thai.md E82 (Zeichen aus E72 nur hinter einzelnen Konsonanten, kein Stummblock am Silbenende, Option A, 2026-12-25).
+39. offen: Cluster mit ๎ (zum Beispiel `p&##r` für พ๎ร, `s&##naam` für ส๎นาม) sind nicht geregelt; die Silbe bliebe lateinisch (E42).
+40. offen: Das unbezeichnete a und o (zum Beispiel in อรหํ) ist mit den Silbenregeln nicht tippbar; `a-ra-h&` ergibt อะระหํ.
