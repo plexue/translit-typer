@@ -65,7 +65,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E49 | Anlaut-i in Simalungun | `i` am Wortanfang ergibt ᯤ (U+1BE4), den Buchstaben I wie in Toba; Beleg: Unicode N3320r 7.3 (Simalungun-Alphabet führt i als eigenen Buchstaben); ersetzt die frühere Annahme ᯁᯫ | bestätigt (Nutzer, Option A; Quelle N3320r 7.3) | 2026-12-23 |
 | E50 | u in Simalungun | `u` hinter Konsonant außer sa ergibt ᯮ (U+1BEE); Beleg: Kozok-Kurs Lektion 10, boru ᯅᯬᯓᯮ; bei sa gilt E39; Anlaut-u siehe E53 | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L10, 2026-12-25) | 2026-12-23; 2026-12-25 |
 | E51 | ng am Silbenende | `ng` am Silbenende ergibt in allen Varianten ᯰ (U+1BF0); Beleg: r12a (auslautendes -ŋ in allen Sprachen), Hamburger Studie, Simalungun-Beispiel sirang | bestätigt (Nutzer, Option A, 2026-12-23; Belege 2026-12-25) | 2026-12-23 |
-| E52 | h am Silbenende | `h` am Silbenende ergibt in Karo und Simalungun ᯱ (U+1BF1); Beleg: r12a, Hamburger Studie; in Toba (E14) und Pakpak-Dairi wird ᯱ nicht erzeugt; Angkola-Mandailing offen (r12a widerspricht sich); ersetzt die Fassung vom 2026-12-23 | bestätigt (Nutzer, Option A, 2026-12-25); Angkola-Mandailing: offen | 2026-12-23; 2026-12-25 |
+| E52 | h am Silbenende | `h` am Silbenende ergibt in Karo und Simalungun ᯱ (U+1BF1); Beleg: r12a, Hamburger Studie; in Toba (E14), Angkola-Mandailing und Pakpak-Dairi wird ᯱ nicht erzeugt; in Angkola-Mandailing ergibt h am Silbenende ᯄ mit Pangolat wie in Toba (Annahme; Beleg r12a: Endungs-h kommt in Toba und Mandailing nicht vor); ersetzt die Fassung vom 2026-12-23 | bestätigt (Nutzer, Option A, 2026-12-25); Angkola-Mandailing: bestätigt (Nutzer, Option B, 2026-12-25) | 2026-12-23; 2026-12-25 |
 | E53 | Anlaut-u in Simalungun | `u` am Wortanfang ergibt ᯥ (U+1BE5), den Buchstaben U wie in Toba; Beleg: Unicode N3320r 7.3 (Simalungun-Alphabet führt u als eigenen Buchstaben) | bestätigt (Nutzer, Option A; Quelle N3320r 7.3) | 2026-12-23 |
 | E54 | o in Simalungun | `o` hinter Konsonant ergibt ᯬ (U+1BEC) wie in Toba; `ou` bleibt ᯭ (E40); Beleg: Kozok-Kurs Lektion 10, boru ᯅᯬᯓᯮ; Anlaut-o nicht entschieden | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L10, 2026-12-25) | 2026-12-25 |
 
@@ -81,7 +81,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 ### Regeltyp 14 (Silbenbildung)
 
 - Virama: ᯲ (Pangolat) in Toba, Angkola-Mandailing und Pakpak-Dairi, ᯳ (Panongonan) in Karo und Simalungun; es steht hinter einem Konsonanten ohne Vokal (Entwurf, aus dem Code `src/22-nusantara.js`).
-- Endzeichen: ng ergibt ᯰ nur am Silbenende (alle Varianten, E51); vor einem Vokal gilt der Buchstabe ᯝ (nga). h am Silbenende ergibt in Toba ᯄ mit Pangolat (E14, Annahme); ᯱ wird in Karo und Simalungun erzeugt (E52), in Toba und Pakpak-Dairi nicht; die Zuordnung von h am Silbenende in Angkola-Mandailing ist offen (Entwurf; Toba nach `bbc`).
+- Endzeichen: ng ergibt ᯰ nur am Silbenende (alle Varianten, E51); vor einem Vokal gilt der Buchstabe ᯝ (nga). h am Silbenende ergibt in Toba und Angkola-Mandailing ᯄ mit Pangolat (E14, E52, Annahme); ᯱ wird in Karo und Simalungun erzeugt (E52), in Toba, Angkola-Mandailing und Pakpak-Dairi nicht (Entwurf; Toba nach `bbc`).
 - Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf); Karo o: Träger ᯀ plus ᯭ (E48), Karo u: ᯥ (E48); Simalungun i: ᯤ (E49), u: ᯥ (E53).
 - Trenner: `\` trennt Silben (Entwurf).
 
