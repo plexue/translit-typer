@@ -27,3 +27,6 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 30. entschieden, siehe thai.md E75 (Ziffern: `#` vor Ziffer westlich, hinter Silbe Ton, Option A, 2026-12-25).
 31. entschieden, siehe thai.md E76 (einzelne Konsonanten ohne Vokal in `th` tippbar, Option A, 2026-12-25).
 32. entschieden, siehe thai.md E77 (`+` ergibt ๆ in `th`, Option A, 2026-12-25).
+33. entschieden, siehe thai.md E78 (`th` ist Standard, `thp` entfällt, Option A, 2026-12-25).
+34. entschieden, siehe thai.md E79 (Schalter Wörterbuch, Standard "an" Option B, Speicherung je Schrift Option A, 2026-12-25).
+35. offen, siehe thai.md E79: Ort und Beschriftung des Schalters.
