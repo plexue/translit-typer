@@ -176,8 +176,8 @@ Quellen (Lesestand 2026-12-25): Wiktionary-Einträge zu ๆ, ฯ und ฿, Aussch
 
 | Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
 |---|---|---|---|---|---|---|
-| 1 | ๆ | – (wiederholt das Wort davor) | `+` | Wiederholungszeichen ไม้ยมก (E12, E77) | `dek+` → เด็กๆ, `ruuai+` → เรื่อยๆ (Annahme) | Entwurf (2026-12-25) |
-| 2 | ฯ | [pāj.jāːn.nɔ́ːj] (Name ไปยาลน้อย) | `*` | Abkürzungszeichen (E12) | `grung-teep3*` → กรุงเทพฯ (Annahme) | Entwurf (2026-12-25) |
+| 1 | ๆ | – (wiederholt das Wort davor) | `+` | Wiederholungszeichen ไม้ยมก (E12, E77) | `dek+` → เด็กๆ, `reuai3+` → เรื่อยๆ (Annahme) | Entwurf (2026-12-25) |
+| 2 | ฯ | [pāj.jāːn.nɔ́ːj] (Name ไปยาลน้อย) | `*` | Abkürzungszeichen (E12) | `grung-teep##3*` → กรุงเทพฯ (Annahme) | Entwurf (2026-12-25) |
 | 3 | ฿ | /baːt̚˨˩/ (gelesen บาท) | `$` | Währungszeichen Baht (E12) | `$` → ฿ (Annahme) | Entwurf (2026-12-25) |
 | 4 | ๐ | /sǔːn/ (ศูนย์) | `0` | Ziffer (E12) | `2026` → ๒๐๒๖ (Annahme) | Entwurf (2026-12-25) |
 | 5 | ๑ | /nɯ̀ŋ/ (หนึ่ง) | `1` | Ziffer (E12) | `1` → ๑ (Annahme) | Entwurf (2026-12-25) |
@@ -196,10 +196,10 @@ Quellen (Lesestand 2026-12-25): Wiktionary-Einträge zu ์ ํ ฺ ๎ ๏ ๚ 
 
 | Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
 |---|---|---|---|---|---|---|
-| 1 | ์ (thanthakhat) | – (macht einen Konsonanten stumm) | `%` | E72 | `mon-t-r%` → มนตร์ ("mantra", gesprochen mon); `jan-t-r%` → จันทร์ (Annahme) | Entwurf (2026-12-25) |
-| 2 | ํ (nikhahit) | – (Anusvara; Pali-Beispiel [arahaṃ]) | `&` | E72 | `a-ra-h&` → อรหํ (Annahme) | Entwurf (2026-12-25) |
-| 3 | ฺ (phinthu) | – (Virama in Pali und Sanskrit) | `&#` | E72, Durchzählen nach E23 | `m-n&#-t&#-r` → มนฺตฺร (Sanskrit "mantra"; Annahme) | Entwurf (2026-12-25) |
-| 4 | ๎ (yamakkan) | – (veraltet, markiert den Beginn eines Clusters) | `&##` | E72, Durchzählen nach E23 | `p&##r` → พ๎ร; `s&##naam` → ส๎นาม (Annahme) | Entwurf (2026-12-25) |
+| 1 | ์ (thanthakhat) | – (macht einen Konsonanten stumm) | `%` | E72, E82 | `mon-dt-r%` → มนตร์ ("mantra", gesprochen mon); `jan-t-r%` → จันทร์ (Annahme) | Entwurf (2026-12-25) |
+| 2 | ํ (nikhahit) | – (Anusvara; Pali-Beispiel [arahaṃ]) | `&` | E72, E82; อรหํ ist nicht tippbar (Frage 40) | `h&` → หํ (Annahme, kein Wort) | Entwurf (2026-12-25) |
+| 3 | ฺ (phinthu) | – (Virama in Pali und Sanskrit) | `&#` | E72, E82, Durchzählen nach E23 | `m-n&#-dt&#-r` → มนฺตฺร (Sanskrit "mantra"; Annahme) | Entwurf (2026-12-25) |
+| 4 | ๎ (yamakkan) | – (veraltet, markiert den Beginn eines Clusters) | `&##` | E72, E82, Durchzählen nach E23; Cluster mit ๎ nicht geregelt (Frage 39) | – | Entwurf (2026-12-25) |
 | 5 | ๚ (angkhankhu) | – (archaisch, Ende eines Kapitels) | `*#` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
 | 6 | ๏ (fongman) | – (Paiboon: fɔɔng-man; Beginn eines Absatzes) | `*##` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
 | 7 | ๛ (khomut) | – (Ende eines Dokuments, nur in ๚ะ๛) | `*###` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
