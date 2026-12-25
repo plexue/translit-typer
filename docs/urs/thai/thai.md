@@ -108,7 +108,7 @@ Im Repository auf `main`: Schema `thp` (E33, `src/35z-thai-paiboon.js`), Wörter
 
 ## Messwerte Häufigkeit (Stand 2026-12-10, Phupha wordfreq.csv, 62.262 Zeilen gelesen)
 - Wörterbuchwörter mit Paiboon: 17.534; davon mit Häufigkeit 13.475 (76,9 %), ohne 4.059 (davon 54 mit Leerzeichen). Ohne Häufigkeit stehen vor allem Sonderzeichen, Zahlen und Zusammensetzungen.
-- Homophon-Gruppen (gleicher Paiboon-Schlüssel mit Ton, mindestens zwei Wörter): 673. Alle Wörter mit Häufigkeit: 365 (54,2 %); teils: 247 (36,7 %); keines: 61 (9,1 %).
+- Homophon-Gruppen (gleicher Paiboon-Schlüssel mit Ton, mindestens zwei Wörter): 673. Alle Wörter mit Häufigkeit: 365 (54,2 %); teils: 247 (36,7 %); keines: 61 (9,1 %). Frühere Messung; die spätere Messung nennt 708 Gruppen (Abschnitt "Messwerte Rangfolge"), der Unterschied ist nicht geklärt.
 - Folge: Die Rangfolge nach E14 wirkt in 612 von 673 Gruppen (90,9 %); in 61 Gruppen entscheidet nur der Rückfall nach W4 (Hauptwort vor Variante, dann alphabetisch).
 - Quelle: Messskript außerhalb des Repositorys; Zahlen aus der Ausgabe des Nutzers.
 
