@@ -40,7 +40,7 @@ Die Ausgaben bei „Beispiel“ hat Perplexity mit einem Nachbau von `woWord` be
 | 20 | خ | [x] [χ] | `x` | heute `x` → خ U+062E; [x] alle Quellen; [χ] wp-wolof (x~χ) (E5) | `xam` → خَمْ (wp-wolofal) | Entwurf (2026-12-08) |
 | 21 | ي | [j] | `y` | heute `y` → ي U+064A; zeigt auch die langen Vokale ee, ée und ii; alle Quellen | `yaay` → يَايْ (wp-wolofal) | Entwurf (2026-12-08) |
 | 22 | ◌َ | [a] [ɐ] | `a` | heute `a` → U+064E; [a] wp-wolofal, r12a-wolof; [ɐ] wp-wolof (E5) | `mag` → مَگْ (wp-wolofal) | Entwurf (2026-12-08) |
-| 23 | ◌ࣵ | [a] [aː] | `à` | heute `à` → U+08F5, nicht im Arabischen; nur vor langem oder vornasaliertem Konsonant; [a] wp-wolofal, r12a-wolof (Arabisch); [aː] wp-wolof, r12a (Latein) (E5); ein langes `àà` kennen die Quellen nicht (#334) | `màgg` → مࣵگّ (wp-wolofal) | Entwurf (2026-12-08) |
+| 23 | ◌ࣵ | [a] [aː] | `à` | heute `à` → U+08F5, nicht im Arabischen; nur vor langem oder vornasaliertem Konsonanten; [a] wp-wolofal, r12a-wolof (Arabisch); [aː] wp-wolof, r12a (Latein) (E5); ein langes `àà` kennen die Quellen nicht (#334) | `màgg` → مࣵگّ (wp-wolofal) | Entwurf (2026-12-08) |
 | 24 | ◌ࣹ | [ɛ] | `e` | heute `e` → U+08F9, nicht im Arabischen; alle Quellen | `kepp` → کࣹݒّ (wp-wolofal) | Entwurf (2026-12-08) |
 | 25 | ◌ࣺ | [e] | `é` | heute `é` → U+08FA, nicht im Arabischen; alle Quellen | `képp` → کࣺݒّ (wp-wolofal) | Entwurf (2026-12-08) |
 | 26 | ◌ࣴ | [ə] | `ë` | heute `ë` → U+08F4, nicht im Arabischen; langes `ëë` mit ع und ë-Zeichen; alle Quellen | `bët` → بࣴتْ (wp-wolofal) | Entwurf (2026-12-08) |
