@@ -17,7 +17,7 @@ Auftrag des Nutzers (2026-12-04) im Gespräch zur Fula-Zeichenliste (#210): "kol
 | ER-T7 | Arabisch (Chat-Alphabet), Persisch mit Vokalen und Meetei Mayek | Entschieden in ER-T8 und ER-T9, siehe Issue #216. | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T8 | Meetei Mayek (`mni`, `35h-meetei-mayek.js`) | `+` bleibt Präfix (`+ii`, `+e` und weitere). Dort trennt nur `\`. | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T9 | Arabisch (`arn`, `29e-arabic-b.js`) und Persisch, Urdu, Paschto, Sorani (`fa`, `ur`, `ps`, `ckb`, `29d-perso-vowels.js`) | Das Tanwin-Suffix `+an`, `+in`, `+un` am Wortende hat Vorrang. An jeder anderen Stelle trennt `+`. | bestätigt (Nutzer) | 2026-12-04 |
-| ER-T10 | Übrige Schemata mit eigener Belegung von `+` | `nko`, `my`, `si`, `bo`, `mnt`, `mnc`, `sib`, `tod` und `xs` behalten ihre Rolle von `+`; dort trennt nur `\`. Khmer (`km`) ist keine Ausnahme, `+` ist dort frei (`23-myanmar-khmer.js` gelesen). | bestätigt (Nutzer) für die Ausnahmen; Khmer Befund | 2026-12-04 |
+| ER-T10 | Übrige Schemata mit eigener Belegung von `+` | `nko`, `my`, `si`, `bo`, `mnt`, `mnc`, `sib`, `tod` und `xs` behalten ihre Rolle von `+`; dort trennt nur `\`. Khmer (`km`) ist keine Ausnahme, `+` ist dort frei (`23-myanmar-khmer.js` gelesen). Ergänzt 2026-12-25: `th` ist ebenfalls Ausnahme (`+` ergibt ๆ, thai.md E77). | bestätigt (Nutzer) für die Ausnahmen; Khmer Befund | 2026-12-04 |
 | ER-T11 | Alleinstehendes `+` | `+` trennt nur, wenn davor und danach ein Zeichen ohne Leerraum steht. Sonst bleibt es ein Pluszeichen (zum Beispiel "1 + 2", am Zeilenanfang oder am Zeilenende). | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T12 | Trenner bei Abugida-Schemata | `+` wirkt wie `\`: Es unterbricht auch die Verbindung von Konsonant und Vokal (`k+a` ergibt Konsonant und selbständigen Vokal). | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T13 | Hangul und Kana | Sie werden in die Regel und in die Tests einbezogen. | bestätigt (Nutzer) | 2026-12-04 |
@@ -67,7 +67,7 @@ Eigene Ziffern als Standard (ASCII-Ziffer ergibt Schriftziffer):
 | Arabische Schrift, arabisch-indisch | `hau`, `wol`, `arn`, `ar`, `ckb`, `bsar`, `bear`, Osmanisch (`35c`) | ٠ bis ٩ | `hau`, `wol`, `arn`, `ckb`, `ar`: gelesen; `bsar`, `bear`, `35c`: Fragment |
 | Arabische Schrift, erweitert | `fa`, `ur`, `ps`, `sd`, `pnb` | ۰ bis ۹ | gelesen |
 | Jawi und Pegon | beide Varianten | je Variante westlich oder ٠ bis ٩; `2` nach einem Buchstaben ergibt ٢ | Fragment |
-| Südostasien | `my`, `km`, `ntl`, `tth`, `jv`, `ban`, `sun` | eigene | gelesen |
+| Südostasien | `my`, `km`, `ntl`, `tth`, `jv`, `ban`, `sun`, `th` | eigene | gelesen; `th`: thai.md E75 |
 | Tibetisch, Mongolisch | `bo`, `mnt`, `mnc`, `sib`, `tod` | eigene (U+0F20, U+1810) | gelesen |
 | Afrika | `nko`, `adlm`, `gara`, `osm`, `vai`, `med`, `mnd` (nur 1 bis 9) | eigene | `nko`, `adlm`, `gara`, `osm`, `vai`, `mnd`: gelesen; `med`: Fragment |
 | Südasien | `mni`, `olck` | eigene | `mni` gelesen; `olck`: Ergebnis in `tests/golden.json` (Fragment), Quelldatei nicht gefunden |
@@ -77,7 +77,7 @@ Eigene Ziffern vorhanden (nach Unicode), Schema lässt sie unverändert:
 | Gruppe | Schemata |
 |---|---|
 | Indische Schriften | `hi`, `bn`, `pa`, `gu`, `or`, `ta`, `te`, `kn`, `ml`, `mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp`, `as`, `new` |
-| Singhalesisch, Thai, Lao | `si`, `th`, `lo` (Rota-Tastenbelegung) |
+| Singhalesisch, Thai, Lao | `si`, `lo` (Rota-Tastenbelegung) |
 | Arabische Schrift | `ugar` (r12a: ASCII-Ziffern, damit heute richtig), `kkar`, `shi`, `ks` (Kaschmiri-URS E9: Umsetzung geplant, Issue #337), `sw` |
 
 Unverändert, weil die Schrift keine eigenen Dezimalziffern hat (nach Unicode, nicht einzeln im Code geprüft): Kyrillisch, Griechisch, Georgisch, Armenisch, Hebräisch, Syrisch, Samaritanisch, Mandäisch, Phönizisch, Ugaritisch, Altpersisch, Thaana, Hangul, Kana, Bopomofo, Lisu, Yi, Tifinagh, Geʽez, Koptisch, Ägyptisch, Meroitisch, Cherokee, Cree, Ojibwe, Inuktitut, Deseret, Runen, Ogham, Gotisch, Alt-Italisch, Glagolitisch, Linear B, Vietnamesisch (lateinisch), Bamum (`bam`, gelesen), Rejang, Lontara, Batak (im Code `dig: null`). Armi und Zypriotisch lassen Ziffern bewusst unverändert (URS Imperial Aramaic A3). Die Aussage, dass diese Schriften keine eigenen Dezimalziffern haben, stammt aus dem Unicode-Standard (Terminology for Digits, Kapitel 22), nicht aus dem Code.
