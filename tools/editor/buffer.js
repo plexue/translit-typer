@@ -1,6 +1,6 @@
 import { EditorView, Decoration, keymap } from "@codemirror/view";
 import { StateField, StateEffect, Prec, Facet } from "@codemirror/state";
-import { stripMark, markOf, setMark, appendChar, numberFromCode, choose, stepCursor } from "./auswahl.js";
+import { stripMark, markOf, setMark, appendChar, numberFromCode, choose, stepCursor, spaceRun } from "./auswahl.js";
 
 const setBuf = StateEffect.define();
 const setPend = StateEffect.define();
@@ -172,6 +172,19 @@ export function bufferExtension(opts) {
           userEvent: "input.type"
         });
         return true;
+      }
+      if (text === " ") {
+        const r = spaceRun(view.state.sliceDoc(Math.max(0, from - 400), from), conv);
+        if (r) {
+          const start = from - r.old.length;
+          view.dispatch({
+            changes: { from: start, to: from, insert: r.ins },
+            selection: { anchor: start + r.ins.length },
+            effects: setBuf.of(null),
+            userEvent: "input.type"
+          });
+          return true;
+        }
       }
       if (!inBuf) return false;
       view.dispatch({

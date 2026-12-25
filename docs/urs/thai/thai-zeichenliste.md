@@ -163,8 +163,8 @@ Quellen (Lesestand 2026-12-11): Unicode-Spezifikation (Format Characters), Aussc
 
 | Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
 |---|---|---|---|---|---|---|
-| 1 | ZWSP (U+200B) | – | erstes Leerzeichen | Wortgrenze (E29) | `gin Kaao3` → กิน‹ZWSP›ข้าว (Annahme) | Entwurf (2026-12-11) |
-| 2 | Leerzeichen | – | jedes weitere Leerzeichen | E29 | `Pom5  gin` (zwei Leerzeichen) → ผม‹ZWSP›‹Leerzeichen›กิน (Annahme) | Entwurf (2026-12-11) |
+| 1 | ZWSP (U+200B) | – | erstes Leerzeichen | Wortgrenze (E29, E69) | `gin Kaao3` → กิน‹ZWSP›ข้าว (Annahme) | Entwurf (2026-12-25) |
+| 2 | Leerzeichen | – | zwei Leerzeichen ergeben ein Leerzeichen, jedes weitere fügt eines an | E69 | `Pom5  gin` (zwei Leerzeichen) → ผม‹Leerzeichen›กิน (Annahme) | Entwurf (2026-12-25) |
 | 3 | `. , ! ? : ; ( ) [ ]` | – | gleiche Zeichen | unverändert (E30) | `Pom5 gin.` → ผม‹ZWSP›กิน. (Annahme) | Entwurf (2026-12-11) |
 | 4 | `"` | – | `"` | Anführungszeichen (E30) | `"Pom5"` → "ผม" (Annahme) | Entwurf (2026-12-11) |
 | 5 | `'` | – | `'` | nur hinter Silbenende Tonzeichen für hoch, sonst unverändert (E10, E30) | `bpaa'` → ป๊า; `'Pom5` → 'ผม (Annahme) | Entwurf (2026-12-11) |

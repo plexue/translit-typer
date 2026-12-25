@@ -164,11 +164,11 @@ function tpSyllable(chunk, toneChar) {
 }
 function convertPaiboon(text) {
   const s = String(text == null ? "" : text);
-  let out = "", i = 0, run = false;
+  let out = "", i = 0, run = 0;
   while (i < s.length) {
     const c = s[i];
-    if (c === " ") { out += run ? " " : TP_ZWSP; run = true; i++; continue; }
-    run = false;
+    if (c === " ") { run++; out = run === 1 ? out + TP_ZWSP : run === 2 ? out.slice(0, -1) + " " : out + " "; i++; continue; }
+    run = 0;
     if (c === "\\") { if (s[i + 1] === "+") { out += "+"; i += 2; } else i++; continue; }
     if (c === "-") { if (s[i - 1] === " " && s[i + 1] === " ") out += "-"; i++; continue; }
     if (TP_LETTER.test(c)) {

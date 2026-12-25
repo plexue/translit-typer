@@ -7,10 +7,11 @@ const th = (t) => SCHEMES.th.convert(t);
 const lo = (t) => SCHEMES.lo.convert(t);
 const KO = "\u0E01", ZW = "\u200B";
 
-test("Thai Rota E29: das erste Leerzeichen je Folge ergibt ZWSP, weitere bleiben", () => {
+test("Thai Rota E29, E69: ein Leerzeichen ergibt ZWSP, n Leerzeichen ergeben n-1 Leerzeichen", () => {
   assert.equal(th("g g"), KO + ZW + KO);
-  assert.equal(th("g  g"), KO + ZW + " " + KO);
-  assert.equal(th("g   g"), KO + ZW + "  " + KO);
+  assert.equal(th("g  g"), KO + " " + KO);
+  assert.equal(th("g   g"), KO + "  " + KO);
+  assert.equal(th("g    g"), KO + "   " + KO);
 });
 
 test("Thai Rota E29: Textanfang, Textende und Trenner", () => {

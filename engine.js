@@ -238,11 +238,16 @@ Object.assign(SCHEMES, {
 
 function convertRota(text, s) {
   const toks = [];
-  let run = false;
+  let run = 0;
   for (const c of text) {
     const lc = c.toLowerCase();
-    if (c === " " && s.zwsp) { toks.push({ key:null, str:run ? " " : "\u200B" }); run = true; continue; }
-    run = false;
+    if (c === " " && s.zwsp) {
+      if (run === 0) toks.push({ key:null, str:"\u200B" });
+      else if (run === 1) toks[toks.length - 1].str = " ";
+      else toks.push({ key:null, str:" " });
+      run++; continue;
+    }
+    run = 0;
     if (c === "\\") { toks.push({ key:null, str:"" }); continue; }
     const last = toks[toks.length - 1];
     if (lc === "g" && last && last.key === "n" && last.idx === 0) {
@@ -3858,11 +3863,11 @@ function tpSyllable(chunk, toneChar) {
 }
 function convertPaiboon(text) {
   const s = String(text == null ? "" : text);
-  let out = "", i = 0, run = false;
+  let out = "", i = 0, run = 0;
   while (i < s.length) {
     const c = s[i];
-    if (c === " ") { out += run ? " " : TP_ZWSP; run = true; i++; continue; }
-    run = false;
+    if (c === " ") { run++; out = run === 1 ? out + TP_ZWSP : run === 2 ? out.slice(0, -1) + " " : out + " "; i++; continue; }
+    run = 0;
     if (c === "\\") { if (s[i + 1] === "+") { out += "+"; i += 2; } else i++; continue; }
     if (c === "-") { if (s[i - 1] === " " && s[i + 1] === " ") out += "-"; i++; continue; }
     if (TP_LETTER.test(c)) {
