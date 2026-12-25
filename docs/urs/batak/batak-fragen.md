@@ -32,7 +32,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 
 ## Offene Punkte
 
-Stand 2026-12-25, nach `batak.md` E3, E32, E50, E51, E52, E54.
+Stand 2026-12-25, nach `batak.md` E3, E32, E48, E50, E51, E52, E54.
 
 | Nr. | Punkt | Stand | Status |
 |---|---|---|---|
@@ -44,3 +44,6 @@ Stand 2026-12-25, nach `batak.md` E3, E32, E50, E51, E52, E54.
 | O6 | Abgleich mit Everson/Kozok (E3) | N3320r vollständig gelesen; Kozok-Kurs Lektion 8 bis 13 Ausschnitt, übrige nicht gelesen | geklärt (Nutzer, Option A, 2026-12-25) |
 | O7 | `docs/urs-allgemein/hilfe-und-schema.md`: HS-W17 und Regeltyp 14 nennen ᯱ als Endzeichen für h (Widerspruch zu E14 und E52) | Widerspruch nur noch für Toba, Pakpak-Dairi und Angkola-Mandailing; Datei unverändert (Nutzer, Option A, 2026-12-25) | offen |
 | O8 | Simalungun: `o` hinter Konsonant (E54) | ᯬ, Beleg Kozok-Kurs L10 | geklärt (Nutzer, Option A, 2026-12-25) |
+| O9 | Simalungun: `o` am Wortanfang (E54) | nicht entschieden, Beleg nicht gelesen | offen |
+| O10 | Karo: `i` am Wortanfang (E48) | nicht entschieden, Beleg nicht gelesen | offen |
+| O11 | h am Silbenende in Pakpak-Dairi (E52) | ᯱ wird nicht erzeugt, Ersatz nicht festgelegt | offen |
