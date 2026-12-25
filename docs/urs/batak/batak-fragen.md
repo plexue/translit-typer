@@ -36,7 +36,7 @@ Stand 2026-12-23, nach `batak.md` E3, E32, E48, E50, E51, E52.
 
 | Nr. | Punkt | Stand | Status |
 |---|---|---|---|
-| O1 | Karo: `o` und `u` am Wortanfang (E48) | ᯀ plus ᯭ bzw. ᯬ, Quellenbeleg fehlt | offen (Annahme) |
+| O1 | Karo: `o` am Wortanfang (E48) | ᯀ plus ᯭ, Quellenbeleg fehlt; `u` mit ᯥ geklärt (2026-12-25) | offen (Annahme) |
 | O2 | Simalungun: `u` hinter Konsonant außer sa (E50) | ᯮ wie Toba, Quellenbeleg fehlt | offen (Annahme) |
 | O3 | ng am Silbenende in Karo, Angkola-Mandailing, Pakpak-Dairi (E51) | ᯰ, Quellenbeleg für diese Varianten fehlt | offen (Annahme) |
 | O4 | h am Silbenende in Karo, Simalungun, Angkola-Mandailing (E52) | ᯱ wird nicht erzeugt, Ersatz nicht festgelegt | offen |
