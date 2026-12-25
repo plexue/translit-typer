@@ -4,6 +4,21 @@ Datum: 2026-12-01. Status: bestätigt am 2026-12-02.
 
 Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“, el: „Αρβανίτικα“). Omniglot ist für Arvanitisch ausdrücklich nicht Grundlage.
 
+## Kopf
+
+Kopf und Zeichenliste sind am 2026-12-25 aus dem Code ergänzt (Annahme); die Entscheidungen A1 bis A35 sind unverändert.
+
+- Schema-Id: `aat`
+- Bezeichnung: Arvanitisch
+- Region: Balkan und Südeuropa
+- Schriftgruppe: Griechisch
+- Richtung: links-nach-rechts (Annahme, nicht belegt)
+- Code: Schema in `src/35y-arvanitic.js` (Blob `4fb9645800cf14402f2f47c405813d1b230bae86`), Konverter `CONVERTERS.arvanitic` in `src/47q-arvanitic-register.js` (Blob `0f4f60bddcdacfbd607ba29db2547d5fe59e36cf`); Region und Schriftgruppe aus dem Code und der Schemaliste (`docs/urs/schemaliste/schemaliste.md` Nr. 29).
+- Konverter: eigenes Register, ein Wrapper um `convertGeneric` mit NFC der Eingabe (A31) und Schluss-Sigma (A25, A34, A35). Der Regeltyp bleibt Code; ob daraus ein Regeltyp mit Parametern wird, ist nicht entschieden.
+- Ordner: `docs/urs/arvanitisch/`. Hilfeseite: nicht gelesen.
+- Zeichenliste: `arvanitisch-zeichenliste.md`.
+- Verwandte Themen: `docs/urs/griechisch/` (Schluss-Sigma: `griechisch-schluss-sigma.md`, S3 lässt `aat` unverändert).
+
 ## Entscheidungen
 
 - A1: Quelle für Arvanitisch ist nur Wikipedia. Entscheidung des Nutzers am 2026-12-01. Status: bestätigt am 2026-12-02.
@@ -44,4 +59,7 @@ Quelle: nur Wikipedia (en: „Albanian alphabet“, la: „Lingua Arbanitica“,
 
 ## Offen
 
-- Kürzel `aat`, Name „Arvanitisch“, Gruppe „Griechisch“, Region „Balkan und Südeuropa“ im Code und im Register `CONVERTERS.arvanitic`.
+- Kürzel, Name, Gruppe und Region: siehe Kopf (aus dem Code und der Schemaliste, Annahme, 2026-12-25).
+- Regeltyp: Das Schluss-Sigma (A25, A31, A34, A35) ist Code (`CONVERTERS.arvanitic`). Ob daraus ein Regeltyp mit Parametern wird, ist nicht entschieden.
+- Widerspruch, nicht geändert: `docs/urs/editor/editor.md` führt `aat` unter `convertGeneric` ohne eigenen Konverter-Eintrag, der Code hat `CONVERTERS.arvanitic`.
+- IPA, Schreibrichtung, Hilfeseite, Beispiele (`EXAMPLES.aat`) und `src/49-generic.js` nicht gelesen.
