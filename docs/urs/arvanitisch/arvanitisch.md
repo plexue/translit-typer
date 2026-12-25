@@ -18,6 +18,7 @@ Kopf und Zeichenliste sind am 2026-12-25 aus dem Code ergänzt (Annahme); die En
 - Ordner: `docs/urs/arvanitisch/`. Hilfeseite: nicht gelesen.
 - Zeichenliste: `arvanitisch-zeichenliste.md`.
 - Verwandte Themen: `docs/urs/griechisch/` (Schluss-Sigma: `griechisch-schluss-sigma.md`, S3 lässt `aat` unverändert).
+- Issue: #113. Meilenstein 1.8.3: Zuordnung durch den Nutzer am 2026-12-02 (Bestätigung im Chat, danach von GitHub zurückgelesen), übernommen aus `docs/urs-1.8.3/umfang.md` (Blob `6e5ce9ef6a75d9978928081292a2df80a113b4cf`); auf GitHub nicht neu gelesen.
 
 ## Entscheidungen
 

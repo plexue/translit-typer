@@ -4,6 +4,8 @@ Stand: 30.11.2026 | Status: K1 bis K7, K9 und K10 bestätigt, K2 bestätigt, K8 
 
 Auftrag des Nutzers am 30.11.2026 (S8 in `selkupisch-runde-3.md`): Neben `sel` wird Chantisch (`kca`) verbessert. Mundart: Nordchantisch, Kasym.
 
+Issue #124: Meilenstein 1.8.3: Zuordnung durch den Nutzer am 2026-12-02 (Bestätigung im Chat, danach von GitHub zurückgelesen), übernommen aus `docs/urs-1.8.3/umfang.md` (Blob `6e5ce9ef6a75d9978928081292a2df80a113b4cf`); auf GitHub nicht neu gelesen.
+
 ## Quellen und Lesestand
 
 - Nemysova, Koshkareva, Solovar: Regeln der Orthographie und Zeichensetzung der chantischen Sprache (Kasym-Mundart), Tjumen 2023, 188 S.: https://natlang.ru/upload/medialibrary/b2a/ik8666rgnntpcz8wbcdw7iyony2531py.pdf. Gelesen: Ausschnitt (Einleitung, Alphabet, Buchstabennamen, Phonologie, Buchstabenparagrafen bis § 18 und Teile von § 12 bis § 16). Der Rest ist nicht gelesen. Hauptquelle für das Alphabet.
