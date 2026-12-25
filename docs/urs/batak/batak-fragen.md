@@ -20,7 +20,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 | F1j | Karo und Pakpak sa: die r12a-Liste führt ᯙ, de.wikipedia und Unicode ᯘ | r12a; de.wikipedia.org; Unicode 18.0 Nameslist; lontar.eu; aksara-batak.com (Lektion 8); id.wikipedia.org | ᯘ in Karo und Pakpak, ᯙ nur Simalungun; ᯙ in der r12a-Liste als Fehler der Quelle vermerkt | geklärt (Nutzer, Option A, 2026-12-22) |
 | F1k | ka am Silbenende in Toba: Code und Test erzeugen ᯂ mit Pangolat (batak: ᯅᯖᯂ᯲); die Kongressform wäre ᯄ᯦ mit Pangolat; r12a nennt ᯂ in Toba nur am Silbenende | r12a; `tests/batak.test.js`; id.wikipedia.org; omniglot.com | ᯂ mit Pangolat am Silbenende, ᯄ᯦ nur am Silbenanfang (E12) | geklärt (Nutzer, Option A, 2026-12-22) |
 | F1l | Simalungun ga: die Tabelle führt ᯏ, im Wort *tiga* (aksara-batak.com, Lektion 8) steht ᯎ | aksara-batak.com; de.wikipedia.org; Unicode 18.0 Nameslist; lontar.eu | ᯏ in Simalungun, ᯎ im Wort tiga als Abweichung der Quelle vermerkt | geklärt (Nutzer, Option A, 2026-12-22) |
-| F1m | Endungs-h in Toba: die Tabelle erzeugt ᯱ (Test `kah`), r12a nennt: Endungs-h kommt in Toba und Mandailing nicht vor | r12a; Unicode 18.0 Nameslist; `tests/batak.test.js` | ᯱ wird für Toba nicht erzeugt, h am Silbenende ergibt ᯄ mit Pangolat (E14); ᯱ wird in Karo und Simalungun erzeugt (E52), in Pakpak-Dairi nicht; in Angkola-Mandailing ist h am Silbenende offen | geklärt (Nutzer, Option A, 2026-12-22; E52 geändert 2026-12-25) |
+| F1m | Endungs-h in Toba: die Tabelle erzeugt ᯱ (Test `kah`), r12a nennt: Endungs-h kommt in Toba und Mandailing nicht vor | r12a; Unicode 18.0 Nameslist; `tests/batak.test.js` | ᯱ wird für Toba nicht erzeugt, h am Silbenende ergibt ᯄ mit Pangolat (E14); ᯱ wird in Karo und Simalungun erzeugt (E52), in Angkola-Mandailing (ᯄ mit Pangolat wie Toba) und Pakpak-Dairi nicht | geklärt (Nutzer, Option A, 2026-12-22; E52 geändert 2026-12-25, Angkola-Mandailing Option B 2026-12-25) |
 
 ## Verhaltensfragen
 
@@ -39,7 +39,7 @@ Stand 2026-12-25, nach `batak.md` E3, E32, E50, E51, E52, E54.
 | O1 | Karo: `o` am Wortanfang (E48) | ᯀ plus ᯭ, Beleg Kozok-Kurs L12, L13 | geklärt (Nutzer, Option A, 2026-12-25) |
 | O2 | Simalungun: `u` hinter Konsonant außer sa (E50) | ᯮ, Beleg Kozok-Kurs L10 | geklärt (Nutzer, Option A, 2026-12-25) |
 | O3 | ng am Silbenende in Karo, Angkola-Mandailing, Pakpak-Dairi (E51) | ᯰ, Beleg r12a und Hamburger Studie | geklärt (Nutzer, Option A, 2026-12-25) |
-| O4 | h am Silbenende in Angkola-Mandailing (E52) | r12a widerspricht sich, Zuordnung offen; Karo und Simalungun: ᯱ (2026-12-25) | offen |
+| O4 | h am Silbenende in Angkola-Mandailing (E52) | ᯄ mit Pangolat wie Toba (Annahme); Beleg r12a: Endungs-h kommt in Toba und Mandailing nicht vor | geklärt (Nutzer, Option B, 2026-12-25) |
 | O5 | Simalungun: f und v (E32) | wie Toba, Beleg r12a Kongress 2022 Nr. 4 und 11 (indirekt) | geklärt (Nutzer, Option B, 2026-12-25) |
 | O6 | Abgleich mit Everson/Kozok (E3) | N3320r vollständig gelesen; Kozok-Kurs Lektion 8 bis 13 Ausschnitt, übrige nicht gelesen | geklärt (Nutzer, Option A, 2026-12-25) |
 | O7 | `docs/urs-allgemein/hilfe-und-schema.md`: HS-W17 und Regeltyp 14 nennen ᯱ als Endzeichen für h (Widerspruch zu E14 und E52) | Widerspruch nur noch für Toba, Pakpak-Dairi und Angkola-Mandailing; Datei unverändert (Nutzer, Option A, 2026-12-25) | offen |
