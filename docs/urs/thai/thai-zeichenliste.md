@@ -1,6 +1,6 @@
-# Thai, Zeichenliste Paiboon (Stand 2026-12-09, Entwurf)
+# Thai, Zeichenliste Paiboon (Stand 2026-12-25, Entwurf)
 
-Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingaben sind Vorschläge. Issue #366, Meilenstein 1.8.7.
+Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingaben sind Vorschläge. Issue #366, Meilenstein 1.8.8.
 Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen und nicht verwendet; die Paiboon-Werte stammen aus Wiktionary (thai.md E18). Das Wiktionary-Feld Paiboon ist eine Mischform aus Paiboon und Paiboon+ (bestätigt, thai.md E20, thai-fragen.md Frage 13). Die Reihenfolge beim Durchzählen der Anlaute ist eine Annahme (geschätzte Häufigkeit, nicht belegt); die der Auslaute k, t, p, n, m, ng, j ist gemessen (thai.md E16). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
 
 ## Durchzählen
