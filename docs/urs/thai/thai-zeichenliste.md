@@ -1,6 +1,6 @@
-# Thai, Zeichenliste Paiboon (Stand 2026-12-25, Entwurf)
+# Thai, Zeichenliste Paiboon-Rota (`th`, Stand 2026-12-25, Entwurf)
 
-Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Status: Entwurf, alle Eingaben sind Vorschläge. Issue #366, Meilenstein 1.8.8.
+Grundlage der Eingabe ist Paiboon, nicht ISO 11940. Das Schema `th` hat das Label "Thai (Paiboon-Rota)" (thai.md E74, E78); das Wörterbuch (Stufe 2) ist über einen Schalter zuschaltbar, Standard "an" (E79). Diese Liste beschreibt die Silbenregeln und die Zeichen. Status: Entwurf, alle Eingaben sind Vorschläge. Issue #366, Meilenstein 1.8.8; Umbau zu Paiboon-Rota: Issue #813.
 Quellen: Wiktionary "Thai romanization" (Paiboon-Werte, Tonklassen, Tontabelle), vollständig gelesen am 2026-12-09. Paiboon Publishing (Primärquelle): nicht gelesen und nicht verwendet; die Paiboon-Werte stammen aus Wiktionary (thai.md E18). Das Wiktionary-Feld Paiboon ist eine Mischform aus Paiboon und Paiboon+ (bestätigt, thai.md E20, thai-fragen.md Frage 13). Die Reihenfolge beim Durchzählen der Anlaute ist eine Annahme (geschätzte Häufigkeit, nicht belegt); die der Auslaute k, t, p, n, m, ng, j ist gemessen (thai.md E16). Die Fassung mit ISO 11940 steht im Commit c3ef1fb9 dieses Branches.
 
 ## Durchzählen
@@ -113,7 +113,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte), 
 
 Diphthonge: ◌ัย ay (E39), ◌าย aai, ◌าว aao, ◌ิว iu, ◌ึย ʉi, ◌ุย ui, ◌ูย uui, เ◌็ว eo, เ◌ว eeo, แ◌ว ɛo und ɛɛo (bestätigt 2026-12-09, thai.md E4), โ◌ย ooi, ◌อย ɔi und ɔɔi, mit # ◌็อย (E8, bestätigt 2026-12-10, thai.md), เ◌ย əəi und əi, เ◌ียว iao (auch iiao), เ◌ือย ʉai (auch ʉʉai), ◌วย uai (auch uuai) (E3 bestätigt 2026-12-09, thai.md).
 
-## Auslaute (Z8, thai.md E5, E16, E22, E26)
+## Auslaute (Z8, thai.md E5, E16, E22, E26, E81)
 Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte, Auslaute), vollständig; Wiktionary "Appendix:Thai script" (IPA), vollständig; Wikipedia "Thai script", Ausschnitt; [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), Ausschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig. IPA: [k̚], [t̚], [p̚] sind nicht gelöste Verschlusslaute. Hart heißt tote, klingend lebende Silbe. Die Eingabe folgt E5 und E16, das Durchzählen E23. Beispiele: alle aus den Regeln abgeleitet (Annahme); Zeilen ohne belegtes Wort stehen allein mit dem Buchstaben. Abweichungen der Quellen: Wikipedia nennt ฉ als Auslaut nie belegt, Wiktionary setzt den Wert in Klammern (nur theoretisch); die Zeile 30 bleibt wegen E5 und E16. Wikipedia nennt bei ล neben [n] auch [w].
 
 | Nr. | Thai | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
@@ -153,6 +153,8 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Paiboon-Werte, A
 | 33 | ซ | [t̚] | `s#` | hart | `gaas#` → กาซ, `gaas#4` → ก๊าซ (Annahme) | Entwurf (2026-12-10) |
 | 34 | ศ | [t̚] | `s##` | hart | `pees##` → เพศ, `bpra-tees##` → ประเทศ (Annahme) | Entwurf (2026-12-10) |
 | 35 | ษ | [t̚] | `s###` | hart | `wi-s#ees###` → วิเศษ, `pi-s#ees###` → พิเศษ (Annahme) | Entwurf (2026-12-10) |
+| 36 | ฎ | [t̚] | `d#` | hart; zusätzlich zur Zählung bei `t` (thai.md E81) | `god#` → กฎ (Annahme) | Entwurf (2026-12-25) |
+| 37 | ฏ | [t̚] | `dt#` | hart; zusätzlich zur Zählung bei `t` (thai.md E81) | `bpraa-godt#` → ปรากฏ (Annahme) | Entwurf (2026-12-25) |
 
 Vor l, f und ch entfällt ็ (เซล, เมล, เอฟ), außer bei Eingabe mit #. Endcluster (ks, ns, ps) und stumme Endbuchstaben (ล์) lösen die Regeln nicht; sie bleiben dem Wörterbuch.
 
@@ -169,6 +171,39 @@ Quellen (Lesestand 2026-12-11): Unicode-Spezifikation (Format Characters), Aussc
 | 4 | `"` | – | `"` | Anführungszeichen (E30) | `"Pom5"` → "ผม" (Annahme) | Entwurf (2026-12-11) |
 | 5 | `'` | – | `'` | nur hinter Silbenende Tonzeichen für hoch, sonst unverändert (E10, E30) | `bpaa'` → ป๊า; `'Pom5` → 'ผม (Annahme) | Entwurf (2026-12-11) |
 
+## Zeichen und Zahlen (Z8, thai.md E12, E75, E77)
+Quellen (Lesestand 2026-12-25): Wiktionary-Einträge zu ๆ, ฯ und ฿, Ausschnitt; geonames.de "Numbers in Thai" (IPA der Zahlwörter), Ausschnitt; fsymbols (IPA des Namens von ฯ), Ausschnitt; Issue #813. Die IPA-Angabe bei den Ziffern ist die des Zahlworts. Die Eingabe der Ziffern gilt, wo kein Ton gemeint ist (E75). Beispiele: aus den Regeln abgeleitet (Annahme); กรุงเทพฯ und เรื่อยๆ stammen aus den Fundstellen der Quellen.
+
+| Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ๆ | – (wiederholt das Wort davor) | `+` | Wiederholungszeichen ไม้ยมก (E12, E77) | `dek+` → เด็กๆ, `ruuai+` → เรื่อยๆ (Annahme) | Entwurf (2026-12-25) |
+| 2 | ฯ | [pāj.jāːn.nɔ́ːj] (Name ไปยาลน้อย) | `*` | Abkürzungszeichen (E12) | `grung-teep3*` → กรุงเทพฯ (Annahme) | Entwurf (2026-12-25) |
+| 3 | ฿ | /baːt̚˨˩/ (gelesen บาท) | `$` | Währungszeichen Baht (E12) | `$` → ฿ (Annahme) | Entwurf (2026-12-25) |
+| 4 | ๐ | /sǔːn/ (ศูนย์) | `0` | Ziffer (E12) | `2026` → ๒๐๒๖ (Annahme) | Entwurf (2026-12-25) |
+| 5 | ๑ | /nɯ̀ŋ/ (หนึ่ง) | `1` | Ziffer (E12) | `1` → ๑ (Annahme) | Entwurf (2026-12-25) |
+| 6 | ๒ | /sɔ̌ːŋ/ (สอง) | `2` | Ziffer (E12) | `2` → ๒ (Annahme) | Entwurf (2026-12-25) |
+| 7 | ๓ | /sǎːm/ (สาม) | `3` | Ziffer (E12) | `3` → ๓ (Annahme) | Entwurf (2026-12-25) |
+| 8 | ๔ | /sìː/ (สี่) | `4` | Ziffer (E12) | `4` → ๔ (Annahme) | Entwurf (2026-12-25) |
+| 9 | ๕ | /hâː/ (ห้า) | `5` | Ziffer (E12) | `5` → ๕ (Annahme) | Entwurf (2026-12-25) |
+| 10 | ๖ | /hòk/ (หก) | `6` | Ziffer (E12) | `6` → ๖ (Annahme) | Entwurf (2026-12-25) |
+| 11 | ๗ | /tɕèt/ (เจ็ด) | `7` | Ziffer (E12) | `7` → ๗ (Annahme) | Entwurf (2026-12-25) |
+| 12 | ๘ | /pɛ̀ːt/ (แปด) | `8` | Ziffer (E12) | `8` → ๘ (Annahme) | Entwurf (2026-12-25) |
+| 13 | ๙ | /kâːw/ (เก้า) | `9` | Ziffer (E12) | `2569` → ๒๕๖๙ (Annahme) | Entwurf (2026-12-25) |
+| 14 | 0 bis 9 (westlich) | – | `#` vor der Ziffer, am Wortanfang oder hinter einem Nicht-Buchstaben | E75 | `#2026` → 2026 (Annahme) | Entwurf (2026-12-25) |
+
+## Sonderzeichen (Z8, thai.md E72)
+Quellen (Lesestand 2026-12-25): Wiktionary-Einträge zu ์ ํ ฺ ๎ ๏ ๚ ๛, Ausschnitt; Wikipedia "Thai script" und th.wikipedia "ยามักการ", Ausschnitt; Wikipedia "List of loanwords in Thai", Ausschnitt. Die Zeichen haben keinen eigenen Laut; die IPA-Spalte nennt die Funktion, wo die Quelle keinen Laut nennt. Eingabe mit Umschalt-Tasten des deutschen Layouts, ohne AltGr (E72). Beispiele: aus den Regeln abgeleitet (Annahme); die genannten Wörter stammen aus den Fundstellen der Quellen. Zu ๚, ๏ und ๛ ist kein Beispielwort gefunden.
+
+| Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
+|---|---|---|---|---|---|---|
+| 1 | ์ (thanthakhat) | – (macht einen Konsonanten stumm) | `%` | E72 | `mon-t-r%` → มนตร์ ("mantra", gesprochen mon); `jan-t-r%` → จันทร์ (Annahme) | Entwurf (2026-12-25) |
+| 2 | ํ (nikhahit) | – (Anusvara; Pali-Beispiel [arahaṃ]) | `&` | E72 | `a-ra-h&` → อรหํ (Annahme) | Entwurf (2026-12-25) |
+| 3 | ฺ (phinthu) | – (Virama in Pali und Sanskrit) | `&#` | E72, Durchzählen nach E23 | `m-n&#-t&#-r` → มนฺตฺร (Sanskrit "mantra"; Annahme) | Entwurf (2026-12-25) |
+| 4 | ๎ (yamakkan) | – (veraltet, markiert den Beginn eines Clusters) | `&##` | E72, Durchzählen nach E23 | `p&##r` → พ๎ร; `s&##naam` → ส๎นาม (Annahme) | Entwurf (2026-12-25) |
+| 5 | ๚ (angkhankhu) | – (archaisch, Ende eines Kapitels) | `*#` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
+| 6 | ๏ (fongman) | – (Paiboon: fɔɔng-man; Beginn eines Absatzes) | `*##` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
+| 7 | ๛ (khomut) | – (Ende eines Dokuments, nur in ๚ะ๛) | `*###` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
+
 ## Kandidaten bei Tonwechsel (Z8, thai.md E28, E31)
 Quellen (Lesestand 2026-12-11): ThaiStat-Rangliste (Universität Chulalongkorn) in der Wiedergabe von gorgai.net "Thai Consonants Chart", Ausschnitt; der Rang von ถ ist nicht gelesen, die Reihenfolge ถ vor ฐ folgt der dortigen Gruppenliste ท ธ ถ ฐ ฒ ฑ (häufigste zuerst). Die Reihenfolge ist eine Annahme (E31). Beispiele: aus den Regeln abgeleitet (Annahme).
 
@@ -179,8 +214,8 @@ Quellen (Lesestand 2026-12-11): ThaiStat-Rangliste (Universität Chulalongkorn) 
 
 Bei `ch` (ฉ), `p` (ผ), `f` (ฝ) und `s` (ซ) gibt es nur einen Kandidaten; bei den tiefen Sonoranten steht ห davor (E28).
 
-## Cluster (Z8, thai.md E32)
-Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-language.com, Ausschnitt; phayan.com, Ausschnitt; thaidee.app, Ausschnitt; Wiktionary (ขลุ่ย, ขลัง), Ausschnitt; Omniglot, Ausschnitt (keine Clusterliste). Eingabe: Anlaut und `r`, `l` oder `w` direkt hintereinander; ein Großbuchstabe wählt die hohe Klasse; `#` wirkt im Cluster nicht (E32), außer bei `s` vor `r` (E64). Beispiele: aus den Regeln abgeleitet (Annahme); ขรึม, ขลุ่ย und ขลัง stammen aus den Fundstellen der Quellen. Falsche Cluster (จร, ทร) und ทร in ทราบ und โทร kommen aus dem Wörterbuch.
+## Cluster (Z8, thai.md E32, E80)
+Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-language.com, Ausschnitt; phayan.com, Ausschnitt; thaidee.app, Ausschnitt; Wiktionary (ขลุ่ย, ขลัง), Ausschnitt; Omniglot, Ausschnitt (keine Clusterliste). Eingabe: Anlaut und `r`, `l` oder `w` direkt hintereinander; ein Großbuchstabe wählt die hohe Klasse. Hinter dem ersten Buchstaben wählt `#` die hohe Variante, wenn es den Cluster mit ihr gibt: `k#r`, `k#l`, `k#w`, `p#l` (E80); bei `s` vor `r` zählt `#` nach E64; weitere `#` sind nicht lesbar (Annahme, E80). Beispiele: aus den Regeln abgeleitet (Annahme); ขรึม, ขลุ่ย und ขลัง stammen aus den Fundstellen der Quellen. Falsche Cluster (จร, ทร) und ทร in ทราบ und โทร kommen aus dem Wörterbuch.
 
 | Nr. | Thai | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
 |---|---|---|---|---|---|---|
@@ -208,6 +243,10 @@ Quellen (Lesestand 2026-12-11): Wikipedia "Thai language", Ausschnitt; thai-lang
 | 22 | สร | s | `sr` | hoch; Paiboon sr; r stumm (E64) | `sraang3` → สร้าง (Annahme) | Entwurf (2026-12-12) |
 | 23 | ศร | s | `s#r` | hoch; Paiboon sr; Zählzeichen im Cluster nur bei `s` (E64) | `s#rii` → ศรี, `s#rii-lang-gaa` → ศรีลังกา (Annahme) | Entwurf (2026-12-12) |
 | 24 | ษร | s | `s##r` | hoch, selten; Paiboon sr (E64) | – | Entwurf (2026-12-12) |
+| 25 | ขร | kʰr | `k#r` | hoch, selten; gleich `Kr` (E80) | `k#reum5` → ขรึม (Annahme) | Entwurf (2026-12-25) |
+| 26 | ขล | kʰl | `k#l` | hoch, selten; gleich `Kl` (E80) | `k#lui2` → ขลุ่ย (Annahme) | Entwurf (2026-12-25) |
+| 27 | ขว | kʰw | `k#w` | hoch; gleich `Kw` (E80) | `k#waa5` → ขวา (Annahme) | Entwurf (2026-12-25) |
+| 28 | ผล | pʰl | `p#l` | hoch; gleich `Pl` (E80) | `p#lak` → ผลัก (Annahme) | Entwurf (2026-12-25) |
 
 ## Tonzeichen (Z8, thai.md E10, E22, E28)
 Quellen (Lesestand 2026-12-10): Wikipedia "Thai script", Ausschnitt (der Abschnitt "Tone" ist vollständig); Wiktionary "Thai romanization", vollständig; Wiktionary "Appendix:Thai script", vollständig (ohne Tonregeln); Omniglot, Text vollständig (die Regelübersicht ist ein Bild); [Fandom (en)](https://laskon.fandom.com/wiki/Thai_language), kein Tonabschnitt; [EURPhon (en)](https://eurphon.info/languages/html?lang_id=382), vollständig (Konturen ohne Namen). Die Zuordnung der Konturen 55, 33, 11, 15, 51 zu den Namen ist eine Annahme. Beispiele: aus den Regeln abgeleitet (Annahme).
