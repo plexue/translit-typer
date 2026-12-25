@@ -53,7 +53,7 @@ Quellen (Lesestand 2026-12-10): Wiktionary "Thai romanization" (Klassen, Paiboon
 | 40 | ส | s | `S` oder `s` | hoch; Paiboon s | `seeua` → เสือ (Name); `sii` → สี, `saam` → สาม (Annahme) | Entwurf (2026-12-10) |
 | 41 | ห | h | `H` oder `h` | hoch; Paiboon h | `hiip` → หีบ (Name); `haa` → หา, `hok` → หก (Annahme) | Entwurf (2026-12-10) |
 | 42 | ฬ | l | `l#` | tief; Paiboon l | `ju-l#aa` → จุฬา (Name); `gii-l#aa` → กีฬา (Annahme) | Entwurf (2026-12-10) |
-| 43 | อ | ʔ | automatisch bei vokalischem Anlaut (E11) | mittel, im Anlaut stumm | `aang2` → อ่าง (Name); `aa` → อา, `an` → อัน (Annahme) | Entwurf (2026-12-10) |
+| 43 | อ | ʔ | automatisch bei vokalischem Anlaut (E11); als einzelner Konsonant `q` (E83) | mittel, im Anlaut stumm | `aang2` → อ่าง (Name); `aa` → อา, `an` → อัน (Annahme) | Entwurf (2026-12-10) |
 | 44 | ฮ | h | `h#` | tief; Paiboon h | `nok-h#uuk` → นกฮูก (Name); `h#oor` → ฮอ (Annahme) | Entwurf (2026-12-10) |
 | 45 | อย | j | `y##` | mittel (อ นำ, E34); Paiboon y | `y##aa2` → อย่า, `y##uu2` → อยู่, `y##aak` → อยาก (Annahme, Wörter aus A4) | Entwurf (2026-12-11) |
 
@@ -197,9 +197,9 @@ Quellen (Lesestand 2026-12-25): Wiktionary-Einträge zu ์ ํ ฺ ๎ ๏ ๚ 
 | Nr. | Zeichen | IPA | Eingabe | Begründung | Beispiel (Eingabe → Thai) | Status |
 |---|---|---|---|---|---|---|
 | 1 | ์ (thanthakhat) | – (macht einen Konsonanten stumm) | `%` | E72, E82 | `mon-dt-r%` → มนตร์ ("mantra", gesprochen mon); `jan-t-r%` → จันทร์ (Annahme) | Entwurf (2026-12-25) |
-| 2 | ํ (nikhahit) | – (Anusvara; Pali-Beispiel [arahaṃ]) | `&` | E72, E82; อรหํ ist nicht tippbar (Frage 40) | `h&` → หํ (Annahme, kein Wort) | Entwurf (2026-12-25) |
+| 2 | ํ (nikhahit) | – (Anusvara; Pali-Beispiel [arahaṃ]) | `&` | E72, E82; อรหํ: `q-r-h&` (E83) | `h&` → หํ (Annahme, kein Wort) | Entwurf (2026-12-25) |
 | 3 | ฺ (phinthu) | – (Virama in Pali und Sanskrit) | `&#` | E72, E82, Durchzählen nach E23 | `m-n&#-dt&#-r` → มนฺตฺร (Sanskrit "mantra"; Annahme) | Entwurf (2026-12-25) |
-| 4 | ๎ (yamakkan) | – (veraltet, markiert den Beginn eines Clusters) | `&##` | E72, E82, Durchzählen nach E23; Cluster mit ๎ nicht geregelt (Frage 39) | – | Entwurf (2026-12-25) |
+| 4 | ๎ (yamakkan) | – (veraltet, markiert den Beginn eines Clusters) | `&##` | E72, E82, Durchzählen nach E23; Cluster mit ๎ nur mit Trenner: `p&##-raam` (E82) | – | Entwurf (2026-12-25) |
 | 5 | ๚ (angkhankhu) | – (archaisch, Ende eines Kapitels) | `*#` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
 | 6 | ๏ (fongman) | – (Paiboon: fɔɔng-man; Beginn eines Absatzes) | `*##` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
 | 7 | ๛ (khomut) | – (Ende eines Dokuments, nur in ๚ะ๛) | `*###` | E72, Durchzählen nach E23 | – | Entwurf (2026-12-25) |
