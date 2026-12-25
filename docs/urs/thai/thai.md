@@ -2,8 +2,8 @@
 
 Issue #366, Meilenstein 1.8.8. Die Rota-Belegung (`th`, "Thai (Rota, QWERTY Farang)") bleibt unverändert, außer E29 und E30. Die Paiboon-Eingabe ist zusätzlich. Zeichen: thai-zeichenliste.md. Offene Fragen: thai-fragen.md.
 
-## Ist-Stand
-Prototyp außerhalb des Repositorys (Node, nicht im Browser getestet): Silbenregeln, optionale Töne; die Messskripte sind nicht mehr vorhanden. Nichts davon ist im Repository.
+## Ist-Stand (Stand 2026-12-25)
+Im Repository auf `main`: Schema `thp` (E33, `src/35z-thai-paiboon.js`), Wörterbuchdatei `thai-paiboon-dict.json` mit `LICENSE-thai-paiboon-dict.md` (E18, E21) und Erzeugungsskript `tools/build-thai-dict.js` (W7). Nicht gelesen: Code der Silbenregeln, Laden des Wörterbuchs und Tests; ob alle Entscheidungen umgesetzt sind, ist nicht belegt. Die Messskripte liegen außerhalb des Repositorys und sind nicht mehr vorhanden.
 
 ## Entscheidungen
 | Nr. | Entscheidung | Datum | Status |
