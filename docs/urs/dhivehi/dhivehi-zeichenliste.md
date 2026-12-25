@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Zeichenliste
 
-Stand: 2026-12-25 (Zeilen 33 und 35, DV8, 2026-12-25; übrige Einträge 2026-12-24). Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
+Stand: 2026-12-25 (Zeilen 49 und 50, DV9, 2026-12-25; Zeilen 33 und 35, DV8, 2026-12-25; übrige Einträge 2026-12-24). Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
 Quellen (ZL-B11), Lesestand 2026-12-24:
 - WP = Wikipedia (en), Thaana, Ausschnitt (Buchstaben, Vokale, IPA)
 - R12a = r12a, Dhivehi and Thaana orthography summary, Ausschnitt (Beispielwörter, IPA)
@@ -65,8 +65,8 @@ Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnu
 | 46 | ޭ | [eː] | ē | `ey` | - | WP; heute: Code | `kurey` → ކުރޭ (WV) | Entwurf (2026-12-24) |
 | 47 | ޮ | [o~ɔ] | o | `o` | - | R12a (WP: [o]); heute: Code | `koshpaalaa` → ކޮށްޕާލާ (WV); `kobaithoa` → ކޮބައިތޯ (WV) | Entwurf (2026-12-24) |
 | 48 | ޯ | [oː~ɔː] | ō | `oa` | - | R12a (WP: [oː]); heute: Code | `kobaithoa` → ކޮބައިތޯ (WV); `hoama` → ހޯމަ (WV) | Entwurf (2026-12-24) |
-| 49 | ް | - | - | - | Regeltyp 16 (Thaana-Vokalisierung): Konsonant ohne folgenden Vokal | WP (sukun); heute: Code | `bandhu` → ބަންދު (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
-| 50 | އ | [ʔ] | - | - | Regeltyp 16 (Thaana-Vokalisierung): Vokal ohne Konsonant steht auf Alifu | WP (alifu); heute: Code | `aharenge` → އަހަރެންގެ (WV); `aailaa` → އާއިލާ (R12a) | Entwurf (2026-12-24) |
+| 49 | ް | - | - | - | Regeltyp 16 (Thaana-Vokalisierung, Sukun) | WP (sukun); heute: Code | `bandhu` → ބަންދު (WV); `ves` → ވެސް (R12a) | Entwurf (2026-12-24) |
+| 50 | އ | [ʔ] | - | - | Regeltyp 16 (Thaana-Vokalisierung, Alifu) | WP (alifu); heute: Code | `aharenge` → އަހަރެންގެ (WV); `aailaa` → އާއިލާ (R12a) | Entwurf (2026-12-24) |
 | 51 | އް | [ʔ] | - | `'` | - | WP (alifu mit sukun); heute: Code | `name'` → ނަމެއް (WV); `eke'` → އެކެއް (R12a) | Entwurf (2026-12-24) |
 | 52 | ، | - | - | `,` | - | heute: Code; Beispiel Annahme | `ves,` → ވެސް، (Annahme) | Entwurf (2026-12-24) |
 | 53 | ؛ | - | - | `;` | - | heute: Code; Beispiel Annahme | `ves;` → ވެސް؛ (Annahme) | Entwurf (2026-12-24) |
