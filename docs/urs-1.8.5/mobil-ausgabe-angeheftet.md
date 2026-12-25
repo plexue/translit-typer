@@ -2,7 +2,7 @@
 
 Stand: 2026-12-12. Status: siehe Tabelle.
 
-Bezug: Issue #302 "Mobil-Layout: Ausgabefeld bei geöffneter iPhone-Tastatur nicht sichtbar" (Meilenstein 1.8.5, gemerged in PR #304). Folge: Issue #316 "Mobil-Layout: Eingabefeld bei offener iPhone-Tastatur nicht im Bild" (Meilenstein 1.8.5). Verwandt: docs/urs-1.8.4/layout-desktop.md, L25 und L23.
+Bezug: Issue #302 "Mobil-Layout: Ausgabefeld bei geöffneter iPhone-Tastatur nicht sichtbar" (Meilenstein 1.8.5, gemerged in PR #304). Folge: Issue #316 "Mobil-Layout: Eingabefeld bei offener iPhone-Tastatur nicht im Bild" (Meilenstein 1.8.5). Verwandt: docs/urs/layout-desktop/layout-desktop.md, L25 und L23.
 
 Folge zu #316: Issue #515 "Mobil-Layout: Ausgabe bei offener iPhone-Tastatur nicht im Bild (Folge zu #316)" (Meilenstein 1.8.5).
 
@@ -18,7 +18,7 @@ Auftrag des Nutzers (2026-12-12, nach Screenshot IMG_5470): Die Überlagerung im
 
 ## Ist-Stand
 
-- Gelesen (2026-12-06): `script.js` (c920b42) und `style.css` (c158e23) vollständig, je aus mehreren Teilen (Lesewerkzeug und vom Nutzer eingefügte Auszüge, nicht gegen die Blobs abgeglichen); `tests/ui-smoke.test.js` (15d406c) und `docs/urs-1.8.4/layout-desktop.md` (402cfe4) vollständig. Als Ausschnitt gelesen: `index.html` (c871fcc), bis `#allNotes`. Nicht gelesen: `engine.js`, `worker.js`, übrige Tests.
+- Gelesen (2026-12-06): `script.js` (c920b42) und `style.css` (c158e23) vollständig, je aus mehreren Teilen (Lesewerkzeug und vom Nutzer eingefügte Auszüge, nicht gegen die Blobs abgeglichen); `tests/ui-smoke.test.js` (15d406c) und `docs/urs/layout-desktop/layout-desktop.md` (402cfe4) vollständig. Als Ausschnitt gelesen: `index.html` (c871fcc), bis `#allNotes`. Nicht gelesen: `engine.js`, `worker.js`, übrige Tests.
 - Mobil (bis 760 px) ist `.card.desk` ein einspaltiges Grid mit den Bereichen out, live, ctl, in, side (`style.css`, Abschnitt "Desktop-Layout (#281)"). Die Ausgabe steht oben, die Eingabe darunter. Die Zeile "out" ist nur so hoch wie die Ausgabe; ein `position: sticky` am Grid-Item hätte darin keinen Raum zum Wandern.
 - Mobile Mindesthöhen (`style.css`, v68): Ausgabe `clamp(9rem, 32vh, 22rem)`, Eingabe `clamp(5rem, 14vh, 9rem)`.
 - Das Eingabefeld `#in` hat `autofocus`.

@@ -2,7 +2,7 @@
 
 Stand: 06.12.2026. Issue #274, Meilenstein 1.8.4. Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
 
-Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch-fragen.md`. Zusammenhänge: `docs/urs-1.8.4/montenegrinisch.md` (M6, M9, M11 bis M13, M15 bis M17), `docs/urs-1.8.5/varianten.md` (D8) und `docs/urs-allgemein/urs-beispiele.md`.
+Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch-fragen.md`. Zusammenhänge: `docs/urs/montenegrinisch/montenegrinisch.md` (M6, M9, M11 bis M13, M15 bis M17), `docs/urs-1.8.5/varianten.md` (D8) und `docs/urs-allgemein/urs-beispiele.md`.
 
 ## Quellen und Lesestand
 
@@ -17,7 +17,7 @@ Zeichentabellen: `serbisch-zeichenliste.md`. Fragen und Widersprüche: `serbisch
 | `src/32b-montenegrin.js` (Blob `72a110ec`), `src/48a-montenegrin.js` (Blob `3d57a4ec`) | vollständig |
 | `src/32-cyrillic-kartvelian.js` (Eintrag `cnr`) | Ausschnitt (nur Suchtreffer) |
 | `docs/urs-1.8.5/varianten.md`, `docs/urs-1.8.5/bsc.md` (Branch `docs-urs-bsc-qwxy`) | vollständig |
-| `docs/urs-1.8.4/montenegrinisch.md` (Branch `serbisch-makedonisch`, Blob `fa2ffb02`) | vollständig |
+| `docs/urs/montenegrinisch/montenegrinisch.md` (Branch `serbisch-makedonisch`, Blob `fa2ffb02`) | vollständig |
 | `src/47-interface.js` (Blob `e9f3efbe`), `src/43-keysof.js` (Blob `2470fb3f`), `tools/build-engine.js` (Blob `129278ee`), `tests/montenegrinisch.test.js` (Blob `ea3994aa`) | vollständig |
 | `src/49-generic.js` (Funktion `convertScheme`) | Ausschnitt (nur Suchtreffer) |
 | `tests/golden.json` (Blob `27932c09`, Stand vor dem Build) | Ausschnitt (Abruf abgeschnitten; Einträge `sr` und `mk` gelesen) plus Änderungen aus dem `git diff -U0` des Nutzers (Zeilen 46, 48, 56, 58, 1826, 1828) |
