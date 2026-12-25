@@ -99,3 +99,5 @@ F8: Vokalnamen entschieden, siehe khmer.md E12 (Option A, Huffman-ähnlich wie T
 F9: Zählzeichen entschieden, siehe khmer.md E13 (Option A: `#` schaltet im Kreis durch wie bei Thai E23). Offen bleiben die Gruppen im Einzelnen, die Reihenfolge nach Häufigkeit, die Eingabe der Fußformen (bisher `_`, E11) und die selbstständigen Vokale (F5).
 
 F1: Quellenvorrang entschieden, siehe khmer.md E14 (Option A: Wiktionary vor Wikipedia). Der Teil zu den Tasten der bisherigen Schrifteingabe (ដ, ឋ, ឍ, ឆ, ជ, ឈ, ង) entfällt mit E11; die Konsonanten folgen E8 und sind noch zu belegen.
+
+F5: Umfang entschieden, siehe khmer.md E15 (Option B: unabhängige Vokale auch über die Silbenregeln mit `q` und `#`). Offen bleiben die Lautwerte und Eingaben für ឫ, ឭ, ឰ, ឱ und ឲ, und ob ឥ und ឧ je Wort wechselnde Werte brauchen.
