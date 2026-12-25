@@ -30,3 +30,5 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 33. entschieden, siehe thai.md E78 (`th` ist Standard, `thp` entfällt, Option A, 2026-12-25).
 34. entschieden, siehe thai.md E79 (Schalter Wörterbuch, Standard "an" Option B, Speicherung je Schrift Option A, 2026-12-25).
 35. offen, siehe thai.md E79: Ort und Beschriftung des Schalters.
+36. entschieden, siehe thai.md E80 (`#` im Cluster wählt die hohe Variante, Option B, 2026-12-25).
+37. entschieden, siehe thai.md E81 (Auslaut-Alias `d#` und `dt#`, Option A, 2026-12-25).
