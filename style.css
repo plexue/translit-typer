@@ -605,7 +605,7 @@ textarea.vertical { writing-mode: vertical-lr; overflow-x: auto; overflow-y: hid
 }
 .ico { display: none; width: 1.3rem; height: 1.3rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) {
-  .zone-ctl .tb-aa .ico, .zone-ctl .tb-file .ico { display: block; }
+  .zone-ctl .tb-aa .ico, .zone-ctl .tb-file .ico, .zone-ctl .tb-more .ico { display: block; }
   .zone-ctl .tb-file .tb-txt { display: none; }
   .zone-ctl .tb-menu .tb-file .ico { display: none; }
   .zone-ctl .tb-menu .tb-file .tb-txt { display: inline; }
