@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-25 (DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-25 (DV12 neu, 2026-12-25; DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -41,6 +41,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV9 | Wie steht die Spalte Regel bei Sukun und Alifu (Zeilen 49 und 50)? | `Regeltyp 16 (Thaana-Vokalisierung, Sukun)` und `Regeltyp 16 (Thaana-Vokalisierung, Alifu)`, damit der Generator die Zelle liest (Form `Regeltyp <Zahl> (...)`); die Erklärung steht in Regeln, Regeltyp 16 | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV10 | Wie setzt der Lader Großbuchstaben um, für die die Zeichenliste keinen Großschlüssel hat (zum Beispiel `W`, `B`)? | SS-F36 gilt: Der Lader findet den Schlüssel in Kleinschreibung (`W` ergibt ޥ wie `w`, `B` ergibt ބ wie `b`). Vorhandene Großschlüssel (`H`, `Th`, `Dh`, `Sh`, `S`, `D`, `T`, `Z`, `A`, `N`) bleiben exakt (DV8). Der Code lässt solche Großbuchstaben heute unverändert (Probe `Hello World 123` in `tests/golden.json`); er folgt nach der URS, `golden.json` ändert sich für `thaa` bewusst. | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV11 | Gelten die Parameter von Regeltyp 16 (Konsonanten Zeilen 1 bis 38, Vokalzeichen Zeilen 39 bis 48, Sukun Zeile 49, Alifu Zeile 50, Trenner `\`) so, wie die Parameter-Tabelle sie nennt? | Ja; sie entsprechen `src/schemes/thaa.json` (`rules`) und der Zeichenliste. Ob ein Konsonant direkt vor `'` Sukun bekommt, bleibt offen (Annahme: ja). | bestätigt (Nutzer, Option A) | 2026-12-25 |
+| DV12 | Bekommt ein Konsonant direkt vor `'` Sukun? | Ja: `'` ist kein Vokalzeichen, also steht Sukun; danach folgt Alifu mit Sukun (`m'` ergibt މްއް). Entspricht `convertThaana` in `src/25-near-east.js` (Blob `e86f192e`, gelesen, nicht ausgeführt). Ob solche Folgen in Dhivehi-Wörtern vorkommen, ist nicht geprüft. | bestätigt (Nutzer, Option A) | 2026-12-25 |
 
 ## Quellen (Lesestand 2026-12-24)
 
@@ -101,4 +102,3 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 - Regeltyp 16 (Thaana-Vokalisierung): `convertThaana` in `src/25-near-east.js` bleibt bis zur Umsetzung.
 - Vornasalierung und Verdopplung mit Alifu im Schema (siehe Hinweise und `dhivehi-zeichenliste.md`).
 - Erstquellen in Dhivehi lesen; Hilfeseite und `tests/golden.json` lesen.
-- Regeltyp 16: Ob ein Konsonant direkt vor `'` (Zeile 51, direkte Zuordnung) Sukun bekommt, ist nicht geprüft; Annahme: ja, wie vor jedem Zeichen, das kein Vokalzeichen ist.
