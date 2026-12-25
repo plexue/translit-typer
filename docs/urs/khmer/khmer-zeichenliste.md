@@ -102,5 +102,6 @@ Folgen mit ំ und ះ (ុំ, ាំ, ុះ, េះ, ោះ) entstehen aus Ei
 | ្ | Fußform-Zeichen | _ vor Konsonant |
 | ។ | Punkt | . am Wortende oder vor Leerraum |
 | ០ bis ៩ | Ziffern | 0 bis 9 |
-| ៈ ៌ ៎ ៏ ៑ | weitere Diakritika | fehlt (F6) |
-| ៕ ៖ ៗ ៘ ៙ ៚ ៛ | Interpunktion, Riel | fehlt (F6) |
+| ័ | sâmyoŭk sânhnhéa | fehlt (E16, nur Wörterbuch) |
+| ៈ ៌ ៎ ៏ ៑ | weitere Diakritika | fehlt (E16, nur Wörterbuch) |
+| ៕ ៖ ៗ ៘ ៙ ៚ ៛ | Interpunktion, Riel | fehlt (E16: ៗ ៕ ៖ ៛ mit eigener Eingabe, Tasten offen; ៘ ៙ ៚ ohne Eingabe) |

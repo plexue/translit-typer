@@ -101,3 +101,5 @@ F9: Zählzeichen entschieden, siehe khmer.md E13 (Option A: `#` schaltet im Krei
 F1: Quellenvorrang entschieden, siehe khmer.md E14 (Option A: Wiktionary vor Wikipedia). Der Teil zu den Tasten der bisherigen Schrifteingabe (ដ, ឋ, ឍ, ឆ, ជ, ឈ, ង) entfällt mit E11; die Konsonanten folgen E8 und sind noch zu belegen.
 
 F5: Umfang entschieden, siehe khmer.md E15 (Option B: unabhängige Vokale auch über die Silbenregeln mit `q` und `#`). Offen bleiben die Lautwerte und Eingaben für ឫ, ឭ, ឰ, ឱ und ឲ, und ob ឥ und ឧ je Wort wechselnde Werte brauchen.
+
+F6: Umfang entschieden, siehe khmer.md E16 (Option A). Offen bleiben die Tasten für ៗ ៕ ៖ ៛ und die Rolle des Trenners `+` (T10). Ergänzung: ័ (U+17D0) fehlte in F6 und in der Zeichenliste.
