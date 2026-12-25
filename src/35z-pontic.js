@@ -1,4 +1,4 @@
-/* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/urs-1.8.3/pontisch.md) ---------- */
+/* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/urs/pontisch/pontisch.md) ---------- */
 /* Eingabe wie Neugriechisch (el) mit den Abweichungen P2, P4, P5. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
 const PNT_EXTRA = {
   sh: '\u03c7\u030c', tzh: '\u03c4\u03b6\u030c', tsh: '\u03c4\u03c3\u030c',
