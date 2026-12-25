@@ -41,7 +41,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 
 ### Regeltyp 15 (Kontextfunktion)
 
-Stand: 2026-12-24. Status: Entwurf (aus `src/42a-bulgarisch-jo.js` und `src/42-slawisch-akzent.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E33 in `docs/urs-1.8.4/akzent-vor-vokal.md`; E15 und E17 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
+Stand: 2026-12-24. Status: Entwurf (aus `src/42a-bulgarisch-jo.js` und `src/42-slawisch-akzent.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E33 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`; E15 und E17 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
 
 Mengen (`sets`): `vokale` = а е и о у ъ ю я.
 

@@ -61,7 +61,7 @@ Bestätigt am 2026-12-08. Belege: Lehrbuch 6. Klasse (y' ist Konsonant, ı ist V
 
 ## C. q, w, x
 
-Bestätigt am 2026-12-08, Vorbild M11 bis M13 in `docs/urs-1.8.4/montenegrinisch.md`, mit einer Abweichung: `q` allein ergibt к (nicht кв). Das Latein kennt kein q, w, x, die Beispiele sind Annahmen.
+Bestätigt am 2026-12-08, Vorbild M11 bis M13 in `docs/urs/montenegrinisch/montenegrinisch.md`, mit einer Abweichung: `q` allein ergibt к (nicht кв). Das Latein kennt kein q, w, x, die Beispiele sind Annahmen.
 
 | Eingabe | Ausgabe | Bedingung | Beispiele (Annahme) |
 |---|---|---|---|

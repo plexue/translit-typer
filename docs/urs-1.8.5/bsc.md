@@ -1,15 +1,15 @@
 # Bosnisch, Serbisch, Kroatisch (bsc): q, w, x, y und Digraph-Großschreibung
 
-Stand: 06.12.2026. Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs-1.8.4/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
+Stand: 06.12.2026. Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs/montenegrinisch/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
 
-Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), `docs/urs-1.8.4/montenegrinisch.md` und `montenegrinisch-zeichenliste.md` (Abschnitte C und E).
+Zusammenhänge: `docs/urs-1.8.5/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), `docs/urs/montenegrinisch/montenegrinisch.md` und `montenegrinisch-zeichenliste.md` (Abschnitte C und E).
 
 ## Quellen und Lesestand
 
 | Quelle | Lesestand |
 |---|---|
 | `docs/urs-1.8.5/varianten.md` (D2, D3, D8) | vollständig (Stand `main`, 06.12.2026) |
-| `docs/urs-1.8.4/montenegrinisch.md` (M9, M11 bis M13, M15, M16) | vollständig (Branch `docs-urs-beispiele-montenegrinisch`) |
+| `docs/urs/montenegrinisch/montenegrinisch.md` (M9, M11 bis M13, M15, M16) | vollständig (Branch `docs-urs-beispiele-montenegrinisch`) |
 | `src/00-cyrillic-basis.js` (Karte `sr`) | vollständig |
 | `src/49-generic.js`, `src/41-context.js` | vollständig |
 | `src/48a-montenegrin.js` (Blob `3d57a4ec`), `src/48b-slavic-q.js` (Blob `bd5598c7`) | vollständig (06.12.2026) |
