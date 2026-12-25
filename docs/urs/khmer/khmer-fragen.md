@@ -93,3 +93,5 @@ Vor einer Entscheidung wären an den kaikki-Daten (lokal, wie E62 bei Thai) zu m
 
 ## Entscheidung 2026-12-25
 F7: entschieden, siehe khmer.md E11 (Option A: `km` wird umgebaut, kein `kmp`). F2: durch E11 mitentschieden (Aussprache-Eingabe). F1, F3 bis F6 und F8 bis F11 bleiben offen; F1 und F4 betreffen die bisherige Schrifteingabe und sind neu zu bewerten.
+
+F8: Vokalnamen entschieden, siehe khmer.md E12 (Option A, Huffman-ähnlich wie Thai). Die Konsonanten folgen E8 (Huffman-ASCII). Die Wiktionary-Romanisierung in F8 ist nach `Module:km-translit` UNGEGN-nah (â, ô, œ), nicht ɑ, ə, ɨ.
