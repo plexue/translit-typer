@@ -103,3 +103,5 @@ F1: Quellenvorrang entschieden, siehe khmer.md E14 (Option A: Wiktionary vor Wik
 F5: Umfang entschieden, siehe khmer.md E15 (Option B: unabhängige Vokale auch über die Silbenregeln mit `q` und `#`). Offen bleiben die Lautwerte und Eingaben für ឫ, ឭ, ឰ, ឱ und ឲ, und ob ឥ und ឧ je Wort wechselnde Werte brauchen.
 
 F6: Umfang entschieden, siehe khmer.md E16 (Option A). Offen bleiben die Tasten für ៗ ៕ ៖ ៛ und die Rolle des Trenners `+` (T10). Ergänzung: ័ (U+17D0) fehlte in F6 und in der Zeichenliste.
+
+F3: Umfang entschieden, siehe khmer.md E17 (Option B: ឝ und ឞ im `#`-Kreis von `s`). Offen bleibt, ob ឝ und ឞ im Kreis am Silbenanfang und am Silbenende gelten und wie die Fußformen eingegeben werden (F9).
