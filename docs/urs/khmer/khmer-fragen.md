@@ -105,3 +105,5 @@ F5: Umfang entschieden, siehe khmer.md E15 (Option B: unabhängige Vokale auch �
 F6: Umfang entschieden, siehe khmer.md E16 (Option A). Offen bleiben die Tasten für ៗ ៕ ៖ ៛ und die Rolle des Trenners `+` (T10). Ergänzung: ័ (U+17D0) fehlte in F6 und in der Zeichenliste.
 
 F3: Umfang entschieden, siehe khmer.md E17 (Option B: ឝ und ឞ im `#`-Kreis von `s`). Offen bleibt, ob ឝ und ឞ im Kreis am Silbenanfang und am Silbenende gelten und wie die Fußformen eingegeben werden (F9).
+
+F4: Umfang entschieden, siehe khmer.md E18 (Option A: durch E9 und E11 erledigt, E1 bestätigt, Zeichenliste für ណ korrigiert). Offen bleibt die Reihe von ឝ (E17).

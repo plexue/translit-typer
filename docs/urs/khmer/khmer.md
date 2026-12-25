@@ -21,7 +21,7 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 
 | Nr. | Gegenstand | Inhalt | Status | Datum |
 |---|---|---|---|---|
-| E1 | ណ | Gehört zur â-Reihe (UNGEGN `nâ`, Sak-Humphry erste Reihe). Die Zeichenliste ist entsprechend zu korrigieren. | Entwurf (Quellenbefund) | 2026-12-15 |
+| E1 | ណ | Gehört zur â-Reihe (UNGEGN `nâ`, Sak-Humphry erste Reihe). Die Zeichenliste ist entsprechend zu korrigieren. | bestätigt (Nutzer, Option A), siehe E18 | 2026-12-15 |
 | E2 | Ziel der Eingabe | Entschieden in E11. | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | E3 | Konsonantentasten | Offen, siehe F1. | offen | 2026-12-15 |
 | E4 | Unabhängige Vokale und Zeichen | Offen, siehe F5 und F6. | offen | 2026-12-15 |
@@ -38,6 +38,7 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 | E15 | Unabhängige Vokale | Die unabhängigen Vokale kommen auch über die Silbenregeln in die Eingabe: `q` plus Vokalname, mit `#` als Umschalter wie bei Thai (E11 in thai.md); zusätzlich über das Wörterbuch (Stufe 2). Die Folgen ុំ, ាំ, ុះ, េះ und ោះ brauchen keine eigene Eingabe: Sie entstehen aus Vokal plus Auslaut `m` oder `h` (Kontextwerte in der Vokaltabelle). Belegte Lautwerte bei Wiktionary (E14): ឦ /ʔəj/, ឪ und ឳ /ʔəw/, ឯ /ʔae/, ឬ /rɨː/, ឮ /lɨː/; ឥ /ʔeʔ/ und ឧ /ʔoʔ/ nur als Buchstabennamen; ឩ /ʔuː/ nach Wikipedia. Ohne Wiktionary-Lautwert sind ឫ, ឭ, ឰ, ឱ und ឲ; ihre Eingabe ist offen. | bestätigt (Nutzer, Option B; Empfehlung war A); Lautwerte und Eingaben offen | 2026-12-25 |
 | E16 | Zeichen aus F6 | Die Diakritika ៈ ៌ ៍ ៎ ៏ ័ ៑ erhalten keine eigene Eingabe; sie kommen nur über das Wörterbuch (Stufe 2) in die Schrift. Die Satzzeichen ៗ ៕ ៖ ៛ erhalten eine eigene Eingabe, deren Tasten noch offen sind. ៘ ៙ ៚ ៜ ៝ ៓ und ៰ bis ៹ bleiben ohne Eingabe. | bestätigt (Nutzer, Option A; Empfehlung war A); Tasten offen | 2026-12-25 |
 | E17 | ឝ und ឞ | Die obsoleten Konsonanten ឝ (/ɕɑː/, nur Sanskrit ś) und ឞ (/ʂɑː/, nur Sanskrit ṣ, Unicode-Name „SSO“, Umschrift ssa) kommen in den `#`-Kreis von `s`: ស ឝ ឞ (Reihenfolge nach der Zeichenliste, bis eine Häufigkeitsmessung vorliegt, F11). Beide gehören zur â-Reihe und haben Fußformen (្ឝ, ្ឞ). Die Eingabe ohne Wörterbuch ist damit möglich. Die Gruppe ergänzt E13. | bestätigt (Nutzer, Option B; Empfehlung war A) | 2026-12-25 |
+| E18 | Konsonantenreihen | Die Reihe einer Silbe folgt dem Vokalwert (E9); es gibt keine Reihentasten (Groß- und Kleinschreibung) und keine Eingabe der Konverter ៉ und ៊. ណ gehört zur â-Reihe (Wiktionary, Wikipedia en, UNGEGN, Sok; bestätigt E1) und ist â-Gegenstück zu ន (ô-Reihe). Offen bleibt die Reihe von ឝ: Wikipedia en und Wiktionary führen â (E17), das Unicode-Dokument L2/22-290 listet ឝ bei den Schwachen Konsonanten. | bestätigt (Nutzer, Option A; Empfehlung war A); Reihe von ឝ offen | 2026-12-25 |
 
 ## Vokaltabelle (Entwurf)
 
