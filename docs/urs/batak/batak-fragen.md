@@ -36,10 +36,11 @@ Stand 2026-12-23, nach `batak.md` E3, E32, E48, E50, E51, E52.
 
 | Nr. | Punkt | Stand | Status |
 |---|---|---|---|
-| O1 | Karo: `o` am Wortanfang (E48) | ᯀ plus ᯭ, Quellenbeleg fehlt; `u` mit ᯥ geklärt (2026-12-25) | offen (Annahme) |
+| O1 | Karo: `o` am Wortanfang (E48) | ᯀ plus ᯭ, Beleg Kozok-Kurs L12, L13 | geklärt (Nutzer, Option A, 2026-12-25) |
 | O2 | Simalungun: `u` hinter Konsonant außer sa (E50) | ᯮ wie Toba, Quellenbeleg fehlt | offen (Annahme) |
 | O3 | ng am Silbenende in Karo, Angkola-Mandailing, Pakpak-Dairi (E51) | ᯰ, Quellenbeleg für diese Varianten fehlt | offen (Annahme) |
 | O4 | h am Silbenende in Karo, Simalungun, Angkola-Mandailing (E52) | ᯱ wird nicht erzeugt, Ersatz nicht festgelegt | offen |
 | O5 | Simalungun: f und v (E32) | wie Toba, Quellenbeleg fehlt | offen (Annahme) |
 | O6 | Abgleich mit Everson/Kozok vollständig (E3) | nicht gelesen | offen |
 | O7 | `docs/urs-allgemein/hilfe-und-schema.md`: HS-W17 und Regeltyp 14 nennen ᯱ als Endzeichen für h (Widerspruch zu E14 und E52) | unverändert gelassen (Nutzer, 2026-12-23) | offen |
+| O8 | Simalungun: `o` hinter Konsonant | Kozok-Kurs L10 nennt ᯬ (*boru* ᯅᯬᯓᯮ), E40 regelt nur `ou` (ᯭ) | offen |
