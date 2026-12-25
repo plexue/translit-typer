@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Zeichenliste
 
-Stand: 2026-12-25 (Zeilen 49 und 50, DV9, 2026-12-25; Zeilen 33 und 35, DV8, 2026-12-25; übrige Einträge 2026-12-24). Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
+Stand: 2026-12-25 (Zeile 55, DV13, 2026-12-25; Zeilen 49 und 50, DV9, 2026-12-25; Zeilen 33 und 35, DV8, 2026-12-25; übrige Einträge 2026-12-24). Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
 Quellen (ZL-B11), Lesestand 2026-12-24:
 - WP = Wikipedia (en), Thaana, Ausschnitt (Buchstaben, Vokale, IPA)
 - R12a = r12a, Dhivehi and Thaana orthography summary, Ausschnitt (Beispielwörter, IPA)
@@ -11,7 +11,7 @@ Quellen (ZL-B11), Lesestand 2026-12-24:
 - Code = `src/25-near-east.js` (Blob `e86f192e`), vollständig gelesen
 Erstquellen in Dhivehi (Zeitungen, Rundfunk, ZL-B12) nicht gelesen.
 IPA: Zeilen 39, 40, 47 und 48 nach R12a (bestätigt, Nutzer, Option A, 2026-12-24, DV3 in `dhivehi.md`; Zeilen 39 und 40 bleiben dabei, DV6), Zeile 33 nach Wiktionary (bestätigt, Nutzer, Option B, 2026-12-24), die übrigen Zeilen nach WP.
-Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnung des Codes). Die Ausgabe ist mit einem Nachbau des Konverters geprüft, nicht mit der Engine; sie ist bei allen genannten Wörtern gleich dem Wort der Quelle. Ausnahmen: Zeile 52 und 53 (Annahme).
+Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnung des Codes). Die Ausgabe ist mit einem Nachbau des Konverters geprüft, nicht mit der Engine; sie ist bei allen genannten Wörtern gleich dem Wort der Quelle. Ausnahmen: Zeile 52 und 53 (Annahme); Zeile 55 (Eingabe nach DV13 abgeleitet, Ausgabe nicht berechnet, weil `convertThaana` sie heute nicht erzeugt).
 
 ## Thaana (Standard)
 
@@ -71,12 +71,13 @@ Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnu
 | 52 | ، | - | - | `,` | - | heute: Code; Beispiel Annahme | `ves,` → ވެސް، (Annahme) | Entwurf (2026-12-24) |
 | 53 | ؛ | - | - | `;` | - | heute: Code; Beispiel Annahme | `ves;` → ވެސް؛ (Annahme) | Entwurf (2026-12-24) |
 | 54 | ؟ | - | - | `?` | - | WV; heute: Code | `kihine'?` → ކިހިނެއް؟ (WV); `haalukihine'?` → ހާލުކިހިނެއް؟ (WV) | Entwurf (2026-12-24) |
+| 55 | ނ | - | - | - | Regeltyp 16 (Thaana-Vokalisierung, Vornasalierung) | R12a; Malé Latin (Wikipedia (en)); DV13; heute: nicht erzeugbar | `kan'du` → ކަނޑު (R12a; nicht berechnet) | Entwurf (2026-12-25) |
 
 ## Offene Punkte
 
 - IPA-Abweichungen zwischen den Quellen (entschieden, Nutzer, 2026-12-24): ނ [n] und ށ [ʂ] nach WP (Wiktionary und Wikivoyage: [n̪] und [ʃ]), ޡ [zˤ] nach Wiktionary (WP: [ðˤ]). Für ަ ާ ޮ ޯ gilt R12a (DV3, DV6).
 - ޱ: Wiktionary nennt den Laut veraltet; die Eingabe `N` bleibt im Schema.
-- Vornasalierung: r12a beschreibt ނ ohne Vokalzeichen und ohne Sukun vor einem Verschlusslaut (zum Beispiel ކަނޑު). Der Nachbau des Konverters erzeugt dort ން (ކަންޑު); ކަނޑު, ރޭގަނޑެއް und ހެނދުނެއް sind damit nicht erzeugbar.
+- Vornasalierung: Eingabe `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` ergibt ނ ohne Diakritikum (Zeile 55, DV13). Die Laufzeit (`convertThaana`) erzeugt dort heute Nasal mit Sukun, Alifu mit Sukun und den Konsonanten (DV12); ކަނޑު, ރޭގަނޑެއް und ހެނދުނެއް sind damit nicht erzeugbar, bis die Laufzeit folgt (#781).
 - Alifu mit Sukun: r12a nennt die Verdopplung vor dem Konsonanten (nach Nasal ން), Wikivoyage und Omniglot ein "eh" oder "h" am Wortende, r12a einen Glottalverschluss. Das Schema bildet nur `'` ab.
 - Beispiele: Je Zeile stehen ein bis zwei Wörter statt zwei bis drei (ZL-B10); Buchstabennamen (WT) zählen als Wörter (DV4). Zeilen 15, 17, 23, 24, 27, 28, 31, 33, 35, 37 und 38 haben nur Buchstabennamen (WT) oder ein einziges Wort als Beleg; Zeile 46 hat ein Wort.
 - Zeilen 52 und 53: kein belegtes Wort mit diesem Satzzeichen gefunden (Annahme).

@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-25 (DV12 neu, 2026-12-25; DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-25 (DV13 neu, 2026-12-25; DV12 neu, 2026-12-25; DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -42,6 +42,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV10 | Wie setzt der Lader Großbuchstaben um, für die die Zeichenliste keinen Großschlüssel hat (zum Beispiel `W`, `B`)? | SS-F36 gilt: Der Lader findet den Schlüssel in Kleinschreibung (`W` ergibt ޥ wie `w`, `B` ergibt ބ wie `b`). Vorhandene Großschlüssel (`H`, `Th`, `Dh`, `Sh`, `S`, `D`, `T`, `Z`, `A`, `N`) bleiben exakt (DV8). Der Code lässt solche Großbuchstaben heute unverändert (Probe `Hello World 123` in `tests/golden.json`); er folgt nach der URS, `golden.json` ändert sich für `thaa` bewusst. | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV11 | Gelten die Parameter von Regeltyp 16 (Konsonanten Zeilen 1 bis 38, Vokalzeichen Zeilen 39 bis 48, Sukun Zeile 49, Alifu Zeile 50, Trenner `\`) so, wie die Parameter-Tabelle sie nennt? | Ja; sie entsprechen `src/schemes/thaa.json` (`rules`) und der Zeichenliste. Ob ein Konsonant direkt vor `'` Sukun bekommt, bleibt offen (Annahme: ja). | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV12 | Bekommt ein Konsonant direkt vor `'` Sukun? | Ja: `'` ist kein Vokalzeichen, also steht Sukun; danach folgt Alifu mit Sukun (`m'` ergibt މްއް). Entspricht `convertThaana` in `src/25-near-east.js` (Blob `e86f192e`, gelesen, nicht ausgeführt). Ob solche Folgen in Dhivehi-Wörtern vorkommen, ist nicht geprüft. | bestätigt (Nutzer, Option A) | 2026-12-25 |
+| DV13 | Wie wird ނ ohne Vokalzeichen und ohne Sukun (Vornasalierung) eingegeben? | `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` ergibt ނ ohne Diakritikum; danach folgt der Konsonant (`kan'du` ergibt ކަނޑު). In dieser Folge gilt DV12 nicht. Nach Malé Latin (Wikipedia (en), Ausschnitt). Jede Kombination von `n'` und `m'` mit den vier Konsonanten gilt (Annahme). Der Code (`convertThaana`) erzeugt dort heute etwas anderes und folgt nach der URS (#781). | bestätigt (Nutzer, Option B) | 2026-12-25 |
 
 ## Quellen (Lesestand 2026-12-24)
 
@@ -52,6 +53,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | `docs/urs-allgemein/zeichenlisten.md` (Blob `26e4f1fc`) | vollständig |
 | `docs/urs/schemaliste/schemaliste.md` (Blob `fcb501f9`) | vollständig |
 | Wikipedia (en), Thaana | Ausschnitt |
+| Wikipedia (en), Malé Latin (Lesestand 2026-12-25, DV13) | Ausschnitt |
 | r12a, Dhivehi and Thaana orthography summary | Ausschnitt |
 | Wikivoyage, Dhivehi phrasebook | Ausschnitt |
 | Wiktionary, Buchstabennamen (kaikki.org) | Ausschnitt |
@@ -66,9 +68,9 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 - Die Eingabe ist lateinisch; Groß- und Kleinschreibung unterscheidet (zum Beispiel `Th` und `th`); `Gh` und `Zh` gelten auch klein (`gh`, `zh`, DV8).
 - Großbuchstaben ohne eigenen Schlüssel werden wie ihre Kleinform umgesetzt (DV10); vorhandene Großschlüssel bleiben exakt (DV8).
 - Ein Konsonant ohne folgenden Vokal bekommt Sukun, ein Vokal ohne Konsonant steht auf Alifu.
-- `'` ergibt Alifu mit Sukun; `\` trennt Eingaben.
+- `'` ergibt Alifu mit Sukun, außer in `n'` und `m'` direkt vor `b`, `d`, `dh` oder `g` (DV13); `\` trennt Eingaben.
 - Überschneiden sich Eingaben (`gn`, `lh`, `sh`, `th`, `dh`, `kh`, `gh`, `zh`), trennt `\` sie.
-- Vornasalierung (r12a): ނ steht vor einem Verschlusslaut ohne Vokalzeichen und ohne Sukun. Das Schema erzeugt dort ން; Wörter wie ކަނޑު sind nicht erzeugbar.
+- Vornasalierung (r12a): ނ steht vor ބ ދ ޑ ގ ohne Vokalzeichen und ohne Sukun. Eingabe: `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` (DV13, nach Malé Latin); `kan'du` ergibt ކަނޑު.
 - Die IPA-Werte der Quellen weichen bei ނ ށ ޡ ab; die Liste folgt bei ނ und ށ WP ([n], [ʂ]) und bei ޡ Wiktionary ([zˤ]) (siehe `dhivehi-zeichenliste.md`, Offene Punkte); für ަ ާ ޮ ޯ gilt DV3 (DV6).
 - ޱ ist nach Wiktionary ein veralteter Laut.
 
@@ -79,7 +81,8 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 - Ein Konsonant ohne folgendes Vokalzeichen bekommt Sukun.
 - Ein Vokalzeichen ohne Konsonant steht auf Alifu.
 - `'` ergibt Alifu mit Sukun als direkte Zuordnung (Zeichenliste Zeile 51), nicht als Parameter des Regeltyps.
-- Die Parameter verweisen auf Zeilen der Zeichenliste `dhivehi-zeichenliste.md` und sind bestätigt (DV11).
+- `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` ergibt ނ ohne Vokalzeichen und ohne Sukun (Zeichenliste Zeile 55, DV13); die Eingabe `n` oder `m` bekommt dort kein Sukun, und `'` ergibt dort kein Alifu.
+- Die Parameter verweisen auf Zeilen der Zeichenliste `dhivehi-zeichenliste.md`. Sie sind bestätigt (DV11); der Parameter Vornasalierung ist Entwurf (DV13).
 
 | Parameter | Wert | Quelle | Status |
 |---|---|---|---|
@@ -88,6 +91,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | Sukun | Zeichen der Zeile 49; steht hinter einem Konsonanten, auf den kein Vokalzeichen folgt | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
 | Alifu | Zeichen der Zeile 50; steht vor einem Vokalzeichen, vor dem kein Konsonant steht | Zeichenliste; Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
 | Trenner | `\` | Code `src/25-near-east.js` (Blob `e86f192e`) | bestätigt (DV11) |
+| Vornasalierung | Zeichen der Zeile 55; Auslöser `n'` und `m'` direkt vor den Eingaben der Zeilen 5, 11, 14 und 17 | Zeichenliste; Malé Latin (Wikipedia (en), Ausschnitt) | Entwurf (DV13) |
 
 ## Beispiele
 
@@ -100,5 +104,6 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 ## Offene Punkte
 
 - Regeltyp 16 (Thaana-Vokalisierung): `convertThaana` in `src/25-near-east.js` bleibt bis zur Umsetzung.
-- Vornasalierung und Verdopplung mit Alifu im Schema (siehe Hinweise und `dhivehi-zeichenliste.md`).
+- Verdopplung mit Alifu im Schema (siehe Hinweise und `dhivehi-zeichenliste.md`).
+- Vornasalierung: Beispiel `kan'du` in die Beispieltabelle aufnehmen, sobald die Laufzeit Regeltyp 16 liest (der Test der Beispiele prüft heute `convertThaana`).
 - Erstquellen in Dhivehi lesen; Hilfeseite und `tests/golden.json` lesen.
