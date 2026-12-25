@@ -22,15 +22,16 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 | Nr. | Gegenstand | Inhalt | Status | Datum |
 |---|---|---|---|---|
 | E1 | ណ | Gehört zur â-Reihe (UNGEGN `nâ`, Sak-Humphry erste Reihe). Die Zeichenliste ist entsprechend zu korrigieren. | Entwurf (Quellenbefund) | 2026-12-15 |
-| E2 | Ziel der Eingabe | Offen, siehe F2 in `khmer-fragen.md`. | offen | 2026-12-15 |
+| E2 | Ziel der Eingabe | Entschieden in E11. | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | E3 | Konsonantentasten | Offen, siehe F1. | offen | 2026-12-15 |
 | E4 | Unabhängige Vokale und Zeichen | Offen, siehe F5 und F6. | offen | 2026-12-15 |
-| E5 | Aussprachemodus mit Wörterbuch | Nicht Teil von #466, wäre ein eigenes Issue. Siehe F7. | Entwurf | 2026-12-15 |
+| E5 | Aussprachemodus mit Wörterbuch | Ersetzt durch E11: Der Aussprachemodus und das Wörterbuch gehören zu #466. | ersetzt durch E11 | 2026-12-25 |
 | E6 | Silbentrenner (Aussprache-Eingabe) | `-` wie bei Thai (E1 in thai.md). | bestätigt | 2026-12-16 |
 | E7 | Vokallänge | Die Länge wird durch Doppelung des ersten Vokalbuchstabens eingegeben (`aa`, `ii`, `ee`), wie E9 in thai.md. | bestätigt | 2026-12-16 |
 | E8 | ASCII-Laute | `ng` für ŋ, `ny` für ɲ, `q` für den Knacklaut (Huffman-Transkription in ASCII). Die Abbildung der übrigen Zeichen folgt mit F8. | bestätigt | 2026-12-16 |
 | E9 | Konverter | Die Konverter ៉ und ៊ entstehen automatisch: Verlangt der Vokalwert eine Reihe, in der der Konsonant kein eigenes Zeichen hat, setzt die Regel den Konverter (`my` → ម៉ី, `sii` → ស៊ី, `paa` → ប៉ា). Ausnahmen aus dem Wörterbuch (Stufe 2) sind eine Annahme. | bestätigt, Ausnahmen Annahme | 2026-12-16 |
 | E10 | Unlesbare Silbe | Eine nicht lesbare Silbe bleibt lateinisch stehen, die übrigen Silben desselben Worts werden umgewandelt (wie E42 in thai.md). | bestätigt | 2026-12-16 |
+| E11 | Umbau von `km` | `km` wird wie `th` in E70 (thai.md, Branch thai-paiboon-rota, Issue #813) zur Paiboon-Rota-Eingabe umgebaut: Aussprache-Eingabe mit Silbenregeln und Wörterbuch (Stufe 2), `#` als Zählzeichen. Die bisherige Schrifteingabe (Groß- und Kleinschreibung für die Reihen, `_` für Fußformen) entfällt. Kein eigenes Schema `kmp`. Einzelheiten (Eingabesystem F8, Zählgruppen F9, Wörterbuchquelle und Lizenz F10, Zeichen ohne Aussprache-Eingabe) bleiben offen. Der Wortlaut von E70 bis E77 in thai.md ist nicht gelesen. | bestätigt (Nutzer, Option A); Einzelheiten offen | 2026-12-25 |
 
 ## Vokaltabelle (Entwurf)
 

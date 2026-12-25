@@ -90,3 +90,6 @@ Wörterbuch: kaikki.org (Wiktionary, CC BY-SA, 9.563 Wörter, etwa halb so viele
 ## F11 Messung vorab
 
 Vor einer Entscheidung wären an den kaikki-Daten (lokal, wie E62 bei Thai) zu messen: Anteil der Einträge mit Romanisierung, Übereinstimmung mit den Leseregeln aus Huffman, Häufigkeit der Auslautvarianten für die Reihenfolge bei `#`, Zahl der Einträge mit stummen Endzeichen. Soll Perplexity dafür ein Skript (Windows und macOS) liefern?
+
+## Entscheidung 2026-12-25
+F7: entschieden, siehe khmer.md E11 (Option A: `km` wird umgebaut, kein `kmp`). F2: durch E11 mitentschieden (Aussprache-Eingabe). F1, F3 bis F6 und F8 bis F11 bleiben offen; F1 und F4 betreffen die bisherige Schrifteingabe und sind neu zu bewerten.
