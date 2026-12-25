@@ -1040,12 +1040,15 @@ function choose(id) {
   document.getElementById("schemaUp").addEventListener("click", () => document.getElementById("rules").scrollIntoView({ behavior: "smooth", block: "start" }));
 
   const ctl = document.querySelector(".zone-ctl"), vOpt = document.getElementById("vowelOpt"), varOpt = document.getElementById("variantOpt"), moreMenuEl = document.getElementById("moreMenu");
-  const markV = document.createComment("vowelOpt"), markVar = document.createComment("variantOpt");
-  vOpt.before(markV); varOpt.before(markVar);
+  const fileOpenBtn = document.getElementById("openBtn"), fileSaveBtn = document.getElementById("saveBtn");
+  const markV = document.createComment("vowelOpt"), markVar = document.createComment("variantOpt"), markO = document.createComment("openBtn"), markS = document.createComment("saveBtn");
+  vOpt.before(markV); varOpt.before(markVar); fileOpenBtn.before(markO); fileSaveBtn.before(markS);
   function fitCtl() {
-    markV.after(vOpt); markVar.after(varOpt);
+    markV.after(vOpt); markVar.after(varOpt); markO.after(fileOpenBtn); markS.after(fileSaveBtn);
     if (deskQuery.matches) return;
-    if (ctl.scrollWidth > ctl.clientWidth) { moreMenuEl.prepend(varOpt); moreMenuEl.prepend(vOpt); }
+    const over = () => ctl.scrollWidth > ctl.clientWidth;
+    if (over()) { moreMenuEl.prepend(varOpt); moreMenuEl.prepend(vOpt); }
+    if (over()) { moreMenuEl.prepend(fileSaveBtn); moreMenuEl.prepend(fileOpenBtn); }
   }
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(fitCtl).observe(ctl);
   else window.addEventListener("resize", fitCtl);
