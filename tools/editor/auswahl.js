@@ -34,3 +34,10 @@ export function stepCursor(cur, dir, n) {
   const c = cur >= 1 && cur <= n ? cur : 1;
   return ((c - 1 + dir + n) % n) + 1;
 }
+
+export function spaceRun(before, conv) {
+  if (conv(" ") === " ") return null;
+  const old = /[ \u200b]*$/.exec(String(before))[0];
+  const typed = old === "" ? 0 : (old === "\u200b" ? 1 : old.length + 1);
+  return { old, ins: conv(" ".repeat(typed + 1)) };
+}

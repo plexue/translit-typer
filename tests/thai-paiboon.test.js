@@ -101,8 +101,8 @@ rows("E12: Ziffern und Sonderzeichen", [
   ["123", "\u0E51\u0E52\u0E53"], ["gin 2026", "\u0E01\u0E34\u0E19" + ZW + "\u0E52\u0E50\u0E52\u0E56"], ["*", "\u0E2F"], ["$", "\u0E3F"],
 ]);
 
-rows("E29, E30: Leerzeichen und Satzzeichen", [
-  ["gin Kaao3", "\u0E01\u0E34\u0E19" + ZW + "\u0E02\u0E49\u0E32\u0E27"], ["Pom5  gin", "\u0E1C\u0E21" + ZW + " \u0E01\u0E34\u0E19"], ["Pom5 gin.", "\u0E1C\u0E21" + ZW + "\u0E01\u0E34\u0E19."], ["\"Pom5\"", "\"\u0E1C\u0E21\""],
+rows("E29, E30, E69: Leerzeichen und Satzzeichen", [
+  ["gin Kaao3", "\u0E01\u0E34\u0E19" + ZW + "\u0E02\u0E49\u0E32\u0E27"], ["Pom5  gin", "\u0E1C\u0E21 \u0E01\u0E34\u0E19"], ["Pom5    gin", "\u0E1C\u0E21   \u0E01\u0E34\u0E19"], ["Pom5 gin.", "\u0E1C\u0E21" + ZW + "\u0E01\u0E34\u0E19."], ["\"Pom5\"", "\"\u0E1C\u0E21\""],
   ["'Pom5", "'\u0E1C\u0E21"], ["gin - gin", "\u0E01\u0E34\u0E19" + ZW + "-" + ZW + "\u0E01\u0E34\u0E19"], [" gin", ZW + "\u0E01\u0E34\u0E19"],
 ]);
 

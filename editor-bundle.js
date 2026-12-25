@@ -16723,6 +16723,12 @@
     const c = cur >= 1 && cur <= n ? cur : 1;
     return (c - 1 + dir + n) % n + 1;
   }
+  function spaceRun(before, conv) {
+    if (conv(" ") === " ") return null;
+    const old = /[ \u200b]*$/.exec(String(before))[0];
+    const typed = old === "" ? 0 : old === "\u200B" ? 1 : old.length + 1;
+    return { old, ins: conv(" ".repeat(typed + 1)) };
+  }
 
   // tools/editor/buffer.js
   var setBuf = StateEffect.define();
@@ -16889,6 +16895,19 @@
             userEvent: "input.type"
           });
           return true;
+        }
+        if (text === " ") {
+          const r = spaceRun(view.state.sliceDoc(Math.max(0, from - 400), from), conv);
+          if (r) {
+            const start = from - r.old.length;
+            view.dispatch({
+              changes: { from: start, to: from, insert: r.ins },
+              selection: { anchor: start + r.ins.length },
+              effects: setBuf.of(null),
+              userEvent: "input.type"
+            });
+            return true;
+          }
         }
         if (!inBuf) return false;
         view.dispatch({
