@@ -1,4 +1,4 @@
-/* Akzente bei ru, be, uk, bg und mk nach docs/urs-1.8.4/akzent-slawisch.md (E13 bis E30) und
+/* Akzente bei ru, be, uk, bg und mk nach docs/urs/akzent-slawisch/akzent-slawisch.md (E13 bis E30) und
    akzent-slawisch-zeichenliste.md. Die Datei laeuft nach 41-context.js (CTX) und vor 43-keysof.js (Schluesselliste).
    Karten und CTX-Eintraege werden ersetzt statt veraendert, damit tt, myv und mdf unberuehrt bleiben (E13).
    Das Zeichen U+00B4 (und bei bg und mk der Backtick) wird nur hinter einem Vokal zum Kombinationszeichen

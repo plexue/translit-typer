@@ -1,4 +1,4 @@
-/* Montenegrinisch (cnr), M9 (F9) und M13: Konverter und Nachbearbeitung (docs/urs-1.8.4/montenegrinisch.md).
+/* Montenegrinisch (cnr), M9 (F9) und M13: Konverter und Nachbearbeitung (docs/urs/montenegrinisch/montenegrinisch.md).
    lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron.
    Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
    Nur ASCII, Zeichen als Codepoints. */

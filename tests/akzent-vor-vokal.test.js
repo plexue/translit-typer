@@ -1,5 +1,5 @@
 "use strict";
-// Akzent vor dem Vokal bei bg und mk (E32) und jo/yo bei bg (E33), docs/urs-1.8.4/akzent-vor-vokal.md. Zeichen als Codepoints.
+// Akzent vor dem Vokal bei bg und mk (E32) und jo/yo bei bg (E33), docs/urs/akzent-vor-vokal/akzent-vor-vokal.md. Zeichen als Codepoints.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
