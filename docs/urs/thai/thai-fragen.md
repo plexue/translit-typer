@@ -29,9 +29,9 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 32. entschieden, siehe thai.md E77 (`+` ergibt ๆ in `th`, Option A, 2026-12-25).
 33. entschieden, siehe thai.md E78 (`th` ist Standard, `thp` entfällt, Option A, 2026-12-25).
 34. entschieden, siehe thai.md E79 (Schalter Wörterbuch, Standard "an" Option B, Speicherung je Schrift Option A, 2026-12-25).
-35. Ort entschieden, siehe thai.md E79 (Symbolleiste über dem Editor, Option A, 2026-12-25); Beschriftung offen.
+35. entschieden, siehe thai.md E79 (Symbolleiste über dem Editor, Beschriftung "Wörterbuch", Option A, 2026-12-25).
 36. entschieden, siehe thai.md E80 (`#` im Cluster wählt die hohe Variante, Option B, 2026-12-25).
 37. entschieden, siehe thai.md E81 (Auslaut-Alias `d#` und `dt#`, Option A, 2026-12-25).
 38. entschieden, siehe thai.md E82 (Zeichen aus E72 nur hinter einzelnen Konsonanten, kein Stummblock am Silbenende, Option A, 2026-12-25).
-39. offen: Cluster mit ๎ (zum Beispiel `p&##r` für พ๎ร, `s&##naam` für ส๎นาม) sind nicht geregelt; die Silbe bliebe lateinisch (E42).
-40. offen: Das unbezeichnete a und o (zum Beispiel in อรหํ) ist mit den Silbenregeln nicht tippbar; `a-ra-h&` ergibt อะระหํ.
+39. entschieden, siehe thai.md E82 (Cluster mit ๎ nur mit Trenner, Option A, 2026-12-25).
+40. entschieden, siehe thai.md E83 (`q` als einzelner Konsonant อ, Option A, 2026-12-25); das unbezeichnete a und o entsteht aus einzelnen Konsonanten mit Trennern (E76).
