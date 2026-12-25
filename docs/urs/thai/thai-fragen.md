@@ -29,7 +29,7 @@ Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 32. entschieden, siehe thai.md E77 (`+` ergibt ๆ in `th`, Option A, 2026-12-25).
 33. entschieden, siehe thai.md E78 (`th` ist Standard, `thp` entfällt, Option A, 2026-12-25).
 34. entschieden, siehe thai.md E79 (Schalter Wörterbuch, Standard "an" Option B, Speicherung je Schrift Option A, 2026-12-25).
-35. offen, siehe thai.md E79: Ort und Beschriftung des Schalters.
+35. Ort entschieden, siehe thai.md E79 (Symbolleiste über dem Editor, Option A, 2026-12-25); Beschriftung offen.
 36. entschieden, siehe thai.md E80 (`#` im Cluster wählt die hohe Variante, Option B, 2026-12-25).
 37. entschieden, siehe thai.md E81 (Auslaut-Alias `d#` und `dt#`, Option A, 2026-12-25).
 38. entschieden, siehe thai.md E82 (Zeichen aus E72 nur hinter einzelnen Konsonanten, kein Stummblock am Silbenende, Option A, 2026-12-25).
