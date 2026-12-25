@@ -64,7 +64,7 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 12 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o; nach Konsonant (E27); Anlautvokale siehe Nr. 15 und 16 | ko: ᯂᯭ; to: ᯗᯭ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 13 | ᯬ | /u/ | u | `u` | - | U+1BEC; Karo u (de.wikipedia, r12a); nach Konsonant (E28); ᯮ entfällt in Karo; Anlautvokale siehe Nr. 15 und 16 | bu: ᯆᯬ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; Karo und Simalungun; nur hinter Konsonant ohne Vokal, keine eigene Eingabe (E29) | bak: ᯆᯂ᯳ (Annahme) | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 15 | ᯀᯭ | /o/ | o | `o` (am Wortanfang) | - | U+1BC0 + U+1BED; Träger plus Vokalzeichen, Quellenbeleg fehlt (E48) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 15 | ᯀᯭ | /o/ | o | `o` (am Wortanfang) | - | U+1BC0 + U+1BED; Träger plus Vokalzeichen; Beleg: Kozok-Kurs Lektion 13 (Anlaut-o als ᯀ plus Vokalzeichen), Lektion 12 (ᯭ als Karo-o); kein Karo-Beispiel mit Anlaut-o (E48) | - | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L12, L13, 2026-12-25) |
 | 16 | ᯥ | /u/ | u | `u` (am Wortanfang) | - | U+1BE5; Buchstabe U wie in Toba; Beleg: Unicode N3320r 7.1, Karo-Alphabet (E48) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.1, 2026-12-25) |
 | 17 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Zuordnung für Karo nicht belegt (E51) | - | Annahme (Nutzer, Option A, 2026-12-23) |
 
