@@ -1,4 +1,4 @@
-# Thai, offene Fragen (Stand 2026-12-09)
+# Thai, offene Fragen (Stand 2026-12-25)
 
 Fragen 1 bis 7: entschieden, siehe thai.md E8 bis E15.
 
