@@ -95,3 +95,5 @@ Vor einer Entscheidung wären an den kaikki-Daten (lokal, wie E62 bei Thai) zu m
 F7: entschieden, siehe khmer.md E11 (Option A: `km` wird umgebaut, kein `kmp`). F2: durch E11 mitentschieden (Aussprache-Eingabe). F1, F3 bis F6 und F8 bis F11 bleiben offen; F1 und F4 betreffen die bisherige Schrifteingabe und sind neu zu bewerten.
 
 F8: Vokalnamen entschieden, siehe khmer.md E12 (Option A, Huffman-ähnlich wie Thai). Die Konsonanten folgen E8 (Huffman-ASCII). Die Wiktionary-Romanisierung in F8 ist nach `Module:km-translit` UNGEGN-nah (â, ô, œ), nicht ɑ, ə, ɨ.
+
+F9: Zählzeichen entschieden, siehe khmer.md E13 (Option A: `#` schaltet im Kreis durch wie bei Thai E23). Offen bleiben die Gruppen im Einzelnen, die Reihenfolge nach Häufigkeit, die Eingabe der Fußformen (bisher `_`, E11) und die selbstständigen Vokale (F5).
