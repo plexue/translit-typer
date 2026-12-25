@@ -1,5 +1,5 @@
 "use strict";
-// Jotierung bei ru und uk, Entscheidungen J1 bis J10 (docs/urs-1.8.5/akzent-jotiert.md).
+// Jotierung bei ru und uk, Entscheidungen J1 bis J10 (docs/urs/akzent-slawisch/akzent-slawisch.md).
 // Zeichen als Codepoints.
 const test = require("node:test");
 const assert = require("node:assert/strict");
