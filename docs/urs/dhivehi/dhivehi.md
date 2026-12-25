@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-25 (DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-25 (DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -37,6 +37,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV5 | Regeltyp für Sukun und Alifu (Zeilen 49 und 50) | Neuer Regeltyp 16 (Thaana-Vokalisierung), HS-W21 | bestätigt (Nutzer, Option B) | 2026-12-24 |
 | DV6 | IPA der Zeilen 39 und 40 | Bleibt nach r12a ([ə~a], [əː~aː]); Wikipedia (en) und Gnanadesikan nennen [a], [aː] | bestätigt (Nutzer, Option B) | 2026-12-24 |
 | DV7 | Gehört `'` (Alifu mit Sukun) zu Regeltyp 16? | Nein, direkte Zuordnung in `map` (SS-F37); HS-W21 und Regeltyp 16 sind angeglichen | bestätigt (Nutzer, Option A) | 2026-12-25 |
+| DV8 | Gelten `Gh` und `Zh` ohne Unterschied (HS-W5 (4))? | Ja: `gh` und `zh` ergeben ޣ und ޡ wie `Gh` und `Zh`; alle übrigen Eingaben mit Großbuchstaben bleiben exakt, weil ihre Kleinform eine andere Ausgabe hat; der Code folgt nach der URS (heute nur `Gh` und `Zh`) | bestätigt (Nutzer, Option B) | 2026-12-25 |
 
 ## Quellen (Lesestand 2026-12-24)
 
@@ -58,10 +59,10 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 
 ## Hinweise
 
-- Die Eingabe ist lateinisch; Groß- und Kleinschreibung unterscheidet (zum Beispiel `Th` und `th`).
+- Die Eingabe ist lateinisch; Groß- und Kleinschreibung unterscheidet (zum Beispiel `Th` und `th`); `Gh` und `Zh` gelten auch klein (`gh`, `zh`, DV8).
 - Ein Konsonant ohne folgenden Vokal bekommt Sukun, ein Vokal ohne Konsonant steht auf Alifu.
 - `'` ergibt Alifu mit Sukun; `\` trennt Eingaben.
-- Überschneiden sich Eingaben (`gn`, `lh`, `sh`, `th`, `dh`, `kh`), trennt `\` sie.
+- Überschneiden sich Eingaben (`gn`, `lh`, `sh`, `th`, `dh`, `kh`, `gh`, `zh`), trennt `\` sie.
 - Vornasalierung (r12a): ނ steht vor einem Verschlusslaut ohne Vokalzeichen und ohne Sukun. Das Schema erzeugt dort ން; Wörter wie ކަނޑު sind nicht erzeugbar.
 - Die IPA-Werte der Quellen weichen bei ނ ށ ޡ ab; die Liste folgt bei ނ und ށ WP ([n], [ʂ]) und bei ޡ Wiktionary ([zˤ]) (siehe `dhivehi-zeichenliste.md`, Offene Punkte); für ަ ާ ޮ ޯ gilt DV3 (DV6).
 - ޱ ist nach Wiktionary ein veralteter Laut.
