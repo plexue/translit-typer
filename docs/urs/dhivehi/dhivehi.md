@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-25 (DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-25 (DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -39,6 +39,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV7 | Gehört `'` (Alifu mit Sukun) zu Regeltyp 16? | Nein, direkte Zuordnung in `map` (SS-F37); HS-W21 und Regeltyp 16 sind angeglichen | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV8 | Gelten `Gh` und `Zh` ohne Unterschied (HS-W5 (4))? | Ja: `gh` und `zh` ergeben ޣ und ޡ wie `Gh` und `Zh`; alle übrigen Eingaben mit Großbuchstaben bleiben exakt, weil ihre Kleinform eine andere Ausgabe hat; der Code folgt nach der URS (heute nur `Gh` und `Zh`) | bestätigt (Nutzer, Option B) | 2026-12-25 |
 | DV9 | Wie steht die Spalte Regel bei Sukun und Alifu (Zeilen 49 und 50)? | `Regeltyp 16 (Thaana-Vokalisierung, Sukun)` und `Regeltyp 16 (Thaana-Vokalisierung, Alifu)`, damit der Generator die Zelle liest (Form `Regeltyp <Zahl> (...)`); die Erklärung steht in Regeln, Regeltyp 16 | bestätigt (Nutzer, Option A) | 2026-12-25 |
+| DV10 | Wie setzt der Lader Großbuchstaben um, für die die Zeichenliste keinen Großschlüssel hat (zum Beispiel `W`, `B`)? | SS-F36 gilt: Der Lader findet den Schlüssel in Kleinschreibung (`W` ergibt ޥ wie `w`, `B` ergibt ބ wie `b`). Vorhandene Großschlüssel (`H`, `Th`, `Dh`, `Sh`, `S`, `D`, `T`, `Z`, `A`, `N`) bleiben exakt (DV8). Der Code lässt solche Großbuchstaben heute unverändert (Probe `Hello World 123` in `tests/golden.json`); er folgt nach der URS, `golden.json` ändert sich für `thaa` bewusst. | bestätigt (Nutzer, Option A) | 2026-12-25 |
 
 ## Quellen (Lesestand 2026-12-24)
 
@@ -61,6 +62,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 ## Hinweise
 
 - Die Eingabe ist lateinisch; Groß- und Kleinschreibung unterscheidet (zum Beispiel `Th` und `th`); `Gh` und `Zh` gelten auch klein (`gh`, `zh`, DV8).
+- Großbuchstaben ohne eigenen Schlüssel werden wie ihre Kleinform umgesetzt (DV10); vorhandene Großschlüssel bleiben exakt (DV8).
 - Ein Konsonant ohne folgenden Vokal bekommt Sukun, ein Vokal ohne Konsonant steht auf Alifu.
 - `'` ergibt Alifu mit Sukun; `\` trennt Eingaben.
 - Überschneiden sich Eingaben (`gn`, `lh`, `sh`, `th`, `dh`, `kh`, `gh`, `zh`), trennt `\` sie.
