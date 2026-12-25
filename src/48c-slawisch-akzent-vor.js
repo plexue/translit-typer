@@ -1,4 +1,4 @@
-/* Akzent vor dem Vokal bei bg und mk (E32 in docs/urs-1.8.4/akzent-vor-vokal.md).
+/* Akzent vor dem Vokal bei bg und mk (E32 in docs/urs/akzent-vor-vokal/akzent-vor-vokal.md).
    Ein loses U+00B4 oder ein loses Backtick vor einem Vokal der Ausgabe wird zu Vokal plus U+0300.
    Die Datei laeuft nach 48b-slavic-q.js (POSTPROCESS.mk) und verkettet mit dem vorhandenen Eintrag.
    Nur ASCII, Zeichen als Codepoints. */

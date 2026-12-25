@@ -1,4 +1,4 @@
-/* Bulgarisch: jo und yo nach einem Konsonanten ergeben \u044c\u043e (E33 in docs/urs-1.8.4/akzent-vor-vokal.md).
+/* Bulgarisch: jo und yo nach einem Konsonanten ergeben \u044c\u043e (E33 in docs/urs/akzent-vor-vokal/akzent-vor-vokal.md).
    Die Datei laeuft nach 42-slawisch-akzent.js und vor 43-keysof.js. Am Wortanfang und nach einem Vokal gibt die
    Kontextfunktion null zurueck, dann gelten die kuerzeren Schluessel j, y und o wie bisher. Nur ASCII, Zeichen als Codepoints. */
 (() => {

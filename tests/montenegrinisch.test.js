@@ -1,5 +1,5 @@
 "use strict";
-// Montenegrinisch (cnr): Regeln aus docs/urs-1.8.4/montenegrinisch.md (M6, M8, M9, M11 bis M13).
+// Montenegrinisch (cnr): Regeln aus docs/urs/montenegrinisch/montenegrinisch.md (M6, M8, M9, M11 bis M13).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");

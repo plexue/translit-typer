@@ -2094,7 +2094,7 @@ Object.assign(SCHEMES, {
       "ə_":"ჷ\u0304","a_":"ა\u0304","e_":"ე\u0304","i_":"ი\u0304","o_":"ო\u0304","u_":"უ\u0304",
       "a~":"ა\u0308","o~":"ო\u0308","u~":"უ\u0308" }) }
 });
-/* Montenegrinisch (cnr): Ergaenzungen der Karte nach docs/urs-1.8.4/montenegrinisch.md (M6, M11, M12).
+/* Montenegrinisch (cnr): Ergaenzungen der Karte nach docs/urs/montenegrinisch/montenegrinisch.md (M6, M11, M12).
    Die Karte in 32-cyrillic-kartvelian.js bleibt unveraendert; diese Datei ergaenzt sie vor dem Aufbau der
    Schluesselliste (43-keysof.js). Nur ASCII, Zeichen als Codepoints. */
 Object.assign(SCHEMES.cnr.map, {
@@ -2142,7 +2142,7 @@ Object.assign(SCHEMES, {
   "bs": { group:"", label:"Bosnisch (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"х","i":"и","j":"ј","c":"ц","č":"ч","ć":"ћ","š":"ш","ž":"ж","đ":"ђ","ch":"ч","sh":"ш","zh":"ж","dj":"ђ","dž":"џ","dzh":"џ","lj":"љ","nj":"њ"} }
 });
 
-/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Ergaenzungen der Karten nach docs/urs-1.8.4/serbisch.md (S6, S9)
+/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Ergaenzungen der Karten nach docs/urs/serbisch/serbisch.md (S6, S9)
    und makedonisch.md (K5, K6). Die Datei laeuft nach 33a (dort entsteht bs) und vor dem Aufbau der
    Schluesselliste (43-keysof.js). Die Karte von cnr (32-cyrillic-kartvelian.js) ist eine Kopie und bleibt unveraendert.
    Nur ASCII, Zeichen als Codepoints. */
@@ -3456,7 +3456,7 @@ Object.assign(SCHEMES.evn.map, { w: '\u0432' });
 Object.assign(SCHEMES.eve.map, { w: '\u0432' });
 /* ---------- Chantisch (kca): w ergibt in, wie v (K11 in docs/urs-1.8.2/chantisch-kasym.md, #86) ---------- */
 Object.assign(SCHEMES.kca.map, { w: '\u0432' });
-/* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/urs-1.8.3/pontisch.md) ---------- */
+/* ---------- Pontisch (pnt): griechische Schrift mit Hacek (Entscheidungen P1 bis P9 in docs/urs/pontisch/pontisch.md) ---------- */
 /* Eingabe wie Neugriechisch (el) mit den Abweichungen P2, P4, P5. Alle Zeichen ausserhalb von ASCII sind Unicode-Escapes. */
 const PNT_EXTRA = {
   sh: '\u03c7\u030c', tzh: '\u03c4\u03b6\u030c', tsh: '\u03c4\u03c3\u030c',
@@ -4794,7 +4794,7 @@ Object.assign(NOTES, {
 Object.assign(NOTES, {
   nko: "Alphabet, rechts nach links, Vokale als eigene Buchstaben \u00B7 e \u2192 \u07CB \u00B7 \u025B \u2192 \u07CD \u00B7 o \u2192 \u07CF \u00B7 \u0254 \u2192 \u07D0 \u00B7 n vor Vokal \u2192 \u07E3, sonst \u07D2 (auch n' und \u014B) \u00B7 ny/\u0272 \u2192 \u07E2 \u00B7 gb/g \u2192 \u07DC \u00B7 ch/c \u2192 \u07D7 \u00B7 j \u2192 \u07D6 \u00B7 T\u00F6ne: \u00E1 \u2192 \u07EB \u00B7 \u00E0 \u2192 \u07EC \u00B7 \u01CE \u2192 \u07ED \u00B7 \u00E2 \u2192 \u07EE \u00B7 \u0101 \u2192 \u07EF \u00B7 ~ hinter Vokal oder Ziffer \u2192 \u07F2 \u00B7 \u00E4 \u00F6 \u00FC \u2192 \u07F3 \u00B7 + mit K\u00FCrzel f\u00FCr seltene Zeichen: +dg \u07D1 \u00B7 +nw \u07E0 \u00B7 +nyw \u07E7 \u00B7 +jj \u07E8 \u00B7 +jc \u07E9 \u00B7 +jr \u07EA (archaisch) \u00B7 +h \u07F4 \u00B7 +l \u07F5 \u00B7 +gbak \u07F7 \u00B7 +, +( +) +[ +] \u00B7 Ziffern \u2192 \u07C0\u2013\u07C9 \u00B7 , ! ? ; \u2192 \u07F8 \u07F9 \u061F \u061B \u00B7 Nicht von Muttersprachlern gepr\u00FCft."
 });
-/* Hinweis zu Makedonisch (mk): ueberschreibt den Eintrag in 37-notes-a.js (docs/urs-1.8.4/makedonisch.md, K12).
+/* Hinweis zu Makedonisch (mk): ueberschreibt den Eintrag in 37-notes-a.js (docs/urs/makedonisch/makedonisch.md, K12).
    Nur ASCII, Zeichen als Codepoints. */
 Object.assign(NOTES, {
   mk: `c \u2192 \u0446 \u00B7 gj/\u01F5 \u2192 \u0453 \u00B7 kj/\u1E31 \u2192 \u045C \u00B7 dz \u2192 \u0455 \u00B7 lj, nj, dzh \u00B7 q \u2192 \u043A\u0432 (qu \u2192 \u043A\u0432) \u00B7 w \u2192 \u0432 \u00B7 x \u2192 \u043A\u0441 \u00B7 y \u2192 \u0458 vor a e i o u, sonst \u0438 \u00B7 \\ trennt (l\\j)`
@@ -4966,7 +4966,7 @@ CTX.mdf = CTX.ru;
 CTX.el = { b: (atStart, afterVowel, prev) => /\p{L}/u.test(prev || "") ? "β" : "μπ" };
 
 const keysOf = {};
-/* Akzente bei ru, be, uk, bg und mk nach docs/urs-1.8.4/akzent-slawisch.md (E13 bis E30) und
+/* Akzente bei ru, be, uk, bg und mk nach docs/urs/akzent-slawisch/akzent-slawisch.md (E13 bis E30) und
    akzent-slawisch-zeichenliste.md. Die Datei laeuft nach 41-context.js (CTX) und vor 43-keysof.js (Schluesselliste).
    Karten und CTX-Eintraege werden ersetzt statt veraendert, damit tt, myv und mdf unberuehrt bleiben (E13).
    Das Zeichen U+00B4 (und bei bg und mk der Backtick) wird nur hinter einem Vokal zum Kombinationszeichen
@@ -5061,7 +5061,7 @@ const keysOf = {};
   SCHEMES.uk.map = ukMap;
   CTX.uk = ukCtx;
 })();
-/* Bulgarisch: jo und yo nach einem Konsonanten ergeben \u044c\u043e (E33 in docs/urs-1.8.4/akzent-vor-vokal.md).
+/* Bulgarisch: jo und yo nach einem Konsonanten ergeben \u044c\u043e (E33 in docs/urs/akzent-vor-vokal/akzent-vor-vokal.md).
    Die Datei laeuft nach 42-slawisch-akzent.js und vor 43-keysof.js. Am Wortanfang und nach einem Vokal gibt die
    Kontextfunktion null zurueck, dann gelten die kuerzeren Schluessel j, y und o wie bisher. Nur ASCII, Zeichen als Codepoints. */
 (() => {
@@ -5599,7 +5599,7 @@ POSTPROCESS.el = (s) => s.replace(/(?<=\p{Lu})Ου|Ου(?=\p{Lu})/gu, "ΟΥ").re
 const dandaPunct = (s) => s.replace(/(?<![.\d])\.(?![.\d])/g, "\u0964");
 for (const id of ["hi", "bn", "pa", "or", "ne", "sa", "mai", "doi", "hne", "anp", "as"]) POSTPROCESS[id] = dandaPunct;
 
-/* Montenegrinisch (cnr), M9 (F9) und M13: Konverter und Nachbearbeitung (docs/urs-1.8.4/montenegrinisch.md).
+/* Montenegrinisch (cnr), M9 (F9) und M13: Konverter und Nachbearbeitung (docs/urs/montenegrinisch/montenegrinisch.md).
    lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron.
    Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
    Nur ASCII, Zeichen als Codepoints. */
@@ -5608,7 +5608,7 @@ CONVERTERS.cnr = (t, id) => convertGeneric(CNR_PRE.reduce((s, [re, to]) => s.rep
 POSTPROCESS.cnr = (s) => s
   .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
   .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
-/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Konverter und Nachbearbeitung nach docs/urs-1.8.4/serbisch.md (S6)
+/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Konverter und Nachbearbeitung nach docs/urs/serbisch/serbisch.md (S6)
    und makedonisch.md (K5, K8). Die Konverter haengen am Typ (siehe 33b-slavic-q.js), die Nachbearbeitung an der Schema-Id.
    lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron;
    bei Makedonisch auch gJ, kJ und dZ zu Gj, Kj und Dz.
@@ -5625,7 +5625,7 @@ const SLAV_POST = (s) => s
 POSTPROCESS.sr = SLAV_POST;
 POSTPROCESS.bs = SLAV_POST;
 POSTPROCESS.mk = SLAV_POST;
-/* Akzent vor dem Vokal bei bg und mk (E32 in docs/urs-1.8.4/akzent-vor-vokal.md).
+/* Akzent vor dem Vokal bei bg und mk (E32 in docs/urs/akzent-vor-vokal/akzent-vor-vokal.md).
    Ein loses U+00B4 oder ein loses Backtick vor einem Vokal der Ausgabe wird zu Vokal plus U+0300.
    Die Datei laeuft nach 48b-slavic-q.js (POSTPROCESS.mk) und verkettet mit dem vorhandenen Eintrag.
    Nur ASCII, Zeichen als Codepoints. */

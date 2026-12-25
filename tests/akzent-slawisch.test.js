@@ -1,5 +1,5 @@
 "use strict";
-// Akzente bei ru, be, uk, bg und mk, Entscheidungen E15 bis E30 (docs/urs-1.8.4/akzent-slawisch.md)
+// Akzente bei ru, be, uk, bg und mk, Entscheidungen E15 bis E30 (docs/urs/akzent-slawisch/akzent-slawisch.md)
 // Pro Zeile der Zeichenliste ein Fall (E29). Zeichen als Codepoints.
 const test = require("node:test");
 const assert = require("node:assert/strict");
