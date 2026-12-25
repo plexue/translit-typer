@@ -29,7 +29,7 @@ Zeichentabellen: `rohingya-zeichenliste.md`. Fragen und Widersprüche: `rohingya
 ## Ist-Stand
 
 - Eine Rohingya-Id wurde in `src/34-regions.js` (Grundliste) und `src/35-scriptgroups.js` nicht gefunden (beide Dateien gelesen). Die übrigen Dateien in `src/` sind nicht auf Inhalte durchsucht.
-- `docs/urs-1.8.5/arabisch-schema.md` (Stand 03.12.2026) ist gelesen und wird für Rohingya nicht als Grundlage verwendet (R2).
+- `docs/urs/arabisch/arabisch-schema.md` (Stand 03.12.2026) ist gelesen und wird für Rohingya nicht als Grundlage verwendet (R2).
 - Schriftart Hanifi: Noto Sans Hanifi Rohingya (laut Omniglot, Wikipedia und r12a; r12a nennt zusätzlich Rohingya Noories One). Schriftart für die arabischen Zusatzzeichen: offen.
 
 ## Entscheidungen

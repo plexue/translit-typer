@@ -94,7 +94,7 @@ Belegung von `#` im Code:
 
 Abweichungen zwischen URS und Code:
 
-- Arabisch: Die URS `docs/urs-1.8.5/arabisch-schema.md` A3 (03.12.2026) verlangt `#0` bis `#9` für die Ziffern. Der Code (`ar`, `arn`) macht jede ASCII-Ziffer zur arabisch-indischen; bei Arabizi bleiben `3 5 6 7 8 9` im Wort Buchstaben. ER-Z1 ersetzt A3, falls ER-K2 entsprechend entschieden wird.
+- Arabisch: Die URS `docs/urs/arabisch/arabisch-schema.md` A3 (03.12.2026) verlangt `#0` bis `#9` für die Ziffern. Der Code (`ar`, `arn`) macht jede ASCII-Ziffer zur arabisch-indischen; bei Arabizi bleiben `3 5 6 7 8 9` im Wort Buchstaben. ER-Z1 ersetzt A3, falls ER-K2 entsprechend entschieden wird.
 - Kaschmiri: Die Ziffern sind im Code nicht umgesetzt (URS E9, Issue #337).
 
 Zentraler Hebel (Beobachtung, keine Entscheidung): `convertScheme` in `src/49-generic.js` ruft vor jedem Konverter `plusToSeparator` auf (Trenner `+`). Ein vergleichbarer Schritt für `#` vor Ziffern gälte für alle Schemata; `lep` und `hung` müssten ausgenommen werden. Die Umsetzung ist nicht Teil dieser Datei.

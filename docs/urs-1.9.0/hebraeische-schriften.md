@@ -10,7 +10,7 @@ Stand: 03.12.2026. Gilt für Issue #202 und den Branch `doku-hebraeische-schrift
 | H2 | Version: 1.9.0, vom Nutzer genannt. | bestätigt | 03.12.2026 |
 | H3 | Eingabeschema Jiddisch: YIVO-Romanisierung (Latein); Hebraismen siehe H6. | Annahme | 03.12.2026 |
 | H4 | Eingabeschema Ladino: Latein-Orthographie von Aki Yerushalayim. | Annahme | 03.12.2026 |
-| H5 | Eingabeschema Judäo-Arabisch: das Arabisch-Schema aus `docs/urs-1.8.5/arabisch-schema.md` (DMG-Kürzel, Arabizi, Buckwalter als Variante). Die Ausgabe sind hebräische Buchstaben nach H22. | bestätigt (A8) | 03.12.2026 |
+| H5 | Eingabeschema Judäo-Arabisch: das Arabisch-Schema aus `docs/urs/arabisch/arabisch-schema.md` (DMG-Kürzel, Arabizi, Buckwalter als Variante). Die Ausgabe sind hebräische Buchstaben nach H22. | bestätigt (A8) | 03.12.2026 |
 | H6 | Jiddisch, Hebraismen: Die Varianten, die nur in Wörtern hebräischer Herkunft vorkommen (בֿ ח כּ שׂ ת תּ), werden über Großbuchstaben eingegeben (`B H K W S T`), nach der Keyman-Tastatur „Yiddish Pasekh“ 2.0.3. Das Präfix `#` wird nicht verwendet. | bestätigt | 03.12.2026 |
 | H7 | Jiddisch, stummes Alef: Am Wortanfang wird א automatisch vor `ay`, `ey`, `i`, `oy`, `u`, `uy` und `\u` eingefügt. Mitten im Wort wird es mit `A` eingegeben. Der Backslash unterdrückt es. | bestätigt (Backslash: Annahme) | 03.12.2026 |
 | H8 | Jiddisch, Endformen (ך ם ן ף ץ): am Wortende automatisch. Manuell mit vorangestelltem `\`. Die isolierten Formen ץ und ך gibt es zusätzlich mit `C` und `X`. | bestätigt (Eingabe `\m`, `\n`, `\f` für ם ן ף: Annahme) | 03.12.2026 |
@@ -170,7 +170,7 @@ Vermerk (H21): Nicht belegt und noch zu recherchieren sind `au`, `eu`, `ou`, `ai
 
 ## Judäo-Arabisch: Zeichentabelle
 
-Quellen: Tabelle der LMU München (klassisches Judäo-Arabisch), Omniglot Judeo-Arabic und Wikipedia „Judeo-Arabic“ für die Zuordnung; Kapitel „Writing Judaeo-Arabic“ (De Gruyter). Die Spalte „Eingabe“ nennt die Kürzel des Arabisch-Schemas (`docs/urs-1.8.5/arabisch-schema.md`, A8) nach H22. Die Spalte „IPA“ stammt nicht aus den Quellen, sondern ist nach Standardarabisch ergänzt (Annahme). Eine Standardisierung der Zeichen und Zuordnungen gab es nie. Langvokale werden nach Omniglot mit alef, waw oder yod geschrieben. Für Laute, die das Hebräische nicht hat, tragen sechs hebräische Buchstaben (ת ד כ צ ט ג) eine Variante mit oberem Punkt (U+05C4). Alle Zeilen: Status Entwurf, Datum 03.12.2026.
+Quellen: Tabelle der LMU München (klassisches Judäo-Arabisch), Omniglot Judeo-Arabic und Wikipedia „Judeo-Arabic“ für die Zuordnung; Kapitel „Writing Judaeo-Arabic“ (De Gruyter). Die Spalte „Eingabe“ nennt die Kürzel des Arabisch-Schemas (`docs/urs/arabisch/arabisch-schema.md`, A8) nach H22. Die Spalte „IPA“ stammt nicht aus den Quellen, sondern ist nach Standardarabisch ergänzt (Annahme). Eine Standardisierung der Zeichen und Zuordnungen gab es nie. Langvokale werden nach Omniglot mit alef, waw oder yod geschrieben. Für Laute, die das Hebräische nicht hat, tragen sechs hebräische Buchstaben (ת ד כ צ ט ג) eine Variante mit oberem Punkt (U+05C4). Alle Zeilen: Status Entwurf, Datum 03.12.2026.
 
 | Arabisch | Hebräisch | Eingabe | IPA (Annahme) | Status |
 |---|---|---|---|---|
