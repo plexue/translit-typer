@@ -586,8 +586,7 @@
       "id": "thaa",
       "label": "Thaana (Dhivehi)",
       "region": "Naher Osten",
-      "scriptGroup": "Weitere Schriften",
-      "builtin": true
+      "scriptGroup": "Weitere Schriften"
     },
     {
       "id": "sam",
