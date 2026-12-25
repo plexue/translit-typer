@@ -94,6 +94,38 @@ test("Schema erzeugen: Regeltyp 11 ergibt ruleType und rules (SS-F32)", () => {
   assert.deepEqual(r.schema.rules, { digits: { 1: "A", 2: "B", 3: "C" }, after: { ranges: [["a", "z"]], chars: "\u00df\u00e4" }, double: { first: "12", second: "3" }, suppress: "+\\" });
 });
 
+const REGELN16 = [
+  "### Regeltyp 16 (Thaana-Vokalisierung)", "",
+  "| Parameter | Wert | Quelle | Status |", "|---|---|---|---|",
+  "| Konsonanten | Zeichen der Zeilen 1 bis 2 | Z | Entwurf |",
+  "| Vokalzeichen | Zeichen der Zeilen 3 bis 4 | Z | Entwurf |",
+  "| Sukun | Zeichen der Zeile 5; steht hinter einem Konsonanten | Z | Entwurf |",
+  "| Alifu | Zeichen der Zeile 6; steht vor einem Vokalzeichen | Z | Entwurf |",
+  "| Trenner | `\\` | Z | Entwurf |",
+];
+const mitThaana = () => liste(zeile(1, "K", "`k`", "-"), zeile(2, "L", "`l`", "-"), zeile(3, "A", "`a`", "-"), zeile(4, "E", "`e`", "-"), zeile(5, "S", "-", "Regeltyp 16 (Test, Sukun)"), zeile(6, "I", "-", "Regeltyp 16 (Test, Alifu)"), zeile(7, "Q", "`'`", "-"));
+
+test("Schema erzeugen: Regeltyp 16 ergibt ruleType und rules (SS-F37)", () => {
+  const r = erzeugeSchema(thema({ regeln: REGELN16 }), mitThaana());
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
+  assert.equal(r.schema.ruleType, 16);
+  assert.deepEqual(r.schema.rules, { consonants: "KL", vowels: "AE", sukun: "S", alifu: "I", separator: "\\" });
+  assert.deepEqual(Object.keys(r.schema.rules), ["consonants", "vowels", "sukun", "alifu", "separator"]);
+  assert.deepEqual(Object.keys(r.schema.map), ["k", "l", "a", "e", "'"]);
+});
+
+test("Schema erzeugen: Regeltyp 16, fehlerhafte Parameter werden gemeldet (SS-F37)", () => {
+  const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
+  const ohne = (name) => REGELN16.filter((x) => !x.startsWith("| " + name + " |"));
+  const ersetze = (name, neu) => REGELN16.map((x) => x.startsWith("| " + name + " |") ? neu : x);
+  assert.ok(treffer(erzeugeSchema(thema(), mitThaana()), /Abschnitt Regeln fehlt \(SS-F37\)/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ohne("Alifu") }), mitThaana()), /Parameter Alifu fehlt/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Konsonanten", "| Konsonanten | Zeichen der Zeilen 1 bis 9 | Z | Entwurf |") }), mitThaana()), /Parameter Konsonanten nennt Zeile 8,/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Sukun", "| Sukun | Zeile fuenf | Z | Entwurf |") }), mitThaana()), /Parameter Sukun nicht lesbar/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Trenner", "| Trenner | Backslash | Z | Entwurf |") }), mitThaana()), /Parameter Trenner nicht lesbar/));
+});
+
 test("Schema erzeugen: examples sind die Eingaben, notes die Hinweise mit Mittelpunkt (SS-F25, SS-F30)", () => {
   const t = thema({ beispiele: ["| `ab` | AB | q | Annahme |", "| `c d` | CD | q | Annahme |"] });
   const r = erzeugeSchema(t, einfach());
@@ -195,6 +227,44 @@ test("armi: Beispiele ergeben die URS-Ausgabe (SS-F31, SS-F36)", () => {
   let geprueft = 0;
   for (const b of r.thema.beispiele) {
     assert.equal(SCHEMES.armi.convert(b.eingabe), b.ausgabe, b.eingabe);
+    geprueft++;
+  }
+  assert.equal(geprueft, 3);
+});
+
+const thaaThema = path.join(dir, "docs", "urs", "dhivehi", "dhivehi.md");
+const thaaJson = path.join(dir, "src", "schemes", "thaa.json");
+const bereich = (von, bis) => Array.from({ length: bis - von + 1 }, (_, i) => String.fromCharCode(von + i)).join("");
+
+test("thaa: Schemadatei entspricht der URS (HS-W3, SS-F36, SS-F37, DV8)", () => {
+  assert.ok(fs.existsSync(thaaJson), "Datei fehlt: " + thaaJson);
+  const r = erzeugeDatei(thaaThema);
+  assert.deepEqual(r.meldungen, []);
+  assert.equal(fs.readFileSync(thaaJson, "utf8"), serialisiere(r.schema));
+  const map = r.schema.map;
+  assert.equal(Object.keys(map).length, 52);
+  assert.equal(map.gh, "\u07a3");
+  assert.equal(map.zh, "\u07a1");
+  assert.ok(!("Gh" in map) && !("Zh" in map));
+  assert.equal(map.th, "\u078c");
+  assert.equal(map.Th, "\u0798");
+  assert.equal(map.a, "\u07a6");
+  assert.equal(map.A, "\u07a2");
+  assert.equal(map["'"], "\u0787\u07b0");
+  assert.equal(r.schema.rtl, true);
+  assert.equal(r.schema.ruleType, 16);
+  assert.deepEqual(r.schema.rules, { consonants: bereich(0x780, 0x786) + bereich(0x788, 0x7a5) + "\u07b1", vowels: bereich(0x7a6, 0x7af), sukun: "\u07b0", alifu: "\u0787", separator: "\\" });
+  assert.equal(r.schema.examples.length, 3);
+  assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
+  assert.ok(!("markdownReserved" in r.schema));
+});
+
+test("thaa: Beispiele ergeben die URS-Ausgabe (SS-F31)", () => {
+  const { SCHEMES } = require(path.join(dir, "engine.js"));
+  const r = erzeugeDatei(thaaThema);
+  let geprueft = 0;
+  for (const b of r.thema.beispiele) {
+    assert.equal(SCHEMES.thaa.convert(b.eingabe), b.ausgabe, b.eingabe);
     geprueft++;
   }
   assert.equal(geprueft, 3);

@@ -35,6 +35,49 @@ function leseTonziffer(regel, meld) {
   return { digits, after: { ranges, chars }, double: { first, second: zweite }, suppress: unterdr };
 }
 
+function leseThaana(regel, meld, zeichen) {
+  const wert = (name) => {
+    const p = regel.parameter.find((x) => x.name === name);
+    if (!p) meld(regel.zeile, "Regeltyp 16: Parameter " + name + " fehlt (SS-F37)");
+    return p ? p.wert : null;
+  };
+  const nichtLesbar = (name, w) => meld(regel.zeile, "Regeltyp 16: Parameter " + name + " nicht lesbar: " + w);
+  const zeile = (name, nr, w) => {
+    if (!zeichen.has(nr)) { meld(regel.zeile, "Regeltyp 16: Parameter " + name + " nennt Zeile " + nr + ", die Zeichenliste hat sie nicht"); return null; }
+    const z = zeichen.get(nr);
+    if ([...z].length !== 1) { nichtLesbar(name, w); return null; }
+    return z;
+  };
+  const bereich = (name, w) => {
+    const m = /^Zeichen der Zeilen (\d+) bis (\d+)/.exec(w);
+    if (!m || Number(m[1]) > Number(m[2])) { nichtLesbar(name, w); return null; }
+    let out = "";
+    for (let n = Number(m[1]); n <= Number(m[2]); n++) {
+      const z = zeile(name, n, w);
+      if (z === null) return null;
+      out += z;
+    }
+    return out;
+  };
+  const einzel = (name, w) => {
+    const m = /^Zeichen der Zeile (\d+)(?:;|$)/.exec(w);
+    if (!m) { nichtLesbar(name, w); return null; }
+    return zeile(name, Number(m[1]), w);
+  };
+  const konsonanten = wert("Konsonanten"), vokale = wert("Vokalzeichen"), sukun = wert("Sukun"), alifu = wert("Alifu"), trenner = wert("Trenner");
+  if ([konsonanten, vokale, sukun, alifu, trenner].includes(null)) return null;
+  const separator = [...trenner.matchAll(/`([^`]+)`/g)].map((m) => m[1]).join("");
+  if (!separator) nichtLesbar("Trenner", trenner);
+  const rules = {
+    consonants: bereich("Konsonanten", konsonanten),
+    vowels: bereich("Vokalzeichen", vokale),
+    sukun: einzel("Sukun", sukun),
+    alifu: einzel("Alifu", alifu),
+    separator: separator || null
+  };
+  return Object.values(rules).includes(null) ? null : rules;
+}
+
 function markdownReserviert(map) {
   const keys = Object.keys(map);
   return INLINE.filter((c) => keys.some((k) => k.startsWith(c) || k.endsWith(c)));
@@ -63,13 +106,15 @@ function erzeugeSchema(thema, liste) {
       }
     }
   }
+  const LESER = { 11: [leseTonziffer, "SS-F32"], 16: [leseThaana, "SS-F37"] };
+  const zeichen = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.zeichen])));
   let ruleType = null, rules = null;
   for (const t of typen.sort((a, b) => a - b)) {
-    if (t !== 11) { meld(1, "Regeltyp " + t + " wird noch nicht erzeugt (SS-F29)"); continue; }
-    const regel = thema.regeln.find((r) => r.typ === 11);
-    if (!regel) { meld(1, "Regeltyp 11 steht in der Zeichenliste, aber der Abschnitt Regeln fehlt (SS-F32)"); continue; }
-    ruleType = 11;
-    rules = leseTonziffer(regel, meld);
+    if (!LESER[t]) { meld(1, "Regeltyp " + t + " wird noch nicht erzeugt (SS-F29)"); continue; }
+    const regel = thema.regeln.find((r) => r.typ === t);
+    if (!regel) { meld(1, "Regeltyp " + t + " steht in der Zeichenliste, aber der Abschnitt Regeln fehlt (" + LESER[t][1] + ")"); continue; }
+    ruleType = t;
+    rules = LESER[t][0](regel, meld, zeichen);
   }
   if (meldungen.length) return { schema: null, meldungen };
   const schema = { id: kopf.schemaIds[0].id, label: kopf.bezeichnung, region: kopf.region, scriptGroup: kopf.schriftgruppe, schemaVersion: SCHEMA_VERSION };
