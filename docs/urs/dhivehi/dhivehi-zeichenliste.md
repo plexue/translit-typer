@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Zeichenliste
 
-Stand: 2026-12-24. Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
+Stand: 2026-12-25 (Zeilen 33 und 35, DV8, 2026-12-25; übrige Einträge 2026-12-24). Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
 Quellen (ZL-B11), Lesestand 2026-12-24:
 - WP = Wikipedia (en), Thaana, Ausschnitt (Buchstaben, Vokale, IPA)
 - R12a = r12a, Dhivehi and Thaana orthography summary, Ausschnitt (Beispielwörter, IPA)
@@ -49,9 +49,9 @@ Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnu
 | 30 | ޞ | [sˤ] | s̤ | `S` | - | WP; heute: Code | `quSTanTeeni'yaa` → ޤުޞްޠަންޠީނިއްޔާ (GL); `Saadhu` → ޞާދު (WT) | Entwurf (2026-12-24) |
 | 31 | ޟ | [dˤ] | ż | `D` | - | WP; heute: Code | `Daadhu` → ޟާދު (WT) | Entwurf (2026-12-24) |
 | 32 | ޠ | [tˤ] | t̤ | `T` | - | WP; heute: Code | `TabeeAathu` → ޠަބީޢަތު (GL); `To` → ޠޮ (WT) | Entwurf (2026-12-24) |
-| 33 | ޡ | [zˤ] | ẓ | `Zh` | - | Wiktionary (WP: [ðˤ]); heute: Code | `Zho` → ޡޮ (WT) | Entwurf (2026-12-24) |
+| 33 | ޡ | [zˤ] | ẓ | `Zh` | - | Wiktionary (WP: [ðˤ]); Kleinform `zh` ohne Unterschied (DV8); heute: Code, nur `Zh` | `Zho` → ޡޮ (WT) | Entwurf (2026-12-24) |
 | 34 | ޢ | [ʕ] | ‘ | `A` | - | WP; heute: Code | `maAaaf` → މަޢާފް (WV); `Ailmu` → ޢިލްމު (NB) | Entwurf (2026-12-24) |
-| 35 | ޣ | [ɣ] | ġ | `Gh` | - | WP; heute: Code | `Ghaazee` → ޣާޒީ (NB) | Entwurf (2026-12-24) |
+| 35 | ޣ | [ɣ] | ġ | `Gh` | - | WP; Kleinform `gh` ohne Unterschied (DV8); heute: Code, nur `Gh` | `Ghaazee` → ޣާޒީ (NB) | Entwurf (2026-12-24) |
 | 36 | ޤ | [q] | q | `q` | - | WP; heute: Code | `quruaan` → ޤުރުއާން (NB); `qaafu` → ޤާފު (WT) | Entwurf (2026-12-24) |
 | 37 | ޥ | [w] | w | `w` | - | WP; heute: Code | `waavu` → ޥާވު (WT) | Entwurf (2026-12-24) |
 | 38 | ޱ | [ɳ] | ṇ | `N` | - | WP; Abw. siehe Offene Punkte; heute: Code | `Naviyani` → ޱަވިޔަނި (WT) | Entwurf (2026-12-24) |
