@@ -60,7 +60,7 @@ E4, E6 bis E12 und E18 bis E20 hat der Nutzer am 2026-12-16 und 2026-12-17 genan
 | `docs/urs/gagausisch/gagausisch.md` und `gagausisch-zeichenliste.md` | vollständig |
 | `docs/urs/tschetschenisch/tschetschenisch.md` (T5 und T7) | Ausschnitt (Suchausschnitt) |
 | `docs/urs-allgemein/hilfe-und-schema.md`, `zeichenlisten.md`, `eingabe-regeln.md`, `schema-grundsaetze.md` | vollständig |
-| `docs/urs-1.8.5/varianten.md` und Issue #246 | vollständig (nach E19 ohne Bedeutung für dieses Thema) |
+| `docs/urs/varianten/varianten.md` und Issue #246 | vollständig (nach E19 ohne Bedeutung für dieses Thema) |
 | `src/41-context.js`, `src/43-keysof.js`, Konstante `VOWELS`, Hilfeseite | nicht gelesen |
 
 ## Hinweise

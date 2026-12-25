@@ -16,7 +16,7 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | `src/49-generic.js` (`convertGeneric`), `src/41-context.js` (`CTX`) | vollständig (Stand `main`, 06.12.2026) |
 | `src/43-keysof.js` (Blob `2470fb3f`), `src/47-interface.js` (Blob `e9f3efbe`, Stelle von `POSTPROCESS`) | vollständig (06.12.2026) |
 | `src/32-cyrillic-kartvelian.js` (Karte `cnr`) | Ausschnitt (nur Suchausschnitt) |
-| `docs/urs-1.8.5/varianten.md` | vollständig (Stand `main`, 06.12.2026) |
+| `docs/urs/varianten/varianten.md` | vollständig (Stand `main`, 06.12.2026) |
 | `docs/urs-1.8.4/akzent-slawisch.md` | vollständig |
 | [eurphon.info](https://eurphon.info/) | Ausschnitt (Startseite gelesen; kein Eintrag für Montenegrinisch; Serbisch (Standard Ekavian) ist vorhanden) |
 | languages.fandom.com, worldlanguages.fandom.com (Seite „Montenegrin“) | nicht gelesen (Abruf fehlgeschlagen) |
@@ -50,7 +50,7 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 | M13 | Großschreibung: `Q` und `Qu` → Кв, `QU` → КВ, `X` → Кс, `W` → В, `Y` → Ј oder И nach M12; in Wörtern aus lauter Großbuchstaben `Q` → КВ, `X` → КС. | bestätigt | 05.12.2026 |
 | M14 | Je Zeile zwei bis drei Beispiele (Regel B10 in `docs/urs-allgemein/urs-beispiele.md`, eingetragen mit PR #342 am 08.12.2026; gilt für neue und überarbeitete Tabellen). | bestätigt, als B10 eingetragen | 05.12.2026 |
 | M15 | Die Großschreibung der Digraphe nach M9 (auch `lJ`, `nJ`, `dŽ`) und von `Q` und `X` in Wörtern aus Großbuchstaben (M13) setzt je Schema eine Vorverarbeitung und eine Nachbearbeitung um (Konverter nach Schematyp, Nachbearbeitung nach Schema-Id); `convertGeneric` bleibt unverändert. Das gilt für `cnr` und für `sr`, `bs` und `mk` (S3, K5), später für `bsc` (Serbisch, Bosnisch, Kroatisch); `bsc` bildet dann auch `q`, `w`, `x`, `y` nach M11 und M12 ab (Weg A). Andere Schemata bleiben unverändert. | bestätigt (Wortlaut neu gefasst 06.12.2026, Option 1); bisheriger Wortlaut („Schalter in `convertGeneric`“) in Commit `81525df`; das Verhalten nach M9 und M13 bleibt wie bestätigt | 06.12.2026 |
-| M16 | Zeitpunkt (Option 2, nach S3 angepasst): In 1.8.4 bekommt `cnr` eine eigene Karte (`SCHEMES.sr.map` plus `q w x y` nach M11 und M12) und das Verhalten aus M15; ebenso `sr`, `bs` und `mk` (`q w x y` nach M11 und M12; `sr` und `bs` zusätzlich `tj` und `cj`, `mk` zusätzlich `ǵ` und `ḱ`). In 1.8.5 übernimmt `bsc` Karte und Nachbearbeitung von `sr` und `bs` (`docs/urs-1.8.5/`), `cnr` baut dann auf `SCHEMES.bsc.map` auf. | bestätigt (Wortlaut neu gefasst 06.12.2026, Option 1); bisheriger Wortlaut („`sr` und `bs` bleiben in 1.8.4 unverändert“, „Schalter“) in Commit `64e2d95`; Zeitpunkt nach S3 | 06.12.2026 |
+| M16 | Zeitpunkt (Option 2, nach S3 angepasst): In 1.8.4 bekommt `cnr` eine eigene Karte (`SCHEMES.sr.map` plus `q w x y` nach M11 und M12) und das Verhalten aus M15; ebenso `sr`, `bs` und `mk` (`q w x y` nach M11 und M12; `sr` und `bs` zusätzlich `tj` und `cj`, `mk` zusätzlich `ǵ` und `ḱ`). In 1.8.5 übernimmt `bsc` Karte und Nachbearbeitung von `sr` und `bs` (`docs/urs/bosnisch-serbisch-kroatisch/`), `cnr` baut dann auf `SCHEMES.bsc.map` auf. | bestätigt (Wortlaut neu gefasst 06.12.2026, Option 1); bisheriger Wortlaut („`sr` und `bs` bleiben in 1.8.4 unverändert“, „Schalter“) in Commit `64e2d95`; Zeitpunkt nach S3 | 06.12.2026 |
 | M17 | Folgen von M6 bekannt und gewollt: Für zwei einzelne Buchstaben statt ś, ź, ć braucht es den Trenner `\` (`s\jutra` → сјутра, `c\jelina` → цјелина; F7, F11). ś und ź über den Akut (`s´`) ergeben dieselbe Ausgabe wie `ś` (с plus U+0301), es gibt keine Kollision (F8). | bestätigt | 06.12.2026 |
 
 ## Offene Punkte
@@ -60,5 +60,5 @@ Zeichentabellen: `montenegrinisch-zeichenliste.md`. Fragen und Widersprüche: `m
 - Link zum Bearbeiten der Tabelle auf GitHub: nicht belegt; Layout von Zeichenliste und App im Browser am 06.12.2026 geprüft und bestätigt.
 - Ids, Schemadateien in `src/`, App-Beispiele (genau drei), Hinweise, Tests: Code und Tests brauchen eine eigene Bestätigung.
 - Regel B10 in `docs/urs-allgemein/urs-beispiele.md`: eigener Branch und PR, die Datei wird vorher neu gelesen.
-- 1.8.5: Entscheidung zu `bsc` (M15, M16) kommt nach `docs/urs-1.8.5/` (D12 in `varianten.md`, neue Datei `bsc.md`) und in ein neues Issue.
+- 1.8.5: Entscheidung zu `bsc` (M15, M16) kommt nach `docs/urs/bosnisch-serbisch-kroatisch/` (D12 in `varianten.md`, neue Datei `bsc.md`) und in ein neues Issue.
 - Hinweistext der App zum Trenner `\` bei Montenegrinisch: nicht entschieden.
