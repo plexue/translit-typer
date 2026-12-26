@@ -19,7 +19,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E3 | Latein | Spalte Latein = "Common transliteration" der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | i als Jotierungsersatz | `ia`, `io`, `iu` ergeben я, ё, ю, wie `ya`/`yo`/`yu` und `ja`/`jo`/`ju`. Beispiele: iolka = ёлка, iug = юг, moia = моя, soiuz = союз. | Entwurf (Nutzer, Option A) | 2026-12-26 |
-| E6 | ie | `ie` ergibt wie `ye`/`je`: е am Wortanfang, nach Vokal, ь oder ъ, sonst ье. Beispiel: iest' = есть. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E6 | ie | `ie` ergibt immer е, am Wortanfang, nach Vokal, nach Konsonant, nach ь und nach ъ. ье entsteht weiter über `ye`/`je` (J2). Beispiele: iest' = есть, uchenie = учение, ob"javlenie = объявление. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E7 | и + Vokal | Soll и vor а, о, у, е stehen, trennt der Trenner nach ER-T2: `i+a` ergibt иа (keine neue Regel). | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E8 | j nach Konsonant | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г д ж з к л м н п р с т ф х ц ч ш щ). Sonst, also am Wortanfang, nach Vokal, nach ь oder nach ъ, ergibt `j` й. Die Schlüssel `ja`, `jo`, `ju`, `je` bleiben unberührt, und `ji` nach Konsonant ergibt ьи. Beispiele: denj = день, rublj = рубль, vorobji = воробьи, semjja = семья (erstes `j` = ь, dann `ja` = я), moj = мой. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E9 | Apostroph-Normalisierung | Bei der Eingabe im Schema `ru` werden U+2019 (’) und U+2018 (‘) zu `'` normalisiert; `'` ergibt ь. Beispiele: pal’to = пальто, pis‘mo = письмо. Ob das für alle Schriften gilt, ist nicht entschieden; die Wirkung auf andere Schemata ist nicht geprüft. Wo die Normalisierung im Code liegt (Schema oder Engine), ist nicht gelesen. | Entwurf (Nutzer, Option B) | 2026-12-26 |
@@ -60,8 +60,7 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `e` | 2 | (immer) | е |
 | `ye`, `je` | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е |
 | `ye`, `je` | 2 | (immer) | ье |
-| `ie` | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е |
-| `ie` | 2 | (immer) | ье |
+| `ie` | 1 | (immer) | е |
 | `j` | 1 | `charBefore` = `konsonanten` | ь |
 | `j` | 2 | (immer) | й |
 | `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
