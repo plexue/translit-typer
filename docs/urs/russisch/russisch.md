@@ -18,8 +18,8 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E2 | Ordnername | `russisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
 | E3 | Latein | Spalte Latein = "Common transliteration" der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
-| E5 | i als Jotierungsersatz | `ia`, `io`, `iu` ergeben я, ё, ю, wie `ya`/`yo`/`yu` und `ja`/`jo`/`ju`. Beispiele: iolka = ёлка, moia = моя, soiuz = союз. | Entwurf (Nutzer, Option A) | 2026-12-26 |
-| E6 | ie | `ie` ergibt wie `ye`/`je`: е am Wortanfang, nach Vokal, ь oder ъ, sonst ье. Beispiele: iest' = есть, iug = юг (iug gehört zu E5, nicht zu `ie`). | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E5 | i als Jotierungsersatz | `ia`, `io`, `iu` ergeben я, ё, ю, wie `ya`/`yo`/`yu` und `ja`/`jo`/`ju`. Beispiele: iolka = ёлка, iug = юг, moia = моя, soiuz = союз. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E6 | ie | `ie` ergibt wie `ye`/`je`: е am Wortanfang, nach Vokal, ь oder ъ, sonst ье. Beispiel: iest' = есть. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E7 | и + Vokal | Soll и vor а, о, у, е stehen, trennt der Trenner nach ER-T2: `i+a` ergibt иа (keine neue Regel). | Entwurf (Nutzer, Option A) | 2026-12-26 |
 
 ## Quellen (Lesestand)
