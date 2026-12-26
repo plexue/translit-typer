@@ -2,6 +2,7 @@ function convertGeneric(text, id) {
   const sc = SCHEMES[id];
   const { map, finalSigma, noCase, upper } = sc, keys = keysOf[id], ctx = CTX[id] || {};
   text = text.replace(/[ʻʼ’‘]/g, "'");
+  text = text.replace(/[\u201C\u201D]/g, '"');
   let out = "", i = 0;
 
   while (i < text.length) {
