@@ -18,6 +18,9 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E2 | Ordnername | `russisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
 | E3 | Latein | Spalte Latein = "Common transliteration" der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
+| E5 | i als Jotierungsersatz | `ia`, `io`, `iu` ergeben я, ё, ю, wie `ya`/`yo`/`yu` und `ja`/`jo`/`ju`. Beispiele: iolka = ёлка, moia = моя, soiuz = союз. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E6 | ie | `ie` ergibt wie `ye`/`je`: е am Wortanfang, nach Vokal, ь oder ъ, sonst ье. Beispiele: iest' = есть, iug = юг (iug gehört zu E5, nicht zu `ie`). | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E7 | и + Vokal | Soll и vor а, о, у, е stehen, trennt der Trenner nach ER-T2: `i+a` ergibt иа (keine neue Regel). | Entwurf (Nutzer, Option A) | 2026-12-26 |
 
 ## Quellen (Lesestand)
 
@@ -52,6 +55,8 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `e` | 2 | (immer) | е |
 | `ye`, `je` | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е |
 | `ye`, `je` | 2 | (immer) | ье |
+| `ie` | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е |
+| `ie` | 2 | (immer) | ье |
 | `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
 | `jé`, `yé` (U+00E9) | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е + U+0301 |
 | `jé`, `yé` (U+00E9) | 2 | (immer) | ье + U+0301 |
