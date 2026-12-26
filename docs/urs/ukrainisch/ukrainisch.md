@@ -1,7 +1,18 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-11. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-urs-gruppe-15`.
-Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16. Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7; E11 bis zur Definition von `wordEnd`, #841).
+Stand: 2026-12-26. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-kopf`.
+Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16. Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7; E11: Entwurf, offen ist das Verhalten im Puffer, ER-P1, #841).
+
+## Kopf
+
+- Schema-Id: `uk`
+- Bezeichnung: Ukrainisch
+- Region: Osteuropa
+- Schriftgruppe: Kyrillisch
+- Richtung: links-nach-rechts
+- Code: Schema in `src/00-cyrillic-basis.js` (Blob `a5deb376`), Kontextregeln in `src/41-context.js` (Blob `540b656f`) und `src/42-slawisch-akzent.js` (Blob `7ed62e20`), Stand `main` 2026-12-26.
+- Ordner: `docs/urs/ukrainisch/` (AU-O2). Zeichenliste: `ukrainisch-zeichenliste.md`. Fragen: `ukrainisch-fragen.md`.
+- Region und Schriftgruppe nach `docs/urs/schemaliste/schemaliste.md` (SL3). Richtung: Annahme, wie bei `lisu`.
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -24,7 +35,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | E8 | jo, yo | `jo` und `yo` nach Konsonant: ьо nach д, т, з, с, ц, л, н (auch дз), sonst йо; am Wortanfang und nach Vokal йо; nach ь (`'`) йо. Das Verhalten ist an Vorkommen in Правопис 2019, § 8 (Ausschnitt) und § 139 angelehnt. Ersetzt J8. Beispiele: lyon = льон, syohodni = сьогодні, serjoznyy = серйозний, vorobjov = воробйов, mil'yon = мільйон. Nicht automatisch: ь nach р vor о (tr'okh = трьох). | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E9 | j | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г ґ д ж з к л м н п р с т ф х ц ч ш щ), sonst й. Die Schlüssel `ja`, `ju`, `je`, `ji`, `jo` bleiben eigene Schlüssel. Beispiele: denj = день, vijna = війна. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
 | E10 | Apostroph-Normalisierung | E9 in `russisch.md` gilt: ’, ‘, U+02BB und U+02BC werden bei der Eingabe zu `'` und ergeben ь. Das ’ der Ausgabe entsteht nur über `"`, `''` oder die Automatik (E7). Beispiel: zv’yazok = звьязок. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
-| E11 | yy | `yy` ergibt ий nur am Wortende (neue Bedingung `wordEnd`, Issue #841), sonst gilt die kürzere Eingabe. Beispiele: harnyy = гарний, Kyyiv = Київ. ий steht sonst über `yj`. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E11 | yy | `yy` ergibt ий nur am Wortende (neue Bedingung `wordEnd`, Issue #841), sonst gilt die kürzere Eingabe. Beispiele: harnyy = гарний, Kyyiv = Київ. ий steht sonst über `yj`. `wordEnd` ist in HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`) definiert (bestätigt, 2026-12-26); das Verhalten beim Tippen im Puffer (ER-P1) ist offen (#841). | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E12 | sch | `щ` entsteht nur über `shch`; `sch` entfällt. Beispiele: shchastya = щастя, schastya = счастя. `rue` und `rsk` kopieren die Tabelle von `uk`; die Folge ist nicht geprüft. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E13 | x | `x` ergibt кс. х entsteht nur über `kh`. Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E14 | ts | `ts` bekommt keine Taste. ц entsteht nur über `c`. Beispiel: cybulya = цибуля. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
@@ -35,7 +46,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 
 | Quelle | Stand |
 |---|---|
-| Wikipedia (en), Ukrainian alphabet (Abschnitte Alphabet, Letter names) | Ausschnitt |
+| Wikipedia (en), Ukrainian alphabet (Abschnitte Alphabet, Letter names) | Ausschnitt (alle 33 Buchstaben und der Apostroph, abgerufen 2026-12-26) |
 | Wikipedia (de) | nicht gelesen |
 | Omniglot | nicht gelesen |
 | Fandom (languages.fandom.com) | nicht gelesen |
@@ -47,7 +58,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 
 ## Hinweise
 
-- Für Ж, З, Ш, Щ und Ь stehen in der gelesenen Quelle keine Werte (Ausschnitt abgeschnitten); IPA und Latein bleiben "-".
+- Für Ж, З, Ш, Щ und Ь stammen IPA und Latein aus Wikipedia (en), Ukrainian alphabet (abgerufen 2026-12-26, Ausschnitt).
 - Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’.
 - Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen.
 
@@ -56,7 +67,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 ### Regeltyp 15 (Kontextfunktion)
 
 Stand: 2026-12-24. Status: Entwurf (aus `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E15, E16, E21, J8 und J10 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
-Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in Regeltyp 15 noch nicht definiert. Die Zeilen für `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji` und ihre Akzentformen folgen E7 und nutzen `charsBefore` (HS-W19).
+Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in HS-W19 definiert (bestätigt, 2026-12-26). Die Zeilen für `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji` und ihre Akzentformen folgen E7 und nutzen `charsBefore` (HS-W19).
 
 Mengen (`sets`): `vokale` = а е є и і ї о у ю я.
 
@@ -101,7 +112,7 @@ Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J
 
 ## Beispiele
 
-Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10).
+Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10). Die Ausgaben der Zeilen vom 2026-12-26 sind nicht mit der Engine berechnet (nicht belegt).
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|
@@ -131,6 +142,25 @@ Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawi
 | `b+yuro` | `бюро` | E7, Stand 2026-12-26 | Entwurf |
 | `cvyah` | `цвях` | E7, Stand 2026-12-26 | Entwurf |
 | `bur"yan` | `бур’ян` | E7, Stand 2026-12-26 | Entwurf |
+| `iak` | `іак` | E5, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `radio` | `радіо` | E5, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `piesa` | `п’єса` | E6, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `lyon` | `льон` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `syohodni` | `сьогодні` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `vorobjov` | `воробйов` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `mil'yon` | `мільйон` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `tr'okh` | `трьох` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `serjoznyy` | `серйозний` | E8 und E11, Stand 2026-12-26 | Entwurf |
+| `denj` | `день` | E9, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `vijna` | `війна` | E9, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `zv’yazok` | `звьязок` | E10, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `harnyy` | `гарний` | E11, Stand 2026-12-26 | Entwurf |
+| `Kyyiv` | `Київ` | E11, Stand 2026-12-26 | Entwurf |
+| `shchastya` | `щастя` | E12, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `schastya` | `счастя` | E12, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `Maxym` | `Максим` | E13, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `cybulya` | `цибуля` | E14, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `zv”yazok` | `зв’язок` | E15, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
 
 ## Offene Punkte
 

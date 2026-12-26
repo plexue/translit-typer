@@ -1,40 +1,40 @@
 # Ukrainisch (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt; IPA und Most common transliteration, Zeilen Ж, З, Ш, Щ, Ь nicht gelesen). Eingabe: Schema `uk` ("heute"). Beispiele fehlen ("-"). Alle Zeilen: Entwurf (2026-12-11).
+Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26).
 
-| Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
-|---|---|---|---|---|---|---|---|
-| 1 | А а | ɑ | a | a | heute: a | - | Entwurf |
-| 2 | Б б | b | b | b | heute: b | - | Entwurf |
-| 3 | В в | w, ʋ | v | v, w | heute: v, w | - | Entwurf |
-| 4 | Г г | ɦ | h | h | heute: h | - | Entwurf |
-| 5 | Ґ ґ | ɡ | g | g | heute: g | - | Entwurf |
-| 6 | Д д | d, dʲ | d | d | heute: d | - | Entwurf |
-| 7 | Е е | ɛ | e | e | heute: e | - | Entwurf |
-| 8 | Є є | jɛ, ʲɛ | ye, i.e. | ye, je, ie | heute: ye, ie; je nach J7, ie nach E6 | - | Entwurf (2026-12-26) |
-| 9 | Ж ж | - | - | zh | heute: zh | - | Entwurf |
-| 10 | З з | - | - | z | heute: z | - | Entwurf |
-| 11 | И и | ɪ̈, ɪ | y | y | heute: y | - | Entwurf |
-| 12 | І і | i | i | i | heute: i | - | Entwurf |
-| 13 | Ї ї | ji | yi, i | yi, ji | heute: yi, ji | - | Entwurf |
-| 14 | Й й | j | y, i | j | heute: j; nach Konsonant ь (E9); yy am Wortende ий (E11) | - | Entwurf (2026-12-26) |
-| 15 | К к | k | k | k | heute: k | - | Entwurf |
-| 16 | Л л | l, lʲ | l | l | heute: l | - | Entwurf |
-| 17 | М м | m | m | m | heute: m | - | Entwurf |
-| 18 | Н н | n, nʲ | n | n | heute: n | - | Entwurf |
-| 19 | О о | ɔ, o | o | o | heute: o | - | Entwurf |
-| 20 | П п | p | p | p | heute: p | - | Entwurf |
-| 21 | Р р | r, rʲ | r | r | heute: r | - | Entwurf |
-| 22 | С с | s, sʲ | s | s | heute: s | - | Entwurf |
-| 23 | Т т | t, tʲ | t | t | heute: t | - | Entwurf |
-| 24 | У у | u | u | u | heute: u | - | Entwurf |
-| 25 | Ф ф | f | f | f | heute: f | - | Entwurf |
-| 26 | Х х | x | x, kh | kh | heute: kh (h ergibt г, x ergibt кс) | - | Entwurf |
-| 27 | Ц ц | t͡s, t͡sʲ | c, ts | c | heute: c (ts hat keine Taste, E14) | - | Entwurf |
-| 28 | Ч ч | t͡ʃ | ch | ch | heute: ch | - | Entwurf |
-| 29 | Ш ш | - | - | sh | heute: sh | - | Entwurf |
-| 30 | Щ щ | - | - | shch | heute: shch, sch; sch entfällt (E12) | - | Entwurf (2026-12-26) |
-| 31 | Ь ь | - | - | ' | heute: '; auch j nach Konsonant (E9) | - | Entwurf (2026-12-26) |
-| 32 | Ю ю | ju, ʲu | yu, iu | yu, ju | heute: yu, ju | - | Entwurf |
-| 33 | Я я | jɑ, ʲɑ | ya, ia | ya, ja | heute: ya, ja | - | Entwurf |
-| 34 | ’ (U+2019, Apostroph, nicht als Buchstabe gezählt) | - | - | ", '' und Automatik (E7) | neu | myaso = м’ясо | Entwurf (2026-12-26) |
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | А а | /ɑ/ | a | `a` | - | heute: a | abetka = абетка | Entwurf (2026-12-26) |
+| 2 | Б б | /b/ | b | `b` | - | heute: b | babusya = бабуся | Entwurf (2026-12-26) |
+| 3 | В в | /w/, /ʋ/ | v | `v`, `w` | - | heute: v, w | vil = віл | Entwurf (2026-12-26) |
+| 4 | Г г | /ɦ/ | h | `h` | - | heute: h | hovoryty = говорити | Entwurf (2026-12-26) |
+| 5 | Ґ ґ | /ɡ/ | g | `g` | - | heute: g | gulya = ґуля | Entwurf (2026-12-26) |
+| 6 | Д д | /d/, /dʲ/ | d | `d` | - | heute: d | des' = десь | Entwurf (2026-12-26) |
+| 7 | Е е | /ɛ/ | e | `e` | - | heute: e | cerkva = церква | Entwurf (2026-12-26) |
+| 8 | Є є | /jɛ/, /ʲɛ/ | ye, i.e. | `ye`, `je`, `ie` | Regeltyp 15 (E7) | heute: ye, ie; je nach J7, ie nach E6 | moye = моє | Entwurf (2026-12-26) |
+| 9 | Ж ж | /ʒ/ | zh | `zh` | - | heute: zh | avzhezh = авжеж | Entwurf (2026-12-26) |
+| 10 | З з | /z/ | z | `z` | - | heute: z | zabavka = забавка | Entwurf (2026-12-26) |
+| 11 | И и | /ɪ̈/, /ɪ/ | y | `y` | - | heute: y | pysaty = писати | Entwurf (2026-12-26) |
+| 12 | І і | /i/ | i | `i` | - | heute: i | nich = ніч | Entwurf (2026-12-26) |
+| 13 | Ї ї | /ji/ | yi, i | `yi`, `ji` | Regeltyp 15 (E7) | heute: yi, ji | krayina = країна | Entwurf (2026-12-26) |
+| 14 | Й й | /j/ | y, i | `j` | Regeltyp 15 (E9, E11) | heute: j; nach Konsonant ь (E9); yy am Wortende ий (E11) | cej = цей | Entwurf (2026-12-26) |
+| 15 | К к | /k/ | k | `k` | - | heute: k | kanal = канал | Entwurf (2026-12-26) |
+| 16 | Л л | /l/, /lʲ/ | l | `l` | - | heute: l | lyty = лити | Entwurf (2026-12-26) |
+| 17 | М м | /m/ | m | `m` | - | heute: m | misto = місто | Entwurf (2026-12-26) |
+| 18 | Н н | /n/, /nʲ/ | n | `n` | - | heute: n | vahitna = вагітна | Entwurf (2026-12-26) |
+| 19 | О о | /ɔ/, /o/ | o | `o` | - | heute: o | vpodobajka = вподобайка | Entwurf (2026-12-26) |
+| 20 | П п | /p/ | p | `p` | - | heute: p | pes = пес | Entwurf (2026-12-26) |
+| 21 | Р р | /r/, /rʲ/ | r | `r` | - | heute: r | rodyna = родина | Entwurf (2026-12-26) |
+| 22 | С с | /s/, /sʲ/ | s | `s` | - | heute: s | serpen' = серпень | Entwurf (2026-12-26) |
+| 23 | Т т | /t/, /tʲ/ | t | `t` | - | heute: t | dodatok = додаток | Entwurf (2026-12-26) |
+| 24 | У у | /u/ | u | `u` | - | heute: u | didus' = дідусь | Entwurf (2026-12-26) |
+| 25 | Ф ф | /f/ | f | `f` | - | heute: f | foto = фото | Entwurf (2026-12-26) |
+| 26 | Х х | /x/ | x, kh | `kh` | - | heute: kh (h ergibt г, x ergibt кс) | khvoryj = хворий | Entwurf (2026-12-26) |
+| 27 | Ц ц | /t͡s/, /t͡sʲ/ | c, ts | `c` | - | heute: c (ts hat keine Taste, E14) | cukor = цукор | Entwurf (2026-12-26) |
+| 28 | Ч ч | /t͡ʃ/ | ch | `ch` | - | heute: ch | rukavychka = рукавичка | Entwurf (2026-12-26) |
+| 29 | Ш ш | /ʃ/ | sh | `sh` | - | heute: sh | shafa = шафа | Entwurf (2026-12-26) |
+| 30 | Щ щ | /ʃt͡ʃ/ | shch | `shch` | - | heute: shch, sch; sch entfällt (E12) | borshch = борщ | Entwurf (2026-12-26) |
+| 31 | Ь ь | /ʲ/ | ʹ | `'` | Regeltyp 15 (E9) | heute: '; auch j nach Konsonant (E9) | kin' = кінь | Entwurf (2026-12-26) |
+| 32 | Ю ю | /ju/, /ʲu/ | yu, iu | `yu`, `ju` | Regeltyp 15 (E7) | heute: yu, ju | klyuch = ключ | Entwurf (2026-12-26) |
+| 33 | Я я | /jɑ/, /ʲɑ/ | ya, ia | `ya`, `ja` | Regeltyp 15 (E7) | heute: ya, ja | ya = я | Entwurf (2026-12-26) |
+| 34 | ’ (U+2019, Apostroph, nicht als Buchstabe gezählt) | - | ʺ | `"`, `''` | Regeltyp 15 (E7) | neu | myaso = м’ясо | Entwurf (2026-12-26) |
