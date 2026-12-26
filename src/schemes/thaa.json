@@ -66,12 +66,25 @@
     "vowels": "ަާިީުޫެޭޮޯ",
     "sukun": "ް",
     "alifu": "އ",
-    "separator": "\\"
+    "separator": "\\",
+    "prenasal": {
+      "char": "ނ",
+      "marks": [
+        "n'",
+        "m'"
+      ],
+      "before": [
+        "b",
+        "dh",
+        "g",
+        "d"
+      ]
+    }
   },
   "examples": [
     "dhivehi",
     "hurihaa",
     "islaam"
   ],
-  "notes": "Die Eingabe ist lateinisch; Groß- und Kleinschreibung unterscheidet (zum Beispiel `Th` und `th`); `Gh` und `Zh` gelten auch klein (`gh`, `zh`, DV8). · Ein Konsonant ohne folgenden Vokal bekommt Sukun, ein Vokal ohne Konsonant steht auf Alifu. · `'` ergibt Alifu mit Sukun; `\\` trennt Eingaben. · Überschneiden sich Eingaben (`gn`, `lh`, `sh`, `th`, `dh`, `kh`, `gh`, `zh`), trennt `\\` sie. · Vornasalierung (r12a): ނ steht vor einem Verschlusslaut ohne Vokalzeichen und ohne Sukun. Das Schema erzeugt dort ން; Wörter wie ކަނޑު sind nicht erzeugbar. · Die IPA-Werte der Quellen weichen bei ނ ށ ޡ ab; die Liste folgt bei ނ und ށ WP ([n], [ʂ]) und bei ޡ Wiktionary ([zˤ]) (siehe `dhivehi-zeichenliste.md`, Offene Punkte); für ަ ާ ޮ ޯ gilt DV3 (DV6). · ޱ ist nach Wiktionary ein veralteter Laut."
+  "notes": "Die Eingabe ist lateinisch; Groß- und Kleinschreibung unterscheidet (zum Beispiel `Th` und `th`); `Gh` und `Zh` gelten auch klein (`gh`, `zh`, DV8). · Großbuchstaben ohne eigenen Schlüssel werden wie ihre Kleinform umgesetzt (DV10); vorhandene Großschlüssel bleiben exakt (DV8). · Ein Konsonant ohne folgenden Vokal bekommt Sukun, ein Vokal ohne Konsonant steht auf Alifu. · `'` ergibt Alifu mit Sukun, außer in `n'` und `m'` direkt vor `b`, `d`, `dh` oder `g` (DV13); `\\` trennt Eingaben. · Überschneiden sich Eingaben (`gn`, `lh`, `sh`, `th`, `dh`, `kh`, `gh`, `zh`), trennt `\\` sie. · Vornasalierung (r12a): ނ steht vor ބ ދ ޑ ގ ohne Vokalzeichen und ohne Sukun. Eingabe: `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` (DV13, nach Malé Latin); `kan'du` ergibt ކަނޑު. · Die IPA-Werte der Quellen weichen bei ނ ށ ޡ ab; die Liste folgt bei ނ und ށ WP ([n], [ʂ]) und bei ޡ Wiktionary ([zˤ]) (siehe `dhivehi-zeichenliste.md`, Offene Punkte); für ަ ާ ޮ ޯ gilt DV3 (DV6). · ޱ ist nach Wiktionary ein veralteter Laut."
 }

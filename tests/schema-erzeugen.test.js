@@ -126,6 +126,25 @@ test("Schema erzeugen: Regeltyp 16, fehlerhafte Parameter werden gemeldet (SS-F3
   assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Trenner", "| Trenner | Backslash | Z | Entwurf |") }), mitThaana()), /Parameter Trenner nicht lesbar/));
 });
 
+const REGELN16V = REGELN16.concat(["| Vornasalierung | Zeichen der Zeile 8; Ausl\u00f6ser `n'` und `m'` direkt vor den Eingaben der Zeilen 1 und 2 | Z | Entwurf |"]);
+const mitThaanaV = () => liste(zeile(1, "K", "`k`", "-"), zeile(2, "L", "`l`", "-"), zeile(3, "A", "`a`", "-"), zeile(4, "E", "`e`", "-"), zeile(5, "S", "-", "Regeltyp 16 (Test, Sukun)"), zeile(6, "I", "-", "Regeltyp 16 (Test, Alifu)"), zeile(7, "Q", "`'`", "-"), zeile(8, "N", "-", "Regeltyp 16 (Test, Vornasalierung)"));
+
+test("Schema erzeugen: Regeltyp 16, Vornasalierung ergibt rules.prenasal (SS-F37, DV13)", () => {
+  const r = erzeugeSchema(thema({ regeln: REGELN16V }), mitThaanaV());
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.schema.rules, { consonants: "KL", vowels: "AE", sukun: "S", alifu: "I", separator: "\\", prenasal: { char: "N", marks: ["n'", "m'"], before: ["k", "l"] } });
+  assert.deepEqual(Object.keys(r.schema.rules), ["consonants", "vowels", "sukun", "alifu", "separator", "prenasal"]);
+  assert.deepEqual(Object.keys(r.schema.map), ["k", "l", "a", "e", "'"]);
+});
+
+test("Schema erzeugen: Regeltyp 16, fehlerhafte Vornasalierung wird gemeldet (SS-F37)", () => {
+  const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
+  const ersetze = (neu) => REGELN16V.map((x) => x.startsWith("| Vornasalierung |") ? neu : x);
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("| Vornasalierung | nichts | Z | Entwurf |") }), mitThaanaV()), /Parameter Vornasalierung nicht lesbar/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("| Vornasalierung | Zeichen der Zeile 9; Ausl\u00f6ser `n'` direkt vor den Eingaben der Zeilen 1 | Z | Entwurf |") }), mitThaanaV()), /nennt Zeile 9,/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("| Vornasalierung | Zeichen der Zeile 8; Ausl\u00f6ser `n'` direkt vor den Eingaben der Zeilen 5 | Z | Entwurf |") }), mitThaanaV()), /Zeile 5 ohne genau eine Eingabe/));
+});
+
 test("Schema erzeugen: examples sind die Eingaben, notes die Hinweise mit Mittelpunkt (SS-F25, SS-F30)", () => {
   const t = thema({ beispiele: ["| `ab` | AB | q | Annahme |", "| `c d` | CD | q | Annahme |"] });
   const r = erzeugeSchema(t, einfach());
@@ -253,7 +272,7 @@ test("thaa: Schemadatei entspricht der URS (HS-W3, SS-F36, SS-F37, DV8)", () => 
   assert.equal(map["'"], "\u0787\u07b0");
   assert.equal(r.schema.rtl, true);
   assert.equal(r.schema.ruleType, 16);
-  assert.deepEqual(r.schema.rules, { consonants: bereich(0x780, 0x786) + bereich(0x788, 0x7a5) + "\u07b1", vowels: bereich(0x7a6, 0x7af), sukun: "\u07b0", alifu: "\u0787", separator: "\\" });
+  assert.deepEqual(r.schema.rules, { consonants: bereich(0x780, 0x786) + bereich(0x788, 0x7a5) + "\u07b1", vowels: bereich(0x7a6, 0x7af), sukun: "\u07b0", alifu: "\u0787", separator: "\\", prenasal: { char: "\u0782", marks: ["n'", "m'"], before: ["b", "dh", "g", "d"] } });
   assert.equal(r.schema.examples.length, 3);
   assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
   assert.ok(!("markdownReserved" in r.schema));
