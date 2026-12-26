@@ -1,7 +1,7 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-26. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-kopf`.
-Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16. Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7; E11: Entwurf, offen ist das Verhalten im Puffer, ER-P1, #841).
+Stand: 2026-12-26. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-zeichenliste`.
+Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17. Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7; E11: Entwurf, offen ist das Verhalten im Puffer, ER-P1, #841).
 
 ## Kopf
 
@@ -41,6 +41,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | E14 | ts | `ts` bekommt keine Taste. ц entsteht nur über `c`. Beispiel: cybulya = цибуля. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E15 | Anführungszeichen | E10 in `russisch.md` gilt: U+201D (”) und U+201C (“) werden zu `"` normalisiert und ergeben ’. Die Wirkung auf andere Schemata ist nicht geprüft. Beispiel: zv”yazok = зв’язок. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
 | E16 | Jotierung und Akzent | Die Regeln bleiben in `docs/urs/akzent-slawisch/akzent-slawisch.md`; `ukrainisch.md` verlinkt nur darauf. E5 (`ia`, `io`, `iu`), E6 und E8 ändern J5 (für `ie`) und J8; der Eintrag dazu ist J12 in `akzent-slawisch.md`. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E17 | Zeichenliste und Generator | Die Zeilen für `'` (31) und `"`, `''` (34) haben die Regel "-", weil die Tabelle des Regeltyps 15 keinen Schlüssel dafür hat (HS-W5 (1)); das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33. `x` → кс steht als eigene Zeile 35 (E13). Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 
 ## Quellen (Lesestand)
 

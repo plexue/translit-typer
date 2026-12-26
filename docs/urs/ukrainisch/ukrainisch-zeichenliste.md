@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26).
+Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -34,7 +34,8 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 | 28 | Ч ч | /t͡ʃ/ | ch | `ch` | - | heute: ch | rukavychka = рукавичка | Entwurf (2026-12-26) |
 | 29 | Ш ш | /ʃ/ | sh | `sh` | - | heute: sh | shafa = шафа | Entwurf (2026-12-26) |
 | 30 | Щ щ | /ʃt͡ʃ/ | shch | `shch` | - | heute: shch, sch; sch entfällt (E12) | borshch = борщ | Entwurf (2026-12-26) |
-| 31 | Ь ь | /ʲ/ | ʹ | `'` | Regeltyp 15 (E9) | heute: '; auch j nach Konsonant (E9) | kin' = кінь | Entwurf (2026-12-26) |
+| 31 | Ь ь | /ʲ/ | ʹ | `'` | - | heute: '; ь nach Konsonant entsteht auch über `j` (E9, Zeile 14) | kin' = кінь | Entwurf (2026-12-26) |
 | 32 | Ю ю | /ju/, /ʲu/ | yu, iu | `yu`, `ju` | Regeltyp 15 (E7) | heute: yu, ju | klyuch = ключ | Entwurf (2026-12-26) |
 | 33 | Я я | /jɑ/, /ʲɑ/ | ya, ia | `ya`, `ja` | Regeltyp 15 (E7) | heute: ya, ja | ya = я | Entwurf (2026-12-26) |
-| 34 | ’ (U+2019, Apostroph, nicht als Buchstabe gezählt) | - | ʺ | `"`, `''` | Regeltyp 15 (E7) | neu | myaso = м’ясо | Entwurf (2026-12-26) |
+| 34 | ’ (U+2019, Apostroph, nicht als Buchstabe gezählt) | - | ʺ | `"`, `''` | - | neu; das ’ der Automatik (E7) steht in den Zeilen 8, 13, 32 und 33 | myaso = м’ясо | Entwurf (2026-12-26) |
+| 35 | кс (zwei Buchstaben, nicht als Buchstabe gezählt) | - | x | `x` | - | heute: x (E13); х entsteht nur über `kh` (Zeile 26) | Maxym = Максим | Entwurf (2026-12-26) |
