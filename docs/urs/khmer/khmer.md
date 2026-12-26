@@ -44,31 +44,61 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 
 ## Vokaltabelle (Entwurf)
 
-Stand 2026-12-16, Status je Zeile: Entwurf. Die Eingabenamen sind ein Vorschlag, nicht entschieden (Frage: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai, siehe offene Punkte). Die Reihe richtet sich nach dem Vokalwert (E9). Die IPA-Werte stammen aus Wikipedia (Khmer script), die ASCII-Namen aus GD (Geographic Department).
+Stand 2026-12-26. Status je Zeile: Entwurf, keine Bestätigung der Eingabenamen; E12 bleibt offen. Grundlage: Huffman Kapitel II und die vom Nutzer bereitgestellten Bilder zu Kapitel IV, Chart 1 bis 4. Die lateinischen Eingaben sind ein eigener Vorschlag, nicht Huffmans Originalschreibung.
 
-| Zeichen | a-Reihe IPA | o-Reihe IPA | Eingabe a-Reihe | Eingabe o-Reihe | Quellenlage |
-|---|---|---|---|---|---|
-| ា | aː | iːə | `aa` | `ea` | Wikipedia, GD |
-| ិ | ə, e | ɨ, i | `e` | `i` | Wikipedia, GD, Sok |
-| ី | ej | iː | `ei` | `ii` | alle Quellen übereinstimmend |
-| ឹ | ə | ɨ | `oe` | `ue` | Wikipedia, GD |
-| ឺ | əː | ɨː | `eu` | `ueu` | Wikipedia, GD |
-| ុ | o | u | `o` | `u` | Wikipedia, GD, Sok, Huffman |
-| ូ | oː | uː | `ou` | `uu` | Wikipedia, GD, Huffman |
-| ួ | uə | uə | `uo` | `uo` | Wikipedia, GD |
-| ើ | aə | əː | `aeu` | `eu` | Wikipedia, GD; Kollision mit ឺ (a-Reihe `eu`) |
-| ឿ | ɨə | ɨə | `oea` | `oea` | Wikipedia, GD |
-| ៀ | iə | iə | `ie` | `ie` | Wikipedia, GD |
-| េ | eː | eː | `e` | `e` | Wikipedia, GD, Sok (beide Reihen gleich); Huffman unlesbar |
-| ែ | ae | ɛː | `ae` | `eae` | Wikipedia, GD |
-| ៃ | aj | ej | `ai` | `ey` | GD, Sok, Huffman; die IPA-Spalte bei Wikipedia ist vertauscht |
-| ោ | ao | oː | `ao` | `ou` | Wikipedia, GD; `ou` kollidiert mit ូ (a-Reihe) |
-| ៅ | aɨ | əɨ | `au` | `ov` | Wikipedia, GD; Huffman `aw`/`iw` |
+Vorgeschlagene ASCII-Regel: ɨ = `eu`, ə = `oe`, ɑ = `ar`, ɔ = `or`, ɛ = `eae`; Länge durch Doppelung des ersten Buchstabens (E7). Gleiter ay, aw, əy, əw, ɨy, ɨw werden als Vokal plus Auslaut `y` oder `w` behandelt, nicht als eigene Kerne.
 
-Hinweise zur Tabelle:
-- Die Namen sind noch ohne Doppelung nach E7. Zu klären ist, wie lange und kurze Formen unterschieden werden (GD kennt keine Doppelung).
-- Inhärenter Vokal: ɑː (a-Reihe) und ɔː (o-Reihe) sind von aː (ា) und oː (ោ) verschieden (Wikipedia, Khmer language; Huffman führt zwei `aa` unter den langen Vokalen). Namen offen.
-- Kontextwerte (bei Auslaut oder Diakritikum, nach Huffman Kapitel IV und VII): ុំ `om`/`um`, ាំ `am`/`om`, ំ `am`/`um`, ះ `ah`/`eh`, ិះ `eh`/`ih`, ុះ `oh`/`uh`, ោះ `ah`/`uh`. Sie gehören in die Silbenregeln, nicht in diese Tabelle.
+### Lange Vokale und Diphthonge (20)
+
+| Lautwert (Huffman-Zeichen normalisiert) | Eingabe (Entwurf) | Beispiel | Bedeutung | Beispieleingabe (Entwurf) |
+|---|---|---|---|---|
+| ii | `ii` | /ciik/ | graben | `ciik` |
+| ee | `ee` | /leeŋ/ | spielen | `leeng` |
+| ei | `ei` | /kei/ | Erbe | `kei` |
+| ɛɛ | `eeae` | /kɛɛ/ | Kropf | `keeae` |
+| ɨɨ | `eeu` | /kɨɨ/ | wie folgt | `keeu` |
+| əə | `ooe` | /chəə/ | Holz | `chooe` |
+| əɨ | `oeu` | /dəɨ/ | Brache | `doeu` |
+| aa | `aa` | /taa/ | Großvater | `taa` |
+| uu | `uu` | /kuu/ | Paar | `kuu` |
+| oo | `oo` | /koo/ | Kuh | `koo` |
+| ou | `ou` | /kou/ | umrühren | `kou` |
+| ɔɔ | `oor` | /kɔɔ/ | stumm | `koor` |
+| ɑɑ | `aar` | /kɑɑ/ | Hals | `kaar` |
+| iə | `ia` | /tiəp/ | Schüssel | `tiap` |
+| ɨə | `eua` | /tɨə/ | Zwerg | `teua` |
+| uə | `ua` | /kuə/ | Hülse | `kua` |
+| ae | `ae` | /kmae/ | Khmer | `kmae` |
+| aə | `aoe` | /baə/ | wenn | `baoe` |
+| ao | `ao` | /kao/ | rasieren | `kao` |
+| ɔə | `ora` | nicht gelesen | offen | offen |
+
+### Kurze Vokale (8)
+
+| Lautwert | Eingabe (Entwurf) |
+|---|---|
+| i | `i` |
+| e | `e` |
+| ɨ | `eu` |
+| ə | `oe` |
+| a | `a` |
+| ɑ | `ar` |
+| u | `u` |
+| o | `o` |
+
+### Kurze Diphthonge (3)
+
+| Lautwert | Eingabe (Entwurf) | Beispiel | Bedeutung | Beispieleingabe (Entwurf) |
+|---|---|---|---|---|
+| ĕə | `ea` | /leəq/ | Gummilack | `leaq` |
+| ŏə | `oa` | /toəp/ | Heer | `toap` |
+| ŭə | `ue` | /yŭəl/ | verstehen | `yuel` |
+
+Offene Punkte im Entwurf:
+- `ua` gilt für das lange /uə/, das kurze /ŭə/ bekommt deshalb `ue`.
+- `ooe`, `oeu` und `eua` beginnen mit den Namen anderer Vokale (`oo`, `oe`, `eu`); die Eingabe braucht längste Übereinstimmung zuerst.
+- /ɔə/ hat keinen belegten Beispielwert, das Beispiel fehlt.
+- Die Betonung (betont gegen unbetont) bestimmt /eq/ gegen /e/ und /oq/ gegen /o/ und kommt nur über das Wörterbuch.
 
 ## Testwörter Silbeneingabe (Entwurf)
 
