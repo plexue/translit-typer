@@ -72,6 +72,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | E56 | Anlaut-i in Karo | `i` am Wortanfang ergibt ᯤ (U+1BE4), den Buchstaben I wie in Toba; Beleg: Unicode N3320r 7.1 (Karo-Alphabet führt i als eigenen Buchstaben); ᯀ plus ᯪ ist laut Kozok-Kurs Lektion 13 eine optionale Schreibung und wird nicht erzeugt | bestätigt (Nutzer, Option A; Quelle N3320r 7.1) | 2026-12-26 |
 | E57 | h am Silbenende in Pakpak-Dairi | `h` am Silbenende ergibt ᯱ (U+1BF1); Beleg: Kozok-Kurs Lektion 7 (ᯱ nur in Simalungun, Pakpak und Karo; Beispiel *podah* in Pakpak: ᯇᯨᯑᯱ); r12a nennt ᯱ für Pakpak nicht; ersetzt die Fassung ᯀ mit Pangolat vom selben Tag | bestätigt (Nutzer, Option A) | 2026-12-26 |
 | E58 | k in Angkola-Mandailing | `ka` ergibt am Silbenanfang ᯄ᯦ (U+1BC4 + U+1BE6) wie in Toba (E5); k am Silbenende ergibt ᯄ (U+1BC4) mit Pangolat; ᯂ wird für Angkola-Mandailing nicht erzeugt (anders als Toba, E12); Beleg: r12a (Mandailing: ᯄ für k nur am Silbenende, ᯄ᯦ am Silbenanfang) | bestätigt (Nutzer, Option A) | 2026-12-26 |
+| E59 | Anlautvokale in Pakpak-Dairi, Angkola-Mandailing und Simalungun a | `a` am Wortanfang ergibt in Pakpak-Dairi und Angkola-Mandailing ᯀ (U+1BC0), `i` ergibt ᯤ (U+1BE4), `u` ergibt ᯥ (U+1BE5) wie in Toba; Simalungun `a` ergibt ᯁ (U+1BC1, E30); ᯀ plus Vokalzeichen ist laut r12a und Kozok-Kurs Lektion 13 gleichwertig und wird nicht erzeugt; Beleg: r12a (ᯤ und ᯥ für alle Sprachen), Unicode N3320r 7.5 (Mandailing-Alphabet führt i und u); das Pakpak-Alphabet in N3320r ist nicht gelesen | Annahme (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 
 ## Hinweise
 
@@ -88,12 +89,12 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 
 - Virama: ᯲ (Pangolat) in Toba, Angkola-Mandailing und Pakpak-Dairi, ᯳ (Panongonan) in Karo und Simalungun; es steht hinter einem Konsonanten ohne Vokal (Entwurf, aus dem Code `src/22-nusantara.js`).
 - Endzeichen: ng ergibt ᯰ nur am Silbenende (alle Varianten, E51); vor einem Vokal gilt der Buchstabe ᯝ (nga). h am Silbenende ergibt in Toba und Angkola-Mandailing ᯄ mit Pangolat (E14, E52, Annahme); k am Silbenende ergibt in Toba ᯂ mit Pangolat (E12) und in Angkola-Mandailing ᯄ mit Pangolat (E58); ᯱ wird in Karo, Simalungun und Pakpak-Dairi erzeugt (E52, E57), in Toba und Angkola-Mandailing nicht (Entwurf; Toba nach `bbc`).
-- Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf); Karo o: Träger ᯀ plus ᯭ (E48), Karo u: ᯥ (E48), Karo i: ᯤ (E56); Simalungun i: ᯤ (E49), u: ᯥ (E53), o: Träger ᯀ plus ᯬ (E55).
+- Anlautvokale: a, i, u ergeben ᯀ, ᯤ, ᯥ (Toba; Entwurf); Karo o: Träger ᯀ plus ᯭ (E48), Karo u: ᯥ (E48), Karo i: ᯤ (E56); Simalungun i: ᯤ (E49), u: ᯥ (E53), o: Träger ᯀ plus ᯬ (E55); Pakpak-Dairi und Angkola-Mandailing: a ᯀ, i ᯤ, u ᯥ wie Toba (E59); Simalungun a: ᯁ (E30, E59).
 - Trenner: `\` trennt Silben (Entwurf).
 
 ## Quellen und Lesestand
 
-| Quelle | Lesestand (2026-12-21) |
+| Quelle | Lesestand |
 |---|---|
 | https://de.wikipedia.org/wiki/Batak_(Schrift) | vollständig |
 | https://www.unicode.org/Public/UCD/latest/charts/nameslist/1bc0/ | vollständig |
@@ -113,7 +114,7 @@ Auftrag des Nutzers (2026-12-21): "URS Batak: Lege die benötigten Dateien an. W
 | `src/22a-batak.js` | vollständig |
 | `src/22-nusantara.js` | vollständig |
 | `src/47l-variants.js`, `src/35m-xiaoerjing.js` | Ausschnitt (Codesuche) |
-| Kozok-Kurs | nicht gelesen |
+| Kozok-Kurs, übrige Lektionen (außer 5 bis 13) | nicht gelesen |
 
 ## Offene Punkte
 
