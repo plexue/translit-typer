@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-26 (DV15 neu, 2026-12-26; DV14 neu, 2026-12-26; DV13 neu, 2026-12-25; DV12 neu, 2026-12-25; DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-26 (DV16 neu, 2026-12-26; DV15 neu, 2026-12-26; DV14 neu, 2026-12-26; DV13 neu, 2026-12-25; DV12 neu, 2026-12-25; DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -45,6 +45,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV13 | Wie wird ނ ohne Vokalzeichen und ohne Sukun (Vornasalierung) eingegeben? | `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` ergibt ނ ohne Diakritikum; danach folgt der Konsonant (`kan'du` ergibt ކަނޑު). In dieser Folge gilt DV12 nicht. Nach Malé Latin (Wikipedia (en), Ausschnitt). Jede Kombination von `n'` und `m'` mit den vier Konsonanten gilt (Annahme). Der Code (`convertThaana`) erzeugt dort heute etwas anderes und folgt nach der URS (#781). | bestätigt (Nutzer, Option B) | 2026-12-25 |
 | DV14 | Bildet das Schema die Verdopplung mit Alifu (Alifu mit Sukun vor dem Konsonanten) über doppelte Buchstaben ab? | Nein: Nur `'` (Zeichenliste Zeile 51) ergibt Alifu mit Sukun; eine automatische Verdopplung aus doppelten Buchstaben gibt es nicht. Die Quellen widersprechen sich (r12a: Verdopplung vor dem Konsonanten; Wikivoyage und Omniglot: "eh" oder "h" am Wortende), alle nur als Ausschnitt gelesen. | bestätigt (Nutzer, Option A) | 2026-12-26 |
 | DV15 | Wo wird der Konverter für Regeltyp 16 umgesetzt? | In #653, zusammen mit dem Lader: Beide lesen dieselbe Schemadatei `src/schemes/thaa.json` (`ruleType` 16, `rules`, `map`). Ein eigenes Issue und ein zweiter Weg neben der Schemadatei entfallen. `convertThaana` in `src/25-near-east.js` bleibt, bis der Vergleich mit `tests/golden.json` dasselbe Verhalten zeigt (bis auf die Änderungen aus DV8, DV10, DV13). | bestätigt (Nutzer, Option A) | 2026-12-26 |
+| DV16 | Wie wählt der Lader den Konverter für `thaa`? | Nur über `ruleType` 16. `src/schemes/thaa.json` hat kein `type`; der Konvertername `thaana` aus dem Code (`CONVERTERS`) wird nicht in die Schemadatei übernommen. Der Lader ordnet `ruleType` dem Konverter zu. Der Grund: Die URS hat keine Zeile für einen Konverternamen (HS-W14, SS-F26), der Generator könnte `type` nicht aus ihr erzeugen. | bestätigt (Nutzer, Option A) | 2026-12-26 |
 
 ## Quellen (Lesestand 2026-12-24)
 
