@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Zeichenliste
 
-Stand: 2026-12-25 (Zeile 55, DV13, 2026-12-25; Zeilen 49 und 50, DV9, 2026-12-25; Zeilen 33 und 35, DV8, 2026-12-25; übrige Einträge 2026-12-24). Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
+Stand: 2026-12-26 (Offene Punkte, DV14, 2026-12-26; Zeile 55, DV13, 2026-12-25; Zeilen 49 und 50, DV9, 2026-12-25; Zeilen 33 und 35, DV8, 2026-12-25; übrige Einträge 2026-12-24). Status: Entwurf. Issue: #772. Themendatei: `dhivehi.md`.
 Quellen (ZL-B11), Lesestand 2026-12-24:
 - WP = Wikipedia (en), Thaana, Ausschnitt (Buchstaben, Vokale, IPA)
 - R12a = r12a, Dhivehi and Thaana orthography summary, Ausschnitt (Beispielwörter, IPA)
@@ -78,7 +78,7 @@ Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnu
 - IPA-Abweichungen zwischen den Quellen (entschieden, Nutzer, 2026-12-24): ނ [n] und ށ [ʂ] nach WP (Wiktionary und Wikivoyage: [n̪] und [ʃ]), ޡ [zˤ] nach Wiktionary (WP: [ðˤ]). Für ަ ާ ޮ ޯ gilt R12a (DV3, DV6).
 - ޱ: Wiktionary nennt den Laut veraltet; die Eingabe `N` bleibt im Schema.
 - Vornasalierung: Eingabe `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` ergibt ނ ohne Diakritikum (Zeile 55, DV13). Die Laufzeit (`convertThaana`) erzeugt dort heute Nasal mit Sukun, Alifu mit Sukun und den Konsonanten (DV12); ކަނޑު, ރޭގަނޑެއް und ހެނދުނެއް sind damit nicht erzeugbar, bis die Laufzeit folgt (#781).
-- Alifu mit Sukun: r12a nennt die Verdopplung vor dem Konsonanten (nach Nasal ން), Wikivoyage und Omniglot ein "eh" oder "h" am Wortende, r12a einen Glottalverschluss. Das Schema bildet nur `'` ab.
+- Alifu mit Sukun: r12a nennt die Verdopplung vor dem Konsonanten (nach Nasal ން), Wikivoyage und Omniglot ein "eh" oder "h" am Wortende, r12a einen Glottalverschluss. Das Schema bildet nur `'` ab (DV14, bestätigt, Nutzer, Option A, 2026-12-26: keine automatische Verdopplung aus doppelten Buchstaben).
 - Beispiele: Je Zeile stehen ein bis zwei Wörter statt zwei bis drei (ZL-B10); Buchstabennamen (WT) zählen als Wörter (DV4). Zeilen 15, 17, 23, 24, 27, 28, 31, 33, 35, 37 und 38 haben nur Buchstabennamen (WT) oder ein einziges Wort als Beleg; Zeile 46 hat ein Wort.
 - Zeilen 52 und 53: kein belegtes Wort mit diesem Satzzeichen gefunden (Annahme).
 - Erstquellen in Dhivehi (ZL-B12) lesen.
