@@ -22,6 +22,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E6 | ie | `ie` ergibt wie `ye`/`je`: е am Wortanfang, nach Vokal, ь oder ъ, sonst ье. Beispiel: iest' = есть. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E7 | и + Vokal | Soll и vor а, о, у, е stehen, trennt der Trenner nach ER-T2: `i+a` ergibt иа (keine neue Regel). | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E8 | j nach Konsonant | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г д ж з к л м н п р с т ф х ц ч ш щ). Sonst, also am Wortanfang, nach Vokal, nach ь oder nach ъ, ergibt `j` й. Die Schlüssel `ja`, `jo`, `ju`, `je` bleiben unberührt, und `ji` nach Konsonant ergibt ьи. Beispiele: denj = день, rublj = рубль, vorobji = воробьи, semjja = семья (erstes `j` = ь, dann `ja` = я), moj = мой. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E9 | Apostroph-Normalisierung | Bei der Eingabe im Schema `ru` werden U+2019 (’) und U+2018 (‘) zu `'` normalisiert; `'` ergibt ь. Beispiele: pal’to = пальто, pis‘mo = письмо. Ob das für alle Schriften gilt, ist nicht entschieden; die Wirkung auf andere Schemata ist nicht geprüft. Wo die Normalisierung im Code liegt (Schema oder Engine), ist nicht gelesen. | Entwurf (Nutzer, Option B) | 2026-12-26 |
 
 ## Quellen (Lesestand)
 
