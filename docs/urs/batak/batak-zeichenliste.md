@@ -113,7 +113,7 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt: ᯉ, ᯘ. Entfällt: ᯂ (E5
 
 ## Pakpak-Dairi
 
-Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ᯦, ᯱ (nicht belegt). ba wie Toba (ᯅ, F1g); Beispiel batak: ᯅᯗᯂ᯲ (id.wikipedia).
+Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ᯦. ba wie Toba (ᯅ, F1g); Beispiel batak: ᯅᯗᯂ᯲ (id.wikipedia).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -125,4 +125,4 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ�
 | 6 | ᯨ | /ə/ | ĕ | `ĕ` | - | U+1BE8 (Pakpak E); r12a; N3320r nennt es als gelegentliche Form (F1h) | kĕ: ᯂᯨ | bestätigt (Nutzer, 2026-12-22) |
 | 7 | ᯧ | /ə/ | ĕ | `ĕĕ` | - | U+1BE7; gleichwertig mit Nr. 6 (N3320r, F1h) | kĕĕ: ᯂᯧ | bestätigt (Nutzer, 2026-12-22) |
 | 8 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Beleg: r12a (auslautendes -ŋ in allen Sprachen), Hamburger Studie (E51) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
-| 9 | ᯀ | /h/ | h | `h` (am Silbenende) | Regeltyp 14 | U+1BC0 mit Pangolat (U+1BF2); ᯱ wird nicht erzeugt (E52); r12a nennt ᯱ nicht für Pakpak; Zuordnung Annahme (E57) | - | bestätigt (Nutzer, Option A, 2026-12-26); Zuordnung: Annahme |
+| 9 | ᯱ | /h/ | h | `h` (am Silbenende) | Regeltyp 14 | U+1BF1; Beleg: Kozok-Kurs Lektion 7 (ᯱ nur in Simalungun, Pakpak und Karo; Beispiel podah in Pakpak: ᯇᯨᯑᯱ); r12a nennt ᯱ für Pakpak nicht (E52, E57) | podah: ᯇᯨᯑᯱ | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L7, 2026-12-26) |
