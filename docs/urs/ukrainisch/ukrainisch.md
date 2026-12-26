@@ -1,7 +1,7 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
 Stand: 2026-12-11. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-urs-gruppe-15`.
-Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16. Die übrigen Einträge sind Entwurf oder Annahme (E7 und E11 bis zur Definition von Apostroph-Automatik und `wordEnd`, #841).
+Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16. Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7; E11 bis zur Definition von `wordEnd`, #841).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -20,7 +20,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | i + a, o, u | `ia`, `io`, `iu` bleiben іа, іо, іу (J5, J7). Keine Jotierung wie bei `ru` (E5 in `docs/urs/russisch/russisch.md`). Beispiele: iak = іак, radio = радіо. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E6 | ie | `ie` ergibt є und löst die Apostroph-Automatik aus (E7). Ersetzt J5 für `ie` (іе). Beispiel: piesa = п’єса. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
-| E7 | Apostroph | `'` ergibt ь. `"` und `''` ergeben ’ (U+2019). Automatik: ’ steht zwischen б, п, в, м, ф und `ya`/`ja`, `yu`/`ju`, `ye`/`je`, `ie`, `yi`/`ji`, wenn der Labial am Wortanfang oder nach einem Vokal steht. р löst nichts aus (bur"yan = бур’ян, burya = буря); ebenso steht nach einem Präfix-Konsonanten kein automatisches ’ (zv"yazok = зв’язок). Ein Trenner (`+` oder `\`) zwischen Labial und Vokalbuchstabe verhindert die Automatik (b+yuro = бюро). Beispiele: myaso = м’ясо, pyat' = п’ять, zdorovya = здоров’я, solovyi = солов’ї. Quelle: Правопис 2019, § 7 (Ausschnitt). | Entwurf (Nutzer) | 2026-12-26 |
+| E7 | Apostroph | `'` ergibt ь. `"` und `''` ergeben ’ (U+2019). Automatik: ’ steht zwischen б, п, в, м, ф und `ya`/`ja`, `yu`/`ju`, `ye`/`je`, `ie`, `yi`/`ji`, auch mit Akzent (`ya´`, `yá`, `yu´`, `ye´`, `yi´` und die `j`-Formen), wenn der Labial am Wortanfang, nach einem Vokal oder nach р steht. р selbst löst nichts aus (bur"yan = бур’ян, burya = буря). Nach einem anderen Konsonanten steht kein automatisches ’, auch nicht nach einem Präfix-Konsonanten (zv"yazok = зв’язок, cvyah = цвях). Ein Trenner (`+` oder `\`) zwischen Labial und Vokalbuchstabe verhindert die Automatik (b+yuro = бюро, barb+yus = Барбюс). Beispiele: myaso = м’ясо, pyat' = п’ять, zdorovya = здоров’я, solovyi = солов’ї, torfyanyy = торф’яний, verbya = верб’я, mya´so = м’я́со. Quelle: Правопис 2019, § 7 und § 138 (Ausschnitt). | bestätigt (Nutzer, Option A, 2026-12-26): `ю` als Auslöser, Labial nach р, Akzentformen; übrige Teile Entwurf (Nutzer) | 2026-12-26 |
 | E8 | jo, yo | `jo` und `yo` nach Konsonant: ьо nach д, т, з, с, ц, л, н (auch дз), sonst йо; am Wortanfang und nach Vokal йо; nach ь (`'`) йо. Das Verhalten ist an Vorkommen in Правопис 2019, § 8 (Ausschnitt) und § 139 angelehnt. Ersetzt J8. Beispiele: lyon = льон, syohodni = сьогодні, serjoznyy = серйозний, vorobjov = воробйов, mil'yon = мільйон. Nicht automatisch: ь nach р vor о (tr'okh = трьох). | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E9 | j | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г ґ д ж з к л м н п р с т ф х ц ч ш щ), sonst й. Die Schlüssel `ja`, `ju`, `je`, `ji`, `jo` bleiben eigene Schlüssel. Beispiele: denj = день, vijna = війна. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
 | E10 | Apostroph-Normalisierung | E9 in `russisch.md` gilt: ’, ‘, U+02BB und U+02BC werden bei der Eingabe zu `'` und ergeben ь. Das ’ der Ausgabe entsteht nur über `"`, `''` oder die Automatik (E7). Beispiel: zv’yazok = звьязок. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
@@ -40,7 +40,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | Omniglot | nicht gelesen |
 | Fandom (languages.fandom.com) | nicht gelesen |
 | Eurphon (eurphon.info) | nicht gelesen |
-| Правопис 2019, § 7 (2019.pravopys.net), § 8 (webpen.com.ua), § 139 (slovnyk.ua) | Ausschnitt |
+| Правопис 2019, § 7 (2019.pravopys.net), § 8 (webpen.com.ua), § 138 und § 139 (slovnyk.ua) | Ausschnitt |
 | `src/00-cyrillic-basis.js` | vollständig |
 | `src/41-context.js` | vollständig |
 | Hilfeseite | nicht gelesen |
