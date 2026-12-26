@@ -24,32 +24,35 @@ test("Jotiert Russisch: Akzentformen (J1, J10)", () => {
     ["y\u00f3", "\u0451\u0301"],
     ["jo\u00b4", "\u0451\u0301"],
     ["yo\u00b4", "\u0451\u0301"],
-    ["i\u00e1", "\u0438\u0430\u0301"],
+    ["i\u00e1", "\u044f\u0301"],
+    ["ti\u00e1", "\u0442\u0438\u0430\u0301"],
   ]);
 });
 
-test("Jotiert Russisch: je und ye folgen ruYe, ie bleibt getrennt (J2, J5)", () => {
+test("Jotiert Russisch: je und ye folgen ruYe, ie nach J11 (J2, J11)", () => {
   check("ru", [
     ["j\u00e9", "\u0435\u0301"],
     ["y\u00e9", "\u0435\u0301"],
     ["tj\u00e9", "\u0442\u044c\u0435\u0301"],
     ["aj\u00e9", "\u0430\u0435\u0301"],
-    ["i\u00e9", "\u0438\u0435\u0301"],
-    ["ie", "\u0438\u0435"],
+    ["i\u00e9", "\u0435\u0301"],
+    ["ti\u00e9", "\u0442\u0438\u0435\u0301"],
+    ["ie", "\u0435"],
     ["tie", "\u0442\u0438\u0435"],
   ]);
 });
 
-test("Jotiert Russisch: ia, iu, io bleiben getrennt, jo und yo ergeben ё, й und о nur mit Trenner (J5, J6)", () => {
+test("Jotiert Russisch: ia, iu, io, ie nach J11, jo und yo ergeben ё, й und о nur mit Trenner (J5, J6)", () => {
   check("ru", [
     ["ja", "\u044f"],
     ["ju", "\u044e"],
     ["jo", "\u0451"],
     ["yo", "\u0451"],
-    ["ia", "\u0438\u0430"],
-    ["iu", "\u0438\u0443"],
-    ["io", "\u0438\u043e"],
-    ["Ia", "\u0418\u0430"],
+    ["ia", "\u044f"],
+    ["iu", "\u044e"],
+    ["io", "\u0451"],
+    ["Ia", "\u042f"],
+    ["moia", "\u043c\u043e\u044f"],
     ["Maria", "\u041c\u0430\u0440\u0438\u0430"],
     ["Mari\\a", "\u041c\u0430\u0440\u0438\u0430"],
     ["j+o", "\u0439\u043e"],

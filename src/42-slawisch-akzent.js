@@ -40,16 +40,18 @@
     CTX[id] = ctx;
   }
   /* Jotierung bei ru und uk (#306, #313, docs/urs/akzent-slawisch/akzent-slawisch.md, J1 bis J10).
-     ia, iu und io sind keine Schluessel mehr (J5). ru: ie ergibt i und e getrennt. uk: je ergibt das Zeichen fuer je,
+     ru: ia, io, iu, ie nach J11 (E5, E6), j nach Konsonant ergibt \u044c nach E8. uk: ia, iu und io sind keine Schluessel mehr (J5); je ergibt das Zeichen fuer je,
      ie ergibt i und e getrennt, ii ergibt i und das Zeichen fuer ji (J9). Die Formen mit Akzent (ja, ju, jo, je, ji)
      werden vorkomponiert zerlegt; bei ru folgen je und ye dem Kontext je (ruYe). */
   const PRE = { a: "\u00e1", e: "\u00e9", i: "\u00ed", o: "\u00f3", u: "\u00fa" };
   const YA = "\u044f", YU = "\u044e", YE = "\u0435", YO = "\u0451", UE = "\u0454", UI = "\u0457";
   const JOT = {
     ru: {
-      plain: { ie: "\u0438\u0435" },
+      plain: { ia: "\u0438\u0430", io: "\u0438\u043e", iu: "\u0438\u0443", ie: "\u0438\u0435" },
       acc: { ja: YA, ju: YU, ya: YA, yu: YU, jo: YO, yo: YO },
-      ye: true
+      ye: true,
+      iot: true,
+      softJ: true
     },
     uk: {
       plain: { je: UE, ie: "\u0456\u0435", ii: "\u0456\u0457" },
@@ -67,6 +69,20 @@
         map[p + PRE.e] = YE + ACUTE;
         ctx[p + PRE.e] = (atStart, afterVowel, prev) => base(atStart, afterVowel, prev) + ACUTE;
       }
+    }
+    if (j.iot) {
+      const IOT = { a: [YA, "\u0438\u0430"], o: [YO, "\u0438\u043e"], u: [YU, "\u0438\u0443"], e: [YE, "\u0438\u0435"] };
+      for (const v of Object.keys(IOT)) {
+        const jot = IOT[v][0], sep = IOT[v][1];
+        const pick = (atStart, afterVowel, prev) => (atStart || afterVowel || "\u044c\u044a".includes(prev)) ? jot : sep;
+        ctx["i" + v] = pick;
+        map["i" + PRE[v]] = sep + ACUTE;
+        ctx["i" + PRE[v]] = (atStart, afterVowel, prev) => pick(atStart, afterVowel, prev) + ACUTE;
+      }
+    }
+    if (j.softJ) {
+      const KONS = "\u0431\u0432\u0433\u0434\u0436\u0437\u043a\u043b\u043c\u043d\u043f\u0440\u0441\u0442\u0444\u0445\u0446\u0447\u0448\u0449";
+      ctx.j = (atStart, afterVowel, prev) => (prev && KONS.includes(prev.toLowerCase())) ? "\u044c" : "\u0439";
     }
     SCHEMES[id].map = map;
     CTX[id] = ctx;
