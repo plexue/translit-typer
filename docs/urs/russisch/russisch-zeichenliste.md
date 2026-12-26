@@ -37,3 +37,7 @@ Stand: 2026-12-11. Status: Entwurf. Quelle: Wikipedia (en), Russian alphabet (Au
 | 31 | Э э | ɛ, e | e, è | eh | heute: eh (e ergibt э am Wortanfang und nach Vokal, sonst е) | - | Entwurf |
 | 32 | Ю ю | ju, ʲu | yu, ju | yu, ju | heute: yu, ju | - | Entwurf |
 | 33 | Я я | ja, ʲa | ya, ja | ya, ja | heute: ya, ja | - | Entwurf |
+
+## Akzent (Sammelregel)
+
+Akzentierte Vokale stehen nicht einzeln in der Liste. Regel: `´` (U+00B4) nach einem Vokal ergibt U+0301 (kombinierender Akut). Beispiele: `a´` = а́, `o´` = о́, `ja´` = я́. Entscheidung: E13 in `russisch.md`. Status: Entwurf (2026-12-26).
