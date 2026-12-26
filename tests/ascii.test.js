@@ -16,7 +16,7 @@ const ALTLASTEN = {
   "engine.js": 22377,
   "index.html": 274,
   "script.js": 38,
-  "src/00-cyrillic-basis.js": 268,
+  "src/00-cyrillic-basis.js": 267,
   "src/00a-greek.js": 75,
   "src/00b-kartvelian-armenian.js": 85,
   "src/01-indic.js": 195,
