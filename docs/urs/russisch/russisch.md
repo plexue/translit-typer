@@ -26,6 +26,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E10 | Anführungszeichen-Normalisierung | Bei der Eingabe im Schema `ru` werden U+201D (”) und U+201C (“) zu `"` normalisiert; `"` ergibt ъ. Beispiele: s”yezd = съезд, pod”ezd = подъезд. Die Wirkung auf andere Schemata ist nicht geprüft. Wo die Normalisierung im Code liegt, ist nicht gelesen. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E11 | yy | `yy` ergibt ый (direkte Zuordnung). Beispiele: solov'inyy = соловьиный, krasnyy = красный. Die vorhandenen Schlüssel `yje`/`yye` (ые) bleiben unberührt; ы + й entsteht über `yj`. Ob `yy` vor einem Vokal oder bei Großschreibung (`YY`, `Yy`) einen Konflikt mit anderen Schlüsseln hat, ist nicht geprüft. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E12 | щ | `щ` entsteht nur über `shch`. Der Schlüssel `sch` entfällt. Beispiele: schast'e = счастье (`s` = с, `ch` = ч), shchuka = щука. Das Schema `ru` hat `sch` noch (Ist-Stand); die Wirkung auf Schemata, die `ru` erben, ist nicht geprüft. | Entwurf (Nutzer) | 2026-12-26 |
+| E13 | Akzentierte Vokale | Akzentierte Vokale stehen nicht einzeln in der Zeichenliste und nicht einzeln in der Tabelle der Seite, sondern als eine Sammelregel mit drei Beispielen: `´` (U+00B4) nach einem Vokal ergibt U+0301 (kombinierender Akut). Beispiele: `a´` = а́, `o´` = о́, `ja´` = я́. Die Regel steht in `akzent-slawisch.md` (E19, E30, J2, J10), nicht gelesen. Wo die Sammelregel auf der Hilfeseite steht, ist nicht gelesen. | Entwurf (Nutzer) | 2026-12-26 |
 
 ## Quellen (Lesestand)
 
