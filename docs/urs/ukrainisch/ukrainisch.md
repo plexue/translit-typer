@@ -56,11 +56,13 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 ### Regeltyp 15 (Kontextfunktion)
 
 Stand: 2026-12-24. Status: Entwurf (aus `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E15, E16, E21, J8 und J10 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
-Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in Regeltyp 15 noch nicht definiert.
+Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in Regeltyp 15 noch nicht definiert. Die Zeilen für `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji` und ihre Akzentformen folgen E7 und nutzen `charsBefore` (HS-W19).
 
 Mengen (`sets`): `vokale` = а е є и і ї о у ю я.
 
 Mengen (`sets`), Ergänzung 2026-12-26: `konsonanten` = б в г ґ д ж з к л м н п р с т ф х ц ч ш щ; `weich` = д т з с ц л н.
+
+Mengen (`sets`), Ergänzung 2026-12-26 (E7): `labiale` = б п в м ф; `davor` = а е є и і ї о у ю я р ^ (`^` = Wortanfang).
 
 Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
 
@@ -78,8 +80,24 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `j` | 1 | `charBefore` = `konsonanten` | ь |
 | `j` | 2 | (immer) | й |
 | `yy` | 1 | `wordEnd` | ий |
+| `ya`, `ja` | 1 | `charsBefore` = `labiale`; `davor` | ’я |
+| `ya`, `ja` | 2 | (immer) | я |
+| `yu`, `ju` | 1 | `charsBefore` = `labiale`; `davor` | ’ю |
+| `yu`, `ju` | 2 | (immer) | ю |
+| `ye`, `je`, `ie` | 1 | `charsBefore` = `labiale`; `davor` | ’є |
+| `ye`, `je`, `ie` | 2 | (immer) | є |
+| `yi`, `ji` | 1 | `charsBefore` = `labiale`; `davor` | ’ї |
+| `yi`, `ji` | 2 | (immer) | ї |
+| `yá`, `já` (U+00E1) | 1 | `charsBefore` = `labiale`; `davor` | ’я + U+0301 |
+| `yá`, `já` (U+00E1) | 2 | (immer) | я + U+0301 |
+| `yú`, `jú` (U+00FA) | 1 | `charsBefore` = `labiale`; `davor` | ’ю + U+0301 |
+| `yú`, `jú` (U+00FA) | 2 | (immer) | ю + U+0301 |
+| `yé`, `jé` (U+00E9) | 1 | `charsBefore` = `labiale`; `davor` | ’є + U+0301 |
+| `yé`, `jé` (U+00E9) | 2 | (immer) | є + U+0301 |
+| `yí`, `jí` (U+00ED) | 1 | `charsBefore` = `labiale`; `davor` | ’ї + U+0301 |
+| `yí`, `jí` (U+00ED) | 2 | (immer) | ї + U+0301 |
 
-Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht nicht in der Tabelle: Ihre Bedingung (Labial am Wortanfang oder nach Vokal, dann `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji`) ist in Regeltyp 15 nicht belegt; offen. Groß- und Kleinschreibung beim Zeichen davor ist gleich.
+Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Labial, davor steht ein Vokalbuchstabe, р oder der Wortanfang. Ein Trenner hebt die Bedingung auf. Groß- und Kleinschreibung beim Zeichen davor ist gleich.
 
 ## Beispiele
 
@@ -102,6 +120,17 @@ Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawi
 | `j+o` | `й` + `о` (J7) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
 | `yá`, `yú`, `yé`, `yí` | wie `ya´`, `yu´`, `ye´`, `yi´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
 | Nichtvokal (auch `ь`, `’`) + `´` | `´` bleibt loses Zeichen | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `myaso` | `м’ясо` | E7, Stand 2026-12-26 | Entwurf |
+| `pyat'` | `п’ять` | E7, Stand 2026-12-26 | Entwurf |
+| `zdorovya` | `здоров’я` | E7, Stand 2026-12-26 | Entwurf |
+| `solovyi` | `солов’ї` | E7, Stand 2026-12-26 | Entwurf |
+| `pyu` | `п’ю` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `torfyanyy` | `торф’яний` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `verbya` | `верб’я` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `mya´so` | `м’я́со` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `b+yuro` | `бюро` | E7, Stand 2026-12-26 | Entwurf |
+| `cvyah` | `цвях` | E7, Stand 2026-12-26 | Entwurf |
+| `bur"yan` | `бур’ян` | E7, Stand 2026-12-26 | Entwurf |
 
 ## Offene Punkte
 
