@@ -1,6 +1,6 @@
 # Dhivehi (Thaana), Entscheidungen
 
-Stand: 2026-12-25 (DV13 neu, 2026-12-25; DV12 neu, 2026-12-25; DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
+Stand: 2026-12-26 (DV14 neu, 2026-12-26; DV13 neu, 2026-12-25; DV12 neu, 2026-12-25; DV11 neu, 2026-12-25; DV10 neu, 2026-12-25; DV9 neu, 2026-12-25; DV8 neu, 2026-12-25; DV7 neu, 2026-12-25; DV3 bis DV6 ergänzt, 2026-12-24; Regeltyp 16: Parametertabelle, 2026-12-24). Status: Entwurf. Issue: #772.
 Alle Einträge sind Entwurf oder Annahme, außer DV3 bis DV6 (bestätigt).
 Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des Konverters geprüft, nicht mit der Engine berechnet.
 
@@ -43,6 +43,7 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 | DV11 | Gelten die Parameter von Regeltyp 16 (Konsonanten Zeilen 1 bis 38, Vokalzeichen Zeilen 39 bis 48, Sukun Zeile 49, Alifu Zeile 50, Trenner `\`) so, wie die Parameter-Tabelle sie nennt? | Ja; sie entsprechen `src/schemes/thaa.json` (`rules`) und der Zeichenliste. Ob ein Konsonant direkt vor `'` Sukun bekommt, bleibt offen (Annahme: ja). | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV12 | Bekommt ein Konsonant direkt vor `'` Sukun? | Ja: `'` ist kein Vokalzeichen, also steht Sukun; danach folgt Alifu mit Sukun (`m'` ergibt މްއް). Entspricht `convertThaana` in `src/25-near-east.js` (Blob `e86f192e`, gelesen, nicht ausgeführt). Ob solche Folgen in Dhivehi-Wörtern vorkommen, ist nicht geprüft. | bestätigt (Nutzer, Option A) | 2026-12-25 |
 | DV13 | Wie wird ނ ohne Vokalzeichen und ohne Sukun (Vornasalierung) eingegeben? | `n'` oder `m'` direkt vor `b`, `d`, `dh` oder `g` ergibt ނ ohne Diakritikum; danach folgt der Konsonant (`kan'du` ergibt ކަނޑު). In dieser Folge gilt DV12 nicht. Nach Malé Latin (Wikipedia (en), Ausschnitt). Jede Kombination von `n'` und `m'` mit den vier Konsonanten gilt (Annahme). Der Code (`convertThaana`) erzeugt dort heute etwas anderes und folgt nach der URS (#781). | bestätigt (Nutzer, Option B) | 2026-12-25 |
+| DV14 | Bildet das Schema die Verdopplung mit Alifu (Alifu mit Sukun vor dem Konsonanten) über doppelte Buchstaben ab? | Nein: Nur `'` (Zeichenliste Zeile 51) ergibt Alifu mit Sukun; eine automatische Verdopplung aus doppelten Buchstaben gibt es nicht. Die Quellen widersprechen sich (r12a: Verdopplung vor dem Konsonanten; Wikivoyage und Omniglot: "eh" oder "h" am Wortende), alle nur als Ausschnitt gelesen. | bestätigt (Nutzer, Option A) | 2026-12-26 |
 
 ## Quellen (Lesestand 2026-12-24)
 
@@ -104,6 +105,5 @@ Beispiele: Eingabe aus dem Thaana-Wort abgeleitet, Ausgabe mit einem Nachbau des
 ## Offene Punkte
 
 - Regeltyp 16 (Thaana-Vokalisierung): `convertThaana` in `src/25-near-east.js` bleibt bis zur Umsetzung.
-- Verdopplung mit Alifu im Schema (siehe Hinweise und `dhivehi-zeichenliste.md`).
 - Vornasalierung: Beispiel `kan'du` in die Beispieltabelle aufnehmen, sobald die Laufzeit Regeltyp 16 liest (der Test der Beispiele prüft heute `convertThaana`).
 - Erstquellen in Dhivehi lesen; Hilfeseite und `tests/golden.json` lesen.
