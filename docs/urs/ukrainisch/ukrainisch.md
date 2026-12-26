@@ -1,7 +1,7 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-26. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-zeichenliste`.
-Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17. Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7; E11: Entwurf, offen ist das Verhalten im Puffer, ER-P1, #841).
+Stand: 2026-12-26. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-bedingung`.
+Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7; E11: Entwurf, offen ist das Verhalten im Puffer, ER-P1, #841).
 
 ## Kopf
 
@@ -42,6 +42,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | E15 | Anführungszeichen | E10 in `russisch.md` gilt: U+201D (”) und U+201C (“) werden zu `"` normalisiert und ergeben ’. Die Wirkung auf andere Schemata ist nicht geprüft. Beispiel: zv”yazok = зв’язок. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
 | E16 | Jotierung und Akzent | Die Regeln bleiben in `docs/urs/akzent-slawisch/akzent-slawisch.md`; `ukrainisch.md` verlinkt nur darauf. E5 (`ia`, `io`, `iu`), E6 und E8 ändern J5 (für `ie`) und J8; der Eintrag dazu ist J12 in `akzent-slawisch.md`. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E17 | Zeichenliste und Generator | Die Zeilen für `'` (31) und `"`, `''` (34) haben die Regel "-", weil die Tabelle des Regeltyps 15 keinen Schlüssel dafür hat (HS-W5 (1)); das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33. `x` → кс steht als eigene Zeile 35 (E13). Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E18 | Bedingungen in der Tabelle des Regeltyps 15 | In der Spalte "Bedingung (ODER)" trennt " oder " die Alternativen; das Semikolon steht nur noch zwischen den zwei Mengen von `charsBefore`. Beispiele: `wordStart` oder `vowelBefore` = `vokale` (zwei Alternativen); `charsBefore` = `labiale`; `davor` (eine Bedingung mit zwei Mengen). Betrifft die Zeilen `jo`/`yo` Nr. 1 und `jó`/`yó` Nr. 1. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 
 ## Quellen (Lesestand)
 
@@ -81,11 +82,11 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
 |---|---|---|---|
 | `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
-| `jo`, `yo` | 1 | `wordStart`; `vowelBefore` = `vokale` | йо |
+| `jo`, `yo` | 1 | `wordStart` oder `vowelBefore` = `vokale` | йо |
 | `jo`, `yo` | 2 | `charBefore` = ь | йо |
 | `jo`, `yo` | 3 | `charBefore` = `weich` | ьо |
 | `jo`, `yo` | 4 | (immer) | йо |
-| `jó`, `yó` (U+00F3) | 1 | `wordStart`; `vowelBefore` = `vokale` | йо + U+0301 |
+| `jó`, `yó` (U+00F3) | 1 | `wordStart` oder `vowelBefore` = `vokale` | йо + U+0301 |
 | `jó`, `yó` (U+00F3) | 2 | `charBefore` = ь | йо + U+0301 |
 | `jó`, `yó` (U+00F3) | 3 | `charBefore` = `weich` | ьо + U+0301 |
 | `jó`, `yó` (U+00F3) | 4 | (immer) | йо + U+0301 |
@@ -109,7 +110,7 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `yí`, `jí` (U+00ED) | 1 | `charsBefore` = `labiale`; `davor` | ’ї + U+0301 |
 | `yí`, `jí` (U+00ED) | 2 | (immer) | ї + U+0301 |
 
-Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Labial, davor steht ein Vokalbuchstabe, р oder der Wortanfang. Ein Trenner hebt die Bedingung auf. Groß- und Kleinschreibung beim Zeichen davor ist gleich.
+Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Labial, davor steht ein Vokalbuchstabe, р oder der Wortanfang. Ein Trenner hebt die Bedingung auf. Groß- und Kleinschreibung beim Zeichen davor ist gleich. Alternativen stehen mit " oder " getrennt; das Semikolon steht nur zwischen den zwei Mengen von `charsBefore` (E18).
 
 ## Beispiele
 
