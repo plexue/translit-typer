@@ -18,6 +18,18 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E2 | Ordnername | `ukrainisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
 | E3 | Latein | Spalte Latein = "Most common transliteration" der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
+| E5 | i + a, o, u | `ia`, `io`, `iu` bleiben іа, іо, іу (J5, J7). Keine Jotierung wie bei `ru` (E5 in `docs/urs/russisch/russisch.md`). Beispiele: iak = іак, radio = радіо. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E6 | ie | `ie` ergibt є und löst die Apostroph-Automatik aus (E7). Ersetzt J5 für `ie` (іе). Beispiel: piesa = п’єса. | Entwurf (Nutzer, Option B) | 2026-12-26 |
+| E7 | Apostroph | `'` ergibt ь. `"` und `''` ergeben ’ (U+2019). Automatik: ’ steht zwischen б, п, в, м, ф und `ya`/`ja`, `yu`/`ju`, `ye`/`je`, `ie`, `yi`/`ji`, wenn der Labial am Wortanfang oder nach einem Vokal steht. р löst nichts aus (bur"yan = бур’ян, burya = буря); ebenso steht nach einem Präfix-Konsonanten kein automatisches ’ (zv"yazok = зв’язок). Ein Trenner (`+` oder `\`) zwischen Labial und Vokalbuchstabe verhindert die Automatik (b+yuro = бюро). Beispiele: myaso = м’ясо, pyat' = п’ять, zdorovya = здоров’я, solovyi = солов’ї. Quelle: Правопис 2019, § 7 (Ausschnitt). | Entwurf (Nutzer) | 2026-12-26 |
+| E8 | jo, yo | `jo` und `yo` nach Konsonant: ьо nach д, т, з, с, ц, л, н (auch дз), sonst йо; am Wortanfang und nach Vokal йо; nach ь (`'`) йо. Das Verhalten ist an Vorkommen in Правопис 2019, § 8 (Ausschnitt) und § 139 angelehnt. Ersetzt J8. Beispiele: lyon = льон, syohodni = сьогодні, serjoznyy = серйозний, vorobjov = воробйов, mil'yon = мільйон. Nicht automatisch: ь nach р vor о (tr'okh = трьох). | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E9 | j | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г ґ д ж з к л м н п р с т ф х ц ч ш щ), sonst й. Die Schlüssel `ja`, `ju`, `je`, `ji`, `jo` bleiben eigene Schlüssel. Beispiele: denj = день, vijna = війна. | Entwurf (Nutzer, Option B) | 2026-12-26 |
+| E10 | Apostroph-Normalisierung | E9 in `russisch.md` gilt: ’, ‘, U+02BB und U+02BC werden bei der Eingabe zu `'` und ergeben ь. Das ’ der Ausgabe entsteht nur über `"`, `''` oder die Automatik (E7). Beispiel: zv’yazok = звьязок. | Entwurf (Nutzer, Option B) | 2026-12-26 |
+| E11 | yy | `yy` ergibt ий nur am Wortende (neue Bedingung `wordEnd`, Issue folgt), sonst gilt die kürzere Eingabe. Beispiele: harnyy = гарний, Kyyiv = Київ. ий steht sonst über `yj`. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E12 | sch | `щ` entsteht nur über `shch`; `sch` entfällt. Beispiele: shchastya = щастя, schastya = счастя. `rue` und `rsk` kopieren die Tabelle von `uk`; die Folge ist nicht geprüft. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E13 | x | `x` ergibt кс. х entsteht nur über `kh`. Beispiel: Maxym = Максим. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E14 | ts | `ts` bekommt keine Taste. ц entsteht nur über `c`. Beispiel: cybulya = цибуля. | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E15 | Anführungszeichen | E10 in `russisch.md` gilt: U+201D (”) und U+201C (“) werden zu `"` normalisiert und ergeben ’. Die Wirkung auf andere Schemata ist nicht geprüft. Beispiel: zv”yazok = зв’язок. | Entwurf (Nutzer, Option B) | 2026-12-26 |
+| E16 | Jotierung und Akzent | Die Regeln bleiben in `docs/urs/akzent-slawisch/akzent-slawisch.md`; `ukrainisch.md` verlinkt nur darauf. E5 (`ia`, `io`, `iu`), E6 und E8 ändern J5 (für `ie`) und J8; ein Eintrag dazu in `akzent-slawisch.md` steht aus. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 
 ## Quellen (Lesestand)
 
@@ -28,7 +40,9 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | Omniglot | nicht gelesen |
 | Fandom (languages.fandom.com) | nicht gelesen |
 | Eurphon (eurphon.info) | nicht gelesen |
+| Правопис 2019, § 7 (2019.pravopys.net), § 8 (webpen.com.ua), § 139 (slovnyk.ua) | Ausschnitt |
 | `src/00-cyrillic-basis.js` | vollständig |
+| `src/41-context.js` | vollständig |
 | Hilfeseite | nicht gelesen |
 
 ## Hinweise
@@ -42,8 +56,11 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 ### Regeltyp 15 (Kontextfunktion)
 
 Stand: 2026-12-24. Status: Entwurf (aus `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E15, E16, E21, J8 und J10 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
+Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in Regeltyp 15 noch nicht definiert.
 
 Mengen (`sets`): `vokale` = а е є и і ї о у ю я.
+
+Mengen (`sets`), Ergänzung 2026-12-26: `konsonanten` = б в г ґ д ж з к л м н п р с т ф х ц ч ш щ; `weich` = д т з с ц л н.
 
 Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
 
@@ -51,15 +68,18 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 |---|---|---|---|
 | `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
 | `jo`, `yo` | 1 | `wordStart`; `vowelBefore` = `vokale` | йо |
-| `jo`, `yo` | 2 | `charBefore` = ь | о |
-| `jo`, `yo` | 3 | `letterBeforeExcept` = й ъ | ьо |
+| `jo`, `yo` | 2 | `charBefore` = ь | йо |
+| `jo`, `yo` | 3 | `charBefore` = `weich` | ьо |
 | `jo`, `yo` | 4 | (immer) | йо |
 | `jó`, `yó` (U+00F3) | 1 | `wordStart`; `vowelBefore` = `vokale` | йо + U+0301 |
-| `jó`, `yó` (U+00F3) | 2 | `charBefore` = ь | о + U+0301 |
-| `jó`, `yó` (U+00F3) | 3 | `letterBeforeExcept` = й ъ | ьо + U+0301 |
+| `jó`, `yó` (U+00F3) | 2 | `charBefore` = ь | йо + U+0301 |
+| `jó`, `yó` (U+00F3) | 3 | `charBefore` = `weich` | ьо + U+0301 |
 | `jó`, `yó` (U+00F3) | 4 | (immer) | йо + U+0301 |
+| `j` | 1 | `charBefore` = `konsonanten` | ь |
+| `j` | 2 | (immer) | й |
+| `yy` | 1 | `wordEnd` | ий |
 
-Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Ein Buchstabe davor, der kein Vokal, kein ь, й und ъ ist, ergibt ьо (J8). Vor allem Übrigen, auch nach Nichtbuchstaben, ergibt Fall 4 йо; J8 nennt dieses Verhalten als offen, der Code liefert es. Groß- und Kleinschreibung beim Zeichen davor ist gleich.
+Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht nicht in der Tabelle: Ihre Bedingung (Labial am Wortanfang oder nach Vokal, dann `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji`) ist in Regeltyp 15 nicht belegt; offen. Groß- und Kleinschreibung beim Zeichen davor ist gleich.
 
 ## Offene Punkte
 
