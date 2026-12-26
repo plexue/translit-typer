@@ -81,6 +81,28 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 
 Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht nicht in der Tabelle: Ihre Bedingung (Labial am Wortanfang oder nach Vokal, dann `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji`) ist in Regeltyp 15 nicht belegt; offen. Groß- und Kleinschreibung beim Zeichen davor ist gleich.
 
+## Beispiele
+
+Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10).
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `é` | `е` + U+0301 (nicht `є`) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ye´` | `є` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yi´`, `ji´` | `ї` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yu´`, `ju´` | `ю` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ya´`, `ja´` | `я` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `je` | `є` (auch ohne Akzent) (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `je´`, `jé` | `є` + U+0301 (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `já` | `я` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `jú` | `ю` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `jí` | `ї` + U+0301 (J3) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ii`, `Ii`, `II` | `ії`, `Ії`, `ІЇ` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `i+i`, `i\i` | `і` + `і` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt, Trenner Annahme |
+| `j+o` | `й` + `о` (J7) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yá`, `yú`, `yé`, `yí` | wie `ya´`, `yu´`, `ye´`, `yi´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| Nichtvokal (auch `ь`, `’`) + `´` | `´` bleibt loses Zeichen | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+
 ## Offene Punkte
 
 Siehe `ukrainisch-fragen.md`.
