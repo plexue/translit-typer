@@ -35,7 +35,7 @@ function leseTonziffer(regel, meld) {
   return { digits, after: { ranges, chars }, double: { first, second: zweite }, suppress: unterdr };
 }
 
-function leseThaana(regel, meld, zeichen) {
+function leseThaana(regel, meld, zeichen, eingaben) {
   const wert = (name) => {
     const p = regel.parameter.find((x) => x.name === name);
     if (!p) meld(regel.zeile, "Regeltyp 16: Parameter " + name + " fehlt (SS-F37)");
@@ -64,6 +64,21 @@ function leseThaana(regel, meld, zeichen) {
     if (!m) { nichtLesbar(name, w); return null; }
     return zeile(name, Number(m[1]), w);
   };
+  const vornasalierung = (w) => {
+    const m = /^Zeichen der Zeile (\d+); Ausl\u00f6ser (.+?) direkt vor den Eingaben der Zeilen (\d+(?:, \d+)*(?: und \d+)?)$/.exec(w);
+    if (!m) { nichtLesbar("Vornasalierung", w); return null; }
+    const char = zeile("Vornasalierung", Number(m[1]), w);
+    const marks = [...m[2].matchAll(/`([^`]+)`/g)].map((x) => x[1]);
+    if (char === null) return null;
+    if (!marks.length) { nichtLesbar("Vornasalierung", w); return null; }
+    const before = [];
+    for (const n of m[3].match(/\d+/g).map(Number)) {
+      const e = eingaben.get(n);
+      if (!e || e.length !== 1) { meld(regel.zeile, "Regeltyp 16: Parameter Vornasalierung nennt Zeile " + n + " ohne genau eine Eingabe"); return null; }
+      before.push(e[0].toLowerCase());
+    }
+    return { char, marks, before };
+  };
   const konsonanten = wert("Konsonanten"), vokale = wert("Vokalzeichen"), sukun = wert("Sukun"), alifu = wert("Alifu"), trenner = wert("Trenner");
   if ([konsonanten, vokale, sukun, alifu, trenner].includes(null)) return null;
   const separator = [...trenner.matchAll(/`([^`]+)`/g)].map((m) => m[1]).join("");
@@ -75,7 +90,14 @@ function leseThaana(regel, meld, zeichen) {
     alifu: einzel("Alifu", alifu),
     separator: separator || null
   };
-  return Object.values(rules).includes(null) ? null : rules;
+  if (Object.values(rules).includes(null)) return null;
+  const vp = regel.parameter.find((x) => x.name === "Vornasalierung");
+  if (vp) {
+    const vn = vornasalierung(vp.wert);
+    if (!vn) return null;
+    rules.prenasal = vn;
+  }
+  return rules;
 }
 
 function markdownReserviert(map) {
@@ -108,13 +130,14 @@ function erzeugeSchema(thema, liste) {
   }
   const LESER = { 11: [leseTonziffer, "SS-F32"], 16: [leseThaana, "SS-F37"] };
   const zeichen = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.zeichen])));
+  const eingabenJeZeile = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.eingaben])));
   let ruleType = null, rules = null;
   for (const t of typen.sort((a, b) => a - b)) {
     if (!LESER[t]) { meld(1, "Regeltyp " + t + " wird noch nicht erzeugt (SS-F29)"); continue; }
     const regel = thema.regeln.find((r) => r.typ === t);
     if (!regel) { meld(1, "Regeltyp " + t + " steht in der Zeichenliste, aber der Abschnitt Regeln fehlt (" + LESER[t][1] + ")"); continue; }
     ruleType = t;
-    rules = LESER[t][0](regel, meld, zeichen);
+    rules = LESER[t][0](regel, meld, zeichen, eingabenJeZeile);
   }
   if (meldungen.length) return { schema: null, meldungen };
   const schema = { id: kopf.schemaIds[0].id, label: kopf.bezeichnung, region: kopf.region, scriptGroup: kopf.schriftgruppe, schemaVersion: SCHEMA_VERSION };
