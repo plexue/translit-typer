@@ -32,7 +32,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 
 ## Offene Punkte
 
-Stand 2026-12-26, nach `batak.md` E3, E31, E32, E48, E50, E51, E52, E54 bis E58.
+Stand 2026-12-26, nach `batak.md` E3, E31, E32, E48, E50, E51, E52, E54 bis E59.
 
 | Nr. | Punkt | Stand | Status |
 |---|---|---|---|
@@ -49,3 +49,6 @@ Stand 2026-12-26, nach `batak.md` E3, E31, E32, E48, E50, E51, E52, E54 bis E58.
 | O11 | h am Silbenende in Pakpak-Dairi (E52, E57) | ᯱ (E57); Beleg Kozok-Kurs L7 (Beispiel *podah*: ᯇᯨᯑᯱ); r12a nennt ᯱ für Pakpak nicht; ersetzt ᯀ mit Pangolat vom selben Tag | geklärt (Nutzer, Option A, 2026-12-26) |
 | O12 | Simalungun: ᯃ für k nur am Silbenende (E31) | r12a nennt ᯃ für k nur am Silbenende; E31 bleibt wörtlich, Hinweis in `batak.md` | geklärt (Nutzer, Option A, 2026-12-26) |
 | O13 | Angkola-Mandailing: k (E58) | `ka` ergibt am Silbenanfang ᯄ᯦, k am Silbenende ᯄ mit Pangolat (Beleg r12a, Mandailing); k und h ergeben am Silbenende beide ᯄ mit Pangolat | geklärt (Nutzer, Option A, 2026-12-26) |
+| O14 | k am Silbenende in `hilfe-und-schema.md` HS-W17 und Punkt 14 (E12, E58) | Nicht aufgenommen; die positionsabhängige Wahl steht nur in `batak.md`, HS-W17 verweist dorthin; Beleg r12a (ᯂ: Toba nur am Silbenende; ᯄ: Mandailing am Silbenanfang) | geklärt (Nutzer, Option A zum Plan, Lösung B, 2026-12-26) |
+| O15 | Anlautvokale in Pakpak-Dairi, Angkola-Mandailing, Simalungun a (E59) | a ᯀ (Simalungun ᯁ), i ᯤ, u ᯥ wie Toba; Beleg r12a, N3320r 7.5; Pakpak-Alphabet nicht gelesen | geklärt (Nutzer, Option A zum Plan, 2026-12-26; Status Annahme) |
+| O16 | Lesestand Kozok-Kurs in `batak.md` | Quellentabelle berichtigt: Lektion 5 bis 13 Ausschnitt gelesen, übrige nicht | geklärt (Nutzer, Option A zum Plan, 2026-12-26) |
