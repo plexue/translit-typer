@@ -32,7 +32,7 @@ Gelesen: de.wikipedia.org (Batak (Schrift), vollständig), Unicode 18.0 Nameslis
 
 ## Offene Punkte
 
-Stand 2026-12-25, nach `batak.md` E3, E32, E48, E50, E51, E52, E54.
+Stand 2026-12-26, nach `batak.md` E3, E31, E32, E48, E50, E51, E52, E54 bis E58.
 
 | Nr. | Punkt | Stand | Status |
 |---|---|---|---|
@@ -42,8 +42,10 @@ Stand 2026-12-25, nach `batak.md` E3, E32, E48, E50, E51, E52, E54.
 | O4 | h am Silbenende in Angkola-Mandailing (E52) | ᯄ mit Pangolat wie Toba (Annahme); Beleg r12a: Endungs-h kommt in Toba und Mandailing nicht vor | geklärt (Nutzer, Option B, 2026-12-25) |
 | O5 | Simalungun: f und v (E32) | wie Toba, Beleg r12a Kongress 2022 Nr. 4 und 11 (indirekt) | geklärt (Nutzer, Option B, 2026-12-25) |
 | O6 | Abgleich mit Everson/Kozok (E3) | N3320r vollständig gelesen; Kozok-Kurs Lektion 8 bis 13 Ausschnitt, übrige nicht gelesen | geklärt (Nutzer, Option A, 2026-12-25) |
-| O7 | `docs/urs-allgemein/hilfe-und-schema.md`: HS-W17 und Regeltyp 14 nennen ᯱ als Endzeichen für h (Widerspruch zu E14 und E52) | Widerspruch nur noch für Toba, Pakpak-Dairi und Angkola-Mandailing; Datei unverändert (Nutzer, Option A, 2026-12-25) | offen |
+| O7 | `docs/urs-allgemein/hilfe-und-schema.md`: HS-W17 und Regeltyp 14 nennen ᯱ als Endzeichen für h (Widerspruch zu E14 und E52) | Widerspruch nur noch für Toba, Pakpak-Dairi und Angkola-Mandailing; Datei unverändert (Nutzer, Option A, 2026-12-25; erneut bestätigt, Option A, 2026-12-26) | offen |
 | O8 | Simalungun: `o` hinter Konsonant (E54) | ᯬ, Beleg Kozok-Kurs L10 | geklärt (Nutzer, Option A, 2026-12-25) |
-| O9 | Simalungun: `o` am Wortanfang (E54) | nicht entschieden, Beleg nicht gelesen | offen |
-| O10 | Karo: `i` am Wortanfang (E48) | nicht entschieden, Beleg nicht gelesen | offen |
-| O11 | h am Silbenende in Pakpak-Dairi (E52) | ᯱ wird nicht erzeugt, Ersatz nicht festgelegt | offen |
+| O9 | Simalungun: `o` am Wortanfang (E54, E55) | ᯀ plus ᯬ (E55); Beleg Kozok-Kurs L13 (Träger ᯀ plus Vokalzeichen), für Simalungun nicht belegt; Träger und Vokalzeichen Annahme | geklärt (Nutzer, Option B, 2026-12-26) |
+| O10 | Karo: `i` am Wortanfang (E48, E56) | ᯤ (E56); Beleg Unicode N3320r 7.1 (Karo-Alphabet führt i als eigenen Buchstaben) | geklärt (Nutzer, Option A, 2026-12-26) |
+| O11 | h am Silbenende in Pakpak-Dairi (E52, E57) | ᯀ mit Pangolat (E57, Annahme); r12a nennt ᯱ für Karo, Mandailing und Simalungun, nicht für Pakpak | geklärt (Nutzer, Option A, 2026-12-26) |
+| O12 | Simalungun: ᯃ für k nur am Silbenende (E31) | r12a nennt ᯃ für k nur am Silbenende; E31 bleibt wörtlich, Hinweis in `batak.md` | geklärt (Nutzer, Option A, 2026-12-26) |
+| O13 | Angkola-Mandailing: k (E58) | `ka` ergibt am Silbenanfang ᯄ᯦, k am Silbenende ᯄ mit Pangolat (Beleg r12a, Mandailing); k und h ergeben am Silbenende beide ᯄ mit Pangolat | geklärt (Nutzer, Option A, 2026-12-26) |
