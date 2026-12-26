@@ -55,6 +55,18 @@ Trifft kein Fall zu (Wortanfang, Vokal oder Nichtbuchstabe davor), gilt die kür
 
 Nicht Teil von Regeltyp 15: `´` und der Backtick vor einem Vokal (E32) setzen U+0300 in einer Nachbearbeitung (`src/48c-slawisch-akzent-vor.js`).
 
+## Beispiele
+
+Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `ì` U+00EC, `Ì` U+00CC | `и`/`И` + U+0300 (getrennt, E6) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ỳ` U+1EF3, `ý` U+00FD | `ъ` + U+0300 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yu` + `` ` `` oder `´` | `ю` + U+0300 (E26) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ya` + `` ` `` oder `´` | `я` + U+0300 (E26) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `'` (`ь`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen (E26) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+
 ## Offene Punkte
 
 Siehe `bulgarisch-fragen.md`.
