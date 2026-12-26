@@ -23,7 +23,7 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 |---|---|---|---|---|
 | E1 | ណ | Gehört zur â-Reihe (UNGEGN `nâ`, Sak-Humphry erste Reihe). Die Zeichenliste ist entsprechend zu korrigieren. | bestätigt (Nutzer, Option A), siehe E18 | 2026-12-15 |
 | E2 | Ziel der Eingabe | Entschieden in E11. | bestätigt (Nutzer, Option A) | 2026-12-25 |
-| E3 | Konsonantentasten | Offen, siehe F1. | offen | 2026-12-15 |
+| E3 | Konsonantentasten | Entschieden in E19. | bestätigt (Nutzer, Option A) | 2026-12-26 |
 | E4 | Unabhängige Vokale und Zeichen | Offen, siehe F5 und F6. | offen | 2026-12-15 |
 | E5 | Aussprachemodus mit Wörterbuch | Ersetzt durch E11: Der Aussprachemodus und das Wörterbuch gehören zu #466. | ersetzt durch E11 | 2026-12-25 |
 | E6 | Silbentrenner (Aussprache-Eingabe) | `-` wie bei Thai (E1 in thai.md). | bestätigt | 2026-12-16 |
@@ -39,6 +39,7 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 | E16 | Zeichen aus F6 | Die Diakritika ៈ ៌ ៍ ៎ ៏ ័ ៑ erhalten keine eigene Eingabe; sie kommen nur über das Wörterbuch (Stufe 2) in die Schrift. Die Satzzeichen ៗ ៕ ៖ ៛ erhalten eine eigene Eingabe, deren Tasten noch offen sind. ៘ ៙ ៚ ៜ ៝ ៓ und ៰ bis ៹ bleiben ohne Eingabe. | bestätigt (Nutzer, Option A; Empfehlung war A); Tasten offen | 2026-12-25 |
 | E17 | ឝ und ឞ | Die obsoleten Konsonanten ឝ (/ɕɑː/, nur Sanskrit ś) und ឞ (/ʂɑː/, nur Sanskrit ṣ, Unicode-Name „SSO“, Umschrift ssa) kommen in den `#`-Kreis von `s`: ស ឝ ឞ (Reihenfolge nach der Zeichenliste, bis eine Häufigkeitsmessung vorliegt, F11). Beide gehören zur â-Reihe und haben Fußformen (្ឝ, ្ឞ). Die Eingabe ohne Wörterbuch ist damit möglich. Die Gruppe ergänzt E13. | bestätigt (Nutzer, Option B; Empfehlung war A) | 2026-12-25 |
 | E18 | Konsonantenreihen | Die Reihe einer Silbe folgt dem Vokalwert (E9); es gibt keine Reihentasten (Groß- und Kleinschreibung) und keine Eingabe der Konverter ៉ und ៊. ណ gehört zur â-Reihe (Wiktionary, Wikipedia en, UNGEGN, Sok; bestätigt E1) und ist â-Gegenstück zu ន (ô-Reihe). Offen bleibt die Reihe von ឝ: Wikipedia en und Wiktionary führen â (E17), das Unicode-Dokument L2/22-290 listet ឝ bei den Schwachen Konsonanten. | bestätigt (Nutzer, Option A; Empfehlung war A); Reihe von ឝ offen | 2026-12-25 |
+| E19 | Konsonanteneingaben | Die Konsonanten werden phonemisch eingegeben (Huffman-ASCII, E8): `k kh ng c ch ny d th n t b p ph m y r l v s h q`. /c/ ist `c`, /cʰ/ ist `ch`. ក und គ sind beide `k`, ដ und ឌ beide `d`, ឋ ថ ឍ ធ alle `th`, ណ und ន beide `n`, ឡ und ល beide `l`; die Reihe bestimmt der Vokal (E18), der Konverter entsteht nach E9. ប ist `b` (/ɓ/), ព und ប៉ sind `p` (/p/). ឝ und ឞ laufen über `s` (E17). Lautwerte nach Wikipedia en (Khmer script, Khmer phonology); die Wiktionary-Seiten der Konsonanten sind nicht gelesen (E14). | bestätigt (Nutzer, Option A; Empfehlung war A); Wiktionary-Abgleich offen | 2026-12-26 |
 
 ## Vokaltabelle (Entwurf)
 
