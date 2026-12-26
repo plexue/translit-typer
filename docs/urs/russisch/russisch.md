@@ -21,6 +21,7 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | E5 | i als Jotierungsersatz | `ia`, `io`, `iu` ergeben я, ё, ю, wie `ya`/`yo`/`yu` und `ja`/`jo`/`ju`. Beispiele: iolka = ёлка, iug = юг, moia = моя, soiuz = союз. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E6 | ie | `ie` ergibt wie `ye`/`je`: е am Wortanfang, nach Vokal, ь oder ъ, sonst ье. Beispiel: iest' = есть. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 | E7 | и + Vokal | Soll и vor а, о, у, е stehen, trennt der Trenner nach ER-T2: `i+a` ergibt иа (keine neue Regel). | Entwurf (Nutzer, Option A) | 2026-12-26 |
+| E8 | j nach Konsonant | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г д ж з к л м н п р с т ф х ц ч ш щ). Sonst, also am Wortanfang, nach Vokal, nach ь oder nach ъ, ergibt `j` й. Die Schlüssel `ja`, `jo`, `ju`, `je` bleiben unberührt, und `ji` nach Konsonant ergibt ьи. Beispiele: denj = день, rublj = рубль, vorobji = воробьи, semjja = семья (erstes `j` = ь, dann `ja` = я), moj = мой. | Entwurf (Nutzer, Option A) | 2026-12-26 |
 
 ## Quellen (Lesestand)
 
@@ -47,6 +48,8 @@ Stand: 2026-12-24. Status: Entwurf (aus `src/41-context.js`, `src/42-slawisch-ak
 
 Mengen (`sets`): `vokale` = а е ё и о у ы э ю я.
 
+Mengen (`sets`), Ergänzung E8 (Entwurf): `konsonanten` = б в г д ж з к л м н п р с т ф х ц ч ш щ.
+
 Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
 
 | Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
@@ -57,6 +60,8 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `ye`, `je` | 2 | (immer) | ье |
 | `ie` | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е |
 | `ie` | 2 | (immer) | ье |
+| `j` | 1 | `charBefore` = `konsonanten` | ь |
+| `j` | 2 | (immer) | й |
 | `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
 | `jé`, `yé` (U+00E9) | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е + U+0301 |
 | `jé`, `yé` (U+00E9) | 2 | (immer) | ье + U+0301 |
