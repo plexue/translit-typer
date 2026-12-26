@@ -21,7 +21,7 @@ Spalte "Eingabe (Ist)" stammt aus src/23-myanmar-khmer.js (Blob 576c4af1). Vorsc
 | ឋ | â | tth | |
 | ឌ | ô | Dd | |
 | ឍ | ô | Tth | |
-| ណ | ô | Nn | |
+| ណ | â | Nn | |
 | ត | â | t | |
 | ថ | â | th | |
 | ទ | ô | T | |

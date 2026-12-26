@@ -21,9 +21,9 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 
 | Nr. | Gegenstand | Inhalt | Status | Datum |
 |---|---|---|---|---|
-| E1 | ណ | Gehört zur â-Reihe (UNGEGN `nâ`, Sak-Humphry erste Reihe). Die Zeichenliste ist entsprechend zu korrigieren. | Entwurf (Quellenbefund) | 2026-12-15 |
+| E1 | ណ | Gehört zur â-Reihe (UNGEGN `nâ`, Sak-Humphry erste Reihe). Die Zeichenliste ist entsprechend zu korrigieren. | bestätigt (Nutzer, Option A), siehe E18 | 2026-12-15 |
 | E2 | Ziel der Eingabe | Entschieden in E11. | bestätigt (Nutzer, Option A) | 2026-12-25 |
-| E3 | Konsonantentasten | Offen, siehe F1. | offen | 2026-12-15 |
+| E3 | Konsonantentasten | Entschieden in E19. | bestätigt (Nutzer, Option A) | 2026-12-26 |
 | E4 | Unabhängige Vokale und Zeichen | Offen, siehe F5 und F6. | offen | 2026-12-15 |
 | E5 | Aussprachemodus mit Wörterbuch | Ersetzt durch E11: Der Aussprachemodus und das Wörterbuch gehören zu #466. | ersetzt durch E11 | 2026-12-25 |
 | E6 | Silbentrenner (Aussprache-Eingabe) | `-` wie bei Thai (E1 in thai.md). | bestätigt | 2026-12-16 |
@@ -38,34 +38,67 @@ Bestätigt sind E6 bis E10. Alle anderen Einträge sind Entwurf oder offen.
 | E15 | Unabhängige Vokale | Die unabhängigen Vokale kommen auch über die Silbenregeln in die Eingabe: `q` plus Vokalname, mit `#` als Umschalter wie bei Thai (E11 in thai.md); zusätzlich über das Wörterbuch (Stufe 2). Die Folgen ុំ, ាំ, ុះ, េះ und ោះ brauchen keine eigene Eingabe: Sie entstehen aus Vokal plus Auslaut `m` oder `h` (Kontextwerte in der Vokaltabelle). Belegte Lautwerte bei Wiktionary (E14): ឦ /ʔəj/, ឪ und ឳ /ʔəw/, ឯ /ʔae/, ឬ /rɨː/, ឮ /lɨː/; ឥ /ʔeʔ/ und ឧ /ʔoʔ/ nur als Buchstabennamen; ឩ /ʔuː/ nach Wikipedia. Ohne Wiktionary-Lautwert sind ឫ, ឭ, ឰ, ឱ und ឲ; ihre Eingabe ist offen. | bestätigt (Nutzer, Option B; Empfehlung war A); Lautwerte und Eingaben offen | 2026-12-25 |
 | E16 | Zeichen aus F6 | Die Diakritika ៈ ៌ ៍ ៎ ៏ ័ ៑ erhalten keine eigene Eingabe; sie kommen nur über das Wörterbuch (Stufe 2) in die Schrift. Die Satzzeichen ៗ ៕ ៖ ៛ erhalten eine eigene Eingabe, deren Tasten noch offen sind. ៘ ៙ ៚ ៜ ៝ ៓ und ៰ bis ៹ bleiben ohne Eingabe. | bestätigt (Nutzer, Option A; Empfehlung war A); Tasten offen | 2026-12-25 |
 | E17 | ឝ und ឞ | Die obsoleten Konsonanten ឝ (/ɕɑː/, nur Sanskrit ś) und ឞ (/ʂɑː/, nur Sanskrit ṣ, Unicode-Name „SSO“, Umschrift ssa) kommen in den `#`-Kreis von `s`: ស ឝ ឞ (Reihenfolge nach der Zeichenliste, bis eine Häufigkeitsmessung vorliegt, F11). Beide gehören zur â-Reihe und haben Fußformen (្ឝ, ្ឞ). Die Eingabe ohne Wörterbuch ist damit möglich. Die Gruppe ergänzt E13. | bestätigt (Nutzer, Option B; Empfehlung war A) | 2026-12-25 |
+| E18 | Konsonantenreihen | Die Reihe einer Silbe folgt dem Vokalwert (E9); es gibt keine Reihentasten (Groß- und Kleinschreibung) und keine Eingabe der Konverter ៉ und ៊. ណ gehört zur â-Reihe (Wiktionary, Wikipedia en, UNGEGN, Sok; bestätigt E1) und ist â-Gegenstück zu ន (ô-Reihe). Offen bleibt die Reihe von ឝ: Wikipedia en und Wiktionary führen â (E17), das Unicode-Dokument L2/22-290 listet ឝ bei den Schwachen Konsonanten. | bestätigt (Nutzer, Option A; Empfehlung war A); Reihe von ឝ offen | 2026-12-25 |
+| E19 | Konsonanteneingaben | Die Konsonanten werden phonemisch eingegeben (Huffman-ASCII, E8): `k kh ng c ch ny d th n t b p ph m y r l v s h q`. /c/ ist `c`, /cʰ/ ist `ch`. ក und គ sind beide `k`, ដ und ឌ beide `d`, ឋ ថ ឍ ធ alle `th`, ណ und ន beide `n`, ឡ und ល beide `l`; die Reihe bestimmt der Vokal (E18), der Konverter entsteht nach E9. ប ist `b` (/ɓ/), ព und ប៉ sind `p` (/p/). ឝ und ឞ laufen über `s` (E17). Lautwerte nach Wikipedia en (Khmer script, Khmer phonology); die Wiktionary-Seiten der Konsonanten sind nicht gelesen (E14). | bestätigt (Nutzer, Option A; Empfehlung war A); Wiktionary-Abgleich offen | 2026-12-26 |
+| E20 | Eingabesystem | Das Eingabesystem ist Huffman-ASCII (E8, E12, E19). Die Vokalnamen kommen als Tabelle mit den 31 Vokalkernen aus Huffman Chart 2 (Kapitel III) in die Vokaltabelle und werden danach zur Bestätigung vorgelegt; E12 bleibt bis dahin offen. Gelesen: Huffman Kapitel II (10 lange Vokale, 10 lange Diphthonge, 8 kurze Vokale, 3 kurze Diphthonge). Offen: eigene Namen für /a/ gegen /ɑ/ und /aa/ gegen /ɑɑ/, Trennung von /ae/ (â-Reihe) und /ɛɛ/ (ô-Reihe) bei ែ. | bestätigt (Nutzer, Option A; Empfehlung war A); Vokalnamen offen | 2026-12-26 |
 
 ## Vokaltabelle (Entwurf)
 
-Stand 2026-12-16, Status je Zeile: Entwurf. Die Eingabenamen sind ein Vorschlag, nicht entschieden (Frage: GD-Namen mit Doppelung oder Huffman-ähnliche Namen wie bei Thai, siehe offene Punkte). Die Reihe richtet sich nach dem Vokalwert (E9). Die IPA-Werte stammen aus Wikipedia (Khmer script), die ASCII-Namen aus GD (Geographic Department).
+Stand 2026-12-26. Status je Zeile: Entwurf, keine Bestätigung der Eingabenamen; E12 bleibt offen. Grundlage: Huffman Kapitel II und die vom Nutzer bereitgestellten Bilder zu Kapitel IV, Chart 1 bis 4. Die lateinischen Eingaben sind ein eigener Vorschlag, nicht Huffmans Originalschreibung.
 
-| Zeichen | a-Reihe IPA | o-Reihe IPA | Eingabe a-Reihe | Eingabe o-Reihe | Quellenlage |
-|---|---|---|---|---|---|
-| ា | aː | iːə | `aa` | `ea` | Wikipedia, GD |
-| ិ | ə, e | ɨ, i | `e` | `i` | Wikipedia, GD, Sok |
-| ី | ej | iː | `ei` | `ii` | alle Quellen übereinstimmend |
-| ឹ | ə | ɨ | `oe` | `ue` | Wikipedia, GD |
-| ឺ | əː | ɨː | `eu` | `ueu` | Wikipedia, GD |
-| ុ | o | u | `o` | `u` | Wikipedia, GD, Sok, Huffman |
-| ូ | oː | uː | `ou` | `uu` | Wikipedia, GD, Huffman |
-| ួ | uə | uə | `uo` | `uo` | Wikipedia, GD |
-| ើ | aə | əː | `aeu` | `eu` | Wikipedia, GD; Kollision mit ឺ (a-Reihe `eu`) |
-| ឿ | ɨə | ɨə | `oea` | `oea` | Wikipedia, GD |
-| ៀ | iə | iə | `ie` | `ie` | Wikipedia, GD |
-| េ | eː | eː | `e` | `e` | Wikipedia, GD, Sok (beide Reihen gleich); Huffman unlesbar |
-| ែ | ae | ɛː | `ae` | `eae` | Wikipedia, GD |
-| ៃ | aj | ej | `ai` | `ey` | GD, Sok, Huffman; die IPA-Spalte bei Wikipedia ist vertauscht |
-| ោ | ao | oː | `ao` | `ou` | Wikipedia, GD; `ou` kollidiert mit ូ (a-Reihe) |
-| ៅ | aɨ | əɨ | `au` | `ov` | Wikipedia, GD; Huffman `aw`/`iw` |
+Vorgeschlagene ASCII-Regel: ɨ = `eu`, ə = `oe`, ɑ = `ar`, ɔ = `or`, ɛ = `eae`; Länge durch Doppelung des ersten Buchstabens (E7). Gleiter ay, aw, əy, əw, ɨy, ɨw werden als Vokal plus Auslaut `y` oder `w` behandelt, nicht als eigene Kerne.
 
-Hinweise zur Tabelle:
-- Die Namen sind noch ohne Doppelung nach E7. Zu klären ist, wie lange und kurze Formen unterschieden werden (GD kennt keine Doppelung).
-- Inhärenter Vokal: ɑː (a-Reihe) und ɔː (o-Reihe) sind von aː (ា) und oː (ោ) verschieden (Wikipedia, Khmer language; Huffman führt zwei `aa` unter den langen Vokalen). Namen offen.
-- Kontextwerte (bei Auslaut oder Diakritikum, nach Huffman Kapitel IV und VII): ុំ `om`/`um`, ាំ `am`/`om`, ំ `am`/`um`, ះ `ah`/`eh`, ិះ `eh`/`ih`, ុះ `oh`/`uh`, ោះ `ah`/`uh`. Sie gehören in die Silbenregeln, nicht in diese Tabelle.
+### Lange Vokale und Diphthonge (20)
+
+| Lautwert (Huffman-Zeichen normalisiert) | Eingabe (Entwurf) | Beispiel | Bedeutung | Beispieleingabe (Entwurf) |
+|---|---|---|---|---|
+| ii | `ii` | /ciik/ | graben | `ciik` |
+| ee | `ee` | /leeŋ/ | spielen | `leeng` |
+| ei | `ei` | /kei/ | Erbe | `kei` |
+| ɛɛ | `eeae` | /kɛɛ/ | Kropf | `keeae` |
+| ɨɨ | `eeu` | /kɨɨ/ | wie folgt | `keeu` |
+| əə | `ooe` | /chəə/ | Holz | `chooe` |
+| əɨ | `oeu` | /dəɨ/ | Brache | `doeu` |
+| aa | `aa` | /taa/ | Großvater | `taa` |
+| uu | `uu` | /kuu/ | Paar | `kuu` |
+| oo | `oo` | /koo/ | Kuh | `koo` |
+| ou | `ou` | /kou/ | umrühren | `kou` |
+| ɔɔ | `oor` | /kɔɔ/ | stumm | `koor` |
+| ɑɑ | `aar` | /kɑɑ/ | Hals | `kaar` |
+| iə | `ia` | /tiəp/ | Schüssel | `tiap` |
+| ɨə | `eua` | /tɨə/ | Zwerg | `teua` |
+| uə | `ua` | /kuə/ | Hülse | `kua` |
+| ae | `ae` | /kmae/ | Khmer | `kmae` |
+| aə | `aoe` | /baə/ | wenn | `baoe` |
+| ao | `ao` | /kao/ | rasieren | `kao` |
+| ɔə | `ora` | nicht gelesen | offen | offen |
+
+### Kurze Vokale (8)
+
+| Lautwert | Eingabe (Entwurf) |
+|---|---|
+| i | `i` |
+| e | `e` |
+| ɨ | `eu` |
+| ə | `oe` |
+| a | `a` |
+| ɑ | `ar` |
+| u | `u` |
+| o | `o` |
+
+### Kurze Diphthonge (3)
+
+| Lautwert | Eingabe (Entwurf) | Beispiel | Bedeutung | Beispieleingabe (Entwurf) |
+|---|---|---|---|---|
+| ĕə | `ea` | /leəq/ | Gummilack | `leaq` |
+| ŏə | `oa` | /toəp/ | Heer | `toap` |
+| ŭə | `ue` | /yŭəl/ | verstehen | `yuel` |
+
+Offene Punkte im Entwurf:
+- `ua` gilt für das lange /uə/, das kurze /ŭə/ bekommt deshalb `ue`.
+- `ooe`, `oeu` und `eua` beginnen mit den Namen anderer Vokale (`oo`, `oe`, `eu`); die Eingabe braucht längste Übereinstimmung zuerst.
+- /ɔə/ hat keinen belegten Beispielwert, das Beispiel fehlt.
+- Die Betonung (betont gegen unbetont) bestimmt /eq/ gegen /e/ und /oq/ gegen /o/ und kommt nur über das Wörterbuch.
 
 ## Testwörter Silbeneingabe (Entwurf)
 
