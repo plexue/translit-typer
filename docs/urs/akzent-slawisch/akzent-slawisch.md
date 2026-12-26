@@ -84,6 +84,7 @@ Zeichenfolge immer Buchstabe plus U+0301, kein NFC (E6). Tasten wie in E10 und E
 | J8 | `uk`: `jo`/`yo` ergeben `йо` am Wortanfang und nach Vokal, `ьо` nach Konsonant. Nach dem Apostroph (`ь`) ergibt `jo`/`yo` nur `о`, der Apostroph bleibt `ь`. `miljon`, `mil'on` und `mil'jon` ergeben `мільон`; ebenso mit `y` statt `j` | bestätigt | 2026-12-07 |
 | J9 | `uk`: `ii` ergibt `ії`, überall im Wort (nicht nur am Wortende), sofort beim Tippen. `Ii` ergibt `Ії`, `II` ergibt `ІЇ`. `іі` erreicht man mit Trenner (`i+i`, `i\i`; Annahme) | bestätigt, Trenner Annahme | 2026-12-07 |
 | J10 | Akzent bei `jo`/`yo` (`jó`, `yó`, `jo´`, `yo´`): U+0301 steht immer auf dem `о`, unabhängig davon, ob `й`, `ь` oder bei `ru` `ё` entsteht | bestätigt | 2026-12-07 |
+| J11 | `ru`: `ia`, `io`, `iu`, `ie` ergeben `я`, `ё`, `ю`, `е` am Wortanfang, nach Vokal, nach `ь` und nach `ъ`, sonst `иа`, `ио`, `иу`, `ие`. Ersetzt J5 und J6 für `ru`, soweit sie diese vier Schlüssel betreffen; `uk` bleibt (J5, J7). Entscheidung: E5 und E6 in `docs/urs/russisch/russisch.md`. | Entwurf (Nutzer, 2026-12-26) | 2026-12-26 |
 
 ### Offene Punkte
 
