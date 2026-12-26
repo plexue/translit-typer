@@ -1,14 +1,14 @@
 # Russisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-11. Status: Entwurf. Issue: #461 (Teil von #386). Branch: `docs-urs-gruppe-15`.
+Stand: 2026-12-26 (Ist-Stand nach Code, PR #839; Einträge unverändert). Status: Entwurf. Issue: #461 (Teil von #386). Branch: `code-russisch-jotierung` (PR #839).
 Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 
-## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
+## Ist-Stand (Code auf code-russisch-jotierung, Commit eae2b7b)
 
-- Schema `ru` in `src/00-cyrillic-basis.js` (Blob `fca4251`), Basis `mk` (Grundtabelle `CORE`).
-- Tasten: `c` → ц, `g` → г, `h` → х, `i` → и, `j` → й, `y` → ы, `x` → кс, `w` → в, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `shch`/`sch` → щ, `yo`/`jo` → ё, `yu`/`ju` → ю, `ya`/`ja` → я, `eh` → э, `'` → ь, `"` → ъ, `ye`/`je` → е am Wortanfang, nach Vokal, ь oder ъ, sonst ье (J2), `e` → э am Wortanfang und nach Vokal, sonst е, `yje`/`yye` → ые.
+- Schema `ru` in `src/00-cyrillic-basis.js` (Blob `a5deb37`), Basis `mk` (Grundtabelle `CORE`).
+- Tasten: `c` → ц, `g` → г, `h` → х, `i` → и, `j` → й, `y` → ы, `x` → кс, `w` → в, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `shch` → щ, `yy` → ый, `yo`/`jo` → ё, `yu`/`ju` → ю, `ya`/`ja` → я, `eh` → э, `'` → ь, `"` → ъ, `ye`/`je` → е am Wortanfang, nach Vokal, ь oder ъ, sonst ье (J2), `e` → э am Wortanfang und nach Vokal, sonst е, `yje`/`yye` → ые, `ia`/`io`/`iu`/`ie` → я/ё/ю/е am Wortanfang, nach Vokal, ь oder ъ, sonst иа/ио/иу/ие (J11), `j` → ь nach Konsonant, sonst й (E8); U+201C und U+201D werden zu `"` (E10).
 - Eine Taste `ts` kommt in der Tabelle nicht vor; ц entsteht nur über `c`.
-- Die Jotierungs- und Akzentregeln (#313, #306, `docs/urs/akzent-slawisch/akzent-slawisch.md`) und der Code dazu (`src/41-context.js`, `src/42-slawisch-akzent.js`) sind nicht gelesen. Sie gelten über diese Liste hinaus.
+- Die Jotierungs- und Akzentregeln (#313, #306, `docs/urs/akzent-slawisch/akzent-slawisch.md`) und der Code dazu (`src/41-context.js` Blob `540b656`, `src/42-slawisch-akzent.js` Blob `7ed62e2`, `src/49-generic.js` Blob `f002dd4`) sind gelesen. Sie gelten über diese Liste hinaus. Tests: 6 neue Tests in `tests/russisch.test.js` bestanden (Lauf des Nutzers vom 2026-12-26 auf `code-russisch-jotierung`); Volllauf vor dem letzten Commit: 546 Tests, 543 bestanden, 3 fehlgeschlagen (ALTLASTEN `engine.js`, danach behoben; Hilfeseiten und `thaa`, beide nicht aus #461).
 
 ## Entscheidungen
 
@@ -42,7 +42,10 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 | Omniglot | nicht gelesen |
 | Fandom (languages.fandom.com) | nicht gelesen |
 | Eurphon (eurphon.info) | nicht gelesen |
-| `src/00-cyrillic-basis.js` | vollständig |
+| `src/00-cyrillic-basis.js` (Blob `a5deb37`) | vollständig |
+| `src/41-context.js` (Blob `540b656`) | vollständig |
+| `src/42-slawisch-akzent.js` (Blob `7ed62e2`) | vollständig |
+| `src/49-generic.js` (Blob `f002dd4`) | vollständig |
 | Hilfeseite | nicht gelesen |
 
 ## Hinweise
