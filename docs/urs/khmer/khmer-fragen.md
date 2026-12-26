@@ -109,3 +109,5 @@ F3: Umfang entschieden, siehe khmer.md E17 (Option B: ឝ und ឞ im `#`-Kreis v
 F4: Umfang entschieden, siehe khmer.md E18 (Option A: durch E9 und E11 erledigt, E1 bestätigt, Zeichenliste für ណ korrigiert). Offen bleibt die Reihe von ឝ (E17).
 
 F1: Konsonanteneingaben entschieden, siehe khmer.md E19 (Option A: Huffman-ASCII mit `c` und `ch` für /c/ und /cʰ/). Die Tasten der bisherigen Schrifteingabe entfallen mit E11. Offen bleiben die Reihen und Lautwerte der Widersprüche bei ឫ und ឿ und der Abgleich der Konsonantenlautwerte mit Wiktionary (E14).
+
+F8: Eingabesystem entschieden, siehe khmer.md E20 (Option A: Huffman-ASCII; die Vokalnamen folgen als eigene Tabelle aus Huffman Chart 2). Offen bleiben die Namen für /a/ und /ɑ/, die Trennung von /ae/ und /ɛɛ/ und die Abbildung der übrigen IPA-Zeichen auf ASCII.
