@@ -64,9 +64,11 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; r12a (Aussc
 | 12 | ᯭ | /o/ | o | `o` | - | U+1BED; Karo o; nach Konsonant (E27); Anlautvokale siehe Nr. 15 und 16 | ko: ᯂᯭ; to: ᯗᯭ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 13 | ᯬ | /u/ | u | `u` | - | U+1BEC; Karo u (de.wikipedia, r12a); nach Konsonant (E28); ᯮ entfällt in Karo; Anlautvokale siehe Nr. 15 und 16 | bu: ᯆᯬ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; Karo und Simalungun; nur hinter Konsonant ohne Vokal, keine eigene Eingabe (E29) | bak: ᯆᯂ᯳ (Annahme) | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 15 | ᯀᯭ | /o/ | o | `o` (am Wortanfang) | - | U+1BC0 + U+1BED; Träger plus Vokalzeichen, Quellenbeleg fehlt (E48) | - | Annahme (Nutzer, Option A, 2026-12-23) |
-| 16 | ᯀᯬ | /u/ | u | `u` (am Wortanfang) | - | U+1BC0 + U+1BEC; Träger plus Vokalzeichen, Quellenbeleg fehlt (E48) | - | Annahme (Nutzer, Option A, 2026-12-23) |
-| 17 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Zuordnung für Karo nicht belegt (E51) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 15 | ᯀᯭ | /o/ | o | `o` (am Wortanfang) | - | U+1BC0 + U+1BED; Träger plus Vokalzeichen; Beleg: Kozok-Kurs Lektion 13 (Anlaut-o als ᯀ plus Vokalzeichen), Lektion 12 (ᯭ als Karo-o); kein Karo-Beispiel mit Anlaut-o (E48) | - | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L12, L13, 2026-12-25) |
+| 16 | ᯥ | /u/ | u | `u` (am Wortanfang) | - | U+1BE5; Buchstabe U wie in Toba; Beleg: Unicode N3320r 7.1, Karo-Alphabet (E48) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.1, 2026-12-25) |
+| 17 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Beleg: r12a (auslautendes -ŋ in allen Sprachen), Hamburger Studie (E51) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
+| 18 | ᯱ | /h/ | h | `h` (am Silbenende) | Regeltyp 14 | U+1BF1; Beleg: r12a, Hamburger Studie (E52) | rah: ᯒᯱ (Annahme) | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
+| 19 | ᯤ | /i/ | i | `i` (am Wortanfang) | - | U+1BE4; Buchstabe I wie in Toba; Beleg: Unicode N3320r 7.1, Karo-Alphabet (E56) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.1, 2026-12-26) |
 
 ## Simalungun
 
@@ -76,7 +78,7 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 |---|---|---|---|---|---|---|---|---|
 | 1 | ᯁ | /a/ | a | `a` | - | U+1BC1; r12a: Träger der Vokalzeichen; nur für `a`, ha bleibt ᯃ (E30) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 2 | ᯃ | /ha/, /ka/ | ha | `ha`, `ka` | - | U+1BC3; Unicode: auch Simalungun ka (E31) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 3 | ᯈ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC8; f und v wie Toba (E32, Annahme) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 3 | ᯈ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC8; f und v wie Toba; Beleg: r12a, Kongress 2022 Nr. 4 und 11 (indirekt) (E32) | - | bestätigt (Nutzer, Option B, 2026-12-25) |
 | 4 | ᯌ | /wa/ | wa | `wa` | - | U+1BCC (E33) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 5 | ᯏ | /ɡa/ | ga | `ga` | - | U+1BCF (Simalungun GA); Unicode, lontar.eu; F1l: ᯎ im Wort tiga (aksara-batak.com, Lektion 8) ist eine Abweichung der Quelle | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 6 | ᯓ | /ra/ | ra | `ra` | - | U+1BD3 (E34) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
@@ -89,24 +91,29 @@ Quellen wie Karo; aksara-batak.com (Lektion 8, Ausschnitt). Übrige Zeilen wie T
 | 13 | ᯭ | /ou/ | ou | `ou` | - | U+1BED; Beleg: Unicode N3320r Abschnitt 3, VOWEL SIGN KARO O für ou bei den Simalungun (E40) | - | bestätigt (Nutzer, Option A; Quelle N3320r Abschnitt 3, 2026-12-23) |
 | 14 | ᯳ | - | - | - | Regeltyp 14 | U+1BF3 Panongonan; nur hinter Konsonant ohne Vokal, keine eigene Eingabe (E41) | batak: ᯅᯖᯃ᯳ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 15 | ᯤ | /i/ | i | `i` (am Wortanfang) | - | U+1BE4; Buchstabe I wie in Toba; Beleg: Unicode N3320r 7.3, Simalungun-Alphabet (E49) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.3, 2026-12-23) |
-| 16 | ᯮ | /u/ | u | `u` (hinter Konsonant außer sa) | - | U+1BEE; wie Toba, Quellenbeleg fehlt (E50) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 16 | ᯮ | /u/ | u | `u` (hinter Konsonant außer sa) | - | U+1BEE; wie Toba; Beleg: Kozok-Kurs Lektion 10, boru (E50) | boru: ᯅᯬᯓᯮ | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L10, 2026-12-25) |
 | 17 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; belegt durch sirang (E51) | sirang: ᯙᯫᯓᯰ | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 18 | ᯥ | /u/ | u | `u` (am Wortanfang) | - | U+1BE5; Buchstabe U wie in Toba; Beleg: Unicode N3320r 7.3, Simalungun-Alphabet (E53) | - | bestätigt (Nutzer, Option A; Quelle N3320r 7.3, 2026-12-23) |
+| 19 | ᯬ | /o/ | o | `o` (hinter Konsonant) | - | U+1BEC; wie Toba; Beleg: Kozok-Kurs Lektion 10 (E54) | boru: ᯅᯬᯓᯮ | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L10, 2026-12-25) |
+| 20 | ᯱ | /h/ | h | `h` (am Silbenende) | Regeltyp 14 | U+1BF1; Beleg: r12a, Hamburger Studie (E52) | rah: ᯓᯱ (Annahme) | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
+| 21 | ᯀᯬ | /o/ | o | `o` (am Wortanfang) | - | U+1BC0 + U+1BEC; Träger plus Vokalzeichen; Beleg: Kozok-Kurs Lektion 13 (Anlaut-o als ᯀ plus Vokalzeichen), für Simalungun nicht belegt; Träger und Vokalzeichen Annahme (E55) | - | bestätigt (Nutzer, Option B, 2026-12-26) |
 
 ## Angkola-Mandailing
 
-Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt: ᯉ, ᯘ.
+Quellen wie Karo. Übrige Zeilen wie Toba. Ersetzt: ᯉ, ᯘ. Entfällt: ᯂ (E58).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
 | 1 | ᯊ | /na/ | na | `na` | - | U+1BCA (E42) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 2 | ᯚ | /sa/ | sa | `sa` | - | U+1BDA (E43) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
 | 3 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; wie Toba (E4, E43); Unicode N3320r: sa zu ca | - | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 4 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Zuordnung für Angkola-Mandailing nicht belegt (E51) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 4 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Beleg: r12a (auslautendes -ŋ in allen Sprachen), Hamburger Studie (E51) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
+| 5 | ᯄ᯦ | /ka/ | ka | `ka` (am Silbenanfang) | - | U+1BC4 + U+1BE6; wie Toba (E5); Beleg: r12a, Mandailing (E58) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-26) |
+| 6 | ᯄ | /k/ | k | `k` (am Silbenende) | Regeltyp 14 | U+1BC4 mit Pangolat; Beleg: r12a, Mandailing: ᯄ für k nur am Silbenende (E58); gleiche Ausgabe wie h am Silbenende (E52), Rückumschrift nicht eindeutig | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-26) |
 
 ## Pakpak-Dairi
 
-Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ᯦, ᯱ (nicht belegt). ba wie Toba (ᯅ, F1g); Beispiel batak: ᯅᯗᯂ᯲ (id.wikipedia).
+Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ᯦. ba wie Toba (ᯅ, F1g); Beispiel batak: ᯅᯗᯂ᯲ (id.wikipedia).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -117,4 +124,5 @@ Quellen wie Karo. Übrige Zeilen wie Toba. Entfallen: ᯋ, ᯖ, ᯠ (nya), ᯚ�
 | 5 | ᯘ | /t͡ʃa/ | ca | `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca; F1j: ᯙ in der r12a-Liste verworfen | - | bestätigt (Nutzer, Option A, 2026-12-22) |
 | 6 | ᯨ | /ə/ | ĕ | `ĕ` | - | U+1BE8 (Pakpak E); r12a; N3320r nennt es als gelegentliche Form (F1h) | kĕ: ᯂᯨ | bestätigt (Nutzer, 2026-12-22) |
 | 7 | ᯧ | /ə/ | ĕ | `ĕĕ` | - | U+1BE7; gleichwertig mit Nr. 6 (N3320r, F1h) | kĕĕ: ᯂᯧ | bestätigt (Nutzer, 2026-12-22) |
-| 8 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Zuordnung für Pakpak-Dairi nicht belegt (E51) | - | Annahme (Nutzer, Option A, 2026-12-23) |
+| 8 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Beleg: r12a (auslautendes -ŋ in allen Sprachen), Hamburger Studie (E51) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
+| 9 | ᯱ | /h/ | h | `h` (am Silbenende) | Regeltyp 14 | U+1BF1; Beleg: Kozok-Kurs Lektion 7 (ᯱ nur in Simalungun, Pakpak und Karo; Beispiel podah in Pakpak: ᯇᯨᯑᯱ); r12a nennt ᯱ für Pakpak nicht (E52, E57) | podah: ᯇᯨᯑᯱ | bestätigt (Nutzer, Option A; Quelle Kozok-Kurs L7, 2026-12-26) |

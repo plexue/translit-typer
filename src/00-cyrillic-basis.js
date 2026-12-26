@@ -13,7 +13,7 @@ const cyr = (extra) => Object.assign({}, CYR, extra);
 const SCHEMES = {
   ru: { group:"", label:"Russisch", map: mk({
     c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ы",x:"кс",w:"\u0432",
-    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
+    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",yy:"\u044b\u0439",
     yo:"ё",yu:"ю",ya:"я",jo:"ё",ju:"ю",ja:"я",eh:"э","'":"ь",'"':"ъ",
     ye:"е",je:"е",yje:"ые",yye:"ые" })},
 
