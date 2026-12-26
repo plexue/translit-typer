@@ -62,6 +62,17 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 
 Hinweise: Steht kein Vokal der Menge davor, ist `´` oder der Backtick ein loses Zeichen. Nicht Teil von Regeltyp 15: `´` und der Backtick vor einem Vokal (E32) setzen U+0300 in einer Nachbearbeitung (`src/48c-slawisch-akzent-vor.js`); die direkten Zuordnungen `à`, `è`, `ì`, `ò`, `ù`, `á`, `é`, `í`, `ó`, `ú`, `ŕ`, `ĺ` der Tabelle; und die Nachbearbeitung `KC`/`KV` (`src/48b-slavic-q.js`).
 
+## Beispiele
+
+Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `ì` U+00EC, `Ì` U+00CC | `и`/`И` + U+0300 (getrennt, E6) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ŕ` U+0155, `Ŕ` U+0154 | `р`/`Р` + U+0300 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ĺ` U+013A, `Ĺ` U+0139 | `л`/`Л` + U+0300 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| Nichtvokal (auch `ј`, `љ`, `њ`, `ѓ`, `ќ`, `ѕ`, `џ`) + `` ` `` oder `´` | Zeichen bleibt loses Zeichen | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+
 ## Offene Punkte
 
 - Layout von Zeichenliste und App im Browser am 06.12.2026 geprüft und bestätigt.

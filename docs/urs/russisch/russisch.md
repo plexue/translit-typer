@@ -88,6 +88,22 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 
 Hinweise: `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). Nach U+0301 gilt `wordStart`, darum ergibt `y´e` ы + U+0301 + э (E30). ь und ъ werden ohne Umwandlung in Kleinbuchstaben geprüft (Code, nicht ausgeführt). `tt`, `myv` und `mdf` erben `e`, `ye` und `je` von der alten Funktion, aber weder `´` noch `jé` und `yé`. Nicht Teil von Regeltyp 15: die direkten Zuordnungen `á`, `é`, `í`, `ó`, `ú`, `ý`, `eh` sowie `ja´`, `ju´`, `jo´` (Tabelle).
 
+## Beispiele
+
+Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5) und `ji´`, `jí` (J3).
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `eh´` | `э` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `y´e` | `ы` + U+0301, dann `э` (E30) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ja´`, `já` | `я` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ju´`, `jú` | `ю` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `je´`, `jé` | `е` + U+0301 am Wortanfang, nach Vokal, `ь`, `ъ`; sonst `ье` mit U+0301 auf `е` (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ya´`, `yu´`, `ye´`, `yá`, `yú`, `yé` | wie `ja`, `ju`, `je` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `jó`, `yó`, `jo´`, `yo´` | `ё` + U+0301 (J10) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `j+o`, `j\o` | `й` + `о` (J6) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| Nichtvokal + `´` | `´` bleibt loses Zeichen | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+
 ## Offene Punkte
 
 Siehe `russisch-fragen.md`.

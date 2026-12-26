@@ -54,6 +54,26 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 
 Hinweise: `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). `ie` ist keine Kontextfunktion und ergibt immer е (Tabelle). `ié`, `jé`, `yé`, `iá` bis `yó` sind direkte Zuordnungen der Tabelle, keine Kontextfunktion; sie ergeben е, я, ю, ё plus U+0301 ohne Bedingung (E22). ь und ъ werden ohne Umwandlung in Kleinbuchstaben geprüft (Code, nicht ausgeführt). Nach U+0301 gilt `wordStart` (E30: `y´e` ergibt hier ы + U+0301 + э, weil `e` immer э ergibt).
 
+## Beispiele
+
+Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `é` | `э` + U+0301 (anders als `ru`) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ié`, `jé`, `yé` | `е` + U+0301, ohne Bedingung | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `iá`, `já`, `yá`, `ia´`, `ja´`, `ya´` | `я` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `iú`, `jú`, `yú`, `iu´`, `ju´`, `yu´` | `ю` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ió`, `jó`, `yó`, `io´`, `jo´`, `yo´` | `ё` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ie´` | `е` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ye´`, `je´` | `е` + U+0301 am Wortanfang, nach Vokal, `ь`, `ъ`; sonst `ье`, U+0301 auf `е` (ruYe) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt (Nutzer, Option A, 2026-12-24) |
+| `eh´` | `э` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yje´`, `yye´` | `ые`, Akut auf `е` (E24) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `y´je`, `ýje` | `ы` + U+0301, dann `е` (E24) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `y´e` | `ы` + U+0301, dann `э` (E30) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `i´o` | `і` + U+0301, dann `о` (E24) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ў` (`w`, `ŭ`) + `´`; Nichtvokal (auch `ь`, `’`) + `´` | `´` bleibt loses Zeichen | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+
 ## Offene Punkte
 
 Siehe `belarussisch-fragen.md`.
