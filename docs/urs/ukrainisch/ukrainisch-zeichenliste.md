@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu.
+Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu. Änderung 2026-12-27 (E11, Entwurf): Zeile 14 ohne `yy`; die Zeilen 36 und 37 sind neu.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 | 11 | И и | /ɪ̈/, /ɪ/ | y | `y` | - | heute: y | pysaty = писати | Entwurf (2026-12-26) |
 | 12 | І і | /i/ | i | `i` | - | heute: i | nich = ніч | Entwurf (2026-12-26) |
 | 13 | Ї ї | /ji/ | yi, i | `yi`, `ji` | Regeltyp 15 (E7) | heute: yi, ji | krayina = країна | Entwurf (2026-12-26) |
-| 14 | Й й | /j/ | y, i | `j` | Regeltyp 15 (E9, E11) | heute: j; nach Konsonant ь (E9); yy am Wortende ий (E11) | cej = цей | Entwurf (2026-12-26) |
+| 14 | Й й | /j/ | y, i | `j` | Regeltyp 15 (E9) | heute: j; nach Konsonant ь (E9) | cej = цей | Entwurf (2026-12-26) |
 | 15 | К к | /k/ | k | `k` | - | heute: k | kanal = канал | Entwurf (2026-12-26) |
 | 16 | Л л | /l/, /lʲ/ | l | `l` | - | heute: l | lyty = лити | Entwurf (2026-12-26) |
 | 17 | М м | /m/ | m | `m` | - | heute: m | misto = місто | Entwurf (2026-12-26) |
@@ -39,3 +39,5 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 | 33 | Я я | /jɑ/, /ʲɑ/ | ya, ia | `ya`, `ja` | Regeltyp 15 (E7) | heute: ya, ja | ya = я | Entwurf (2026-12-26) |
 | 34 | ’ (U+2019, Apostroph, nicht als Buchstabe gezählt) | - | ʺ | `"`, `''` | - | neu; das ’ der Automatik (E7) steht in den Zeilen 8, 13, 32 und 33 | myaso = м’ясо | Entwurf (2026-12-26) |
 | 35 | кс (zwei Buchstaben, nicht als Buchstabe gezählt) | - | x | `x` | - | heute: x (E13); х entsteht nur über `kh` (Zeile 26) | Maxym = Максим | Entwurf (2026-12-26) |
+| 36 | ий (zwei Buchstaben, nicht als Buchstabe gezählt) | - | - | `yy` | - | neu; `yy` ergibt immer ий (E11) | harnyy = гарний | Entwurf (2026-12-27) |
+| 37 | ия, ию, иє, иї (je zwei Buchstaben, nicht als Buchstabe gezählt) | - | - | `yya`, `yyu`, `yye`, `yyi`, `yyá`, `yyú`, `yyé`, `yyí` | - | neu; längere Eingabe vor я, ю, є, ї (E11); Akzentformen nach J13 | vyyavyty = виявити | Entwurf (2026-12-27) |
