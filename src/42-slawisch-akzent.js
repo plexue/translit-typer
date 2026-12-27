@@ -106,6 +106,9 @@
     ukMap[p + PRE.o] = JO + ACUTE;
     ukCtx[p + PRE.o] = (atStart, afterVowel, prev) => ukJo(atStart, afterVowel, prev) + ACUTE;
   }
+  /* uk: yy vor a, u, e, i mit Akzent (E11, J13): Akut hinter dem ganzen Ergebnis (E21). */
+  const YY = { a: "\u0438\u044f", u: "\u0438\u044e", e: "\u0438\u0454", i: "\u0438\u0457" };
+  for (const v of Object.keys(YY)) ukMap["yy" + PRE[v]] = YY[v] + ACUTE;
   SCHEMES.uk.map = ukMap;
   CTX.uk = ukCtx;
 })();
