@@ -44,7 +44,7 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 | 38 | ию | - | - | `yyu` | - | neu; längere Eingabe vor ю (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyyu = вию; vyyuchy = виючи | Entwurf (2026-12-27) |
 | 39 | иє | - | - | `yye` | - | neu; längere Eingabe vor є (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyye = виє; vyyesh = виєш | Entwurf (2026-12-27) |
 | 40 | иї | - | - | `yyi` | - | neu; längere Eingabe vor ї (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyyizd = виїзд | Entwurf (2026-12-27) |
-| 41 | ия́ | - | - | `yyá` | -; heute: Beispiel Annahme | neu; Akzentform von Zeile 37 nach J13 (E11); Ausgabe: ия plus U+0301 | vyyá = вия́ | Annahme (2026-12-27) |
-| 42 | ию́ | - | - | `yyú` | -; heute: Beispiel Annahme | neu; Akzentform von Zeile 38 nach J13 (E11); Ausgabe: ию plus U+0301 | vyyú = вию́ | Annahme (2026-12-27) |
-| 43 | иє́ | - | - | `yyé` | -; heute: Beispiel Annahme | neu; Akzentform von Zeile 39 nach J13 (E11); Ausgabe: иє plus U+0301 | vyyé = виє́ | Annahme (2026-12-27) |
-| 44 | иї́ | - | - | `yyí` | -; heute: Beispiel Annahme | neu; Akzentform von Zeile 40 nach J13 (E11); Ausgabe: иї plus U+0301 | vyyí = виї́ | Annahme (2026-12-27) |
+| 41 | ия́ | - | - | `yyá` | - | neu; Akzentform von Zeile 37 nach J13 (E11); Ausgabe: ия plus U+0301; heute: Beispiel Annahme | vyyá = вия́ | Annahme (2026-12-27) |
+| 42 | ию́ | - | - | `yyú` | - | neu; Akzentform von Zeile 38 nach J13 (E11); Ausgabe: ию plus U+0301; heute: Beispiel Annahme | vyyú = вию́ | Annahme (2026-12-27) |
+| 43 | иє́ | - | - | `yyé` | - | neu; Akzentform von Zeile 39 nach J13 (E11); Ausgabe: иє plus U+0301; heute: Beispiel Annahme | vyyé = виє́ | Annahme (2026-12-27) |
+| 44 | иї́ | - | - | `yyí` | - | neu; Akzentform von Zeile 40 nach J13 (E11); Ausgabe: иї plus U+0301; heute: Beispiel Annahme | vyyí = виї́ | Annahme (2026-12-27) |
