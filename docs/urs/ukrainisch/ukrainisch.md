@@ -63,6 +63,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 - Für Ж, З, Ш, Щ und Ь stammen IPA und Latein aus Wikipedia (en), Ukrainian alphabet (abgerufen 2026-12-26, Ausschnitt).
 - Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’.
 - Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen.
+- Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `"´` zeigen das (Entwurf, Ausgabe nicht berechnet).
 
 ## Regeln
 
@@ -120,19 +121,31 @@ Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawi
 |---|---|---|---|
 | `é` | `е` + U+0301 (nicht `є`) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
 | `ye´` | `є` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| `yi´`, `ji´` | `ї` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| `yu´`, `ju´` | `ю` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| `ya´`, `ja´` | `я` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yi´` | `ї` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ji´` | `ї` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yu´` | `ю` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ju´` | `ю` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ya´` | `я` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ja´` | `я` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
 | `je` | `є` (auch ohne Akzent) (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| `je´`, `jé` | `є` + U+0301 (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `je´` | `є` + U+0301 (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `jé` | `є` + U+0301 (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
 | `já` | `я` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
 | `jú` | `ю` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
 | `jí` | `ї` + U+0301 (J3) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| `ii`, `Ii`, `II` | `ії`, `Ії`, `ІЇ` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| `i+i`, `i\i` | `і` + `і` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt, Trenner Annahme |
+| `ii` | `ії` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `Ii` | `Ії` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `II` | `ІЇ` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `i+i` | `і` + `і` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt, Trenner Annahme |
+| `i\i` | `і` + `і` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt, Trenner Annahme |
 | `j+o` | `й` + `о` (J7) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| `yá`, `yú`, `yé`, `yí` | wie `ya´`, `yu´`, `ye´`, `yi´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
-| Nichtvokal (auch `ь`, `’`) + `´` | `´` bleibt loses Zeichen | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yá` | wie `ya´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yú` | wie `yu´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yé` | wie `ye´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yí` | wie `yi´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `m´` | `м´` (`´` bleibt loses Zeichen) | Zeichenliste Akzente, Stand 2026-12-06 (Regel in Hinweise) | Entwurf |
+| `'´` | `ь´` (`´` bleibt loses Zeichen) | Zeichenliste Akzente, Stand 2026-12-06 (Regel in Hinweise) | Entwurf |
+| `"´` | `’´` (`´` bleibt loses Zeichen) | Zeichenliste Akzente, Stand 2026-12-06 (Regel in Hinweise) | Entwurf |
 | `myaso` | `м’ясо` | E7, Stand 2026-12-26 | Entwurf |
 | `pyat'` | `п’ять` | E7, Stand 2026-12-26 | Entwurf |
 | `zdorovya` | `здоров’я` | E7, Stand 2026-12-26 | Entwurf |
