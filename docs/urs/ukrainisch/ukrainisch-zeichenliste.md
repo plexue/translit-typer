@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu. Änderung 2026-12-27 (E11, Entwurf): Zeile 14 ohne `yy`; die Zeilen 36 und 37 sind neu.
+Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu. Änderung 2026-12-27 (E11, Entwurf): Zeile 14 ohne `yy`; die Zeilen 36 und 37 sind neu. Änderung 2026-12-27 (ZL-Z13, Entwurf): Der Zusatztext der Zeilen 34 bis 36 steht in der Spalte Begründung; Zeile 37 ist in die Zeilen 37 bis 44 geteilt (ZL-Z10).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -37,7 +37,14 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 | 31 | Ь ь | /ʲ/ | ʹ | `'` | - | heute: '; ь nach Konsonant entsteht auch über `j` (E9, Zeile 14) | kin' = кінь | Entwurf (2026-12-26) |
 | 32 | Ю ю | /ju/, /ʲu/ | yu, iu | `yu`, `ju` | Regeltyp 15 (E7) | heute: yu, ju | klyuch = ключ | Entwurf (2026-12-26) |
 | 33 | Я я | /jɑ/, /ʲɑ/ | ya, ia | `ya`, `ja` | Regeltyp 15 (E7) | heute: ya, ja | ya = я | Entwurf (2026-12-26) |
-| 34 | ’ (U+2019, Apostroph, nicht als Buchstabe gezählt) | - | ʺ | `"`, `''` | - | neu; das ’ der Automatik (E7) steht in den Zeilen 8, 13, 32 und 33 | myaso = м’ясо | Entwurf (2026-12-26) |
-| 35 | кс (zwei Buchstaben, nicht als Buchstabe gezählt) | - | x | `x` | - | heute: x (E13); х entsteht nur über `kh` (Zeile 26) | Maxym = Максим | Entwurf (2026-12-26) |
-| 36 | ий (zwei Buchstaben, nicht als Buchstabe gezählt) | - | - | `yy` | - | neu; `yy` ergibt immer ий (E11) | harnyy = гарний | Entwurf (2026-12-27) |
-| 37 | ия, ию, иє, иї (je zwei Buchstaben, nicht als Buchstabe gezählt) | - | - | `yya`, `yyu`, `yye`, `yyi`, `yyá`, `yyú`, `yyé`, `yyí` | - | neu; längere Eingabe vor я, ю, є, ї (E11); Akzentformen nach J13 | vyyavyty = виявити | Entwurf (2026-12-27) |
+| 34 | ’ | - | ʺ | `"`, `''` | - | neu; U+2019, Apostroph, nicht als Buchstabe gezählt; das ’ der Automatik (E7) steht in den Zeilen 8, 13, 32 und 33 | myaso = м’ясо | Entwurf (2026-12-27) |
+| 35 | кс | - | x | `x` | - | heute: x (E13); х entsteht nur über `kh` (Zeile 26); zwei Buchstaben, nicht als Buchstabe gezählt | Maxym = Максим | Entwurf (2026-12-27) |
+| 36 | ий | - | - | `yy` | - | neu; `yy` ergibt immer ий (E11); zwei Buchstaben, nicht als Buchstabe gezählt | harnyy = гарний | Entwurf (2026-12-27) |
+| 37 | ия | - | - | `yya` | - | neu; längere Eingabe vor я (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyyavyty = виявити | Entwurf (2026-12-27) |
+| 38 | ию | - | - | `yyu` | - | neu; längere Eingabe vor ю (E11); zwei Buchstaben, nicht als Buchstabe gezählt | - | Entwurf (2026-12-27) |
+| 39 | иє | - | - | `yye` | - | neu; längere Eingabe vor є (E11); zwei Buchstaben, nicht als Buchstabe gezählt | - | Entwurf (2026-12-27) |
+| 40 | иї | - | - | `yyi` | - | neu; längere Eingabe vor ї (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyyizd = виїзд | Entwurf (2026-12-27) |
+| 41 | ия́ | - | - | `yyá` | - | neu; Akzentform von Zeile 37 nach J13 (E11); Ausgabe: ия plus U+0301 | - | Entwurf (2026-12-27) |
+| 42 | ию́ | - | - | `yyú` | - | neu; Akzentform von Zeile 38 nach J13 (E11); Ausgabe: ию plus U+0301 | - | Entwurf (2026-12-27) |
+| 43 | иє́ | - | - | `yyé` | - | neu; Akzentform von Zeile 39 nach J13 (E11); Ausgabe: иє plus U+0301 | - | Entwurf (2026-12-27) |
+| 44 | иї́ | - | - | `yyí` | - | neu; Akzentform von Zeile 40 nach J13 (E11); Ausgabe: иї plus U+0301 | - | Entwurf (2026-12-27) |
