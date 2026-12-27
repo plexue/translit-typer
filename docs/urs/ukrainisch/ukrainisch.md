@@ -83,15 +83,10 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 
 | Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
 |---|---|---|---|
-| `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
 | `jo`, `yo` | 1 | `wordStart` oder `vowelBefore` = `vokale` | йо |
 | `jo`, `yo` | 2 | `charBefore` = ь | йо |
 | `jo`, `yo` | 3 | `charBefore` = `weich` | ьо |
 | `jo`, `yo` | 4 | (immer) | йо |
-| `jó`, `yó` (U+00F3) | 1 | `wordStart` oder `vowelBefore` = `vokale` | йо + U+0301 |
-| `jó`, `yó` (U+00F3) | 2 | `charBefore` = ь | йо + U+0301 |
-| `jó`, `yó` (U+00F3) | 3 | `charBefore` = `weich` | ьо + U+0301 |
-| `jó`, `yó` (U+00F3) | 4 | (immer) | йо + U+0301 |
 | `j` | 1 | `charBefore` = `konsonanten` | ь |
 | `j` | 2 | (immer) | й |
 | `ya`, `ja` | 1 | `charsBefore` = `labiale`; `davor` | ’я |
@@ -102,16 +97,10 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `ye`, `je`, `ie` | 2 | (immer) | є |
 | `yi`, `ji` | 1 | `charsBefore` = `labiale`; `davor` | ’ї |
 | `yi`, `ji` | 2 | (immer) | ї |
-| `yá`, `já` (U+00E1) | 1 | `charsBefore` = `labiale`; `davor` | ’я + U+0301 |
-| `yá`, `já` (U+00E1) | 2 | (immer) | я + U+0301 |
-| `yú`, `jú` (U+00FA) | 1 | `charsBefore` = `labiale`; `davor` | ’ю + U+0301 |
-| `yú`, `jú` (U+00FA) | 2 | (immer) | ю + U+0301 |
-| `yé`, `jé` (U+00E9) | 1 | `charsBefore` = `labiale`; `davor` | ’є + U+0301 |
-| `yé`, `jé` (U+00E9) | 2 | (immer) | є + U+0301 |
-| `yí`, `jí` (U+00ED) | 1 | `charsBefore` = `labiale`; `davor` | ’ї + U+0301 |
-| `yí`, `jí` (U+00ED) | 2 | (immer) | ї + U+0301 |
 
 Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Labial, davor steht ein Vokalbuchstabe, р oder der Wortanfang. Ein Trenner hebt die Bedingung auf. Groß- und Kleinschreibung beim Zeichen davor ist gleich. Alternativen stehen mit " oder " getrennt; das Semikolon steht nur zwischen den zwei Mengen von `charsBefore` (E18).
+
+Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
 ## Beispiele
 

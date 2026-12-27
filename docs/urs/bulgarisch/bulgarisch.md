@@ -48,12 +48,12 @@ Mengen (`sets`): `vokale` = а е и о у ъ ю я.
 | Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
 |---|---|---|---|
 | `jo`, `yo` | 1 | `letterBeforeExcept` = `vokale` | ьо |
-| `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0300 |
-| `` ` `` (U+0060) | 1 | `vowelBefore` = `vokale` | U+0300 |
 
 Trifft kein Fall zu (Wortanfang, Vokal oder Nichtbuchstabe davor), gilt die kürzere Eingabe: `jo` ergibt й plus о, `yo` ergibt ъ plus о (E33). Ь und Й davor zählen als Konsonanten (Ist-Stand, in E33 offen). Steht kein Vokal der Menge vor `´` oder dem Backtick, bleibt das Zeichen lose.
 
 Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`, Entwurf, 2026-12-27): `´` und der Backtick vor einem Vokal bleiben lose Zeichen.
+
+Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
 ## Beispiele
 
