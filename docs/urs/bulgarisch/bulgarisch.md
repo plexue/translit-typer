@@ -2,6 +2,7 @@
 
 Stand: 2026-12-11. Status: Entwurf. Issue: #464 (Teil von #386). Branch: `docs-urs-gruppe-15`.
 Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
 
@@ -56,8 +57,6 @@ Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akze
 Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
 ## Beispiele
-
-Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|

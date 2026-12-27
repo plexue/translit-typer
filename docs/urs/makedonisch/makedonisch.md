@@ -1,6 +1,7 @@
 # Makedonisch: Zeichenliste und Schema
 
 Stand: 06.12.2026. Issue #279, Meilenstein 1.8.4. Anzeigename „Makedonisch“, „Mazedonisch“ gilt als Alias (Suche). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `makedonisch-fragen.md`. Zusammenhänge: `montenegrinisch.md` (M8, M9, M11 bis M13), `serbisch.md` und `docs/urs-allgemein/urs-beispiele.md`.
 
@@ -52,8 +53,6 @@ Hinweise: Steht kein Vokal der Menge davor, ist `´` oder der Backtick ein loses
 Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
 ## Beispiele
-
-Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|
