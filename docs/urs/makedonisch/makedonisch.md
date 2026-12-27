@@ -45,7 +45,7 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 | K11 | IPA bei л: beide Werte /ɫ/ und /l/ bleiben in der Tabelle. | bestätigt | 06.12.2026 |
 | K12 | Hinweistext von `mk` (F9, Option B): Er nennt zusätzlich `ǵ` und `ḱ`, `q w x y` und den Trenner `\`. Wortlaut: `c → ц · gj/ǵ → ѓ · kj/ḱ → ќ · dz → ѕ · lj, nj, dzh · q → кв (qu → кв) · w → в · x → кс · y → ј vor a e i o u, sonst и · \ trennt (l\j)`. Die App-Beispiele von `sr`, `bs` und `mk` bleiben unverändert (je genau drei, ohne neue Eingaben). | bestätigt (06.12.2026; Wortlaut, Anzeige und Beispiele im Browser geprüft) | 06.12.2026 |
 
-## Regeln
+## Akzente
 
 Hinweise: Steht kein Vokal der Menge davor, ist `´` oder der Backtick ein loses Zeichen. Nicht Teil von Regeltyp 15: die direkten Zuordnungen `à`, `è`, `ì`, `ò`, `ù`, `á`, `é`, `í`, `ó`, `ú`, `ŕ`, `ĺ` der Tabelle und die Nachbearbeitung `KC`/`KV` (`src/48b-slavic-q.js`). Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`, Entwurf, 2026-12-27): `´` und der Backtick vor einem Vokal bleiben lose Zeichen.
 
