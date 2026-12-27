@@ -36,6 +36,6 @@ Stand: 2026-12-27. Status: Entwurf. Quelle: Wikipedia (en), Belarusian alphabet 
 | 30 | Э э | ɛ | - | e, eh | heute: e (ergibt immer э), eh | - | Entwurf |
 | 31 | Ю ю | ju, ʲu | - | yu, ju, iu | heute: yu, ju, iu | - | Entwurf |
 | 32 | Я я | ja, ʲa | - | ya, ja, ia | heute: ya, ja, ia | - | Entwurf |
-| 33 | ’ | - | - | '' | heute: '' (Apostroph, kein Buchstabe); Automatik vor я, ю, е, ё nach б, в, м, п, ф, р, г, к, х, д, т (E13 bis E16) | - | Entwurf |
+| 33 | ’ | - | - | '' | heute: '' (Apostroph, kein Buchstabe); Automatik bei den y- und j-Formen (ya, ja, yu, ju, yo, jo, ye, je) vor я, ю, ё, е nach б, в, м, п, ф, р, г, к, х, д, т (E13 bis E16) | - | Entwurf |
 | 34 | Ґ ґ | - | - | g | Zusatzzeichen, nicht in den 32 Buchstaben (E6); heute: g | - | bestätigt |
 | 35 | кс | - | - | x | Folge, kein Buchstabe (E7); heute: nicht belegt | - | bestätigt |
