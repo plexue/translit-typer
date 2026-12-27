@@ -1,6 +1,6 @@
 "use strict";
 const fs = require("fs"), path = require("path");
-const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein } = require("./urs-lesen.js");
+const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein, leseKontext } = require("./urs-lesen.js");
 
 const SCHEMA_VERSION = 1;
 const root = path.join(__dirname, "..");
@@ -128,7 +128,7 @@ function erzeugeSchema(thema, liste) {
       }
     }
   }
-  const LESER = { 11: [leseTonziffer, "SS-F32"], 16: [leseThaana, "SS-F37"] };
+  const LESER = { 11: [leseTonziffer, "SS-F32"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
   const zeichen = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.zeichen])));
   const eingabenJeZeile = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.eingaben])));
   let ruleType = null, rules = null;

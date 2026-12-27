@@ -80,7 +80,7 @@ test("Schema erzeugen: nicht unterst\u00fctzte F\u00e4lle werden gemeldet, kein 
   assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Schema-Id: `tsk` (Zweite)"] }), einfach()), /genau eine Schema-Id/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "Y", "`x`", "-"))), /mehrfach/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "Anfang: a; Mitte: b", "`x`", "-"))), /Positionsformen/));
-  assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 15 (Kontextfunktion)"))), /Regeltyp 15 wird noch nicht erzeugt/));
+  assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 14 (Silbenbildung)"))), /Regeltyp 14 wird noch nicht erzeugt/));
   assert.ok(treffer(erzeugeSchema(thema(), mitTon()), /Abschnitt Regeln fehlt/));
   assert.ok(treffer(erzeugeSchema(thema({ regeln: REGELN11.filter((x) => !x.startsWith("| Zuordnung")) }), mitTon()), /Parameter Zuordnung fehlt/));
   assert.ok(treffer(erzeugeSchema(thema({ regeln: REGELN11.map((x) => x.startsWith("| Doppelton") ? "| Doppelton | nichts | E8 | Annahme |" : x) }), mitTon()), /Parameter Doppelton nicht lesbar/));
@@ -92,6 +92,30 @@ test("Schema erzeugen: Regeltyp 11 ergibt ruleType und rules (SS-F32)", () => {
   assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
   assert.equal(r.schema.ruleType, 11);
   assert.deepEqual(r.schema.rules, { digits: { 1: "A", 2: "B", 3: "C" }, after: { ranges: [["a", "z"]], chars: "\u00df\u00e4" }, double: { first: "12", second: "3" }, suppress: "+\\" });
+});
+
+const REGELN15 = [
+  "### Regeltyp 15 (Kontextfunktion)", "",
+  "Mengen (`sets`): `v` = a e.", "",
+  "| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |", "|---|---|---|---|",
+  "| `ja` | 1 | `vowelBefore` = `v` | X |",
+  "| `ja` | 2 | (immer) | Y |",
+];
+const mitKontext = () => liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 15 (Kontextfunktion)"));
+
+test("Schema erzeugen: Regeltyp 15 ergibt ruleType und rules (SS-F38, SS-F40)", () => {
+  const r = erzeugeSchema(thema({ regeln: REGELN15 }), mitKontext());
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
+  assert.equal(r.schema.ruleType, 15);
+  assert.deepEqual(r.schema.rules, { sets: { v: "ae" }, table: { ja: [{ when: [{ vowelBefore: "v" }], output: "X" }, { output: "Y" }] } });
+  assert.deepEqual(Object.keys(r.schema.rules), ["sets", "table"]);
+});
+
+test("Schema erzeugen: Regeltyp 15, fehlende oder fehlerhafte Regeln werden gemeldet (SS-F40)", () => {
+  const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
+  assert.ok(treffer(erzeugeSchema(thema(), mitKontext()), /Abschnitt Regeln fehlt \(SS-F40\)/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: REGELN15.map((x) => x.startsWith("| `ja` | 2") ? "| `ja` | 2 | `foo` | Y |" : x) }), mitKontext()), /Regeltyp 15: Bedingung nicht lesbar: `foo`/));
 });
 
 const REGELN16 = [
