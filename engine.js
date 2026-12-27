@@ -5676,7 +5676,7 @@ function convertGeneric(text, id) {
     for (const k of keys) {
       if (text.substr(i, k.length).toLowerCase() !== k) continue;
       if (ctx[k]) {
-        const r = ctx[k](atStart, afterVowel, prev, text, i);
+        const r = ctx[k](atStart, afterVowel, prev, text, i, out);
         if (r === null) continue;
         res = r;
       } else {
@@ -5745,6 +5745,80 @@ function convert(text, id, opts) {
   return sc.convert(text, opts);
 }
 
+/* Regeltyp 15 (Kontextfunktion): Laufzeit fuer rules { sets, table } nach HS-W19 und SS-F38 (#863) */
+const R15_TRENNER = /['`\\]/;
+const R15_HAT = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+function regeltyp15Menge(sets, wert) {
+  return String(R15_HAT(sets, wert) ? sets[wert] : wert).toLowerCase();
+}
+
+function regeltyp15Bedingung(b, sets, laenge) {
+  const felder = Object.keys(b);
+  const name = felder[0];
+  if (felder.length !== 1) throw new Error("Regeltyp 15: Bedingung mit genau einem Feld erwartet: " + JSON.stringify(b));
+  const wert = b[name];
+  if (name === "wordStart") return (atStart, afterVowel, prev, text, i) => atStart && !R15_TRENNER.test(text[i - 1] || "");
+  if (name === "wordEnd") return (atStart, afterVowel, prev, text, i) => {
+    const c = text[i + laenge];
+    return c === undefined || (!isLetter(c) && !R15_TRENNER.test(c));
+  };
+  if (name === "vowelBefore" || name === "charBefore") {
+    const menge = regeltyp15Menge(sets, wert);
+    return (atStart, afterVowel, prev) => !!prev && menge.includes(prev.toLowerCase());
+  }
+  if (name === "letterBeforeExcept") {
+    const menge = regeltyp15Menge(sets, wert);
+    return (atStart, afterVowel, prev) => !!prev && isLetter(prev) && !menge.includes(prev.toLowerCase());
+  }
+  if (name === "vowelAfter") {
+    const menge = regeltyp15Menge(sets, wert);
+    return (atStart, afterVowel, prev, text, i) => {
+      const c = text[i + laenge];
+      return c !== undefined && menge.includes(c.toLowerCase());
+    };
+  }
+  if (name === "charsBefore") {
+    if (!Array.isArray(wert) || wert.length !== 2) throw new Error("Regeltyp 15: charsBefore braucht zwei Mengen");
+    const erste = regeltyp15Menge(sets, wert[0]), zweite = regeltyp15Menge(sets, wert[1]);
+    return (atStart, afterVowel, prev, text, i, out) => {
+      if (text[i - 1] === "\\" || !prev || !erste.includes(prev.toLowerCase())) return false;
+      const c = out.length > 1 ? out[out.length - 2] : "";
+      const wortanfang = !c || (!isLetter(c) && c !== "\u2019");
+      return (wortanfang && zweite.includes("^")) || (!!c && zweite.includes(c.toLowerCase()));
+    };
+  }
+  throw new Error("Regeltyp 15: unbekannte Bedingung " + name);
+}
+
+function regeltyp15Ctx(rules) {
+  const sets = (rules && rules.sets) || {}, table = (rules && rules.table) || {};
+  const ctx = {};
+  for (const key of Object.keys(table)) {
+    const faelle = table[key].map((f) => {
+      if (f.output !== null && typeof f.output !== "string") throw new Error("Regeltyp 15: output muss Zeichenkette oder null sein (Schluessel " + key + ")");
+      return { pruefe: (f.when || []).map((b) => regeltyp15Bedingung(b, sets, key.length)), output: f.output };
+    });
+    ctx[key] = (atStart, afterVowel, prev, text, i, out) => {
+      for (const f of faelle) {
+        if (!f.pruefe.length || f.pruefe.some((p) => p(atStart, afterVowel, prev, text, i, out))) return f.output;
+      }
+      return null;
+    };
+  }
+  return ctx;
+}
+
+function regeltyp15Registrieren(schema) {
+  const id = schema.id;
+  const map = schema.map || {};
+  const ctx = regeltyp15Ctx(schema.rules);
+  SCHEMES[id] = Object.assign({}, schema, { map });
+  CTX[id] = ctx;
+  keysOf[id] = Object.keys(map).concat(Object.keys(ctx).filter((k) => !R15_HAT(map, k))).sort((a, b) => b.length - a.length);
+  registerSchemes();
+  return SCHEMES[id];
+}
 /* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
@@ -5763,5 +5837,5 @@ function findMissingWords(words, id) {
 const EXAMPLE_TEXTS = {};
 for (const id of Object.keys(SCHEMES)) EXAMPLE_TEXTS[id] = (EXAMPLES[id] || []).join("\n");
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt };
+  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt, regeltyp15Ctx, regeltyp15Registrieren };
 }
