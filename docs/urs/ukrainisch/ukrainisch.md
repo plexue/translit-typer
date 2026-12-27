@@ -1,7 +1,7 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
 Stand: 2026-12-27. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-bedingung`.
-Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18; E11 bestätigt (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7).
+Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7).
 
 ## Kopf
 
@@ -35,7 +35,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | E8 | jo, yo | `jo` und `yo` nach Konsonant: ьо nach д, т, з, с, ц, л, н (auch дз), sonst йо; am Wortanfang und nach Vokal йо; nach ь (`'`) йо. Das Verhalten ist an Vorkommen in Правопис 2019, § 8 (Ausschnitt) und § 139 angelehnt. Ersetzt J8. Beispiele: lyon = льон, syohodni = сьогодні, serjoznyy = серйозний, vorobjov = воробйов, mil'yon = мільйон. Nicht automatisch: ь nach р vor о (tr'okh = трьох). | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E9 | j | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г ґ д ж з к л м н п р с т ф х ц ч ш щ), sonst й. Die Schlüssel `ja`, `ju`, `je`, `ji`, `jo` bleiben eigene Schlüssel. Beispiele: denj = день, vijna = війна. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
 | E10 | Apostroph-Normalisierung | E9 in `russisch.md` gilt: ’, ‘, U+02BB und U+02BC werden bei der Eingabe zu `'` und ergeben ь. Das ’ der Ausgabe entsteht nur über `"`, `''` oder die Automatik (E7). Beispiel: zv’yazok = звьязок. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
-| E11 | yy | `yy` ergibt ий nur am Wortende (neue Bedingung `wordEnd`, Issue #841), sonst gilt die kürzere Eingabe. Beispiele: harnyy = гарний, Kyyiv = Київ. ий steht sonst über `yj`. `wordEnd` ist in HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`) definiert (bestätigt, 2026-12-26). Im Puffer (E7 in `docs/urs/editor/editor.md`) gilt das Ende des Puffers als Wortende; die Anzeige darf beim Tippen wechseln (`Kyy` ergibt `Кий`, `Kyyi` ergibt `Киї`), nach dem Festschreiben gilt das Ergebnis der ganzen Eingabe. Code und Tests: #841. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-26 |
+| E11 | yy | `yy` ergibt ий. Vor я, ю, є, ї gilt die längere Eingabe: `yya` ergibt ия, `yyu` ergibt ию, `yye` ergibt иє, `yyi` ergibt иї, ebenso `yyá`, `yyú`, `yyé`, `yyí` mit U+0301 (J13 in `docs/urs/akzent-slawisch/akzent-slawisch.md`). Beispiele: harnyy = гарний, vyyty = вийти, vyyavyty = виявити, vyyizd = виїзд, Kyyiv = Київ. Ersetzt die Fassung mit `wordEnd`; die Bedingung bleibt in HS-W19 definiert, `uk` braucht sie nicht. | Entwurf (Nutzer, Option A, 2026-12-27); die Fassung mit `wordEnd` war bestätigt (Nutzer, Option A, 2026-12-27) und entfällt. | 2026-12-27 |
 | E12 | sch | `щ` entsteht nur über `shch`; `sch` entfällt. Beispiele: shchastya = щастя, schastya = счастя. `rue` und `rsk` kopieren die Tabelle von `uk`; die Folge ist nicht geprüft. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E13 | x | `x` ergibt кс. х entsteht nur über `kh`. Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E14 | ts | `ts` bekommt keine Taste. ц entsteht nur über `c`. Beispiel: cybulya = цибуля. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
@@ -71,6 +71,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 
 Stand: 2026-12-24. Status: Entwurf (aus `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E15, E16, E21, J8 und J10 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
 Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in HS-W19 definiert (bestätigt, 2026-12-26). Die Zeilen für `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji` und ihre Akzentformen folgen E7 und nutzen `charsBefore` (HS-W19).
+Änderung 2026-12-27 (Entwurf): Die Zeile `yy` entfällt; `yy` ist eine direkte Zuordnung (E11).
 
 Mengen (`sets`): `vokale` = а е є и і ї о у ю я.
 
@@ -93,7 +94,6 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `jó`, `yó` (U+00F3) | 4 | (immer) | йо + U+0301 |
 | `j` | 1 | `charBefore` = `konsonanten` | ь |
 | `j` | 2 | (immer) | й |
-| `yy` | 1 | `wordEnd` | ий |
 | `ya`, `ja` | 1 | `charsBefore` = `labiale`; `davor` | ’я |
 | `ya`, `ja` | 2 | (immer) | я |
 | `yu`, `ju` | 1 | `charsBefore` = `labiale`; `davor` | ’ю |
@@ -171,6 +171,9 @@ Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawi
 | `zv’yazok` | `звьязок` | E10, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
 | `harnyy` | `гарний` | E11, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-27; Ausgabe nicht berechnet) |
 | `Kyyiv` | `Київ` | E11, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-27; Ausgabe nicht berechnet) |
+| `vyyty` | `вийти` | E11, Stand 2026-12-27 | Entwurf (Ausgabe nicht berechnet) |
+| `vyyavyty` | `виявити` | E11, Stand 2026-12-27 | Entwurf (Ausgabe nicht berechnet) |
+| `vyyizd` | `виїзд` | E11, Stand 2026-12-27 | Entwurf (Ausgabe nicht berechnet) |
 | `shchastya` | `щастя` | E12, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `schastya` | `счастя` | E12, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `Maxym` | `Максим` | E13, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
