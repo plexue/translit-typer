@@ -2,6 +2,7 @@
 
 Stand: 2026-12-26 (Ist-Stand nach Code, PR #839; Einträge unverändert). Status: Entwurf. Issue: #461 (Teil von #386). Branch: `code-russisch-jotierung` (PR #839).
 Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5) und `ji´`, `jí` (J3).
 
 ## Ist-Stand (Code auf code-russisch-jotierung, Commit eae2b7b)
 
@@ -86,8 +87,6 @@ Hinweise: `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in
 Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
 ## Beispiele
-
-Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5) und `ji´`, `jí` (J3).
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|
