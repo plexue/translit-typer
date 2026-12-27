@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu. Änderung 2026-12-27 (E11, Entwurf): Zeile 14 ohne `yy`; die Zeilen 36 und 37 sind neu. Änderung 2026-12-27 (ZL-Z13, Entwurf): Der Zusatztext der Zeilen 34 bis 36 steht in der Spalte Begründung; Zeile 37 ist in die Zeilen 37 bis 44 geteilt (ZL-Z10).
+Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu. Änderung 2026-12-27 (E11, Entwurf): Zeile 14 ohne `yy`; die Zeilen 36 und 37 sind neu. Änderung 2026-12-27 (ZL-Z13, Entwurf): Der Zusatztext der Zeilen 34 bis 36 steht in der Spalte Begründung; Zeile 37 ist in die Zeilen 37 bis 44 geteilt (ZL-Z10). Änderung 2026-12-27 (ZL-B10, Entwurf): Beispiele der Zeilen 38 und 39 aus slovnyk.ua (Wörterbuch, Eintrag "вити"; keine Erstquelle nach ZL-B12 gesucht), Beispiele der Zeilen 41 bis 44 sind Annahme (ZL-B11).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -41,10 +41,10 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 | 35 | кс | - | x | `x` | - | heute: x (E13); х entsteht nur über `kh` (Zeile 26); zwei Buchstaben, nicht als Buchstabe gezählt | Maxym = Максим | Entwurf (2026-12-27) |
 | 36 | ий | - | - | `yy` | - | neu; `yy` ergibt immer ий (E11); zwei Buchstaben, nicht als Buchstabe gezählt | harnyy = гарний | Entwurf (2026-12-27) |
 | 37 | ия | - | - | `yya` | - | neu; längere Eingabe vor я (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyyavyty = виявити | Entwurf (2026-12-27) |
-| 38 | ию | - | - | `yyu` | - | neu; längere Eingabe vor ю (E11); zwei Buchstaben, nicht als Buchstabe gezählt | - | Entwurf (2026-12-27) |
-| 39 | иє | - | - | `yye` | - | neu; längere Eingabe vor є (E11); zwei Buchstaben, nicht als Buchstabe gezählt | - | Entwurf (2026-12-27) |
+| 38 | ию | - | - | `yyu` | - | neu; längere Eingabe vor ю (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyyu = вию; vyyuchy = виючи | Entwurf (2026-12-27) |
+| 39 | иє | - | - | `yye` | - | neu; längere Eingabe vor є (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyye = виє; vyyesh = виєш | Entwurf (2026-12-27) |
 | 40 | иї | - | - | `yyi` | - | neu; längere Eingabe vor ї (E11); zwei Buchstaben, nicht als Buchstabe gezählt | vyyizd = виїзд | Entwurf (2026-12-27) |
-| 41 | ия́ | - | - | `yyá` | - | neu; Akzentform von Zeile 37 nach J13 (E11); Ausgabe: ия plus U+0301 | - | Entwurf (2026-12-27) |
-| 42 | ию́ | - | - | `yyú` | - | neu; Akzentform von Zeile 38 nach J13 (E11); Ausgabe: ию plus U+0301 | - | Entwurf (2026-12-27) |
-| 43 | иє́ | - | - | `yyé` | - | neu; Akzentform von Zeile 39 nach J13 (E11); Ausgabe: иє plus U+0301 | - | Entwurf (2026-12-27) |
-| 44 | иї́ | - | - | `yyí` | - | neu; Akzentform von Zeile 40 nach J13 (E11); Ausgabe: иї plus U+0301 | - | Entwurf (2026-12-27) |
+| 41 | ия́ | - | - | `yyá` | - | neu; Akzentform von Zeile 37 nach J13 (E11); Ausgabe: ия plus U+0301; heute: Beispiel Annahme | vyyá = вия́ | Annahme (2026-12-27) |
+| 42 | ию́ | - | - | `yyú` | - | neu; Akzentform von Zeile 38 nach J13 (E11); Ausgabe: ию plus U+0301; heute: Beispiel Annahme | vyyú = вию́ | Annahme (2026-12-27) |
+| 43 | иє́ | - | - | `yyé` | - | neu; Akzentform von Zeile 39 nach J13 (E11); Ausgabe: иє plus U+0301; heute: Beispiel Annahme | vyyé = виє́ | Annahme (2026-12-27) |
+| 44 | иї́ | - | - | `yyí` | - | neu; Akzentform von Zeile 40 nach J13 (E11); Ausgabe: иї plus U+0301; heute: Beispiel Annahme | vyyí = виї́ | Annahme (2026-12-27) |
