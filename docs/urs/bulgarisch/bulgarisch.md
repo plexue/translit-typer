@@ -53,7 +53,7 @@ Mengen (`sets`): `vokale` = а е и о у ъ ю я.
 
 Trifft kein Fall zu (Wortanfang, Vokal oder Nichtbuchstabe davor), gilt die kürzere Eingabe: `jo` ergibt й plus о, `yo` ergibt ъ plus о (E33). Ь und Й davor zählen als Konsonanten (Ist-Stand, in E33 offen). Steht kein Vokal der Menge vor `´` oder dem Backtick, bleibt das Zeichen lose.
 
-Nicht Teil von Regeltyp 15: `´` und der Backtick vor einem Vokal (E32) setzen U+0300 in einer Nachbearbeitung (`src/48c-slawisch-akzent-vor.js`).
+Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`, Entwurf, 2026-12-27): `´` und der Backtick vor einem Vokal bleiben lose Zeichen.
 
 ## Beispiele
 
