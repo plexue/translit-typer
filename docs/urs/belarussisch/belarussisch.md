@@ -1,7 +1,7 @@
 # Belarussisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-27 (E13 geändert). Status: Entwurf. Issue: #463 (Teil von #386). Branch: `docs-belarussisch-norm`.
-Bestätigt (Nutzer, 2026-12-27): E5 bis E12 und E14 bis E16. E13 ist Entwurf (Nutzer, Option A, zum Test, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme.
+Stand: 2026-12-27 (E17 und E18 neu). Status: Entwurf. Issue: #463 (Teil von #386). Branch: `docs-belarussisch-norm`.
+Bestätigt (Nutzer, 2026-12-27): E5 bis E12 und E14 bis E16. E13 ist Entwurf (Nutzer, Option A, zum Test, 2026-12-27). E17 und E18 sind Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme.
 Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
@@ -30,6 +30,8 @@ Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/ak
 | E14 | Kontext davor | Vor dem Auslöser steht ein Vokalbuchstabe (а е ё і о у ы э ю я), р oder der Wortanfang. E16 schränkt den Wortanfang ein. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
 | E15 | Auslöser | б в м п ф р г к х д т (§ 19.4). | bestätigt (Nutzer, Option B, 2026-12-27) | 2026-12-27 |
 | E16 | Wortanfang | Am Wortanfang lösen nur б в м п ф р aus. г к х д т brauchen davor einen Vokalbuchstaben oder р. Д’еп und Х’юстан brauchen am Wortanfang `''`. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E17 | ў statt ъ bei ye, je | In der Bedingung der Zeile `ye`/`je` Nr. 3 entfällt `charBefore` = ъ, weil die Zeichenliste kein ъ führt. Neu steht `charBefore` = ў. Nach ў steht kein ’ (§ 19.5); `ye` und `je` ergeben dort е. Beispiel: abawjecca = абаўецца. | Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E18 | ж, ш, ч als Auslöser | ж, ш und ч gehören zu den Auslösern und ergänzen E15 (Beleg: Аж’е, Буш’е, Ч’япа in § 19.4). Kontext wie bei г к х д т (E16): Vokalbuchstabe oder р davor, nicht am Wortanfang. Folge: `dzh` löst ebenfalls aus, weil die Ausgabe auf ж endet (kein Beleg für дж plus Jotvokal). Beispiele: Azhje = Аж’е, Bushje = Буш’е. Ч’япа braucht am Wortanfang `''`. | Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
 
 ## Quellen (Lesestand)
 
@@ -51,16 +53,16 @@ Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/ak
 - Die Quelle führt Belarussisch seit 1918 mit 32 Buchstaben und nennt zusätzlich ein lateinisches und ein arabisches Alphabet; beide sind nicht übernommen.
 - Beispiele: siehe Abschnitt Beispiele. Die Ausgaben der Zeilen vom 2026-12-27 sind aus den Entwurfsregeln abgeleitet und nicht mit der Engine berechnet.
 - Nicht geregelt: Akzentformen (`yá`, `ya´`, `yé`, `yo´` und weitere) lösen die Apostroph-Automatik nicht aus.
-- Zurückgestellt: die ъ-Bedingung der Zeilen `ye`, `je` (die Zeichenliste führt kein ъ), der Rückfall auf ье nach ж, ш, ч (Аж’е, Буш’е, Ч’япа haben ’ nach § 19.4) und ь gegen ’ nach н und з (каньён gegen ін’екцыя).
+- Zurückgestellt: ь gegen ’ nach н und з (каньён gegen ін’екцыя); Präfixfälle brauchen `''`. Der Rückfall auf ье nach л, с, ц, дз, н, з folgt § 19.1 und § 19.2.
 
 ## Regeln
 
 ### Regeltyp 15 (Kontextfunktion)
 
 Stand: 2026-12-24. Status: Entwurf (aus `src/41-context.js`, `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E22 und E30 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
-Änderung 2026-12-27 (Entwurf): Die Zeilen `j` folgen E12. Die Zeilen für `ya`, `ja`, `yu`, `ju`, `yo`, `jo`, `ye` und `je` folgen E13 bis E16 und nutzen `charsBefore` (HS-W19). Die Zeilen `ia`, `iu`, `io` und `ie` sind Zeilen ohne Bedingung (E13, Option A). Die Bedingungen der Zeilen `ye`, `je` sind mit " oder " getrennt (E18 in `docs/urs/ukrainisch/ukrainisch.md`).
+Änderung 2026-12-27 (Entwurf): Die Zeilen `j` folgen E12. Die Zeilen für `ya`, `ja`, `yu`, `ju`, `yo`, `jo`, `ye` und `je` folgen E13 bis E18 und nutzen `charsBefore` (HS-W19). Die Zeilen `ia`, `iu`, `io` und `ie` sind Zeilen ohne Bedingung (E13, Option A). Die Bedingungen der Zeilen `ye`, `je` sind mit " oder " getrennt (E18 in `docs/urs/ukrainisch/ukrainisch.md`). Die Zeile `ye`, `je` Nr. 3 folgt E17 (ў statt ъ); `ausloeser2` folgt E18 (mit ж ш ч).
 
-Mengen (`sets`): `weich` = з л н с ц; `ausloeser1` = б в м п ф р; `ausloeser2` = г к х д т; `davor1` = а е ё і о у ы э ю я р ^ (`^` = Wortanfang); `davor2` = а е ё і о у ы э ю я р.
+Mengen (`sets`): `weich` = з л н с ц; `ausloeser1` = б в м п ф р; `ausloeser2` = г к х д т ж ш ч; `davor1` = а е ё і о у ы э ю я р ^ (`^` = Wortanfang); `davor2` = а е ё і о у ы э ю я р.
 
 Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
 
@@ -84,10 +86,10 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `ie` | 1 | (immer) | е |
 | `ye`, `je` | 1 | `charsBefore` = `ausloeser1`; `davor1` | ’е |
 | `ye`, `je` | 2 | `charsBefore` = `ausloeser2`; `davor2` | ’е |
-| `ye`, `je` | 3 | `wordStart` oder `vowelBefore` oder `charBefore` = ь oder `charBefore` = ъ | е |
+| `ye`, `je` | 3 | `wordStart` oder `vowelBefore` oder `charBefore` = ь oder `charBefore` = ў | е |
 | `ye`, `je` | 4 | (immer) | ье |
 
-Hinweise: `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). `ia`, `iu`, `io` und `ie` ergeben immer я, ю, ё, е und lösen die Automatik nicht aus (E13). `ié`, `jé`, `yé`, `iá` bis `yó` sind direkte Zuordnungen der Tabelle, keine Kontextfunktion; sie ergeben е, я, ю, ё plus U+0301 ohne Bedingung (E22). ь und ъ werden ohne Umwandlung in Kleinbuchstaben geprüft (Code, nicht ausgeführt). Nach U+0301 gilt `wordStart` (E30: `y´e` ergibt hier ы + U+0301 + э, weil `e` immer э ergibt). Die Automatik für ’ (E13 bis E16) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Auslöser, davor steht ein Vokalbuchstabe, р oder (nur bei `ausloeser1`) der Wortanfang. Ein Trenner hebt die Bedingung auf. Alternativen stehen mit " oder " getrennt; das Semikolon steht nur zwischen den zwei Mengen von `charsBefore` (E18 in `docs/urs/ukrainisch/ukrainisch.md`).
+Hinweise: `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). Ob ў zur globalen Vokalmenge gehört, ist nicht gelesen; die Bedingung nennt ў deshalb ausdrücklich (E17). `ia`, `iu`, `io` und `ie` ergeben immer я, ю, ё, е und lösen die Automatik nicht aus (E13). `ié`, `jé`, `yé`, `iá` bis `yó` sind direkte Zuordnungen der Tabelle, keine Kontextfunktion; sie ergeben е, я, ю, ё plus U+0301 ohne Bedingung (E22). ь wird ohne Umwandlung in Kleinbuchstaben geprüft (Code, nicht ausgeführt). Nach U+0301 gilt `wordStart` (E30: `y´e` ergibt hier ы + U+0301 + э, weil `e` immer э ergibt). Die Automatik für ’ (E13 bis E18) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Auslöser, davor steht ein Vokalbuchstabe, р oder (nur bei `ausloeser1`) der Wortanfang. Ein Trenner hebt die Bedingung auf. Alternativen stehen mit " oder " getrennt; das Semikolon steht nur zwischen den zwei Mengen von `charsBefore` (E18 in `docs/urs/ukrainisch/ukrainisch.md`).
 
 Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
@@ -132,6 +134,10 @@ Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-sl
 | `Bietkhovien` | `Бетховен` | E13, Stand 2026-12-27; Wort: profil.adu.by, § 9 | Entwurf (Ausgabe nicht berechnet) |
 | `mielodyja` | `мелодыя` | E13, Stand 2026-12-27; Wort: profil.adu.by, § 9 | Entwurf (Ausgabe nicht berechnet) |
 | `kliient` | `кліент` | E13, Stand 2026-12-27; Wort: pedskarbonka.by, § 10 (Ausschnitt) | Entwurf (Ausgabe nicht berechnet) |
+| `abawjecca` | `абаўецца` | E17, Stand 2026-12-27; Wort: Правілы 2008, § 19.5 (pravilna.by) | Entwurf (Ausgabe nicht berechnet) |
+| `Azhje` | `Аж’е` | E18, Stand 2026-12-27; Wort: Правілы 2008, § 19.4 (pravilna.by) | Entwurf (Ausgabe nicht berechnet) |
+| `Bushje` | `Буш’е` | E18, Stand 2026-12-27; Wort: Правілы 2008, § 19.4 (pravilna.by) | Entwurf (Ausgabe nicht berechnet) |
+| `Ch''japa` | `Ч’япа` | E16, E18, Stand 2026-12-27; Wort: Правілы 2008, § 19.4 (pravilna.by) | Entwurf (Ausgabe nicht berechnet) |
 
 ## Offene Punkte
 
