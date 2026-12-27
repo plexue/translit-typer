@@ -1,7 +1,7 @@
 # Belarussisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-27 (E5 und E6 neu). Status: Entwurf. Issue: #463 (Teil von #386). Branch: `docs-belarussisch-norm`.
-Bestätigt (Nutzer, 2026-12-27): E5, E6. Die übrigen Einträge sind Entwurf oder Annahme.
+Stand: 2026-12-27 (E5 bis E11 neu). Status: Entwurf. Issue: #463 (Teil von #386). Branch: `docs-belarussisch-norm`.
+Bestätigt (Nutzer, 2026-12-27): E5 bis E11. Die übrigen Einträge sind Entwurf oder Annahme.
 Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
@@ -20,6 +20,11 @@ Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/ak
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
 | E5 | Norm | Maßgeblich ist die amtliche Orthographie nach dem Gesetz "Über die Regeln der belarussischen Orthographie und Zeichensetzung" vom 23.07.2008 (in Kraft seit 01.09.2010). Die Taraškievica ist nicht Teil dieses Schemas. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
 | E6 | ґ | `g` ergibt weiter ґ. ґ gehört nicht zu den 32 Buchstaben der amtlichen Orthographie und bleibt als Zusatzzeichen im Schema, wie der Apostroph ’ (E1). | bestätigt (Nutzer, 2026-12-27) | 2026-12-27 |
+| E7 | x | `x` ergibt кс. х entsteht nur über `kh`. Vergleich: ru E14, uk E13. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E8 | shch, sch | `shch` und `sch` bekommen keine Taste, weil щ nicht zu den 32 Buchstaben der Quelle gehört. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E9 | ts | `ts` bekommt keine Taste. ц entsteht nur über `c`. Vergleich: ru E15, uk E14. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E10 | dz, dzh | `dz` ergibt дз und `dzh` ergibt дж als eigene Tasten (Digraphen, keine Buchstaben). | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E11 | Apostroph | `''` ergibt ’ (U+2019). Ein getipptes ’ wird nach ru E9 zu `'` normalisiert und ergibt ь (Code gelesen, nicht ausgeführt). Die Taste `"` ist nicht belegt. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
 
 ## Quellen (Lesestand)
 

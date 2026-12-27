@@ -1,6 +1,6 @@
 # Belarussisch (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-27. Status: Entwurf. Quelle: Wikipedia (en), Belarusian alphabet (Ausschnitt; IPA aus der Buchstabentabelle). Eingabe: Schema `be` ("heute"). Latein "-", Beispiele fehlen ("-"). Zeilen 1 bis 33: Entwurf (2026-12-11). Zeile 34: bestätigt (Nutzer, 2026-12-27, E6).
+Stand: 2026-12-27. Status: Entwurf. Quelle: Wikipedia (en), Belarusian alphabet (Ausschnitt; IPA aus der Buchstabentabelle). Eingabe: Schema `be` ("heute"). Latein "-", Beispiele fehlen ("-"). Zeilen 1 bis 33: Entwurf (2026-12-11). Zeile 34: bestätigt (Nutzer, 2026-12-27, E6). Zeile 35: bestätigt (Nutzer, 2026-12-27, E7).
 
 | Nr. | Zeichen | IPA | Latein | Eingabevorschlag | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|
@@ -38,3 +38,4 @@ Stand: 2026-12-27. Status: Entwurf. Quelle: Wikipedia (en), Belarusian alphabet 
 | 32 | Я я | ja, ʲa | - | ya, ja, ia | heute: ya, ja, ia | - | Entwurf |
 | 33 | ’ | - | - | '' | heute: '' (Apostroph, kein Buchstabe) | - | Entwurf |
 | 34 | Ґ ґ | - | - | g | Zusatzzeichen, nicht in den 32 Buchstaben (E6); heute: g | - | bestätigt |
+| 35 | кс | - | - | x | Folge, kein Buchstabe (E7); heute: nicht belegt | - | bestätigt |
