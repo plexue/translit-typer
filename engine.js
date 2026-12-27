@@ -26,7 +26,8 @@ const SCHEMES = {
 
   uk: { group:"", label:"Ukrainisch", map: mk({
     c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",w:"\u0432",
-    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
+    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",
+    yy:"\u0438\u0439",yya:"\u0438\u044f",yyu:"\u0438\u044e",yye:"\u0438\u0454",yyi:"\u0438\u0457",
     ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь","''":"’" })},
 
   bg: { group:"", label:"Bulgarisch", map: mk({
@@ -5079,6 +5080,9 @@ const keysOf = {};
     ukMap[p + PRE.o] = JO + ACUTE;
     ukCtx[p + PRE.o] = (atStart, afterVowel, prev) => ukJo(atStart, afterVowel, prev) + ACUTE;
   }
+  /* uk: yy vor a, u, e, i mit Akzent (E11, J13): Akut hinter dem ganzen Ergebnis (E21). */
+  const YY = { a: "\u0438\u044f", u: "\u0438\u044e", e: "\u0438\u0454", i: "\u0438\u0457" };
+  for (const v of Object.keys(YY)) ukMap["yy" + PRE[v]] = YY[v] + ACUTE;
   SCHEMES.uk.map = ukMap;
   CTX.uk = ukCtx;
 })();
