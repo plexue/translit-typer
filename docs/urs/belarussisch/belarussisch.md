@@ -1,7 +1,7 @@
 # Belarussisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-11. Status: Entwurf. Issue: #463 (Teil von #386). Branch: `docs-urs-gruppe-15`.
-Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
+Stand: 2026-12-27 (E5 und E6 neu). Status: Entwurf. Issue: #463 (Teil von #386). Branch: `docs-belarussisch-norm`.
+Bestätigt (Nutzer, 2026-12-27): E5, E6. Die übrigen Einträge sind Entwurf oder Annahme.
 Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 ## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
@@ -18,12 +18,15 @@ Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/ak
 | E2 | Ordnername | `belarussisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
 | E3 | Latein | Die Quelle nennt in der gelesenen Tabelle keine Umschrift; Latein bleibt "-" | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
+| E5 | Norm | Maßgeblich ist die amtliche Orthographie nach dem Gesetz "Über die Regeln der belarussischen Orthographie und Zeichensetzung" vom 23.07.2008 (in Kraft seit 01.09.2010). Die Taraškievica ist nicht Teil dieses Schemas. | bestätigt (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E6 | ґ | `g` ergibt weiter ґ. ґ gehört nicht zu den 32 Buchstaben der amtlichen Orthographie und bleibt als Zusatzzeichen im Schema, wie der Apostroph ’ (E1). | bestätigt (Nutzer, 2026-12-27) | 2026-12-27 |
 
 ## Quellen (Lesestand)
 
 | Quelle | Stand |
 |---|---|
 | Wikipedia (en), Belarusian alphabet (Abschnitt Letters) | Ausschnitt |
+| Правілы беларускай арфаграфіі і пунктуацыі (2008), Zusammenfassungen (be.wikipedia.org, pravilna.by) | Ausschnitt |
 | Wikipedia (de) | nicht gelesen |
 | Omniglot | nicht gelesen |
 | Fandom (languages.fandom.com) | nicht gelesen |
