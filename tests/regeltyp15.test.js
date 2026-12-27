@@ -4,7 +4,8 @@ const assert = require("node:assert/strict");
 const path = require("path");
 const { dir } = require("./_helpers");
 const { regeltyp15Ctx, regeltyp15Registrieren, convert } = require(path.join(dir, "engine.js"));
-const { erzeugeDatei } = require(path.join(dir, "tools", "schema-erzeugen.js"));
+const { leseThemaDatei, leseDatei } = require(path.join(dir, "tools", "urs-lesen.js"));
+const { erzeugeSchema } = require(path.join(dir, "tools", "schema-erzeugen.js"));
 
 let zaehler = 0;
 const registriere = (map, rules) => {
@@ -78,8 +79,9 @@ test("Regeltyp 15: unbekannte Bedingung, falscher output und falsches charsBefor
   assert.throws(() => regeltyp15Ctx({ sets: {}, table: { a: [{ when: [{ charsBefore: ["x"] }], output: "x" }] } }), /charsBefore/);
 });
 
-test("Regeltyp 15: Beispiele aus ukrainisch.md, erzeugt aus der URS (E7, E8, E9, E11)", () => {
-  const r = erzeugeDatei(path.join(dir, "docs", "urs", "ukrainisch", "ukrainisch.md"));
+test("Regeltyp 15: Beispiele aus ukrainisch.md, Schema aus Themendatei und Zeichenliste (E7, E8, E9, E11)", () => {
+  const themaPfad = path.join(dir, "docs", "urs", "ukrainisch", "ukrainisch.md");
+  const r = erzeugeSchema(leseThemaDatei(themaPfad), leseDatei(themaPfad.replace(/\.md$/, "-zeichenliste.md")));
   assert.deepEqual(r.meldungen, []);
   assert.equal(r.schema.ruleType, 15);
   const id = "ukt";
