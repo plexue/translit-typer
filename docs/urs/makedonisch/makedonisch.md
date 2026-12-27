@@ -60,7 +60,7 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0300 |
 | `` ` `` (U+0060) | 1 | `vowelBefore` = `vokale` | U+0300 |
 
-Hinweise: Steht kein Vokal der Menge davor, ist `´` oder der Backtick ein loses Zeichen. Nicht Teil von Regeltyp 15: `´` und der Backtick vor einem Vokal (E32) setzen U+0300 in einer Nachbearbeitung (`src/48c-slawisch-akzent-vor.js`); die direkten Zuordnungen `à`, `è`, `ì`, `ò`, `ù`, `á`, `é`, `í`, `ó`, `ú`, `ŕ`, `ĺ` der Tabelle; und die Nachbearbeitung `KC`/`KV` (`src/48b-slavic-q.js`).
+Hinweise: Steht kein Vokal der Menge davor, ist `´` oder der Backtick ein loses Zeichen. Nicht Teil von Regeltyp 15: die direkten Zuordnungen `à`, `è`, `ì`, `ò`, `ù`, `á`, `é`, `í`, `ó`, `ú`, `ŕ`, `ĺ` der Tabelle und die Nachbearbeitung `KC`/`KV` (`src/48b-slavic-q.js`). Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`, Entwurf, 2026-12-27): `´` und der Backtick vor einem Vokal bleiben lose Zeichen.
 
 ## Beispiele
 
