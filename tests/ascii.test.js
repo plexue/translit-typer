@@ -13,10 +13,10 @@ const SKIP_DIRS = new Set([".git", "node_modules", "previous-versions", "docs", 
 // ist eine Datei sauber, wird der Eintrag entfernt.
 const ALTLASTEN = {
   "core.js": 6,
-  "engine.js": 22376,
+  "engine.js": 22375,
   "index.html": 274,
   "script.js": 38,
-  "src/00-cyrillic-basis.js": 267,
+  "src/00-cyrillic-basis.js": 266,
   "src/00a-greek.js": 75,
   "src/00b-kartvelian-armenian.js": 85,
   "src/01-indic.js": 195,

@@ -26,7 +26,8 @@ const SCHEMES = {
 
   uk: { group:"", label:"Ukrainisch", map: mk({
     c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",w:"\u0432",
-    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
+    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",
+    yy:"\u0438\u0439",yya:"\u0438\u044f",yyu:"\u0438\u044e",yye:"\u0438\u0454",yyi:"\u0438\u0457",
     ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь","''":"’" })},
 
   bg: { group:"", label:"Bulgarisch", map: mk({

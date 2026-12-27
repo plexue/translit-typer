@@ -26,7 +26,8 @@ const SCHEMES = {
 
   uk: { group:"", label:"Ukrainisch", map: mk({
     c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",w:"\u0432",
-    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",sch:"щ",
+    zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",
+    yy:"\u0438\u0439",yya:"\u0438\u044f",yyu:"\u0438\u044e",yye:"\u0438\u0454",yyi:"\u0438\u0457",
     ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь","''":"’" })},
 
   bg: { group:"", label:"Bulgarisch", map: mk({
@@ -5079,6 +5080,9 @@ const keysOf = {};
     ukMap[p + PRE.o] = JO + ACUTE;
     ukCtx[p + PRE.o] = (atStart, afterVowel, prev) => ukJo(atStart, afterVowel, prev) + ACUTE;
   }
+  /* uk: yy vor a, u, e, i mit Akzent (E11, J13): Akut hinter dem ganzen Ergebnis (E21). */
+  const YY = { a: "\u0438\u044f", u: "\u0438\u044e", e: "\u0438\u0454", i: "\u0438\u0457" };
+  for (const v of Object.keys(YY)) ukMap["yy" + PRE[v]] = YY[v] + ACUTE;
   SCHEMES.uk.map = ukMap;
   CTX.uk = ukCtx;
 })();
@@ -5646,22 +5650,6 @@ const SLAV_POST = (s) => s
 POSTPROCESS.sr = SLAV_POST;
 POSTPROCESS.bs = SLAV_POST;
 POSTPROCESS.mk = SLAV_POST;
-/* Akzent vor dem Vokal bei bg und mk (E32 in docs/urs/akzent-vor-vokal/akzent-vor-vokal.md).
-   Ein loses U+00B4 oder ein loses Backtick vor einem Vokal der Ausgabe wird zu Vokal plus U+0300.
-   Die Datei laeuft nach 48b-slavic-q.js (POSTPROCESS.mk) und verkettet mit dem vorhandenen Eintrag.
-   Nur ASCII, Zeichen als Codepoints. */
-(() => {
-  const VOR = {
-    bg: "\u0430\u0435\u0438\u043e\u0443\u044a\u044e\u044f",
-    mk: "\u0430\u0435\u0438\u043e\u0443\u0440\u043b"
-  };
-  for (const id of Object.keys(VOR)) {
-    const v = VOR[id];
-    const re = new RegExp("[\\u00b4`]([" + v + v.toUpperCase() + "])", "g");
-    const vorher = POSTPROCESS[id];
-    POSTPROCESS[id] = (s) => (vorher ? vorher(s) : s).replace(re, "$1\u0300");
-  }
-})();
 /* Gagausisch (gag), F4, Abschnitt C: Konverter und Nachbearbeitung (docs/urs/gagausisch/).
    Grosses I mit Punkt (U+0130) wird vor der Umwandlung zu I (ergibt wie i den Buchstaben U+0418).
    Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
@@ -5688,7 +5676,7 @@ function convertGeneric(text, id) {
     for (const k of keys) {
       if (text.substr(i, k.length).toLowerCase() !== k) continue;
       if (ctx[k]) {
-        const r = ctx[k](atStart, afterVowel, prev, text, i, out);
+        const r = ctx[k](atStart, afterVowel, prev, text, i);
         if (r === null) continue;
         res = r;
       } else {
@@ -5757,80 +5745,6 @@ function convert(text, id, opts) {
   return sc.convert(text, opts);
 }
 
-/* Regeltyp 15 (Kontextfunktion): Laufzeit fuer rules { sets, table } nach HS-W19 und SS-F38 (#863) */
-const R15_TRENNER = /['`\\]/;
-const R15_HAT = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-
-function regeltyp15Menge(sets, wert) {
-  return String(R15_HAT(sets, wert) ? sets[wert] : wert).toLowerCase();
-}
-
-function regeltyp15Bedingung(b, sets, laenge) {
-  const felder = Object.keys(b);
-  const name = felder[0];
-  if (felder.length !== 1) throw new Error("Regeltyp 15: Bedingung mit genau einem Feld erwartet: " + JSON.stringify(b));
-  const wert = b[name];
-  if (name === "wordStart") return (atStart, afterVowel, prev, text, i) => atStart && !R15_TRENNER.test(text[i - 1] || "");
-  if (name === "wordEnd") return (atStart, afterVowel, prev, text, i) => {
-    const c = text[i + laenge];
-    return c === undefined || (!isLetter(c) && !R15_TRENNER.test(c));
-  };
-  if (name === "vowelBefore" || name === "charBefore") {
-    const menge = regeltyp15Menge(sets, wert);
-    return (atStart, afterVowel, prev) => !!prev && menge.includes(prev.toLowerCase());
-  }
-  if (name === "letterBeforeExcept") {
-    const menge = regeltyp15Menge(sets, wert);
-    return (atStart, afterVowel, prev) => !!prev && isLetter(prev) && !menge.includes(prev.toLowerCase());
-  }
-  if (name === "vowelAfter") {
-    const menge = regeltyp15Menge(sets, wert);
-    return (atStart, afterVowel, prev, text, i) => {
-      const c = text[i + laenge];
-      return c !== undefined && menge.includes(c.toLowerCase());
-    };
-  }
-  if (name === "charsBefore") {
-    if (!Array.isArray(wert) || wert.length !== 2) throw new Error("Regeltyp 15: charsBefore braucht zwei Mengen");
-    const erste = regeltyp15Menge(sets, wert[0]), zweite = regeltyp15Menge(sets, wert[1]);
-    return (atStart, afterVowel, prev, text, i, out) => {
-      if (text[i - 1] === "\\" || !prev || !erste.includes(prev.toLowerCase())) return false;
-      const c = out.length > 1 ? out[out.length - 2] : "";
-      const wortanfang = !c || (!isLetter(c) && c !== "\u2019");
-      return (wortanfang && zweite.includes("^")) || (!!c && zweite.includes(c.toLowerCase()));
-    };
-  }
-  throw new Error("Regeltyp 15: unbekannte Bedingung " + name);
-}
-
-function regeltyp15Ctx(rules) {
-  const sets = (rules && rules.sets) || {}, table = (rules && rules.table) || {};
-  const ctx = {};
-  for (const key of Object.keys(table)) {
-    const faelle = table[key].map((f) => {
-      if (f.output !== null && typeof f.output !== "string") throw new Error("Regeltyp 15: output muss Zeichenkette oder null sein (Schluessel " + key + ")");
-      return { pruefe: (f.when || []).map((b) => regeltyp15Bedingung(b, sets, key.length)), output: f.output };
-    });
-    ctx[key] = (atStart, afterVowel, prev, text, i, out) => {
-      for (const f of faelle) {
-        if (!f.pruefe.length || f.pruefe.some((p) => p(atStart, afterVowel, prev, text, i, out))) return f.output;
-      }
-      return null;
-    };
-  }
-  return ctx;
-}
-
-function regeltyp15Registrieren(schema) {
-  const id = schema.id;
-  const map = schema.map || {};
-  const ctx = regeltyp15Ctx(schema.rules);
-  SCHEMES[id] = Object.assign({}, schema, { map });
-  CTX[id] = ctx;
-  keysOf[id] = Object.keys(map).concat(Object.keys(ctx).filter((k) => !R15_HAT(map, k))).sort((a, b) => b.length - a.length);
-  registerSchemes();
-  return SCHEMES[id];
-}
 /* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
@@ -5849,5 +5763,5 @@ function findMissingWords(words, id) {
 const EXAMPLE_TEXTS = {};
 for (const id of Object.keys(SCHEMES)) EXAMPLE_TEXTS[id] = (EXAMPLES[id] || []).join("\n");
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt, regeltyp15Ctx, regeltyp15Registrieren };
+  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt };
 }

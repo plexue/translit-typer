@@ -2,6 +2,7 @@
 
 Stand: 2026-12-27. Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-bedingung`.
 Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7).
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10). Die Ausgaben der Zeilen vom 2026-12-26 sind nicht mit der Engine berechnet (nicht belegt).
 
 ## Kopf
 
@@ -43,6 +44,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | E16 | Jotierung und Akzent | Die Regeln bleiben in `docs/urs/akzent-slawisch/akzent-slawisch.md`; `ukrainisch.md` verlinkt nur darauf. E5 (`ia`, `io`, `iu`), E6 und E8 ändern J5 (für `ie`) und J8; der Eintrag dazu ist J12 in `akzent-slawisch.md`. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E17 | Zeichenliste und Generator | Die Zeilen für `'` (31) und `"`, `''` (34) haben die Regel "-", weil die Tabelle des Regeltyps 15 keinen Schlüssel dafür hat (HS-W5 (1)); das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33. `x` → кс steht als eigene Zeile 35 (E13). Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E18 | Bedingungen in der Tabelle des Regeltyps 15 | In der Spalte "Bedingung (ODER)" trennt " oder " die Alternativen; das Semikolon steht nur noch zwischen den zwei Mengen von `charsBefore`. Beispiele: `wordStart` oder `vowelBefore` = `vokale` (zwei Alternativen); `charsBefore` = `labiale`; `davor` (eine Bedingung mit zwei Mengen). Betrifft die Zeilen `jo`/`yo` Nr. 1 und `jó`/`yó` Nr. 1. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E19 | Übergang im Code | Die Handänderung aus PR #887 (E11: `yy`, `yya`, `yyu`, `yye`, `yyi` und die Akzentformen; E12: `sch` entfällt) in `src/00-cyrillic-basis.js` und `src/42-slawisch-akzent.js` bleibt als Übergang bestehen, bis PR B die Schemadatei `uk` erzeugt (#863). Mit PR B entfällt sie. Vermerke: #863, #462. Bezug: #841. | bestätigt (Nutzer, Option B, 2026-12-27) | 2026-12-27 |
 
 ## Quellen (Lesestand)
 
@@ -83,15 +85,10 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 
 | Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
 |---|---|---|---|
-| `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
 | `jo`, `yo` | 1 | `wordStart` oder `vowelBefore` = `vokale` | йо |
 | `jo`, `yo` | 2 | `charBefore` = ь | йо |
 | `jo`, `yo` | 3 | `charBefore` = `weich` | ьо |
 | `jo`, `yo` | 4 | (immer) | йо |
-| `jó`, `yó` (U+00F3) | 1 | `wordStart` oder `vowelBefore` = `vokale` | йо + U+0301 |
-| `jó`, `yó` (U+00F3) | 2 | `charBefore` = ь | йо + U+0301 |
-| `jó`, `yó` (U+00F3) | 3 | `charBefore` = `weich` | ьо + U+0301 |
-| `jó`, `yó` (U+00F3) | 4 | (immer) | йо + U+0301 |
 | `j` | 1 | `charBefore` = `konsonanten` | ь |
 | `j` | 2 | (immer) | й |
 | `ya`, `ja` | 1 | `charsBefore` = `labiale`; `davor` | ’я |
@@ -102,20 +99,12 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `ye`, `je`, `ie` | 2 | (immer) | є |
 | `yi`, `ji` | 1 | `charsBefore` = `labiale`; `davor` | ’ї |
 | `yi`, `ji` | 2 | (immer) | ї |
-| `yá`, `já` (U+00E1) | 1 | `charsBefore` = `labiale`; `davor` | ’я + U+0301 |
-| `yá`, `já` (U+00E1) | 2 | (immer) | я + U+0301 |
-| `yú`, `jú` (U+00FA) | 1 | `charsBefore` = `labiale`; `davor` | ’ю + U+0301 |
-| `yú`, `jú` (U+00FA) | 2 | (immer) | ю + U+0301 |
-| `yé`, `jé` (U+00E9) | 1 | `charsBefore` = `labiale`; `davor` | ’є + U+0301 |
-| `yé`, `jé` (U+00E9) | 2 | (immer) | є + U+0301 |
-| `yí`, `jí` (U+00ED) | 1 | `charsBefore` = `labiale`; `davor` | ’ї + U+0301 |
-| `yí`, `jí` (U+00ED) | 2 | (immer) | ї + U+0301 |
 
 Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Labial, davor steht ein Vokalbuchstabe, р oder der Wortanfang. Ein Trenner hebt die Bedingung auf. Groß- und Kleinschreibung beim Zeichen davor ist gleich. Alternativen stehen mit " oder " getrennt; das Semikolon steht nur zwischen den zwei Mengen von `charsBefore` (E18).
 
-## Beispiele
+Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
-Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10). Die Ausgaben der Zeilen vom 2026-12-26 sind nicht mit der Engine berechnet (nicht belegt).
+## Beispiele
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|

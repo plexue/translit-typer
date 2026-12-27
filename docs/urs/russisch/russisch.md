@@ -2,6 +2,7 @@
 
 Stand: 2026-12-26 (Ist-Stand nach Code, PR #839; Einträge unverändert). Status: Entwurf. Issue: #461 (Teil von #386). Branch: `code-russisch-jotierung` (PR #839).
 Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5) und `ji´`, `jí` (J3).
 
 ## Ist-Stand (Code auf code-russisch-jotierung, Commit eae2b7b)
 
@@ -60,8 +61,6 @@ Alle Einträge sind Entwurf oder Annahme, nichts ist ausdrücklich bestätigt.
 
 Stand: 2026-12-24. Status: Entwurf (aus `src/41-context.js`, `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E19, E30, J2 und J10 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
 
-Mengen (`sets`): `vokale` = а е ё и о у ы э ю я.
-
 Mengen (`sets`), Ergänzung E8 (Entwurf): `konsonanten` = б в г д ж з к л м н п р с т ф х ц ч ш щ.
 
 Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
@@ -82,15 +81,12 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `iu` | 2 | (immer) | иу |
 | `j` | 1 | `charBefore` = `konsonanten` | ь |
 | `j` | 2 | (immer) | й |
-| `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0301 |
-| `jé`, `yé` (U+00E9) | 1 | `wordStart`; `vowelBefore`; `charBefore` = ь; `charBefore` = ъ | е + U+0301 |
-| `jé`, `yé` (U+00E9) | 2 | (immer) | ье + U+0301 |
 
 Hinweise: `vowelBefore` ohne Menge gilt für die globale Vokalmenge (`VOWELS` in `src/41-context.js`). Nach U+0301 gilt `wordStart`, darum ergibt `y´e` ы + U+0301 + э (E30). ь und ъ werden ohne Umwandlung in Kleinbuchstaben geprüft (Code, nicht ausgeführt). `tt`, `myv` und `mdf` erben `e`, `ye` und `je` von der alten Funktion, aber weder `´` noch `jé` und `yé`. Nicht Teil von Regeltyp 15: die direkten Zuordnungen `á`, `é`, `í`, `ó`, `ú`, `ý`, `eh` sowie `ja´`, `ju´`, `jo´` (Tabelle).
 
-## Beispiele
+Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
-Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5) und `ji´`, `jí` (J3).
+## Beispiele
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|

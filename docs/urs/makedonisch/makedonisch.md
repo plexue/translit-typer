@@ -1,6 +1,7 @@
 # Makedonisch: Zeichenliste und Schema
 
 Stand: 06.12.2026. Issue #279, Meilenstein 1.8.4. Anzeigename „Makedonisch“, „Mazedonisch“ gilt als Alias (Suche). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer.
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `makedonisch-fragen.md`. Zusammenhänge: `montenegrinisch.md` (M8, M9, M11 bis M13), `serbisch.md` und `docs/urs-allgemein/urs-beispiele.md`.
 
@@ -45,26 +46,13 @@ Zeichentabellen: `makedonisch-zeichenliste.md`. Fragen und Widersprüche: `maked
 | K11 | IPA bei л: beide Werte /ɫ/ und /l/ bleiben in der Tabelle. | bestätigt | 06.12.2026 |
 | K12 | Hinweistext von `mk` (F9, Option B): Er nennt zusätzlich `ǵ` und `ḱ`, `q w x y` und den Trenner `\`. Wortlaut: `c → ц · gj/ǵ → ѓ · kj/ḱ → ќ · dz → ѕ · lj, nj, dzh · q → кв (qu → кв) · w → в · x → кс · y → ј vor a e i o u, sonst и · \ trennt (l\j)`. Die App-Beispiele von `sr`, `bs` und `mk` bleiben unverändert (je genau drei, ohne neue Eingaben). | bestätigt (06.12.2026; Wortlaut, Anzeige und Beispiele im Browser geprüft) | 06.12.2026 |
 
-## Regeln
+## Akzente
 
-### Regeltyp 15 (Kontextfunktion)
+Hinweise: Steht kein Vokal der Menge davor, ist `´` oder der Backtick ein loses Zeichen. Nicht Teil von Regeltyp 15: die direkten Zuordnungen `à`, `è`, `ì`, `ò`, `ù`, `á`, `é`, `í`, `ó`, `ú`, `ŕ`, `ĺ` der Tabelle und die Nachbearbeitung `KC`/`KV` (`src/48b-slavic-q.js`). Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`, Entwurf, 2026-12-27): `´` und der Backtick vor einem Vokal bleiben lose Zeichen.
 
-Stand: 2026-12-24. Status: Entwurf (aus `src/42-slawisch-akzent.js`, `src/49-generic.js` und `src/48c-slawisch-akzent-vor.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E15, E18, E23 und E25 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
-
-Mengen (`sets`): `vokale` = а е и о у р л (р und л tragen den Gravis immer, E18).
-
-Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
-
-| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
-|---|---|---|---|
-| `´` (U+00B4) | 1 | `vowelBefore` = `vokale` | U+0300 |
-| `` ` `` (U+0060) | 1 | `vowelBefore` = `vokale` | U+0300 |
-
-Hinweise: Steht kein Vokal der Menge davor, ist `´` oder der Backtick ein loses Zeichen. Nicht Teil von Regeltyp 15: `´` und der Backtick vor einem Vokal (E32) setzen U+0300 in einer Nachbearbeitung (`src/48c-slawisch-akzent-vor.js`); die direkten Zuordnungen `à`, `è`, `ì`, `ò`, `ù`, `á`, `é`, `í`, `ó`, `ú`, `ŕ`, `ĺ` der Tabelle; und die Nachbearbeitung `KC`/`KV` (`src/48b-slavic-q.js`).
+Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
 
 ## Beispiele
-
-Stand: 2026-12-26 (Entwurf). Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`).
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|
