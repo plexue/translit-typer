@@ -5646,22 +5646,6 @@ const SLAV_POST = (s) => s
 POSTPROCESS.sr = SLAV_POST;
 POSTPROCESS.bs = SLAV_POST;
 POSTPROCESS.mk = SLAV_POST;
-/* Akzent vor dem Vokal bei bg und mk (E32 in docs/urs/akzent-vor-vokal/akzent-vor-vokal.md).
-   Ein loses U+00B4 oder ein loses Backtick vor einem Vokal der Ausgabe wird zu Vokal plus U+0300.
-   Die Datei laeuft nach 48b-slavic-q.js (POSTPROCESS.mk) und verkettet mit dem vorhandenen Eintrag.
-   Nur ASCII, Zeichen als Codepoints. */
-(() => {
-  const VOR = {
-    bg: "\u0430\u0435\u0438\u043e\u0443\u044a\u044e\u044f",
-    mk: "\u0430\u0435\u0438\u043e\u0443\u0440\u043b"
-  };
-  for (const id of Object.keys(VOR)) {
-    const v = VOR[id];
-    const re = new RegExp("[\\u00b4`]([" + v + v.toUpperCase() + "])", "g");
-    const vorher = POSTPROCESS[id];
-    POSTPROCESS[id] = (s) => (vorher ? vorher(s) : s).replace(re, "$1\u0300");
-  }
-})();
 /* Gagausisch (gag), F4, Abschnitt C: Konverter und Nachbearbeitung (docs/urs/gagausisch/).
    Grosses I mit Punkt (U+0130) wird vor der Umwandlung zu I (ergibt wie i den Buchstaben U+0418).
    Kc und Kv (aus X und Q) neben einem Grossbuchstaben werden KC und KV (XEROX, QATAR).
