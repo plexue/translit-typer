@@ -1,6 +1,6 @@
 # Akzente bei slawischen kyrillischen Schriften, Entscheidungen
 
-Stand: 2026-12-24 (Zusammenführung). Status: je Eintrag. Diese Datei führt zwei Quellen zusammen (AU-O9, `docs/urs-allgemein/aufbau.md`): Teil 1 aus `docs/urs-1.8.4/akzent-slawisch.md` (Blob `d41614dbb0e868a0b9fc00a84b52a45ccbac075f`, Version 1.8.4) und Teil 2 aus `docs/urs-1.8.5/akzent-jotiert.md` (Blob `1109dd269c699cbf52477dff4dce69af3300bd68`, Version 1.8.5). Der Inhalt beider Teile ist wortgleich übernommen; geändert sind nur die Überschriftsebenen. Die Nummern E1 bis E31 und J1 bis J10 bleiben unverändert. Pfade im übernommenen Text, die auf `docs/urs-1.8.4/` oder `docs/urs-1.8.5/` zeigen, nennen die Quellen in ihrem damaligen Zustand und sind nicht angepasst. Fragen: `akzent-slawisch-fragen.md`. Zeichenliste: `akzent-slawisch-zeichenliste.md`. Beide Dateien liegen in diesem Ordner.
+Stand: 2026-12-24 (E35 bis E37 und Abschnitt Regeln, 2026-12-27; Zusammenführung). Status: je Eintrag. Diese Datei führt zwei Quellen zusammen (AU-O9, `docs/urs-allgemein/aufbau.md`): Teil 1 aus `docs/urs-1.8.4/akzent-slawisch.md` (Blob `d41614dbb0e868a0b9fc00a84b52a45ccbac075f`, Version 1.8.4) und Teil 2 aus `docs/urs-1.8.5/akzent-jotiert.md` (Blob `1109dd269c699cbf52477dff4dce69af3300bd68`, Version 1.8.5). Der Inhalt beider Teile ist wortgleich übernommen; geändert sind nur die Überschriftsebenen. Die Nummern E1 bis E31 und J1 bis J10 bleiben unverändert. Pfade im übernommenen Text, die auf `docs/urs-1.8.4/` oder `docs/urs-1.8.5/` zeigen, nennen die Quellen in ihrem damaligen Zustand und sind nicht angepasst. Fragen: `akzent-slawisch-fragen.md`. Zeichenliste: `akzent-slawisch-zeichenliste.md`. Beide Dateien liegen in diesem Ordner.
 
 ## Teil 1: Akzente bei slawischen kyrillischen Schriften (Version 1.8.4)
 
@@ -44,6 +44,9 @@ Gelesen am 2026-11-29: `src/00-cyrillic-basis.js`, `src/04-cyrillic-more.js`, `s
 | E29 | Tests für die Akzente, ersetzt E9 und E12 | Neue Fälle stehen in einer eigenen Testdatei `tests/akzent-slawisch.test.js`, nicht in `tests/golden.json`. Grund: `golden.json` entsteht aus `EXAMPLES` und `PROBES` (`tools/make-golden.js`) und wird nach Position verglichen (`tests/schemes.test.js`); neue Schlüssel ändern diese Zeilen nicht. Pro Zeile der Zeichenliste ein Fall; die Zahl wird beim Bauen festgelegt. E9 und E12 bleiben als Text stehen, die Angabe zu `golden.json` und die zehn Fallzeilen gelten nicht mehr. Aussage des Nutzers (2026-12-06): „Bestätige E29“ | bestätigt | 2026-12-06 |
 | E30 | `y´e` bei `ru` und `be`, ändert in E24 nur dieses Beispiel | Der Rest nach dem Akut wird neu gelesen (E24). Bei `ru` ergibt `e` am Wortanfang, nach einem Vokal und nach einem Kombinationszeichen `э`; bei `be` ergibt `e` immer `э` (`src/41-context.js`, Blob `540b656f`). Darum ergibt `y´e` bei `ru` und `be` `ы` plus U+0301, dann `э`. Bei `uk`, `bg` und `mk` ergibt `e` immer `е`; dort gilt das Beispiel aus E24 weiter. E24 bleibt als Text stehen. Aussage des Nutzers (2026-12-06): „Ich wähle A“ | bestätigt | 2026-12-06 |
 | E31 | Hinweistext zu Akut und Gravis (#249) | Eine Zeile in `index.html` (Liste „Bedienung und Hinweise“) mit `data-for="ru be uk bg mk"`; nicht für `sr`, `bs`, `cnr` (E14) und nicht für `rue`, `rsk` (E20). Wortlaut: „Akzent (ru, be, uk, bg, mk): ´ hinter einem Vokal setzt einen Akzent als Kombinationszeichen (Akut; bei bg und mk Gravis, dort auch mit dem Backtick). Auf der deutschen Tastatur tippst du ´ und danach die Leertaste. Vorkomponierte Zeichen wie á werden ebenfalls umgewandelt. Hinter einem Konsonanten bleibt ´ unverändert.“ Zeichen als Code in `<code>`-Tags, Nicht-ASCII-Zeichen als `&#xXXXX;` (Zeichenregel), Länge unter 700 Zeichen (Test). `\` wird nicht genannt: E7 ist ungeprüft, und `a\´` ergibt nach dem Lesen von `src/49-generic.js` vermutlich ebenfalls einen Akzent (nicht gelaufen). Aussage des Nutzers (2026-12-06): „Hinweis in doku“ | Entwurf (Wortlaut) | 2026-12-06 |
+| E35 | Zentrale Akzentfälle (Regeltyp 15) | Die Akzentfälle von `ru`, `be`, `uk`, `bg` und `mk` stehen im Abschnitt "Regeln" dieser Datei (je Schrift ein Unterabschnitt "#### `<Schema-Id>`" mit eigenen Mengen und eigener Tabelle); die Themendateien führen sie nicht mehr. `rue` und `rsk` sind zurückgestellt (E20), `sr`, `cnr` und `bs` ausgeschlossen (E14). | Entwurf (Nutzer, Option B, 2026-12-27) | 2026-12-27 |
+| E36 | Namenskonflikt | Gleiche Schlüssel oder gleiche Mengennamen in Themendatei und Akzentdatei sind ein Fehler, den der Leser mit Zeile meldet. Die Mengen der Akzentdatei tragen das Präfix `akz`. | Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E37 | Zeichenliste | `akzent-slawisch-zeichenliste.md` bleibt unverändert bis zur allgemeinen Umstellung nach ZL-Z7; der Generator liest Akzentregeln nur aus "Regeln" dieser Datei. | Entwurf (Nutzer, Option B, 2026-12-27) | 2026-12-27 |
 
 ### Offene Punkte
 
@@ -98,3 +101,71 @@ Zeichenfolge immer Buchstabe plus U+0301, kein NFC (E6). Tasten wie in E10 und E
 - J5 bis J10: Code und Tests sind nicht gelesen. Ob die Branches `code-akzent-jotiert-306` und `changes-jotiert-306` Code für J4 enthalten, ist offen.
 - J9: Verhalten von `iii` und von `ii` neben dem Trenner ist nicht entschieden.
 - J8: Verhalten von `jo`/`yo` nach `й`, `ъ` und anderen Zeichen außer Vokal, Konsonant und `ь` ist nicht entschieden.
+
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Stand: 2026-12-27. Status: Entwurf (Nutzer, Option B und Option A, 2026-12-27). Aufbau nach HS-W19 und SS-F40. Die Akzentfälle von `ru`, `be`, `uk`, `bg` und `mk` stehen nur hier; die Themendateien führen sie nicht mehr. Die Mengen dieses Abschnitts heißen mit Präfix `akz` und kommen in der Themendatei nicht vor (E36). Die Tabellen sind aus den Themendateien übernommen (Stand `main`); Bedingungen sind mit " oder " getrennt (E18 in `docs/urs/ukrainisch/ukrainisch.md`).
+
+#### `ru`
+
+Mengen (`sets`): `akzvokale` = а е ё и о у ы э ю я.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `´` (U+00B4) | 1 | `vowelBefore` = `akzvokale` | U+0301 |
+| `jé`, `yé` (U+00E9) | 1 | `wordStart` oder `vowelBefore` oder `charBefore` = ь oder `charBefore` = ъ | е + U+0301 |
+| `jé`, `yé` (U+00E9) | 2 | (immer) | ье + U+0301 |
+
+#### `be`
+
+Mengen (`sets`): `akzvokale` = а е ё і о у ы э ю я.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `´` (U+00B4) | 1 | `vowelBefore` = `akzvokale` | U+0301 |
+
+#### `uk`
+
+Mengen (`sets`): `akzvokale` = а е є и і ї о у ю я; `akzweich` = д т з с ц л н; `akzlabiale` = б п в м ф; `akzdavor` = а е є и і ї о у ю я р ^ (`^` = Wortanfang).
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `´` (U+00B4) | 1 | `vowelBefore` = `akzvokale` | U+0301 |
+| `jó`, `yó` (U+00F3) | 1 | `wordStart` oder `vowelBefore` = `akzvokale` | йо + U+0301 |
+| `jó`, `yó` (U+00F3) | 2 | `charBefore` = ь | йо + U+0301 |
+| `jó`, `yó` (U+00F3) | 3 | `charBefore` = `akzweich` | ьо + U+0301 |
+| `jó`, `yó` (U+00F3) | 4 | (immer) | йо + U+0301 |
+| `yá`, `já` (U+00E1) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’я + U+0301 |
+| `yá`, `já` (U+00E1) | 2 | (immer) | я + U+0301 |
+| `yú`, `jú` (U+00FA) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’ю + U+0301 |
+| `yú`, `jú` (U+00FA) | 2 | (immer) | ю + U+0301 |
+| `yé`, `jé` (U+00E9) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’є + U+0301 |
+| `yé`, `jé` (U+00E9) | 2 | (immer) | є + U+0301 |
+| `yí`, `jí` (U+00ED) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’ї + U+0301 |
+| `yí`, `jí` (U+00ED) | 2 | (immer) | ї + U+0301 |
+
+Hinweis: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10).
+
+#### `bg`
+
+Mengen (`sets`): `akzvokale` = а е и о у ъ ю я.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `´` (U+00B4) | 1 | `vowelBefore` = `akzvokale` | U+0300 |
+| `` ` `` (U+0060) | 1 | `vowelBefore` = `akzvokale` | U+0300 |
+
+Hinweis: Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`): `´` und der Backtick vor einem Vokal bleiben lose Zeichen.
+
+#### `mk`
+
+Mengen (`sets`): `akzvokale` = а е и о у р л (р und л tragen den Gravis immer, E18).
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `´` (U+00B4) | 1 | `vowelBefore` = `akzvokale` | U+0300 |
+| `` ` `` (U+0060) | 1 | `vowelBefore` = `akzvokale` | U+0300 |
+
+Hinweis: Der Akzent vor dem Vokal (E32) entfällt (E34 in `docs/urs/akzent-vor-vokal/akzent-vor-vokal.md`): `´` und der Backtick vor einem Vokal bleiben lose Zeichen.
