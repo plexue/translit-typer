@@ -1,11 +1,16 @@
 "use strict";
 const fs = require("fs"), path = require("path");
-const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein } = require("./urs-lesen.js");
+const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein, leseKontext } = require("./urs-lesen.js");
 
 const SCHEMA_VERSION = 1;
 const root = path.join(__dirname, "..");
 const hex = (s) => String.fromCodePoint(parseInt(s, 16));
 const INLINE = ["*", "~", "`", "_"];
+
+function ausgabeZeichen(zeichen) {
+  const teile = zeichen.split(" ");
+  return teile.length === 2 && teile[0] && teile[1] ? teile[1] : zeichen;
+}
 
 function leseTonziffer(regel, meld) {
   const wert = (name) => {
@@ -124,12 +129,12 @@ function erzeugeSchema(thema, liste) {
       for (const e of z.eingaben) {
         const key = exakt.has(e) ? e : e.toLowerCase();
         if (Object.prototype.hasOwnProperty.call(map, key)) meld(z.zeile, "Eingabe `" + e + "` kommt mehrfach vor (Zeichenliste Zeile " + z.zeile + ")");
-        else map[key] = z.zeichen;
+        else map[key] = ausgabeZeichen(z.zeichen);
       }
     }
   }
-  const LESER = { 11: [leseTonziffer, "SS-F32"], 16: [leseThaana, "SS-F37"] };
-  const zeichen = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.zeichen])));
+  const LESER = { 11: [leseTonziffer, "SS-F32"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
+  const zeichen = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, ausgabeZeichen(z.zeichen)])));
   const eingabenJeZeile = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.eingaben])));
   let ruleType = null, rules = null;
   for (const t of typen.sort((a, b) => a - b)) {

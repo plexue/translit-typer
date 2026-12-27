@@ -251,8 +251,109 @@ function leseRegeln(ab, regeln, meld) {
   }
   for (const s of sammel) {
     s.regel.text = s.zeilen.join("\n").trim();
+    s.regel.zeilen = s.zeilen.map((t, i) => ({ zeile: s.nummern[i], text: t }));
     s.regel.parameter = leseParameter(s.zeilen, s.nummern, meld);
   }
+}
+
+const KONTEXT_KOPF = ["Eingabe", "Nr.", "Bedingung (ODER)", "Ausgabe"];
+const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+function kontextEingaben(zelle) {
+  const out = [...zelle.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+  const rest = zelle.replace(/`[^`]+`/g, "").replace(/\([^)]*\)/g, "").replace(/[,\s]/g, "");
+  return rest || !out.length ? null : out;
+}
+
+function kontextAusgabe(zelle) {
+  let out = "";
+  for (const teil of zelle.split(" + ")) {
+    const t = teil.trim();
+    const m = /^U\+([0-9A-Fa-f]{4,6})$/.exec(t);
+    if (m) out += String.fromCodePoint(parseInt(m[1], 16));
+    else if (t && !/[`|]/.test(t)) out += t;
+    else return null;
+  }
+  return out;
+}
+
+function kontextBedingung(text, sets) {
+  let m = /^`(wordStart|wordEnd)`$/.exec(text);
+  if (m) return { [m[1]]: true };
+  m = /^`(vowelBefore|vowelAfter|charBefore|letterBeforeExcept)` = (.+)$/.exec(text);
+  if (m) {
+    const b = /^`([^`]+)`$/.exec(m[2]);
+    if (!b) return /`/.test(m[2]) ? null : { [m[1]]: m[2] };
+    return hat(sets, b[1]) ? { [m[1]]: b[1] } : null;
+  }
+  m = /^`charsBefore` = (.+)$/.exec(text);
+  if (m) {
+    const namen = m[1].split(";").map((x) => /^\s*`([^`]+)`\s*$/.exec(x));
+    if (namen.length !== 2 || namen.some((x) => !x || !hat(sets, x[1]))) return null;
+    return { charsBefore: [namen[0][1], namen[1][1]] };
+  }
+  return null;
+}
+
+function leseKontext(regel, meld) {
+  let ok = true;
+  const fehler = (zeile, text) => { ok = false; meld(zeile, "Regeltyp 15: " + text); };
+  const zeilen = regel.zeilen || [];
+  const sets = {};
+  for (const z of zeilen) {
+    const mm = /^Mengen \(`sets`\)[^:]*:\s*(.+)$/.exec(z.text.trim());
+    if (!mm) continue;
+    for (const teil of mm[1].replace(/\s*\([^)]*\)/g, "").replace(/\.\s*$/, "").split("; ")) {
+      const e = /^`([^`]+)`\s*=\s*(.+?)\s*$/.exec(teil);
+      const zeichen = e ? e[2].split(/\s+/) : [];
+      if (!e || zeichen.some((c) => [...c].length !== 1)) { fehler(z.zeile, "Menge nicht lesbar: " + teil); continue; }
+      if (hat(sets, e[1])) { fehler(z.zeile, "Menge " + e[1] + " kommt mehrfach vor"); continue; }
+      sets[e[1]] = zeichen.join("");
+    }
+  }
+  const table = {};
+  let stufe = 0, letzte = null, nr = 0, uebersprungen = false;
+  for (const z of zeilen) {
+    const t = z.text.trim();
+    if (!t.startsWith("|")) { stufe = 0; continue; }
+    const c = zellen(t);
+    if (stufe === 0) {
+      stufe = c.length === KONTEXT_KOPF.length && KONTEXT_KOPF.every((k, j) => c[j] === k) ? 1 : 3;
+      continue;
+    }
+    if (stufe === 3) continue;
+    if (stufe === 1) {
+      stufe = 2;
+      if (c.every((x) => /^:?-+:?$/.test(x))) continue;
+      fehler(z.zeile, "Trennzeile unter der Kopfzeile der Tabelle fehlt");
+    }
+    if (c.length !== KONTEXT_KOPF.length) { fehler(z.zeile, "Zeile hat " + c.length + " statt " + KONTEXT_KOPF.length + " Spalten"); continue; }
+    const keys = kontextEingaben(c[0]);
+    if (!keys) { fehler(z.zeile, "Eingabe nicht lesbar: " + c[0]); continue; }
+    if (c[0] !== letzte) {
+      letzte = c[0]; nr = 0;
+      uebersprungen = keys.some((k) => hat(table, k));
+      if (uebersprungen) fehler(z.zeile, "Eingabe " + keys.join(", ") + " kommt mehrfach vor");
+      else for (const k of keys) table[k] = [];
+    }
+    if (uebersprungen) continue;
+    nr++;
+    if (c[1] !== String(nr)) { fehler(z.zeile, "Nr. " + c[1] + " statt " + nr + " (die Nr. z\u00e4hlt je Eingabezeile ab 1)"); continue; }
+    const fall = {};
+    if (c[2] !== "(immer)") {
+      const teile = c[2].split(" oder ");
+      const when = teile.map((x) => kontextBedingung(x.trim(), sets));
+      const schlecht = teile.filter((x, i) => !when[i]);
+      if (schlecht.length) { fehler(z.zeile, "Bedingung nicht lesbar: " + schlecht.join(" oder ")); continue; }
+      fall.when = when;
+    }
+    const out = kontextAusgabe(c[3]);
+    if (out === null) { fehler(z.zeile, "Ausgabe nicht lesbar: " + c[3]); continue; }
+    fall.output = out;
+    for (const k of keys) table[k].push(JSON.parse(JSON.stringify(fall)));
+  }
+  if (!Object.keys(sets).length && !Object.keys(table).length) fehler(regel.zeile, "keine Mengen und keine Tabelle gefunden (SS-F40)");
+  return ok ? { sets, table } : null;
 }
 
 function leseBeispiele(ab, beispiele, meld) {
@@ -315,7 +416,7 @@ function pruefeRegeltypen(thema, liste, datei) {
   return meldungen;
 }
 
-module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, zellen, eingaben, formen, grossKlein };
+module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, leseKontext, zellen, eingaben, formen, grossKlein };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
