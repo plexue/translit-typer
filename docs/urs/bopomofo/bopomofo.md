@@ -1,7 +1,7 @@
 # Bopomofo (Zhuyin), Entscheidungen
 
 Stand: 2026-12-28. Status: Entwurf. Issue: #628.
-Alle Einträge sind Entwurf oder Annahme, außer E1 bis E8 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E1 bis E9 (bestätigt).
 
 ## Kopf
 
@@ -39,6 +39,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E1 bis E8 (bestätigt).
 | E6 | Umfang (F2) | Taiwanesisch, Hakka, Kantonesisch wie in #628; die Zeichen für Hmu und Ge (U+31B8 bis U+31BA) erzeugt das Schema nicht, Eingabe `-` in der Zeichenliste (ZL-Z9) | bestätigt (Nutzer, Option A) | 2026-12-28 |
 | E7 | Tonschreibung Taiwanesisch | Tonziffern wie bei Mandarin und Jyutping; Beispiele: `kong2` ergibt ㄍㆲˋ, `tiam7` ergibt ㄉㄧㆰ˫, `sian1` ergibt ㄒㄧㄢ (en.wikipedia.org, Taiwanese Phonetic Symbols, Ausschnitt); `tong3` ergibt ㄉㆲ˪ (Eingabe Annahme) | bestätigt (Nutzer, Option A) | 2026-12-28 |
 | E8 | Tonschreibung Hakka (F4) | Tonziffern 1 bis 7 hinter der Silbe: 1 陰平, 2 陽平, 3 上聲, 4 去聲, 5 陰入, 6 陽入, 7 für den Ton 33 (Hailu, Dabu); die Zeichen des Hakka Pinyin Systems (ˊ ˋ ˇ ˆ ˖) sind nicht die Eingabe (en.wikipedia.org, Hakka Pinyin System, Ausschnitt); Zuordnung der Ziffern und Ausgabezeichen im Bopomofo nicht belegt | bestätigt (Nutzer, Option B mit Ziffer 7); Zuordnung: Annahme | 2026-12-28 |
+| E9 | Hakka: Zeichen für `v` und `ng` (F5) | `v` ergibt ㄪ und `ng` ergibt ㄫ (Bopomofo-Block); die amtlichen Zeichen 万 und 兀 des Ministeriums werden nicht erzeugt (language.moe.gov.tw, Hakka-Handbuch, Ausschnitt; zh.wikipedia.org, Taiwanische Phonetische Symbole, Ausschnitt) | bestätigt (Nutzer, Option A) | 2026-12-28 |
 
 ## Hinweise
 

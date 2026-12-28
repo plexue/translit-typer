@@ -22,3 +22,4 @@ Widersprüche:
 | F2 | Gehören die Zeichen für Hmu und Ge (U+31B8 bis U+31BA) zum Umfang? #628 nennt nur Taiwanesisch, Hakka, Kantonesisch | Nein, Umfang wie #628 (E6) | geklärt (Nutzer, Option A, 2026-12-28) |
 | F3 | Eigene Schema-Ids je Sprache oder ein Schema `bopo` mit Variantenschalter? | Ein Schema mit Variantenschalter (E5); Schlüssel und Titel Annahme | geklärt (Nutzer, Option A, 2026-12-28) |
 | F4 | Welche Tonschreibung gilt für Hakka? (Taiwanesisch: Tonziffern, E7; Kantonesisch: Tonziffern, E4) | Tonziffern 1 bis 7 (E8); Zuordnung Annahme | geklärt (Nutzer, Option B mit Ziffer 7, 2026-12-28) |
+| F5 | Welche Zeichen gelten für Hakka `v` und `ng`: ㄪ und ㄫ (Bopomofo-Block) oder 万 und 兀 (amtlich)? | ㄪ und ㄫ (E9) | geklärt (Nutzer, Option A, 2026-12-28) |
