@@ -123,3 +123,39 @@ test("Regeltyp 15 lesen: ukrainisch.md ohne Meldung (E7, E8, E9, E11, E18)", () 
   assert.deepEqual(r.table.ya[0], { when: [{ charsBefore: ["labiale", "davor"] }], output: "\u2019\u044f" });
   assert.equal(r.table.yy, undefined);
 });
+
+test("Regeln lesen: Unterabschnitt Variante wird je Regeltyp getrennt gelesen (SS-F43, SS-F45)", () => {
+  const t = thema(["### Regeltyp 15 (Kontextfunktion)", "", MENGEN, "", ...KONTEXT_KOPF, "| `a` | 1 | (immer) | X |", "", "#### Variante `alt`", "", "Mengen (`sets`): `w` = o p.", "", ...KONTEXT_KOPF, "| `a` | 1 | (immer) | nicht anwenden |"]);
+  assert.deepEqual(t.meldungen, []);
+  const regel = t.regeln[0];
+  assert.deepEqual(Object.keys(regel.varianten), ["alt"]);
+  const meldungen = [];
+  const std = leseKontext(regel, (zeile, text) => meldungen.push({ zeile, text }));
+  const alt = leseKontext(regel.varianten.alt, (zeile, text) => meldungen.push({ zeile, text }));
+  assert.deepEqual(meldungen, []);
+  assert.deepEqual(std, { sets: { v: "aei" }, table: { a: [{ output: "X" }] } });
+  assert.deepEqual(alt, { sets: { w: "op" }, table: { a: [{ output: null }] } });
+  assert.ok(Number.isInteger(regel.varianten.alt.zeile));
+});
+
+test("Regeln lesen: Variante doppelt oder ohne Regeltyp-Ueberschrift wird gemeldet (SS-F43)", () => {
+  const a = thema(["### Regeltyp 15 (Kontextfunktion)", "", "#### Variante `alt`", "", "Text.", "#### Variante `alt`", "", "Text."]);
+  assert.equal(a.meldungen.length, 1);
+  assert.match(a.meldungen[0].text, /Variante `alt` kommt im Regeltyp 15 mehrfach vor/);
+  const b = thema(["#### Variante `alt`", "", "Text."]);
+  assert.equal(b.meldungen.length, 2);
+  assert.match(b.meldungen[0].text, /Variante ohne Regeltyp/);
+});
+
+test("Regeltyp 15 lesen: ukrainisch.md, Variante latynka ohne Meldung (E22, SS-F43, SS-F45)", () => {
+  const t = leseThemaDatei(path.join(dir, "docs", "urs", "ukrainisch", "ukrainisch.md"));
+  const regel = t.regeln.find((x) => x.typ === 15);
+  assert.deepEqual(Object.keys(regel.varianten), ["latynka"]);
+  const meldungen = [];
+  const r = leseKontext(regel.varianten.latynka, (zeile, text) => meldungen.push({ zeile, text }));
+  assert.deepEqual(meldungen, []);
+  assert.deepEqual(Object.keys(r.sets), ["vokale", "konsonanten"]);
+  assert.deepEqual(r.table.ia, [{ when: [{ charBefore: "konsonanten" }], output: "\u044f" }, { output: null }]);
+  assert.deepEqual(r.table["\u010fa"], [{ output: "\u0434\u044f" }]);
+  assert.equal(r.table.ja.length, 3);
+});

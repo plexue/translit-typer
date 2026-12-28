@@ -312,3 +312,63 @@ test("thaa: Beispiele ergeben die URS-Ausgabe (SS-F31)", () => {
   }
   assert.equal(geprueft, 3);
 });
+
+const listeV = (...abschnitte) => leseZeichenliste("# T\n\n" + abschnitte.map((a, i) => "## Abschnitt " + (i + 1) + "\n\n" + KOPF + a.join("\n") + "\n").join("\n"), "liste.md");
+const VARIANTEN = ["- Variante: `std` (Standard)", "- Variante: `alt` (Alternativ)"];
+
+test("Schema erzeugen: Varianten tragen die volle Tabelle, die oberste Ebene wiederholt den Standard (SS-F42, SS-F44)", () => {
+  const l = listeV([zeile(1, "X", "`x`", "-"), zeile(2, "Y", "`y`", "-")], [zeile(1, "X", "`x`", "-"), zeile(2, "Z", "`z`", "-")]);
+  const r = erzeugeSchema(thema({ kopf: VARIANTEN }), l);
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.schema.map, { x: "X", y: "Y" });
+  assert.deepEqual(r.schema.variants, [
+    { key: "std", label: "Standard", map: { x: "X", y: "Y" } },
+    { key: "alt", label: "Alternativ", map: { x: "X", z: "Z" } },
+  ]);
+  assert.deepEqual(r.schema.variants[0].map, r.schema.map);
+  assert.ok(!("variantTitle" in r.schema));
+});
+
+test("Schema erzeugen: variantTitle und variants stehen nach markdownReserved, vor examples (SS-F35, SS-F44)", () => {
+  const l = listeV([zeile(1, "X", "`x_`", "-")], [zeile(1, "X", "`x`", "-")]);
+  const r = erzeugeSchema(thema({ kopf: ["- Variantentitel: Schreibung", ...VARIANTEN] }), l);
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "markdownReserved", "variantTitle", "variants", "examples", "notes"]);
+  assert.equal(r.schema.variantTitle, "Schreibung");
+  assert.deepEqual(Object.keys(r.schema.variants[1]), ["key", "label", "map"]);
+});
+
+const REGELN15V = [
+  "### Regeltyp 15 (Kontextfunktion)", "",
+  "Mengen (`sets`): `v` = a e.", "",
+  "| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |", "|---|---|---|---|",
+  "| `ja` | 1 | `vowelBefore` = `v` | X |", "| `ja` | 2 | (immer) | Y |", "",
+  "#### Variante `alt`", "",
+  "Mengen (`sets`): `v` = i o.", "",
+  "| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |", "|---|---|---|---|",
+  "| `ja` | 1 | `charBefore` = `v` | Q |", "| `ja` | 2 | (immer) | nicht anwenden |",
+];
+const mitKontextV = () => listeV([zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 15 (Kontextfunktion)")], [zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 15 (Kontextfunktion)")]);
+
+test("Schema erzeugen: Regeltyp 15 je Variante getrennt, nicht anwenden ergibt null (SS-F43, SS-F45)", () => {
+  const r = erzeugeSchema(thema({ kopf: VARIANTEN, regeln: REGELN15V }), mitKontextV());
+  assert.deepEqual(r.meldungen, []);
+  assert.equal(r.schema.ruleType, 15);
+  assert.deepEqual(r.schema.rules, { sets: { v: "ae" }, table: { ja: [{ when: [{ vowelBefore: "v" }], output: "X" }, { output: "Y" }] } });
+  const alt = r.schema.variants[1];
+  assert.equal(alt.ruleType, 15);
+  assert.deepEqual(alt.rules, { sets: { v: "io" }, table: { ja: [{ when: [{ charBefore: "v" }], output: "Q" }, { output: null }] } });
+  assert.equal(r.schema.variants[0].ruleType, 15);
+  assert.deepEqual(r.schema.variants[0].rules, r.schema.rules);
+});
+
+test("Schema erzeugen: Varianten, Fehlerfaelle werden gemeldet (SS-F43)", () => {
+  const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
+  const ohneUnter = REGELN15V.slice(0, REGELN15V.indexOf("#### Variante `alt`"));
+  assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN, regeln: ohneUnter }), mitKontextV()), /Variante alt\), aber "#### Variante `alt`" fehlt/));
+  assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN }), listeV([zeile(1, "X", "`x`", "-")])), /1 Abschnitte, der Kopf nennt 2 Varianten/));
+  assert.ok(treffer(erzeugeSchema(thema(), listeV([zeile(1, "X", "`x`", "-")], [zeile(1, "X", "`x`", "-")])), /genau ein Abschnitt erwartet, gefunden 2/));
+  assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Variantentitel: T"] }), einfach()), /Variantentitel ohne Zeilen Variante/));
+  const l11 = listeV([zeile(1, "X", "`x`", "-")], [zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 11 (Tonziffer, Ziffer 1)")]);
+  assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN, regeln: REGELN11 }), l11), /Regeltyp 11 wird in Varianten noch nicht erzeugt/));
+});
