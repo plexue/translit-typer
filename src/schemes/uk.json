@@ -167,6 +167,22 @@
           "output": "я"
         }
       ],
+      "ia": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’я"
+        },
+        {
+          "output": "я"
+        }
+      ],
       "yu": [
         {
           "when": [
@@ -184,6 +200,22 @@
         }
       ],
       "ju": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’ю"
+        },
+        {
+          "output": "ю"
+        }
+      ],
+      "iu": [
         {
           "when": [
             {
@@ -447,6 +479,22 @@
               "output": "я"
             }
           ],
+          "ia": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’я"
+            },
+            {
+              "output": "я"
+            }
+          ],
           "yu": [
             {
               "when": [
@@ -464,6 +512,22 @@
             }
           ],
           "ju": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’ю"
+            },
+            {
+              "output": "ю"
+            }
+          ],
+          "iu": [
             {
               "when": [
                 {
@@ -592,6 +656,7 @@
         "u": "у",
         "f": "ф",
         "x": "х",
+        "ch": "х",
         "c": "ц",
         "č": "ч",
         "š": "ш",
@@ -980,9 +1045,11 @@
     "verbya",
     "mya´so",
     "b+yuro",
-    "cvyah",
+    "cvyakh",
     "bur\"yan",
     "iak",
+    "piat'",
+    "piu",
     "radio",
     "piesa",
     "lyon",
