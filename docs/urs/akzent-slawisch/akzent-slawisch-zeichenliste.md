@@ -47,6 +47,19 @@ Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `
 |---|---|---|
 | `V` + `´` (U+00B4) | `V` + U+0301 | Entwurf (2026-12-26) |
 
+### Vorkomponierte Zeichen (Format nach ZL-Z10)
+
+Stand: 2026-12-28. Status: Entwurf. Grundlage: E16, E21 und E37 in `akzent-slawisch.md`. Quelle der Zuordnung: `AKZENT.uk.keys` in `src/42-slawisch-akzent.js` (Blob `ee6dfcbcbb468721e3fcf1326320b35377d13e00`, gelesen 2026-12-28). Beispiele: Annahme, nicht mit der Engine berechnet.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | А́ а́ | - | á | `á` | - | E16, E21: vorkomponiertes Zeichen, ergibt а plus U+0301; heute: Beispiel Annahme | vodá = вода́ | Entwurf (2026-12-28) |
+| 2 | Е́ е́ | - | é | `é` | - | E16, E21: ergibt е plus U+0301, nicht є; heute: Beispiel Annahme | séstra = се́стра | Entwurf (2026-12-28) |
+| 3 | І́ і́ | - | í | `í` | - | E16, E21: ergibt і plus U+0301; heute: Beispiel Annahme | místo = мі́сто | Entwurf (2026-12-28) |
+| 4 | О́ о́ | - | ó | `ó` | - | E16, E21: ergibt о plus U+0301; heute: Beispiel Annahme | sónce = со́нце | Entwurf (2026-12-28) |
+| 5 | У́ у́ | - | ú | `ú` | - | E16, E21: ergibt у plus U+0301; heute: Beispiel Annahme | rúka = ру́ка | Entwurf (2026-12-28) |
+| 6 | И́ и́ | - | ý | `ý` | - | E21: ergibt и plus U+0301; heute: Beispiel Annahme | býty = би́ти | Entwurf (2026-12-28) |
+
 ## Belarussisch (`be`)
 
 Basis laut Tabelle (`src/00-cyrillic-basis.js`, Blob `aeba6ef3`): `a` zu `а`, `e` zu `е`, `i` zu `і`, `y` zu `ы`, `o` zu `о`, `u` zu `у`, `eh` zu `э`, `ie`, `ye`, `je` zu `е`, `yo`, `jo`, `io` zu `ё`, `yu`, `ju`, `iu` zu `ю`, `ya`, `ja`, `ia` zu `я`, `yje` und `yye` zu `ые`. Entscheidung: `akzent-slawisch.md`, E22.
