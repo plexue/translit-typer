@@ -1,7 +1,7 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-27 (Absatz zu den Beispielen verschoben). Status: Entwurf. Issue: #462 (Teil von #386). Branch: `docs-ukrainisch-bedingung`.
-Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7).
+Stand: 2026-12-28 (E20 bis E22 neu). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-ukrainisch-lacynka`.
+Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7). E20 bis E22 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
 ## Kopf
 
@@ -44,6 +44,9 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | E17 | Zeichenliste und Generator | Die Zeilen für `'` (31) und `"`, `''` (34) haben die Regel "-", weil die Tabelle des Regeltyps 15 keinen Schlüssel dafür hat (HS-W5 (1)); das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33. `x` → кс steht als eigene Zeile 35 (E13). Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E18 | Bedingungen in der Tabelle des Regeltyps 15 | In der Spalte "Bedingung (ODER)" trennt " oder " die Alternativen; das Semikolon steht nur noch zwischen den zwei Mengen von `charsBefore`. Beispiele: `wordStart` oder `vowelBefore` = `vokale` (zwei Alternativen); `charsBefore` = `labiale`; `davor` (eine Bedingung mit zwei Mengen). Betrifft die Zeilen `jo`/`yo` Nr. 1 und `jó`/`yó` Nr. 1. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E19 | Übergang im Code | Die Handänderung aus PR #887 (E11: `yy`, `yya`, `yyu`, `yye`, `yyi` und die Akzentformen; E12: `sch` entfällt) in `src/00-cyrillic-basis.js` und `src/42-slawisch-akzent.js` bleibt bestehen, bis der Lader der Schemadateien (#653) `uk` aus `src/schemes/uk.json` lädt. PR B legt `uk.json`, den Manifest-Eintrag und die Tests an; `uk` bleibt bis zum Lader im Code (SS-F41). Mit dem Lader entfällt die Handänderung. Vermerke: #863, #462. Bezug: #841. | Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E20 | Łatynka-Eingabe | Die Łatynka ist eine zusätzliche Eingabeform (Variante nach ZL-B9); die Ausgabe bleibt Kyrillisch. Beispiel: `ukrajinśka łatynka` ergibt українська латинка. Issue: #894. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E21 | Łatynka, Grundlage | Luchuk 2000 (Korotkyj Pravopys): č š ž ć ń ś ź ť ď ľ ŕ, `x` für х, `šč` für щ. Es gibt keine amtliche Łatynka (DSTU 9112:2021 und Resolution 55 sind Umschriften). Die Variante läuft getrennt vom Bestand, weil `x` = кс (E13) und `'` = ь (E7) widersprechen. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E22 | Łatynka, Auflösung | (1) ď ź ľ ń ŕ ś ť ć + `a`, `u`, `e` = Konsonant + я, ю, є. (2) + `o` = Konsonant + ьо (`ćoho` = цього). (3) Vor Konsonant und am Wortende = Konsonant + ь (`xovajeťśa` = ховається). (4) Vor `i` = harter Konsonant + і (`ti` = ті). (5) Harter Konsonant + `ja`, `ju`, `je`, `ji` = Konsonant + ’ + я, ю, є, ї ohne eigene Taste (`mjaso` = м’ясо). (6) Konsonant + `ia`, `iu`, `ie` = я, ю, є nach jedem Konsonanten (`sviata` = свята, `tia` = тя; Abweichung von Luchuk, der `ia` nur nach Konsonanten ohne weiches Gegenstück nennt). (7) Wortanfang oder Vokal + `ja`, `ju`, `je`, `ji` = я, ю, є, ї. (8) `šč` = щ, `x` = х. Getipptes `'` oder ’ bleibt unverändert. `jo` = йо, auch nach Konsonant und ohne ’ (Правопис 2019, § 8; `serjoznyj` = серйозний). Beispiele mit "abgeleitet" sind nicht mit der Engine berechnet. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
 
 ## Quellen (Lesestand)
 
@@ -55,6 +58,10 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | Fandom (languages.fandom.com) | nicht gelesen |
 | Eurphon (eurphon.info) | nicht gelesen |
 | Правопис 2019, § 7 (2019.pravopys.net), § 8 (webpen.com.ua), § 138 und § 139 (slovnyk.ua) | Ausschnitt |
+| Luchuk, zaxid.net (Українська латинка), lingvoportal, Almanach Sofia | Ausschnitt |
+| Правопис 2019, § 8 (mon.gov.ua) | Ausschnitt |
+| Wikipedia (en), Ukrainian Latin alphabet; Wikipedia (uk), Українська латинка; latynka.org | vollständig (Fußnoten der uk-Seite abgeschnitten) |
+| Luchuk, "Korotkyj Pravopys" (Primärquelle) | nicht gelesen |
 | `src/00-cyrillic-basis.js` | vollständig |
 | `src/41-context.js` | vollständig |
 | Hilfeseite | nicht gelesen |
@@ -65,6 +72,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 - Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’.
 - Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen.
 - Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `"´` zeigen das (Entwurf, Ausgabe nicht berechnet).
+- Die Zeichenliste und die Regeltabelle der Łatynka-Variante stehen noch aus (ZL-B9); E22 gilt bis dahin als Beschreibung.
 
 ## Regeln
 
