@@ -439,7 +439,7 @@ function ausgabeZelle(zelle) {
   return out;
 }
 
-const UK_AKZENT_EINGABEN = ["ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so"];
+const UK_AKZENT_EINGABEN = ["ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so", "pi\u00e9sa"];
 const UK_WIDERSPRUCH_EINGABEN = [];
 
 test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich (SS-F31, SS-F39, SS-F41)", () => {
