@@ -3,7 +3,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("path");
 const { dir } = require("./_helpers");
-const { leseThema, leseThemaDatei, leseKontext } = require(path.join(dir, "tools", "urs-lesen.js"));
+const fs = require("fs");
+const { leseThema, leseThemaDatei, leseKontext, leseAkzentRegeln } = require(path.join(dir, "tools", "urs-lesen.js"));
 
 const thema = (regeln) => leseThema([
   "# Test", "", "## Kopf", "",
@@ -122,4 +123,38 @@ test("Regeltyp 15 lesen: ukrainisch.md ohne Meldung (E7, E8, E9, E11, E18)", () 
   assert.deepEqual(r.table.j, [{ when: [{ charBefore: "konsonanten" }], output: "\u044c" }, { output: "\u0439" }]);
   assert.deepEqual(r.table.ya[0], { when: [{ charsBefore: ["labiale", "davor"] }], output: "\u2019\u044f" });
   assert.equal(r.table.yy, undefined);
+});
+
+const akzent = (...zeilen) => leseAkzentRegeln(["# Akzent", "", "## Regeln", "", ...zeilen, "", "## Offen", ""].join("\n"), "akzent.md");
+const TYP15 = ["### Regeltyp 15 (Kontextfunktion)", "", "Einleitung ohne Schema-Id.", ""];
+const AKZ = (id) => ["#### `" + id + "`", "", "Mengen (`sets`): `akzv` = a e.", "", ...KONTEXT_KOPF, "| `\u00b4` | 1 | `vowelBefore` = `akzv` | U+0301 |", ""];
+
+test("Akzentregeln lesen: Unterabschnitte je Schema-Id, gleiche Mengennamen in zwei Ids (E35, E36)", () => {
+  const r = akzent(...TYP15, ...AKZ("ru"), ...AKZ("be"));
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(Object.keys(r.kontext), ["ru", "be"]);
+  const erwartet = { sets: { akzv: "ae" }, table: { "\u00b4": [{ when: [{ vowelBefore: "akzv" }], output: "\u0301" }] } };
+  assert.deepEqual(r.kontext.ru, erwartet);
+  assert.deepEqual(r.kontext.be, erwartet);
+});
+
+test("Akzentregeln lesen: Fehler werden mit Zeile gemeldet", () => {
+  const treffer = (r, muster) => r.meldungen.some((m) => muster.test(m.text) && Number.isInteger(m.zeile));
+  assert.ok(treffer(akzent(...TYP15, ...AKZ("ru"), ...AKZ("ru")), /Schema-Id ru kommt mehrfach vor/));
+  assert.ok(treffer(akzent(...TYP15, "#### ru", "", ...AKZ("be")), /Ueberschrift nicht lesbar/));
+  assert.ok(treffer(akzent("### Regeltyp 11 (Tonziffer)", "", ...AKZ("be")), /steht nicht unter Regeltyp 15/));
+  assert.ok(treffer(akzent(...TYP15, "Nur Text."), /kein Unterabschnitt/));
+  assert.ok(treffer(leseAkzentRegeln("# A\n", "a.md"), /Abschnitt Regeln fehlt/));
+  const falsch = akzent(...TYP15, ...AKZ("ru").map((x) => x.startsWith("| `\u00b4`") ? "| `\u00b4` | 3 | (immer) | U+0301 |" : x));
+  assert.ok(treffer(falsch, /Schema ru, Regeltyp 15: Nr\. 3 statt 1/));
+  assert.equal(falsch.kontext.ru, undefined);
+});
+
+test("Akzentregeln lesen: akzent-slawisch.md ohne Meldung, fuenf Schriften (E35, E36)", () => {
+  const pfad = path.join(dir, "docs", "urs", "akzent-slawisch", "akzent-slawisch.md");
+  const r = leseAkzentRegeln(fs.readFileSync(pfad, "utf8"), pfad);
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(Object.keys(r.kontext).sort(), ["be", "bg", "mk", "ru", "uk"]);
+  assert.deepEqual(r.kontext.ru.sets, { akzvokale: "\u0430\u0435\u0451\u0438\u043e\u0443\u044b\u044d\u044e\u044f" });
+  assert.ok(r.kontext.uk.table["\u00b4"]);
 });

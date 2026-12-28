@@ -356,6 +356,42 @@ function leseKontext(regel, meld) {
   return ok ? { sets, table } : null;
 }
 
+function leseAkzentRegeln(text, datei) {
+  const meldungen = [];
+  const meld = (zeile, t) => meldungen.push({ datei, zeile, text: t });
+  const kontext = {};
+  const zeilen = text.replace(/\r\n/g, "\n").split("\n");
+  const ab = abschnitte(zeilen, meld);
+  if (!ab.Regeln) { meld(1, "Abschnitt Regeln fehlt"); return { kontext, meldungen }; }
+  const gefunden = [];
+  let typ15 = false, akt = null;
+  for (const z of ab.Regeln.zeilen) {
+    const h3 = /^###\s+(.*?)\s*$/.exec(z.text);
+    if (h3) {
+      typ15 = /^Regeltyp 15 \(.+\)$/.test(h3[1]);
+      akt = null;
+      if (!typ15) meld(z.zeile, "Regeln: Regeltyp nicht lesbar (erwartet ### Regeltyp 15 (<Name>)): " + h3[1]);
+      continue;
+    }
+    if (/^####(\s|$)/.test(z.text)) {
+      akt = null;
+      const h4 = /^####\s+`([^`]+)`\s*$/.exec(z.text);
+      if (!typ15) meld(z.zeile, "Regeln: Unterabschnitt steht nicht unter Regeltyp 15: " + z.text.trim());
+      else if (!h4) meld(z.zeile, "Regeln: Ueberschrift nicht lesbar (erwartet #### `<Schema-Id>`): " + z.text.trim());
+      else if (gefunden.some((g) => g.id === h4[1])) meld(z.zeile, "Regeln: Schema-Id " + h4[1] + " kommt mehrfach vor");
+      else { akt = { id: h4[1], zeile: z.zeile, zeilen: [] }; gefunden.push(akt); }
+      continue;
+    }
+    if (akt) akt.zeilen.push(z);
+  }
+  if (!gefunden.length) meld(ab.Regeln.zeile, "Regeln: kein Unterabschnitt #### `<Schema-Id>` gefunden");
+  for (const g of gefunden) {
+    const r = leseKontext({ zeile: g.zeile, zeilen: g.zeilen }, (zeile, t) => meld(zeile, "Schema " + g.id + ", " + t));
+    if (r) kontext[g.id] = r;
+  }
+  return { kontext, meldungen };
+}
+
 function leseBeispiele(ab, beispiele, meld) {
   let stufe = 0;
   for (const z of ab.zeilen) {
@@ -416,7 +452,7 @@ function pruefeRegeltypen(thema, liste, datei) {
   return meldungen;
 }
 
-module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, leseKontext, zellen, eingaben, formen, grossKlein };
+module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, leseKontext, leseAkzentRegeln, zellen, eingaben, formen, grossKlein };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
