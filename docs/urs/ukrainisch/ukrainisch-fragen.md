@@ -10,3 +10,4 @@ Stand: 2026-12-28. Status: Entwurf. Issue: #462. Quellenlage: Wikipedia (en) nur
 | F4 | Für ц gibt es nur `c`, nicht `ts`. Soll `ts` ergänzt werden? | Offen | Entschieden: `ts` bekommt keine Taste (E14, Option A); bestätigt (Nutzer, 2026-12-26) |
 | F5 | Die Jotierungs- und Akzentregeln (#313, #306) liegen in anderen Dateien und sind nicht gelesen. Gehören sie in diese URS? | Verlinken | Entschieden: Regeln bleiben in `akzent-slawisch.md`, Verweis (E16, Option A); bestätigt (Nutzer, 2026-12-26) |
 | F6 | Welches System ist die Grundlage der Łatynka-Eingabe (Luchuk 2000, Gajica-Variante, Abecadło, Jireček, latynka.org)? | Luchuk 2000 | Entschieden: Luchuk 2000 (E21, Option A); bestätigt (Nutzer, 2026-12-28) |
+| F7 | `ie` ergibt є (E6); die Akzentform `ié` hat in `akzent-slawisch.md` (Abschnitt `#### uk`) keine Zeile. Was soll `ié` ergeben? | Zeile `ié`: є + U+0301, mit ’-Automatik wie `yé` und `jé` | Offen (Stand 2026-12-28) |
