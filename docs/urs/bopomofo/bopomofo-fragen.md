@@ -18,6 +18,7 @@ Widersprüche:
 
 | Nr. | Frage | Antwort oder Vorschlag | Status |
 |---|---|---|---|
-| F1 | Welche Latein-Eingabe gilt für Taiwanesisch, Hakka und Kantonesisch? | Taiwanesisch: Tâi-lô mit ASCII-Zeichen (E2). Hakka und Kantonesisch: noch kein Vorschlag | Taiwanesisch geklärt (Nutzer, Option A, 2026-12-28); Hakka und Kantonesisch offen |
-| F2 | Gehören die Zeichen für Hmu und Ge (U+31B8 bis U+31BA) zum Umfang? #628 nennt nur Taiwanesisch, Hakka, Kantonesisch | Noch kein Vorschlag | offen |
-| F3 | Eigene Schema-Ids je Sprache oder ein Schema `bopo` mit Variantenschalter? | Noch kein Vorschlag (Vergleich: Batak E15, `docs/urs/batak/batak.md`) | offen |
+| F1 | Welche Latein-Eingabe gilt für Taiwanesisch, Hakka und Kantonesisch? | Taiwanesisch: Tâi-lô mit ASCII-Zeichen (E2). Hakka: Hakka Pinyin System (E3). Kantonesisch: Jyutping mit Tonziffern (E4) | geklärt (Nutzer, Option A je Sprache, 2026-12-28) |
+| F2 | Gehören die Zeichen für Hmu und Ge (U+31B8 bis U+31BA) zum Umfang? #628 nennt nur Taiwanesisch, Hakka, Kantonesisch | Nein, Umfang wie #628 (E6) | geklärt (Nutzer, Option A, 2026-12-28) |
+| F3 | Eigene Schema-Ids je Sprache oder ein Schema `bopo` mit Variantenschalter? | Ein Schema mit Variantenschalter (E5); Schlüssel und Titel Annahme | geklärt (Nutzer, Option A, 2026-12-28) |
+| F4 | Welche Tonschreibung gilt für Hakka? (Taiwanesisch: Tonziffern, E7; Kantonesisch: Tonziffern, E4) | Noch kein Vorschlag | offen |
