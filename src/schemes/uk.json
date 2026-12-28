@@ -178,6 +178,14 @@
         {
           "when": [
             {
+              "vowelBefore": "vokale"
+            }
+          ],
+          "output": null
+        },
+        {
+          "when": [
+            {
               "charsBefore": [
                 "labiale",
                 "davor"
@@ -226,6 +234,14 @@
         {
           "when": [
             {
+              "vowelBefore": "vokale"
+            }
+          ],
+          "output": null
+        },
+        {
+          "when": [
+            {
               "charsBefore": [
                 "labiale",
                 "davor"
@@ -271,6 +287,14 @@
         }
       ],
       "ie": [
+        {
+          "when": [
+            {
+              "vowelBefore": "vokale"
+            }
+          ],
+          "output": null
+        },
         {
           "when": [
             {
@@ -497,6 +521,14 @@
             {
               "when": [
                 {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": null
+            },
+            {
+              "when": [
+                {
                   "charsBefore": [
                     "labiale",
                     "davor"
@@ -545,6 +577,14 @@
             {
               "when": [
                 {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": null
+            },
+            {
+              "when": [
+                {
                   "charsBefore": [
                     "labiale",
                     "davor"
@@ -590,6 +630,14 @@
             }
           ],
           "ie": [
+            {
+              "when": [
+                {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": null
+            },
             {
               "when": [
                 {
@@ -1065,6 +1113,8 @@
     "piat'",
     "piu",
     "radio",
+    "aia",
+    "aie",
     "piesa",
     "piésa",
     "lyon",
