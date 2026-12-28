@@ -90,4 +90,4 @@ Stand: 2026-12-28. Status: bestätigt (2026-12-28). Grundlage: E20 bis E22 in `u
 | 31 | Ь ь | /ʲ/ | (weich) | `ď`, `ź`, `ľ`, `ń`, `ŕ`, `ś`, `ť`, `ć`, `ďo`, `źo`, `ľo`, `ńo`, `ŕo`, `śo`, `ťo`, `ćo` | Regeltyp 15 (E22) | E22 (2), (3); vor Konsonant und am Wortende; `ďo` usw. = weicher Konsonant + ьо | `ćoho` = цього | bestätigt (2026-12-28) |
 | 32 | Ю ю | /ju/, /ʲu/ | ju, iu | `ju`, `iu`, `ďu`, `źu`, `ľu`, `ńu`, `ŕu`, `śu`, `ťu`, `ću` | Regeltyp 15 (E22) | E22 (1), (5) bis (7); `ďu` usw. = weicher Konsonant + ю | `kľuč` = ключ | bestätigt (2026-12-28) |
 | 33 | Я я | /jɑ/, /ʲɑ/ | ja, ia | `ja`, `ia`, `ďa`, `źa`, `ľa`, `ńa`, `ŕa`, `śa`, `ťa`, `ća` | Regeltyp 15 (E22) | E22 (1), (5) bis (7); `ďa` usw. = weicher Konsonant + я | `sviata` = свята; `tia` = тя; `mjaso` = м’ясо | bestätigt (2026-12-28) |
-| 34 | ’ | - | - | - | - | E22, E24: `'` und ’ bleiben unverändert, keine Taste; das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33 | `mjaso` = м’ясо | Entwurf (2026-12-28) |
+| 34 | ’ | - | - | - | - | E22, E24: `'` und ’ bleiben unverändert, keine Taste; das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33 | `mjaso` = м’ясо | bestätigt (2026-12-28) |
