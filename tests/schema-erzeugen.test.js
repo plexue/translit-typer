@@ -416,6 +416,16 @@ test("uk: Varianten kyrillisch und latynka mit voller Tabelle (SS-F42, SS-F44, S
   assert.equal(lat.rules.table.ja.length, 3);
 });
 
+test("uk: ia und iu stehen in der Tabelle von Kyrillisch, io nicht (E5, #920)", () => {
+  const s = JSON.parse(fs.readFileSync(ukJson, "utf8"));
+  const std = s.variants[0].rules.table;
+  assert.deepEqual(std.ia, std.ya);
+  assert.deepEqual(std.iu, std.yu);
+  assert.ok(!("io" in std));
+  assert.deepEqual(s.rules.table.ia, std.ia);
+  assert.deepEqual(s.rules.table.iu, std.iu);
+});
+
 function ausgabeZelle(zelle) {
   const t = zelle.replace(/(\s+\([^)]*\))+$/, "");
   let out = "";
@@ -430,7 +440,7 @@ function ausgabeZelle(zelle) {
 }
 
 const UK_AKZENT_EINGABEN = ["\u00e9", "ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so", "ii", "Ii", "II"];
-const UK_WIDERSPRUCH_EINGABEN = ["cvyah"];
+const UK_WIDERSPRUCH_EINGABEN = [];
 
 test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich (SS-F31, SS-F39, SS-F41)", () => {
   const { SCHEMES, regeltyp15Registrieren } = require(path.join(dir, "engine.js"));
