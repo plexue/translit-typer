@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-28 (E20 bis E22 neu). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-ukrainisch-lacynka`.
+Stand: 2026-12-28 (E20 bis E22 neu; Zeichenliste Łatynka). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-urs-ukrainisch-latynka-tabelle`.
 Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7). E20 bis E22 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
 ## Kopf
@@ -72,7 +72,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 - Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’.
 - Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen.
 - Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `"´` zeigen das (Entwurf, Ausgabe nicht berechnet).
-- Die Zeichenliste und die Regeltabelle der Łatynka-Variante stehen noch aus (ZL-B9); E22 gilt bis dahin als Beschreibung.
+- Die Zeichenliste der Łatynka-Variante steht als Abschnitt in `ukrainisch-zeichenliste.md` (ZL-B9, Entwurf, 2026-12-28); die Regeltabelle (Regeltyp 15) der Łatynka steht noch aus; E22 gilt dafür als Beschreibung.
 
 ## Regeln
 
