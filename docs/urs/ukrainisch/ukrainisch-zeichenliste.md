@@ -53,7 +53,7 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 
 ## Łatynka (Eingabe, Ausgabe Kyrillisch)
 
-Stand: 2026-12-28. Status: Entwurf. Grundlage: E20 bis E22 in `ukrainisch.md` (Luchuk 2000). Die Ausgabe bleibt Kyrillisch; die Spalte Latein nennt die Łatynka-Schreibung. Die Spalte Eingabe folgt E21 und E22. Weiche Konsonanten: ď ź ľ ń ŕ ś ť ć. Beispiele: aus E22 abgeleitet, nicht mit der Engine berechnet. Beispielwörter ohne eigenen Beleg stammen aus dem Abschnitt Kyrillisch (gleiche Zeile); die Łatynka-Form ist abgeleitet. Nicht übernommen: кс (`x` ergibt in der Łatynka х) und die `yy`-Folgen (kyrillische Eingabe). Beispiel zu E20: `ukrajinśka łatynka` ergibt українська латинка.
+Stand: 2026-12-28. Status: Entwurf. Grundlage: E20 bis E22 in `ukrainisch.md` (Luchuk 2000). Die Ausgabe bleibt Kyrillisch; die Spalte Latein nennt die Łatynka-Schreibung. Die Spalte Eingabe folgt E21 und E22. Weiche Konsonanten: ď ź ľ ń ŕ ś ť ć. Beispiele: aus E22 abgeleitet, nicht mit der Engine berechnet. Beispielwörter ohne eigenen Beleg stammen aus dem Abschnitt Kyrillisch (gleiche Zeile); die Łatynka-Form ist abgeleitet. Nicht übernommen: кс (`x` ergibt in der Łatynka х) und die `yy`-Folgen (kyrillische Eingabe). Änderung 2026-12-28 (E23, Entwurf): Zeile 16 nimmt `ł` als zweite Eingabe auf. Beispiel zu E20: `ukrajinśka łatynka` ergibt українська латинка.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Stand: 2026-12-28. Status: Entwurf. Grundlage: E20 bis E22 in `ukrainisch.md` (L
 | 13 | Ї ї | /ji/ | ji | `ji` | Kontext, E22 (5), (7) | E22 | `krajina` = країна | Entwurf (2026-12-28) |
 | 14 | Й й | /j/ | j | `j` | - | E21; `jo` = йо auch nach Konsonant (E22) | `serjoznyj` = серйозний | Entwurf (2026-12-28) |
 | 15 | К к | /k/ | k | `k` | - | E21 | `kanal` = канал | Entwurf (2026-12-28) |
-| 16 | Л л | /l/, /lʲ/ | l | `l` | - | E21; weich: ľ | `lyty` = лити | Entwurf (2026-12-28) |
+| 16 | Л л | /l/, /lʲ/ | l, ł | `l`, `ł` | - | E21, E23; weich: ľ | `lyty` = лити | Entwurf (2026-12-28) |
 | 17 | М м | /m/ | m | `m` | - | E21 | `misto` = місто | Entwurf (2026-12-28) |
 | 18 | Н н | /n/, /nʲ/ | n | `n` | - | E21; weich: ń | `vahitna` = вагітна | Entwurf (2026-12-28) |
 | 19 | О о | /ɔ/, /o/ | o | `o` | - | E21 | `vpodobajka` = вподобайка | Entwurf (2026-12-28) |
