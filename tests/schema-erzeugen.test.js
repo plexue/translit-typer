@@ -76,7 +76,7 @@ test("Schema erzeugen: exakte Eingaben behalten den Schl\u00fcssel der Zeichenli
 
 test("Schema erzeugen: nicht unterst\u00fctzte F\u00e4lle werden gemeldet, kein Schema (SS-F29)", () => {
   const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
-  assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Variante: `a` (A)"] }), einfach()), /Variante/));
+  assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Variante: `a` (A)", "- Variante: `b` (B)"] }), einfach()), /Varianten/));
   assert.ok(treffer(erzeugeSchema(thema({ kopf: ["- Schema-Id: `tsk` (Zweite)"] }), einfach()), /genau eine Schema-Id/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "X", "`x`", "-"), zeile(2, "Y", "`x`", "-"))), /mehrfach/));
   assert.ok(treffer(erzeugeSchema(thema(), liste(zeile(1, "Anfang: a; Mitte: b", "`x`", "-"))), /Positionsformen/));

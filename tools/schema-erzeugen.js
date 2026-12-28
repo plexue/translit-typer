@@ -110,49 +110,82 @@ function markdownReserviert(map) {
   return INLINE.filter((c) => keys.some((k) => k.startsWith(c) || k.endsWith(c)));
 }
 
+const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const LESER = { 11: [leseTonziffer, "SS-F32"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
+
+function baueTabelle(abschnitt, holeRegel, meld) {
+  const typen = [];
+  const map = {};
+  const exakt = new Set(grossKlein(abschnitt).filter((x) => x.exakt).map((x) => x.eingabe));
+  for (const z of abschnitt.zeilen) {
+    if (z.formen.length) { meld(z.zeile, "Positionsformen werden noch nicht erzeugt (Zeichenliste Zeile " + z.zeile + ")"); continue; }
+    if (z.regel.art === "regeltyp") { if (!typen.includes(z.regel.typ)) typen.push(z.regel.typ); continue; }
+    if (z.regel.art !== "direkt") continue;
+    for (const e of z.eingaben) {
+      const key = exakt.has(e) ? e : e.toLowerCase();
+      if (hat(map, key)) meld(z.zeile, "Eingabe `" + e + "` kommt mehrfach vor (Zeichenliste Zeile " + z.zeile + ")");
+      else map[key] = ausgabeZeichen(z.zeichen);
+    }
+  }
+  const zeichen = new Map(abschnitt.zeilen.map((z) => [z.nr, ausgabeZeichen(z.zeichen)]));
+  const eingabenJeZeile = new Map(abschnitt.zeilen.map((z) => [z.nr, z.eingaben]));
+  let ruleType = null, rules = null;
+  for (const t of typen.sort((a, b) => a - b)) {
+    if (!LESER[t]) { meld(1, "Regeltyp " + t + " wird noch nicht erzeugt (SS-F29)"); continue; }
+    const regel = holeRegel(t);
+    if (!regel) continue;
+    ruleType = t;
+    rules = LESER[t][0](regel, meld, zeichen, eingabenJeZeile);
+  }
+  return { map, ruleType, rules };
+}
+
 function erzeugeSchema(thema, liste) {
   const meldungen = [];
   const meld = (zeile, text) => meldungen.push({ zeile, text });
   const kopf = thema.kopf;
-  const typen = [];
   if (kopf.schemaIds.length !== 1) meld(1, "Kopf: genau eine Schema-Id erwartet, gefunden " + kopf.schemaIds.length + " (SS-F29)");
   else if (kopf.schemaIds[0].variante) meld(kopf.schemaIds[0].zeile, "Schema-Id mit Variante wird noch nicht erzeugt (SS-F29)");
-  if (kopf.varianten.length || kopf.variantentitel !== null) meld(1, "Variante und Variantentitel werden noch nicht erzeugt (SS-F29)");
-  if (liste.varianten.length !== 1) meld(1, "Zeichenliste: genau ein Abschnitt erwartet, gefunden " + liste.varianten.length + " (SS-F29)");
-  const map = {};
-  for (const v of liste.varianten) {
-    const exakt = new Set(grossKlein(v).filter((x) => x.exakt).map((x) => x.eingabe));
-    for (const z of v.zeilen) {
-      if (z.formen.length) { meld(z.zeile, "Positionsformen werden noch nicht erzeugt (Zeichenliste Zeile " + z.zeile + ")"); continue; }
-      if (z.regel.art === "regeltyp") { if (!typen.includes(z.regel.typ)) typen.push(z.regel.typ); continue; }
-      if (z.regel.art !== "direkt") continue;
-      for (const e of z.eingaben) {
-        const key = exakt.has(e) ? e : e.toLowerCase();
-        if (Object.prototype.hasOwnProperty.call(map, key)) meld(z.zeile, "Eingabe `" + e + "` kommt mehrfach vor (Zeichenliste Zeile " + z.zeile + ")");
-        else map[key] = ausgabeZeichen(z.zeichen);
-      }
-    }
+  const keys = kopf.varianten;
+  if (keys.length) {
+    if (liste.varianten.length !== keys.length) meld(1, "Zeichenliste: " + liste.varianten.length + " Abschnitte, der Kopf nennt " + keys.length + " Varianten (SS-F43)");
+  } else {
+    if (kopf.variantentitel !== null) meld(1, "Kopf: Variantentitel ohne Zeilen Variante (SS-F27)");
+    if (liste.varianten.length !== 1) meld(1, "Zeichenliste: genau ein Abschnitt erwartet, gefunden " + liste.varianten.length + " (SS-F29)");
   }
-  const LESER = { 11: [leseTonziffer, "SS-F32"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
-  const zeichen = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, ausgabeZeichen(z.zeichen)])));
-  const eingabenJeZeile = new Map(liste.varianten.flatMap((v) => v.zeilen.map((z) => [z.nr, z.eingaben])));
-  let ruleType = null, rules = null;
-  for (const t of typen.sort((a, b) => a - b)) {
-    if (!LESER[t]) { meld(1, "Regeltyp " + t + " wird noch nicht erzeugt (SS-F29)"); continue; }
-    const regel = thema.regeln.find((r) => r.typ === t);
-    if (!regel) { meld(1, "Regeltyp " + t + " steht in der Zeichenliste, aber der Abschnitt Regeln fehlt (" + LESER[t][1] + ")"); continue; }
-    ruleType = t;
-    rules = LESER[t][0](regel, meld, zeichen, eingabenJeZeile);
+  const regelStandard = (t) => {
+    const r = thema.regeln.find((x) => x.typ === t);
+    if (!r) meld(1, "Regeltyp " + t + " steht in der Zeichenliste, aber der Abschnitt Regeln fehlt (" + LESER[t][1] + ")");
+    return r || null;
+  };
+  const regelVariante = (key) => (t) => {
+    const r = thema.regeln.find((x) => x.typ === t);
+    if (!r) { meld(1, "Regeltyp " + t + " steht in der Zeichenliste (Variante " + key + "), aber der Abschnitt Regeln fehlt (" + LESER[t][1] + ")"); return null; }
+    if (t !== 15) { meld(r.zeile, "Regeltyp " + t + " wird in Varianten noch nicht erzeugt (SS-F42)"); return null; }
+    if (!hat(r.varianten, key)) { meld(r.zeile, "Regeltyp " + t + " steht in der Zeichenliste (Variante " + key + "), aber \"#### Variante `" + key + "`\" fehlt (SS-F43)"); return null; }
+    return r.varianten[key];
+  };
+  const standard = liste.varianten.length ? baueTabelle(liste.varianten[0], regelStandard, meld) : { map: {}, ruleType: null, rules: null };
+  const varianten = [];
+  if (keys.length && liste.varianten.length === keys.length) {
+    keys.forEach((k, i) => {
+      const t = i === 0 ? standard : baueTabelle(liste.varianten[i], regelVariante(k.key), meld);
+      const eintrag = { key: k.key, label: k.name, map: JSON.parse(JSON.stringify(t.map)) };
+      if (t.ruleType !== null) { eintrag.ruleType = t.ruleType; eintrag.rules = JSON.parse(JSON.stringify(t.rules)); }
+      varianten.push(eintrag);
+    });
   }
   if (meldungen.length) return { schema: null, meldungen };
   const schema = { id: kopf.schemaIds[0].id, label: kopf.bezeichnung, region: kopf.region, scriptGroup: kopf.schriftgruppe, schemaVersion: SCHEMA_VERSION };
   if (kopf.richtung === "rechts-nach-links") schema.rtl = true;
   if (kopf.richtung === "vertikal") schema.vertical = true;
   schema.bufferUnit = kopf.puffereinheit;
-  schema.map = map;
-  if (ruleType !== null) { schema.ruleType = ruleType; schema.rules = rules; }
-  const belegt = markdownReserviert(map);
+  schema.map = standard.map;
+  if (standard.ruleType !== null) { schema.ruleType = standard.ruleType; schema.rules = standard.rules; }
+  const belegt = markdownReserviert(standard.map);
   if (belegt.length) schema.markdownReserved = belegt;
+  if (kopf.variantentitel !== null) schema.variantTitle = kopf.variantentitel;
+  if (varianten.length) schema.variants = varianten;
   schema.examples = thema.beispiele.map((b) => b.eingabe);
   if (thema.hinweise.length) schema.notes = thema.hinweise.map((h) => h.text).join(" \u00b7 ");
   return { schema, meldungen };
