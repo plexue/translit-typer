@@ -90,7 +90,8 @@ Regeln für alle Zeilen:
 - `zh`, `ch`, `sh` und `rh` gelten in Dabu, Hailu, Raoping und Zhao'an; Dabu gibt `zh`, `ch`, `sh` als ㄓ, ㄔ, ㄕ aus (bestätigt Nutzer, Option A, 2026-12-28).
 - `bb`, `ee`, `oo` und `nn` gelten nur in Zhao'an; `er` nur in Hailu und Raoping; `r` nur in Süd-Sixian.
 - Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der Ton "超陰平" (Annahme). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
-- `-m`, `-n` und `-ng` am Silbenende: Quellenwiderspruch offen (siehe H37 bis H39).
+- `-m`, `-n` und `-ng` am Silbenende ergeben ㄇ, ㄋ, ㄫ (bestätigt Nutzer, Option A, 2026-12-28).
+- Ton 7 (Yangru) an `-b`, `-d` und `-g` erhält nur das Tonzeichen der Tontabelle, keinen Punkt (bestätigt Nutzer, Option A, 2026-12-28).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -129,10 +130,10 @@ Regeln für alle Zeilen:
 | H33 | ㆦ | ɔ | oo | `oo` | nur Zhao'an | Quelle zh.wikipedia | `boo1` ergibt ㄅㆦˇ (Zhao'an) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H34 | ㄨ | u | u | `u` | | Wert wie Mandarin | `bu1` ergibt ㄅㄨˊ (Sixian) | Entwurf |
 | H35 | ㄜ | ə | er | `er` | nur Hailu, Raoping | Quelle D002 | `ber1` ergibt ㄅㄜˋ (Hailu) | Entwurf |
-| H36 | (ohne) | | | `nn` | nur Zhao'an | amtliche Quellen nennen kein Zeichen | `bannn1` ist nicht belegt; `nn` bleibt unverändert | bestätigt (Nutzer, Option A, 2026-12-28) |
-| H37 | ㄇ | m | -m | `m` am Ende | offen | D002: ㄇ; zh.wikipedia, 臺灣方音符號: ㆰ | `am` ergibt ㄚㄇ (D002) | Entwurf |
-| H38 | ㄋ | n | -n | `n` am Ende | offen | D002: ㄋ; zh.wikipedia, 臺灣方音符號: ㄢ, ㄣ | `an` ergibt ㄚㄋ (D002) | Entwurf |
-| H39 | ㄫ | ŋ | -ng | `ng` am Ende | offen | D002: ㄫ; zh.wikipedia, 臺灣方音符號: ㄤ, ㆲ, ㄥ | `ang` ergibt ㄚㄫ (D002) | Entwurf |
+| H36 | (ohne) | | | `nn` | nur Zhao'an | amtliche Quellen nennen kein Zeichen | nicht belegt; `nn` bleibt unverändert | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H37 | ㄇ | m | -m | `m` am Ende | | Quelle D002; zusammengesetzte Zeichen (zh.wikipedia, 臺灣方音符號) verworfen | `am` ergibt ㄚㄇ (D002) | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H38 | ㄋ | n | -n | `n` am Ende | | Quelle D002; zusammengesetzte Zeichen (zh.wikipedia, 臺灣方音符號) verworfen | `an` ergibt ㄚㄋ (D002) | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H39 | ㄫ | ŋ | -ng | `ng` am Ende | | Quelle D002; zusammengesetzte Zeichen (zh.wikipedia, 臺灣方音符號) verworfen | `ang` ergibt ㄚㄫ (D002) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H40 | ㆴ | p̚ | -b | `b` am Ende | | kleines ㄅ, wie T46 | `ab6` ergibt ㄚㆴˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H41 | ㆵ | t̚ | -d | `d` am Ende | | kleines ㄉ, wie T47 | `ad6` ergibt ㄚㆵˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H42 | ㆻ | k̚ | -g | `g` am Ende | | kleines ㄍ, wie T48 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
