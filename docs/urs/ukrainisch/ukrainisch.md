@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf); E24 neu; E5, E7, E16 geändert, #920). Status: Entwurf. Issue: #462 (Teil von #386), #894, #919, #920. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
+Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf); E24 neu; E5, E7, E16 geändert, #920; E25 neu, #927). Status: Entwurf. Issue: #462 (Teil von #386), #894, #919, #920. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
 Bestätigt (Nutzer, Option A, 2026-12-26): E6, E8, E9, E10, E12, E13, E14, E15, E17, E18. E5 ist am 2026-12-28 geändert und bestätigt (Nutzer, Option B und A, 2026-12-28; ausdrücklich bestätigt, Nutzer, Option A, 2026-12-28). E16 ist am 2026-12-28 geändert und bestätigt (Nutzer, Option A, 2026-12-28). E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 ist am 2026-12-28 bestätigt, siehe E7). E20 bis E23 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
 ## Kopf
@@ -51,6 +51,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E6, E8, E9, E10, E12, E13, E14, E15, 
 | E22 | Łatynka, Auflösung | (1) ď ź ľ ń ŕ ś ť ć + `a`, `u`, `e` = Konsonant + я, ю, є. (2) + `o` = Konsonant + ьо (`ćoho` = цього). (3) Vor Konsonant und am Wortende = Konsonant + ь (`xovajeťśa` = ховається). (4) Vor `i` = harter Konsonant + і (`ti` = ті). (5) Harter Konsonant + `ja`, `ju`, `je`, `ji` = Konsonant + ’ + я, ю, є, ї ohne eigene Taste (`mjaso` = м’ясо). (6) Konsonant + `ia`, `iu`, `ie` = я, ю, є nach jedem Konsonanten (`sviata` = свята, `tia` = тя; Abweichung von Luchuk, der `ia` nur nach Konsonanten ohne weiches Gegenstück nennt). (7) Wortanfang oder Vokal + `ja`, `ju`, `je`, `ji` = я, ю, є, ї. (8) `šč` = щ, `x` = х. Getipptes `'` oder ’ bleibt unverändert. `jo` = йо, auch nach Konsonant und ohne ’ (Правопис 2019, § 8; `serjoznyj` = серйозний). Beispiele mit "abgeleitet" sind nicht mit der Engine berechnet. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
 | E23 | Łatynka, `ł` | Die Eingabe `ł` ergibt л (hart, wie `l`) und steht als zweite Eingabe in Zeile 16 der Zeichenliste (Abschnitt Łatynka). Sie ist in E21 nicht genannt, steht aber im Beispiel von E20 (`łatynka`). Beleg für `ł` bei Luchuk 2000: nicht belegt. Die Regeltabelle der Łatynka ändert sich nicht (direkte Zuordnung). | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
 | E24 | Łatynka, Zeile 34 | `'` und ’ bleiben in der Łatynka unverändert (E22): Zeile 34 der Zeichenliste hat keine Eingabe ("-"), also keinen Schlüssel in `map`. Das ’ entsteht nur über die Automatik (Zeilen 8, 13, 32 und 33). Beispiel: `mjaso` = м’ясо. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E25 | ié | `ié` ergibt є plus U+0301, wie `yé` und `jé`, mit ’-Automatik (E7); ergänzt E6 und J12. Beispiel: piésa = п’є́са. Regel: J15 in `docs/urs/akzent-slawisch/akzent-slawisch.md`. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
 
 ## Quellen (Lesestand)
 
@@ -236,6 +237,7 @@ Hinweise: Jeder weiche Konsonant steht mit `a`, `u`, `e` und `o` als eigene Eing
 | `piu` | `п’ю` | E5 und E7, Stand 2026-12-28 | Entwurf (Ausgabe nicht berechnet) |
 | `radio` | `радіо` | E5, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `piesa` | `п’єса` | E6, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `piésa` | `п’є́са` | E25, Stand 2026-12-28 | Entwurf (Nutzer, Option A, 2026-12-28; Ausgabe nicht berechnet) |
 | `lyon` | `льон` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `syohodni` | `сьогодні` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `vorobjov` | `воробйов` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
