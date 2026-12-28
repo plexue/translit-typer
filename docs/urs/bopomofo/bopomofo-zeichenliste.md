@@ -11,7 +11,7 @@ Quellen: Code `src/31-bopomofo-lisu.js`. Zeilen folgen.
 
 ## Taiwanesisch
 
-Quellen: en.wikipedia.org, Taiwanese Phonetic Symbols (Ausschnitt); zh.wikipedia.org, 臺灣方音符號 (Ausschnitt); nicht gelesen: Handbuch des Ministeriums zu den Taiwanesischen Phonetischen Symbolen. Eingabe: Tâi-lô mit ASCII-Zeichen (E2) und Tonziffern (E7). Status aller Zeilen: Entwurf, außer T26.
+Quellen: en.wikipedia.org, Taiwanese Phonetic Symbols (Ausschnitt); zh.wikipedia.org, 臺灣方音符號 (Ausschnitt); nicht gelesen: Handbuch des Ministeriums zu den Taiwanesischen Phonetischen Symbolen. Eingabe: Tâi-lô mit ASCII-Zeichen (E2) und Tonziffern (E7). Status aller Zeilen: Entwurf, außer T14 bis T21, T24, T26, T51 und T55 (bestätigt).
 
 Regeln für alle Zeilen:
 
@@ -19,7 +19,7 @@ Regeln für alle Zeilen:
 - `ng` ergibt als Anlaut vor Vokal ㄫ, als Reim oder Silbe ㆭ.
 - `o` vor `a` oder `e` ergibt ㄨ (`oa` ergibt ㄨㄚ, `oe` ergibt ㄨㆤ).
 - `o` ergibt ㄜ, vor `k` oder `p` (`ok`, `op`) dagegen ㆦ.
-- Ton 6 ist wie Ton 2 (Annahme aus der Spalte "2(6)" der Quelle). Ton 4 und 8 stehen nur an den Endungen T46 bis T49.
+- Ton 6 ist wie Ton 2 (Spalte "2(6)" der Quelle). Ton 4 und 8 stehen nur an den Endungen T46 bis T49.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -36,17 +36,17 @@ Regeln für alle Zeilen:
 | T11 | ㄎ | kʰ | kh | `kh` | | Wert wie Mandarin | `khoo2` ergibt ㄎㆦˋ | Entwurf |
 | T12 | ㄫ | ŋ | ng | `ng` | Anlaut vor Vokal | Zeichen aus altem Mandarin | `ngoo5` ergibt ㄫㆦˊ | Entwurf |
 | T13 | ㄏ | h | h | `h` | | in Mandarin [x], hier [h] | `hi2` ergibt ㄏㄧˋ | Entwurf |
-| T14 | ㄐ | t͡ɕ | tsi | `ts` | vor i-Reim | Wert wie Mandarin | `tsinn5` ergibt ㄐㆪˊ | Entwurf |
-| T15 | ㆢ | d͡ʑ | ji | `j` | vor i-Reim | stimmhaftes ㄐ | `ji7` ergibt ㆢㄧ˫ | Entwurf |
-| T16 | ㄑ | t͡ɕʰ | tshi | `tsh` | vor i-Reim | Wert wie Mandarin | `tshiu2` ergibt ㄑㄧㄨˋ | Entwurf |
-| T17 | ㄒ | ɕ | si | `s` | vor i-Reim | Wert wie Mandarin | `sia2` ergibt ㄒㄧㄚˋ | Entwurf |
-| T18 | ㄗ | t͡s | ts | `ts` | sonst | Wert wie Mandarin | `tsun5` ergibt ㄗㄨㄣˊ | Entwurf |
-| T19 | ㆡ | d͡z | j | `j` | sonst | stimmhaftes ㄗ | `juan2` ergibt ㆡㄨㄢˋ | Entwurf |
-| T20 | ㄘ | t͡sʰ | tsh | `tsh` | sonst | Wert wie Mandarin | `tshoo3` ergibt ㄘㆦ˪ | Entwurf |
-| T21 | ㄙ | s | s | `s` | sonst | Wert wie Mandarin | `sann1` ergibt ㄙㆩ | Entwurf |
+| T14 | ㄐ | t͡ɕ | tsi | `ts` | vor i-Reim | Wert wie Mandarin | `tsinn5` ergibt ㄐㆪˊ | bestätigt (Nutzer, Option A, 2026-12-28) |
+| T15 | ㆢ | d͡ʑ | ji | `j` | vor i-Reim | stimmhaftes ㄐ | `ji7` ergibt ㆢㄧ˫ | bestätigt (Nutzer, Option A, 2026-12-28) |
+| T16 | ㄑ | t͡ɕʰ | tshi | `tsh` | vor i-Reim | Wert wie Mandarin | `tshiu2` ergibt ㄑㄧㄨˋ | bestätigt (Nutzer, Option A, 2026-12-28) |
+| T17 | ㄒ | ɕ | si | `s` | vor i-Reim | Wert wie Mandarin | `sia2` ergibt ㄒㄧㄚˋ | bestätigt (Nutzer, Option A, 2026-12-28) |
+| T18 | ㄗ | t͡s | ts | `ts` | sonst | Wert wie Mandarin | `tsun5` ergibt ㄗㄨㄣˊ | bestätigt (Nutzer, Option A, 2026-12-28) |
+| T19 | ㆡ | d͡z | j | `j` | sonst | stimmhaftes ㄗ | `juan2` ergibt ㆡㄨㄢˋ | bestätigt (Nutzer, Option A, 2026-12-28) |
+| T20 | ㄘ | t͡sʰ | tsh | `tsh` | sonst | Wert wie Mandarin | `tshoo3` ergibt ㄘㆦ˪ | bestätigt (Nutzer, Option A, 2026-12-28) |
+| T21 | ㄙ | s | s | `s` | sonst | Wert wie Mandarin | `sann1` ergibt ㄙㆩ | bestätigt (Nutzer, Option A, 2026-12-28) |
 | T22 | ㄚ | a | a | `a` | | Wert wie Mandarin | `tsha5` ergibt ㄘㄚˊ | Entwurf |
 | T23 | ㆩ | ã | ann | `ann` | | nasaliertes ㄚ | `sann1` ergibt ㄙㆩ | Entwurf |
-| T24 | ㆦ | ɔ | oo | `oo`, `o` vor k oder p | | nur Taiwanesisch, aus ㄛ | `oo1` ergibt ㆦ | Entwurf |
+| T24 | ㆦ | ɔ | oo | `oo`, `o` vor k oder p | | nur Taiwanesisch, aus ㄛ | `oo1` ergibt ㆦ | bestätigt (Nutzer, Option A, 2026-12-28) |
 | T25 | ㆧ | ɔ̃ | onn | `onn` | | nasaliertes ㆦ | `onn1` ergibt ㆧ | Entwurf |
 | T26 | ㄜ | ə | o | `o` | sonst | Wert [ə]; Nutzerwahl Option A | `ko1` ergibt ㄍㄜ | bestätigt (Nutzer, Option A, 2026-12-28) |
 | T27 | ㆤ | e | e | `e` | | nur Taiwanesisch | `le2` ergibt ㄌㆤˋ | Entwurf |
@@ -73,11 +73,11 @@ Regeln für alle Zeilen:
 | T48 | ㆻ | k̚ | k | `k` am Ende | Ton 4 oder 8 | kleines ㄍ; ㆻ (U+31BB) statt ㆶ | `tok4` ergibt ㄉㆦㆻ | Entwurf |
 | T49 | ㆷ | ʔ | h | `h` am Ende | Ton 4 oder 8 | kleines ㄏ | `ah4` ergibt ㄚㆷ | Entwurf |
 | T50 | (ohne) | | | `1` | Ton 1 | Quelle: kein Zeichen | `tong1` ergibt ㄉㆲ | Entwurf |
-| T51 | ˋ | | | `2`, `6` | Ton 2 (6 wie 2, Annahme) | Quelle: Zeichen für Ton 2 | `kong2` ergibt ㄍㆲˋ | Entwurf |
+| T51 | ˋ | | | `2`, `6` | Ton 2; 6 wie 2 | Quelle: Zeichen für Ton 2 | `kong2` ergibt ㄍㆲˋ | bestätigt (Nutzer, Option A, 2026-12-28) |
 | T52 | ˪ | | | `3` | Ton 3 | Quelle: Zeichen für Ton 3 | `tong3` ergibt ㄉㆲ˪ | Entwurf |
 | T53 | ˊ | | | `5` | Ton 5 | Quelle: Zeichen für Ton 5 | `tong5` ergibt ㄉㆲˊ | Entwurf |
 | T54 | ˫ | | | `7` | Ton 7 | Quelle: Zeichen für Ton 7 | `tiam7` ergibt ㄉㄧㆰ˫ | Entwurf |
-| T55 | Punkt oben (U+0307) | | | `8` | Ton 8 | Quelle: Punkt über der Endung | `tok8` ergibt ㄉㆦㆻ̇ | Entwurf |
+| T55 | Punkt oben (U+0307) | | | `8` | Ton 8 | Quelle: Punkt über der Endung | `tok8` ergibt ㄉㆦㆻ̇ | bestätigt (Nutzer, Option A, 2026-12-28) |
 
 ## Hakka
 
