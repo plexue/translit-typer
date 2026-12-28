@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf); E24 neu; E5, E7, E16 geändert, #920). Status: Entwurf. Issue: #462 (Teil von #386), #894, #919, #920. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
+Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf); E24 neu; E5, E7, E16 geändert, #920; E25 neu, #927; E26 neu, E5 und E6 ergänzt, #927). Status: Entwurf. Issue: #462 (Teil von #386), #894, #919, #920. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
 Bestätigt (Nutzer, Option A, 2026-12-26): E6, E8, E9, E10, E12, E13, E14, E15, E17, E18. E5 ist am 2026-12-28 geändert und bestätigt (Nutzer, Option B und A, 2026-12-28; ausdrücklich bestätigt, Nutzer, Option A, 2026-12-28). E16 ist am 2026-12-28 geändert und bestätigt (Nutzer, Option A, 2026-12-28). E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 ist am 2026-12-28 bestätigt, siehe E7). E20 bis E23 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
 ## Kopf
@@ -31,8 +31,8 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E6, E8, E9, E10, E12, E13, E14, E15, 
 | E2 | Ordnername | `ukrainisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
 | E3 | Latein | Spalte Latein = "Most common transliteration" der Quelle | Annahme | 2026-12-11 |
 | E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
-| E5 | i + a, u, o | `ia` ergibt я und `iu` ergibt ю (wie `ya`/`ja` und `yu`/`ju`, mit der ’-Automatik nach E7). `io` bleibt іо (J7). Beispiele: iak = як, piat' = п’ять, piu = п’ю, radio = радіо. Ersetzt die Fassung vom 2026-12-26 (`ia`, `io`, `iu` bleiben іа, іо, іу; bestätigt, Nutzer, Option A, 2026-12-26), die entfällt. | bestätigt (Nutzer, Option B und A, 2026-12-28) | 2026-12-28 |
-| E6 | ie | `ie` ergibt є und löst die Apostroph-Automatik aus (E7). Ersetzt J5 für `ie` (іе). Beispiel: piesa = п’єса. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
+| E5 | i + a, u, o | `ia` ergibt я und `iu` ergibt ю (wie `ya`/`ja` und `yu`/`ju`, mit der ’-Automatik nach E7). `io` bleibt іо (J7). Beispiele: iak = як, piat' = п’ять, piu = п’ю, radio = радіо. Nach einem Vokalbuchstaben gilt E26. Ersetzt die Fassung vom 2026-12-26 (`ia`, `io`, `iu` bleiben іа, іо, іу; bestätigt, Nutzer, Option A, 2026-12-26), die entfällt. | bestätigt (Nutzer, Option B und A, 2026-12-28) | 2026-12-28 |
+| E6 | ie | `ie` ergibt є und löst die Apostroph-Automatik aus (E7). Nach einem Vokalbuchstaben gilt E26. Ersetzt J5 für `ie` (іе). Beispiel: piesa = п’єса. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
 | E7 | Apostroph | `'` ergibt ь. `"` und `''` ergeben ’ (U+2019). Automatik: ’ steht zwischen б, п, в, м, ф und `ya`/`ja`/`ia`, `yu`/`ju`/`iu`, `ye`/`je`, `ie`, `yi`/`ji`, auch mit Akzent (`ya´`, `yá`, `yu´`, `ye´`, `yi´` und die `j`-Formen), wenn der Labial am Wortanfang, nach einem Vokal oder nach р steht. р selbst löst nichts aus (bur"yan = бур’ян, burya = буря). Nach einem anderen Konsonanten steht kein automatisches ’, auch nicht nach einem Präfix-Konsonanten (zv"yazok = зв’язок, cvyakh = цвях). Ein Trenner (`+` oder `\`) zwischen Labial und Vokalbuchstabe verhindert die Automatik (b+yuro = бюро, barb+yus = Барбюс). Beispiele: myaso = м’ясо, pyat' = п’ять, zdorovya = здоров’я, solovyi = солов’ї, torfyanyy = торф’яний, verbya = верб’я, mya´so = м’я́со. Quelle: Правопис 2019, § 7 und § 138 (Ausschnitt). | bestätigt (Nutzer, Option A, 2026-12-26): `ю` als Auslöser, Labial nach р, Akzentformen; bestätigt (Nutzer, 2026-12-28): übrige Teile, `ia` und `iu` als Auslöser (E5), Beispiel cvyakh (#919) | 2026-12-26 |
 | E8 | jo, yo | `jo` und `yo` nach Konsonant: ьо nach д, т, з, с, ц, л, н (auch дз), sonst йо; am Wortanfang und nach Vokal йо; nach ь (`'`) йо. Das Verhalten ist an Vorkommen in Правопис 2019, § 8 (Ausschnitt) und § 139 angelehnt. Ersetzt J8. Beispiele: lyon = льон, syohodni = сьогодні, serjoznyy = серйозний, vorobjov = воробйов, mil'yon = мільйон. Nicht automatisch: ь nach р vor о (tr'okh = трьох). | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
 | E9 | j | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г ґ д ж з к л м н п р с т ф х ц ч ш щ), sonst й. Die Schlüssel `ja`, `ju`, `je`, `ji`, `jo` bleiben eigene Schlüssel. Beispiele: denj = день, vijna = війна. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
@@ -51,6 +51,8 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E6, E8, E9, E10, E12, E13, E14, E15, 
 | E22 | Łatynka, Auflösung | (1) ď ź ľ ń ŕ ś ť ć + `a`, `u`, `e` = Konsonant + я, ю, є. (2) + `o` = Konsonant + ьо (`ćoho` = цього). (3) Vor Konsonant und am Wortende = Konsonant + ь (`xovajeťśa` = ховається). (4) Vor `i` = harter Konsonant + і (`ti` = ті). (5) Harter Konsonant + `ja`, `ju`, `je`, `ji` = Konsonant + ’ + я, ю, є, ї ohne eigene Taste (`mjaso` = м’ясо). (6) Konsonant + `ia`, `iu`, `ie` = я, ю, є nach jedem Konsonanten (`sviata` = свята, `tia` = тя; Abweichung von Luchuk, der `ia` nur nach Konsonanten ohne weiches Gegenstück nennt). (7) Wortanfang oder Vokal + `ja`, `ju`, `je`, `ji` = я, ю, є, ї. (8) `šč` = щ, `x` = х. Getipptes `'` oder ’ bleibt unverändert. `jo` = йо, auch nach Konsonant und ohne ’ (Правопис 2019, § 8; `serjoznyj` = серйозний). Beispiele mit "abgeleitet" sind nicht mit der Engine berechnet. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
 | E23 | Łatynka, `ł` | Die Eingabe `ł` ergibt л (hart, wie `l`) und steht als zweite Eingabe in Zeile 16 der Zeichenliste (Abschnitt Łatynka). Sie ist in E21 nicht genannt, steht aber im Beispiel von E20 (`łatynka`). Beleg für `ł` bei Luchuk 2000: nicht belegt. Die Regeltabelle der Łatynka ändert sich nicht (direkte Zuordnung). | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
 | E24 | Łatynka, Zeile 34 | `'` und ’ bleiben in der Łatynka unverändert (E22): Zeile 34 der Zeichenliste hat keine Eingabe ("-"), also keinen Schlüssel in `map`. Das ’ entsteht nur über die Automatik (Zeilen 8, 13, 32 und 33). Beispiel: `mjaso` = м’ясо. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E25 | ié | `ié` ergibt є plus U+0301, wie `yé` und `jé`, mit ’-Automatik (E7); ergänzt E6 und J12. Beispiel: piésa = п’є́са. Regel: J15 in `docs/urs/akzent-slawisch/akzent-slawisch.md`. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E26 | ia, iu, ie nach Vokal | Steht unmittelbar vor `ia`, `iu` oder `ie` ein Vokalbuchstabe, gilt die Zeile nicht ("nicht anwenden"): `i` ergibt і, `a`, `u`, `e` ergeben а, у, е. Gleiches gilt für `iá`, `iú`, `ié` (J16 in `docs/urs/akzent-slawisch/akzent-slawisch.md`). Nach Konsonant, ь, ’, р und am Wortanfang bleiben E5, E6 und E7; `radiator` ergibt weiter радятор, `radi+ator` ergibt радіатор. Beispiele: aia = аіа, aie = аіе (Annahme, kein belegtes Wort). Ergänzt E5, E6 und E25. | bestätigt (Nutzer, Option B, 2026-12-28; gilt auch für ie und alle Akzentformen) | 2026-12-28 |
 
 ## Quellen (Lesestand)
 
@@ -88,6 +90,7 @@ Stand: 2026-12-24. Status: Entwurf (aus `src/42-slawisch-akzent.js` und `src/49-
 Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in HS-W19 definiert (bestätigt, 2026-12-26). Die Zeilen für `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji` und ihre Akzentformen folgen E7 und nutzen `charsBefore` (HS-W19).
 Änderung 2026-12-27 (Entwurf): Die Zeile `yy` entfällt; `yy` ist eine direkte Zuordnung (E11).
 Änderung 2026-12-28 (Entwurf, #920): Die Zeilen `ya`/`ja` und `yu`/`ju` nehmen `ia` und `iu` auf (E5, E7).
+Änderung 2026-12-28 (Entwurf, #927): `ia`, `iu` und `ie` bekommen eine eigene Zeile "nicht anwenden" nach einem Vokalbuchstaben (E26).
 
 Mengen (`sets`): `vokale` = а е є и і ї о у ю я.
 
@@ -105,12 +108,21 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 | `jo`, `yo` | 4 | (immer) | йо |
 | `j` | 1 | `charBefore` = `konsonanten` | ь |
 | `j` | 2 | (immer) | й |
-| `ya`, `ja`, `ia` | 1 | `charsBefore` = `labiale`; `davor` | ’я |
-| `ya`, `ja`, `ia` | 2 | (immer) | я |
-| `yu`, `ju`, `iu` | 1 | `charsBefore` = `labiale`; `davor` | ’ю |
-| `yu`, `ju`, `iu` | 2 | (immer) | ю |
-| `ye`, `je`, `ie` | 1 | `charsBefore` = `labiale`; `davor` | ’є |
-| `ye`, `je`, `ie` | 2 | (immer) | є |
+| `ya`, `ja` | 1 | `charsBefore` = `labiale`; `davor` | ’я |
+| `ya`, `ja` | 2 | (immer) | я |
+| `ia` | 1 | `vowelBefore` = `vokale` | nicht anwenden |
+| `ia` | 2 | `charsBefore` = `labiale`; `davor` | ’я |
+| `ia` | 3 | (immer) | я |
+| `yu`, `ju` | 1 | `charsBefore` = `labiale`; `davor` | ’ю |
+| `yu`, `ju` | 2 | (immer) | ю |
+| `iu` | 1 | `vowelBefore` = `vokale` | nicht anwenden |
+| `iu` | 2 | `charsBefore` = `labiale`; `davor` | ’ю |
+| `iu` | 3 | (immer) | ю |
+| `ye`, `je` | 1 | `charsBefore` = `labiale`; `davor` | ’є |
+| `ye`, `je` | 2 | (immer) | є |
+| `ie` | 1 | `vowelBefore` = `vokale` | nicht anwenden |
+| `ie` | 2 | `charsBefore` = `labiale`; `davor` | ’є |
+| `ie` | 3 | (immer) | є |
 | `yi`, `ji` | 1 | `charsBefore` = `labiale`; `davor` | ’ї |
 | `yi`, `ji` | 2 | (immer) | ї |
 
@@ -235,7 +247,10 @@ Hinweise: Jeder weiche Konsonant steht mit `a`, `u`, `e` und `o` als eigene Eing
 | `piat'` | `п’ять` | E5 und E7, Stand 2026-12-28 | Entwurf (Ausgabe nicht berechnet) |
 | `piu` | `п’ю` | E5 und E7, Stand 2026-12-28 | Entwurf (Ausgabe nicht berechnet) |
 | `radio` | `радіо` | E5, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `aia` | `аіа` | E26, Stand 2026-12-28 | Entwurf (Nutzer, Option B, 2026-12-28; Annahme, Ausgabe nicht berechnet) |
+| `aie` | `аіе` | E26, Stand 2026-12-28 | Entwurf (Nutzer, Option B, 2026-12-28; Annahme, Ausgabe nicht berechnet) |
 | `piesa` | `п’єса` | E6, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `piésa` | `п’є́са` | E25, Stand 2026-12-28 | Entwurf (Nutzer, Option A, 2026-12-28; Ausgabe nicht berechnet) |
 | `lyon` | `льон` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `syohodni` | `сьогодні` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `vorobjov` | `воробйов` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |

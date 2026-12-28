@@ -405,7 +405,7 @@ test("uk: Varianten kyrillisch und latynka mit voller Tabelle (SS-F42, SS-F44, S
   assert.deepEqual(std.map, s.map);
   assert.equal(std.ruleType, 15);
   assert.deepEqual(std.rules, s.rules);
-  assert.ok(!JSON.stringify(std.rules).includes("\"output\":null"));
+  assert.deepEqual(std.rules.table.ia[0], { when: [{ vowelBefore: "vokale" }], output: null });
   assert.ok(!("\u010fa" in std.rules.table));
   assert.equal(lat.ruleType, 15);
   assert.notDeepEqual(lat.map, s.map);
@@ -416,11 +416,13 @@ test("uk: Varianten kyrillisch und latynka mit voller Tabelle (SS-F42, SS-F44, S
   assert.equal(lat.rules.table.ja.length, 3);
 });
 
-test("uk: ia und iu stehen in der Tabelle von Kyrillisch, io nicht (E5, #920)", () => {
+test("uk: ia, iu und ie stehen in der Tabelle von Kyrillisch, vor Vokal nicht angewendet, io nicht (E5, E26, #920)", () => {
   const s = JSON.parse(fs.readFileSync(ukJson, "utf8"));
   const std = s.variants[0].rules.table;
-  assert.deepEqual(std.ia, std.ya);
-  assert.deepEqual(std.iu, std.yu);
+  const vorVokal = { when: [{ vowelBefore: "vokale" }], output: null };
+  assert.deepEqual(std.ia, [vorVokal].concat(std.ya));
+  assert.deepEqual(std.iu, [vorVokal].concat(std.yu));
+  assert.deepEqual(std.ie, [vorVokal].concat(std.ye));
   assert.ok(!("io" in std));
   assert.deepEqual(s.rules.table.ia, std.ia);
   assert.deepEqual(s.rules.table.iu, std.iu);
@@ -439,7 +441,7 @@ function ausgabeZelle(zelle) {
   return out;
 }
 
-const UK_AKZENT_EINGABEN = ["ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so"];
+const UK_AKZENT_EINGABEN = ["ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so", "pi\u00e9sa"];
 const UK_WIDERSPRUCH_EINGABEN = [];
 
 test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich (SS-F31, SS-F39, SS-F41)", () => {

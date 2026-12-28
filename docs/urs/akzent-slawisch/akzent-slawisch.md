@@ -1,6 +1,6 @@
 # Akzente bei slawischen kyrillischen Schriften, Entscheidungen
 
-Stand: 2026-12-24 (E35 bis E37 und Abschnitt Regeln, 2026-12-27; E38 und J14, 2026-12-28; Zusammenführung). Status: je Eintrag. Diese Datei führt zwei Quellen zusammen (AU-O9, `docs/urs-allgemein/aufbau.md`): Teil 1 aus `docs/urs-1.8.4/akzent-slawisch.md` (Blob `d41614dbb0e868a0b9fc00a84b52a45ccbac075f`, Version 1.8.4) und Teil 2 aus `docs/urs-1.8.5/akzent-jotiert.md` (Blob `1109dd269c699cbf52477dff4dce69af3300bd68`, Version 1.8.5). Der Inhalt beider Teile ist wortgleich übernommen; geändert sind nur die Überschriftsebenen. Die Nummern E1 bis E31 und J1 bis J10 bleiben unverändert. Pfade im übernommenen Text, die auf `docs/urs-1.8.4/` oder `docs/urs-1.8.5/` zeigen, nennen die Quellen in ihrem damaligen Zustand und sind nicht angepasst. Fragen: `akzent-slawisch-fragen.md`. Zeichenliste: `akzent-slawisch-zeichenliste.md`. Beide Dateien liegen in diesem Ordner.
+Stand: 2026-12-24 (E35 bis E37 und Abschnitt Regeln, 2026-12-27; E38, J14 bis J16, 2026-12-28; Zusammenführung). Status: je Eintrag. Diese Datei führt zwei Quellen zusammen (AU-O9, `docs/urs-allgemein/aufbau.md`): Teil 1 aus `docs/urs-1.8.4/akzent-slawisch.md` (Blob `d41614dbb0e868a0b9fc00a84b52a45ccbac075f`, Version 1.8.4) und Teil 2 aus `docs/urs-1.8.5/akzent-jotiert.md` (Blob `1109dd269c699cbf52477dff4dce69af3300bd68`, Version 1.8.5). Der Inhalt beider Teile ist wortgleich übernommen; geändert sind nur die Überschriftsebenen. Die Nummern E1 bis E31 und J1 bis J10 bleiben unverändert. Pfade im übernommenen Text, die auf `docs/urs-1.8.4/` oder `docs/urs-1.8.5/` zeigen, nennen die Quellen in ihrem damaligen Zustand und sind nicht angepasst. Fragen: `akzent-slawisch-fragen.md`. Zeichenliste: `akzent-slawisch-zeichenliste.md`. Beide Dateien liegen in diesem Ordner.
 
 ## Teil 1: Akzente bei slawischen kyrillischen Schriften (Version 1.8.4)
 
@@ -92,6 +92,8 @@ Zeichenfolge immer Buchstabe plus U+0301, kein NFC (E6). Tasten wie in E10 und E
 | J12 | `uk`: Ersetzt J5 für `ie` und J8; J5 und J7 bleiben für `ia`, `io`, `iu`, `ja`, `ju`, `je`, `ye`. `ie` ergibt `є` (und löst den automatischen Apostroph aus). `jo`/`yo` nach Konsonant: `ьо` nach д т з с ц л н, sonst `йо`; nach `ь` (`'`) `йо`; am Wortanfang und nach Vokal `йо`. `miljon` = `мільон` und die Regel "nach dem Apostroph ergibt `jo`/`yo` nur `о`" aus J8 entfallen. Entscheidung: E5, E6 und E8 in `docs/urs/ukrainisch/ukrainisch.md`. | bestätigt (Nutzer, Option A, 2026-12-26), soweit E6 und E8; die Apostroph-Automatik (E7) ist am 2026-12-28 bestätigt; für `ia` und `iu` gilt J14 | 2026-12-26 |
 | J13 | `uk`: `yyá`, `yyú`, `yyé`, `yyí` ergeben `и` plus `я`, `ю`, `є`, `ї` plus U+0301 (Akut hinter dem ganzen Ergebnis, E21). `yya´`, `yyu´`, `yye´`, `yyi´` ergeben dasselbe über E21. Entscheidung: E11 in `docs/urs/ukrainisch/ukrainisch.md`. | Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
 | J14 | `uk`: Ersetzt J5, J7 und J12 für `ia` und `iu`. `ia` ergibt `я`, `iu` ergibt `ю`; mit Akzent ergeben `iá`, `ia´` und `iú`, `iu´` dasselbe plus U+0301; die Apostroph-Automatik gilt wie bei `ya`/`ja` und `yu`/`ju` (E7). `io` bleibt `іо` (J5, J7), `ie` ergibt `є` (J12). Entscheidung: E5 in `docs/urs/ukrainisch/ukrainisch.md`. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| J15 | `uk`: Ergänzt J12 und J14. `ié` ergibt `є` plus U+0301, wie `yé` und `jé` und wie `ie´` (E6); die Apostroph-Automatik gilt wie bei `ye´` (E7). Beispiel: `piésa` = `п’є́са`. Entscheidung: E25 in `docs/urs/ukrainisch/ukrainisch.md`. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| J16 | `uk`: Ergänzt J14 und J15. Steht unmittelbar vor `iá`, `iú` oder `ié` ein Vokalbuchstabe (`akzvokale`), gilt die Zeile nicht ("nicht anwenden"): `i` ergibt і, der Rest а, у, е mit U+0301. Wie E26 für `ia`, `iu`, `ie`. Beispiel: `aiá` = `аіа` + U+0301 (Annahme, kein belegtes Wort). Entscheidung: E26 in `docs/urs/ukrainisch/ukrainisch.md`. | bestätigt (Nutzer, Option B, 2026-12-28) | 2026-12-28 |
 
 ### Offene Punkte
 
@@ -139,12 +141,21 @@ Mengen (`sets`): `akzvokale` = а е є и і ї о у ю я; `akzweich` = д т
 | `jó`, `yó` (U+00F3) | 2 | `charBefore` = ь | йо + U+0301 |
 | `jó`, `yó` (U+00F3) | 3 | `charBefore` = `akzweich` | ьо + U+0301 |
 | `jó`, `yó` (U+00F3) | 4 | (immer) | йо + U+0301 |
-| `yá`, `já`, `iá` (U+00E1) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’я + U+0301 |
-| `yá`, `já`, `iá` (U+00E1) | 2 | (immer) | я + U+0301 |
-| `yú`, `jú`, `iú` (U+00FA) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’ю + U+0301 |
-| `yú`, `jú`, `iú` (U+00FA) | 2 | (immer) | ю + U+0301 |
+| `yá`, `já` (U+00E1) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’я + U+0301 |
+| `yá`, `já` (U+00E1) | 2 | (immer) | я + U+0301 |
+| `iá` (U+00E1) | 1 | `vowelBefore` = `akzvokale` | nicht anwenden |
+| `iá` (U+00E1) | 2 | `charsBefore` = `akzlabiale`; `akzdavor` | ’я + U+0301 |
+| `iá` (U+00E1) | 3 | (immer) | я + U+0301 |
+| `yú`, `jú` (U+00FA) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’ю + U+0301 |
+| `yú`, `jú` (U+00FA) | 2 | (immer) | ю + U+0301 |
+| `iú` (U+00FA) | 1 | `vowelBefore` = `akzvokale` | nicht anwenden |
+| `iú` (U+00FA) | 2 | `charsBefore` = `akzlabiale`; `akzdavor` | ’ю + U+0301 |
+| `iú` (U+00FA) | 3 | (immer) | ю + U+0301 |
 | `yé`, `jé` (U+00E9) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’є + U+0301 |
 | `yé`, `jé` (U+00E9) | 2 | (immer) | є + U+0301 |
+| `ié` (U+00E9) | 1 | `vowelBefore` = `akzvokale` | nicht anwenden |
+| `ié` (U+00E9) | 2 | `charsBefore` = `akzlabiale`; `akzdavor` | ’є + U+0301 |
+| `ié` (U+00E9) | 3 | (immer) | є + U+0301 |
 | `yí`, `jí` (U+00ED) | 1 | `charsBefore` = `akzlabiale`; `akzdavor` | ’ї + U+0301 |
 | `yí`, `jí` (U+00ED) | 2 | (immer) | ї + U+0301 |
 
