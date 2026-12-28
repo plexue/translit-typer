@@ -1,7 +1,7 @@
 # Bopomofo (Zhuyin), Entscheidungen
 
 Stand: 2026-12-28. Status: Entwurf. Issue: #628.
-Alle Einträge sind Entwurf oder Annahme, außer E1 bis E7 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E1 bis E8 (bestätigt).
 
 ## Kopf
 
@@ -33,11 +33,12 @@ Alle Einträge sind Entwurf oder Annahme, außer E1 bis E7 (bestätigt).
 |---|---|---|---|---|
 | E1 | Zuschnitt | Ein Ordner `bopomofo`, eine Zeichenliste, ein Abschnitt je Sprache (Mandarin, Taiwanesisch, Hakka, Kantonesisch) | bestätigt (Nutzer, Option A) | 2026-12-28 |
 | E2 | Latein-Eingabe für Taiwanesisch (F1) | Tâi-lô mit ASCII-Zeichen (`nn` statt ⁿ, `oo` statt o͘, `ts`, `tsh`); Beispiele: `sann` ergibt ㄙㆩ, `tsiam` ergibt ㄐㄧㆰ, `oo` ergibt ㆦ (en.wikipedia.org, Taiwanese Phonetic Symbols, Ausschnitt); Tonschreibung siehe E7 | bestätigt (Nutzer, Option A; Empfehlung Annahme aus den Quellen) | 2026-12-28 |
-| E3 | Latein-Eingabe für Hakka (F1) | Hakka Pinyin System mit ASCII-Zeichen (`ii` für ㄭ, `v` für ㄪ, `ng` für ㄫ, `-b` für ㄅ am Silbenende); Quelle: en.wikipedia.org, Hakka Pinyin System (Ausschnitt); Tonschreibung offen (F4) | bestätigt (Nutzer, Option A) | 2026-12-28 |
+| E3 | Latein-Eingabe für Hakka (F1) | Hakka Pinyin System mit ASCII-Zeichen (`ii` für ㄭ, `v` für ㄪ, `ng` für ㄫ, `-b` für ㄅ am Silbenende); Quelle: en.wikipedia.org, Hakka Pinyin System (Ausschnitt); Tonschreibung siehe E8 | bestätigt (Nutzer, Option A) | 2026-12-28 |
 | E4 | Latein-Eingabe für Kantonesisch (F1) | Jyutping mit Tonziffern; Beispiele: `jyut6 jyu5` ergibt ㄩㄊˆ ㄩ˘, `gwong2 zau1 waa2` ergibt ㆼㄛㄫˇ ㄐㄡˉ ㄨㄚˇ (en.wikipedia.org, Cantonese bopomofo und Jyutping, Ausschnitte) | bestätigt (Nutzer, Option A) | 2026-12-28 |
 | E5 | Schema-Ids (F3) | Ein Schema `bopo` mit Variantenschalter für Mandarin (Standard), Taiwanesisch, Hakka und Kantonesisch, Mechanismus wie Batak E15; Schlüssel `mandarin`, `taiwanisch`, `hakka`, `kantonesisch` und Titel "Sprache" | bestätigt (Nutzer, Option A); Schlüssel und Titel: Annahme | 2026-12-28 |
 | E6 | Umfang (F2) | Taiwanesisch, Hakka, Kantonesisch wie in #628; die Zeichen für Hmu und Ge (U+31B8 bis U+31BA) erzeugt das Schema nicht, Eingabe `-` in der Zeichenliste (ZL-Z9) | bestätigt (Nutzer, Option A) | 2026-12-28 |
 | E7 | Tonschreibung Taiwanesisch | Tonziffern wie bei Mandarin und Jyutping; Beispiele: `kong2` ergibt ㄍㆲˋ, `tiam7` ergibt ㄉㄧㆰ˫, `sian1` ergibt ㄒㄧㄢ (en.wikipedia.org, Taiwanese Phonetic Symbols, Ausschnitt); `tong3` ergibt ㄉㆲ˪ (Eingabe Annahme) | bestätigt (Nutzer, Option A) | 2026-12-28 |
+| E8 | Tonschreibung Hakka (F4) | Tonziffern 1 bis 7 hinter der Silbe: 1 陰平, 2 陽平, 3 上聲, 4 去聲, 5 陰入, 6 陽入, 7 für den Ton 33 (Hailu, Dabu); die Zeichen des Hakka Pinyin Systems (ˊ ˋ ˇ ˆ ˖) sind nicht die Eingabe (en.wikipedia.org, Hakka Pinyin System, Ausschnitt); Zuordnung der Ziffern und Ausgabezeichen im Bopomofo nicht belegt | bestätigt (Nutzer, Option B mit Ziffer 7); Zuordnung: Annahme | 2026-12-28 |
 
 ## Hinweise
 
