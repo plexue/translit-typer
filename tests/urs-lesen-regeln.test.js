@@ -158,3 +158,18 @@ test("Akzentregeln lesen: akzent-slawisch.md ohne Meldung, fuenf Schriften (E35,
   assert.deepEqual(r.kontext.ru.sets, { akzvokale: "\u0430\u0435\u0451\u0438\u043e\u0443\u044b\u044d\u044e\u044f" });
   assert.ok(r.kontext.uk.table["\u00b4"]);
 });
+
+test("Regeltyp 15 lesen: doppelte Backtick-Spanne fuer das Backtick-Zeichen (E35)", () => {
+  const { r, meldungen } = kontext([
+    MENGEN, "",
+    ...KONTEXT_KOPF,
+    "| `` ` `` (U+0060) | 1 | `vowelBefore` = `v` | U+0300 |",
+    "| `a`, `` `b `` | 1 | (immer) | A |",
+  ]);
+  assert.deepEqual(meldungen, []);
+  assert.deepEqual(r.table, {
+    "`": [{ when: [{ vowelBefore: "v" }], output: "\u0300" }],
+    a: [{ output: "A" }],
+    "`b": [{ output: "A" }],
+  });
+});

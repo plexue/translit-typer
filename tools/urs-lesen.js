@@ -259,9 +259,12 @@ function leseRegeln(ab, regeln, meld) {
 const KONTEXT_KOPF = ["Eingabe", "Nr.", "Bedingung (ODER)", "Ausgabe"];
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
+const KONTEXT_SPANNE = /(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
+const spanneInhalt = (s) => (s[0] === " " && s[s.length - 1] === " " && /[^ ]/.test(s) ? s.slice(1, -1) : s);
+
 function kontextEingaben(zelle) {
-  const out = [...zelle.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-  const rest = zelle.replace(/`[^`]+`/g, "").replace(/\([^)]*\)/g, "").replace(/[,\s]/g, "");
+  const out = [...zelle.matchAll(KONTEXT_SPANNE)].map((m) => spanneInhalt(m[2]));
+  const rest = zelle.replace(KONTEXT_SPANNE, "").replace(/\([^)]*\)/g, "").replace(/[,\s]/g, "");
   return rest || !out.length ? null : out;
 }
 
