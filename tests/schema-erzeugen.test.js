@@ -372,3 +372,87 @@ test("Schema erzeugen: Varianten, Fehlerfaelle werden gemeldet (SS-F43)", () => 
   const l11 = listeV([zeile(1, "X", "`x`", "-")], [zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 11 (Tonziffer, Ziffer 1)")]);
   assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN, regeln: REGELN11 }), l11), /Regeltyp 11 wird in Varianten noch nicht erzeugt/));
 });
+
+const ukThema = path.join(dir, "docs", "urs", "ukrainisch", "ukrainisch.md");
+const ukJson = path.join(dir, "src", "schemes", "uk.json");
+
+test("uk: Schemadatei entspricht der URS (HS-W3, SS-F41, SS-F44)", () => {
+  assert.ok(fs.existsSync(ukJson), "Datei fehlt: " + ukJson);
+  const r = erzeugeDatei(ukThema);
+  assert.deepEqual(r.meldungen, []);
+  assert.equal(fs.readFileSync(ukJson, "utf8"), serialisiere(r.schema));
+  const s = r.schema;
+  assert.equal(s.id, "uk");
+  assert.equal(s.label, "Ukrainisch");
+  assert.equal(s.region, "Osteuropa");
+  assert.equal(s.scriptGroup, "Kyrillisch");
+  assert.equal(s.bufferUnit, "wort");
+  assert.ok(!("rtl" in s) && !("vertical" in s));
+  assert.equal(s.examples.length, r.thema.beispiele.length);
+  assert.equal(s.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "manifest.json"), "utf8"));
+  const e = manifest.schemes.find((x) => x.id === "uk");
+  assert.ok(e && !e.builtin);
+  assert.equal(e.label, s.label);
+});
+
+test("uk: Varianten kyrillisch und latynka mit voller Tabelle (SS-F42, SS-F44, SS-F45)", () => {
+  const s = JSON.parse(fs.readFileSync(ukJson, "utf8"));
+  assert.deepEqual(s.variants.map((v) => v.key), ["kyrillisch", "latynka"]);
+  assert.deepEqual(s.variants.map((v) => v.label), ["Kyrillisch", "\u0141atynka"]);
+  const [std, lat] = s.variants;
+  assert.equal(s.ruleType, 15);
+  assert.deepEqual(std.map, s.map);
+  assert.equal(std.ruleType, 15);
+  assert.deepEqual(std.rules, s.rules);
+  assert.ok(!JSON.stringify(std.rules).includes("\"output\":null"));
+  assert.ok(!("\u010fa" in std.rules.table));
+  assert.equal(lat.ruleType, 15);
+  assert.notDeepEqual(lat.map, s.map);
+  assert.ok(Object.keys(lat.map).length > 0);
+  const ia = lat.rules.table.ia;
+  assert.deepEqual(ia[ia.length - 1], { output: null });
+  assert.deepEqual(lat.rules.table["\u010fa"], [{ output: "\u0434\u044f" }]);
+  assert.equal(lat.rules.table.ja.length, 3);
+});
+
+function ausgabeZelle(zelle) {
+  const t = zelle.replace(/(\s+\([^)]*\))+$/, "");
+  let out = "";
+  for (const x of t.split(" + ")) {
+    const m = /^`([^`]+)`$/.exec(x);
+    const u = /^U\+([0-9A-Fa-f]{4,6})$/.exec(x);
+    if (m) out += m[1];
+    else if (u) out += String.fromCodePoint(parseInt(u[1], 16));
+    else return null;
+  }
+  return out;
+}
+
+const UK_AKZENT_EINGABEN = ["\u00e9", "ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so", "ii", "Ii", "II"];
+const UK_WIDERSPRUCH_EINGABEN = ["cvyah"];
+
+test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich (SS-F31, SS-F39, SS-F41)", () => {
+  const { SCHEMES, regeltyp15Registrieren } = require(path.join(dir, "engine.js"));
+  const s = JSON.parse(fs.readFileSync(ukJson, "utf8"));
+  regeltyp15Registrieren({ id: "ukjson", label: "ukjson", map: s.map, ruleType: 15, rules: s.rules });
+  const r = erzeugeDatei(ukThema);
+  const ausnahmen = new Set(UK_AKZENT_EINGABEN.concat(UK_WIDERSPRUCH_EINGABEN));
+  const gesehen = new Set();
+  let geprueft = 0, uebersprungen = 0, ausgenommen = 0;
+  for (const b of r.thema.beispiele) {
+    const soll = ausgabeZelle(b.ausgabe);
+    if (ausnahmen.has(b.eingabe)) {
+      gesehen.add(b.eingabe);
+      ausgenommen++;
+      assert.notEqual(SCHEMES.ukjson.convert(b.eingabe), soll, "Ausnahme nicht mehr n\u00f6tig: " + b.eingabe);
+      continue;
+    }
+    if (soll === null) { uebersprungen++; continue; }
+    assert.equal(SCHEMES.ukjson.convert(b.eingabe), soll, b.eingabe);
+    geprueft++;
+  }
+  assert.equal(gesehen.size, ausnahmen.size, "Eine Ausnahme steht nicht mehr in den Beispielen");
+  assert.equal(geprueft + uebersprungen + ausgenommen, r.thema.beispiele.length);
+  assert.ok(geprueft > 0);
+});
