@@ -59,7 +59,7 @@ Stand: 2026-12-28. Status: bestätigt (2026-12-28). Grundlage: E20 bis E22 in `u
 |---|---|---|---|---|---|---|---|---|
 | 1 | А а | /ɑ/ | a | `a` | - | E21 | `abetka` = абетка | bestätigt (2026-12-28) |
 | 2 | Б б | /b/ | b | `b` | - | E21 | `babuśa` = бабуся | bestätigt (2026-12-28) |
-| 3 | В в | /w/, /ʋ/ | v | `v` | - | E21; `w` nicht in E21 und E22 | `vil` = віл | bestätigt (2026-12-28) |
+| 3 | В в | /w/, /ʋ/ | v | `v`, `w` | - | E21; `w` nicht in E21 und E22 | `vil` = віл | bestätigt (2026-12-28) |
 | 4 | Г г | /ɦ/ | h | `h` | - | E21 | `hovoryty` = говорити | bestätigt (2026-12-28) |
 | 5 | Ґ ґ | /ɡ/ | g | `g` | - | E21 | `guľa` = ґуля | bestätigt (2026-12-28) |
 | 6 | Д д | /d/, /dʲ/ | d | `d` | - | E21; weich: ď (Zeilen 8, 31, 32, 33) | `deś` = десь | bestätigt (2026-12-28) |
