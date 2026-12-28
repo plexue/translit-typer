@@ -70,6 +70,8 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 | `src/41-context.js` | vollständig |
 | Hilfeseite | nicht gelesen |
 
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10). Die Ausgaben der Zeilen vom 2026-12-26 sind nicht mit der Engine berechnet (nicht belegt).
+
 ## Hinweise
 
 - Für Ж, З, Ш, Щ und Ь stammen IPA und Latein aus Wikipedia (en), Ukrainian alphabet (abgerufen 2026-12-26, Ausschnitt).
@@ -187,8 +189,6 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 Hinweise: Jeder weiche Konsonant steht mit `a`, `u`, `e` und `o` als eigene Eingabe aus zwei Zeichen (E22 (1), (2)); allein ergibt er Konsonant plus ь (E22 (3)). Nach `ь` und `’` ergeben `ja`, `ju`, `je` und `ji` die Vokalbuchstaben ohne ’ (Annahme, Fall 3). `ia`, `iu` und `ie` nach einem anderen Zeichen als einem Konsonanten ergeben іа, іу, іе (Annahme, Fall 2). Beispiele (Entwurf, nicht mit der Engine berechnet): `mjaso` = м’ясо, `sviata` = свята, `tia` = тя, `ćoho` = цього, `xovajeťśa` = ховається, `krajina` = країна.
 
 ## Beispiele
-
-Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10). Die Ausgaben der Zeilen vom 2026-12-26 sind nicht mit der Engine berechnet (nicht belegt).
 
 | Eingabe | Ausgabe | Quelle | Status |
 |---|---|---|---|
