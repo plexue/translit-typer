@@ -23,3 +23,4 @@ Widersprüche:
 | F3 | Eigene Schema-Ids je Sprache oder ein Schema `bopo` mit Variantenschalter? | Ein Schema mit Variantenschalter (E5); Schlüssel und Titel Annahme | geklärt (Nutzer, Option A, 2026-12-28) |
 | F4 | Welche Tonschreibung gilt für Hakka? (Taiwanesisch: Tonziffern, E7; Kantonesisch: Tonziffern, E4) | Tonziffern 1 bis 7 (E8); Zuordnung Annahme | geklärt (Nutzer, Option B mit Ziffer 7, 2026-12-28) |
 | F5 | Welche Zeichen gelten für Hakka `v` und `ng`: ㄪ und ㄫ (Bopomofo-Block) oder 万 und 兀 (amtlich)? | ㄪ und ㄫ (E9) | geklärt (Nutzer, Option A, 2026-12-28) |
+| F6 | Wie bildet die Hakka-Tonschreibung die Tonklassen der Dialekte ab? | Zweiter Schalter "Dialekt", Ziffern nach Spaltenfolge je Dialekt (E10) | geklärt (Nutzer, Option A, 2026-12-28) |
