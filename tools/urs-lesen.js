@@ -92,13 +92,14 @@ function leseZeichenliste(text, datei) {
   const varianten = [];
   const zeilen = text.replace(/\r\n/g, "\n").split("\n");
   let titel = "";
+  let abschnitt = "";
   let tab = null;
   for (let i = 0; i < zeilen.length; i++) {
     const l = zeilen[i];
     const nr = i + 1;
     const meld = (t) => meldungen.push({ datei, zeile: nr, text: t });
-    const h = /^#{1,6}\s+(.*)$/.exec(l);
-    if (h) { titel = h[1].trim(); tab = null; continue; }
+    const h = /^(#{1,6})\s+(.*)$/.exec(l);
+    if (h) { titel = h[2].trim(); if (h[1].length <= 2) abschnitt = titel; tab = null; continue; }
     if (!l.trim().startsWith("|")) { tab = null; continue; }
     const c = zellen(l);
     if (!tab) {
@@ -109,7 +110,7 @@ function leseZeichenliste(text, datei) {
         tab = { art: "fremd" };
         continue;
       }
-      tab = { art: "liste", sep: true, variante: { titel, zeile: nr, zeilen: [] } };
+      tab = { art: "liste", sep: true, variante: { titel, abschnitt, zeile: nr, zeilen: [] } };
       varianten.push(tab.variante);
       continue;
     }

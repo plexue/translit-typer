@@ -439,7 +439,7 @@ function ausgabeZelle(zelle) {
   return out;
 }
 
-const UK_AKZENT_EINGABEN = ["\u00e9", "ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so", "ii", "Ii", "II"];
+const UK_AKZENT_EINGABEN = ["ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so"];
 const UK_WIDERSPRUCH_EINGABEN = [];
 
 test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich (SS-F31, SS-F39, SS-F41)", () => {
@@ -465,4 +465,23 @@ test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich 
   assert.equal(gesehen.size, ausnahmen.size, "Eine Ausnahme steht nicht mehr in den Beispielen");
   assert.equal(geprueft + uebersprungen + ausgenommen, r.thema.beispiele.length);
   assert.ok(geprueft > 0);
+});
+
+const akzentZusatz = (...zeilen) => liste(...zeilen).varianten[0].zeilen;
+
+test("Schema erzeugen: Zusatzzeilen der Akzent-Zeichenliste erweitern nur die Standardvariante (E37)", () => {
+  const l = listeV([zeile(1, "X", "`x`", "-")], [zeile(1, "X", "`x`", "-")]);
+  const z = akzentZusatz(zeile(1, "A B", "`ab`", "-"), zeile(2, "Q", "`Q`, `qq`", "-"));
+  const r = erzeugeSchema(thema({ kopf: VARIANTEN }), l, z);
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.schema.map, { x: "X", ab: "B", q: "Q", qq: "Q" });
+  assert.deepEqual(r.schema.variants[0].map, r.schema.map);
+  assert.deepEqual(r.schema.variants[1].map, { x: "X" });
+});
+
+test("Schema erzeugen: Zusatzzeilen mit vorhandener Eingabe oder Regel werden gemeldet (E37)", () => {
+  const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
+  const l = listeV([zeile(1, "X", "`x`", "-")], [zeile(1, "X", "`x`", "-")]);
+  assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN }), l, akzentZusatz(zeile(1, "Y", "`x`", "-"))), /Akzent-Zeichenliste/));
+  assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN }), l, akzentZusatz(zeile(1, "T", "-", "Regeltyp 15 (Kontextfunktion)"))), /nur direkte Zeilen/));
 });

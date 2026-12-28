@@ -113,7 +113,7 @@ function markdownReserviert(map) {
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const LESER = { 11: [leseTonziffer, "SS-F32"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
 
-function baueTabelle(abschnitt, holeRegel, meld) {
+function baueTabelle(abschnitt, holeRegel, meld, zusatz = []) {
   const typen = [];
   const map = {};
   const exakt = new Set(grossKlein(abschnitt).filter((x) => x.exakt).map((x) => x.eingabe));
@@ -124,6 +124,15 @@ function baueTabelle(abschnitt, holeRegel, meld) {
     for (const e of z.eingaben) {
       const key = exakt.has(e) ? e : e.toLowerCase();
       if (hat(map, key)) meld(z.zeile, "Eingabe `" + e + "` kommt mehrfach vor (Zeichenliste Zeile " + z.zeile + ")");
+      else map[key] = ausgabeZeichen(z.zeichen);
+    }
+  }
+  const exaktZ = new Set(grossKlein({ zeilen: zusatz }).filter((x) => x.exakt).map((x) => x.eingabe));
+  for (const z of zusatz) {
+    if (z.formen.length || z.regel.art !== "direkt") { meld(z.zeile, "Akzent-Zeichenliste: nur direkte Zeilen ohne Positionsformen werden erzeugt (Zeile " + z.zeile + ")"); continue; }
+    for (const e of z.eingaben) {
+      const key = exaktZ.has(e) ? e : e.toLowerCase();
+      if (hat(map, key)) meld(z.zeile, "Eingabe `" + e + "` steht in der Zeichenliste und in der Akzent-Zeichenliste (Zeile " + z.zeile + ")");
       else map[key] = ausgabeZeichen(z.zeichen);
     }
   }
@@ -140,7 +149,7 @@ function baueTabelle(abschnitt, holeRegel, meld) {
   return { map, ruleType, rules };
 }
 
-function erzeugeSchema(thema, liste) {
+function erzeugeSchema(thema, liste, zusatz = []) {
   const meldungen = [];
   const meld = (zeile, text) => meldungen.push({ zeile, text });
   const kopf = thema.kopf;
@@ -165,7 +174,7 @@ function erzeugeSchema(thema, liste) {
     if (!hat(r.varianten, key)) { meld(r.zeile, "Regeltyp " + t + " steht in der Zeichenliste (Variante " + key + "), aber \"#### Variante `" + key + "`\" fehlt (SS-F43)"); return null; }
     return r.varianten[key];
   };
-  const standard = liste.varianten.length ? baueTabelle(liste.varianten[0], regelStandard, meld) : { map: {}, ruleType: null, rules: null };
+  const standard = liste.varianten.length ? baueTabelle(liste.varianten[0], regelStandard, meld, zusatz) : { map: {}, ruleType: null, rules: null };
   const varianten = [];
   if (keys.length && liste.varianten.length === keys.length) {
     keys.forEach((k, i) => {
@@ -195,6 +204,19 @@ function serialisiere(schema) {
   return JSON.stringify(schema, null, 2) + "\n";
 }
 
+const AKZENT_DATEI = path.join(root, "docs", "urs", "akzent-slawisch", "akzent-slawisch-zeichenliste.md");
+const AKZENT_IDS = ["uk"];
+
+function akzentZeilen(id) {
+  if (!AKZENT_IDS.includes(id)) return { zeilen: [], meldungen: [] };
+  if (!fs.existsSync(AKZENT_DATEI)) return { zeilen: [], meldungen: [{ datei: AKZENT_DATEI, zeile: 1, text: "Akzent-Zeichenliste fehlt (E37)" }] };
+  const r = leseDatei(AKZENT_DATEI);
+  const tabellen = r.varianten.filter((v) => v.abschnitt.includes("(`" + id + "`)"));
+  const meldungen = r.meldungen.slice();
+  if (!tabellen.length) meldungen.push({ datei: AKZENT_DATEI, zeile: 1, text: "Akzent-Zeichenliste: keine Tabelle im Abschnitt mit (`" + id + "`) (E37)" });
+  return { zeilen: [].concat(...tabellen.map((v) => v.zeilen)), meldungen };
+}
+
 function erzeugeDatei(themaPfad) {
   const thema = leseThemaDatei(themaPfad);
   const listePfad = themaPfad.replace(/\.md$/, "-zeichenliste.md");
@@ -204,7 +226,9 @@ function erzeugeDatei(themaPfad) {
     liste = leseDatei(listePfad);
     meldungen.push(...liste.meldungen, ...pruefeRegeltypen(thema, liste, themaPfad));
   } else meldungen.push({ datei: listePfad, zeile: 1, text: "Zeichenliste fehlt" });
-  const r = erzeugeSchema(thema, liste);
+  const az = akzentZeilen(thema.kopf.schemaIds.length === 1 ? thema.kopf.schemaIds[0].id : "");
+  meldungen.push(...az.meldungen);
+  const r = erzeugeSchema(thema, liste, az.zeilen);
   for (const m of r.meldungen) meldungen.push({ datei: themaPfad, zeile: m.zeile, text: m.text });
   return { thema, liste, schema: r.schema, meldungen };
 }
