@@ -1,7 +1,7 @@
 # Bopomofo (Zhuyin), Entscheidungen
 
 Stand: 2026-12-28. Status: Entwurf. Issue: #628.
-Alle Einträge sind Entwurf oder Annahme, außer E1 (bestätigt).
+Alle Einträge sind Entwurf oder Annahme, außer E1 und E2 (bestätigt).
 
 ## Kopf
 
@@ -28,6 +28,7 @@ Alle Einträge sind Entwurf oder Annahme, außer E1 (bestätigt).
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | E1 | Zuschnitt | Ein Ordner `bopomofo`, eine Zeichenliste, ein Abschnitt je Sprache (Mandarin, Taiwanesisch, Hakka, Kantonesisch) | bestätigt (Nutzer, Option A) | 2026-12-28 |
+| E2 | Latein-Eingabe für Taiwanesisch (F1) | Tâi-lô mit ASCII-Zeichen (`nn` statt ⁿ, `oo` statt o͘, `ts`, `tsh`); Beispiele: `sann` ergibt ㄙㆩ, `tsiam` ergibt ㄐㄧㆰ, `oo` ergibt ㆦ (en.wikipedia.org, Taiwanese Phonetic Symbols, Ausschnitt); Tonschreibung offen | bestätigt (Nutzer, Option A; Empfehlung Annahme aus den Quellen) | 2026-12-28 |
 
 ## Hinweise
 
@@ -50,9 +51,12 @@ Noch keine.
 | `docs/urs/lisu/lisu.md` (Formatvorlage) | vollständig |
 | Issue #628 | vollständig |
 | https://en.wikipedia.org/wiki/Bopomofo_Extended | Ausschnitt |
+| https://en.wikipedia.org/wiki/Taiwanese_Phonetic_Symbols | Ausschnitt |
+| https://en.wikipedia.org/wiki/Cantonese_bopomofo | Ausschnitt |
+| https://en.wikipedia.org/wiki/Pha%CC%8Dk-fa-s%E1%B9%B3 | Ausschnitt |
 | `index.html` (Hilfetext), `src/schemes/manifest.json`, `docs/urs/schemaliste/schemaliste.md` | Ausschnitt (Codesuche) |
 | Unicode-Block Bopomofo (U+3100 bis U+312F) | nicht gelesen |
-| Quellen zur Eingabe von Taiwanesisch, Hakka, Kantonesisch | nicht gelesen |
+| Quellen zu Hmu und Ge | nicht gelesen |
 
 ## Offene Punkte
 
