@@ -1,6 +1,6 @@
 # Akzente bei slawischen kyrillischen Schriften, Entscheidungen
 
-Stand: 2026-12-24 (E35 bis E37 und Abschnitt Regeln, 2026-12-27; Zusammenführung). Status: je Eintrag. Diese Datei führt zwei Quellen zusammen (AU-O9, `docs/urs-allgemein/aufbau.md`): Teil 1 aus `docs/urs-1.8.4/akzent-slawisch.md` (Blob `d41614dbb0e868a0b9fc00a84b52a45ccbac075f`, Version 1.8.4) und Teil 2 aus `docs/urs-1.8.5/akzent-jotiert.md` (Blob `1109dd269c699cbf52477dff4dce69af3300bd68`, Version 1.8.5). Der Inhalt beider Teile ist wortgleich übernommen; geändert sind nur die Überschriftsebenen. Die Nummern E1 bis E31 und J1 bis J10 bleiben unverändert. Pfade im übernommenen Text, die auf `docs/urs-1.8.4/` oder `docs/urs-1.8.5/` zeigen, nennen die Quellen in ihrem damaligen Zustand und sind nicht angepasst. Fragen: `akzent-slawisch-fragen.md`. Zeichenliste: `akzent-slawisch-zeichenliste.md`. Beide Dateien liegen in diesem Ordner.
+Stand: 2026-12-24 (E35 bis E37 und Abschnitt Regeln, 2026-12-27; E38, 2026-12-28; Zusammenführung). Status: je Eintrag. Diese Datei führt zwei Quellen zusammen (AU-O9, `docs/urs-allgemein/aufbau.md`): Teil 1 aus `docs/urs-1.8.4/akzent-slawisch.md` (Blob `d41614dbb0e868a0b9fc00a84b52a45ccbac075f`, Version 1.8.4) und Teil 2 aus `docs/urs-1.8.5/akzent-jotiert.md` (Blob `1109dd269c699cbf52477dff4dce69af3300bd68`, Version 1.8.5). Der Inhalt beider Teile ist wortgleich übernommen; geändert sind nur die Überschriftsebenen. Die Nummern E1 bis E31 und J1 bis J10 bleiben unverändert. Pfade im übernommenen Text, die auf `docs/urs-1.8.4/` oder `docs/urs-1.8.5/` zeigen, nennen die Quellen in ihrem damaligen Zustand und sind nicht angepasst. Fragen: `akzent-slawisch-fragen.md`. Zeichenliste: `akzent-slawisch-zeichenliste.md`. Beide Dateien liegen in diesem Ordner.
 
 ## Teil 1: Akzente bei slawischen kyrillischen Schriften (Version 1.8.4)
 
@@ -47,6 +47,7 @@ Gelesen am 2026-11-29: `src/00-cyrillic-basis.js`, `src/04-cyrillic-more.js`, `s
 | E35 | Zentrale Akzentfälle (Regeltyp 15) | Die Akzentfälle von `ru`, `be`, `uk`, `bg` und `mk` stehen im Abschnitt "Regeln" dieser Datei (je Schrift ein Unterabschnitt "#### `<Schema-Id>`" mit eigenen Mengen und eigener Tabelle); die Themendateien führen sie nicht mehr. `rue` und `rsk` sind zurückgestellt (E20), `sr`, `cnr` und `bs` ausgeschlossen (E14). | Entwurf (Nutzer, Option B, 2026-12-27) | 2026-12-27 |
 | E36 | Namenskonflikt | Gleiche Schlüssel oder gleiche Mengennamen in Themendatei und Akzentdatei sind ein Fehler, den der Leser mit Zeile meldet. Die Mengen der Akzentdatei tragen das Präfix `akz`. | Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
 | E37 | Zeichenliste | `akzent-slawisch-zeichenliste.md` bleibt unverändert bis zur allgemeinen Umstellung nach ZL-Z7; der Generator liest Akzentregeln nur aus "Regeln" dieser Datei. | Entwurf (Nutzer, Option B, 2026-12-27) | 2026-12-27 |
+| E38 | `vowelBefore` ohne Menge (`ru`) | Bei `jé`, `yé` gilt nach einem Vokal die Menge `akzvokale` statt der globalen Vokalmenge (HS-W19); ob beide Mengen gleich sind, ist nicht geprüft. | Entwurf (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
 
 ### Offene Punkte
 
@@ -115,7 +116,7 @@ Mengen (`sets`): `akzvokale` = а е ё и о у ы э ю я.
 | Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
 |---|---|---|---|
 | `´` (U+00B4) | 1 | `vowelBefore` = `akzvokale` | U+0301 |
-| `jé`, `yé` (U+00E9) | 1 | `wordStart` oder `vowelBefore` oder `charBefore` = ь oder `charBefore` = ъ | е + U+0301 |
+| `jé`, `yé` (U+00E9) | 1 | `wordStart` oder `vowelBefore` = `akzvokale` oder `charBefore` = ь oder `charBefore` = ъ | е + U+0301 |
 | `jé`, `yé` (U+00E9) | 2 | (immer) | ье + U+0301 |
 
 #### `be`
