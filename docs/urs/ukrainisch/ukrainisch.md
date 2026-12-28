@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-28 (E20 bis E22 neu; Zeichenliste Łatynka). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-urs-ukrainisch-latynka-tabelle`.
+Stand: 2026-12-28 (E20 bis E22 neu; Zeichenliste Łatynka; Regeltabelle Łatynka). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-urs-ukrainisch-latynka-regeln`.
 Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7). E20 bis E22 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
 ## Kopf
@@ -72,7 +72,7 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 - Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’.
 - Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen.
 - Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `"´` zeigen das (Entwurf, Ausgabe nicht berechnet).
-- Die Zeichenliste der Łatynka-Variante steht als Abschnitt in `ukrainisch-zeichenliste.md` (ZL-B9, Entwurf, 2026-12-28); die Regeltabelle (Regeltyp 15) der Łatynka steht noch aus; E22 gilt dafür als Beschreibung.
+- Die Zeichenliste der Łatynka-Variante steht als Abschnitt in `ukrainisch-zeichenliste.md` (ZL-B9, Entwurf, 2026-12-28); die Regeltabelle (Regeltyp 15) der Łatynka steht im Abschnitt Regeln, Unterabschnitt "Variante `latynka`" (Entwurf, 2026-12-28).
 
 ## Regeln
 
@@ -110,6 +110,77 @@ Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zu
 Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Labial, davor steht ein Vokalbuchstabe, р oder der Wortanfang. Ein Trenner hebt die Bedingung auf. Groß- und Kleinschreibung beim Zeichen davor ist gleich. Alternativen stehen mit " oder " getrennt; das Semikolon steht nur zwischen den zwei Mengen von `charsBefore` (E18).
 
 Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
+
+#### Variante `latynka`
+
+Stand: 2026-12-28. Status: Entwurf. Grundlage: E20 bis E22, HS-W19, SS-F40 und SS-F42 (Entwurf). Platzierung: Nutzer, Option A, 2026-12-28. Die Tabelle gilt nur für die Variante `latynka` (Abschnitt Łatynka der Zeichenliste); `j` und `jo` sind direkte Zuordnungen (Zeile 14) und stehen nicht hier.
+
+Mengen (`sets`): `vokale` = а е є и і ї о у ю я; `konsonanten` = б в г ґ д ж з к л м н п р с т ф х ц ч ш щ
+
+Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. "nicht anwenden" ergibt die kürzere Eingabe.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `ďa` | 1 | (immer) | дя |
+| `ďu` | 1 | (immer) | дю |
+| `ďe` | 1 | (immer) | дє |
+| `ďo` | 1 | (immer) | дьо |
+| `ď` | 1 | (immer) | дь |
+| `źa` | 1 | (immer) | зя |
+| `źu` | 1 | (immer) | зю |
+| `źe` | 1 | (immer) | зє |
+| `źo` | 1 | (immer) | зьо |
+| `ź` | 1 | (immer) | зь |
+| `ľa` | 1 | (immer) | ля |
+| `ľu` | 1 | (immer) | лю |
+| `ľe` | 1 | (immer) | лє |
+| `ľo` | 1 | (immer) | льо |
+| `ľ` | 1 | (immer) | ль |
+| `ńa` | 1 | (immer) | ня |
+| `ńu` | 1 | (immer) | ню |
+| `ńe` | 1 | (immer) | нє |
+| `ńo` | 1 | (immer) | ньо |
+| `ń` | 1 | (immer) | нь |
+| `ŕa` | 1 | (immer) | ря |
+| `ŕu` | 1 | (immer) | рю |
+| `ŕe` | 1 | (immer) | рє |
+| `ŕo` | 1 | (immer) | рьо |
+| `ŕ` | 1 | (immer) | рь |
+| `śa` | 1 | (immer) | ся |
+| `śu` | 1 | (immer) | сю |
+| `śe` | 1 | (immer) | сє |
+| `śo` | 1 | (immer) | сьо |
+| `ś` | 1 | (immer) | сь |
+| `ťa` | 1 | (immer) | тя |
+| `ťu` | 1 | (immer) | тю |
+| `ťe` | 1 | (immer) | тє |
+| `ťo` | 1 | (immer) | тьо |
+| `ť` | 1 | (immer) | ть |
+| `ća` | 1 | (immer) | ця |
+| `ću` | 1 | (immer) | цю |
+| `će` | 1 | (immer) | цє |
+| `ćo` | 1 | (immer) | цьо |
+| `ć` | 1 | (immer) | ць |
+| `ja` | 1 | `wordStart` oder `vowelBefore` = `vokale` | я |
+| `ja` | 2 | `charBefore` = `konsonanten` | ’я |
+| `ja` | 3 | (immer) | я |
+| `ju` | 1 | `wordStart` oder `vowelBefore` = `vokale` | ю |
+| `ju` | 2 | `charBefore` = `konsonanten` | ’ю |
+| `ju` | 3 | (immer) | ю |
+| `je` | 1 | `wordStart` oder `vowelBefore` = `vokale` | є |
+| `je` | 2 | `charBefore` = `konsonanten` | ’є |
+| `je` | 3 | (immer) | є |
+| `ji` | 1 | `wordStart` oder `vowelBefore` = `vokale` | ї |
+| `ji` | 2 | `charBefore` = `konsonanten` | ’ї |
+| `ji` | 3 | (immer) | ї |
+| `ia` | 1 | `charBefore` = `konsonanten` | я |
+| `ia` | 2 | (immer) | nicht anwenden |
+| `iu` | 1 | `charBefore` = `konsonanten` | ю |
+| `iu` | 2 | (immer) | nicht anwenden |
+| `ie` | 1 | `charBefore` = `konsonanten` | є |
+| `ie` | 2 | (immer) | nicht anwenden |
+
+Hinweise: Jeder weiche Konsonant steht mit `a`, `u`, `e` und `o` als eigene Eingabe aus zwei Zeichen (E22 (1), (2)); allein ergibt er Konsonant plus ь (E22 (3)). Nach `ь` und `’` ergeben `ja`, `ju`, `je` und `ji` die Vokalbuchstaben ohne ’ (Annahme, Fall 3). `ia`, `iu` und `ie` nach einem anderen Zeichen als einem Konsonanten ergeben іа, іу, іе (Annahme, Fall 2). Beispiele (Entwurf, nicht mit der Engine berechnet): `mjaso` = м’ясо, `sviata` = свята, `tia` = тя, `ćoho` = цього, `xovajeťśa` = ховається, `krajina` = країна.
 
 ## Beispiele
 
