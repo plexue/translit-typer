@@ -1,73 +1,257 @@
-# Struktur von src/, Entscheidungen
+# Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-19 (SS-F42 bestätigt, 2026-12-28; SS-F42 neu, 2026-12-28; SS-F41 berichtigt, Offene Punkte aktualisiert, 2026-12-27; SS-F41 neu, SS-F39 ergänzt, 2026-12-27; SS-F40 Status ergänzt, 2026-12-27; SS-F40 neu, 2026-12-26; SS-F38 um Groß- und Kleinschreibung ergänzt, 2026-12-26; SS-F39 neu, 2026-12-26; SS-F38 neu, 2026-12-26; SS-F28 ergänzt (DV16), 2026-12-26; SS-F37 um prenasal ergänzt (DV13), 2026-12-25; SS-F37 bestätigt, 2026-12-25; SS-F37 neu, 2026-12-24; SS-F36 neu, 2026-12-24; SS-F35 neu, 2026-12-24; SS-F34 neu, SS-F33 ersetzt, 2026-12-24; SS-F33 neu, 2026-12-24; SS-F32 ergänzt (ranges als Zeichen), 2026-12-24; SS-F32 neu, SS-F10 berichtigt, 2026-12-24; SS-F31 neu, SS-F30 neu, SS-F29 neu, SS-F5 ergänzt, 2026-12-24; SS-F25 bis SS-F28 neu, SS-F6 berichtigt, 2026-12-24; SS-F22 ergänzt, Verweis auf HS-W19, 2026-12-24; SS-F23 und SS-F24 neu, 2026-12-24; SS-F22 neu, SS-F10 berichtigt, 2026-12-24; SS-F20 und SS-F21 neu, 2026-12-24; SS-F19 neu, 2026-12-24; SS-F18 neu, SS-F1 und SS-F7 geändert, 2026-12-24; SS-F1 bis SS-F17 neu, 2026-12-20; SS-S1, SS-S3 und SS-S4 geändert, SS-S6 neu, 2026-12-19; SS-S1 angeglichen, SS-F11 und SS-F15 ergänzt, 2026-12-24; übrige Einträge 2026-12-16). Gilt für den Aufbau der Schema-Dateien unter `src/`. Es gilt die Projektanweisung; wo sie schweigt, gilt diese Datei. Kennungen: siehe `README.md`.
+Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf)). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
+Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7). E20 bis E23 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
-Anlass: Vorschlag von Perplexity (2026-12-16) nach Durchsicht von `src/` (Stand `4f58d520`): Die Dateien sind nach Art statt nach Schrift sortiert, die Reihenfolge steckt in Nummernpräfixen (`35z-` kommt fünfmal vor), und eine Schrift liegt auf mehrere Dateien verteilt (Beispiel Thai-Paiboon: `35z-thai-paiboon.js`, `35z-thai-paiboon-dict.js`, `39x-thai-paiboon-texts.js`, `47s-thai-paiboon-register.js`). Auftrag des Nutzers (2026-12-16): Vorschläge 1 bis 4 "Ja", Umsetzung gewünscht (Termin siehe SS-S5).
+## Kopf
+
+- Schema-Id: `uk`
+- Bezeichnung: Ukrainisch
+- Region: Osteuropa
+- Schriftgruppe: Kyrillisch
+- Richtung: links-nach-rechts
+- Variante: `kyrillisch` (Kyrillisch)
+- Variante: `latynka` (Łatynka)
+- Code: Schema in `src/00-cyrillic-basis.js` (Blob `a5deb376`), Kontextregeln in `src/41-context.js` (Blob `540b656f`) und `src/42-slawisch-akzent.js` (Blob `7ed62e20`), Stand `main` 2026-12-26.
+- Ordner: `docs/urs/ukrainisch/` (AU-O2). Zeichenliste: `ukrainisch-zeichenliste.md`. Fragen: `ukrainisch-fragen.md`.
+- Region und Schriftgruppe nach `docs/urs/schemaliste/schemaliste.md` (SL3). Richtung: Annahme, wie bei `lisu`.
+
+## Ist-Stand (Schema, nur gelesen, nicht mit der Engine berechnet)
+
+- Schema `uk` in `src/00-cyrillic-basis.js` (Blob `fca4251`), Basis `mk` (Grundtabelle `CORE`).
+- Tasten: `c` → ц, `h` → г, `g` → ґ, `i` → і, `y` → и, `j` → й, `x` → кс, `w` → в, `zh` → ж, `kh` → х, `ch` → ч, `sh` → ш, `shch`/`sch` → щ, `ye`/`ie` → є, `yi`/`ji` → ї, `yu`/`ju` → ю, `ya`/`ja` → я, `'` → ь, `''` → ’ (U+2019).
+- `yo`/`jo` und `eh` kommen nicht vor; eine Taste `ts` ebenfalls nicht.
+- Die Jotierungs- und Akzentregeln (#313, #306, `docs/urs/akzent-slawisch/akzent-slawisch.md`) und der Code dazu sind nicht gelesen. Sie gelten über diese Liste hinaus.
 
 ## Entscheidungen
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
-| SS-S1 | Wie ist `src/` gegliedert? | Eine Schemadatei je Schrift (`src/schemes/<id>.json`; `docs/urs/editor/editor.md` E11 und E12). Sie enthält Zuordnungen, Regeltyp und Daten, Beispiele, Texte und Hinweise; Region und Schriftgruppe stehen als Name (`region`, `scriptGroup`), die Namenslisten im Manifest (SS-F15). Schriften mit eigenem Konverter brauchen zusätzlich Code (HS-W6). | bestätigt (Nutzer) 2026-12-16; geändert 2026-12-19 (Nutzer, `docs/urs/editor/editor-fragen.md` F1); angeglichen an SS-F15 (Nutzer, 2026-12-20) | 2026-12-16 |
-| SS-S2 | Wohin kommen die Engines? | Getrennt von den Schriftmodulen, zum Beispiel `src/engines/`. | bestätigt (Nutzer) | 2026-12-16 |
-| SS-S3 | Wie wird die Ladereihenfolge festgelegt? | Für die JSON-Schemadateien gibt es keine Ladereihenfolge; sie laden unabhängig voneinander. Das Manifest `src/schemes/manifest.json` ist nur die Auswahlliste des Editors (`docs/urs/editor/editor.md` E12). Das Build-Manifest für Engines und noch bestehende Module bleibt davon getrennt. | bestätigt (Nutzer) 2026-12-16; geändert 2026-12-19 (Nutzer, `docs/urs/editor/editor-fragen.md` F1) | 2026-12-16 |
-| SS-S4 | Wo stehen `REGIONS` und `SCRIPTGROUPS`? | In der Schemadatei der Schrift, nicht in eigenen Sammeldateien. Region und Schriftgruppe stehen auch im Manifest-Eintrag (`docs/urs/editor/editor.md` E12). Seit SS-F15 stehen die Namenslisten `regions` und `scriptGroups` im Manifest; die Schemadatei trägt Region und Schriftgruppe als Name. | bestätigt (Nutzer) 2026-12-16; geändert 2026-12-19 (Nutzer, `docs/urs/editor/editor-fragen.md` F1); ergänzt 2026-12-20 (Nutzer, SS-F15) | 2026-12-16 |
-| SS-S5 | Bis wann? | Zielwert 31.12.2026; das Datum ist sekundär (Nutzer, 2026-12-16). Meilenstein 1.8.6. | Annahme | 2026-12-16 |
-| SS-S6 | Wann wird auf JSON umgestellt? | Neue Schriften ab Meilenstein 1.8.6 als JSON, Bestandsschriften schrittweise bis 1.9.9; bis dahin gibt es im Editor zwei Ladewege (JSON und `engine.js`; `docs/urs/editor/editor.md` E11). Für die Bestandsschriften geht dieser Termin SS-S5 vor. | bestätigt (Nutzer, `docs/urs/editor/editor-fragen.md` F1, Option B) | 2026-12-19 |
-| SS-F1 | Wie heißen die Felder der Schemadatei und des Manifests? | Die Feldnamen sind englisch und in camelCase, wie im Code und wie `markdownReserved` (`docs/urs/editor/editor.md` E13), zum Beispiel `schemaVersion`, `scriptGroup`, `bufferUnit`. Die Werte von `bufferUnit` bleiben deutsch (`wort`, `silbe`, `wort-auswahl`, E16). Die Feldliste steht in `docs/urs-allgemein/schema-felder.md`. | bestätigt (Nutzer, Option A); Verweis auf die Feldliste: Annahme, 2026-12-24 | 2026-12-20 |
-| SS-F2 | Was geschieht mit dem Feld `lang`? | Das Feld `lang` entfällt in Manifest und Schemadatei. Die Schema-Tabelle nimmt wie heute die Schemakennung `id` für `data-lang` (`docs/urs/editor/editor.md` E32). | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F3 | Woher kommen Richtung und Puffereinheit? | Aus dem Kopf der Themendatei (HS-W14): Die Zeile "Richtung" (links-nach-rechts, rechts-nach-links, vertikal) ist Pflicht, der Generator schreibt daraus `rtl` und `vertical`. Die Zeile "Puffereinheit" (`wort`, `silbe`, `wort-auswahl`) ist optional; ohne Zeile gilt `wort` (E16). | bestätigt (Nutzer, Option A, Option A) | 2026-12-20 |
-| SS-F4 | Woher kommt `schemaVersion`? | Der Generator setzt `schemaVersion` auf die Formatversion, die er erzeugt. Sie steht in keiner Themendatei. | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F5 | Wo stehen die Varianten? | Die Schemadatei behält `variants`. Der Generator erzeugt das Feld aus den Zeichenlistenabschnitten und den Zeilen "Variante" im Kopf (SS-F27); bei verschiedener Schrift gelten zusätzlich die "Schema-Id"-Zeilen (HS-W14). Die Hilfeseite liest es nicht daraus (HS-W10). | bestätigt (Nutzer, Option A); Quelle ergänzt: Annahme, 2026-12-24 | 2026-12-20 |
-| SS-F6 | Wie wird "kein Konverter" in `type` ausgedrückt? | Bei nur direkter Zuordnung fehlt das Feld `type`. Ein vorhandener Wert ist der Konvertername aus dem Code. | bestätigt (Nutzer, Option A); berichtigt durch SS-F28 (Nutzer, Option A, 2026-12-24) | 2026-12-20 |
-| SS-F7 | Wie heißen die Datenfelder der Schemadatei? | Die Datenfelder behalten die Namen aus dem Code (`src/49-generic.js`; `src/47-interface.js` enthält nur die Beschreibung der Schnittstelle und die Konverter-Tabelle): `map`, `upper`, `upperMid`, `noCase`, `finalSigma`, `type`, `rtl`, `vertical`. Fehlende Wahrheitswerte (`rtl`, `vertical`, `noCase`, `finalSigma`, `upperMid`) gelten als `false`. | bestätigt (Nutzer, Option A); Quellenangabe berichtigt: Annahme, 2026-12-24 | 2026-12-20 |
-| SS-F8 | Wie heißen Region, Schriftgruppe und Anzeigename? | Die Region heißt `region` (im Code `group`, gesetzt aus `REGIONS` in `src/34-regions.js`), die Schriftgruppe `scriptGroup` (im Code `SCRIPT_OF` aus `SCRIPTGROUPS` in `src/35-scriptgroups.js`), der Anzeigename `label`. Das Feld `group` entfällt. Gilt für Schemadatei und Manifest (`docs/urs/editor/editor.md` E12). | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F9 | Wie heißen die Felder für Varianten, Vokalzeichen, Beispiele und Hinweise? | `variantTitle`, `variants` (Liste von `{ key, label }`, der erste Eintrag ist der Standard), `vocalize` und `latinOut` behalten die Namen aus dem Code (`src/47l-variants.js`, `src/50-helpers.js`). Die Tabellen `EXAMPLES` und `NOTES` werden je Schrift zu `examples` (Liste von Zeichenketten) und `notes` (Zeichenkette). Zu `EXAMPLE_TEXTS` und `CTX` siehe SS-F10 und SS-F11. | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F10 | Wie heißen die Kontextregeln? | Das Feld heißt `rules`. Sein Inhalt sind die Parameter des Regeltyps in `ruleType` (SS-F28; HS-W6, Regeltyp 10 für `mhr` und `mrj`); `CTX` (`src/41-context.js`) besteht aus Funktionen und ist in JSON nicht darstellbar. Für die übrigen Kennungen mit `CTX` gilt SS-F22. | bestätigt (Nutzer, Option A); Satz zu den übrigen Kennungen ersetzt durch Verweis auf SS-F22: Annahme, 2026-12-24; `type` durch `ruleType` ersetzt: Annahme, 2026-12-24 | 2026-12-20 |
-| SS-F11 | Wie heißt der Beispieltext? | Das Feld heißt `exampleText` (Zeichenkette) und ist ein eigenes Feld je Schrift; der Generator schreibt es aus der Textdatei `docs/beispieltexte/<region>/<id>.txt` (Zeilen mit Zeilenumbruch verbunden; `docs/urs/beispieltexte/beispieltexte.md` BT9). Im Code ist `EXAMPLE_TEXTS` heute aus `EXAMPLES` abgeleitet (`src/50a-examples-merged.js`). Der Editor-Knopf "Beispiel" (E34) liest künftig `exampleText`. | bestätigt (Nutzer, Option B); Quelle: bestätigt (Nutzer, Option A, 2026-12-24) | 2026-12-20 |
-| SS-F12 | Wie heißt der Dateiname im Manifest? | Es gibt kein Feld für den Dateinamen; die Schemadatei heißt immer `<id>.json` (`docs/urs/editor/editor.md` E11). | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F13 | Wo steht `schemaVersion`? | Einmal im Manifest (oberste Ebene) und in jeder Schemadatei, nicht in den Einträgen von `schemes`. | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F14 | Wie ist das Manifest aufgebaut? | Ein Objekt mit `schemaVersion` und der Liste `schemes`; dazu `regions` und `scriptGroups` (SS-F15). | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F15 | Wo stehen Namen und Reihenfolge von Region und Schriftgruppe? | Im Manifest als Listen `regions` und `scriptGroups` (Namen in Menü-Reihenfolge, wie `REGIONS` in `src/34-regions.js` und `SCRIPTGROUPS` in `src/35-scriptgroups.js`). Ein Eintrag in `schemes` verweist mit `region` und `scriptGroup` per Name darauf. Die Reihenfolge von `schemes` ist die Menü-Reihenfolge innerhalb einer Gruppe, in beiden Ansichten (heute sind die Reihenfolgen je Ansicht verschieden). Namen und Reihenfolge stehen in `docs/urs/schemaliste/schemaliste.md` (SL1, SL2). | bestätigt (Nutzer, Option A); Ort in der URS: bestätigt (Nutzer, Option A, 2026-12-24) | 2026-12-20 |
-| SS-F16 | Was enthält die Schemadatei an Kopffeldern? | `id`, `label`, `region`, `scriptGroup` und `schemaVersion`, damit lokale Schemata (`docs/urs/editor/editor.md` E41) ohne Manifest ins Menü kommen. | bestätigt (Nutzer, Option A) | 2026-12-20 |
-| SS-F17 | Wie stehen Bestandsschriften ohne Schemadatei im Manifest? | Das Manifest führt sie als Einträge mit `builtin: true` (Wahrheitswert, fehlt = `false`, SS-F7); ihr Code steckt in `engine.js`, der Editor lädt keine Schemadatei (`docs/urs/editor/editor.md` E11). | bestätigt (Nutzer, Option B; Feldname Option A) | 2026-12-20 |
-| SS-F18 | Wo stehen die Daten der Konverter? | Die Konverterdaten (zum Beispiel cons, vow, sign, fin) stehen als Objekt `data` in der Schemadatei, mit den Feldnamen aus dem Code je Konverter-Typ. Die Feldliste (`docs/urs-allgemein/schema-felder.md`) führt sie je Typ auf. Abgeleitete Felder (`keys`, `ckeys`, `keysOf`) stehen nicht in der Schemadatei. | bestätigt (Nutzer, Option A) | 2026-12-24 |
-| SS-F19 | Wie stehen die Zeichen der Abugida-Schriften in `data`? | Als aufgelöste Zeichen der Zielschrift, nicht als Devanagari-Basiswerte mit Verschiebung `off`; die Verschiebung aus `buildIndic` (`src/01-indic.js`) steht nicht in der Schemadatei. Schriften, die im Code Kopien von `hi` sind (`mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp`), tragen eigene vollständige Daten: Annahme. | bestätigt (Nutzer, Option A); Kopien: Annahme | 2026-12-24 |
-| SS-F20 | Steht `map` bei Abugida-Schriften in der Schemadatei? | Ja: `map` steht in der Schemadatei zusätzlich zu `data` (SS-F7); `keysOf` wird daraus abgeleitet (`src/43-keysof.js`). Dass `map` zu `data` passt (Schlüssel aus `cons`, den Anlautzeichen von `vow`, `signs`, `punct` und `^`), prüft der Test zwischen URS und Schema: Annahme. | bestätigt (Nutzer, Option A); Prüfung: Annahme | 2026-12-24 |
-| SS-F21 | Wie steht `range` bei Abugida-Schriften? | Als Feld `range` in `data` mit zwei Zahlen `[von, bis]`, wie im Code (`buildIndic`: `[lo, lo + 0x7F]`); der Lader leitet es nicht aus `virama` ab. | bestätigt (Nutzer, Option A) | 2026-12-24 |
-| SS-F22 | Wie stehen die Kontextfunktionen aus `CTX` in der Schemadatei? | Als `rules` mit den Parametern des Regeltyps 15 (HS-W18, Aufbau nach HS-W19); `CTX` bleibt Code. Kennungen mit Palochka (`av`, `ddo`) bleiben bis zu einer Entscheidung im Code (`builtin: true`, SS-F17). | bestätigt (Nutzer, Option B, Option B, 2026-12-24); Aufbau der Parameter: bestätigt (Nutzer, 2026-12-24, HS-W19); Werte je Schrift: Entwurf | 2026-12-24 |
-| SS-F23 | Wird `vowelsDefault` ein Feld der Schemadatei? | Ja: Das Feld `vowelsDefault` (Wahrheitswert, fehlt = `false`, SS-F7) behält den Namen aus dem Code. Es bewirkt, dass der Vokalzeichen-Schalter je Schrift gespeichert wird und anfangs an ist (`script.js`); im Code nur bei `sw` gesetzt. | bestätigt (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F24 | Wie steht die Linxia-Tabelle von `xej` in `data`? | Als vollständig aufgelöste Tabelle Silbe zu Zeichenfolge, ohne Ableitungsregel für Silben mit `j` am Anfang (im Code `XEJ_LINXIA`, `src/35m-xiaoerjing.js`). | bestätigt (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F25 | Wie steht `examples` in der Schemadatei? | `examples` ist die Liste der Eingaben aus der Tabelle "Beispiele" der Themendatei (HS-W14), in Tabellenreihenfolge, ohne Backticks. Die Ausgabe steht nicht in der Schemadatei; der Test aus HS-W3 prüft sie gegen die URS. | Annahme (Nutzer, Option A) | 2026-12-24 |
-| SS-F26 | Wie werden die Kopfzeilen der Themendatei zu Schemafeldern? | "Bezeichnung" zu `label`, "Region" zu `region`, "Schriftgruppe" zu `scriptGroup`, "Puffereinheit" zu `bufferUnit`; "Richtung" zu `rtl` und `vertical` (SS-F3). Die Kopfzeilen bleiben unverändert (HS-W14). | Annahme (Nutzer, Option A) | 2026-12-24 |
-| SS-F27 | Wie entsteht `variants`? | Aus den Zeilen "Variante: `<key>` (<Name>)" im Kopf (HS-W14): `key` und `label`; der erste Eintrag ist der Standard (SS-F5). `variantTitle` kommt aus der optionalen Zeile "Variantentitel". Die Schlüssel im Code (zum Beispiel `moschee`, `linxia`) bleiben. | Annahme (Nutzer, Option A) | 2026-12-24 |
-| SS-F28 | Was steht in `type`, und wo steht der Regeltyp? | `type` ist der Konvertername wie im Code (SS-F6 berichtigt). Der Regeltyp nach HS-W6 steht als ganze Zahl in `ruleType`; fehlt `ruleType`, gilt nur die direkte Zuordnung. Für `thaa` (Regeltyp 16) fehlt `type`; der Lader wählt den Konverter über `ruleType` (DV16 in `docs/urs/dhivehi/dhivehi.md`). | Annahme (Nutzer, Option A); Ergänzung für `thaa`: Annahme (Nutzer, Option A, DV16, 2026-12-26) | 2026-12-24 |
-| SS-F29 | Welchen Umfang hat der erste Generator-PR (#658)? | Nur der Pilot `lisu` mit den Kopffeldern, `map`, `rtl`, `vertical`, `bufferUnit`, `examples` und `notes`. `ruleType`, `rules` (Regeltyp 11, Format offen) und das Manifest folgen in eigenen PRs. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F30 | Wie wird `notes` aus den Hinweisen gebildet? | `notes` ist die Zeichenkette aus den Zeilen des Abschnitts "Hinweise" der Themendatei (HS-W14), in Reihenfolge, durch " · " getrennt, wie die Bestandstexte `NOTES`. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F31 | Welche Beispiele schreibt der Pilot `lisu` in `examples`, und was prüft der Test? | Alle Eingaben der Beispieltabelle (SS-F25). Der Test gegen die URS (HS-W3) prüft im ersten Generator-PR nur die Beispiele ohne Tonziffer; die Beispiele mit Tonziffer (`jue5`, `c16`, `zh6`, `h4`, `yh4`, `muh'4`, `bi26`) folgen mit `rules` (SS-F29). `exampleText` fehlt bei `lisu`, weil `docs/beispieltexte/ostasien/lisu.txt` nicht existiert. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F32 | Wie steht `rules` bei Regeltyp 11 (`lisu`)? | Ein flaches Objekt; seine Felder entsprechen den Parameterzeilen in `docs/urs/lisu/lisu.md` (Regeln, Regeltyp 11): `digits` (Objekt Ziffer zu Tonzeichen), `after` (Auslöser: `ranges` als Liste von `[von, bis]`, beide als Zeichen in einer Zeichenkette, zum Beispiel `["ꓐ", "ꓷ"]`, und `chars` als Zeichenkette), `double` (`first` und `second`, Ziffern als Zeichenketten), `suppress` (Zeichenkette der unterdrückenden Zeichen). Mengen stehen als Zeichenketten wie bei Regeltyp 15 (HS-W19). `ruleType` ist `11` (SS-F28). | Annahme (Nutzer, Option A, 2026-12-24); `ranges` als Zeichen: Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F33 | Welchen Umfang hat der erste Manifest-PR (#658)? | Pilot wie bei SS-F29: `regions` und `scriptGroups` vollständig aus den Tabellen "Regionen" und "Schriftgruppen" von `docs/urs/schemaliste/schemaliste.md` (SL1); `schemes` enthält nur die Schemata, deren Schemadatei `src/schemes/<id>.json` existiert (heute `lisu`), in der Reihenfolge der Tabelle "Schemata" (SL2); jeder Eintrag nimmt `id`, `label`, `region` und `scriptGroup` aus den Kopffeldern der Schemadatei (SS-F16). Die Einträge der Bestandsschriften mit `builtin: true` (SS-F17) und ihre Bezeichnungen folgen in einem eigenen PR; die Tabelle "Schemata" hat noch keine Spalte Bezeichnung. | Annahme (Nutzer, Option A, 2026-12-24); durch SS-F34 ersetzt (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F34 | Wo steht die Bezeichnung der Bestandsschriften, und wie stehen sie im Manifest? | Die Bezeichnung steht als Spalte "Bezeichnung" in der Tabelle "Schemata" von `docs/urs/schemaliste/schemaliste.md` (SL6), aus dem Code übernommen. Das Manifest führt jede Id der Tabelle in Tabellenreihenfolge (SL2). Ids mit Schemadatei nehmen `id`, `label`, `region` und `scriptGroup` aus der Schemadatei (SS-F16); ihr `label` muss der Bezeichnung entsprechen. Alle anderen Ids erhalten `id`, `label` (Bezeichnung), `region` und `scriptGroup` aus der Tabelle und `builtin: true` (SS-F17). | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F35 | Wie leitet der Generator `markdownReserved` ab? | `markdownReserved` ist die Liste der belegten Inline-Zeichen aus `*`, `~`, `` ` `` und `_` (E18, `docs/urs/editor/editor.md`), jeweils als einzelnes Zeichen und in dieser Reihenfolge; die Doppelformen `**`, `~~` und `__` sind durch `*`, `~` und `_` erfasst. Ein Zeichen ist belegt, wenn es das erste oder letzte Zeichen eines Schlüssels von `map` ist; steht es nur in der Mitte von Schlüsseln, ist es nicht belegt. Ist keins belegt, fehlt das Feld. Das Feld steht nach `map` und, wo vorhanden, nach `ruleType` und `rules`, vor `examples`. Die Ableitung gilt nicht für Schemata, deren `map` die belegten Zeichen nicht vollständig enthält (E18); dafür folgt ein eigener PR. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F36 | Wie stehen exakte Eingaben (HS-W5 (4)) in `map`, und wie sucht der Lader? | Eine Eingabe ohne Unterschied steht in `map` als Schlüssel in Kleinschreibung. Eine exakte Eingabe steht mit dem Schlüssel genau wie in der Zeichenliste (bei `armi`: `h`, `H`, `t`, `T`). Der Lader sucht an jeder Stelle die längste Übereinstimmung; bei gleicher Länge prüft er zuerst den Text wie getippt gegen die Schlüssel, danach den Text in Kleinschreibung (`C` und `Sh` finden die Schlüssel `c` und `sh`, `H` findet den Schlüssel `H`). Die Reihenfolge der Schlüssel in `map` ist die Reihenfolge der Zeichenliste. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
-| SS-F37 | Wie steht `rules` bei Regeltyp 16 (`thaa`)? | Ein flaches Objekt; seine Felder entsprechen den Parameterzeilen in `docs/urs/dhivehi/dhivehi.md` (Regeln, Regeltyp 16): `consonants` (Zeichenkette der Zeichen der Zeilen, die der Parameter "Konsonanten" nennt, in Zeilenfolge), `vowels` (ebenso für "Vokalzeichen"), `sukun` und `alifu` (je ein Zeichen) und `separator` (Zeichenkette der trennenden Zeichen). Dazu kommt `prenasal` (ein verschachteltes Objekt), nur wenn die URS den Parameter Vornasalierung nennt: `char` (das Zeichen ohne Diakritikum), `marks` (Liste der auslösenden Eingaben, zum Beispiel `n'` und `m'`) und `before` (Liste der Eingaben in Kleinschreibung, vor denen `marks` gilt, in der Reihenfolge der genannten Zeilen); `marks` und `before` sind Listen, weil die Eingaben mehr als ein Zeichen lang sein können. Mengen stehen sonst als Zeichenketten wie bei Regeltyp 11 und 15 (SS-F32, HS-W19). `ruleType` ist `16` (SS-F28). Das Zeichen für `'` steht nicht in `rules`, sondern als direkte Zuordnung in `map`. | bestätigt (Nutzer, 2026-12-25; Vorschlag Perplexity, 2026-12-24); `prenasal`: Annahme (Nutzer, DV13, 2026-12-25) | 2026-12-24 |
-| SS-F38 | Wie steht `rules` bei Regeltyp 15? | Ein Objekt mit `sets` und `table` (HS-W19, SS-F22); `ruleType` ist `15` (SS-F28). `sets`: Objekt Mengenname zu Zeichenkette; `^` in einer Menge steht für den Wortanfang. `table`: Objekt, Schlüssel ist eine Eingabe; eine URS-Zeile mit mehreren Eingaben ergibt je Eingabe einen Schlüssel mit derselben Fallliste. Der Wert ist die Liste der Fälle in der Reihenfolge der URS. Ein Fall ist ein Objekt mit `when` (Liste von Bedingungen, ODER; fehlt bei "(immer)") und `output` (Zeichenkette oder `null`). Eine Bedingung ist ein Objekt, dessen erstes Feld die Bedingung nennt: `wordStart` und `wordEnd` (Wert `true`), `vowelBefore` (Mengenname, optional mit zweitem Feld `exceptBefore`), `vowelAfter` (Zeichenkette von Eingabezeichen), `charBefore` und `letterBeforeExcept` (Mengenname oder Zeichenkette), `charsBefore` (Liste mit genau zwei Mengennamen). Ist ein Wert ein Name in `sets`, gilt die Menge, sonst die Zeichen selbst. Bei allen Vergleichen mit dem Ausgabezeichen davor (`vowelBefore`, `charBefore`, `letterBeforeExcept`, `charsBefore`) gilt Groß- und Kleinschreibung als gleich; die Mengen in `sets` stehen in Kleinschreibung. Beispiel: `"jo": [{"when":[{"wordStart":true},{"vowelBefore":"vokale"}],"output":"йо"},{"when":[{"charBefore":"ь"}],"output":"йо"},{"when":[{"charBefore":"weich"}],"output":"ьо"},{"output":"йо"}]`. | Annahme (Nutzer, Option A, 2026-12-26); Groß- und Kleinschreibung: Annahme (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
-| SS-F39 | Wo stehen die Akzentregeln der Schriften mit Akzent (`ru`, `be`, `uk`, `bg`, `mk`) für den Generator? | Die Akzente werden zentral in `docs/urs/akzent-slawisch/akzent-slawisch.md` und `akzent-slawisch-zeichenliste.md` verwaltet; E16 in `docs/urs/ukrainisch/ukrainisch.md` bleibt. Der Generator liest für diese Schriften zusätzlich die Akzentdateien und führt deren Regeltyp-15-Fälle mit denen der Themendatei zusammen. Format: Abschnitt "Regeln" der Akzentdatei mit je einem Unterabschnitt "#### `<Schema-Id>`" (E35 bis E37 in `docs/urs/akzent-slawisch/akzent-slawisch.md`); die Fälle beider Dateien haben verschiedene Schlüssel und Mengennamen, ein Konflikt ist ein Fehler. Der Leser (`tools/urs-lesen.js`) liest im Abschnitt "Regeln" der Akzentdatei die Unterabschnitte "#### `<Schema-Id>`" und meldet jeden Namenskonflikt mit Zeile (E36). Im Ergebnis stehen die Schlüssel der Themendatei zuerst, dann die der Akzentdatei; weil die Schlüssel verschieden sind, ändert die Reihenfolge kein Ergebnis (Annahme). | bestätigt (Nutzer, Option B, 2026-12-26: „Die Akzente sollen zentral gemanaget werden.“); Zusammenführung: Entwurf | 2026-12-26 |
-| SS-F40 | Wie liest der Generator den Unterabschnitt "Regeltyp 15" der Themendatei? | `sets` stammen aus den Zeilen "Mengen (`sets`)...: `<Name>` = <Zeichen, durch Leerzeichen getrennt>"; mehrere Mengen in einer Zeile trennt "; ". `table` stammt aus der Tabelle mit den Spalten Eingabe, Nr., Bedingung (ODER), Ausgabe. Eingaben stehen in Backticks, mehrere durch Komma; Text in Klammern dahinter (zum Beispiel "(U+00B4)") ist Anzeige. Die Nr. zählt je Eingabezeile ab 1 und legt die Reihenfolge der Fälle fest. Bedingung: " oder " trennt Alternativen (ODER); das Semikolon steht nur zwischen den zwei Mengen von `charsBefore`; "(immer)" ergibt einen Fall ohne `when`. Ein Wert in Backticks ist ein Mengenname, ein Wert ohne Backticks sind die Zeichen selbst (SS-F38). Ausgabe: Zeichen; " + U+XXXX" hängt ein Zeichen an, "U+XXXX" allein ist dieses Zeichen. Weicht die Tabelle ab, meldet der Leser die Zeile (HS-W14). | Darstellung (Mengenzeilen und Tabelle wie in `docs/urs/ukrainisch/ukrainisch.md`): bestätigt (Nutzer, Option A, 2026-12-26); " oder " und Semikolon: bestätigt (Nutzer, Option A, 2026-12-26; E18 in `docs/urs/ukrainisch/ukrainisch.md`); übrige Teile: Entwurf (Perplexity) | 2026-12-26 |
-| SS-F41 | Wie kommt eine Schemadatei bis zum Lader (#653) in die Engine? | Gar nicht. Die Schemadatei (zum Beispiel `src/schemes/uk.json`) und der Manifest-Eintrag entstehen mit dem Generator. Ab `uk.json` hat der Manifest-Eintrag von `uk` kein `builtin` (SS-F34). Die Engine liest `uk.json` bis zum Lader (#653) nicht; die Schrift bleibt bis dahin im Code (Handänderung bleibt, E19 in `docs/urs/ukrainisch/ukrainisch.md`). Ob der Editor mit einem Eintrag ohne `builtin` die Datei vor dem Lader lädt, ist nicht gelesen. Ein Test prüft die Schemadatei und ihre Beispiele gegen die URS (HS-W3, SS-F31); die Laufzeit stellt `regeltyp15Registrieren` bereit (PR A, #889). Mit dem Lader entfällt der Code der Schrift. | Entwurf (Nutzer, Option A, 2026-12-27); `builtin` ab Schemadatei: Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
-| SS-F42 | Wie trägt eine Variante ihre eigene Tabelle? | Jeder Eintrag von `variants` trägt neben `key` und `label` die volle Tabelle der Variante: `map` und, wo die Variante sie braucht, `ruleType` und `rules`. Die Felder der obersten Ebene der Schemadatei gelten für die Standardvariante, den ersten Eintrag von `variants`. Die Variante bekommt keine eigene Schema-Id. Eine Variante mit eigenem Schema bleibt der Mechanismus aus #246 (`docs/urs/varianten/varianten.md` D10). Der Generator erzeugt die Felder aus dem Zeichenlistenabschnitt der Variante (ZL-B9, HS-W10); jeder Abschnitt hat die volle Tabelle. Ergänzt SS-F5 und SS-F9, die für `variants` nur `key` und `label` nennen. Anlass: Łacynka für `be` und `uk` (#894, Entscheidung 14), Issue #902. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E1 | Umfang | 33 Buchstaben laut Wikipedia (en), Ukrainian alphabet. Zeichenliste siehe `ukrainisch-zeichenliste.md` | Annahme | 2026-12-11 |
+| E2 | Ordnername | `ukrainisch` (Hilfeseite nicht gelesen) | Annahme | 2026-12-11 |
+| E3 | Latein | Spalte Latein = "Most common transliteration" der Quelle | Annahme | 2026-12-11 |
+| E4 | Eingabe | Vorerst der Stand im Schema; Änderungen nur als Fragen | Entwurf | 2026-12-11 |
+| E5 | i + a, o, u | `ia`, `io`, `iu` bleiben іа, іо, іу (J5, J7). Keine Jotierung wie bei `ru` (E5 in `docs/urs/russisch/russisch.md`). Beispiele: iak = іак, radio = радіо. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E6 | ie | `ie` ergibt є und löst die Apostroph-Automatik aus (E7). Ersetzt J5 für `ie` (іе). Beispiel: piesa = п’єса. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
+| E7 | Apostroph | `'` ergibt ь. `"` und `''` ergeben ’ (U+2019). Automatik: ’ steht zwischen б, п, в, м, ф und `ya`/`ja`, `yu`/`ju`, `ye`/`je`, `ie`, `yi`/`ji`, auch mit Akzent (`ya´`, `yá`, `yu´`, `ye´`, `yi´` und die `j`-Formen), wenn der Labial am Wortanfang, nach einem Vokal oder nach р steht. р selbst löst nichts aus (bur"yan = бур’ян, burya = буря). Nach einem anderen Konsonanten steht kein automatisches ’, auch nicht nach einem Präfix-Konsonanten (zv"yazok = зв’язок, cvyah = цвях). Ein Trenner (`+` oder `\`) zwischen Labial und Vokalbuchstabe verhindert die Automatik (b+yuro = бюро, barb+yus = Барбюс). Beispiele: myaso = м’ясо, pyat' = п’ять, zdorovya = здоров’я, solovyi = солов’ї, torfyanyy = торф’яний, verbya = верб’я, mya´so = м’я́со. Quelle: Правопис 2019, § 7 und § 138 (Ausschnitt). | bestätigt (Nutzer, Option A, 2026-12-26): `ю` als Auslöser, Labial nach р, Akzentformen; übrige Teile Entwurf (Nutzer) | 2026-12-26 |
+| E8 | jo, yo | `jo` und `yo` nach Konsonant: ьо nach д, т, з, с, ц, л, н (auch дз), sonst йо; am Wortanfang und nach Vokal йо; nach ь (`'`) йо. Das Verhalten ist an Vorkommen in Правопис 2019, § 8 (Ausschnitt) und § 139 angelehnt. Ersetzt J8. Beispiele: lyon = льон, syohodni = сьогодні, serjoznyy = серйозний, vorobjov = воробйов, mil'yon = мільйон. Nicht automatisch: ь nach р vor о (tr'okh = трьох). | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E9 | j | `j` ergibt ь, wenn unmittelbar davor ein Konsonantbuchstabe steht (б в г ґ д ж з к л м н п р с т ф х ц ч ш щ), sonst й. Die Schlüssel `ja`, `ju`, `je`, `ji`, `jo` bleiben eigene Schlüssel. Beispiele: denj = день, vijna = війна. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
+| E10 | Apostroph-Normalisierung | E9 in `russisch.md` gilt: ’, ‘, U+02BB und U+02BC werden bei der Eingabe zu `'` und ergeben ь. Das ’ der Ausgabe entsteht nur über `"`, `''` oder die Automatik (E7). Beispiel: zv’yazok = звьязок. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
+| E11 | yy | `yy` ergibt ий. Vor я, ю, є, ї gilt die längere Eingabe: `yya` ergibt ия, `yyu` ergibt ию, `yye` ergibt иє, `yyi` ergibt иї, ebenso `yyá`, `yyú`, `yyé`, `yyí` mit U+0301 (J13 in `docs/urs/akzent-slawisch/akzent-slawisch.md`). Beispiele: harnyy = гарний, vyyty = вийти, vyyavyty = виявити, vyyizd = виїзд, Kyyiv = Київ. Ersetzt die Fassung mit `wordEnd`; die Bedingung bleibt in HS-W19 definiert, `uk` braucht sie nicht. | Entwurf (Nutzer, Option A, 2026-12-27); die Fassung mit `wordEnd` war bestätigt (Nutzer, Option A, 2026-12-27) und entfällt. | 2026-12-27 |
+| E12 | sch | `щ` entsteht nur über `shch`; `sch` entfällt. Beispiele: shchastya = щастя, schastya = счастя. `rue` und `rsk` kopieren die Tabelle von `uk`; die Folge ist nicht geprüft. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E13 | x | `x` ergibt кс. х entsteht nur über `kh`. Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E14 | ts | `ts` bekommt keine Taste. ц entsteht nur über `c`. Beispiel: cybulya = цибуля. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E15 | Anführungszeichen | E10 in `russisch.md` gilt: U+201D (”) und U+201C (“) werden zu `"` normalisiert und ergeben ’. Die Wirkung auf andere Schemata ist nicht geprüft. Beispiel: zv”yazok = зв’язок. | bestätigt (Nutzer, Option B, 2026-12-26) | 2026-12-26 |
+| E16 | Jotierung und Akzent | Die Regeln bleiben in `docs/urs/akzent-slawisch/akzent-slawisch.md`; `ukrainisch.md` verlinkt nur darauf. E5 (`ia`, `io`, `iu`), E6 und E8 ändern J5 (für `ie`) und J8; der Eintrag dazu ist J12 in `akzent-slawisch.md`. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E17 | Zeichenliste und Generator | Die Zeilen für `'` (31) und `"`, `''` (34) haben die Regel "-", weil die Tabelle des Regeltyps 15 keinen Schlüssel dafür hat (HS-W5 (1)); das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33. `x` → кс steht als eigene Zeile 35 (E13). Beispiel: Maxym = Максим. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E18 | Bedingungen in der Tabelle des Regeltyps 15 | In der Spalte "Bedingung (ODER)" trennt " oder " die Alternativen; das Semikolon steht nur noch zwischen den zwei Mengen von `charsBefore`. Beispiele: `wordStart` oder `vowelBefore` = `vokale` (zwei Alternativen); `charsBefore` = `labiale`; `davor` (eine Bedingung mit zwei Mengen). Betrifft die Zeilen `jo`/`yo` Nr. 1 und `jó`/`yó` Nr. 1. | bestätigt (Nutzer, Option A, 2026-12-26) | 2026-12-26 |
+| E19 | Übergang im Code | Die Handänderung aus PR #887 (E11: `yy`, `yya`, `yyu`, `yye`, `yyi` und die Akzentformen; E12: `sch` entfällt) in `src/00-cyrillic-basis.js` und `src/42-slawisch-akzent.js` bleibt bestehen, bis der Lader der Schemadateien (#653) `uk` aus `src/schemes/uk.json` lädt. PR B legt `uk.json`, den Manifest-Eintrag und die Tests an; `uk` bleibt bis zum Lader im Code (SS-F41). Mit dem Lader entfällt die Handänderung. Vermerke: #863, #462. Bezug: #841. | Entwurf (Nutzer, Option A, 2026-12-27) | 2026-12-27 |
+| E20 | Łatynka-Eingabe | Die Łatynka ist eine zusätzliche Eingabeform (Variante nach ZL-B9); die Ausgabe bleibt Kyrillisch. Beispiel: `ukrajinśka łatynka` ergibt українська латинка. Issue: #894. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E21 | Łatynka, Grundlage | Luchuk 2000 (Korotkyj Pravopys): č š ž ć ń ś ź ť ď ľ ŕ, `x` für х, `šč` für щ. Es gibt keine amtliche Łatynka (DSTU 9112:2021 und Resolution 55 sind Umschriften). Die Variante läuft getrennt vom Bestand, weil `x` = кс (E13) und `'` = ь (E7) widersprechen. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E22 | Łatynka, Auflösung | (1) ď ź ľ ń ŕ ś ť ć + `a`, `u`, `e` = Konsonant + я, ю, є. (2) + `o` = Konsonant + ьо (`ćoho` = цього). (3) Vor Konsonant und am Wortende = Konsonant + ь (`xovajeťśa` = ховається). (4) Vor `i` = harter Konsonant + і (`ti` = ті). (5) Harter Konsonant + `ja`, `ju`, `je`, `ji` = Konsonant + ’ + я, ю, є, ї ohne eigene Taste (`mjaso` = м’ясо). (6) Konsonant + `ia`, `iu`, `ie` = я, ю, є nach jedem Konsonanten (`sviata` = свята, `tia` = тя; Abweichung von Luchuk, der `ia` nur nach Konsonanten ohne weiches Gegenstück nennt). (7) Wortanfang oder Vokal + `ja`, `ju`, `je`, `ji` = я, ю, є, ї. (8) `šč` = щ, `x` = х. Getipptes `'` oder ’ bleibt unverändert. `jo` = йо, auch nach Konsonant und ohne ’ (Правопис 2019, § 8; `serjoznyj` = серйозний). Beispiele mit "abgeleitet" sind nicht mit der Engine berechnet. | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+| E23 | Łatynka, `ł` | Die Eingabe `ł` ergibt л (hart, wie `l`) und steht als zweite Eingabe in Zeile 16 der Zeichenliste (Abschnitt Łatynka). Sie ist in E21 nicht genannt, steht aber im Beispiel von E20 (`łatynka`). Beleg für `ł` bei Luchuk 2000: nicht belegt. Die Regeltabelle der Łatynka ändert sich nicht (direkte Zuordnung). | bestätigt (Nutzer, Option A, 2026-12-28) | 2026-12-28 |
+
+## Quellen (Lesestand)
+
+| Quelle | Stand |
+|---|---|
+| Wikipedia (en), Ukrainian alphabet (Abschnitte Alphabet, Letter names) | Ausschnitt (alle 33 Buchstaben und der Apostroph, abgerufen 2026-12-26) |
+| Wikipedia (de) | nicht gelesen |
+| Omniglot | nicht gelesen |
+| Fandom (languages.fandom.com) | nicht gelesen |
+| Eurphon (eurphon.info) | nicht gelesen |
+| Правопис 2019, § 7 (2019.pravopys.net), § 8 (webpen.com.ua), § 138 und § 139 (slovnyk.ua) | Ausschnitt |
+| Luchuk, zaxid.net (Українська латинка), lingvoportal, Almanach Sofia | Ausschnitt |
+| Правопис 2019, § 8 (mon.gov.ua) | Ausschnitt |
+| Wikipedia (en), Ukrainian Latin alphabet; Wikipedia (uk), Українська латинка; latynka.org | vollständig (Fußnoten der uk-Seite abgeschnitten) |
+| Luchuk, "Korotkyj Pravopys" (Primärquelle) | nicht gelesen |
+| `src/00-cyrillic-basis.js` | vollständig |
+| `src/41-context.js` | vollständig |
+| Hilfeseite | nicht gelesen |
 
 ## Hinweise
 
-- Zusammenhang mit `hilfe-und-schema.md`: Das Schema wird aus der URS erzeugt (HS-W1, HS-W3). Die Schemadateien sind das Ziel, das der Generator erzeugt; ein Handumbau ist nicht vorgesehen.
-- Vor jeder Umbenennung werden Verweise gesucht und gemeldet (README.md, NOTICE.md, Code, Tests, ALTLASTEN-Pfade in `tests/ascii.test.js`). `CHANGES.md` bleibt unverändert.
-- Reihenfolge: erst diese Datei, dann Code. Code ändert nur nach Einzelbestätigung.
+- Für Ж, З, Ш, Щ und Ь stammen IPA und Latein aus Wikipedia (en), Ukrainian alphabet (abgerufen 2026-12-26, Ausschnitt).
+- Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’.
+- Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen.
+- Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `"´` zeigen das (Entwurf, Ausgabe nicht berechnet).
+- Die Zeichenliste der Łatynka-Variante steht als Abschnitt in `ukrainisch-zeichenliste.md` (ZL-B9, Entwurf, 2026-12-28); die Regeltabelle (Regeltyp 15) der Łatynka steht im Abschnitt Regeln, Unterabschnitt "Variante `latynka`" (Entwurf, 2026-12-28).
+
+## Regeln
+
+### Regeltyp 15 (Kontextfunktion)
+
+Stand: 2026-12-24. Status: Entwurf (aus `src/42-slawisch-akzent.js` und `src/49-generic.js` gelesen, nicht ausgeführt). Aufbau nach HS-W19 (`docs/urs-allgemein/hilfe-und-schema.md`). Regeln: E15, E16, E21, J8 und J10 in `docs/urs/akzent-slawisch/akzent-slawisch.md`.
+Änderung 2026-12-26 (Entwurf): Die Zeilen `jo`/`yo` und `jó`/`yó` folgen E8 (ersetzt J8), `j` folgt E9, `yy` folgt E11. `wordEnd` ist in HS-W19 definiert (bestätigt, 2026-12-26). Die Zeilen für `ya`, `ja`, `yu`, `ju`, `ye`, `je`, `ie`, `yi`, `ji` und ihre Akzentformen folgen E7 und nutzen `charsBefore` (HS-W19).
+Änderung 2026-12-27 (Entwurf): Die Zeile `yy` entfällt; `yy` ist eine direkte Zuordnung (E11).
+
+Mengen (`sets`): `vokale` = а е є и і ї о у ю я.
+
+Mengen (`sets`), Ergänzung 2026-12-26: `konsonanten` = б в г ґ д ж з к л м н п р с т ф х ц ч ш щ; `weich` = д т з с ц л н.
+
+Mengen (`sets`), Ergänzung 2026-12-26 (E7): `labiale` = б п в м ф; `davor` = а е є и і ї о у ю я р ^ (`^` = Wortanfang).
+
+Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. Trifft kein Fall zu, gilt die kürzere Eingabe.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `jo`, `yo` | 1 | `wordStart` oder `vowelBefore` = `vokale` | йо |
+| `jo`, `yo` | 2 | `charBefore` = ь | йо |
+| `jo`, `yo` | 3 | `charBefore` = `weich` | ьо |
+| `jo`, `yo` | 4 | (immer) | йо |
+| `j` | 1 | `charBefore` = `konsonanten` | ь |
+| `j` | 2 | (immer) | й |
+| `ya`, `ja` | 1 | `charsBefore` = `labiale`; `davor` | ’я |
+| `ya`, `ja` | 2 | (immer) | я |
+| `yu`, `ju` | 1 | `charsBefore` = `labiale`; `davor` | ’ю |
+| `yu`, `ju` | 2 | (immer) | ю |
+| `ye`, `je`, `ie` | 1 | `charsBefore` = `labiale`; `davor` | ’є |
+| `ye`, `je`, `ie` | 2 | (immer) | є |
+| `yi`, `ji` | 1 | `charsBefore` = `labiale`; `davor` | ’ї |
+| `yi`, `ji` | 2 | (immer) | ї |
+
+Hinweise: Bei `jo´` und `yo´` setzt die Zeile `´` den Akzent hinter das о (J10). Die Automatik für ’ (E7) steht in den Zeilen mit `charsBefore`: Das Zeichen direkt davor ist ein Labial, davor steht ein Vokalbuchstabe, р oder der Wortanfang. Ein Trenner hebt die Bedingung auf. Groß- und Kleinschreibung beim Zeichen davor ist gleich. Alternativen stehen mit " oder " getrennt; das Semikolon steht nur zwischen den zwei Mengen von `charsBefore` (E18).
+
+Akzentfälle (`´` und Akzentformen mit U+0301 oder U+0300): `docs/urs/akzent-slawisch/akzent-slawisch.md`, Abschnitt Regeln, `#### <Schema-Id>` (E35). Gleiche Schlüssel oder Mengennamen in beiden Dateien sind ein Fehler (E36).
+
+#### Variante `latynka`
+
+Stand: 2026-12-28. Status: Entwurf. Grundlage: E20 bis E22, HS-W19, SS-F40 und SS-F42 (Entwurf). Platzierung: Nutzer, Option A, 2026-12-28. Die Tabelle gilt nur für die Variante `latynka` (Abschnitt Łatynka der Zeichenliste); `j` und `jo` sind direkte Zuordnungen (Zeile 14) und stehen nicht hier.
+
+Mengen (`sets`): `vokale` = а е є и і ї о у ю я; `konsonanten` = б в г ґ д ж з к л м н п р с т ф х ц ч ш щ
+
+Tabelle (`table`): Die Fälle gelten in der Reihenfolge der Zeilen, der erste zutreffende gewinnt. "nicht anwenden" ergibt die kürzere Eingabe.
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `ďa` | 1 | (immer) | дя |
+| `ďu` | 1 | (immer) | дю |
+| `ďe` | 1 | (immer) | дє |
+| `ďo` | 1 | (immer) | дьо |
+| `ď` | 1 | (immer) | дь |
+| `źa` | 1 | (immer) | зя |
+| `źu` | 1 | (immer) | зю |
+| `źe` | 1 | (immer) | зє |
+| `źo` | 1 | (immer) | зьо |
+| `ź` | 1 | (immer) | зь |
+| `ľa` | 1 | (immer) | ля |
+| `ľu` | 1 | (immer) | лю |
+| `ľe` | 1 | (immer) | лє |
+| `ľo` | 1 | (immer) | льо |
+| `ľ` | 1 | (immer) | ль |
+| `ńa` | 1 | (immer) | ня |
+| `ńu` | 1 | (immer) | ню |
+| `ńe` | 1 | (immer) | нє |
+| `ńo` | 1 | (immer) | ньо |
+| `ń` | 1 | (immer) | нь |
+| `ŕa` | 1 | (immer) | ря |
+| `ŕu` | 1 | (immer) | рю |
+| `ŕe` | 1 | (immer) | рє |
+| `ŕo` | 1 | (immer) | рьо |
+| `ŕ` | 1 | (immer) | рь |
+| `śa` | 1 | (immer) | ся |
+| `śu` | 1 | (immer) | сю |
+| `śe` | 1 | (immer) | сє |
+| `śo` | 1 | (immer) | сьо |
+| `ś` | 1 | (immer) | сь |
+| `ťa` | 1 | (immer) | тя |
+| `ťu` | 1 | (immer) | тю |
+| `ťe` | 1 | (immer) | тє |
+| `ťo` | 1 | (immer) | тьо |
+| `ť` | 1 | (immer) | ть |
+| `ća` | 1 | (immer) | ця |
+| `ću` | 1 | (immer) | цю |
+| `će` | 1 | (immer) | цє |
+| `ćo` | 1 | (immer) | цьо |
+| `ć` | 1 | (immer) | ць |
+| `ja` | 1 | `wordStart` oder `vowelBefore` = `vokale` | я |
+| `ja` | 2 | `charBefore` = `konsonanten` | ’я |
+| `ja` | 3 | (immer) | я |
+| `ju` | 1 | `wordStart` oder `vowelBefore` = `vokale` | ю |
+| `ju` | 2 | `charBefore` = `konsonanten` | ’ю |
+| `ju` | 3 | (immer) | ю |
+| `je` | 1 | `wordStart` oder `vowelBefore` = `vokale` | є |
+| `je` | 2 | `charBefore` = `konsonanten` | ’є |
+| `je` | 3 | (immer) | є |
+| `ji` | 1 | `wordStart` oder `vowelBefore` = `vokale` | ї |
+| `ji` | 2 | `charBefore` = `konsonanten` | ’ї |
+| `ji` | 3 | (immer) | ї |
+| `ia` | 1 | `charBefore` = `konsonanten` | я |
+| `ia` | 2 | (immer) | nicht anwenden |
+| `iu` | 1 | `charBefore` = `konsonanten` | ю |
+| `iu` | 2 | (immer) | nicht anwenden |
+| `ie` | 1 | `charBefore` = `konsonanten` | є |
+| `ie` | 2 | (immer) | nicht anwenden |
+
+Hinweise: Jeder weiche Konsonant steht mit `a`, `u`, `e` und `o` als eigene Eingabe aus zwei Zeichen (E22 (1), (2)); allein ergibt er Konsonant plus ь (E22 (3)). Nach `ь` und `’` ergeben `ja`, `ju`, `je` und `ji` die Vokalbuchstaben ohne ’ (Annahme, Fall 3). `ia`, `iu` und `ie` nach einem anderen Zeichen als einem Konsonanten ergeben іа, іу, іе (Annahme, Fall 2). Beispiele (Entwurf, nicht mit der Engine berechnet): `mjaso` = м’ясо, `sviata` = свята, `tia` = тя, `ćoho` = цього, `xovajeťśa` = ховається, `krajina` = країна.
+
+## Beispiele
+
+Beispiele (Stand 2026-12-26, Entwurf): Die Einzelfälle stammen aus `docs/urs/akzent-slawisch/akzent-slawisch-zeichenliste.md` (Stand 2026-12-06); die Platzhalter-Regel steht dort und in HP-L10 (`docs/urs/hilfeseite/hilfeseite.md`). Nicht übernommen, weil überholt durch E5, E6 und E8: `ia`, `iu`, `io`, `ie` getrennt (J5), `ie´` (J5) und die Zeilen `jo`, `yo`, `jó`, `yó`, `jo´`, `yo´` (J8, J10). Die Ausgaben der Zeilen vom 2026-12-26 sind nicht mit der Engine berechnet (nicht belegt).
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `é` | `е` + U+0301 (nicht `є`) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ye´` | `є` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yi´` | `ї` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ji´` | `ї` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yu´` | `ю` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ju´` | `ю` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ya´` | `я` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ja´` | `я` + U+0301 | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `je` | `є` (auch ohne Akzent) (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `je´` | `є` + U+0301 (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `jé` | `є` + U+0301 (J2) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `já` | `я` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `jú` | `ю` + U+0301 (J1) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `jí` | `ї` + U+0301 (J3) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `ii` | `ії` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `Ii` | `Ії` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `II` | `ІЇ` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `i+i` | `і` + `і` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt, Trenner Annahme |
+| `i\i` | `і` + `і` (J9) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt, Trenner Annahme |
+| `j+o` | `й` + `о` (J7) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yá` | wie `ya´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yú` | wie `yu´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yé` | wie `ye´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `yí` | wie `yi´` (J4) | Zeichenliste Akzente, Stand 2026-12-06 | bestätigt |
+| `m´` | `м´` (`´` bleibt loses Zeichen) | Zeichenliste Akzente, Stand 2026-12-06 (Regel in Hinweise) | Entwurf |
+| `'´` | `ь´` (`´` bleibt loses Zeichen) | Zeichenliste Akzente, Stand 2026-12-06 (Regel in Hinweise) | Entwurf |
+| `"´` | `’´` (`´` bleibt loses Zeichen) | Zeichenliste Akzente, Stand 2026-12-06 (Regel in Hinweise) | Entwurf |
+| `myaso` | `м’ясо` | E7, Stand 2026-12-26 | Entwurf |
+| `pyat'` | `п’ять` | E7, Stand 2026-12-26 | Entwurf |
+| `zdorovya` | `здоров’я` | E7, Stand 2026-12-26 | Entwurf |
+| `solovyi` | `солов’ї` | E7, Stand 2026-12-26 | Entwurf |
+| `pyu` | `п’ю` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `torfyanyy` | `торф’яний` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `verbya` | `верб’я` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `mya´so` | `м’я́со` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `b+yuro` | `бюро` | E7, Stand 2026-12-26 | Entwurf |
+| `cvyah` | `цвях` | E7, Stand 2026-12-26 | Entwurf |
+| `bur"yan` | `бур’ян` | E7, Stand 2026-12-26 | Entwurf |
+| `iak` | `іак` | E5, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `radio` | `радіо` | E5, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `piesa` | `п’єса` | E6, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `lyon` | `льон` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `syohodni` | `сьогодні` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `vorobjov` | `воробйов` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `mil'yon` | `мільйон` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `tr'okh` | `трьох` | E8, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `serjoznyy` | `серйозний` | E8 und E11, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-27; Ausgabe nicht berechnet) |
+| `denj` | `день` | E9, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `vijna` | `війна` | E9, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `zv’yazok` | `звьязок` | E10, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
+| `harnyy` | `гарний` | E11, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-27; Ausgabe nicht berechnet) |
+| `Kyyiv` | `Київ` | E11, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-27; Ausgabe nicht berechnet) |
+| `vyyty` | `вийти` | E11, Stand 2026-12-27 | Entwurf (Ausgabe nicht berechnet) |
+| `vyyavyty` | `виявити` | E11, Stand 2026-12-27 | Entwurf (Ausgabe nicht berechnet) |
+| `vyyizd` | `виїзд` | E11, Stand 2026-12-27 | Entwurf (Ausgabe nicht berechnet) |
+| `shchastya` | `щастя` | E12, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `schastya` | `счастя` | E12, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `Maxym` | `Максим` | E13, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `cybulya` | `цибуля` | E14, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
+| `zv”yazok` | `зв’язок` | E15, Stand 2026-12-26 | bestätigt (Nutzer, Option B, 2026-12-26) |
 
 ## Offene Punkte
 
-- Ob die Dateien beim Bau in Namensreihenfolge geladen werden, ist nicht gelesen (Build, Tests und Manifest-Format nicht geprüft). Gilt bis zur Umstellung auf JSON.
-- Ob der Generator (Issue B) bis zum Zielwert fertig sein soll, ist nicht entschieden.
-- Ob die Registrierdateien (`47a` bis `47s`) in die Schriftmodule aufgehen oder zunächst bleiben. Gilt bis zur Umstellung auf JSON.
-- Werte des Regeltyps 15 je Schrift (Mengen und Fälle nach HS-W19): Für `uk`, `ru`, `be`, `bg` und `mk` stehen die Akzentfälle in `docs/urs/akzent-slawisch/akzent-slawisch.md`, für `uk` auch in `docs/urs/ukrainisch/ukrainisch.md`; für die übrigen Schriften nicht belegt.
-- Offene Felder (Zusatzdaten der Konstanten-Typen): siehe `docs/urs-allgemein/schema-felder.md`, Offene Punkte.
-- Die Kennungen mit `CTX` sind nicht vollständig gezählt. Gelesen am 2026-12-24: `src/41-context.js` (31 Kennungen, davon 29 außerhalb von `mhr` und `mrj`), `src/42-slawisch-akzent.js` (`uk`, `bg`, `mk`), `src/42a-bulgarisch-jo.js`, `src/42b-gagausisch.js` (`gag`), `src/42c-tschetschenisch.js` (`ce`, `inh`), `src/42d-awarisch.js` (`av`), `src/42e-tsesisch.js` (`ddo`), `src/42f-karatschai-balkarisch.js` (`krc`). Mindestens 36 Kennungen; `lisu`, das `editor.md` mit `CTX` aufzählt, fehlt in `src/41-context.js`. Die frühere Angabe "29 Kennungen mit `CTX`" (SS-F10) galt nur für diese eine Datei und ist berichtigt.
+Siehe `ukrainisch-fragen.md`.
