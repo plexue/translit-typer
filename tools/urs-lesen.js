@@ -445,7 +445,46 @@ function pruefeRegeltypen(thema, liste, datei) {
   return meldungen;
 }
 
-module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, leseKontext, zellen, eingaben, formen, grossKlein };
+function leseAkzentRegeln(text, datei, ids = null) {
+  const meldungen = [];
+  const zeilen = text.replace(/\r\n/g, "\n").split("\n");
+  const abschnitte = [];
+  let imRegeln = false, typ15 = false, akt = null;
+  for (let i = 0; i < zeilen.length; i++) {
+    const l = zeilen[i], nr = i + 1;
+    let h = /^##\s+(.*?)\s*$/.exec(l);
+    if (h) { imRegeln = h[1] === "Regeln"; typ15 = false; akt = null; continue; }
+    if (!imRegeln) continue;
+    h = /^###\s+(.*?)\s*$/.exec(l);
+    if (h) { typ15 = /^Regeltyp 15 \(/.test(h[1]); akt = null; continue; }
+    if (!typ15) continue;
+    h = /^####\s+(.*?)\s*$/.exec(l);
+    if (h) {
+      const m = /^`([^`]+)`(?:,\s*Variante\s+`([^`]+)`)?$/.exec(h[1]);
+      if (!m) { meldungen.push({ datei, zeile: nr, text: "Akzent-Regeln: \u00dcberschrift nicht lesbar (erwartet #### `<Schema-Id>` oder #### `<Schema-Id>`, Variante `<key>`): " + h[1] }); akt = null; continue; }
+      if (ids && !ids.includes(m[1])) { akt = null; continue; }
+      akt = { id: m[1], variante: m[2] || null, zeile: nr, zeilen: [] };
+      abschnitte.push(akt);
+      continue;
+    }
+    if (akt) akt.zeilen.push({ zeile: nr, text: l });
+  }
+  const meld = (zeile, t) => meldungen.push({ datei, zeile, text: t });
+  const schriften = {};
+  for (const a of abschnitte) {
+    if (!hat(schriften, a.id)) schriften[a.id] = { standard: null, varianten: {}, hatStandard: false };
+    const e = schriften[a.id];
+    if (a.variante === null ? e.hatStandard : hat(e.varianten, a.variante)) {
+      meld(a.zeile, "Akzent-Regeln: Unterabschnitt f\u00fcr `" + a.id + (a.variante ? "`, Variante `" + a.variante : "") + "` kommt mehrfach vor");
+      continue;
+    }
+    const rules = leseKontext({ zeile: a.zeile, zeilen: a.zeilen }, meld);
+    if (a.variante === null) { e.hatStandard = true; e.standard = rules; } else e.varianten[a.variante] = rules;
+  }
+  return { schriften, meldungen };
+}
+
+module.exports = { leseZeichenliste, leseDatei, leseThema, leseThemaDatei, pruefeRegeltypen, leseKontext, leseAkzentRegeln, zellen, eingaben, formen, grossKlein };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
