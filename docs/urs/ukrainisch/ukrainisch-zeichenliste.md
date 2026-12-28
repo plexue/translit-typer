@@ -1,6 +1,8 @@
 # Ukrainisch (Kyrillisch), Zeichenliste
 
-Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu. Änderung 2026-12-27 (E11, Entwurf): Zeile 14 ohne `yy`; die Zeilen 36 und 37 sind neu. Änderung 2026-12-27 (ZL-Z13, Entwurf): Der Zusatztext der Zeilen 34 bis 36 steht in der Spalte Begründung; Zeile 37 ist in die Zeilen 37 bis 44 geteilt (ZL-Z10). Änderung 2026-12-27 (ZL-B10, Entwurf): Beispiele der Zeilen 38 und 39 aus slovnyk.ua (Wörterbuch, Eintrag "вити"; keine Erstquelle nach ZL-B12 gesucht), Beispiele der Zeilen 41 bis 44 sind Annahme (ZL-B11).
+Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (Ausschnitt, abgerufen 2026-12-26; Abschnitt Letter names and pronunciation: 33 Buchstaben und Apostroph). Eingabe: Schema `uk`, geändert nach E5 bis E16 in `ukrainisch.md` ("heute"). IPA: phonemisch in Schrägstrichen nach der Quelle (ZL-Z11), Hauptwerte; Nebenwerte der Quelle sind nicht übernommen. Beispiele: Beispielwort der Quelle (Spalte "Example in Ukrainian"); die Eingabeform ist Annahme und nicht mit der Engine berechnet. Alle Zeilen: Entwurf (2026-12-26). Änderung 2026-12-26 (E17): Die Zeilen 31 und 34 haben die Regel "-" (kein Tabellenschlüssel, HS-W5 (1)); Zeile 35 ist neu. Änderung 2026-12-27 (E11, Entwurf): Zeile 14 ohne `yy`; die Zeilen 36 und 37 sind neu. Änderung 2026-12-27 (ZL-Z13, Entwurf): Der Zusatztext der Zeilen 34 bis 36 steht in der Spalte Begründung; Zeile 37 ist in die Zeilen 37 bis 44 geteilt (ZL-Z10). Änderung 2026-12-27 (ZL-B10, Entwurf): Beispiele der Zeilen 38 und 39 aus slovnyk.ua (Wörterbuch, Eintrag "вити"; keine Erstquelle nach ZL-B12 gesucht), Beispiele der Zeilen 41 bis 44 sind Annahme (ZL-B11). Änderung 2026-12-28 (ZL-B9, Entwurf): Die Zeilen 1 bis 44 gehören zum Abschnitt "Kyrillisch (Standard)"; der Abschnitt "Łatynka" folgt am Ende der Datei.
+
+## Kyrillisch (Standard, Schema `uk`)
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -48,3 +50,44 @@ Stand: 2026-12-26. Status: Entwurf. Quelle: Wikipedia (en), Ukrainian alphabet (
 | 42 | ию́ | - | - | `yyú` | - | neu; Akzentform von Zeile 38 nach J13 (E11); Ausgabe: ию plus U+0301; heute: Beispiel Annahme | vyyú = вию́ | Annahme (2026-12-27) |
 | 43 | иє́ | - | - | `yyé` | - | neu; Akzentform von Zeile 39 nach J13 (E11); Ausgabe: иє plus U+0301; heute: Beispiel Annahme | vyyé = виє́ | Annahme (2026-12-27) |
 | 44 | иї́ | - | - | `yyí` | - | neu; Akzentform von Zeile 40 nach J13 (E11); Ausgabe: иї plus U+0301; heute: Beispiel Annahme | vyyí = виї́ | Annahme (2026-12-27) |
+
+## Łatynka (Eingabe, Ausgabe Kyrillisch)
+
+Stand: 2026-12-28. Status: Entwurf. Grundlage: E20 bis E22 in `ukrainisch.md` (Luchuk 2000). Die Ausgabe bleibt Kyrillisch; die Spalte Latein nennt die Łatynka-Schreibung. Die Spalte Eingabe folgt E21 und E22. Weiche Konsonanten: ď ź ľ ń ŕ ś ť ć. Beispiele: aus E22 abgeleitet, nicht mit der Engine berechnet. Nicht übernommen: кс (`x` ergibt in der Łatynka х) und die `yy`-Folgen (kyrillische Eingabe). Beispiel zu E20: `ukrajinśka łatynka` ergibt українська латинка.
+
+| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | А а | /ɑ/ | a | `a` | - | E21 | - | Entwurf (2026-12-28) |
+| 2 | Б б | /b/ | b | `b` | - | E21 | - | Entwurf (2026-12-28) |
+| 3 | В в | /w/, /ʋ/ | v | `v` | - | E21; `w` nicht in E21 und E22 | - | Annahme (2026-12-28) |
+| 4 | Г г | /ɦ/ | h | `h` | - | E21 | - | Entwurf (2026-12-28) |
+| 5 | Ґ ґ | /ɡ/ | g | `g` | - | E21 | - | Entwurf (2026-12-28) |
+| 6 | Д д | /d/, /dʲ/ | d | `d` | - | E21; weich: ď (Zeilen 8, 31, 32, 33) | - | Entwurf (2026-12-28) |
+| 7 | Е е | /ɛ/ | e | `e` | - | E21 | - | Entwurf (2026-12-28) |
+| 8 | Є є | /jɛ/, /ʲɛ/ | je, ie | `je`, `ie`, `e` nach weichem Konsonanten | Kontext, E22 (1), (5) bis (7) | E22 | - | Entwurf (2026-12-28) |
+| 9 | Ж ж | /ʒ/ | ž | `ž` | - | E21 | - | Entwurf (2026-12-28) |
+| 10 | З з | /z/ | z | `z` | - | E21; weich: ź | - | Entwurf (2026-12-28) |
+| 11 | И и | /ɪ̈/, /ɪ/ | y | `y` | - | E21 | - | Entwurf (2026-12-28) |
+| 12 | І і | /i/ | i | `i` | Kontext, E22 (4) | E22; nach hartem Konsonanten | `ti` = ті | Entwurf (2026-12-28) |
+| 13 | Ї ї | /ji/ | ji | `ji` | Kontext, E22 (5), (7) | E22 | - | Entwurf (2026-12-28) |
+| 14 | Й й | /j/ | j | `j` | - | E21; `jo` = йо auch nach Konsonant (E22) | `serjoznyj` = серйозний | Entwurf (2026-12-28) |
+| 15 | К к | /k/ | k | `k` | - | E21 | - | Entwurf (2026-12-28) |
+| 16 | Л л | /l/, /lʲ/ | l | `l` | - | E21; weich: ľ | - | Entwurf (2026-12-28) |
+| 17 | М м | /m/ | m | `m` | - | E21 | - | Entwurf (2026-12-28) |
+| 18 | Н н | /n/, /nʲ/ | n | `n` | - | E21; weich: ń | - | Entwurf (2026-12-28) |
+| 19 | О о | /ɔ/, /o/ | o | `o` | - | E21 | - | Entwurf (2026-12-28) |
+| 20 | П п | /p/ | p | `p` | - | E21 | - | Entwurf (2026-12-28) |
+| 21 | Р р | /r/, /rʲ/ | r | `r` | - | E21; weich: ŕ | - | Entwurf (2026-12-28) |
+| 22 | С с | /s/, /sʲ/ | s | `s` | - | E21; weich: ś | - | Entwurf (2026-12-28) |
+| 23 | Т т | /t/, /tʲ/ | t | `t` | - | E21; weich: ť | - | Entwurf (2026-12-28) |
+| 24 | У у | /u/ | u | `u` | - | E21 | - | Entwurf (2026-12-28) |
+| 25 | Ф ф | /f/ | f | `f` | - | E21 | - | Entwurf (2026-12-28) |
+| 26 | Х х | /x/ | x | `x` | - | E21, E22 (8) | `xovajeťśa` = ховається | Entwurf (2026-12-28) |
+| 27 | Ц ц | /t͡s/, /t͡sʲ/ | c | `c` | - | E21; weich: ć | - | Entwurf (2026-12-28) |
+| 28 | Ч ч | /t͡ʃ/ | č | `č` | - | E21 | - | Entwurf (2026-12-28) |
+| 29 | Ш ш | /ʃ/ | š | `š` | - | E21 | - | Entwurf (2026-12-28) |
+| 30 | Щ щ | /ʃt͡ʃ/ | šč | `šč` | - | E21, E22 (8) | - | Entwurf (2026-12-28) |
+| 31 | Ь ь | /ʲ/ | (weich) | `ď`, `ź`, `ľ`, `ń`, `ŕ`, `ś`, `ť`, `ć` | Kontext, E22 (2), (3) | vor Konsonant und am Wortende; mit `o` = ьо | `ćoho` = цього | Entwurf (2026-12-28) |
+| 32 | Ю ю | /ju/, /ʲu/ | ju, iu | `ju`, `iu`, `u` nach weichem Konsonanten | Kontext, E22 (1), (5) bis (7) | E22 | - | Entwurf (2026-12-28) |
+| 33 | Я я | /jɑ/, /ʲɑ/ | ja, ia | `ja`, `ia`, `a` nach weichem Konsonanten | Kontext, E22 (1), (5) bis (7) | E22 | `sviata` = свята; `tia` = тя; `mjaso` = м’ясо | Entwurf (2026-12-28) |
+| 34 | ’ | - | - | `'`, `’` | - | E22: bleibt unverändert; das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33 | `mjaso` = м’ясо | Entwurf (2026-12-28) |
