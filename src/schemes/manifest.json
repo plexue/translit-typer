@@ -19,8 +19,7 @@
       "id": "uk",
       "label": "Ukrainisch",
       "region": "Osteuropa",
-      "scriptGroup": "Kyrillisch",
-      "builtin": true
+      "scriptGroup": "Kyrillisch"
     },
     {
       "id": "rue",

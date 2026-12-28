@@ -1,0 +1,1009 @@
+{
+  "id": "uk",
+  "label": "Ukrainisch",
+  "region": "Osteuropa",
+  "scriptGroup": "Kyrillisch",
+  "schemaVersion": 1,
+  "bufferUnit": "wort",
+  "map": {
+    "a": "а",
+    "b": "б",
+    "v": "в",
+    "w": "в",
+    "h": "г",
+    "g": "ґ",
+    "d": "д",
+    "e": "е",
+    "zh": "ж",
+    "z": "з",
+    "y": "и",
+    "i": "і",
+    "k": "к",
+    "l": "л",
+    "m": "м",
+    "n": "н",
+    "o": "о",
+    "p": "п",
+    "r": "р",
+    "s": "с",
+    "t": "т",
+    "u": "у",
+    "f": "ф",
+    "kh": "х",
+    "c": "ц",
+    "ch": "ч",
+    "sh": "ш",
+    "shch": "щ",
+    "'": "ь",
+    "\"": "’",
+    "''": "’",
+    "x": "кс",
+    "yy": "ий",
+    "yya": "ия",
+    "yyu": "ию",
+    "yye": "иє",
+    "yyi": "иї",
+    "yyá": "ия́",
+    "yyú": "ию́",
+    "yyé": "иє́",
+    "yyí": "иї́"
+  },
+  "ruleType": 15,
+  "rules": {
+    "sets": {
+      "vokale": "аеєиіїоуюя",
+      "konsonanten": "бвгґджзклмнпрстфхцчшщ",
+      "weich": "дтзсцлн",
+      "labiale": "бпвмф",
+      "davor": "аеєиіїоуюяр^"
+    },
+    "table": {
+      "jo": [
+        {
+          "when": [
+            {
+              "wordStart": true
+            },
+            {
+              "vowelBefore": "vokale"
+            }
+          ],
+          "output": "йо"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "ь"
+            }
+          ],
+          "output": "йо"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "weich"
+            }
+          ],
+          "output": "ьо"
+        },
+        {
+          "output": "йо"
+        }
+      ],
+      "yo": [
+        {
+          "when": [
+            {
+              "wordStart": true
+            },
+            {
+              "vowelBefore": "vokale"
+            }
+          ],
+          "output": "йо"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "ь"
+            }
+          ],
+          "output": "йо"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "weich"
+            }
+          ],
+          "output": "ьо"
+        },
+        {
+          "output": "йо"
+        }
+      ],
+      "j": [
+        {
+          "when": [
+            {
+              "charBefore": "konsonanten"
+            }
+          ],
+          "output": "ь"
+        },
+        {
+          "output": "й"
+        }
+      ],
+      "ya": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’я"
+        },
+        {
+          "output": "я"
+        }
+      ],
+      "ja": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’я"
+        },
+        {
+          "output": "я"
+        }
+      ],
+      "yu": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’ю"
+        },
+        {
+          "output": "ю"
+        }
+      ],
+      "ju": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’ю"
+        },
+        {
+          "output": "ю"
+        }
+      ],
+      "ye": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’є"
+        },
+        {
+          "output": "є"
+        }
+      ],
+      "je": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’є"
+        },
+        {
+          "output": "є"
+        }
+      ],
+      "ie": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’є"
+        },
+        {
+          "output": "є"
+        }
+      ],
+      "yi": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’ї"
+        },
+        {
+          "output": "ї"
+        }
+      ],
+      "ji": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "labiale",
+                "davor"
+              ]
+            }
+          ],
+          "output": "’ї"
+        },
+        {
+          "output": "ї"
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "key": "kyrillisch",
+      "label": "Kyrillisch",
+      "map": {
+        "a": "а",
+        "b": "б",
+        "v": "в",
+        "w": "в",
+        "h": "г",
+        "g": "ґ",
+        "d": "д",
+        "e": "е",
+        "zh": "ж",
+        "z": "з",
+        "y": "и",
+        "i": "і",
+        "k": "к",
+        "l": "л",
+        "m": "м",
+        "n": "н",
+        "o": "о",
+        "p": "п",
+        "r": "р",
+        "s": "с",
+        "t": "т",
+        "u": "у",
+        "f": "ф",
+        "kh": "х",
+        "c": "ц",
+        "ch": "ч",
+        "sh": "ш",
+        "shch": "щ",
+        "'": "ь",
+        "\"": "’",
+        "''": "’",
+        "x": "кс",
+        "yy": "ий",
+        "yya": "ия",
+        "yyu": "ию",
+        "yye": "иє",
+        "yyi": "иї",
+        "yyá": "ия́",
+        "yyú": "ию́",
+        "yyé": "иє́",
+        "yyí": "иї́"
+      },
+      "ruleType": 15,
+      "rules": {
+        "sets": {
+          "vokale": "аеєиіїоуюя",
+          "konsonanten": "бвгґджзклмнпрстфхцчшщ",
+          "weich": "дтзсцлн",
+          "labiale": "бпвмф",
+          "davor": "аеєиіїоуюяр^"
+        },
+        "table": {
+          "jo": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": "йо"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "ь"
+                }
+              ],
+              "output": "йо"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "weich"
+                }
+              ],
+              "output": "ьо"
+            },
+            {
+              "output": "йо"
+            }
+          ],
+          "yo": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": "йо"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "ь"
+                }
+              ],
+              "output": "йо"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "weich"
+                }
+              ],
+              "output": "ьо"
+            },
+            {
+              "output": "йо"
+            }
+          ],
+          "j": [
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "ь"
+            },
+            {
+              "output": "й"
+            }
+          ],
+          "ya": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’я"
+            },
+            {
+              "output": "я"
+            }
+          ],
+          "ja": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’я"
+            },
+            {
+              "output": "я"
+            }
+          ],
+          "yu": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’ю"
+            },
+            {
+              "output": "ю"
+            }
+          ],
+          "ju": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’ю"
+            },
+            {
+              "output": "ю"
+            }
+          ],
+          "ye": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’є"
+            },
+            {
+              "output": "є"
+            }
+          ],
+          "je": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’є"
+            },
+            {
+              "output": "є"
+            }
+          ],
+          "ie": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’є"
+            },
+            {
+              "output": "є"
+            }
+          ],
+          "yi": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’ї"
+            },
+            {
+              "output": "ї"
+            }
+          ],
+          "ji": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "labiale",
+                    "davor"
+                  ]
+                }
+              ],
+              "output": "’ї"
+            },
+            {
+              "output": "ї"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "latynka",
+      "label": "Łatynka",
+      "map": {
+        "a": "а",
+        "b": "б",
+        "v": "в",
+        "w": "в",
+        "h": "г",
+        "g": "ґ",
+        "d": "д",
+        "e": "е",
+        "ž": "ж",
+        "z": "з",
+        "y": "и",
+        "i": "і",
+        "j": "й",
+        "k": "к",
+        "l": "л",
+        "ł": "л",
+        "m": "м",
+        "n": "н",
+        "o": "о",
+        "p": "п",
+        "r": "р",
+        "s": "с",
+        "t": "т",
+        "u": "у",
+        "f": "ф",
+        "x": "х",
+        "c": "ц",
+        "č": "ч",
+        "š": "ш",
+        "šč": "щ"
+      },
+      "ruleType": 15,
+      "rules": {
+        "sets": {
+          "vokale": "аеєиіїоуюя",
+          "konsonanten": "бвгґджзклмнпрстфхцчшщ"
+        },
+        "table": {
+          "ďa": [
+            {
+              "output": "дя"
+            }
+          ],
+          "ďu": [
+            {
+              "output": "дю"
+            }
+          ],
+          "ďe": [
+            {
+              "output": "дє"
+            }
+          ],
+          "ďo": [
+            {
+              "output": "дьо"
+            }
+          ],
+          "ď": [
+            {
+              "output": "дь"
+            }
+          ],
+          "źa": [
+            {
+              "output": "зя"
+            }
+          ],
+          "źu": [
+            {
+              "output": "зю"
+            }
+          ],
+          "źe": [
+            {
+              "output": "зє"
+            }
+          ],
+          "źo": [
+            {
+              "output": "зьо"
+            }
+          ],
+          "ź": [
+            {
+              "output": "зь"
+            }
+          ],
+          "ľa": [
+            {
+              "output": "ля"
+            }
+          ],
+          "ľu": [
+            {
+              "output": "лю"
+            }
+          ],
+          "ľe": [
+            {
+              "output": "лє"
+            }
+          ],
+          "ľo": [
+            {
+              "output": "льо"
+            }
+          ],
+          "ľ": [
+            {
+              "output": "ль"
+            }
+          ],
+          "ńa": [
+            {
+              "output": "ня"
+            }
+          ],
+          "ńu": [
+            {
+              "output": "ню"
+            }
+          ],
+          "ńe": [
+            {
+              "output": "нє"
+            }
+          ],
+          "ńo": [
+            {
+              "output": "ньо"
+            }
+          ],
+          "ń": [
+            {
+              "output": "нь"
+            }
+          ],
+          "ŕa": [
+            {
+              "output": "ря"
+            }
+          ],
+          "ŕu": [
+            {
+              "output": "рю"
+            }
+          ],
+          "ŕe": [
+            {
+              "output": "рє"
+            }
+          ],
+          "ŕo": [
+            {
+              "output": "рьо"
+            }
+          ],
+          "ŕ": [
+            {
+              "output": "рь"
+            }
+          ],
+          "śa": [
+            {
+              "output": "ся"
+            }
+          ],
+          "śu": [
+            {
+              "output": "сю"
+            }
+          ],
+          "śe": [
+            {
+              "output": "сє"
+            }
+          ],
+          "śo": [
+            {
+              "output": "сьо"
+            }
+          ],
+          "ś": [
+            {
+              "output": "сь"
+            }
+          ],
+          "ťa": [
+            {
+              "output": "тя"
+            }
+          ],
+          "ťu": [
+            {
+              "output": "тю"
+            }
+          ],
+          "ťe": [
+            {
+              "output": "тє"
+            }
+          ],
+          "ťo": [
+            {
+              "output": "тьо"
+            }
+          ],
+          "ť": [
+            {
+              "output": "ть"
+            }
+          ],
+          "ća": [
+            {
+              "output": "ця"
+            }
+          ],
+          "ću": [
+            {
+              "output": "цю"
+            }
+          ],
+          "će": [
+            {
+              "output": "цє"
+            }
+          ],
+          "ćo": [
+            {
+              "output": "цьо"
+            }
+          ],
+          "ć": [
+            {
+              "output": "ць"
+            }
+          ],
+          "ja": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": "я"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "’я"
+            },
+            {
+              "output": "я"
+            }
+          ],
+          "ju": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": "ю"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "’ю"
+            },
+            {
+              "output": "ю"
+            }
+          ],
+          "je": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": "є"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "’є"
+            },
+            {
+              "output": "є"
+            }
+          ],
+          "ji": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "vokale"
+                }
+              ],
+              "output": "ї"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "’ї"
+            },
+            {
+              "output": "ї"
+            }
+          ],
+          "ia": [
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "я"
+            },
+            {
+              "output": null
+            }
+          ],
+          "iu": [
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "ю"
+            },
+            {
+              "output": null
+            }
+          ],
+          "ie": [
+            {
+              "when": [
+                {
+                  "charBefore": "konsonanten"
+                }
+              ],
+              "output": "є"
+            },
+            {
+              "output": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "examples": [
+    "é",
+    "ye´",
+    "yi´",
+    "ji´",
+    "yu´",
+    "ju´",
+    "ya´",
+    "ja´",
+    "je",
+    "je´",
+    "jé",
+    "já",
+    "jú",
+    "jí",
+    "ii",
+    "Ii",
+    "II",
+    "i+i",
+    "i\\i",
+    "j+o",
+    "yá",
+    "yú",
+    "yé",
+    "yí",
+    "m´",
+    "'´",
+    "\"´",
+    "myaso",
+    "pyat'",
+    "zdorovya",
+    "solovyi",
+    "pyu",
+    "torfyanyy",
+    "verbya",
+    "mya´so",
+    "b+yuro",
+    "cvyah",
+    "bur\"yan",
+    "iak",
+    "radio",
+    "piesa",
+    "lyon",
+    "syohodni",
+    "vorobjov",
+    "mil'yon",
+    "tr'okh",
+    "serjoznyy",
+    "denj",
+    "vijna",
+    "zv’yazok",
+    "harnyy",
+    "Kyyiv",
+    "vyyty",
+    "vyyavyty",
+    "vyyizd",
+    "shchastya",
+    "schastya",
+    "Maxym",
+    "cybulya",
+    "zv”yazok"
+  ],
+  "notes": "Für Ж, З, Ш, Щ und Ь stammen IPA und Latein aus Wikipedia (en), Ukrainian alphabet (abgerufen 2026-12-26, Ausschnitt). · Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’. · Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen. · Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `\"´` zeigen das (Entwurf, Ausgabe nicht berechnet). · Die Zeichenliste der Łatynka-Variante steht als Abschnitt in `ukrainisch-zeichenliste.md` (ZL-B9, Entwurf, 2026-12-28); die Regeltabelle (Regeltyp 15) der Łatynka steht im Abschnitt Regeln, Unterabschnitt \"Variante `latynka`\" (Entwurf, 2026-12-28)."
+}
