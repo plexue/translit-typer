@@ -265,3 +265,13 @@ test("Gross-/Kleinform: Lisu-Zeichenliste hat keine exakte Eingabe (HS-W5 (4))",
   assert.ok(g.length > 0);
   assert.ok(g.every((x) => x.exakt === false));
 });
+
+test("Themendatei lesen: Variante ohne Unterabschnitt, unbekannter Schluessel, Standardvariante (SS-F43)", () => {
+  const kopf = "- Richtung: links-nach-rechts\n- Variante: `std` (Standard)\n- Variante: `alt` (Alternativ)";
+  const thema2 = (zusatz) => lies2(ersetze(ersetze(THEMA, "- Richtung: links-nach-rechts", kopf), "Ziffer 1 bis 6.", "Ziffer 1 bis 6." + zusatz));
+  const l = leseZeichenliste("# T\n\n## A\n\n" + KOPF + z(1, "`a`", "-") + "\n\n## B\n\n" + KOPF + z(1, "-", "Regeltyp 11 (Ton)") + "\n", "test.md");
+  assert.match(pruefeRegeltypen(thema2(""), l, "thema.md")[0].text, /Variante alt\), aber "#### Variante `alt`" fehlt/);
+  assert.deepEqual(pruefeRegeltypen(thema2("\n\n#### Variante `alt`\n\nText."), l, "thema.md"), []);
+  assert.match(pruefeRegeltypen(thema2("\n\n#### Variante `alt`\n\nT.\n\n#### Variante `x`\n\nT."), l, "thema.md")[0].text, /Variante `x` steht nicht im Kopf/);
+  assert.match(pruefeRegeltypen(thema2("\n\n#### Variante `alt`\n\nT.\n\n#### Variante `std`\n\nT."), l, "thema.md")[0].text, /Standardvariante `std` hat keinen Unterabschnitt/);
+});
