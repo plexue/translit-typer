@@ -229,30 +229,42 @@ function leseParameter(zeilen, nummern, meld) {
 }
 
 function leseRegeln(ab, regeln, meld) {
-  let akt = null;
-  const sammel = [];
+  let akt = null, ziel = null;
+  const buckets = [];
   for (const z of ab.zeilen) {
     const h = /^###\s+(.*?)\s*$/.exec(z.text);
     if (h) {
       const m = /^Regeltyp (\d+) \((.+)\)$/.exec(h[1]);
-      if (!m) { meld(z.zeile, "Regeln: \u00dcberschrift nicht lesbar (erwartet ### Regeltyp <Nr> (<Name>)): " + h[1]); akt = null; continue; }
+      if (!m) { meld(z.zeile, "Regeln: \u00dcberschrift nicht lesbar (erwartet ### Regeltyp <Nr> (<Name>)): " + h[1]); akt = null; ziel = null; continue; }
       const typ = Number(m[1]);
       if (regeln.some((r) => r.typ === typ)) meld(z.zeile, "Regeln: Regeltyp " + typ + " kommt mehrfach vor");
-      akt = { typ, name: m[2], zeile: z.zeile, text: "", parameter: [] };
-      sammel.push({ regel: akt, zeilen: [], nummern: [] });
+      akt = { typ, name: m[2], zeile: z.zeile, text: "", parameter: [], varianten: {} };
+      ziel = { zeilen: [] };
+      buckets.push({ regel: akt, ziel });
       regeln.push(akt);
       continue;
     }
-    if (!z.text.trim()) { if (akt) { const s = sammel[sammel.length - 1]; s.zeilen.push(""); s.nummern.push(z.zeile); } continue; }
+    const v = /^####\s+Variante\s+`([^`]+)`\s*$/.exec(z.text);
+    if (v) {
+      if (!akt) { meld(z.zeile, "Regeln: Variante ohne Regeltyp-\u00dcberschrift: " + z.text.trim()); continue; }
+      if (Object.prototype.hasOwnProperty.call(akt.varianten, v[1])) {
+        meld(z.zeile, "Regeln: Variante `" + v[1] + "` kommt im Regeltyp " + akt.typ + " mehrfach vor");
+        ziel = { zeilen: [] };
+        continue;
+      }
+      ziel = { zeile: z.zeile, zeilen: [] };
+      akt.varianten[v[1]] = ziel;
+      continue;
+    }
+    if (!z.text.trim()) { if (ziel) ziel.zeilen.push({ zeile: z.zeile, text: "" }); continue; }
     if (!akt) { meld(z.zeile, "Regeln: Text ohne Regeltyp-\u00dcberschrift: " + z.text.trim()); continue; }
-    const s = sammel[sammel.length - 1];
-    s.zeilen.push(z.text);
-    s.nummern.push(z.zeile);
+    ziel.zeilen.push({ zeile: z.zeile, text: z.text });
   }
-  for (const s of sammel) {
-    s.regel.text = s.zeilen.join("\n").trim();
-    s.regel.zeilen = s.zeilen.map((t, i) => ({ zeile: s.nummern[i], text: t }));
-    s.regel.parameter = leseParameter(s.zeilen, s.nummern, meld);
+  for (const b of buckets) {
+    const texte = b.ziel.zeilen.map((x) => x.text);
+    b.regel.text = texte.join("\n").trim();
+    b.regel.zeilen = b.ziel.zeilen;
+    b.regel.parameter = leseParameter(texte, b.ziel.zeilen.map((x) => x.zeile), meld);
   }
 }
 
@@ -347,8 +359,9 @@ function leseKontext(regel, meld) {
       if (schlecht.length) { fehler(z.zeile, "Bedingung nicht lesbar: " + schlecht.join(" oder ")); continue; }
       fall.when = when;
     }
-    const out = kontextAusgabe(c[3]);
-    if (out === null) { fehler(z.zeile, "Ausgabe nicht lesbar: " + c[3]); continue; }
+    const nein = c[3] === "nicht anwenden";
+    const out = nein ? null : kontextAusgabe(c[3]);
+    if (out === null && !nein) { fehler(z.zeile, "Ausgabe nicht lesbar: " + c[3]); continue; }
     fall.output = out;
     for (const k of keys) table[k].push(JSON.parse(JSON.stringify(fall)));
   }
@@ -411,6 +424,21 @@ function pruefeRegeltypen(thema, liste, datei) {
       if (z.regel.art !== "regeltyp" || vorhanden.has(z.regel.typ) || gemeldet.has(z.regel.typ)) continue;
       gemeldet.add(z.regel.typ);
       meldungen.push({ datei, zeile: 1, text: "Regeltyp " + z.regel.typ + " steht in der Zeichenliste (Zeile " + z.zeile + "), aber \"### Regeltyp " + z.regel.typ + "\" fehlt im Abschnitt Regeln" });
+    }
+  }
+  const keys = thema.kopf.varianten.map((x) => x.key);
+  liste.varianten.forEach((v, i) => {
+    if (i === 0 || !keys[i]) return;
+    for (const typ of new Set(v.zeilen.filter((z) => z.regel.art === "regeltyp").map((z) => z.regel.typ))) {
+      const r = thema.regeln.find((x) => x.typ === typ);
+      if (r && !hat(r.varianten, keys[i])) meldungen.push({ datei, zeile: r.zeile, text: "Regeltyp " + typ + " steht in der Zeichenliste (Variante " + keys[i] + "), aber \"#### Variante `" + keys[i] + "`\" fehlt im Regeltyp " + typ });
+    }
+  });
+  for (const r of thema.regeln) {
+    for (const k of Object.keys(r.varianten)) {
+      const zeile = r.varianten[k].zeile || r.zeile;
+      if (keys.length && k === keys[0]) meldungen.push({ datei, zeile, text: "Regeltyp " + r.typ + ": Die Standardvariante `" + k + "` hat keinen Unterabschnitt (SS-F43)" });
+      else if (!keys.includes(k)) meldungen.push({ datei, zeile, text: "Regeltyp " + r.typ + ": Variante `" + k + "` steht nicht im Kopf" });
     }
   }
   return meldungen;
