@@ -25,3 +25,4 @@ Widersprüche:
 | F5 | Welche Zeichen gelten für Hakka `v` und `ng`: ㄪ und ㄫ (Bopomofo-Block) oder 万 und 兀 (amtlich)? | ㄪ und ㄫ (E9) | geklärt (Nutzer, Option A, 2026-12-28) |
 | F6 | Wie bildet die Hakka-Tonschreibung die Tonklassen der Dialekte ab? | Zweiter Schalter "Dialekt", Ziffern nach Spaltenfolge je Dialekt (E10) | geklärt (Nutzer, Option A, 2026-12-28) |
 | F7 | Welche Zeichen setzt die Hakka-Ausgabe für die Töne? | Tonmarke des Dialekts hinter die Silbe (E11) | geklärt (Nutzer, Option A, 2026-12-28) |
+| F8 | Welches Zeichen ergibt Taiwanesisch `o`: ㄜ (englische Quelle) oder ㄛ (Ministerium)? | ㄜ (T26) | geklärt (Nutzer, Option A, 2026-12-28) |
