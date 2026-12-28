@@ -62,7 +62,11 @@
       "konsonanten": "бвгґджзклмнпрстфхцчшщ",
       "weich": "дтзсцлн",
       "labiale": "бпвмф",
-      "davor": "аеєиіїоуюяр^"
+      "davor": "аеєиіїоуюяр^",
+      "akzvokale": "аеєиіїоуюя",
+      "akzweich": "дтзсцлн",
+      "akzlabiale": "бпвмф",
+      "akzdavor": "аеєиіїоуюяр^"
     },
     "table": {
       "jo": [
@@ -341,6 +345,280 @@
         {
           "output": "ї"
         }
+      ],
+      "´": [
+        {
+          "when": [
+            {
+              "vowelBefore": "akzvokale"
+            }
+          ],
+          "output": "́"
+        }
+      ],
+      "jó": [
+        {
+          "when": [
+            {
+              "wordStart": true
+            },
+            {
+              "vowelBefore": "akzvokale"
+            }
+          ],
+          "output": "йо́"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "ь"
+            }
+          ],
+          "output": "йо́"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "akzweich"
+            }
+          ],
+          "output": "ьо́"
+        },
+        {
+          "output": "йо́"
+        }
+      ],
+      "yó": [
+        {
+          "when": [
+            {
+              "wordStart": true
+            },
+            {
+              "vowelBefore": "akzvokale"
+            }
+          ],
+          "output": "йо́"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "ь"
+            }
+          ],
+          "output": "йо́"
+        },
+        {
+          "when": [
+            {
+              "charBefore": "akzweich"
+            }
+          ],
+          "output": "ьо́"
+        },
+        {
+          "output": "йо́"
+        }
+      ],
+      "yá": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’я́"
+        },
+        {
+          "output": "я́"
+        }
+      ],
+      "já": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’я́"
+        },
+        {
+          "output": "я́"
+        }
+      ],
+      "iá": [
+        {
+          "when": [
+            {
+              "vowelBefore": "akzvokale"
+            }
+          ],
+          "output": null
+        },
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’я́"
+        },
+        {
+          "output": "я́"
+        }
+      ],
+      "yú": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’ю́"
+        },
+        {
+          "output": "ю́"
+        }
+      ],
+      "jú": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’ю́"
+        },
+        {
+          "output": "ю́"
+        }
+      ],
+      "iú": [
+        {
+          "when": [
+            {
+              "vowelBefore": "akzvokale"
+            }
+          ],
+          "output": null
+        },
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’ю́"
+        },
+        {
+          "output": "ю́"
+        }
+      ],
+      "yé": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’є́"
+        },
+        {
+          "output": "є́"
+        }
+      ],
+      "jé": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’є́"
+        },
+        {
+          "output": "є́"
+        }
+      ],
+      "ié": [
+        {
+          "when": [
+            {
+              "vowelBefore": "akzvokale"
+            }
+          ],
+          "output": null
+        },
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’є́"
+        },
+        {
+          "output": "є́"
+        }
+      ],
+      "yí": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’ї́"
+        },
+        {
+          "output": "ї́"
+        }
+      ],
+      "jí": [
+        {
+          "when": [
+            {
+              "charsBefore": [
+                "akzlabiale",
+                "akzdavor"
+              ]
+            }
+          ],
+          "output": "’ї́"
+        },
+        {
+          "output": "ї́"
+        }
       ]
     }
   },
@@ -405,7 +683,11 @@
           "konsonanten": "бвгґджзклмнпрстфхцчшщ",
           "weich": "дтзсцлн",
           "labiale": "бпвмф",
-          "davor": "аеєиіїоуюяр^"
+          "davor": "аеєиіїоуюяр^",
+          "akzvokale": "аеєиіїоуюя",
+          "akzweich": "дтзсцлн",
+          "akzlabiale": "бпвмф",
+          "akzdavor": "аеєиіїоуюяр^"
         },
         "table": {
           "jo": [
@@ -684,6 +966,280 @@
             {
               "output": "ї"
             }
+          ],
+          "´": [
+            {
+              "when": [
+                {
+                  "vowelBefore": "akzvokale"
+                }
+              ],
+              "output": "́"
+            }
+          ],
+          "jó": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "akzvokale"
+                }
+              ],
+              "output": "йо́"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "ь"
+                }
+              ],
+              "output": "йо́"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "akzweich"
+                }
+              ],
+              "output": "ьо́"
+            },
+            {
+              "output": "йо́"
+            }
+          ],
+          "yó": [
+            {
+              "when": [
+                {
+                  "wordStart": true
+                },
+                {
+                  "vowelBefore": "akzvokale"
+                }
+              ],
+              "output": "йо́"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "ь"
+                }
+              ],
+              "output": "йо́"
+            },
+            {
+              "when": [
+                {
+                  "charBefore": "akzweich"
+                }
+              ],
+              "output": "ьо́"
+            },
+            {
+              "output": "йо́"
+            }
+          ],
+          "yá": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’я́"
+            },
+            {
+              "output": "я́"
+            }
+          ],
+          "já": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’я́"
+            },
+            {
+              "output": "я́"
+            }
+          ],
+          "iá": [
+            {
+              "when": [
+                {
+                  "vowelBefore": "akzvokale"
+                }
+              ],
+              "output": null
+            },
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’я́"
+            },
+            {
+              "output": "я́"
+            }
+          ],
+          "yú": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’ю́"
+            },
+            {
+              "output": "ю́"
+            }
+          ],
+          "jú": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’ю́"
+            },
+            {
+              "output": "ю́"
+            }
+          ],
+          "iú": [
+            {
+              "when": [
+                {
+                  "vowelBefore": "akzvokale"
+                }
+              ],
+              "output": null
+            },
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’ю́"
+            },
+            {
+              "output": "ю́"
+            }
+          ],
+          "yé": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’є́"
+            },
+            {
+              "output": "є́"
+            }
+          ],
+          "jé": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’є́"
+            },
+            {
+              "output": "є́"
+            }
+          ],
+          "ié": [
+            {
+              "when": [
+                {
+                  "vowelBefore": "akzvokale"
+                }
+              ],
+              "output": null
+            },
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’є́"
+            },
+            {
+              "output": "є́"
+            }
+          ],
+          "yí": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’ї́"
+            },
+            {
+              "output": "ї́"
+            }
+          ],
+          "jí": [
+            {
+              "when": [
+                {
+                  "charsBefore": [
+                    "akzlabiale",
+                    "akzdavor"
+                  ]
+                }
+              ],
+              "output": "’ї́"
+            },
+            {
+              "output": "ї́"
+            }
           ]
         }
       }
@@ -728,7 +1284,8 @@
       "rules": {
         "sets": {
           "vokale": "аеєиіїоуюя",
-          "konsonanten": "бвгґджзклмнпрстфхцчшщ"
+          "konsonanten": "бвгґджзклмнпрстфхцчшщ",
+          "akzvokale": "аеєиіїоуюя"
         },
         "table": {
           "ďa": [
@@ -1064,6 +1621,16 @@
             },
             {
               "output": null
+            }
+          ],
+          "´": [
+            {
+              "when": [
+                {
+                  "vowelBefore": "akzvokale"
+                }
+              ],
+              "output": "́"
             }
           ]
         }

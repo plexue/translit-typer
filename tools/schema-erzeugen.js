@@ -1,6 +1,6 @@
 "use strict";
 const fs = require("fs"), path = require("path");
-const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein, leseKontext } = require("./urs-lesen.js");
+const { leseThemaDatei, leseDatei, pruefeRegeltypen, grossKlein, leseKontext, leseAkzentRegeln } = require("./urs-lesen.js");
 
 const SCHEMA_VERSION = 1;
 const root = path.join(__dirname, "..");
@@ -149,7 +149,7 @@ function baueTabelle(abschnitt, holeRegel, meld, zusatz = []) {
   return { map, ruleType, rules };
 }
 
-function erzeugeSchema(thema, liste, zusatz = []) {
+function erzeugeSchema(thema, liste, zusatz = [], akzent = null) {
   const meldungen = [];
   const meld = (zeile, text) => meldungen.push({ zeile, text });
   const kopf = thema.kopf;
@@ -175,10 +175,25 @@ function erzeugeSchema(thema, liste, zusatz = []) {
     return r.varianten[key];
   };
   const standard = liste.varianten.length ? baueTabelle(liste.varianten[0], regelStandard, meld, zusatz) : { map: {}, ruleType: null, rules: null };
+  if (akzent) {
+    const namen = keys.map((x) => x.key);
+    for (const k of Object.keys(akzent.varianten)) {
+      if (!namen.includes(k)) meld(1, "Akzentdatei: Variante `" + k + "` steht nicht im Kopf (SS-F43)");
+      else if (k === namen[0]) meld(1, "Akzentdatei: Die Standardvariante `" + k + "` hat keinen eigenen Unterabschnitt (SS-F43)");
+    }
+    if (akzent.standard) {
+      if (standard.ruleType !== 15) meld(1, "Akzentdatei: Die Themendatei hat keinen Regeltyp 15 f\u00fcr die Standardvariante (SS-F39)");
+      else standard.rules = fuehreZusammen(standard.rules, akzent.standard, meld, "Standardvariante");
+    }
+  }
   const varianten = [];
   if (keys.length && liste.varianten.length === keys.length) {
     keys.forEach((k, i) => {
       const t = i === 0 ? standard : baueTabelle(liste.varianten[i], regelVariante(k.key), meld);
+      if (i > 0 && akzent && hat(akzent.varianten, k.key) && akzent.varianten[k.key]) {
+        if (t.ruleType !== 15) meld(1, "Akzentdatei: Die Themendatei hat keinen Regeltyp 15 f\u00fcr die Variante " + k.key + " (SS-F39)");
+        else t.rules = fuehreZusammen(t.rules, akzent.varianten[k.key], meld, "Variante " + k.key);
+      }
       const eintrag = { key: k.key, label: k.name, map: JSON.parse(JSON.stringify(t.map)) };
       if (t.ruleType !== null) { eintrag.ruleType = t.ruleType; eintrag.rules = JSON.parse(JSON.stringify(t.rules)); }
       varianten.push(eintrag);
@@ -217,6 +232,32 @@ function akzentZeilen(id) {
   return { zeilen: [].concat(...tabellen.map((v) => v.zeilen)), meldungen };
 }
 
+const AKZENT_REGELN_DATEI = path.join(root, "docs", "urs", "akzent-slawisch", "akzent-slawisch.md");
+
+function akzentRegeln(id) {
+  if (!AKZENT_IDS.includes(id)) return { standard: null, varianten: {}, meldungen: [] };
+  if (!fs.existsSync(AKZENT_REGELN_DATEI)) return { standard: null, varianten: {}, meldungen: [{ datei: AKZENT_REGELN_DATEI, zeile: 1, text: "Akzentdatei fehlt (SS-F39)" }] };
+  const r = leseAkzentRegeln(fs.readFileSync(AKZENT_REGELN_DATEI, "utf8"), AKZENT_REGELN_DATEI, [id]);
+  const e = hat(r.schriften, id) ? r.schriften[id] : null;
+  const meldungen = r.meldungen.slice();
+  if (!e) meldungen.push({ datei: AKZENT_REGELN_DATEI, zeile: 1, text: "Akzentdatei: Unterabschnitt \"#### `" + id + "`\" fehlt (SS-F39)" });
+  return { standard: e ? e.standard : null, varianten: e ? e.varianten : {}, meldungen };
+}
+
+function fuehreZusammen(rules, akz, meld, wo) {
+  if (!rules || !akz) return rules;
+  const sets = Object.assign({}, rules.sets), table = Object.assign({}, rules.table);
+  for (const k of Object.keys(akz.sets)) {
+    if (hat(sets, k)) meld(1, "Akzentdatei: Menge `" + k + "` steht auch in der Themendatei (E36, " + wo + ")");
+    else sets[k] = akz.sets[k];
+  }
+  for (const k of Object.keys(akz.table)) {
+    if (hat(table, k)) meld(1, "Akzentdatei: Schl\u00fcssel `" + k + "` steht auch in der Themendatei (E36, " + wo + ")");
+    else table[k] = akz.table[k];
+  }
+  return { sets, table };
+}
+
 function erzeugeDatei(themaPfad) {
   const thema = leseThemaDatei(themaPfad);
   const listePfad = themaPfad.replace(/\.md$/, "-zeichenliste.md");
@@ -228,7 +269,9 @@ function erzeugeDatei(themaPfad) {
   } else meldungen.push({ datei: listePfad, zeile: 1, text: "Zeichenliste fehlt" });
   const az = akzentZeilen(thema.kopf.schemaIds.length === 1 ? thema.kopf.schemaIds[0].id : "");
   meldungen.push(...az.meldungen);
-  const r = erzeugeSchema(thema, liste, az.zeilen);
+  const ar = akzentRegeln(thema.kopf.schemaIds.length === 1 ? thema.kopf.schemaIds[0].id : "");
+  meldungen.push(...ar.meldungen);
+  const r = erzeugeSchema(thema, liste, az.zeilen, ar);
   for (const m of r.meldungen) meldungen.push({ datei: themaPfad, zeile: m.zeile, text: m.text });
   return { thema, liste, schema: r.schema, meldungen };
 }

@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { dir } = require("./_helpers");
-const { leseThema, leseZeichenliste } = require(path.join(dir, "tools", "urs-lesen.js"));
+const { leseThema, leseZeichenliste, leseAkzentRegeln } = require(path.join(dir, "tools", "urs-lesen.js"));
 const { erzeugeSchema, erzeugeDatei, serialisiere, markdownReserviert } = require(path.join(dir, "tools", "schema-erzeugen.js"));
 
 const KOPF = "| Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begr\u00fcndung | Beispiel | Status |\n|---|---|---|---|---|---|---|---|---|\n";
@@ -441,7 +441,7 @@ function ausgabeZelle(zelle) {
   return out;
 }
 
-const UK_AKZENT_EINGABEN = ["ye\u00b4", "yi\u00b4", "ji\u00b4", "yu\u00b4", "ju\u00b4", "ya\u00b4", "ja\u00b4", "je\u00b4", "j\u00e9", "j\u00e1", "j\u00fa", "j\u00ed", "mya\u00b4so", "pi\u00e9sa"];
+const UK_AKZENT_EINGABEN = [];
 const UK_WIDERSPRUCH_EINGABEN = [];
 
 test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich (SS-F31, SS-F39, SS-F41)", () => {
@@ -486,4 +486,53 @@ test("Schema erzeugen: Zusatzzeilen mit vorhandener Eingabe oder Regel werden ge
   const l = listeV([zeile(1, "X", "`x`", "-")], [zeile(1, "X", "`x`", "-")]);
   assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN }), l, akzentZusatz(zeile(1, "Y", "`x`", "-"))), /Akzent-Zeichenliste/));
   assert.ok(treffer(erzeugeSchema(thema({ kopf: VARIANTEN }), l, akzentZusatz(zeile(1, "T", "-", "Regeltyp 15 (Kontextfunktion)"))), /nur direkte Zeilen/));
+});
+
+const AKZ_TEXT = ["# Akzente", "", "## Teil 1", "", "### Offene Punkte", "", "- x", "", "## Regeln", "", "### Regeltyp 15 (Kontextfunktion)", "", "Stand: Test.", "",
+  "#### `tst`", "", "Mengen (`sets`): `akzv` = a e.", "", "| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |", "|---|---|---|---|", "| `\u00b4` (U+00B4) | 1 | `vowelBefore` = `akzv` | U+0301 |", "",
+  "#### `tst`, Variante `alt`", "", "Mengen (`sets`): `akzv` = i o.", "", "| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |", "|---|---|---|---|", "| `\u00b4` (U+00B4) | 1 | `vowelBefore` = `akzv` | U+0301 |", ""].join("\n");
+const AKZ_FALL = [{ when: [{ vowelBefore: "akzv" }], output: "\u0301" }];
+
+test("Akzentregeln lesen: Standard und Variante getrennt (SS-F39, SS-F43)", () => {
+  const r = leseAkzentRegeln(AKZ_TEXT, "akzent.md");
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.schriften.tst.standard, { sets: { akzv: "ae" }, table: { "\u00b4": AKZ_FALL } });
+  assert.deepEqual(r.schriften.tst.varianten.alt, { sets: { akzv: "io" }, table: { "\u00b4": AKZ_FALL } });
+  assert.ok(leseAkzentRegeln(AKZ_TEXT.replace("#### `tst`, Variante `alt`", "#### tst alt"), "a.md").meldungen.length > 0);
+});
+
+test("Schema erzeugen: Akzentregeln stehen hinter den Regeln der Themendatei (SS-F39)", () => {
+  const akz = leseAkzentRegeln(AKZ_TEXT, "akzent.md").schriften.tst;
+  const r = erzeugeSchema(thema({ regeln: REGELN15 }), mitKontext(), [], { standard: akz.standard, varianten: {} });
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(r.schema.rules.sets, { v: "ae", akzv: "ae" });
+  assert.deepEqual(Object.keys(r.schema.rules.table), ["ja", "\u00b4"]);
+  const doppelt = erzeugeSchema(thema({ regeln: REGELN15 }), mitKontext(), [], { standard: { sets: {}, table: { ja: [{ output: "Z" }] } }, varianten: {} });
+  assert.ok(doppelt.schema === null && doppelt.meldungen.some((m) => /E36/.test(m.text)));
+});
+
+test("Schema erzeugen: Akzentregeln je Variante getrennt (SS-F43, E39)", () => {
+  const akz = leseAkzentRegeln(AKZ_TEXT, "akzent.md").schriften.tst;
+  const r = erzeugeSchema(thema({ kopf: VARIANTEN, regeln: REGELN15V }), mitKontextV(), [], { standard: null, varianten: { alt: akz.varianten.alt } });
+  assert.deepEqual(r.meldungen, []);
+  assert.ok(!("\u00b4" in r.schema.rules.table) && !("\u00b4" in r.schema.variants[0].rules.table));
+  assert.deepEqual(Object.keys(r.schema.variants[1].rules.table), ["ja", "\u00b4"]);
+});
+
+test("uk: Akzentregeln hinter der Themendatei, latynka nur mit \u00b4 (SS-F39, E39)", () => {
+  const s = JSON.parse(fs.readFileSync(ukJson, "utf8"));
+  const std = Object.keys(s.rules.table);
+  assert.ok(std.indexOf("\u00b4") > std.indexOf("yi") && std.indexOf("j\u00f3") > std.indexOf("yi"));
+  assert.deepEqual(s.variants[0].rules, s.rules);
+  const lat = s.variants[1].rules, lk = Object.keys(lat.table);
+  assert.equal(lk[lk.length - 1], "\u00b4");
+  assert.ok(!("j\u00e1" in lat.table) && !("y\u00e1" in lat.table));
+});
+
+test("Akzentregeln lesen: nur die genannten Schema-Ids werden gelesen (SS-F39)", () => {
+  const mitBg = AKZ_TEXT + "\n#### `bg`\n\n| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |\n|---|---|---|---|\n| `` ` `` (U+0060) | 1 | (immer) | U+0300 |\n";
+  const nur = leseAkzentRegeln(mitBg, "akzent.md", ["tst"]);
+  assert.deepEqual(nur.meldungen, []);
+  assert.ok(!("bg" in nur.schriften));
+  assert.ok(leseAkzentRegeln(mitBg, "akzent.md").meldungen.length > 0);
 });
