@@ -1,13 +1,92 @@
 # Bopomofo: Zeichenliste
 
-Datum: 2026-12-28. Issue: #628. Status: Taiwanesisch (T1 bis T55), Hakka (H1 bis H51) und Kantonesisch (K1 bis K85) im Entwurf; Mandarin: Zeilen folgen. Spalten nach `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10); Sprachen nach ZL-B9 (volle Tabelle je Abschnitt). Quellen der Beispiele: je Abschnitt.
+Datum: 2026-12-28. Issue: #628. Status: Taiwanesisch (T1 bis T55), Hakka (H1 bis H51), Kantonesisch (K1 bis K85) und Mandarin (M1 bis M69) im Entwurf. Spalten nach `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10); Sprachen nach ZL-B9 (volle Tabelle je Abschnitt). Quellen der Beispiele: je Abschnitt.
 
 ## Mandarin (`bopo`)
 
-Quellen: Code `src/31-bopomofo-lisu.js`. Zeilen folgen.
+Quellen: Code `src/31-bopomofo-lisu.js` (vollständig gelesen); Bildungsministerium, 國語注音符號手冊; en.wikipedia.org, Bopomofo; zh.wikipedia.org, 注音符號; homeinmists.com, 漢語拼音與注音符號基本規則對照表; classmori.com, 注音符號表 (alle Ausschnitt). Eingabe: Pinyin mit Tonziffern 0 bis 5 oder Tonzeichen; `ü` auch als `v`, `u:` oder mit Trema. Status: Entwurf. Beispielwörter und Pinyin-Lesungen: Annahme (ZL-B11). IPA-Werte ohne Beleg im Ausschnitt: Annahme (ZL-Z4).
+
+Regeln für alle Zeilen:
+
+- `y` und `w` am Silbenanfang stehen für `i`, `u` und `ü` (`yi` ergibt ㄧ, `wu` ergibt ㄨ, `yu` ergibt ㄩ); Schreibweisen siehe Spalte Eingabe.
+- Nach `j`, `q`, `x` steht `u` für `ü` (`ju` ergibt ㄐㄩ).
+- Nach `zh`, `ch`, `sh`, `r`, `z`, `c`, `s` ergibt `i` allein kein Zeichen (Leerreim), die Silbe besteht nur aus dem Anlaut (`zhi` ergibt ㄓ).
+- `nue` und `lue` ergeben keine Umschrift; `nüe` und `lüe` ergeben ㄋㄩㄝ und ㄌㄩㄝ.
+- `er` nach einem Anlaut ergibt keine Umschrift.
+- Der Apostroph und der Backslash trennen Silben und erscheinen nicht in der Ausgabe.
+- Ton 1 und Ton 0 haben kein Zeichen; die Tonzeichen ˊ, ˇ, ˋ stehen hinter der Silbe, ˙ (Ton 5) steht vor der Silbe (Querschrift; Vertikalschrift nicht umgesetzt).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
+| M1 | ㄅ | [p] | b | `b` | | Quelle: Handbuch | `ba4` ergibt ㄅㄚˋ; `bei3` ergibt ㄅㄟˇ | Entwurf |
+| M2 | ㄆ | [pʰ] | p | `p` | | Quelle: Handbuch | `pi2` ergibt ㄆㄧˊ; `peng2` ergibt ㄆㄥˊ | Entwurf |
+| M3 | ㄇ | [m] | m | `m` | | Quelle: Handbuch | `ma1` ergibt ㄇㄚ; `mi3` ergibt ㄇㄧˇ | Entwurf |
+| M4 | ㄈ | [f] | f | `f` | | Quelle: Handbuch | `fei1` ergibt ㄈㄟ; `fang4` ergibt ㄈㄤˋ | Entwurf |
+| M5 | ㄉ | [t] | d | `d` | | Quelle: Handbuch | `da4` ergibt ㄉㄚˋ; `dong1` ergibt ㄉㄨㄥ | Entwurf |
+| M6 | ㄊ | [tʰ] | t | `t` | | Quelle: Handbuch | `tian1` ergibt ㄊㄧㄢ; `ta1` ergibt ㄊㄚ | Entwurf |
+| M7 | ㄋ | [n] | n | `n` | | Quelle: Handbuch | `ni3` ergibt ㄋㄧˇ; `nian2` ergibt ㄋㄧㄢˊ | Entwurf |
+| M8 | ㄌ | [l] | l | `l` | | Quelle: Handbuch | `lai2` ergibt ㄌㄞˊ; `lv4` ergibt ㄌㄩˋ | Entwurf |
+| M9 | ㄍ | [k] | g | `g` | | Quelle: Handbuch | `guo2` ergibt ㄍㄨㄛˊ; `gao1` ergibt ㄍㄠ | Entwurf |
+| M10 | ㄎ | [kʰ] | k | `k` | | Quelle: Handbuch | `kan4` ergibt ㄎㄢˋ; `kai1` ergibt ㄎㄞ | Entwurf |
+| M11 | ㄏ | [x] | h | `h` | | Quelle: Handbuch | `hao3` ergibt ㄏㄠˇ; `hua1` ergibt ㄏㄨㄚ | Entwurf |
+| M12 | ㄐ | [tɕ] | j | `j` | | Quelle: Handbuch | `ji1` ergibt ㄐㄧ; `jun1` ergibt ㄐㄩㄣ | Entwurf |
+| M13 | ㄑ | [tɕʰ] | q | `q` | | Quelle: Handbuch | `qi2` ergibt ㄑㄧˊ; `quan2` ergibt ㄑㄩㄢˊ | Entwurf |
+| M14 | ㄒ | [ɕ] | x | `x` | | Quelle: Handbuch | `xie4` ergibt ㄒㄧㄝˋ; `xue2` ergibt ㄒㄩㄝˊ | Entwurf |
+| M15 | ㄓ | [ʈʂ] | zh | `zh` | | Quelle: Handbuch | `zhong1` ergibt ㄓㄨㄥ; `zhi1` ergibt ㄓ | Entwurf |
+| M16 | ㄔ | [ʈʂʰ] | ch | `ch` | | Quelle: Handbuch | `chi1` ergibt ㄔ; `chuan2` ergibt ㄔㄨㄢˊ | Entwurf |
+| M17 | ㄕ | [ʂ] | sh | `sh` | | Quelle: Handbuch | `shi4` ergibt ㄕˋ; `shui3` ergibt ㄕㄨㄟˇ | Entwurf |
+| M18 | ㄖ | [ɻ] | r | `r` | | Quelle: Handbuch | `ren2` ergibt ㄖㄣˊ; `ri4` ergibt ㄖˋ | Entwurf |
+| M19 | ㄗ | [ts] | z | `z` | | Quelle: Handbuch | `zi4` ergibt ㄗˋ; `zou3` ergibt ㄗㄡˇ | Entwurf |
+| M20 | ㄘ | [tsʰ] | c | `c` | | Quelle: Handbuch | `cai4` ergibt ㄘㄞˋ; `ci2` ergibt ㄘˊ | Entwurf |
+| M21 | ㄙ | [s] | s | `s` | | Quelle: Handbuch | `san1` ergibt ㄙㄢ; `si4` ergibt ㄙˋ | Entwurf |
+| M22 | ㄚ | [a] | a | `a` | | Quelle: Handbuch | `a1` ergibt ㄚ; `ma1` ergibt ㄇㄚ | Entwurf |
+| M23 | ㄛ | [o] | o | `o` | | Quelle: Handbuch | `bo1` ergibt ㄅㄛ; `po3` ergibt ㄆㄛˇ | Entwurf |
+| M24 | ㄜ | [ɤ] | e | `e` | | Quelle: Handbuch | `he2` ergibt ㄏㄜˊ; `ge1` ergibt ㄍㄜ | Entwurf |
+| M25 | ㄝ | [ɛ] | ê | `ê` | | Quelle: Handbuch | `ê2` ergibt ㄝˊ | Entwurf |
+| M26 | ㄞ | [aɪ̯] | ai | `ai` | | Quelle: Handbuch | `ai4` ergibt ㄞˋ; `lai2` ergibt ㄌㄞˊ | Entwurf |
+| M27 | ㄟ | [eɪ̯] | ei | `ei` | | Quelle: Handbuch | `bei3` ergibt ㄅㄟˇ; `fei1` ergibt ㄈㄟ | Entwurf |
+| M28 | ㄠ | [ɑʊ̯] | ao | `ao` | | Quelle: Handbuch | `hao3` ergibt ㄏㄠˇ; `gao1` ergibt ㄍㄠ | Entwurf |
+| M29 | ㄡ | [oʊ̯] | ou | `ou` | | Quelle: Handbuch | `zou3` ergibt ㄗㄡˇ; `dou1` ergibt ㄉㄡ | Entwurf |
+| M30 | ㄢ | [an] | an | `an` | | Quelle: Handbuch | `kan4` ergibt ㄎㄢˋ; `san1` ergibt ㄙㄢ | Entwurf |
+| M31 | ㄣ | [ən] | en | `en` | | Quelle: Handbuch | `ren2` ergibt ㄖㄣˊ; `men2` ergibt ㄇㄣˊ | Entwurf |
+| M32 | ㄤ | [ɑŋ] | ang | `ang` | | Quelle: Handbuch | `fang4` ergibt ㄈㄤˋ; `chang2` ergibt ㄔㄤˊ | Entwurf |
+| M33 | ㄥ | [əŋ] | eng | `eng` | | Quelle: Handbuch | `peng2` ergibt ㄆㄥˊ; `feng1` ergibt ㄈㄥ | Entwurf |
+| M34 | ㄦ | [ɚ] | er | `er` | nur ohne Anlaut | Quelle: Handbuch | `er2` ergibt ㄦˊ; `er3` ergibt ㄦˇ | Entwurf |
+| M35 | ㄧ | [i] | i | `i`, `yi` | | Quelle: Handbuch | `yi1` ergibt ㄧ; `ni3` ergibt ㄋㄧˇ | Entwurf |
+| M36 | ㄧㄚ | [i̯a] | ia | `ia`, `ya` | | Quelle: Handbuch | `ya2` ergibt ㄧㄚˊ; `jia1` ergibt ㄐㄧㄚ | Entwurf |
+| M37 | ㄧㄛ | [i̯o] | io | `io`, `yo` | | Quelle: Handbuch | `yo1` ergibt ㄧㄛ | Entwurf |
+| M38 | ㄧㄝ | [i̯ɛ] | ie | `ie`, `ye` | | Quelle: Handbuch | `ye3` ergibt ㄧㄝˇ; `xie4` ergibt ㄒㄧㄝˋ | Entwurf |
+| M39 | ㄧㄞ | [i̯aɪ̯] | iai | `iai`, `yai` | im Code bisher nicht vorhanden | Quelle: en.wikipedia, 小森課堂; Ergänzung | `yai2` ergibt ㄧㄞˊ (崖) | Entwurf |
+| M40 | ㄧㄠ | [i̯ɑʊ̯] | iao | `iao`, `yao` | | Quelle: Handbuch | `yao4` ergibt ㄧㄠˋ; `xiao3` ergibt ㄒㄧㄠˇ | Entwurf |
+| M41 | ㄧㄡ | [i̯oʊ̯] | iu | `iu`, `iou`, `you` | | Quelle: Handbuch | `you3` ergibt ㄧㄡˇ; `liu2` ergibt ㄌㄧㄡˊ | Entwurf |
+| M42 | ㄧㄢ | [i̯ɛn] | ian | `ian`, `yan` | | Quelle: Handbuch | `yan2` ergibt ㄧㄢˊ; `tian1` ergibt ㄊㄧㄢ | Entwurf |
+| M43 | ㄧㄣ | [in] | in | `in`, `yin` | | Quelle: Handbuch | `yin1` ergibt ㄧㄣ; `xin1` ergibt ㄒㄧㄣ | Entwurf |
+| M44 | ㄧㄤ | [i̯ɑŋ] | iang | `iang`, `yang` | | Quelle: Handbuch | `yang2` ergibt ㄧㄤˊ; `xiang1` ergibt ㄒㄧㄤ | Entwurf |
+| M45 | ㄧㄥ | [iŋ] | ing | `ing`, `ying` | | Quelle: Handbuch | `ying1` ergibt ㄧㄥ; `ming2` ergibt ㄇㄧㄥˊ | Entwurf |
+| M46 | ㄩㄥ | [i̯ʊŋ] | iong | `iong`, `yong` | | Quelle: Handbuch | `yong3` ergibt ㄩㄥˇ; `xiong2` ergibt ㄒㄩㄥˊ | Entwurf |
+| M47 | ㄨ | [u] | u | `u`, `wu` | | Quelle: Handbuch | `wu3` ergibt ㄨˇ; `lu4` ergibt ㄌㄨˋ | Entwurf |
+| M48 | ㄨㄚ | [u̯a] | ua | `ua`, `wa` | | Quelle: Handbuch | `wa1` ergibt ㄨㄚ; `hua1` ergibt ㄏㄨㄚ | Entwurf |
+| M49 | ㄨㄛ | [u̯o] | uo | `uo`, `wo` | | Quelle: Handbuch | `wo3` ergibt ㄨㄛˇ; `guo2` ergibt ㄍㄨㄛˊ | Entwurf |
+| M50 | ㄨㄞ | [u̯aɪ̯] | uai | `uai`, `wai` | | Quelle: Handbuch | `wai4` ergibt ㄨㄞˋ; `kuai4` ergibt ㄎㄨㄞˋ | Entwurf |
+| M51 | ㄨㄟ | [u̯eɪ̯] | ui | `ui`, `uei`, `wei` | | Quelle: Handbuch | `wei4` ergibt ㄨㄟˋ; `shui3` ergibt ㄕㄨㄟˇ | Entwurf |
+| M52 | ㄨㄢ | [u̯an] | uan | `uan`, `wan` | | Quelle: Handbuch | `wan3` ergibt ㄨㄢˇ; `chuan2` ergibt ㄔㄨㄢˊ | Entwurf |
+| M53 | ㄨㄣ | [u̯ən] | un | `un`, `uen`, `wen` | | Quelle: Handbuch | `wen2` ergibt ㄨㄣˊ; `chun1` ergibt ㄔㄨㄣ | Entwurf |
+| M54 | ㄨㄤ | [u̯ɑŋ] | uang | `uang`, `wang` | | Quelle: Handbuch | `wang2` ergibt ㄨㄤˊ; `chuang2` ergibt ㄔㄨㄤˊ | Entwurf |
+| M55 | ㄨㄥ | [ʊŋ] | ong | `ong`, `ueng`, `weng` | | Quelle: Handbuch | `weng1` ergibt ㄨㄥ; `zhong1` ergibt ㄓㄨㄥ | Entwurf |
+| M56 | ㄩ | [y] | ü | `ü`, `v`, `u:`, `yu` | | Quelle: Handbuch | `yu3` ergibt ㄩˇ; `lv4` ergibt ㄌㄩˋ | Entwurf |
+| M57 | ㄩㄝ | [y̯ɛ] | üe | `üe`, `yue` | | Quelle: Handbuch | `yue4` ergibt ㄩㄝˋ; `xue2` ergibt ㄒㄩㄝˊ | Entwurf |
+| M58 | ㄩㄢ | [y̯ɛn] | üan | `üan`, `yuan` | | Quelle: Handbuch | `yuan2` ergibt ㄩㄢˊ; `quan2` ergibt ㄑㄩㄢˊ | Entwurf |
+| M59 | ㄩㄣ | [yn] | ün | `ün`, `yun` | | Quelle: Handbuch | `yun2` ergibt ㄩㄣˊ; `jun1` ergibt ㄐㄩㄣ | Entwurf |
+| M60 | ˊ | | | `2` | Ton 2 | Quelle: Handbuch | `ma2` ergibt ㄇㄚˊ | Entwurf |
+| M61 | ˇ | | | `3` | Ton 3 | Quelle: Handbuch | `ma3` ergibt ㄇㄚˇ | Entwurf |
+| M62 | ˋ | | | `4` | Ton 4 | Quelle: Handbuch | `ma4` ergibt ㄇㄚˋ | Entwurf |
+| M63 | ˙ | | | `5` | Ton 5, vor der Silbe | Quelle: en.wikipedia (U+02D9) | `ma5` ergibt ˙ㄇㄚ | Entwurf |
+| M64 | (ohne) | | | `1`, `0` | Ton 1 | Quelle: Handbuch, Ton 1 kann entfallen | `ma1` ergibt ㄇㄚ | Entwurf |
+| M65 | ， | | | `,` | nur vor Leerzeichen oder am Ende | Code | `hao3, ni3` ergibt ㄏㄠˇ， ㄋㄧˇ | Annahme |
+| M66 | 。 | | | `.` | nur vor Leerzeichen oder am Ende | Code | `hao3.` ergibt ㄏㄠˇ。 | Annahme |
+| M67 | ？ | | | `?` | nur vor Leerzeichen oder am Ende | Code | `hao3?` ergibt ㄏㄠˇ？ | Annahme |
+| M68 | ！ | | | `!` | nur vor Leerzeichen oder am Ende | Code | `hao3!` ergibt ㄏㄠˇ！ | Annahme |
+| M69 | ； | | | `;` | nur vor Leerzeichen oder am Ende | Code | `hao3;` ergibt ㄏㄠˇ； | Annahme |
 
 ## Taiwanesisch
 
