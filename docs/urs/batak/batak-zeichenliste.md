@@ -1,6 +1,6 @@
 # Batak: Zeichenliste
 
-Datum: 2026-12-21 (volle Tabellen je Variante: 2026-12-28). Issue: #716, #901. Status: Gerüst, Zeilen folgen im Tabellenentwurf. Spalten nach `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10); Varianten nach ZL-B9 (volle Tabelle je Variante). Quellen der Beispiele: noch nicht festgelegt.
+Datum: 2026-12-21 (volle Tabellen je Variante: 2026-12-28; h am Silbenende in Toba und Angkola-Mandailing: 2026-12-28). Issue: #716, #901. Status: Gerüst, Zeilen folgen im Tabellenentwurf. Spalten nach `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10); Varianten nach ZL-B9 (volle Tabelle je Variante). Quellen der Beispiele: noch nicht festgelegt.
 
 ## Toba (Standard, `bbc`)
 
@@ -12,37 +12,38 @@ Quellen: de.wikipedia.org (Batak (Schrift)); Unicode 18.0 Nameslist; Code `src/2
 | 2 | ᯄ | /ha/ | ha | `ha` | - | U+1BC4; Kongress 2022: ha als ᯄ (r12a, F1b); heute: h ergibt ᯂ | - | bestätigt (2026-12-21) |
 | 3 | ᯄ᯦ | /ka/ | ka | `ka`, `qa` | - | U+1BC4 + U+1BE6; Kongress 2022: ka als ᯄ᯦ (r12a, F1b); nur am Silbenanfang (F1k, E12); heute: k, q ergeben ᯂ | - | bestätigt (2026-12-21) |
 | 4 | ᯂ | /ha/, /ka/ | ha | `k` (am Silbenende) | Regeltyp 14 | U+1BC2, Unicode: "Toba letter ha or ka"; r12a: in Toba nur am Silbenende (F1k, E12); am Silbenanfang erzeugt das Schema es nicht (ZL-Z9, F1b) | batak: ᯅᯖᯂ᯲ | bestätigt (Nutzer, Option A, 2026-12-22) |
-| 5 | ᯅ | /ba/ | ba | `ba` | - | U+1BC5 | - | Entwurf (2026-12-21) |
-| 6 | ᯇ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC7; heute: f, v ergeben ᯇ | - | Entwurf (2026-12-21) |
-| 7 | ᯉ | /na/ | na | `na` | - | U+1BC9 | - | Entwurf (2026-12-21) |
-| 8 | ᯋ | /wa/ | wa | `wa` | - | U+1BCB | - | Entwurf (2026-12-21) |
-| 9 | ᯍ | /wa/ | wa | - | - | U+1BCD (Pakpak-WA); de.wikipedia nennt ᯍ auch für Toba, heute: Schema erzeugt es nicht | - | Entwurf (2026-12-21) |
-| 10 | ᯎ | /ɡa/ | ga | `ga` | - | U+1BCE | - | Entwurf (2026-12-21) |
-| 11 | ᯐ | /d͡ʒa/ | ja | `ja`, `za` | - | U+1BD0; heute: z ergibt ᯐ | - | Entwurf (2026-12-21) |
-| 12 | ᯑ | /da/ | da | `da` | - | U+1BD1 | - | Entwurf (2026-12-21) |
-| 13 | ᯒ | /ra/ | ra | `ra` | - | U+1BD2 | - | Entwurf (2026-12-21) |
-| 14 | ᯔ | /ma/ | ma | `ma` | - | U+1BD4 | - | Entwurf (2026-12-21) |
-| 15 | ᯖ | /ta/ | ta | `ta` | - | U+1BD6 (SOUTHERN TA); Unicode: ᯖ oder ᯗ; heute: ᯖ nach r12a | - | Entwurf (2026-12-21) |
-| 16 | ᯗ | /ta/ | ta | - | - | U+1BD7 (NORTHERN TA); gleichwertige Form (F1a), Schema erzeugt es nicht | - | Entwurf (2026-12-21) |
-| 17 | ᯘ | /sa/ | sa | `sa` | - | U+1BD8 | - | Entwurf (2026-12-21) |
-| 18 | ᯛ | /ja/ | ya | `ya` | - | U+1BDB | - | Entwurf (2026-12-21) |
-| 19 | ᯝ | /ŋa/ | nga | `nga` | - | U+1BDD | - | Entwurf (2026-12-21) |
-| 20 | ᯞ | /la/ | la | `la` | - | U+1BDE | - | Entwurf (2026-12-21) |
-| 21 | ᯠ | /ɲa/ | nya | `nya` | - | U+1BE0 | - | Entwurf (2026-12-21) |
-| 22 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; Kongress 2022 übernimmt ca aus Angkola-Mandailing (r12a); de.wikipedia führt für Toba kein ca (F1e); heute: c ergibt ᯚ᯦ | - | bestätigt (2026-12-21) |
-| 23 | ᯤ | /i/ | i | `i` | - | U+1BE4; heute: ind i | - | Entwurf (2026-12-21) |
-| 24 | ᯥ | /u/ | u | `u` | - | U+1BE5; heute: ind u | - | Entwurf (2026-12-21) |
-| 25 | ᯩ | /e/ | e | `e`, `é`, `è`, `ê` | - | U+1BE9 (VOWEL SIGN EE); heute: Notiztext, nicht geprüft | - | Entwurf (2026-12-21) |
-| 26 | ᯪ | /i/ | i | `i` | - | U+1BEA, Zeichen hinter Konsonant | - | Entwurf (2026-12-21) |
-| 27 | ᯬ | /o/ | o | `o` | - | U+1BEC | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
-| 28 | ᯮ | /u/ | u | `u` | - | U+1BEE | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
-| 29 | ᯰ | /ŋ/ | ng | `ng` | Regeltyp 14 | U+1BF0, nur am Silbenende | - | Entwurf (2026-12-21) |
-| 30 | ᯱ | /h/ | h | - | - | U+1BF1; r12a: Endungs-h kommt in Toba nicht vor (F1m, E14); Schema erzeugt es nicht (ZL-Z9) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
-| 31 | ᯲ | - | - | - | Regeltyp 14 | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Annahme (2026-12-21) |
-| 32 | ᯼ | - | - | - | - | U+1BFC; Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-21) |
-| 33 | ᯽ | - | - | - | - | U+1BFD; wie 32 | - | Entwurf (2026-12-21) |
-| 34 | ᯾ | - | - | - | - | U+1BFE; wie 32 | - | Entwurf (2026-12-21) |
-| 35 | ᯿ | - | - | - | - | U+1BFF; wie 32 | - | Entwurf (2026-12-21) |
+| 5 | ᯄ | /h/ | h | `h` (am Silbenende) | Regeltyp 14 | U+1BC4 mit Pangolat; E14: h am Silbenende ergibt ᯄ mit Pangolat; r12a: Endungs-h kommt in Toba nicht vor (F1m) | kah: ᯄ᯦ᯄ᯲ (Annahme) | Annahme (2026-12-28) |
+| 6 | ᯅ | /ba/ | ba | `ba` | - | U+1BC5 | - | Entwurf (2026-12-21) |
+| 7 | ᯇ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC7; heute: f, v ergeben ᯇ | - | Entwurf (2026-12-21) |
+| 8 | ᯉ | /na/ | na | `na` | - | U+1BC9 | - | Entwurf (2026-12-21) |
+| 9 | ᯋ | /wa/ | wa | `wa` | - | U+1BCB | - | Entwurf (2026-12-21) |
+| 10 | ᯍ | /wa/ | wa | - | - | U+1BCD (Pakpak-WA); de.wikipedia nennt ᯍ auch für Toba, heute: Schema erzeugt es nicht | - | Entwurf (2026-12-21) |
+| 11 | ᯎ | /ɡa/ | ga | `ga` | - | U+1BCE | - | Entwurf (2026-12-21) |
+| 12 | ᯐ | /d͡ʒa/ | ja | `ja`, `za` | - | U+1BD0; heute: z ergibt ᯐ | - | Entwurf (2026-12-21) |
+| 13 | ᯑ | /da/ | da | `da` | - | U+1BD1 | - | Entwurf (2026-12-21) |
+| 14 | ᯒ | /ra/ | ra | `ra` | - | U+1BD2 | - | Entwurf (2026-12-21) |
+| 15 | ᯔ | /ma/ | ma | `ma` | - | U+1BD4 | - | Entwurf (2026-12-21) |
+| 16 | ᯖ | /ta/ | ta | `ta` | - | U+1BD6 (SOUTHERN TA); Unicode: ᯖ oder ᯗ; heute: ᯖ nach r12a | - | Entwurf (2026-12-21) |
+| 17 | ᯗ | /ta/ | ta | - | - | U+1BD7 (NORTHERN TA); gleichwertige Form (F1a), Schema erzeugt es nicht | - | Entwurf (2026-12-21) |
+| 18 | ᯘ | /sa/ | sa | `sa` | - | U+1BD8 | - | Entwurf (2026-12-21) |
+| 19 | ᯛ | /ja/ | ya | `ya` | - | U+1BDB | - | Entwurf (2026-12-21) |
+| 20 | ᯝ | /ŋa/ | nga | `nga` | - | U+1BDD | - | Entwurf (2026-12-21) |
+| 21 | ᯞ | /la/ | la | `la` | - | U+1BDE | - | Entwurf (2026-12-21) |
+| 22 | ᯠ | /ɲa/ | nya | `nya` | - | U+1BE0 | - | Entwurf (2026-12-21) |
+| 23 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; Kongress 2022 übernimmt ca aus Angkola-Mandailing (r12a); de.wikipedia führt für Toba kein ca (F1e); heute: c ergibt ᯚ᯦ | - | bestätigt (2026-12-21) |
+| 24 | ᯤ | /i/ | i | `i` | - | U+1BE4; heute: ind i | - | Entwurf (2026-12-21) |
+| 25 | ᯥ | /u/ | u | `u` | - | U+1BE5; heute: ind u | - | Entwurf (2026-12-21) |
+| 26 | ᯩ | /e/ | e | `e`, `é`, `è`, `ê` | - | U+1BE9 (VOWEL SIGN EE); heute: Notiztext, nicht geprüft | - | Entwurf (2026-12-21) |
+| 27 | ᯪ | /i/ | i | `i` | - | U+1BEA, Zeichen hinter Konsonant | - | Entwurf (2026-12-21) |
+| 28 | ᯬ | /o/ | o | `o` | - | U+1BEC | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
+| 29 | ᯮ | /u/ | u | `u` | - | U+1BEE | boru: ᯅᯬᯒᯮ | Annahme (2026-12-21) |
+| 30 | ᯰ | /ŋ/ | ng | `ng` | Regeltyp 14 | U+1BF0, nur am Silbenende | - | Entwurf (2026-12-21) |
+| 31 | ᯱ | /h/ | h | - | - | U+1BF1; r12a: Endungs-h kommt in Toba nicht vor (F1m, E14); Schema erzeugt es nicht (ZL-Z9) | - | bestätigt (Nutzer, Option A, 2026-12-22) |
+| 32 | ᯲ | - | - | - | Regeltyp 14 | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Annahme (2026-12-21) |
+| 33 | ᯼ | - | - | - | - | U+1BFC; Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-21) |
+| 34 | ᯽ | - | - | - | - | U+1BFD; wie 33 | - | Entwurf (2026-12-21) |
+| 35 | ᯾ | - | - | - | - | U+1BFE; wie 33 | - | Entwurf (2026-12-21) |
+| 36 | ᯿ | - | - | - | - | U+1BFF; wie 33 | - | Entwurf (2026-12-21) |
 
 ## Karo
 
@@ -139,36 +140,37 @@ Quellen wie Karo. Volle Tabelle (ZL-B9); aus Toba übernommene Zeilen tragen den
 | 2 | ᯄ | /ha/ | ha | `ha` | - | U+1BC4; Kongress 2022: ha als ᯄ (r12a, F1b); heute: h ergibt ᯂ | - | Entwurf (2026-12-28) |
 | 3 | ᯄ᯦ | /ka/ | ka | `ka` (am Silbenanfang) | - | U+1BC4 + U+1BE6; wie Toba (E5); Beleg: r12a, Mandailing (E58) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-26) |
 | 4 | ᯄ | /k/ | k | `k` (am Silbenende) | Regeltyp 14 | U+1BC4 mit Pangolat; Beleg: r12a, Mandailing: ᯄ für k nur am Silbenende (E58); gleiche Ausgabe wie h am Silbenende (E52), Rückumschrift nicht eindeutig | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-26) |
-| 5 | ᯅ | /ba/ | ba | `ba` | - | U+1BC5 | - | Entwurf (2026-12-28) |
-| 6 | ᯇ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC7; heute: f, v ergeben ᯇ | - | Entwurf (2026-12-28) |
-| 7 | ᯊ | /na/ | na | `na` | - | U+1BCA (E42) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 8 | ᯋ | /wa/ | wa | `wa` | - | U+1BCB | - | Entwurf (2026-12-28) |
-| 9 | ᯎ | /ɡa/ | ga | `ga` | - | U+1BCE | - | Entwurf (2026-12-28) |
-| 10 | ᯐ | /d͡ʒa/ | ja | `ja`, `za` | - | U+1BD0; heute: z ergibt ᯐ | - | Entwurf (2026-12-28) |
-| 11 | ᯑ | /da/ | da | `da` | - | U+1BD1 | - | Entwurf (2026-12-28) |
-| 12 | ᯒ | /ra/ | ra | `ra` | - | U+1BD2 | - | Entwurf (2026-12-28) |
-| 13 | ᯔ | /ma/ | ma | `ma` | - | U+1BD4 | - | Entwurf (2026-12-28) |
-| 14 | ᯖ | /ta/ | ta | `ta` | - | U+1BD6 (SOUTHERN TA); Unicode: ᯖ oder ᯗ; heute: ᯖ nach r12a | - | Entwurf (2026-12-28) |
-| 15 | ᯗ | /ta/ | ta | - | - | U+1BD7 (NORTHERN TA); gleichwertige Form (F1a), Schema erzeugt es nicht | - | Entwurf (2026-12-28) |
-| 16 | ᯚ | /sa/ | sa | `sa` | - | U+1BDA (E43) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 17 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; wie Toba (E4, E43); Unicode N3320r: sa zu ca | - | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 18 | ᯛ | /ja/ | ya | `ya` | - | U+1BDB | - | Entwurf (2026-12-28) |
-| 19 | ᯝ | /ŋa/ | nga | `nga` | - | U+1BDD | - | Entwurf (2026-12-28) |
-| 20 | ᯞ | /la/ | la | `la` | - | U+1BDE | - | Entwurf (2026-12-28) |
-| 21 | ᯠ | /ɲa/ | nya | `nya` | - | U+1BE0 | - | Entwurf (2026-12-28) |
-| 22 | ᯤ | /i/ | i | `i` | - | U+1BE4; heute: ind i | - | Entwurf (2026-12-28) |
-| 23 | ᯥ | /u/ | u | `u` | - | U+1BE5; heute: ind u | - | Entwurf (2026-12-28) |
-| 24 | ᯩ | /e/ | e | `e`, `é`, `è`, `ê` | - | U+1BE9 (VOWEL SIGN EE); heute: Notiztext, nicht geprüft | - | Entwurf (2026-12-28) |
-| 25 | ᯪ | /i/ | i | `i` | - | U+1BEA, Zeichen hinter Konsonant | - | Entwurf (2026-12-28) |
-| 26 | ᯬ | /o/ | o | `o` | - | U+1BEC | boru: ᯅᯬᯒᯮ | Entwurf (2026-12-28) |
-| 27 | ᯮ | /u/ | u | `u` | - | U+1BEE | boru: ᯅᯬᯒᯮ | Entwurf (2026-12-28) |
-| 28 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Beleg: r12a (auslautendes -ŋ in allen Sprachen), Hamburger Studie (E51) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
-| 29 | ᯱ | /h/ | h | - | - | U+1BF1; r12a: Endungs-h kommt in Toba und Mandailing nicht vor (F1m, E14, E52); Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-28) |
-| 30 | ᯲ | - | - | - | Regeltyp 14 | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Entwurf (2026-12-28) |
-| 31 | ᯼ | - | - | - | - | U+1BFC; Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-28) |
-| 32 | ᯽ | - | - | - | - | U+1BFD; wie 31 | - | Entwurf (2026-12-28) |
-| 33 | ᯾ | - | - | - | - | U+1BFE; wie 31 | - | Entwurf (2026-12-28) |
-| 34 | ᯿ | - | - | - | - | U+1BFF; wie 31 | - | Entwurf (2026-12-28) |
+| 5 | ᯄ | /h/ | h | `h` (am Silbenende) | Regeltyp 14 | U+1BC4 mit Pangolat; E52: h am Silbenende ergibt in Angkola-Mandailing ᯄ mit Pangolat, gleiche Ausgabe wie k (Nr. 4), Rückumschrift nicht eindeutig; r12a: Endungs-h kommt in Toba und Mandailing nicht vor (F1m) | kah: ᯄ᯦ᯄ᯲ (Annahme) | Annahme (2026-12-28) |
+| 6 | ᯅ | /ba/ | ba | `ba` | - | U+1BC5 | - | Entwurf (2026-12-28) |
+| 7 | ᯇ | /pa/ | pa | `pa`, `fa`, `va` | - | U+1BC7; heute: f, v ergeben ᯇ | - | Entwurf (2026-12-28) |
+| 8 | ᯊ | /na/ | na | `na` | - | U+1BCA (E42) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 9 | ᯋ | /wa/ | wa | `wa` | - | U+1BCB | - | Entwurf (2026-12-28) |
+| 10 | ᯎ | /ɡa/ | ga | `ga` | - | U+1BCE | - | Entwurf (2026-12-28) |
+| 11 | ᯐ | /d͡ʒa/ | ja | `ja`, `za` | - | U+1BD0; heute: z ergibt ᯐ | - | Entwurf (2026-12-28) |
+| 12 | ᯑ | /da/ | da | `da` | - | U+1BD1 | - | Entwurf (2026-12-28) |
+| 13 | ᯒ | /ra/ | ra | `ra` | - | U+1BD2 | - | Entwurf (2026-12-28) |
+| 14 | ᯔ | /ma/ | ma | `ma` | - | U+1BD4 | - | Entwurf (2026-12-28) |
+| 15 | ᯖ | /ta/ | ta | `ta` | - | U+1BD6 (SOUTHERN TA); Unicode: ᯖ oder ᯗ; heute: ᯖ nach r12a | - | Entwurf (2026-12-28) |
+| 16 | ᯗ | /ta/ | ta | - | - | U+1BD7 (NORTHERN TA); gleichwertige Form (F1a), Schema erzeugt es nicht | - | Entwurf (2026-12-28) |
+| 17 | ᯚ | /sa/ | sa | `sa` | - | U+1BDA (E43) | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 18 | ᯚ᯦ | /t͡ʃa/ | ca | `ca` | - | U+1BDA + U+1BE6; wie Toba (E4, E43); Unicode N3320r: sa zu ca | - | bestätigt (Nutzer, Option A, 2026-12-23) |
+| 19 | ᯛ | /ja/ | ya | `ya` | - | U+1BDB | - | Entwurf (2026-12-28) |
+| 20 | ᯝ | /ŋa/ | nga | `nga` | - | U+1BDD | - | Entwurf (2026-12-28) |
+| 21 | ᯞ | /la/ | la | `la` | - | U+1BDE | - | Entwurf (2026-12-28) |
+| 22 | ᯠ | /ɲa/ | nya | `nya` | - | U+1BE0 | - | Entwurf (2026-12-28) |
+| 23 | ᯤ | /i/ | i | `i` | - | U+1BE4; heute: ind i | - | Entwurf (2026-12-28) |
+| 24 | ᯥ | /u/ | u | `u` | - | U+1BE5; heute: ind u | - | Entwurf (2026-12-28) |
+| 25 | ᯩ | /e/ | e | `e`, `é`, `è`, `ê` | - | U+1BE9 (VOWEL SIGN EE); heute: Notiztext, nicht geprüft | - | Entwurf (2026-12-28) |
+| 26 | ᯪ | /i/ | i | `i` | - | U+1BEA, Zeichen hinter Konsonant | - | Entwurf (2026-12-28) |
+| 27 | ᯬ | /o/ | o | `o` | - | U+1BEC | boru: ᯅᯬᯒᯮ | Entwurf (2026-12-28) |
+| 28 | ᯮ | /u/ | u | `u` | - | U+1BEE | boru: ᯅᯬᯒᯮ | Entwurf (2026-12-28) |
+| 29 | ᯰ | /ŋ/ | ng | `ng` (am Silbenende) | Regeltyp 14 | U+1BF0; Beleg: r12a (auslautendes -ŋ in allen Sprachen), Hamburger Studie (E51) | - | bestätigt (Nutzer, Option A; Quelle r12a, 2026-12-25) |
+| 30 | ᯱ | /h/ | h | - | - | U+1BF1; r12a: Endungs-h kommt in Toba und Mandailing nicht vor (F1m, E14, E52); Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-28) |
+| 31 | ᯲ | - | - | - | Regeltyp 14 | U+1BF2 Pangolat; entsteht nach Konsonant ohne Vokal | - | Entwurf (2026-12-28) |
+| 32 | ᯼ | - | - | - | - | U+1BFC; Schema erzeugt es nicht (ZL-Z9) | - | Entwurf (2026-12-28) |
+| 33 | ᯽ | - | - | - | - | U+1BFD; wie 32 | - | Entwurf (2026-12-28) |
+| 34 | ᯾ | - | - | - | - | U+1BFE; wie 32 | - | Entwurf (2026-12-28) |
+| 35 | ᯿ | - | - | - | - | U+1BFF; wie 32 | - | Entwurf (2026-12-28) |
 
 ## Pakpak-Dairi
 
@@ -188,7 +190,7 @@ Quellen wie Karo. Volle Tabelle (ZL-B9); aus Toba übernommene Zeilen tragen den
 | 10 | ᯒ | /ra/ | ra | `ra` | - | U+1BD2 | - | Entwurf (2026-12-28) |
 | 11 | ᯔ | /ma/ | ma | `ma` | - | U+1BD4 | - | Entwurf (2026-12-28) |
 | 12 | ᯗ | /ta/ | ta | `ta` | - | U+1BD7; ᯖ entfällt in Pakpak-Dairi (E47) | batak: ᯅᯗᯂ᯲ | bestätigt (Nutzer, Option A, 2026-12-23) |
-| 13 | ᯘ | /sa/, /t͡ʃa/ | sa | `sa`, `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca (E10); F1j: ᯙ in der r12a-Liste verworfen; die Zeilen sa (Toba Nr. 17) und ca (Pakpak Nr. 5 bis 2026-12-27) sind zusammengeführt | - | Annahme (2026-12-28) |
+| 13 | ᯘ | /sa/, /t͡ʃa/ | sa | `sa`, `ca` | - | U+1BD8; Unicode: Pakpak sa oder ca (E10); F1j: ᯙ in der r12a-Liste verworfen; die Zeilen sa (Toba Nr. 18) und ca (Pakpak Nr. 5 bis 2026-12-27) sind zusammengeführt | - | Annahme (2026-12-28) |
 | 14 | ᯛ | /ja/ | ya | `ya` | - | U+1BDB | - | Entwurf (2026-12-28) |
 | 15 | ᯝ | /ŋa/ | nga | `nga` | - | U+1BDD | - | Entwurf (2026-12-28) |
 | 16 | ᯞ | /la/ | la | `la` | - | U+1BDE | - | Entwurf (2026-12-28) |
