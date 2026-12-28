@@ -53,7 +53,7 @@ Stand: 2026-12-26. Status: bestätigt (2026-12-28). Quelle: Wikipedia (en), Ukra
 
 ## Łatynka (Eingabe, Ausgabe Kyrillisch)
 
-Stand: 2026-12-28. Status: bestätigt (2026-12-28). Grundlage: E20 bis E22 in `ukrainisch.md` (Luchuk 2000). Die Ausgabe bleibt Kyrillisch; die Spalte Latein nennt die Łatynka-Schreibung. Die Spalte Eingabe folgt E21 und E22. Weiche Konsonanten: ď ź ľ ń ŕ ś ť ć. Beispiele: aus E22 abgeleitet, nicht mit der Engine berechnet. Beispielwörter ohne eigenen Beleg stammen aus dem Abschnitt Kyrillisch (gleiche Zeile); die Łatynka-Form ist abgeleitet. Nicht übernommen: кс (`x` ergibt in der Łatynka х) und die `yy`-Folgen (kyrillische Eingabe). Änderung 2026-12-28 (E23, Entwurf): Zeile 16 nimmt `ł` als zweite Eingabe auf. Änderung 2026-12-28 (Eingabe, Entwurf): Die Eingaben der Zeilen 8, 31, 32 und 33 folgen der Regeltabelle in `ukrainisch.md` (zweizeichige Eingaben wie `ďa`); Zeile 12 hat die Regel "-". Änderung 2026-12-28 (Bestätigung): Die Tabelle ist vom Nutzer ausdrücklich bestätigt; Beispiele sind nicht mit der Engine berechnet. Beispiel zu E20: `ukrajinśka łatynka` ergibt українська латинка.
+Stand: 2026-12-28. Status: bestätigt (2026-12-28). Grundlage: E20 bis E22 in `ukrainisch.md` (Luchuk 2000). Die Ausgabe bleibt Kyrillisch; die Spalte Latein nennt die Łatynka-Schreibung. Die Spalte Eingabe folgt E21 und E22. Weiche Konsonanten: ď ź ľ ń ŕ ś ť ć. Beispiele: aus E22 abgeleitet, nicht mit der Engine berechnet. Beispielwörter ohne eigenen Beleg stammen aus dem Abschnitt Kyrillisch (gleiche Zeile); die Łatynka-Form ist abgeleitet. Nicht übernommen: кс (`x` ergibt in der Łatynka х) und die `yy`-Folgen (kyrillische Eingabe). Änderung 2026-12-28 (E23, Entwurf): Zeile 16 nimmt `ł` als zweite Eingabe auf. Änderung 2026-12-28 (Eingabe, Entwurf): Die Eingaben der Zeilen 8, 31, 32 und 33 folgen der Regeltabelle in `ukrainisch.md` (zweizeichige Eingaben wie `ďa`); Zeile 12 hat die Regel "-". Änderung 2026-12-28 (Bestätigung): Die Tabelle ist vom Nutzer ausdrücklich bestätigt; Beispiele sind nicht mit der Engine berechnet. Änderung 2026-12-28 (Schema, Entwurf): Die Spalte Regel der Zeilen 8, 13, 31, 32 und 33 lautet "Regeltyp 15 (E22)", die Nummern aus E22 stehen in der Spalte Begründung. Beispiel zu E20: `ukrajinśka łatynka` ergibt українська латинка.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -64,12 +64,12 @@ Stand: 2026-12-28. Status: bestätigt (2026-12-28). Grundlage: E20 bis E22 in `u
 | 5 | Ґ ґ | /ɡ/ | g | `g` | - | E21 | `guľa` = ґуля | bestätigt (2026-12-28) |
 | 6 | Д д | /d/, /dʲ/ | d | `d` | - | E21; weich: ď (Zeilen 8, 31, 32, 33) | `deś` = десь | bestätigt (2026-12-28) |
 | 7 | Е е | /ɛ/ | e | `e` | - | E21 | `cerkva` = церква | bestätigt (2026-12-28) |
-| 8 | Є є | /jɛ/, /ʲɛ/ | je, ie | `je`, `ie`, `ďe`, `źe`, `ľe`, `ńe`, `ŕe`, `śe`, `ťe`, `će` | Kontext, E22 (1), (5) bis (7) | E22; `ďe` usw. = weicher Konsonant + є | `moje` = моє | bestätigt (2026-12-28) |
+| 8 | Є є | /jɛ/, /ʲɛ/ | je, ie | `je`, `ie`, `ďe`, `źe`, `ľe`, `ńe`, `ŕe`, `śe`, `ťe`, `će` | Regeltyp 15 (E22) | E22 (1), (5) bis (7); `ďe` usw. = weicher Konsonant + є | `moje` = моє | bestätigt (2026-12-28) |
 | 9 | Ж ж | /ʒ/ | ž | `ž` | - | E21 | `avžež` = авжеж | bestätigt (2026-12-28) |
 | 10 | З з | /z/ | z | `z` | - | E21; weich: ź | `zabavka` = забавка | bestätigt (2026-12-28) |
 | 11 | И и | /ɪ̈/, /ɪ/ | y | `y` | - | E21 | `pysaty` = писати | bestätigt (2026-12-28) |
 | 12 | І і | /i/ | i | `i` | - | E22 (4); nach hartem Konsonanten, keine Regel | `ti` = ті | bestätigt (2026-12-28) |
-| 13 | Ї ї | /ji/ | ji | `ji` | Kontext, E22 (5), (7) | E22 | `krajina` = країна | bestätigt (2026-12-28) |
+| 13 | Ї ї | /ji/ | ji | `ji` | Regeltyp 15 (E22) | E22 (5), (7) | `krajina` = країна | bestätigt (2026-12-28) |
 | 14 | Й й | /j/ | j | `j` | - | E21; `jo` = йо auch nach Konsonant (E22) | `serjoznyj` = серйозний | bestätigt (2026-12-28) |
 | 15 | К к | /k/ | k | `k` | - | E21 | `kanal` = канал | bestätigt (2026-12-28) |
 | 16 | Л л | /l/, /lʲ/ | l, ł | `l`, `ł` | - | E21, E23; weich: ľ | `lyty` = лити | bestätigt (2026-12-28) |
@@ -87,7 +87,7 @@ Stand: 2026-12-28. Status: bestätigt (2026-12-28). Grundlage: E20 bis E22 in `u
 | 28 | Ч ч | /t͡ʃ/ | č | `č` | - | E21 | `rukavyčka` = рукавичка | bestätigt (2026-12-28) |
 | 29 | Ш ш | /ʃ/ | š | `š` | - | E21 | `šafa` = шафа | bestätigt (2026-12-28) |
 | 30 | Щ щ | /ʃt͡ʃ/ | šč | `šč` | - | E21, E22 (8) | `boršč` = борщ | bestätigt (2026-12-28) |
-| 31 | Ь ь | /ʲ/ | (weich) | `ď`, `ź`, `ľ`, `ń`, `ŕ`, `ś`, `ť`, `ć`, `ďo`, `źo`, `ľo`, `ńo`, `ŕo`, `śo`, `ťo`, `ćo` | Kontext, E22 (2), (3) | vor Konsonant und am Wortende; `ďo` usw. = weicher Konsonant + ьо | `ćoho` = цього | bestätigt (2026-12-28) |
-| 32 | Ю ю | /ju/, /ʲu/ | ju, iu | `ju`, `iu`, `ďu`, `źu`, `ľu`, `ńu`, `ŕu`, `śu`, `ťu`, `ću` | Kontext, E22 (1), (5) bis (7) | E22; `ďu` usw. = weicher Konsonant + ю | `kľuč` = ключ | bestätigt (2026-12-28) |
-| 33 | Я я | /jɑ/, /ʲɑ/ | ja, ia | `ja`, `ia`, `ďa`, `źa`, `ľa`, `ńa`, `ŕa`, `śa`, `ťa`, `ća` | Kontext, E22 (1), (5) bis (7) | E22; `ďa` usw. = weicher Konsonant + я | `sviata` = свята; `tia` = тя; `mjaso` = м’ясо | bestätigt (2026-12-28) |
+| 31 | Ь ь | /ʲ/ | (weich) | `ď`, `ź`, `ľ`, `ń`, `ŕ`, `ś`, `ť`, `ć`, `ďo`, `źo`, `ľo`, `ńo`, `ŕo`, `śo`, `ťo`, `ćo` | Regeltyp 15 (E22) | E22 (2), (3); vor Konsonant und am Wortende; `ďo` usw. = weicher Konsonant + ьо | `ćoho` = цього | bestätigt (2026-12-28) |
+| 32 | Ю ю | /ju/, /ʲu/ | ju, iu | `ju`, `iu`, `ďu`, `źu`, `ľu`, `ńu`, `ŕu`, `śu`, `ťu`, `ću` | Regeltyp 15 (E22) | E22 (1), (5) bis (7); `ďu` usw. = weicher Konsonant + ю | `kľuč` = ключ | bestätigt (2026-12-28) |
+| 33 | Я я | /jɑ/, /ʲɑ/ | ja, ia | `ja`, `ia`, `ďa`, `źa`, `ľa`, `ńa`, `ŕa`, `śa`, `ťa`, `ća` | Regeltyp 15 (E22) | E22 (1), (5) bis (7); `ďa` usw. = weicher Konsonant + я | `sviata` = свята; `tia` = тя; `mjaso` = м’ясо | bestätigt (2026-12-28) |
 | 34 | ’ | - | - | `'`, `’` | - | E22: bleibt unverändert; das ’ der Automatik steht in den Zeilen 8, 13, 32 und 33 | `mjaso` = м’ясо | bestätigt (2026-12-28) |

@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-urs-ukrainisch-latynka-l`.
+Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf)). Status: Entwurf. Issue: #462 (Teil von #386), #894. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
 Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E15, E16, E17, E18. E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 teilweise bestätigt, siehe E7). E20 bis E23 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
 ## Kopf
@@ -10,6 +10,8 @@ Bestätigt (Nutzer, Option A, 2026-12-26): E5, E6, E8, E9, E10, E12, E13, E14, E
 - Region: Osteuropa
 - Schriftgruppe: Kyrillisch
 - Richtung: links-nach-rechts
+- Variante: `kyrillisch` (Kyrillisch)
+- Variante: `latynka` (Łatynka)
 - Code: Schema in `src/00-cyrillic-basis.js` (Blob `a5deb376`), Kontextregeln in `src/41-context.js` (Blob `540b656f`) und `src/42-slawisch-akzent.js` (Blob `7ed62e20`), Stand `main` 2026-12-26.
 - Ordner: `docs/urs/ukrainisch/` (AU-O2). Zeichenliste: `ukrainisch-zeichenliste.md`. Fragen: `ukrainisch-fragen.md`.
 - Region und Schriftgruppe nach `docs/urs/schemaliste/schemaliste.md` (SL3). Richtung: Annahme, wie bei `lisu`.
