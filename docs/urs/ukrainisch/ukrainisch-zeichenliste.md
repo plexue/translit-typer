@@ -37,8 +37,8 @@ Stand: 2026-12-26. Status: bestätigt (2026-12-28). Quelle: Wikipedia (en), Ukra
 | 29 | Ш ш | /ʃ/ | sh | `sh` | - | heute: sh | shafa = шафа | bestätigt (2026-12-28) |
 | 30 | Щ щ | /ʃt͡ʃ/ | shch | `shch` | - | heute: shch, sch; sch entfällt (E12) | borshch = борщ | bestätigt (2026-12-28) |
 | 31 | Ь ь | /ʲ/ | ʹ | `'` | - | heute: '; ь nach Konsonant entsteht auch über `j` (E9, Zeile 14) | kin' = кінь | bestätigt (2026-12-28) |
-| 32 | Ю ю | /ju/, /ʲu/ | yu, iu | `yu`, `ju` | Regeltyp 15 (E7) | heute: yu, ju | klyuch = ключ | bestätigt (2026-12-28) |
-| 33 | Я я | /jɑ/, /ʲɑ/ | ya, ia | `ya`, `ja` | Regeltyp 15 (E7) | heute: ya, ja | ya = я | bestätigt (2026-12-28) |
+| 32 | Ю ю | /ju/, /ʲu/ | yu, iu | `yu`, `ju`, `iu` | Regeltyp 15 (E7) | heute: yu, ju | klyuch = ключ | bestätigt (2026-12-28) |
+| 33 | Я я | /jɑ/, /ʲɑ/ | ya, ia | `ya`, `ja`, `iu` | Regeltyp 15 (E7) | heute: ya, ja | ya = я | bestätigt (2026-12-28) |
 | 34 | ’ | - | ʺ | `"`, `''` | - | neu; U+2019, Apostroph, nicht als Buchstabe gezählt; das ’ der Automatik (E7) steht in den Zeilen 8, 13, 32 und 33 | myaso = м’ясо | bestätigt (2026-12-28) |
 | 35 | кс | - | x | `x` | - | heute: x (E13); х entsteht nur über `kh` (Zeile 26); zwei Buchstaben, nicht als Buchstabe gezählt | Maxym = Максим | bestätigt (2026-12-28) |
 | 36 | ий | - | - | `yy` | - | neu; `yy` ergibt immer ий (E11); zwei Buchstaben, nicht als Buchstabe gezählt | harnyy = гарний | bestätigt (2026-12-28) |
