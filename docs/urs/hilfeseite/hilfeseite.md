@@ -166,6 +166,7 @@ Offen (aus hilfedateien.md): siehe `hilfeseite-fragen.md`.
 - Abgleich mit `docs/urs-allgemein/hilfe-und-schema.md` (Blob 2074b658ffc6ec9d6b82b1c048b8ed6bad708e98), 2026-12-24: HS-W8 löst ab (bestätigt, Nutzer): H1, H4 (teilweise: die Quelle ändert sich, die HTML-Ausgabe bleibt), H6 (teilweise: bei verschiedener Schrift volle Tabelle), H14, H15, H17, H18 sowie HE2, HE5, HE7 und HE9 (in HS-W8: Entscheidung 2, 5, 7 und 9 von `hilfeseiten.md`). H2: Das Format (statische HTML-Seite) bleibt; die Quelle ist nach HS-W2 die Zeichenliste samt Abschnitt "Hinweise" statt der Markdown-Datei. H11 (zehn Pilotschriften): in HS-W8 nicht genannt.
 - H11: abgelöst durch HP-P1.
 - HP-L3, Teil Darstellung: durch HP-L9 endgültig.
+- H6: durch HS-W10 abgelöst (jede Variante hat die volle Tabelle; Nutzer, 2026-12-28).
 
 ## Offene Punkte
 
