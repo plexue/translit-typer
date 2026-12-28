@@ -40,7 +40,7 @@
     CTX[id] = ctx;
   }
   /* Jotierung bei ru und uk (#306, #313, docs/urs/akzent-slawisch/akzent-slawisch.md, J1 bis J10).
-     ru: ia, io, iu, ie nach J11 (E5, E6), j nach Konsonant ergibt \u044c nach E8. uk: ia, iu und io sind keine Schluessel mehr (J5); je ergibt das Zeichen fuer je,
+     ru: ia, io, iu, ie nach J11 (E5, E6), j nach Konsonant ergibt \u044c nach E8. uk: ia und iu ergeben ja und ju (J14), io ist kein Schluessel mehr (J5); je ergibt das Zeichen fuer je,
      ie ergibt i und e getrennt, ii ergibt i und das Zeichen fuer ji (J9). Die Formen mit Akzent (ja, ju, jo, je, ji)
      werden vorkomponiert zerlegt; bei ru folgen je und ye dem Kontext je (ruYe). */
   const PRE = { a: "\u00e1", e: "\u00e9", i: "\u00ed", o: "\u00f3", u: "\u00fa" };
@@ -55,7 +55,7 @@
     },
     uk: {
       plain: { je: UE, ie: "\u0456\u0435", ii: "\u0456\u0457" },
-      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ji: UI, yi: UI, je: UE, ye: UE }
+      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ia: YA, iu: YU, ji: UI, yi: UI, je: UE, ye: UE }
     }
   };
   for (const id of Object.keys(JOT)) {

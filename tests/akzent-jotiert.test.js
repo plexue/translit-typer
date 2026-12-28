@@ -60,7 +60,7 @@ test("Jotiert Russisch: ia, iu, io, ie nach J11, jo und yo ergeben ё, й und о
   ]);
 });
 
-test("Jotiert Ukrainisch: Akzentformen (J1, J2, J3)", () => {
+test("Jotiert Ukrainisch: Akzentformen (J1, J2, J3, J14)", () => {
   check("uk", [
     ["j\u00e1", "\u044f\u0301"],
     ["j\u00fa", "\u044e\u0301"],
@@ -71,19 +71,20 @@ test("Jotiert Ukrainisch: Akzentformen (J1, J2, J3)", () => {
     ["j\u00ed", "\u0457\u0301"],
     ["y\u00ed", "\u0457\u0301"],
     ["J\u00ed", "\u0407\u0301"],
-    ["i\u00e1", "\u0456\u0430\u0301"],
+    ["i\u00e1", "\u044f\u0301"],
+    ["i\u00fa", "\u044e\u0301"],
   ]);
 });
 
-test("Jotiert Ukrainisch: nur je und ye ergeben є, ia, iu, io, ie bleiben getrennt (J5, J7)", () => {
+test("Jotiert Ukrainisch: ia und iu ergeben я und ю, nur je und ye ergeben є, io und ie bleiben getrennt (J5, J7, J14)", () => {
   check("uk", [
     ["ja", "\u044f"],
     ["ju", "\u044e"],
     ["je", "\u0454"],
     ["Je", "\u0404"],
     ["ye", "\u0454"],
-    ["ia", "\u0456\u0430"],
-    ["iu", "\u0456\u0443"],
+    ["ia", "\u044f"],
+    ["iu", "\u044e"],
     ["io", "\u0456\u043e"],
     ["ie", "\u0456\u0435"],
   ]);
