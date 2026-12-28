@@ -28,7 +28,7 @@ const SCHEMES = {
     c:"ц",h:"г",g:"ґ",i:"і",y:"и",j:"й",x:"кс",w:"\u0432",
     zh:"ж",kh:"х",ch:"ч",sh:"ш",shch:"щ",
     yy:"\u0438\u0439",yya:"\u0438\u044f",yyu:"\u0438\u044e",yye:"\u0438\u0454",yyi:"\u0438\u0457",
-    ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь","''":"’" })},
+    ye:"є",ie:"є",yi:"ї",ji:"ї",yu:"ю",ya:"я",ju:"ю",ja:"я",ia:"\u044f",iu:"\u044e","'":"ь","''":"’" })},
 
   bg: { group:"", label:"Bulgarisch", map: mk({
     c:"ц",g:"г",h:"х",i:"и",j:"й",y:"ъ",
@@ -5014,7 +5014,7 @@ const keysOf = {};
     CTX[id] = ctx;
   }
   /* Jotierung bei ru und uk (#306, #313, docs/urs/akzent-slawisch/akzent-slawisch.md, J1 bis J10).
-     ru: ia, io, iu, ie nach J11 (E5, E6), j nach Konsonant ergibt \u044c nach E8. uk: ia, iu und io sind keine Schluessel mehr (J5); je ergibt das Zeichen fuer je,
+     ru: ia, io, iu, ie nach J11 (E5, E6), j nach Konsonant ergibt \u044c nach E8. uk: ia und iu ergeben ja und ju (J14), io ist kein Schluessel mehr (J5); je ergibt das Zeichen fuer je,
      ie ergibt i und e getrennt, ii ergibt i und das Zeichen fuer ji (J9). Die Formen mit Akzent (ja, ju, jo, je, ji)
      werden vorkomponiert zerlegt; bei ru folgen je und ye dem Kontext je (ruYe). */
   const PRE = { a: "\u00e1", e: "\u00e9", i: "\u00ed", o: "\u00f3", u: "\u00fa" };
@@ -5029,7 +5029,7 @@ const keysOf = {};
     },
     uk: {
       plain: { je: UE, ie: "\u0456\u0435", ii: "\u0456\u0457" },
-      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ji: UI, yi: UI, je: UE, ye: UE }
+      acc: { ja: YA, ju: YU, ya: YA, yu: YU, ia: YA, iu: YU, ji: UI, yi: UI, je: UE, ye: UE }
     }
   };
   for (const id of Object.keys(JOT)) {
