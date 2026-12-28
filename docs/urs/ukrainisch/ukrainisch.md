@@ -1,6 +1,6 @@
 # Ukrainisch (Kyrillisch), Entscheidungen
 
-Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf); E24 neu; E5, E7, E16 geändert, #920; E25 neu, #927; E26 neu, E5 und E6 ergänzt, #927). Status: Entwurf. Issue: #462 (Teil von #386), #894, #919, #920. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
+Stand: 2026-12-28 (E20 bis E23 neu; Zeichenliste Łatynka; Regeltabelle Łatynka; Kopf: Zeilen Variante (Entwurf); E24 neu; E5, E7, E16 geändert, #920; E25 neu, #927; E26 neu, E5 und E6 ergänzt, Beispiele iak, piat', piu, cvyakh bestätigt, #927). Status: Entwurf. Issue: #462 (Teil von #386), #894, #919, #920. Branch: `docs-ukrainisch-latynka-schema-vorbereitung`.
 Bestätigt (Nutzer, Option A, 2026-12-26): E6, E8, E9, E10, E12, E13, E14, E15, E17, E18. E5 ist am 2026-12-28 geändert und bestätigt (Nutzer, Option B und A, 2026-12-28; ausdrücklich bestätigt, Nutzer, Option A, 2026-12-28). E16 ist am 2026-12-28 geändert und bestätigt (Nutzer, Option A, 2026-12-28). E11 ist am 2026-12-27 neu gefasst und Entwurf (Nutzer, Option A, 2026-12-27). Die übrigen Einträge sind Entwurf oder Annahme (E7 ist am 2026-12-28 bestätigt, siehe E7). E20 bis E23 sind bestätigt (Nutzer, Option A, 2026-12-28); die abgeleiteten Beispiele sind Entwurf.
 
 ## Kopf
@@ -241,11 +241,11 @@ Hinweise: Jeder weiche Konsonant steht mit `a`, `u`, `e` und `o` als eigene Eing
 | `verbya` | `верб’я` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `mya´so` | `м’я́со` | E7, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `b+yuro` | `бюро` | E7, Stand 2026-12-26 | Entwurf |
-| `cvyakh` | `цвях` | E7, Stand 2026-12-26; Eingabe geändert 2026-12-28 (#919) | Entwurf |
+| `cvyakh` | `цвях` | E7, Stand 2026-12-26; Eingabe geändert 2026-12-28 (#919) | bestätigt (Nutzer, Option A, 2026-12-28; Ausgabe über uk.json im Test geprüft) |
 | `bur"yan` | `бур’ян` | E7, Stand 2026-12-26 | Entwurf |
-| `iak` | `як` | E5, Stand 2026-12-28 | Entwurf (Nutzer, Option B und A, 2026-12-28; Ausgabe nicht berechnet) |
-| `piat'` | `п’ять` | E5 und E7, Stand 2026-12-28 | Entwurf (Ausgabe nicht berechnet) |
-| `piu` | `п’ю` | E5 und E7, Stand 2026-12-28 | Entwurf (Ausgabe nicht berechnet) |
+| `iak` | `як` | E5, Stand 2026-12-28 | bestätigt (Nutzer, Option A, 2026-12-28; Ausgabe über uk.json im Test geprüft) |
+| `piat'` | `п’ять` | E5 und E7, Stand 2026-12-28 | bestätigt (Nutzer, Option A, 2026-12-28; Ausgabe über uk.json im Test geprüft) |
+| `piu` | `п’ю` | E5 und E7, Stand 2026-12-28 | bestätigt (Nutzer, Option A, 2026-12-28; Ausgabe über uk.json im Test geprüft) |
 | `radio` | `радіо` | E5, Stand 2026-12-26 | bestätigt (Nutzer, Option A, 2026-12-26) |
 | `aia` | `аіа` | E26, Stand 2026-12-28 | Entwurf (Nutzer, Option B, 2026-12-28; Annahme, Ausgabe nicht berechnet) |
 | `aie` | `аіе` | E26, Stand 2026-12-28 | Entwurf (Nutzer, Option B, 2026-12-28; Annahme, Ausgabe nicht berechnet) |
