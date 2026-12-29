@@ -1,6 +1,6 @@
 # Bopomofo: Zeichenliste
 
-Datum: 2026-12-28. Issue: #628. Status: Taiwanesisch (T1 bis T55), Hakka (H1 bis H51), Kantonesisch (K1 bis K85) und Mandarin (M1 bis M69) im Entwurf. Spalten nach `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10); Sprachen nach ZL-B9 (volle Tabelle je Abschnitt). Quellen der Beispiele: je Abschnitt.
+Datum: 2026-12-28. Issue: #628. Status: Taiwanesisch (T1 bis T55), Hakka (H1 bis H54), Kantonesisch (K1 bis K85) und Mandarin (M1 bis M69) im Entwurf. Spalten nach `docs/urs-allgemein/zeichenlisten.md` (ZL-Z10); Sprachen nach ZL-B9 (volle Tabelle je Abschnitt). Quellen der Beispiele: je Abschnitt.
 
 ## Mandarin (`bopo`)
 
@@ -166,7 +166,7 @@ Regeln für alle Zeilen:
 
 - Dialekte: Sixian, Süd-Sixian, Hailu, Dabu, Raoping, Zhao'an (sechs amtliche Dialekte, bestätigt Nutzer, Option A, 2026-12-28).
 - `j`, `q` und `x` gelten nur in Sixian und Süd-Sixian; die anderen Dialekte verwenden `z`, `c` und `s`.
-- `zh`, `ch`, `sh` und `rh` gelten in Dabu, Hailu, Raoping und Zhao'an; Dabu gibt `zh`, `ch`, `sh` als ㄓ, ㄔ, ㄕ aus (bestätigt Nutzer, Option A, 2026-12-28).
+- `zh`, `ch`, `sh` und `rh` gelten in Dabu, Hailu, Raoping und Zhao'an. Dabu gibt `zh`, `ch`, `sh` als ㄐ, ㄑ, ㄒ aus, Hailu, Raoping und Zhao'an als ㄓ, ㄔ, ㄕ; `rh` ergibt in allen vier Dialekten ㄖ (bestätigt Nutzer, Option A, 2026-12-29; ersetzt die Festlegung nach D002 vom 2026-12-28).
 - `bb`, `ee`, `oo` und `nn` gelten nur in Zhao'an; `er` nur in Hailu und Raoping; `r` nur in Süd-Sixian.
 - Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der Ton "超陰平" (Annahme). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
 - `-m`, `-n` und `-ng` am Silbenende ergeben ㄇ, ㄋ, ㄫ (bestätigt Nutzer, Option A, 2026-12-28).
@@ -195,9 +195,9 @@ Regeln für alle Zeilen:
 | H19 | ㄗ | ʦ | z | `z` | | Wert wie Mandarin | `za1` ergibt ㄗㄚˊ (Sixian) | Entwurf |
 | H20 | ㄘ | ʦʰ | c | `c` | | Wert wie Mandarin | `ca1` ergibt ㄘㄚˊ (Sixian) | Entwurf |
 | H21 | ㄙ | s | s | `s` | | Wert wie Mandarin | `sa1` ergibt ㄙㄚˊ (Sixian) | Entwurf |
-| H22 | ㄓ | ʧ | zh | `zh` | Dabu, Hailu, Raoping, Zhao'an | Quelle D002 | `zha1` ergibt ㄓㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28) |
-| H23 | ㄔ | ʧʰ | ch | `ch` | Dabu, Hailu, Raoping, Zhao'an | Quelle D002 | `cha1` ergibt ㄔㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28) |
-| H24 | ㄕ | ʃ | sh | `sh` | Dabu, Hailu, Raoping, Zhao'an | Quelle D002 | `sha1` ergibt ㄕㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H22 | ㄓ | ʧ | zh | `zh` | Hailu, Raoping, Zhao'an | Quelle Handbuch | `zha1` ergibt ㄓㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28; Dialekte: Nutzer, Option A, 2026-12-29) |
+| H23 | ㄔ | ʧʰ | ch | `ch` | Hailu, Raoping, Zhao'an | Quelle Handbuch | `cha1` ergibt ㄔㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28; Dialekte: Nutzer, Option A, 2026-12-29) |
+| H24 | ㄕ | ʃ | sh | `sh` | Hailu, Raoping, Zhao'an | Quelle Handbuch | `sha1` ergibt ㄕㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28; Dialekte: Nutzer, Option A, 2026-12-29) |
 | H25 | ㄖ | ʒ | rh | `rh` | Dabu, Hailu, Raoping, Zhao'an | Quelle D002 | `rha1` ergibt ㄖㄚˋ (Hailu) | Entwurf |
 | H26 | ㄧ | j | r | `r` | nur Süd-Sixian | Quelle zh.wikipedia; das Handbuch beschreibt einen Reibelaut ohne Zeichen | `ra1` ergibt ㄧㄚ˖ (Süd-Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
 | H27 | ㄭ | ɨ | ii | `ii` | | Zeichen im Bopomofo-Block statt 帀 | `zii1` ergibt ㄗㄭˊ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
@@ -225,6 +225,9 @@ Regeln für alle Zeilen:
 | H49 | ˋ | | | Ziffer laut Tontabelle | | Quelle D002 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | Entwurf |
 | H50 | ˖ | | | Ziffer laut Tontabelle | Ton 33 | Quelle zh.wikipedia statt `+` in D002 | `ga1` ergibt ㄍㄚ˖ (Süd-Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H51 | ˆ | | | Ziffer laut Tontabelle | Ton 31 | Quelle zh.wikipedia statt `^` in D002 | `ga3` ergibt ㄍㄚˆ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H52 | ㄐ | ʨ | zh | `zh` | nur Dabu | Quelle Handbuch statt D002 | `zha1` ergibt ㄐㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
+| H53 | ㄑ | ʨʰ | ch | `ch` | nur Dabu | Quelle Handbuch statt D002 | `cha1` ergibt ㄑㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
+| H54 | ㄒ | ɕ | sh | `sh` | nur Dabu | Quelle Handbuch statt D002 | `sha1` ergibt ㄒㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
 
 Tontabelle (Ziffer, Zeichen; "–" bedeutet kein Zeichen; Quelle zh.wikipedia, Spalte "Dabu 8" laut D002; Zuordnung der Ziffern Annahme):
 
