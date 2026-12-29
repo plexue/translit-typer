@@ -168,9 +168,10 @@ Regeln für alle Zeilen:
 - `j`, `q` und `x` gelten nur in Sixian und Süd-Sixian; die anderen Dialekte verwenden `z`, `c` und `s`.
 - `zh`, `ch`, `sh` und `rh` gelten in Dabu, Hailu, Raoping und Zhao'an. Dabu gibt `zh`, `ch`, `sh` als ㄐ, ㄑ, ㄒ aus, Hailu, Raoping und Zhao'an als ㄓ, ㄔ, ㄕ; `rh` ergibt in allen vier Dialekten ㄖ (bestätigt Nutzer, Option A, 2026-12-29; ersetzt die Festlegung nach D002 vom 2026-12-28).
 - `bb`, `ee`, `oo` und `nn` gelten nur in Zhao'an; `er` nur in Hailu und Raoping; `r` nur in Süd-Sixian.
-- Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der zweite Yinping-Ton (Tonwert 35, bisher "超陰平", Annahme); in Süd-Sixian ist 8 der Yinping-Ton 33 einiger Gebiete (bestätigt Nutzer, Option A, 2026-12-29). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
+- Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der zweite Yinping-Ton "超陰平" (Tonwert 35, Zeichen ˊ; Quelle: Handbuch und Anhang; die Ziffer 8 ist Annahme); in Süd-Sixian ist 8 der Yinping-Ton 33 einiger Gebiete (bestätigt Nutzer, Option A, 2026-12-29). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
 - `-m`, `-n` und `-ng` am Silbenende ergeben ㄇ, ㄋ, ㄫ (bestätigt Nutzer, Option A, 2026-12-28).
 - Ton 7 (Yangru) an `-b`, `-d` und `-g` erhält nur das Tonzeichen der Tontabelle, keinen Punkt (bestätigt Nutzer, Option A, 2026-12-28).
+- In Zhao'an gibt es keinen `-g`-Auslaut mehr; die Yangru-Wörter gehören dort zu Yangqu (Quelle: Anhang des Handbuchs, Tontabelle Zhao'an; Entwurf, Nutzer, Option A, 2026-12-29).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -189,8 +190,8 @@ Regeln für alle Zeilen:
 | H13 | ㄫ | ŋ | ng | `ng` | Anlaut | Bopomofo-Zeichen statt amtlichem 兀 | `nga1` ergibt ㄫㄚˊ (Sixian) | bestätigt (Nutzer, frühere Entscheidung) |
 | H14 | ㄬ | ɲ | ngi | `ngi` | Anlaut, allein ㄬ | Quelle zh.wikipedia | `ngi1` ergibt ㄬˊ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H15 | ㄏ | h | h | `h` | | Wert wie Mandarin | `ha1` ergibt ㄏㄚˊ (Sixian) | Entwurf |
-| H16 | ㄐ | ʨ | j | `j` | nur Sixian, Süd-Sixian | Quelle D002 | `ji1` ergibt ㄐㄧˊ (Sixian) | Entwurf |
-| H17 | ㄑ | ʨʰ | q | `q` | nur Sixian, Süd-Sixian | Quelle D002 | `qi1` ergibt ㄑㄧˊ (Sixian) | Entwurf |
+| H16 | ㄐ | ɕ | j | `j` | nur Sixian, Süd-Sixian | Quelle D002; IPA nach Handbuch | `ji1` ergibt ㄐㄧˊ (Sixian) | Entwurf (IPA: Nutzer, Option A, 2026-12-29) |
+| H17 | ㄑ | ɕ | q | `q` | nur Sixian, Süd-Sixian | Quelle D002; IPA nach Handbuch | `qi1` ergibt ㄑㄧˊ (Sixian) | Entwurf (IPA: Nutzer, Option A, 2026-12-29) |
 | H18 | ㄒ | ɕ | x | `x` | nur Sixian, Süd-Sixian | Quelle D002 | `xi1` ergibt ㄒㄧˊ (Sixian) | Entwurf |
 | H19 | ㄗ | ʦ | z | `z` | | Wert wie Mandarin | `za1` ergibt ㄗㄚˊ (Sixian) | Entwurf |
 | H20 | ㄘ | ʦʰ | c | `c` | | Wert wie Mandarin | `ca1` ergibt ㄘㄚˊ (Sixian) | Entwurf |
@@ -215,7 +216,7 @@ Regeln für alle Zeilen:
 | H39 | ㄫ | ŋ | -ng | `ng` am Ende | | Quelle D002; zusammengesetzte Zeichen (zh.wikipedia, 臺灣方音符號) verworfen | `ang` ergibt ㄚㄫ (D002) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H40 | ㆴ | p̚ | -b | `b` am Ende | | kleines ㄅ, wie T46 | `ab6` ergibt ㄚㆴˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H41 | ㆵ | t̚ | -d | `d` am Ende | | kleines ㄉ, wie T47 | `ad6` ergibt ㄚㆵˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
-| H42 | ㆻ | k̚ | -g | `g` am Ende | | kleines ㄍ, wie T48 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H42 | ㆻ | k̚ | -g | `g` am Ende | nicht in Zhao'an | kleines ㄍ, wie T48 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28; Zhao'an: Nutzer, Option A, 2026-12-29) |
 | H43 | ㄇ | m̩ | m | `m` als Silbe | | Quelle Handbuch | `m2` ergibt ㄇˇ (Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
 | H44 | ㄋ | n̩ | n | `n` als Silbe | | Quelle Handbuch | `n2` ergibt ㄋˇ (Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
 | H45 | ㄫ | ŋ̩ | ng | `ng` als Silbe | | Handbuch 兀; Bopomofo-Zeichen ㄫ | `ng2` ergibt ㄫˇ (Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
@@ -225,9 +226,9 @@ Regeln für alle Zeilen:
 | H49 | ˋ | | | Ziffer laut Tontabelle | | Quelle D002 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | Entwurf |
 | H50 | ˖ | | | Ziffer laut Tontabelle | Ton 33 | Quelle zh.wikipedia statt `+` in D002; in Süd-Sixian Ziffer 8 | `ga8` ergibt ㄍㄚ˖ (Süd-Sixian) | bestätigt (Nutzer, Option A, 2026-12-28; Süd-Sixian Ziffer 8: Nutzer, Option A, 2026-12-29) |
 | H51 | ˆ | | | Ziffer laut Tontabelle | Ton 31 | Quelle zh.wikipedia statt `^` in D002 | `ga3` ergibt ㄍㄚˆ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-28) |
-| H52 | ㄐ | ʨ | zh | `zh` | nur Dabu | Quelle Handbuch statt D002 | `zha1` ergibt ㄐㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
-| H53 | ㄑ | ʨʰ | ch | `ch` | nur Dabu | Quelle Handbuch statt D002 | `cha1` ergibt ㄑㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
-| H54 | ㄒ | ɕ | sh | `sh` | nur Dabu | Quelle Handbuch statt D002 | `sha1` ergibt ㄒㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
+| H52 | ㄐ | ʃ | zh | `zh` | nur Dabu | Quelle Handbuch statt D002 | `zha1` ergibt ㄐㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29; IPA: Nutzer, Option A, 2026-12-29) |
+| H53 | ㄑ | ʃ | ch | `ch` | nur Dabu | Quelle Handbuch statt D002 | `cha1` ergibt ㄑㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29; IPA: Nutzer, Option A, 2026-12-29) |
+| H54 | ㄒ | ʃ | sh | `sh` | nur Dabu | Quelle Handbuch statt D002 | `sha1` ergibt ㄒㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29; IPA: Nutzer, Option A, 2026-12-29) |
 
 Tontabelle (Ziffer, Zeichen; "–" bedeutet kein Zeichen; Quelle zh.wikipedia, Spalte "Dabu 8" laut D002; Zuordnung der Ziffern Annahme):
 
