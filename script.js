@@ -24,6 +24,7 @@ function vowelsFor(id) {
   return vowelsOn;
 }
 const convOpts = () => convOptions(lang.value, vowelsFor(lang.value), store.get(VARIANT_KEY(lang.value), ""));
+let ladeFehler = "", wahlNr = 0;
 
 const ed = window.translitEditor.create($("editor"), {
   getId: () => lang.value,
@@ -152,7 +153,7 @@ function update() {
   const txt = ed.getText().replace(/\r?\n/g, "");
   const cnt = (typeof Intl !== "undefined" && Intl.Segmenter) ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(txt)).length : Array.from(txt).length;
   const pbuf = ed.info().latin;
-  $("outInfo").textContent = SCHEMES[lang.value].label + " \u00B7 " + cnt + " Zeichen" + (pbuf ? " \u00B7 Puffer: " + pbuf : "");
+  $("outInfo").textContent = SCHEMES[lang.value].label + " \u00B7 " + cnt + " Zeichen" + (pbuf ? " \u00B7 Puffer: " + pbuf : "") + (ladeFehler ? " \u00B7 " + ladeFehler : "");
   bus.emit("render");
 }
 
@@ -346,7 +347,18 @@ $("copyM").addEventListener("click", () => {
   b.textContent = "Kopiert";
   setTimeout(() => { b.textContent = t; }, 1500);
 });
-lang.addEventListener("change", onLangChange);
+/* E89: bei Schriften aus Datei erst umschalten, wenn das Schema geladen ist oder fehlschlaegt; die letzte Wahl gewinnt */
+function umschalten() {
+  const id = lang.value, nr = ++wahlNr;
+  ladeFehler = "";
+  if (!schemaAusDatei(id)) { onLangChange(); return; }
+  Promise.resolve().then(() => schemaBereit(id)).then(() => "", (e) => "Schemadatei nicht geladen (" + String(e && e.message || e) + "), Code-Eintrag aktiv").then((fehler) => {
+    if (nr !== wahlNr) return;
+    ladeFehler = fehler;
+    onLangChange();
+  });
+}
+lang.addEventListener("change", umschalten);
 $("vowelToggle").checked = vowelsFor(lang.value);
 $("vowelToggle").addEventListener("change", () => {
   const on = $("vowelToggle").checked, sc = SCHEMES[lang.value];
@@ -376,7 +388,7 @@ try {
 } catch (e) {}
 lang.value = SCHEMES[savedLang] ? savedLang : "ru";
 applyTheme();
-onLangChange();
+umschalten();
 
 /* ---------- Dokumente (#655, E61 bis E72) ---------- */
 (function () {
