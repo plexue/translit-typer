@@ -189,8 +189,8 @@ Regeln für alle Zeilen:
 | H13 | ㄫ | ŋ | ng | `ng` | Anlaut | Bopomofo-Zeichen statt amtlichem 兀 | `nga1` ergibt ㄫㄚˊ (Sixian) | bestätigt (Nutzer, frühere Entscheidung) |
 | H14 | ㄬ | ɲ | ngi | `ngi` | Anlaut, allein ㄬ | Quelle zh.wikipedia | `ngi1` ergibt ㄬˊ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H15 | ㄏ | h | h | `h` | | Wert wie Mandarin | `ha1` ergibt ㄏㄚˊ (Sixian) | Entwurf |
-| H16 | ㄐ | ʨ | j | `j` | nur Sixian, Süd-Sixian | Quelle D002 | `ji1` ergibt ㄐㄧˊ (Sixian) | Entwurf |
-| H17 | ㄑ | ʨʰ | q | `q` | nur Sixian, Süd-Sixian | Quelle D002 | `qi1` ergibt ㄑㄧˊ (Sixian) | Entwurf |
+| H16 | ㄐ | ɕ | j | `j` | nur Sixian, Süd-Sixian | Quelle D002; IPA nach Handbuch | `ji1` ergibt ㄐㄧˊ (Sixian) | Entwurf (IPA: Nutzer, Option A, 2026-12-29) |
+| H17 | ㄑ | ɕ | q | `q` | nur Sixian, Süd-Sixian | Quelle D002; IPA nach Handbuch | `qi1` ergibt ㄑㄧˊ (Sixian) | Entwurf (IPA: Nutzer, Option A, 2026-12-29) |
 | H18 | ㄒ | ɕ | x | `x` | nur Sixian, Süd-Sixian | Quelle D002 | `xi1` ergibt ㄒㄧˊ (Sixian) | Entwurf |
 | H19 | ㄗ | ʦ | z | `z` | | Wert wie Mandarin | `za1` ergibt ㄗㄚˊ (Sixian) | Entwurf |
 | H20 | ㄘ | ʦʰ | c | `c` | | Wert wie Mandarin | `ca1` ergibt ㄘㄚˊ (Sixian) | Entwurf |
@@ -225,9 +225,9 @@ Regeln für alle Zeilen:
 | H49 | ˋ | | | Ziffer laut Tontabelle | | Quelle D002 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | Entwurf |
 | H50 | ˖ | | | Ziffer laut Tontabelle | Ton 33 | Quelle zh.wikipedia statt `+` in D002; in Süd-Sixian Ziffer 8 | `ga8` ergibt ㄍㄚ˖ (Süd-Sixian) | bestätigt (Nutzer, Option A, 2026-12-28; Süd-Sixian Ziffer 8: Nutzer, Option A, 2026-12-29) |
 | H51 | ˆ | | | Ziffer laut Tontabelle | Ton 31 | Quelle zh.wikipedia statt `^` in D002 | `ga3` ergibt ㄍㄚˆ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-28) |
-| H52 | ㄐ | ʨ | zh | `zh` | nur Dabu | Quelle Handbuch statt D002 | `zha1` ergibt ㄐㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
-| H53 | ㄑ | ʨʰ | ch | `ch` | nur Dabu | Quelle Handbuch statt D002 | `cha1` ergibt ㄑㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
-| H54 | ㄒ | ɕ | sh | `sh` | nur Dabu | Quelle Handbuch statt D002 | `sha1` ergibt ㄒㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
+| H52 | ㄐ | ʃ | zh | `zh` | nur Dabu | Quelle Handbuch statt D002 | `zha1` ergibt ㄐㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29; IPA: Nutzer, Option A, 2026-12-29) |
+| H53 | ㄑ | ʃ | ch | `ch` | nur Dabu | Quelle Handbuch statt D002 | `cha1` ergibt ㄑㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29; IPA: Nutzer, Option A, 2026-12-29) |
+| H54 | ㄒ | ʃ | sh | `sh` | nur Dabu | Quelle Handbuch statt D002 | `sha1` ergibt ㄒㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29; IPA: Nutzer, Option A, 2026-12-29) |
 
 Tontabelle (Ziffer, Zeichen; "–" bedeutet kein Zeichen; Quelle zh.wikipedia, Spalte "Dabu 8" laut D002; Zuordnung der Ziffern Annahme):
 
