@@ -193,7 +193,7 @@ test('Varianten-Schalter: nur bei Schemas mit Varianten, Wahl wird je Schrift ge
   select.value = 'b'; fire(select, 'change');
   ok(ls.data['translit.variant.ru'] === 'b', 'Wahl wird je Schrift gespeichert');
   ok(run('convOpts()').variant === 'b', 'Gewählte Variante geht in opts');
-  lang.value = 'uk'; fire(lang, 'change');
+  lang.value = 'uk'; fire(lang, 'change'); await sleep(20);
   ok(box.hidden === true, 'uk: Schalter wieder verborgen');
   run('delete SCHEMES.ru.variants; delete SCHEMES.ru.variantTitle');
 });
