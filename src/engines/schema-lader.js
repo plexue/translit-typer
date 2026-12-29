@@ -5,6 +5,13 @@ const SCHEMA_ORDNER = "src/schemes/";
 const geladeneSchemas = new Map();
 let schemaManifest = null;
 
+/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88); armi, lisu und thaa bleiben im Code */
+const SCHEMA_AUS_DATEI = ["uk"];
+
+function schemaAusDatei(id) {
+  return SCHEMA_AUS_DATEI.includes(id);
+}
+
 function schemaDateiHolen(url) {
   return fetch(url).then((res) => {
     if (!res.ok) throw new Error(url + ": HTTP " + res.status);
@@ -43,6 +50,7 @@ function schemaManifestLesen(holen) {
 }
 
 function schemaBereit(id, holen) {
+  if (schemaAusDatei(id)) return ladeSchema(id, holen).then(() => undefined);
   if (SCHEMES[id]) return Promise.resolve();
   return schemaManifestLesen(holen).then((m) => {
     const eintrag = m && Array.isArray(m.schemes) ? m.schemes.find((s) => s.id === id) : null;
