@@ -1,6 +1,7 @@
-function convertGeneric(text, id) {
+function convertGeneric(text, id, schemeArg, opts) {
   const sc = SCHEMES[id];
-  const { map, finalSigma, noCase, upper } = sc, keys = keysOf[id], ctx = CTX[id] || {};
+  const vt = opts && opts.variant && sc.variantTables && sc.variantTables[opts.variant];
+  const { finalSigma, noCase, upper } = sc, map = vt ? vt.map : sc.map, keys = vt ? vt.keys : keysOf[id], ctx = vt ? vt.ctx : (CTX[id] || {});
   text = text.replace(/[ʻʼ’‘]/g, "'");
   text = text.replace(/[\u201C\u201D]/g, '"');
   let out = "", i = 0;
