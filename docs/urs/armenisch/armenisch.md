@@ -1,6 +1,6 @@
 # Armenisch
 
-Stand: 2026-12-24 (A18 ergänzt; zuvor 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
+Stand: 2026-12-29 (A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
 
 Schema-Id: `hy` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`). Die Variante `hyw` hat ein eigenes Thema: `docs/urs/westarmenisch/westarmenisch.md`.
 
@@ -33,6 +33,7 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 | A16 | Wie gibt man ein wörtliches `;` ein? | `\;` ergibt ein ASCII-`;` (nach dem Muster von ER-T14). Der Code entfernt den Backslash heute vor der Nachbearbeitung, die Wirkung ist Annahme; die Codeänderung folgt nach Einzelbestätigung. | bestätigt (Nutzer: "mit \") | 2026-12-19 |
 | A17 | Welche Vokale tragen die Intonationszeichen? | Zielvokal ist der letzte Vokal des Wortes aus ա ե է ի ո օ (Regeltyp 13). ը ist ausgenommen; im Code zählt ը heute als Vokal. Enthält das Wort keinen dieser Vokale, steht das Zeichen am Wortende. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "B") | 2026-12-20 |
 | A18 | Wie werden ö und ü eingegeben? | `ö` ergibt յո, `ü` ergibt յու (Schreibung wie bei Ermənbası/Aserbaidschanisch); nur diese Zeichen, keine ASCII-Ersatzeingabe. Für Namen und Dialektwörter. Großform kontextabhängig wie A8: Am Wortanfang ist nur der erste Buchstabe groß (`Ö` → Յո, `Ü` → Յու); in Großschrift sind alle Buchstaben groß (`Ö` → ՅՈ, `Ü` → ՅՈՒ); in der Wortmitte bleibt es klein. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option A"; Ostarmenisch mit յո und յու; Großform kontextabhängig, 2026-12-24) | 2026-12-24 |
+| A19 | Woran erkennt der Code Großschrift bei ö und ü? | Großschrift liegt vor, wenn das Wort aus mindestens zwei Buchstaben besteht und alle Buchstaben des Wortes groß sind (Beispiel `GÖZ`). Dann sind alle Buchstaben der Ausgabe groß (`Ö` → ՅՈ, `Ü` → ՅՈՒ). In allen anderen Fällen, auch bei gemischter Schreibung wie `GÖz`, gilt nur der erste Buchstabe der Ausgabe als groß (A18). Wortgrenze ist das erste Zeichen, das kein Buchstabe ist (Annahme). Konkretisiert A18. Der Code folgt nach Einzelbestätigung (#944). | bestätigt (Nutzer: "Option A", 2026-12-29); Wortgrenze: Annahme | 2026-12-29 |
 
 ## Hinweise
 
