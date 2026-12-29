@@ -1919,7 +1919,7 @@ SCHEMES.dsrt = { group:"", label:"Deseret", noCase:true, upper: {"ee": "𐐀", "
 const BP_INIT = { b:"ㄅ", p:"ㄆ", m:"ㄇ", f:"ㄈ", d:"ㄉ", t:"ㄊ", n:"ㄋ", l:"ㄌ", g:"ㄍ", k:"ㄎ", h:"ㄏ",
   j:"ㄐ", q:"ㄑ", x:"ㄒ", zh:"ㄓ", ch:"ㄔ", sh:"ㄕ", r:"ㄖ", z:"ㄗ", c:"ㄘ", s:"ㄙ" };
 const BP_FIN = { a:"ㄚ", o:"ㄛ", e:"ㄜ", "ê":"ㄝ", ai:"ㄞ", ei:"ㄟ", ao:"ㄠ", ou:"ㄡ", an:"ㄢ", en:"ㄣ", ang:"ㄤ", eng:"ㄥ", er:"ㄦ",
-  i:"ㄧ", ia:"ㄧㄚ", io:"ㄧㄛ", ie:"ㄧㄝ", iao:"ㄧㄠ", iu:"ㄧㄡ", iou:"ㄧㄡ", ian:"ㄧㄢ", in:"ㄧㄣ", iang:"ㄧㄤ", ing:"ㄧㄥ", iong:"ㄩㄥ",
+  i:"ㄧ", ia:"ㄧㄚ", io:"ㄧㄛ", ie:"ㄧㄝ", iai:"\u3127\u311e", iao:"ㄧㄠ", iu:"ㄧㄡ", iou:"ㄧㄡ", ian:"ㄧㄢ", in:"ㄧㄣ", iang:"ㄧㄤ", ing:"ㄧㄥ", iong:"ㄩㄥ",
   u:"ㄨ", ua:"ㄨㄚ", uo:"ㄨㄛ", uai:"ㄨㄞ", ui:"ㄨㄟ", uei:"ㄨㄟ", uan:"ㄨㄢ", un:"ㄨㄣ", uen:"ㄨㄣ", uang:"ㄨㄤ", ong:"ㄨㄥ", ueng:"ㄨㄥ",
   "ü":"ㄩ", "üe":"ㄩㄝ", "üan":"ㄩㄢ", "ün":"ㄩㄣ" };
 const BP_TONE = { 2:"ˊ", 3:"ˇ", 4:"ˋ" };
@@ -5658,9 +5658,10 @@ CONVERTERS.gag = (t, id) => convertGeneric(t.replace(/\u0130/g, "I"), id);
 POSTPROCESS.gag = (s) => s
   .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
   .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
-function convertGeneric(text, id) {
+function convertGeneric(text, id, schemeArg, opts) {
   const sc = SCHEMES[id];
-  const { map, finalSigma, noCase, upper } = sc, keys = keysOf[id], ctx = CTX[id] || {};
+  const vt = opts && opts.variant && sc.variantTables && sc.variantTables[opts.variant];
+  const { finalSigma, noCase, upper } = sc, map = vt ? vt.map : sc.map, keys = vt ? vt.keys : keysOf[id], ctx = vt ? vt.ctx : (CTX[id] || {});
   text = text.replace(/[ʻʼ’‘]/g, "'");
   text = text.replace(/[\u201C\u201D]/g, '"');
   let out = "", i = 0;
@@ -5809,13 +5810,24 @@ function regeltyp15Ctx(rules) {
   return ctx;
 }
 
+function regeltyp15Tabelle(t) {
+  const map = t.map || {};
+  const ctx = regeltyp15Ctx(t.rules);
+  const keys = Object.keys(map).concat(Object.keys(ctx).filter((k) => !R15_HAT(map, k))).sort((a, b) => b.length - a.length);
+  return { map, ctx, keys };
+}
+
 function regeltyp15Registrieren(schema) {
   const id = schema.id;
-  const map = schema.map || {};
-  const ctx = regeltyp15Ctx(schema.rules);
-  SCHEMES[id] = Object.assign({}, schema, { map });
-  CTX[id] = ctx;
-  keysOf[id] = Object.keys(map).concat(Object.keys(ctx).filter((k) => !R15_HAT(map, k))).sort((a, b) => b.length - a.length);
+  const tab = regeltyp15Tabelle(schema);
+  const sc = Object.assign({}, schema, { map: tab.map });
+  if (Array.isArray(schema.variants)) {
+    sc.variantTables = {};
+    for (const v of schema.variants) if (v && v.map) sc.variantTables[v.key] = regeltyp15Tabelle(v);
+  }
+  SCHEMES[id] = sc;
+  CTX[id] = tab.ctx;
+  keysOf[id] = tab.keys;
   registerSchemes();
   return SCHEMES[id];
 }
@@ -5836,6 +5848,62 @@ function findMissingWords(words, id) {
 /* EXAMPLES bleibt unverändert (Tests, golden.json, Markdown-Beispiel). */
 const EXAMPLE_TEXTS = {};
 for (const id of Object.keys(SCHEMES)) EXAMPLE_TEXTS[id] = (EXAMPLES[id] || []).join("\n");
+/* Lader fuer Schemadateien (#653; docs/urs/editor/editor.md E11, E12, E78 bis E85).
+   Holt src/schemes/<id>.json und traegt das Schema in SCHEMES ein. Regeltyp 11 und 16 folgen. */
+const SCHEMA_VERSION_MAX = 1;
+const SCHEMA_ORDNER = "src/schemes/";
+const geladeneSchemas = new Map();
+let schemaManifest = null;
+
+function schemaDateiHolen(url) {
+  return fetch(url).then((res) => {
+    if (!res.ok) throw new Error(url + ": HTTP " + res.status);
+    return res.json();
+  });
+}
+
+function schemaPruefen(def, id) {
+  if (!def || typeof def !== "object" || def.id !== id) throw new Error("Schema " + id + ": Die Datei gehoert nicht zu dieser Kennung");
+  if (!Number.isInteger(def.schemaVersion) || def.schemaVersion > SCHEMA_VERSION_MAX) {
+    throw new Error("Schema " + id + ": Schemaversion nicht unterstuetzt (Datei: " + def.schemaVersion + ", Editor: " + SCHEMA_VERSION_MAX + ")");
+  }
+  if (def.ruleType !== undefined && def.ruleType !== 15) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
+}
+
+function ladeSchema(id, holen) {
+  if (geladeneSchemas.has(id)) return geladeneSchemas.get(id);
+  const lesen = holen || schemaDateiHolen;
+  const p = Promise.resolve(lesen(SCHEMA_ORDNER + id + ".json")).then((def) => {
+    schemaPruefen(def, id);
+    const sc = regeltyp15Registrieren(def);
+    if (sc.group === undefined) sc.group = def.region;
+    return sc;
+  });
+  geladeneSchemas.set(id, p);
+  p.catch(() => geladeneSchemas.delete(id));
+  return p;
+}
+
+function schemaManifestLesen(holen) {
+  if (!schemaManifest) {
+    const lesen = holen || schemaDateiHolen;
+    schemaManifest = Promise.resolve(lesen(SCHEMA_ORDNER + "manifest.json")).catch((e) => { schemaManifest = null; throw e; });
+  }
+  return schemaManifest;
+}
+
+function schemaBereit(id, holen) {
+  if (SCHEMES[id]) return Promise.resolve();
+  return schemaManifestLesen(holen).then((m) => {
+    const eintrag = m && Array.isArray(m.schemes) ? m.schemes.find((s) => s.id === id) : null;
+    if (eintrag && !eintrag.builtin) return ladeSchema(id, holen).then(() => undefined);
+  });
+}
+
+function schemaCacheLeeren() {
+  geladeneSchemas.clear();
+  schemaManifest = null;
+}
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt, regeltyp15Ctx, regeltyp15Registrieren };
+  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt, regeltyp15Ctx, regeltyp15Registrieren, ladeSchema, schemaBereit, schemaCacheLeeren };
 }
