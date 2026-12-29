@@ -1,6 +1,6 @@
 # Westarmenisch
 
-Stand: 2026-12-29 (W11 ergänzt; zuvor 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
+Stand: 2026-12-29 (W11 bestätigt; zuvor 2026-12-29: W11 ergänzt; 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
 
@@ -25,7 +25,7 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | W8 | Gibt es `ew` für և? | Nein. `hyw` hat kein `ew`; և entsteht nur über `&` (W6). | bestätigt (Nutzer: "Option B") | 2026-12-23 |
 | W9 | Welche Großform hat և? | Keine eigene Regel. Die Großform bleibt ԵՒ (Unicode); `hy` hat dagegen Եվ und ԵՎ (A8). | bestätigt (Nutzer: "Option A") | 2026-12-23 |
 | W10 | Welche Eingaben haben ց und ձ mit c? | `c` ergibt ձ (wie `ts`); ց heißt `ts'` oder `c'` (A12). Das bricht bestehende Eingaben mit `c` für ց. Der Code folgt nach Einzelbestätigung (#723). | bestätigt (Nutzer: "Option B"; `c'`: "Option A", 2026-12-23; `c` → ձ: "Option A", 2026-12-24) | 2026-12-24 |
-| W11 | Wie werden ö und ü eingegeben? | `ö` ergibt Էօ (klein էօ), `ü` ergibt Իւ (klein իւ); keine ASCII-Ersatzeingabe. Großform wie A18 in `docs/urs/armenisch/armenisch.md`: Am Wortanfang ist nur der erste Buchstabe groß, in Großschrift sind alle Buchstaben groß, in der Wortmitte bleibt es klein. Die Eingabe `iw` ergibt weiterhin իւ. Der Code fehlt noch. | Entwurf (Übernahme von A18 für `hyw`) | 2026-12-29 |
+| W11 | Wie werden ö und ü eingegeben? | `ö` ergibt Էօ (klein էօ), `ü` ergibt Իւ (klein իւ); keine ASCII-Ersatzeingabe. Großform wie A18 in `docs/urs/armenisch/armenisch.md`: Am Wortanfang ist nur der erste Buchstabe groß, in Großschrift sind alle Buchstaben groß, in der Wortmitte bleibt es klein. Die Eingabe `iw` ergibt weiterhin իւ. Der Code fehlt noch. | bestätigt (Nutzer: "Option A", 2026-12-29) | 2026-12-29 |
 
 ## Hinweise
 
