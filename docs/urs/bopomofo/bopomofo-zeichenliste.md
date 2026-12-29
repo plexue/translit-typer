@@ -168,7 +168,7 @@ Regeln für alle Zeilen:
 - `j`, `q` und `x` gelten nur in Sixian und Süd-Sixian; die anderen Dialekte verwenden `z`, `c` und `s`.
 - `zh`, `ch`, `sh` und `rh` gelten in Dabu, Hailu, Raoping und Zhao'an. Dabu gibt `zh`, `ch`, `sh` als ㄐ, ㄑ, ㄒ aus, Hailu, Raoping und Zhao'an als ㄓ, ㄔ, ㄕ; `rh` ergibt in allen vier Dialekten ㄖ (bestätigt Nutzer, Option A, 2026-12-29; ersetzt die Festlegung nach D002 vom 2026-12-28).
 - `bb`, `ee`, `oo` und `nn` gelten nur in Zhao'an; `er` nur in Hailu und Raoping; `r` nur in Süd-Sixian.
-- Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der zweite Yinping-Ton (Tonwert 35, bisher "超陰平", Annahme); in Süd-Sixian ist 8 der Yinping-Ton 33 einiger Gebiete (bestätigt Nutzer, Option A, 2026-12-29). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
+- Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der zweite Yinping-Ton "超陰平" (Tonwert 35, Zeichen ˊ; Quelle: Handbuch und Anhang; die Ziffer 8 ist Annahme); in Süd-Sixian ist 8 der Yinping-Ton 33 einiger Gebiete (bestätigt Nutzer, Option A, 2026-12-29). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
 - `-m`, `-n` und `-ng` am Silbenende ergeben ㄇ, ㄋ, ㄫ (bestätigt Nutzer, Option A, 2026-12-28).
 - Ton 7 (Yangru) an `-b`, `-d` und `-g` erhält nur das Tonzeichen der Tontabelle, keinen Punkt (bestätigt Nutzer, Option A, 2026-12-28).
 - In Zhao'an gibt es keinen `-g`-Auslaut mehr; die Yangru-Wörter gehören dort zu Yangqu (Quelle: Anhang des Handbuchs, Tontabelle Zhao'an; Entwurf, Nutzer, Option A, 2026-12-29).
