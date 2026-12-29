@@ -160,7 +160,7 @@ Regeln für alle Zeilen:
 
 ## Hakka
 
-Quellen: Bildungsministerium, 臺灣客家語拼音方案 D002 (vollständig gelesen); Bildungsministerium, 臺灣客語拼音方案使用手冊 (Ausschnitt); zh.wikipedia.org, 臺灣客語拼音方案 (Ausschnitt); zh.wikipedia.org, 臺灣方音符號 (Ausschnitt); nicht gelesen: Silbentabellen des Handbuchs, 哈客網路學院. Eingabe: Hakka Pinyin (Tonziffern nach Dialekt). Status: Entwurf, außer den Zeilen mit "bestätigt".
+Quellen: Bildungsministerium, 臺灣客家語拼音方案 D002 (vollständig gelesen); Bildungsministerium, 臺灣客語拼音方案使用手冊 (Ausschnitt); Bildungsministerium, 叄、臺灣客語拼音方案附錄 (Ausschnitt, Tontabellen); zh.wikipedia.org, 臺灣客語拼音方案 (Ausschnitt); zh.wikipedia.org, 臺灣方音符號 (Ausschnitt); nicht gelesen: Silbenlisten des Anhangs, 哈客網路學院. Eingabe: Hakka Pinyin (Tonziffern nach Dialekt). Status: Entwurf, außer den Zeilen mit "bestätigt".
 
 Regeln für alle Zeilen:
 
@@ -168,7 +168,7 @@ Regeln für alle Zeilen:
 - `j`, `q` und `x` gelten nur in Sixian und Süd-Sixian; die anderen Dialekte verwenden `z`, `c` und `s`.
 - `zh`, `ch`, `sh` und `rh` gelten in Dabu, Hailu, Raoping und Zhao'an. Dabu gibt `zh`, `ch`, `sh` als ㄐ, ㄑ, ㄒ aus, Hailu, Raoping und Zhao'an als ㄓ, ㄔ, ㄕ; `rh` ergibt in allen vier Dialekten ㄖ (bestätigt Nutzer, Option A, 2026-12-29; ersetzt die Festlegung nach D002 vom 2026-12-28).
 - `bb`, `ee`, `oo` und `nn` gelten nur in Zhao'an; `er` nur in Hailu und Raoping; `r` nur in Süd-Sixian.
-- Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der Ton "超陰平" (Annahme). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
+- Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der zweite Yinping-Ton (Tonwert 35, bisher "超陰平", Annahme); in Süd-Sixian ist 8 der Yinping-Ton 33 einiger Gebiete (bestätigt Nutzer, Option A, 2026-12-29). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
 - `-m`, `-n` und `-ng` am Silbenende ergeben ㄇ, ㄋ, ㄫ (bestätigt Nutzer, Option A, 2026-12-28).
 - Ton 7 (Yangru) an `-b`, `-d` und `-g` erhält nur das Tonzeichen der Tontabelle, keinen Punkt (bestätigt Nutzer, Option A, 2026-12-28).
 
@@ -199,7 +199,7 @@ Regeln für alle Zeilen:
 | H23 | ㄔ | ʧʰ | ch | `ch` | Hailu, Raoping, Zhao'an | Quelle Handbuch | `cha1` ergibt ㄔㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28; Dialekte: Nutzer, Option A, 2026-12-29) |
 | H24 | ㄕ | ʃ | sh | `sh` | Hailu, Raoping, Zhao'an | Quelle Handbuch | `sha1` ergibt ㄕㄚˋ (Hailu) | bestätigt (Nutzer, Option A, 2026-12-28; Dialekte: Nutzer, Option A, 2026-12-29) |
 | H25 | ㄖ | ʒ | rh | `rh` | Dabu, Hailu, Raoping, Zhao'an | Quelle D002 | `rha1` ergibt ㄖㄚˋ (Hailu) | Entwurf |
-| H26 | ㄧ | j | r | `r` | nur Süd-Sixian | Quelle zh.wikipedia; das Handbuch beschreibt einen Reibelaut ohne Zeichen | `ra1` ergibt ㄧㄚ˖ (Süd-Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
+| H26 | ㄧ | j | r | `r` | nur Süd-Sixian | Quelle zh.wikipedia; das Handbuch beschreibt einen Reibelaut ohne Zeichen | `ra1` ergibt ㄧㄚˊ (Süd-Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
 | H27 | ㄭ | ɨ | ii | `ii` | | Zeichen im Bopomofo-Block statt 帀 | `zii1` ergibt ㄗㄭˊ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H28 | ㄧ | i | i | `i` | | Wert wie Mandarin | `bi1` ergibt ㄅㄧˊ (Sixian) | Entwurf |
 | H29 | ㄝ | e | e | `e` | | Wert wie Mandarin | `be1` ergibt ㄅㄝˊ (Sixian) | Entwurf |
@@ -223,7 +223,7 @@ Regeln für alle Zeilen:
 | H47 | ˊ | | | Ziffer laut Tontabelle | | Quelle D002 | siehe H1 | Entwurf |
 | H48 | ˇ | | | Ziffer laut Tontabelle | | Quelle D002 | `toi2` ergibt ㄊㄛㄧˇ (Sixian) | Entwurf |
 | H49 | ˋ | | | Ziffer laut Tontabelle | | Quelle D002 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | Entwurf |
-| H50 | ˖ | | | Ziffer laut Tontabelle | Ton 33 | Quelle zh.wikipedia statt `+` in D002 | `ga1` ergibt ㄍㄚ˖ (Süd-Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H50 | ˖ | | | Ziffer laut Tontabelle | Ton 33 | Quelle zh.wikipedia statt `+` in D002; in Süd-Sixian Ziffer 8 | `ga8` ergibt ㄍㄚ˖ (Süd-Sixian) | bestätigt (Nutzer, Option A, 2026-12-28; Süd-Sixian Ziffer 8: Nutzer, Option A, 2026-12-29) |
 | H51 | ˆ | | | Ziffer laut Tontabelle | Ton 31 | Quelle zh.wikipedia statt `^` in D002 | `ga3` ergibt ㄍㄚˆ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H52 | ㄐ | ʨ | zh | `zh` | nur Dabu | Quelle Handbuch statt D002 | `zha1` ergibt ㄐㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
 | H53 | ㄑ | ʨʰ | ch | `ch` | nur Dabu | Quelle Handbuch statt D002 | `cha1` ergibt ㄑㄚ˖ (Dabu) | bestätigt (Nutzer, Option A, 2026-12-29) |
@@ -234,7 +234,7 @@ Tontabelle (Ziffer, Zeichen; "–" bedeutet kein Zeichen; Quelle zh.wikipedia, S
 | Dialekt | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | Sixian | ˊ | ˇ | ˋ | – | – | ˋ | – | |
-| Süd-Sixian | ˖ | ˇ | ˋ | – | – | ˋ | – | |
+| Süd-Sixian | ˊ | ˇ | ˋ | – | – | ˋ | – | ˖ |
 | Hailu | ˋ | – | ˊ | ˇ | ˖ | – | ˋ | |
 | Dabu | ˖ | ˇ | ˆ | ˋ | ˋ | ˆ | ˋ | ˊ |
 | Raoping | ˇ | – | ˋ | ˋ | ˊ | ˋ | – | |
