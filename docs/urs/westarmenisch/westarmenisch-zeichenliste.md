@@ -1,8 +1,8 @@
 # Westarmenisch: Zeichenliste
 
-Stand: 2026-12-24. Status: Entwurf. Issue: #641. Meilenstein: 1.8.8. Thema: `docs/urs/westarmenisch/westarmenisch.md`. Schema-Id: `hyw`.
+Stand: 2026-12-29 (Zeilen 42 und 43: W11; übrige Zeilen 2026-12-24). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8. Thema: `docs/urs/westarmenisch/westarmenisch.md`. Schema-Id: `hyw`.
 
-Quelle dieser Fassung: das Schema `hyw` (`src/35b-western-armenian.js`, Blob `40f96aa5`) und die Entscheidungen W2, W8, W9 und W10 in `westarmenisch.md` (Blob `3904b83b`). IPA: Wikipedia, Help:IPA/Armenian, westarmenische Spalte (Ausschnitt gelesen, abgerufen 2026-12-24). Latein: wie die Zeichenliste `hy` (Wiktionary, Appendix:Armenian script; Ausschnitt). Beispiele (ZL-B11): Überschriften von Aztag (aztagdaily.com, 2026-12-23) und Asbarez (asbarez.am, 2026-12-04), nur als Suchausschnitte gelesen; Wörter der Help:IPA/Armenian (westarmenische Beispiele). Die Eingaben der Beispiele sind mit einer Nachbildung der Tabelle `hyw` berechnet (Längstes-Zeichen-zuerst), nicht mit der Engine; `c'` für ց und `c` für ձ sind in der Nachbildung ergänzt, der Code kennt sie noch nicht (Issue #723). Zeilen mit Satzzeichen sind Annahmen, weil der Code von `hyw` sie noch nicht hat. Nicht gelesen: eurphon.info, languages.fandom.com, weitere Erstquellen.
+Quelle dieser Fassung: das Schema `hyw` (`src/35b-western-armenian.js`, Blob `40f96aa5`) und die Entscheidungen W2, W8, W9, W10 und W11 in `westarmenisch.md` (Blob `3904b83b` vor W11). IPA: Wikipedia, Help:IPA/Armenian, westarmenische Spalte (Ausschnitt gelesen, abgerufen 2026-12-24). Latein: wie die Zeichenliste `hy` (Wiktionary, Appendix:Armenian script; Ausschnitt). Beispiele (ZL-B11): Überschriften von Aztag (aztagdaily.com, 2026-12-23) und Asbarez (asbarez.am, 2026-12-04), nur als Suchausschnitte gelesen; Wörter der Help:IPA/Armenian (westarmenische Beispiele). Die Eingaben der Beispiele sind mit einer Nachbildung der Tabelle `hyw` berechnet (Längstes-Zeichen-zuerst), nicht mit der Engine; `c'` für ց und `c` für ձ sind in der Nachbildung ergänzt, der Code kennt sie noch nicht (Issue #723). Zeilen mit Satzzeichen sind Annahmen, weil der Code von `hyw` sie noch nicht hat. Die Zeilen 42 und 43 (W11) sind von Hand gerechnet; ihre IPA-Werte und Beispiele sind Annahmen. Nicht gelesen: eurphon.info, languages.fandom.com, weitere Erstquellen.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -47,14 +47,16 @@ Quelle dieser Fassung: das Schema `hyw` (`src/35b-western-armenian.js`, Blob `40
 | 39 | Ֆ ֆ | `[f]` | f | `f` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `fudpol` → ֆուտբոլ | Entwurf (2026-12-24) |
 | 40 | Ւ ւ | `[v]` | w | `w` | - | heute: Schema; IPA: Help:IPA/Armenian (westarmenisch); Latein: Zeichenliste `hy` | `virawor` → վիրաւոր; `garravarut'iwne'` → կառավարութիւնը | Entwurf (2026-12-24) |
 | 41 | և | `[ɛv]` | ew | `&` | - | heute: Schema (`&`); Großform ԵՒ (W9); IPA: Annahme (ZL-Z4) | `&` → և (Annahme, kein Beleg im Westarmenischen) | Entwurf (2026-12-24) |
-| 42 | ։ | - | - | `.` | - | wie `hy` (A7); Code für `hyw` fehlt noch (Issue #641) | `hayasdan.` → հայաստան։ (Annahme) | Entwurf (2026-12-24) |
-| 43 | ՞ | - | - | `?` | - | wie `hy` (A7, A14); Code fehlt noch (Issue #641) | `lurer?` → լուրե՞ր (Annahme) | Entwurf (2026-12-24) |
-| 44 | ՜ | - | - | `!` | - | wie `hy`; Code fehlt noch (Issue #641) | `lurer!` → լուրե՜ր (Annahme) | Entwurf (2026-12-24) |
-| 45 | ՛ | - | - | `^` | - | wie `hy` (A7); Code fehlt noch (Issue #641) | `lurer^` → լուրե՛ր (Annahme) | Entwurf (2026-12-24) |
-| 46 | ՝ | - | - | `;` | - | wie `hy` (A7, A16); Code fehlt noch (Issue #641) | `lurer;` → լուրեր՝ (Annahme) | Entwurf (2026-12-24) |
-| 47 | « » | - | - | `"` | - | heute: ein Paar ASCII-Anführungszeichen ergibt « » (Nachbearbeitung) | `"ashkhadank'"` → «աշխատանք» (Aztag, 2026-12-23) | Entwurf (2026-12-24) |
-| 48 | … | - | - | `...` | - | heute: drei Punkte ergeben … | `hayasdan...` → հայաստան… (Annahme) | Annahme (2026-12-24) |
-| 49 | ֊ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
-| 50 | ՟ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
-| 51 | ՚ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
-| 52 | ․ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
+| 42 | Էօ էօ | `[œ]` | ö | `ö` | Großform kontextabhängig (A18, W11; noch nicht im Code) | neu nach W11 (Namen); IPA: Annahme (Quelle nur als Ausschnitt gelesen); Latein: neu | `Özhehni` → Էօժէնի; `ÖZHEHNI` → ԷՕԺԷՆԻ (Annahme) | Entwurf (2026-12-29) |
+| 43 | Իւ իւ | `[ʏ]`, `[ju]` | ü | `ü` | Großform kontextabhängig (A18, W11; noch nicht im Code) | neu nach W11 (Namen); `iw` ergibt weiterhin իւ; IPA: Annahme (Quelle nur als Ausschnitt gelesen); Latein: neu | `hür` → հիւր; `Ür` → Իւր; `HÜR` → ՀԻՒՐ (Annahme) | Entwurf (2026-12-29) |
+| 44 | ։ | - | - | `.` | - | wie `hy` (A7); Code für `hyw` fehlt noch (Issue #641) | `hayasdan.` → հայաստան։ (Annahme) | Entwurf (2026-12-24) |
+| 45 | ՞ | - | - | `?` | - | wie `hy` (A7, A14); Code fehlt noch (Issue #641) | `lurer?` → լուրե՞ր (Annahme) | Entwurf (2026-12-24) |
+| 46 | ՜ | - | - | `!` | - | wie `hy`; Code fehlt noch (Issue #641) | `lurer!` → լուրե՜ր (Annahme) | Entwurf (2026-12-24) |
+| 47 | ՛ | - | - | `^` | - | wie `hy` (A7); Code fehlt noch (Issue #641) | `lurer^` → լուրե՛ր (Annahme) | Entwurf (2026-12-24) |
+| 48 | ՝ | - | - | `;` | - | wie `hy` (A7, A16); Code fehlt noch (Issue #641) | `lurer;` → լուրեր՝ (Annahme) | Entwurf (2026-12-24) |
+| 49 | « » | - | - | `"` | - | heute: ein Paar ASCII-Anführungszeichen ergibt « » (Nachbearbeitung) | `"ashkhadank'"` → «աշխատանք» (Aztag, 2026-12-23) | Entwurf (2026-12-24) |
+| 50 | … | - | - | `...` | - | heute: drei Punkte ergeben … | `hayasdan...` → հայաստան… (Annahme) | Annahme (2026-12-24) |
+| 51 | ֊ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
+| 52 | ՟ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
+| 53 | ՚ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
+| 54 | ․ | - | - | - | - | wie `hy` (A15), keine Eingabe; das Schema erzeugt das Zeichen nicht | - | Entwurf (2026-12-24) |
