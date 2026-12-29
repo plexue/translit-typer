@@ -171,6 +171,7 @@ Regeln für alle Zeilen:
 - Töne: Ziffern 1 bis 7 in der Spaltenfolge Yinping, Yangping, Shangsheng, Yinqu, Yangqu, Yinru, Yangru; in Dabu ist 8 der zweite Yinping-Ton (Tonwert 35, bisher "超陰平", Annahme); in Süd-Sixian ist 8 der Yinping-Ton 33 einiger Gebiete (bestätigt Nutzer, Option A, 2026-12-29). Die Zuordnung steht in der Tontabelle nach der Zeilentabelle.
 - `-m`, `-n` und `-ng` am Silbenende ergeben ㄇ, ㄋ, ㄫ (bestätigt Nutzer, Option A, 2026-12-28).
 - Ton 7 (Yangru) an `-b`, `-d` und `-g` erhält nur das Tonzeichen der Tontabelle, keinen Punkt (bestätigt Nutzer, Option A, 2026-12-28).
+- In Zhao'an gibt es keinen `-g`-Auslaut mehr; die Yangru-Wörter gehören dort zu Yangqu (Quelle: Anhang des Handbuchs, Tontabelle Zhao'an; Entwurf, Nutzer, Option A, 2026-12-29).
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -215,7 +216,7 @@ Regeln für alle Zeilen:
 | H39 | ㄫ | ŋ | -ng | `ng` am Ende | | Quelle D002; zusammengesetzte Zeichen (zh.wikipedia, 臺灣方音符號) verworfen | `ang` ergibt ㄚㄫ (D002) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H40 | ㆴ | p̚ | -b | `b` am Ende | | kleines ㄅ, wie T46 | `ab6` ergibt ㄚㆴˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
 | H41 | ㆵ | t̚ | -d | `d` am Ende | | kleines ㄉ, wie T47 | `ad6` ergibt ㄚㆵˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
-| H42 | ㆻ | k̚ | -g | `g` am Ende | | kleines ㄍ, wie T48 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28) |
+| H42 | ㆻ | k̚ | -g | `g` am Ende | nicht in Zhao'an | kleines ㄍ, wie T48 | `hag6` ergibt ㄏㄚㆻˋ (Sixian) | bestätigt (Nutzer, Option A, 2026-12-28; Zhao'an: Nutzer, Option A, 2026-12-29) |
 | H43 | ㄇ | m̩ | m | `m` als Silbe | | Quelle Handbuch | `m2` ergibt ㄇˇ (Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
 | H44 | ㄋ | n̩ | n | `n` als Silbe | | Quelle Handbuch | `n2` ergibt ㄋˇ (Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
 | H45 | ㄫ | ŋ̩ | ng | `ng` als Silbe | | Handbuch 兀; Bopomofo-Zeichen ㄫ | `ng2` ergibt ㄫˇ (Sixian) | bestätigt (Nutzer, Option B, 2026-12-28) |
