@@ -62,13 +62,24 @@ function regeltyp15Ctx(rules) {
   return ctx;
 }
 
+function regeltyp15Tabelle(t) {
+  const map = t.map || {};
+  const ctx = regeltyp15Ctx(t.rules);
+  const keys = Object.keys(map).concat(Object.keys(ctx).filter((k) => !R15_HAT(map, k))).sort((a, b) => b.length - a.length);
+  return { map, ctx, keys };
+}
+
 function regeltyp15Registrieren(schema) {
   const id = schema.id;
-  const map = schema.map || {};
-  const ctx = regeltyp15Ctx(schema.rules);
-  SCHEMES[id] = Object.assign({}, schema, { map });
-  CTX[id] = ctx;
-  keysOf[id] = Object.keys(map).concat(Object.keys(ctx).filter((k) => !R15_HAT(map, k))).sort((a, b) => b.length - a.length);
+  const tab = regeltyp15Tabelle(schema);
+  const sc = Object.assign({}, schema, { map: tab.map });
+  if (Array.isArray(schema.variants)) {
+    sc.variantTables = {};
+    for (const v of schema.variants) if (v && v.map) sc.variantTables[v.key] = regeltyp15Tabelle(v);
+  }
+  SCHEMES[id] = sc;
+  CTX[id] = tab.ctx;
+  keysOf[id] = tab.keys;
   registerSchemes();
   return SCHEMES[id];
 }
