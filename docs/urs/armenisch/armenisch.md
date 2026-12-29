@@ -48,6 +48,7 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 
 - Wörtliches `;` (A16): Die Wirkung von `\;` vor der Nachbearbeitung ist ungeprüft (der Backslash wird in `convertGeneric` vorher entfernt). Code in Issue #643.
 - Regeltyp für die Kontextregeln (A10, A11, A13) und die Intonationszeichen (A14): zu klären, ob vorher ein Eintrag in `docs/urs-allgemein/` nötig ist. Issue #643.
+- Code für A18 (`ö` → յո, `ü` → յու, Großform): Issue #944.
 - Code von `hyw` für Satzzeichen ungelesen. Issue #641.
 - Quellen nach ZL-B12 (Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele der Zeichenliste (ZL-B11): nur als Suchausschnitte gelesen (Azatutyun, Armenpress).

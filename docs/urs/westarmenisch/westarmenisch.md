@@ -42,7 +42,7 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 
 - Code für ՛, ՝ und die Satzzeichen von `hyw`: Aufnahme in Issue #641.
 - Code für W10 (`c` → ձ, `c'` → ց): Issue #723.
-- Code für W11 (`ö` → Էօ, `ü` → Իւ, Großform nach A18): noch kein Issue.
+- Code für W11 (`ö` → Էօ, `ü` → Իւ, Großform nach A18): Issue #945.
 - Zeichenliste mit neun Spalten (ZL-Z10).
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele nach ZL-B11 (echte Wörter) fehlen.
