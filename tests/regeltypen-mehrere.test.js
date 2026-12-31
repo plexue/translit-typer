@@ -38,8 +38,30 @@ test("mehrere Regeltypen: falsche Listen und rules werden abgewiesen (SS-F49)", 
   await assert.rejects(ladeSchema("rm4", quelle({ rm4: def("rm4", { ruleType: [11, 15], rules: { "11": {}, "15": r15 } }) })), /zusammen/);
   await assert.rejects(ladeSchema("rm5", quelle({ rm5: def("rm5", { rules: { "13": r13 } }) })), /je einen Eintrag/);
   await assert.rejects(ladeSchema("rm6", quelle({ rm6: def("rm6", { variants: [{ key: "x", label: "X", map: {} }] }) })), /Varianten/);
-  await assert.rejects(ladeSchema("rm7", quelle({ rm7: def("rm7", { ruleType: [10, 15] }) })), /Regeltyp 10 wird vom Lader noch nicht/);
+  await assert.rejects(ladeSchema("rm7", quelle({ rm7: def("rm7", { ruleType: [10, 15] }) })), /Regeltypen 10 und 15 zusammen/);
   assert.equal(SCHEMES.rm2, undefined);
+});
+
+const r10 = { sets: {}, table: {
+  ew: [{ output: "\u0587" }],
+  yev: [{ when: [{ wholeWord: true }], output: "\u0587" }, { output: null }]
+}, capital: { inputs: ["ew", "yev"], title: "\u0535\u057e", upper: "\u0535\u054e" } };
+
+test("mehrere Regeltypen: Regeltyp 10 mit 13 und 15 teilt eine Tabelle, capital setzt die Grossform (SS-F50)", async () => {
+  await lade("rm8", { ruleType: [10, 13, 15], rules: { "10": r10, "13": r13, "15": r15 } });
+  assert.equal(convert("ew", "rm8"), "\u0587");
+  assert.equal(convert("Ew", "rm8"), "\u0535\u057e");
+  assert.equal(convert("EW", "rm8"), "\u0535\u054e");
+  assert.equal(convert("yev", "rm8"), "\u0587");
+  assert.equal(convert("Yev", "rm8"), "\u0535\u057e");
+  assert.equal(convert("kat?", "rm8"), "\u056f\u0561\u055e\u057f");
+  assert.equal(convert("\u00f6", "rm8"), klein);
+});
+
+test("mehrere Regeltypen: Regeltyp 10 und 15 allein oder mit doppelter Eingabe werden abgewiesen (SS-F50)", async () => {
+  schemaCacheLeeren();
+  await assert.rejects(ladeSchema("rm9", quelle({ rm9: def("rm9", { ruleType: [10, 15], rules: { "10": r10, "15": r15 } }) })), /zusammen/);
+  await assert.rejects(ladeSchema("rm10", quelle({ rm10: def("rm10", { ruleType: [10, 13, 15], rules: { "10": { table: r15.table }, "13": r13, "15": r15 } }) })), /Eingabe .* steht in Regeltyp 10 und 15/);
 });
 
 test("mehrere Regeltypen: der Generator schreibt ruleType als Liste und rules je Regeltyp (SS-F49)", async () => {

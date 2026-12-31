@@ -5769,7 +5769,7 @@ function convert(text, id, opts) {
   return sc.convert(text, opts);
 }
 
-/* Regeltyp 15 (Kontextfunktion): Laufzeit fuer rules { sets, table } nach HS-W19 und SS-F38 (#863) */
+/* Regeltyp 15 (Kontextfunktion): Laufzeit fuer rules { sets, table } nach HS-W19 und SS-F38 (#863); Regeltyp 10 (hy): wholeWord und capital nach SS-F50 (#999) */
 const R15_TRENNER = /['`\\]/;
 const R15_HAT = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
@@ -5794,6 +5794,10 @@ function regeltyp15Bedingung(b, sets, laenge) {
     const c = text[i + laenge];
     return c === undefined || (!isLetter(c) && !R15_TRENNER.test(c));
   };
+  if (name === "wholeWord") {
+    const anfang = regeltyp15Bedingung({ wordStart: true }, sets, laenge), ende = regeltyp15Bedingung({ wordEnd: true }, sets, laenge);
+    return (atStart, afterVowel, prev, text, i, out) => anfang(atStart, afterVowel, prev, text, i, out) && ende(atStart, afterVowel, prev, text, i, out);
+  }
   if (name === "vowelBefore" || name === "charBefore") {
     const menge = regeltyp15Menge(sets, wert);
     return (atStart, afterVowel, prev) => !!prev && menge.includes(prev.toLowerCase());
@@ -5822,6 +5826,21 @@ function regeltyp15Bedingung(b, sets, laenge) {
   throw new Error("Regeltyp 15: unbekannte Bedingung " + name);
 }
 
+/* Regeltyp 10 (hy): Grossform nach SS-F50 (capital): Grossbuchstabe am Anfang der Eingabe ergibt title, Grossschrift des Wortes ergibt upper */
+function regeltyp15Gross(ctx, capital) {
+  if (capital === undefined) return;
+  if (!capital || !Array.isArray(capital.inputs) || typeof capital.title !== "string" || typeof capital.upper !== "string") throw new Error("Regeltyp 10: capital braucht inputs, title und upper");
+  for (const key of capital.inputs) {
+    if (!R15_HAT(ctx, key)) throw new Error("Regeltyp 10: capital nennt die Eingabe " + key + ", die Tabelle hat sie nicht");
+    const orig = ctx[key], wortGross = regeltyp15Bedingung({ wordUpper: true }, {}, key.length);
+    ctx[key] = (atStart, afterVowel, prev, text, i, out) => {
+      const r = orig(atStart, afterVowel, prev, text, i, out);
+      if (typeof r !== "string" || !isLetter(text[i]) || !isUpper(text[i])) return r;
+      return { text: wortGross(atStart, afterVowel, prev, text, i, out) ? capital.upper : capital.title, keepCase: true };
+    };
+  }
+}
+
 function regeltyp15Ctx(rules) {
   const sets = (rules && rules.sets) || {}, table = (rules && rules.table) || {};
   const ctx = {};
@@ -5838,6 +5857,7 @@ function regeltyp15Ctx(rules) {
       return null;
     };
   }
+  regeltyp15Gross(ctx, rules && rules.capital);
   return ctx;
 }
 
@@ -6177,9 +6197,9 @@ function schemaDateiHolen(url) {
   });
 }
 
-const LADER_REGELTYPEN = [11, 13, 15, 16];
+const LADER_REGELTYPEN = [10, 11, 13, 15, 16];
 
-/* ruleType als Zahl oder als Liste (SS-F49; bisher nur 13 und 15 zusammen) */
+/* ruleType als Zahl oder als Liste (SS-F49; erlaubt: 13 und 15 sowie 10, 13 und 15) */
 function regeltypenPruefen(def, id) {
   const fehler = (text) => new Error("Schema " + id + ": " + text);
   const nichtUnterstuetzt = (t) => fehler("Regeltyp " + t + " wird vom Lader noch nicht unterstuetzt");
@@ -6192,10 +6212,26 @@ function regeltypenPruefen(def, id) {
   if (liste.length < 2 || liste.some((t, i) => !Number.isInteger(t) || (i > 0 && t <= liste[i - 1]))) throw fehler("ruleType als Liste braucht mindestens zwei ganze Zahlen in aufsteigender Reihenfolge (SS-F49)");
   const fremd = liste.find((t) => !LADER_REGELTYPEN.includes(t));
   if (fremd !== undefined) throw nichtUnterstuetzt(fremd);
-  if (liste.join(",") !== "13,15") throw fehler("Die Regeltypen " + liste.join(" und ") + " zusammen werden vom Lader noch nicht unterstuetzt (SS-F49)");
+  if (!["13,15", "10,13,15"].includes(liste.join(","))) throw fehler("Die Regeltypen " + liste.join(" und ") + " zusammen werden vom Lader noch nicht unterstuetzt (SS-F49)");
   if (Array.isArray(def.variants) && def.variants.length) throw fehler("Varianten werden bei mehreren Regeltypen noch nicht unterstuetzt (SS-F49)");
   const r = def.rules;
   if (!r || typeof r !== "object" || Array.isArray(r) || Object.keys(r).sort().join(",") !== liste.map(String).sort().join(",")) throw fehler("rules braucht bei einer Liste in ruleType je einen Eintrag pro Regeltyp (SS-F49)");
+}
+
+/* Regeltyp 10 und 15 teilen sich Laufzeit und Tabelle CTX (SS-F50): rules beider Regeltypen zu einer Tabelle vereinen */
+function regeltyp10Zusammenfuehren(def) {
+  const r10 = def.rules["10"], r15 = def.rules["15"];
+  const fehler = (text) => new Error("Schema " + def.id + ": " + text + " (SS-F50)");
+  const vereinen = (a, b, was) => {
+    const aus = Object.assign({}, a);
+    for (const k of Object.keys(b || {})) {
+      if (Object.prototype.hasOwnProperty.call(aus, k)) throw fehler(was + " " + k + " steht in Regeltyp 10 und 15");
+      aus[k] = b[k];
+    }
+    return aus;
+  };
+  if (r15.capital !== undefined) throw fehler("capital gehoert zu Regeltyp 10");
+  return Object.assign({}, def, { ruleType: 15, rules: { sets: vereinen(r10.sets, r15.sets, "Menge"), table: vereinen(r10.table, r15.table, "Eingabe"), capital: r10.capital } });
 }
 
 function regeltypenRegistrieren(def) {
@@ -6203,7 +6239,7 @@ function regeltypenRegistrieren(def) {
   const teil = (typ) => Object.assign({}, def, { ruleType: typ, rules: def.rules[String(typ)] });
   const t13 = teil(13);
   regeltyp13Tabelle(t13);
-  regeltyp15Registrieren(teil(15));
+  regeltyp15Registrieren(def.ruleType.includes(10) ? regeltyp10Zusammenfuehren(def) : teil(15));
   return regeltyp13Nachbearbeitung(def.id, t13);
 }
 
