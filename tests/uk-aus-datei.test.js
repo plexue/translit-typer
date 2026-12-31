@@ -8,6 +8,7 @@ const { dir } = require("./_helpers");
 const { SCHEMES, convert, schemaBereit, schemaCacheLeeren } = require(path.join(dir, "engine.js"));
 
 const ukJson = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "uk.json"), "utf8"));
+const thaaJson = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "thaa.json"), "utf8"));
 
 test("uk: Ladefehler lehnt ab, der Code-Eintrag bleibt und rechnet weiter, ein zweiter Versuch ist moeglich (E87)", async () => {
   schemaCacheLeeren();
@@ -28,10 +29,23 @@ test("uk: schemaBereit laedt die Schemadatei trotz Code-Eintrag, ohne das Manife
   assert.equal(convert("zdorovya", "uk"), "\u0437\u0434\u043e\u0440\u043e\u0432\u2019\u044f");
 });
 
-test("uk: armi, lisu und thaa bleiben im Code und laden nichts (E87)", async () => {
+test("uk: armi und lisu bleiben im Code und laden nichts (E87)", async () => {
   schemaCacheLeeren();
   const aufrufe = [];
   const holen = (url) => { aufrufe.push(url); return Promise.reject(new Error(url)); };
-  for (const id of ["armi", "lisu", "thaa"]) await schemaBereit(id, holen);
+  for (const id of ["armi", "lisu"]) await schemaBereit(id, holen);
   assert.deepEqual(aufrufe, []);
+});
+
+test("thaa: schemaBereit laedt die Schemadatei, bei einem Ladefehler bleibt der Code-Eintrag (E94)", async () => {
+  schemaCacheLeeren();
+  const codeEintrag = SCHEMES.thaa;
+  await assert.rejects(schemaBereit("thaa", () => Promise.reject(new Error("src/schemes/thaa.json: HTTP 404"))), /thaa.*HTTP 404/);
+  assert.equal(SCHEMES.thaa, codeEintrag);
+  assert.equal(typeof convert("ba", "thaa"), "string");
+  const aufrufe = [];
+  await schemaBereit("thaa", (url) => { aufrufe.push(url); return Promise.resolve(thaaJson); });
+  assert.deepEqual(aufrufe, ["src/schemes/thaa.json"]);
+  assert.notEqual(SCHEMES.thaa, codeEintrag);
+  assert.equal(typeof convert("ba", "thaa"), "string");
 });
