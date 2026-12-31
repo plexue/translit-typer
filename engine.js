@@ -89,7 +89,8 @@ Object.assign(SCHEMES, {
     o:"ո",p:"պ",j:"ջ",r:"ր",s:"ս",v:"վ",t:"տ",u:"ու",k:"կ",f:"ֆ",
     h:"հ",y:"յ",w:"ւ",q:"ք",c:"ց",x:"խ",
     th:"թ",ph:"փ",kh:"խ",gh:"ղ",zh:"ժ",sh:"շ",ch:"չ",tch:"ճ",
-    ts:"ծ",dz:"ձ",rr:"ռ",oh:"օ",eh:"է","e'":"ը","ə":"ը",ew:"և" }}
+    ts:"ծ",dz:"ձ",rr:"ռ",oh:"օ",eh:"է","e'":"ը","ə":"ը",ew:"և",
+    "\u00f6":"\u0575\u0578","\u00fc":"\u0575\u0578\u0582" }}
 });
 
 /* ---------- Indische Schriften (Abugida-Engine) ---------- */
@@ -1919,7 +1920,7 @@ SCHEMES.dsrt = { group:"", label:"Deseret", noCase:true, upper: {"ee": "𐐀", "
 const BP_INIT = { b:"ㄅ", p:"ㄆ", m:"ㄇ", f:"ㄈ", d:"ㄉ", t:"ㄊ", n:"ㄋ", l:"ㄌ", g:"ㄍ", k:"ㄎ", h:"ㄏ",
   j:"ㄐ", q:"ㄑ", x:"ㄒ", zh:"ㄓ", ch:"ㄔ", sh:"ㄕ", r:"ㄖ", z:"ㄗ", c:"ㄘ", s:"ㄙ" };
 const BP_FIN = { a:"ㄚ", o:"ㄛ", e:"ㄜ", "ê":"ㄝ", ai:"ㄞ", ei:"ㄟ", ao:"ㄠ", ou:"ㄡ", an:"ㄢ", en:"ㄣ", ang:"ㄤ", eng:"ㄥ", er:"ㄦ",
-  i:"ㄧ", ia:"ㄧㄚ", io:"ㄧㄛ", ie:"ㄧㄝ", iao:"ㄧㄠ", iu:"ㄧㄡ", iou:"ㄧㄡ", ian:"ㄧㄢ", in:"ㄧㄣ", iang:"ㄧㄤ", ing:"ㄧㄥ", iong:"ㄩㄥ",
+  i:"ㄧ", ia:"ㄧㄚ", io:"ㄧㄛ", ie:"ㄧㄝ", iai:"\u3127\u311e", iao:"ㄧㄠ", iu:"ㄧㄡ", iou:"ㄧㄡ", ian:"ㄧㄢ", in:"ㄧㄣ", iang:"ㄧㄤ", ing:"ㄧㄥ", iong:"ㄩㄥ",
   u:"ㄨ", ua:"ㄨㄚ", uo:"ㄨㄛ", uai:"ㄨㄞ", ui:"ㄨㄟ", uei:"ㄨㄟ", uan:"ㄨㄢ", un:"ㄨㄣ", uen:"ㄨㄣ", uang:"ㄨㄤ", ong:"ㄨㄥ", ueng:"ㄨㄥ",
   "ü":"ㄩ", "üe":"ㄩㄝ", "üan":"ㄩㄢ", "ün":"ㄩㄣ" };
 const BP_TONE = { 2:"ˊ", 3:"ˇ", 4:"ˋ" };
@@ -2268,7 +2269,8 @@ SCHEMES.hyw = { group: '', label: 'Westarmenisch', map: {
   g: 'կ', k: 'գ', "k'": 'ք', q: 'ք', z: 'զ', zh: 'ժ', i: 'ի', l: 'լ', kh: 'խ', x: 'խ',
   dz: 'ծ', ts: 'ձ', "ts'": 'ց', c: 'ց', ch: 'ջ', "ch'": 'չ', j: 'ճ', gh: 'ղ', h: 'հ',
   m: 'մ', y: 'յ', n: 'ն', sh: 'շ', o: 'ո', oh: 'օ', 'ô': 'օ', e: 'ե', ye: 'ե', eh: 'է', 'ē': 'է',
-  "e'": 'ը', 'ë': 'ը', 'ə': 'ը', r: 'ր', rr: 'ռ', s: 'ս', v: 'վ', w: 'ւ', f: 'ֆ', u: 'ու', '&': 'և'
+  "e'": 'ը', 'ë': 'ը', 'ə': 'ը', r: 'ր', rr: 'ռ', s: 'ս', v: 'վ', w: 'ւ', f: 'ֆ', u: 'ու', '&': 'և',
+  '\u00f6': '\u0567\u0585', '\u00fc': '\u056b\u0582'
 } };
 REGIONS.find((r) => r.name === 'Kaukasus').ids.push('hyw');
 SCHEMES.hyw.group = 'Kaukasus';
@@ -4970,6 +4972,22 @@ CTX.mdf = CTX.ru;
 ["kk","ba","cv","ce","os","av","kbd","xal","kv","udm","mhr","alt","kjh","tk","kaa","ug","krc","kum","abq","mrj","ckt","cjs"].forEach(id => { CTX[id] = { e: eStart }; });
 /* Neugriechisch: b am Wortanfang μπ, sonst β (prüft den vorigen Ausgabebuchstaben selbst; Entscheidung E2) */
 CTX.el = { b: (atStart, afterVowel, prev) => /\p{L}/u.test(prev || "") ? "β" : "μπ" };
+/* Armenisch hy und hyw: Gro\u00dfschrift bei \u00f6 und \u00fc nur, wenn das Wort aus mindestens zwei Buchstaben besteht und alle gro\u00df sind (A19, W12) */
+const hyWortGross = (text, i) => {
+  if (!/\p{Lu}/u.test(text[i])) return false;
+  let n = 1, a = i - 1, b = i + 1;
+  while (a >= 0 && /\p{L}/u.test(text[a])) { if (!/\p{Lu}/u.test(text[a])) return false; n++; a--; }
+  while (b < text.length && /\p{L}/u.test(text[b])) { if (!/\p{Lu}/u.test(text[b])) return false; n++; b++; }
+  return n >= 2;
+};
+CTX.hy = {
+  "\u00f6": (atStart, afterVowel, prev, text, i) => hyWortGross(text, i) ? "\u0545\u0548" : "\u0575\u0578",
+  "\u00fc": (atStart, afterVowel, prev, text, i) => hyWortGross(text, i) ? "\u0545\u0548\u0552" : "\u0575\u0578\u0582"
+};
+CTX.hyw = {
+  "\u00f6": (atStart, afterVowel, prev, text, i) => hyWortGross(text, i) ? "\u0537\u0555" : "\u0567\u0585",
+  "\u00fc": (atStart, afterVowel, prev, text, i) => hyWortGross(text, i) ? "\u053b\u0552" : "\u056b\u0582"
+};
 
 const keysOf = {};
 /* Akzente bei ru, be, uk, bg und mk nach docs/urs/akzent-slawisch/akzent-slawisch.md (E13 bis E30) und
