@@ -291,7 +291,7 @@ function kontextAusgabe(zelle) {
 }
 
 function kontextBedingung(text, sets) {
-  let m = /^`(wordStart|wordEnd)`$/.exec(text);
+  let m = /^`(wordStart|wordEnd|wordUpper)`$/.exec(text);
   if (m) return { [m[1]]: true };
   m = /^`(vowelBefore|vowelAfter|charBefore|letterBeforeExcept)` = (.+)$/.exec(text);
   if (m) {
@@ -326,6 +326,17 @@ function leseKontext(regel, meld) {
   }
   const table = {};
   let stufe = 0, letzte = null, nr = 0, uebersprungen = false;
+  const fest = [];
+  for (const z of zeilen) {
+    const mm = /^Feste Schreibung \(`keepCase`\):\s*(.+?)\.?\s*$/.exec(z.text.trim());
+    if (!mm) continue;
+    for (const teil of mm[1].split("; ")) {
+      const e = /^(.+?)\s+Nr\.\s*(\d+)$/.exec(teil.trim());
+      const keys = e ? kontextEingaben(e[1]) : null;
+      if (!keys) { fehler(z.zeile, "Feste Schreibung nicht lesbar: " + teil); continue; }
+      fest.push({ zeile: z.zeile, keys, nr: Number(e[2]) });
+    }
+  }
   for (const z of zeilen) {
     const t = z.text.trim();
     if (!t.startsWith("|")) { stufe = 0; continue; }
@@ -365,6 +376,11 @@ function leseKontext(regel, meld) {
     if (out === null && !nein) { fehler(z.zeile, "Ausgabe nicht lesbar: " + c[3]); continue; }
     fall.output = out;
     for (const k of keys) table[k].push(JSON.parse(JSON.stringify(fall)));
+  }
+  for (const f of fest) for (const k of f.keys) {
+    const faelle = hat(table, k) ? table[k] : null;
+    if (!faelle || !faelle[f.nr - 1]) { fehler(f.zeile, "Feste Schreibung: Eingabe " + k + " Nr. " + f.nr + " steht nicht in der Tabelle"); continue; }
+    faelle[f.nr - 1].keepCase = true;
   }
   if (!Object.keys(sets).length && !Object.keys(table).length) fehler(regel.zeile, "keine Mengen und keine Tabelle gefunden (SS-F40)");
   return ok ? { sets, table } : null;

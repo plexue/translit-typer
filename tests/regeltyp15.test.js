@@ -120,3 +120,19 @@ test("Regeltyp 15: Beispiele aus ukrainisch.md, Schema aus Themendatei und Zeich
   ];
   for (const [eingabe, erwartet] of faelle) assert.equal(convert(eingabe, id), erwartet, eingabe);
 });
+
+test("Regeltyp 15: wordUpper gilt nur im Wort aus mindestens zwei Grossbuchstaben (HS-W19)", () => {
+  const id = registriere({ b: "B" }, { sets: {}, table: { x: [{ when: [{ wordUpper: true }], output: "XX" }, { output: "x" }] } });
+  assert.equal(convert("BX", id), "BXX");
+  assert.equal(convert("Bx", id), "Bx");
+  assert.equal(convert("X", id), "X");
+});
+
+test("Regeltyp 15: keepCase schaltet die Grossschreibung des Ergebnisses ab (SS-F38)", () => {
+  const id = registriere({ a: "a" }, { sets: {}, table: { y: [{ when: [{ wordStart: true }], output: "yy" }, { output: "yy", keepCase: true }] } });
+  assert.equal(convert("Y", id), "Yy");
+  assert.equal(convert("y", id), "yy");
+  assert.equal(convert("aY", id), "ayy");
+  assert.equal(convert("ay", id), "ayy");
+  assert.throws(() => regeltyp15Ctx({ sets: {}, table: { a: [{ output: "x", keepCase: "ja" }] } }), /keepCase/);
+});
