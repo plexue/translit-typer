@@ -6,11 +6,14 @@ Bezug: Issue #53, Meilenstein 1.9.8, Schemaliste Nr. 189 (`gez`)
 
 ## Ist-Stand
 
-Datum: 2026-12-31. Status: Entwurf.
-- In der Schemaliste steht das Schema `gez` als "Ge'ez (Amharisch/Tigrinya)".
-- Eine Schemadatei `gez.json` in `src/schemes/` gibt es nicht.
-- Der Code des Schemas `gez` ist nicht gelesen.
-- Ein Ordner docs/urs/aethiopisch existierte bisher nicht.
+Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e), vollständig gelesen.
+- Das Schema `gez` (Schemaliste Nr. 189, Bezeichnung "Ge'ez (Amharisch/Tigrinya)") liegt in `src/05-syllabic.js`, zusammen mit Cherokee, Cree, Ojibwe und Inuktitut. Eine Schemadatei `gez.json` in `src/schemes/` gibt es nicht.
+- Aufbau: Eintrag in `SYL_DATA` mit den Tabellen `cons`, `finals`, `vowels`, `vcanon`; Bezeichnung und Sondertasten in `SYL_META`; Umsetzung durch die gemeinsame Funktion `convertSyllabic`.
+- Es gibt eine einzige Tabelle für Amharisch und Tigrinya, ohne Varianten je Sprache.
+- Sieben Vokalordnungen (ä, u, i, a, e, ə, o). Die labialisierten Reihen qw, kw, gw und xw haben fünf Ordnungen; lw, mw, rw, sw, shw, bw, tw, chw, nw, nyw, zw, zhw, dw, jw, fw und pw nur die a-Ordnung.
+- Satzzeichen: Punkt, Komma, Semikolon und Fragezeichen werden nur vor Leerraum oder am Ende des Textes in ። ፣ ፤ ፧ umgesetzt.
+- Nicht in der Tabelle: ኧ (U+12A7), ፘ ፙ ፚ, äthiopische Ziffern, Wortzwischenraum ፡. Weitere Lücken sind nicht geprüft.
+- `src/05-syllabic.js` enthält die Zeichen direkt statt als Codepoints (Zeichenregel).
 
 ## Entscheidungen
 
@@ -27,5 +30,8 @@ Datum: 2026-12-31. Status: Entwurf.
 ## Offene Punkte
 
 - Harari, Argobba, Gurage-Sprachen (Inor, Mesqan, Sebatbeit, Soddo) und Me'en: Aufnahme offen.
-- Aufbau des vorhandenen Schemas `gez` und Wiederverwendung für Amharisch und Tigrinya: nicht geprüft (Issue #53).
+- Unterschiede zwischen Amharisch und Tigrinya: Aufteilung in zwei Schemata oder eine gemeinsame Tabelle mit Sprachvarianten ist nicht entschieden.
+- Tigre und Bilen: Bilen braucht Zeichen aus den Unicode-Erweiterungsblöcken, die `gez` nicht enthält; Zeichenumfang nicht erhoben.
+- Ein blankes `a` ergibt አ (wie `ä`), die Reihe `'` + `a` ergibt ኣ; ob das gewollt ist, ist nicht belegt.
+- Fehlende Zeichen (siehe Ist-Stand): Aufnahme nicht entschieden.
 - Zeichenliste und Eingabekonventionen je Sprache: noch nicht erstellt.
