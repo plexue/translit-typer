@@ -5745,11 +5745,11 @@ function convertScheme(text, id, opts) {
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
   const roh = plusToSeparator(String(text == null ? "" : text), id);
-  const schutz = sc.quotes ? quotesSchuetzen(roh) : { text: roh, platz: null };
+  const schutz = sc.quotes ? quotesSchuetzen(roh) : { text: roh };
   const r = fn(schutz.text, id, sc, opts || {});
   const post = POSTPROCESS[id];
   const out = post ? post(r) : r;
-  return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz.platz) : out;
+  return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz) : out;
 }
 
 function registerSchemes() {
@@ -6084,16 +6084,28 @@ function regeltyp13Registrieren(schema) {
   registerSchemes();
   return SCHEMES[schema.id];
 }
-/* Anfuehrungszeichen-Engine: Laufzeit fuer quotes { open, close } nach SS-F48 und AZ2 bis AZ7 (#370) */
-function quotesSchuetzen(text) {
-  if (!/\\"/.test(text)) return { text, platz: null };
+/* Anfuehrungszeichen-Engine: Laufzeit fuer quotes { open, close } nach SS-F48 und AZ2 bis AZ11 (#370) */
+function quotesPlatz(text, belegt) {
   let c = 0xE000;
-  while (text.includes(String.fromCharCode(c))) c++;
-  const platz = String.fromCharCode(c);
-  return { text: text.replace(/\\"/g, platz), platz };
+  while (text.includes(String.fromCharCode(c)) || belegt.includes(String.fromCharCode(c))) c++;
+  return String.fromCharCode(c);
 }
 
-function quotesAnwenden(text, quotes, platz) {
+function quotesSchuetzen(text) {
+  const s = { text, platz: null, auf: null, zu: null };
+  if (/\\"/.test(text)) {
+    s.platz = quotesPlatz(text, []);
+    s.text = s.text.replace(/\\"/g, s.platz);
+  }
+  if (/<<|>>/.test(s.text)) {
+    s.auf = quotesPlatz(text, [s.platz]);
+    s.zu = quotesPlatz(text, [s.platz, s.auf]);
+    s.text = s.text.replace(/<<|>>/g, (m) => (m === "<<" ? s.auf : s.zu));
+  }
+  return s;
+}
+
+function quotesAnwenden(text, quotes, schutz) {
   const out = String(text).split("\n").map((zeile) => {
     const teile = [];
     let n = 0;
@@ -6111,7 +6123,11 @@ function quotesAnwenden(text, quotes, platz) {
       return quotes.close;
     }).join("");
   }).join("\n");
-  return platz ? out.split(platz).join('"') : out;
+  let r = out;
+  if (schutz.platz) r = r.split(schutz.platz).join('"');
+  if (schutz.auf) r = r.split(schutz.auf).join(quotes.open);
+  if (schutz.zu) r = r.split(schutz.zu).join(quotes.close);
+  return r;
 }
 /* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;

@@ -5,6 +5,10 @@
   "scriptGroup": "Kyrillisch",
   "schemaVersion": 1,
   "bufferUnit": "wort",
+  "quotes": {
+    "open": "«",
+    "close": "»"
+  },
   "map": {
     "a": "а",
     "b": "б",
@@ -35,7 +39,6 @@
     "sh": "ш",
     "shch": "щ",
     "'": "ь",
-    "\"": "’",
     "''": "’",
     "x": "кс",
     "yy": "ий",
@@ -656,7 +659,6 @@
         "sh": "ш",
         "shch": "щ",
         "'": "ь",
-        "\"": "’",
         "''": "’",
         "x": "кс",
         "yy": "ий",
@@ -1664,7 +1666,7 @@
     "yí",
     "m´",
     "'´",
-    "\"´",
+    "''´",
     "myaso",
     "pyat'",
     "zdorovya",
@@ -1675,7 +1677,7 @@
     "mya´so",
     "b+yuro",
     "cvyakh",
-    "bur\"yan",
+    "bur''yan",
     "iak",
     "piat'",
     "piu",
@@ -1702,7 +1704,8 @@
     "schastya",
     "Maxym",
     "cybulya",
-    "zv”yazok"
+    "”hovoryty”",
+    "\"hovoryty\""
   ],
-  "notes": "Für Ж, З, Ш, Щ und Ь stammen IPA und Latein aus Wikipedia (en), Ukrainian alphabet (abgerufen 2026-12-26, Ausschnitt). · Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’. · Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen. · Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `\"´` zeigen das (Entwurf, Ausgabe nicht berechnet). · Die Zeichenliste der Łatynka-Variante steht als Abschnitt in `ukrainisch-zeichenliste.md` (ZL-B9, Entwurf, 2026-12-28); die Regeltabelle (Regeltyp 15) der Łatynka steht im Abschnitt Regeln, Unterabschnitt \"Variante `latynka`\" (Entwurf, 2026-12-28)."
+  "notes": "Für Ж, З, Ш, Щ und Ь stammen IPA und Latein aus Wikipedia (en), Ukrainian alphabet (abgerufen 2026-12-26, Ausschnitt). · Der Apostroph ist in der Quelle nicht als Buchstabe gezählt; die Eingabe `''` ergibt ’. · Die IPA-Werte sind die Hauptwerte der Quelle; Nebenwerte (zum Beispiel für д, с, т) sind nicht übernommen. · Nach einem Nichtvokal (auch `ь` und `’`) bleibt `´` ein loses Zeichen (Zeichenliste Akzente, Stand 2026-12-06, bestätigt). Die Beispiele `m´`, `'´` und `''´` zeigen das (Entwurf, Ausgabe nicht berechnet). · Die Zeichenliste der Łatynka-Variante steht als Abschnitt in `ukrainisch-zeichenliste.md` (ZL-B9, Entwurf, 2026-12-28); die Regeltabelle (Regeltyp 15) der Łatynka steht im Abschnitt Regeln, Unterabschnitt \"Variante `latynka`\" (Entwurf, 2026-12-28)."
 }

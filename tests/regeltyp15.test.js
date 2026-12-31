@@ -94,7 +94,7 @@ test("Regeltyp 15: Beispiele aus ukrainisch.md, Schema aus Themendatei und Zeich
     ["torfyanyy", "\u0442\u043e\u0440\u0444\u2019\u044f\u043d\u0438\u0439"],
     ["verbya", "\u0432\u0435\u0440\u0431\u2019\u044f"],
     ["b+yuro", "\u0431\u044e\u0440\u043e"],
-    ["bur\"yan", "\u0431\u0443\u0440\u2019\u044f\u043d"],
+    ["bur''yan", "\u0431\u0443\u0440\u2019\u044f\u043d"],
     ["pyat'", "\u043f\u2019\u044f\u0442\u044c"],
     ["lyon", "\u043b\u044c\u043e\u043d"],
     ["syohodni", "\u0441\u044c\u043e\u0433\u043e\u0434\u043d\u0456"],

@@ -80,3 +80,41 @@ test("Anfuehrungszeichen: ohne quotes entfaellt der Backslash wie bisher (AZ7)",
   await lade("ql", { quotes: undefined });
   assert.equal(convert('\\"a', "ql"), '"x');
 });
+
+test("Anfuehrungszeichen: + vor dem Anfuehrungszeichen schuetzt wie ein Backslash, wenn + trennt (AZ8, ER-T11)", async () => {
+  await lade("qm");
+  assert.equal(convert('"a+"a"', "qm"), O + 'x"x' + C);
+  assert.equal(convert('+"a"', "qm"), "+" + O + "x" + C);
+  assert.equal(convert('a +"a"', "qm"), "x +" + O + "x" + C);
+});
+
+test("Anfuehrungszeichen: in Schemata mit eigener Belegung von + schuetzt nur der Backslash (AZ8, ER-T10)", async () => {
+  await lade("nko");
+  assert.equal(convert('"a+"a"', "nko"), O + "x+" + C + 'x"');
+});
+
+test("Anfuehrungszeichen: << oeffnet und >> schliesst, immer (AZ9)", async () => {
+  await lade("qn");
+  assert.equal(convert("<<a>>", "qn"), O + "x" + C);
+  assert.equal(convert(">>a<<", "qn"), C + "x" + O);
+  assert.equal(convert("<<a", "qn"), O + "x");
+  assert.equal(convert("a>>", "qn"), "x" + C);
+});
+
+test("Anfuehrungszeichen: << und >> zaehlen beim Anfuehrungszeichen nicht mit (AZ11)", async () => {
+  await lade("qo");
+  assert.equal(convert('"a<<a"', "qo"), O + "x" + O + "x" + C);
+  assert.equal(convert('<<a "a" a>>', "qo"), O + "x " + O + "x" + C + " x" + C);
+  assert.equal(convert('>>"a"', "qo"), C + O + "x" + C);
+});
+
+test("Anfuehrungszeichen: Zeichen aus dem Privatbereich und Backslash-Anfuehrungszeichen neben << und >> (AZ7, AZ9)", async () => {
+  await lade("qp");
+  assert.equal(convert("\ue000<<a>>\ue001", "qp"), "\ue000" + O + "x" + C + "\ue001");
+  assert.equal(convert('\\"<<a>>', "qp"), '"' + O + "x" + C);
+});
+
+test("Anfuehrungszeichen: ohne quotes bleiben << und >> unveraendert (AZ9)", async () => {
+  await lade("qq", { quotes: undefined });
+  assert.equal(convert("<<a>>", "qq"), "<<x>>");
+});
