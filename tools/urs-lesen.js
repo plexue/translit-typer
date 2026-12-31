@@ -391,7 +391,7 @@ function leseKontext(regel, meld) {
   let capital;
   const cp = (regel.parameter || []).find((p) => p.name === "Gro\u00dfform von \u0587");
   if (cp) {
-    const t = /Anfangsbuchstaben[^;]*?ergibt (\S+?);/.exec(cp.wert), u = /Gro\u00dfschrift[^;]*?ergibt (\S+?);/.exec(cp.wert), g = /G\u00fclt f\u00fcr (.+?)\.?\s*$/.exec(cp.wert);
+    const t = /Anfangsbuchstaben[^;]*?ergibt (\S+?);/.exec(cp.wert), u = /Gro\u00dfschrift[^;]*?ergibt (\S+?);/.exec(cp.wert), g = /Gilt f\u00fcr (.+?)\.?\s*$/.exec(cp.wert);
     const inputs = g ? kontextEingaben(g[1].replace(/ und /g, ", ")) : null;
     if (!t || !u || !inputs) fehler(cp.zeile, "Gro\u00dfform von \u0587 nicht lesbar: " + cp.wert);
     else if (inputs.some((k) => !hat(table, k))) fehler(cp.zeile, "Gro\u00dfform von \u0587 nennt eine Eingabe, die nicht in der Tabelle steht: " + inputs.join(", "));
