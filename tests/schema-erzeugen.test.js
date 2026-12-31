@@ -478,7 +478,7 @@ const UK_WIDERSPRUCH_EINGABEN = [];
 test("uk: Beispiele ergeben ueber uk.json die URS-Ausgabe, Ausnahmen namentlich (SS-F31, SS-F39, SS-F41)", () => {
   const { SCHEMES, regeltyp15Registrieren } = require(path.join(dir, "engine.js"));
   const s = JSON.parse(fs.readFileSync(ukJson, "utf8"));
-  regeltyp15Registrieren({ id: "ukjson", label: "ukjson", map: s.map, ruleType: 15, rules: s.rules });
+  regeltyp15Registrieren({ id: "ukjson", label: "ukjson", map: s.map, ruleType: 15, rules: s.rules, quotes: s.quotes });
   const r = erzeugeDatei(ukThema);
   const ausnahmen = new Set(UK_AKZENT_EINGABEN.concat(UK_WIDERSPRUCH_EINGABEN));
   const gesehen = new Set();

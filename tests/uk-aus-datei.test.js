@@ -63,3 +63,12 @@ test("lisu: schemaBereit laedt die Schemadatei, bei einem Ladefehler bleibt der 
   assert.notEqual(SCHEMES.lisu, codeEintrag);
   assert.equal(convert("bi5", "lisu"), "\ua4d0\ua4f2\ua4fd");
 });
+
+test("uk: Anfuehrungszeichen aus der Schemadatei, \" ergibt kein Apostroph mehr (E27, AZ12)", async () => {
+  schemaCacheLeeren();
+  await schemaBereit("uk", () => Promise.resolve(ukJson));
+  const auf = "\u00ab\u0433\u043e\u0432\u043e\u0440\u0438\u0442\u0438\u00bb";
+  assert.equal(convert("\"hovoryty\"", "uk"), auf);
+  assert.equal(convert("<<hovoryty>>", "uk"), auf);
+  assert.equal(convert("bur''yan", "uk"), "\u0431\u0443\u0440\u2019\u044f\u043d");
+});
