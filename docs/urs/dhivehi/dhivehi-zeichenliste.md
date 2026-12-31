@@ -72,6 +72,7 @@ Beispiele: Die Eingabe ist aus dem Thaana-Wort abgeleitet (Umkehrung der Zuordnu
 | 53 | ؛ | - | - | `;` | - | heute: Code; Beispiel Annahme | `ves;` → ވެސް؛ (Annahme) | Entwurf (2026-12-24) |
 | 54 | ؟ | - | - | `?` | - | WV; heute: Code | `kihine'?` → ކިހިނެއް؟ (WV); `haalukihine'?` → ހާލުކިހިނެއް؟ (WV) | Entwurf (2026-12-24) |
 | 55 | ނ | - | - | - | Regeltyp 16 (Thaana-Vokalisierung, Vornasalierung) | R12a; Malé Latin (Wikipedia (en)); DV13; heute: nicht erzeugbar | `kan'du` → ކަނޑު (R12a; nicht berechnet) | Entwurf (2026-12-25) |
+| 56 | އް | [ʔ] | - | zweimal derselbe Konsonant | Regeltyp 16 (Thaana-Vokalisierung, Verdopplung) | WP, Omniglot (Ausschnitt); DV17; heute: nicht erzeugbar | `raajje` → ރާއްޖެ (fsymbols; nicht berechnet) | Entwurf (2026-12-31) |
 
 ## Offene Punkte
 
