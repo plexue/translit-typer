@@ -19,12 +19,42 @@ function schemaDateiHolen(url) {
   });
 }
 
+const LADER_REGELTYPEN = [11, 13, 15, 16];
+
+/* ruleType als Zahl oder als Liste (SS-F49; bisher nur 13 und 15 zusammen) */
+function regeltypenPruefen(def, id) {
+  const fehler = (text) => new Error("Schema " + id + ": " + text);
+  const nichtUnterstuetzt = (t) => fehler("Regeltyp " + t + " wird vom Lader noch nicht unterstuetzt");
+  if (def.ruleType === undefined) return;
+  if (!Array.isArray(def.ruleType)) {
+    if (!LADER_REGELTYPEN.includes(def.ruleType)) throw nichtUnterstuetzt(def.ruleType);
+    return;
+  }
+  const liste = def.ruleType;
+  if (liste.length < 2 || liste.some((t, i) => !Number.isInteger(t) || (i > 0 && t <= liste[i - 1]))) throw fehler("ruleType als Liste braucht mindestens zwei ganze Zahlen in aufsteigender Reihenfolge (SS-F49)");
+  const fremd = liste.find((t) => !LADER_REGELTYPEN.includes(t));
+  if (fremd !== undefined) throw nichtUnterstuetzt(fremd);
+  if (liste.join(",") !== "13,15") throw fehler("Die Regeltypen " + liste.join(" und ") + " zusammen werden vom Lader noch nicht unterstuetzt (SS-F49)");
+  if (Array.isArray(def.variants) && def.variants.length) throw fehler("Varianten werden bei mehreren Regeltypen noch nicht unterstuetzt (SS-F49)");
+  const r = def.rules;
+  if (!r || typeof r !== "object" || Array.isArray(r) || Object.keys(r).sort().join(",") !== liste.map(String).sort().join(",")) throw fehler("rules braucht bei einer Liste in ruleType je einen Eintrag pro Regeltyp (SS-F49)");
+}
+
+function regeltypenRegistrieren(def) {
+  if (!Array.isArray(def.ruleType)) return def.ruleType === 11 ? regeltyp11Registrieren(def) : def.ruleType === 13 ? regeltyp13Registrieren(def) : def.ruleType === 16 ? regeltyp16Registrieren(def) : regeltyp15Registrieren(def);
+  const teil = (typ) => Object.assign({}, def, { ruleType: typ, rules: def.rules[String(typ)] });
+  const t13 = teil(13);
+  regeltyp13Tabelle(t13);
+  regeltyp15Registrieren(teil(15));
+  return regeltyp13Nachbearbeitung(def.id, t13);
+}
+
 function schemaPruefen(def, id) {
   if (!def || typeof def !== "object" || def.id !== id) throw new Error("Schema " + id + ": Die Datei gehoert nicht zu dieser Kennung");
   if (!Number.isInteger(def.schemaVersion) || def.schemaVersion > SCHEMA_VERSION_MAX) {
     throw new Error("Schema " + id + ": Schemaversion nicht unterstuetzt (Datei: " + def.schemaVersion + ", Editor: " + SCHEMA_VERSION_MAX + ")");
   }
-  if (def.ruleType !== undefined && def.ruleType !== 11 && def.ruleType !== 13 && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
+  regeltypenPruefen(def, id);
   if (def.quotes !== undefined) {
     const q = def.quotes;
     if (!q || typeof q !== "object" || typeof q.open !== "string" || q.open === "" || typeof q.close !== "string" || q.close === "") throw new Error("Schema " + id + ": quotes braucht open und close als nichtleere Zeichenketten (SS-F48)");
@@ -36,7 +66,7 @@ function ladeSchema(id, holen) {
   const lesen = holen || schemaDateiHolen;
   const p = Promise.resolve(lesen(SCHEMA_ORDNER + id + ".json")).then((def) => {
     schemaPruefen(def, id);
-    const sc = def.ruleType === 11 ? regeltyp11Registrieren(def) : def.ruleType === 13 ? regeltyp13Registrieren(def) : def.ruleType === 16 ? regeltyp16Registrieren(def) : regeltyp15Registrieren(def);
+    const sc = regeltypenRegistrieren(def);
     if (sc.group === undefined) sc.group = def.region;
     return sc;
   });
