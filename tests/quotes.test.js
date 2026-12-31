@@ -80,3 +80,15 @@ test("Anfuehrungszeichen: ohne quotes entfaellt der Backslash wie bisher (AZ7)",
   await lade("ql", { quotes: undefined });
   assert.equal(convert('\\"a', "ql"), '"x');
 });
+
+test("Anfuehrungszeichen: + vor dem Anfuehrungszeichen schuetzt wie ein Backslash, wenn + trennt (AZ8, ER-T11)", async () => {
+  await lade("qm");
+  assert.equal(convert('"a+"a"', "qm"), O + 'x"x' + C);
+  assert.equal(convert('+"a"', "qm"), "+" + O + "x" + C);
+  assert.equal(convert('a +"a"', "qm"), "x +" + O + "x" + C);
+});
+
+test("Anfuehrungszeichen: in Schemata mit eigener Belegung von + schuetzt nur der Backslash (AZ8, ER-T10)", async () => {
+  await lade("nko");
+  assert.equal(convert('"a+"a"', "nko"), O + "x+" + C + 'x"');
+});
