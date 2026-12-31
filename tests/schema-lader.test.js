@@ -43,11 +43,11 @@ test("Lader: Ladefehler nennen Kennung und Grund, ein zweiter Versuch ist moegli
   assert.ok(SCHEMES.ukn);
 });
 
-test("Lader: falsche Kennung, neue Schemaversion und Regeltyp 16 werden abgewiesen (E12, E60)", async () => {
+test("Lader: falsche Kennung, neue Schemaversion und Regeltyp 16 ohne passende rules werden abgewiesen (E12, E60)", async () => {
   schemaCacheLeeren();
   await assert.rejects(ladeSchema("uko", quelle({ uko: kopie("andere") }, [])), /gehoert nicht/);
   await assert.rejects(ladeSchema("ukp", quelle({ ukp: kopie("ukp", { schemaVersion: 2 }) }, [])), /Datei: 2, Editor: 1/);
-  await assert.rejects(ladeSchema("ukq", quelle({ ukq: kopie("ukq", { ruleType: 16 }) }, [])), /Regeltyp 16/);
+  await assert.rejects(ladeSchema("ukq", quelle({ ukq: kopie("ukq", { ruleType: 16 }) }, [])), /Regeltyp 16: rules\.consonants/);
 });
 
 test("schemaBereit: Schriften im Code und builtin-Eintraege laden nichts (E85)", async () => {

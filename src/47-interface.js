@@ -26,6 +26,7 @@ const CONVERTERS = {
   tham: (t, id, sc) => convertTham(t),
   cmap: (t, id, sc) => convertCmap(t, id),
   thaana: (t, id, sc) => convertThaana(t),
+  regeltyp16: (t, id, sc) => convertRegeltyp16(t, sc),
   tibetan: (t, id, sc) => convertTibetan(t),
   sinhala: (t, id, sc) => convertSinhala(t),
   mongolian: (t, id, sc) => convertMongolian(t, id),

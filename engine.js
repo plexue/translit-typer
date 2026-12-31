@@ -5519,6 +5519,7 @@ const CONVERTERS = {
   tham: (t, id, sc) => convertTham(t),
   cmap: (t, id, sc) => convertCmap(t, id),
   thaana: (t, id, sc) => convertThaana(t),
+  regeltyp16: (t, id, sc) => convertRegeltyp16(t, sc),
   tibetan: (t, id, sc) => convertTibetan(t),
   sinhala: (t, id, sc) => convertSinhala(t),
   mongolian: (t, id, sc) => convertMongolian(t, id),
@@ -5831,6 +5832,86 @@ function regeltyp15Registrieren(schema) {
   registerSchemes();
   return SCHEMES[id];
 }
+/* Regeltyp 16 (Thaana-Vokalisierung): Laufzeit fuer rules { consonants, vowels, sukun, alifu, separator, prenasal } nach HS-W21, SS-F36 und SS-F37 (#653; docs/urs/editor/editor.md E92, E93) */
+function regeltyp16Tabelle(schema) {
+  const map = schema.map || {}, r = schema.rules || {};
+  for (const f of ["consonants", "vowels", "sukun", "alifu", "separator"]) {
+    if (typeof r[f] !== "string" || r[f] === "") throw new Error("Regeltyp 16: rules." + f + " fehlt oder ist keine Zeichenkette (Schema " + schema.id + ")");
+  }
+  const pn = r.prenasal || null;
+  if (pn && (typeof pn.char !== "string" || !Array.isArray(pn.marks) || !Array.isArray(pn.before))) {
+    throw new Error("Regeltyp 16: rules.prenasal braucht char, marks und before (Schema " + schema.id + ")");
+  }
+  const nachLaenge = {};
+  let max = 0;
+  for (const k of Object.keys(map)) {
+    const zeichen = Array.from(k), aus = map[k], einzeln = Array.from(aus).length === 1;
+    const art = einzeln && r.consonants.includes(aus) ? "K" : einzeln && r.vowels.includes(aus) ? "V" : "P";
+    (nachLaenge[zeichen.length] = nachLaenge[zeichen.length] || []).push({ zeichen, aus, art });
+    if (zeichen.length > max) max = zeichen.length;
+  }
+  return { r, pn, nachLaenge, max };
+}
+
+function regeltyp16Finde(tab, t, i) {
+  const passt = (e, vergleich) => e.zeichen.every((ch, m) => t[i + m] !== undefined && vergleich(t[i + m], ch));
+  let exakt = null;
+  for (let n = tab.max; n >= 1 && !exakt; n--) {
+    exakt = (tab.nachLaenge[n] || []).find((e) => passt(e, (x, ch) => x === ch)) || null;
+  }
+  let klein = null;
+  for (let n = tab.max; n >= 1 && !klein; n--) {
+    if (exakt && n <= exakt.zeichen.length) break;
+    klein = (tab.nachLaenge[n] || []).find((e) => (!exakt || e.art === exakt.art) && passt(e, (x, ch) => x.toLowerCase() === ch)) || null;
+  }
+  return klein || exakt;
+}
+
+function regeltyp16Vornasal(tab, t, i) {
+  if (!tab.pn) return 0;
+  for (const mark of tab.pn.marks) {
+    const m = Array.from(mark);
+    if (!m.every((ch, n) => t[i + n] === ch)) continue;
+    const j = i + m.length;
+    if (tab.pn.before.some((b) => Array.from(b).every((ch, n) => t[j + n] === ch))) return m.length;
+  }
+  return 0;
+}
+
+function convertRegeltyp16(text, sc) {
+  const tab = sc.r16, r = tab.r;
+  const t = Array.from(String(text).normalize("NFC"));
+  const teile = [];
+  let i = 0;
+  while (i < t.length) {
+    const c = t[i];
+    if (r.separator.includes(c)) { teile.push({ art: "S", aus: "" }); i++; continue; }
+    const n = regeltyp16Vornasal(tab, t, i);
+    if (n) { teile.push({ art: "N", aus: tab.pn.char }); i += n; continue; }
+    const e = regeltyp16Finde(tab, t, i);
+    if (e) { teile.push({ art: e.art, aus: e.aus }); i += e.zeichen.length; continue; }
+    teile.push({ art: "P", aus: c });
+    i++;
+  }
+  let out = "";
+  for (let k = 0; k < teile.length; k++) {
+    const p = teile[k], next = teile[k + 1];
+    if (p.art === "K") {
+      if (next && next.art === "V") { out += p.aus + next.aus; k++; }
+      else out += p.aus + r.sukun;
+    } else if (p.art === "V") out += r.alifu + p.aus;
+    else out += p.aus;
+  }
+  return out.normalize("NFC");
+}
+
+function regeltyp16Registrieren(schema) {
+  const sc = Object.assign({}, schema, { type: "regeltyp16" });
+  sc.r16 = regeltyp16Tabelle(schema);
+  SCHEMES[schema.id] = sc;
+  registerSchemes();
+  return SCHEMES[schema.id];
+}
 /* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
@@ -5849,7 +5930,7 @@ function findMissingWords(words, id) {
 const EXAMPLE_TEXTS = {};
 for (const id of Object.keys(SCHEMES)) EXAMPLE_TEXTS[id] = (EXAMPLES[id] || []).join("\n");
 /* Lader fuer Schemadateien (#653; docs/urs/editor/editor.md E11, E12, E78 bis E85).
-   Holt src/schemes/<id>.json und traegt das Schema in SCHEMES ein. Regeltyp 11 und 16 folgen. */
+   Holt src/schemes/<id>.json und traegt das Schema in SCHEMES ein. Regeltyp 11 folgt. */
 const SCHEMA_VERSION_MAX = 1;
 const SCHEMA_ORDNER = "src/schemes/";
 const geladeneSchemas = new Map();
@@ -5874,7 +5955,7 @@ function schemaPruefen(def, id) {
   if (!Number.isInteger(def.schemaVersion) || def.schemaVersion > SCHEMA_VERSION_MAX) {
     throw new Error("Schema " + id + ": Schemaversion nicht unterstuetzt (Datei: " + def.schemaVersion + ", Editor: " + SCHEMA_VERSION_MAX + ")");
   }
-  if (def.ruleType !== undefined && def.ruleType !== 15) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
+  if (def.ruleType !== undefined && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
 }
 
 function ladeSchema(id, holen) {
@@ -5882,7 +5963,7 @@ function ladeSchema(id, holen) {
   const lesen = holen || schemaDateiHolen;
   const p = Promise.resolve(lesen(SCHEMA_ORDNER + id + ".json")).then((def) => {
     schemaPruefen(def, id);
-    const sc = regeltyp15Registrieren(def);
+    const sc = def.ruleType === 16 ? regeltyp16Registrieren(def) : regeltyp15Registrieren(def);
     if (sc.group === undefined) sc.group = def.region;
     return sc;
   });
@@ -5913,5 +5994,5 @@ function schemaCacheLeeren() {
   schemaManifest = null;
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt, regeltyp15Ctx, regeltyp15Registrieren, ladeSchema, schemaBereit, schemaCacheLeeren };
+  module.exports = { SCHEMES, REGIONS, SCRIPTGROUPS, SCRIPT_OF, EXAMPLES, EXAMPLE_TEXTS, NOTES, convert, findMissingWords, pickVariant, convOptions, thaiDictSet, thaiDictReset, thaiDictChoices, thaiDictWordAt, regeltyp15Ctx, regeltyp15Registrieren, regeltyp16Registrieren, ladeSchema, schemaBereit, schemaCacheLeeren };
 }
