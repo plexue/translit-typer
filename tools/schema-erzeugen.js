@@ -300,6 +300,8 @@ function fuehreZusammen(rules, akz, meld, wo) {
   return { sets, table };
 }
 
+const AZ_AUSNAHMEN = ["xs", "armi"];
+
 function erzeugeDatei(themaPfad) {
   const thema = leseThemaDatei(themaPfad);
   const listePfad = themaPfad.replace(/\.md$/, "-zeichenliste.md");
@@ -315,6 +317,8 @@ function erzeugeDatei(themaPfad) {
   meldungen.push(...ar.meldungen);
   const r = erzeugeSchema(thema, liste, az.zeilen, ar);
   for (const m of r.meldungen) meldungen.push({ datei: themaPfad, zeile: m.zeile, text: m.text });
+  const id = thema.kopf.schemaIds.length === 1 ? thema.kopf.schemaIds[0].id : "";
+  if (id && thema.kopf.anfuehrungszeichen === null && !AZ_AUSNAHMEN.includes(id) && !meldungen.some((m) => /Anf\u00fchrungszeichen/.test(m.text))) meldungen.push({ datei: themaPfad, zeile: 1, text: "Kopf: Zeile Anf\u00fchrungszeichen fehlt (AZ12)" });
   return { thema, liste, schema: r.schema, meldungen };
 }
 
