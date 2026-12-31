@@ -24,6 +24,7 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 | AE3 | Eigene Schemata oder Variantenschalter für Amharisch und Tigrinya? | Zwei eigene Schemata mit je eigener Eingabekonvention, Kennung, Sprach-Attribut und Hinweis. `gez` bleibt für Ge'ez. Die Zeichenliste ist gemeinsam (`aethiopisch-zeichenliste.md`, eine Spalte je Sprache). Tigre und Bilen kommen später ebenfalls als eigene Schemata. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 | AE4 | Kennungen der Schemata? | Dreistellige ISO-639-Kennungen: `amh` (Amharisch), `tir` (Tigrinya), später `tig` (Tigre) und `byn` (Bilen). `gez` bleibt für Ge'ez. | bestätigt (Nutzer, Option B) | 2026-12-31 |
 | AE5 | Was geschieht mit `gez`? | `gez` wird gleichzeitig mit `amh` und `tir` umgebaut: Bezeichnung "Ge'ez", Tabelle auf das Altäthiopische beschränkt. | bestätigt (Nutzer, Option B) | 2026-12-31 |
+| AE6 | Eingabesystem für Amharisch und Tigrinya? | Die bisherige `gez`-Eingabe bleibt Standard. SERA (System for Ethiopic Representation in ASCII) wird für `amh` und für `tir` je eine Variante. Umsetzung als Variantenschalter nach `docs/urs/varianten/varianten.md` (Muster `xej`). | bestätigt (Nutzer) | 2026-12-31 |
 
 ## Hinweise
 
@@ -35,7 +36,10 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 - Harari, Argobba, Gurage-Sprachen (Inor, Mesqan, Sebatbeit, Soddo) und Me'en: Aufnahme offen.
 - Umfang der Tabelle von `gez` (Zeichen, die erst Amharisch oder Tigrinya hinzufügen, entfallen aus `gez`): nicht festgelegt.
 - Folgen des Umbaus von `gez` (Bezeichnung in der Schemaliste Nr. 189, Beispiele, Hinweise, `tests/golden.json`, gespeicherte Auswahl `translit.lang`): nicht geprüft.
-- Eingabekonvention je Sprache (zum Beispiel für ሐ und ዐ, die das Tigrinya anders ausspricht als das Amharische): nicht entschieden.
+- Abweichungen der bisherigen Eingabe je Sprache (zum Beispiel für ሐ und ዐ, die das Tigrinya anders ausspricht als das Amharische): nicht entschieden.
+- SERA-Variante: Welche Fassung (Erstfassung, 1995, 1997) oder welche Tastenbelegung (Spezifikation für mnemonische Ethiopic-Keyboards, Anhang B, J, K) gilt, ist nicht entschieden; die Quellen sind nur teilweise gelesen.
+- Tigrinya: eine SERA-Variante oder zwei (Eritrea, Äthiopien): nicht entschieden.
+- `convertSyllabic` kennt keine Varianten und wandelt Großbuchstaben in Kleinbuchstaben um; für SERA ist ein Umbau nötig (Code, Einzelbestätigung): nicht geplant.
 - Tigre und Bilen: Bilen braucht Zeichen aus den Unicode-Erweiterungsblöcken, die `gez` nicht enthält; Zeichenumfang nicht erhoben.
 - Ein blankes `a` ergibt አ (wie `ä`), die Reihe `'` + `a` ergibt ኣ; ob das gewollt ist, ist nicht belegt.
 - Fehlende Zeichen (siehe Ist-Stand): Aufnahme nicht entschieden.
