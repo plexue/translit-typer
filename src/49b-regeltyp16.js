@@ -20,13 +20,17 @@ function regeltyp16Tabelle(schema) {
 }
 
 function regeltyp16Finde(tab, t, i) {
-  for (let n = tab.max; n >= 1; n--) {
-    const liste = tab.nachLaenge[n];
-    if (!liste) continue;
-    for (const e of liste) if (e.zeichen.every((ch, m) => t[i + m] === ch)) return e;
-    for (const e of liste) if (e.zeichen.every((ch, m) => t[i + m] !== undefined && t[i + m].toLowerCase() === ch)) return e;
+  const passt = (e, vergleich) => e.zeichen.every((ch, m) => t[i + m] !== undefined && vergleich(t[i + m], ch));
+  let exakt = null;
+  for (let n = tab.max; n >= 1 && !exakt; n--) {
+    exakt = (tab.nachLaenge[n] || []).find((e) => passt(e, (x, ch) => x === ch)) || null;
   }
-  return null;
+  let klein = null;
+  for (let n = tab.max; n >= 1 && !klein; n--) {
+    if (exakt && n <= exakt.zeichen.length) break;
+    klein = (tab.nachLaenge[n] || []).find((e) => (!exakt || e.art === exakt.art) && passt(e, (x, ch) => x.toLowerCase() === ch)) || null;
+  }
+  return klein || exakt;
 }
 
 function regeltyp16Vornasal(tab, t, i) {
