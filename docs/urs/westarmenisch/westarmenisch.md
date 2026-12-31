@@ -1,6 +1,6 @@
 # Westarmenisch
 
-Stand: 2026-12-31 (Kopf, Regeltyp 15 und Beispiele nach HS-W14 ergänzt, W15 und W16 neu, 2026-12-31; W14 ergänzt, Regeln: Wort und Unterdrückung geändert; zuvor 2026-12-31: Regeln: Regeltyp 13 (Entwurf) ergänzt; zuvor 2026-12-31: W13 ergänzt; zuvor 2026-12-29: W12 ergänzt; zuvor 2026-12-29: W11 bestätigt; davor 2026-12-29: W11 ergänzt; 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (W17 neu, Offene Punkte zu W10 angepasst, 2026-12-31; Kopf, Regeltyp 15 und Beispiele nach HS-W14 ergänzt, W15 und W16 neu, 2026-12-31; W14 ergänzt, Regeln: Wort und Unterdrückung geändert; zuvor 2026-12-31: Regeln: Regeltyp 13 (Entwurf) ergänzt; zuvor 2026-12-31: W13 ergänzt; zuvor 2026-12-29: W12 ergänzt; zuvor 2026-12-29: W11 bestätigt; davor 2026-12-29: W11 ergänzt; 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
 
@@ -40,6 +40,7 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | W14 | Wie wirkt die Unterdrückung bei Regeltyp 13? | Ein `\` direkt vor `?`, `!` oder `^` verhindert das Intonationszeichen: Das Zeichen bleibt ASCII, das `\` entfällt. Dazu schützt die Umwandlung das `\` vor diesen Zeichen, bis die Nachbearbeitung gelaufen ist. Konkretisiert W13 und HS-W16. Der Code folgt nach Einzelbestätigung (#641). | bestätigt (Nutzer: "Option A mit Backslash-Schutz", 2026-12-31) | 2026-12-31 |
 | W15 | Welches Anführungszeichenpaar hat `hyw`? | `«` `»` (U+00AB, U+00BB): `"…"` ergibt « » wie bei `hy` (A7); Kopfzeile "Anführungszeichen" nach AZ12. | Annahme (aus W5 und W7; `docs/urs/anfuehrungszeichen/anfuehrungszeichen.md`, Hinweise) | 2026-12-31 |
 | W16 | Was geschieht mit dem Code-Eintrag `hyw` beim Umstieg auf die Schemadatei? | Der Code-Eintrag in `src/35b-western-armenian.js` bleibt wörtlich unverändert als Rückfall bei einem Ladefehler, wie bei `lisu` (E12). `hyw` kommt in die Liste der Schriften aus der Schemadatei. Beim Rückfall gilt die alte Eingabe (`c` ergibt ց, keine Satzzeichen). | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
+| W17 | Was gilt für die Aufgaben von #723 nach W16? | Aufgabe 1 (`c` und `c'` im Code-Eintrag `src/35b-western-armenian.js`), Aufgabe 3 (`tests/hyw.test.js`) und Aufgabe 4 (ALTLASTEN-Eintrag) entfallen: Der Code-Eintrag bleibt unverändert (W16). Aufgabe 2 bleibt: `NOTES.hyw` in `src/39e-hyw-texts.js` nennt `c` für ձ und `c'` für ց, weil die Hilfe das Verhalten der Schemadatei beschreibt. | Aufgaben 1, 3, 4: bestätigt (Nutzer: "Option A", 2026-12-31); Aufgabe 2: Annahme | 2026-12-31 |
 
 ## Regeln
 
@@ -102,7 +103,7 @@ Feste Schreibung (`keepCase`): `ö` Nr. 3; `ü` Nr. 3
 ## Offene Punkte
 
 - Code für ՛, ՝ und die Satzzeichen von `hyw`: Aufnahme in Issue #641.
-- Code für W10 (`c` → ձ, `c'` → ց): Issue #723.
+- W10 (`c` → ձ, `c'` → ց) gilt über die Schemadatei `src/schemes/hyw.json`; der Code-Eintrag bleibt Rückfall (W16, W17). Offen: `NOTES.hyw` (W17, Issue #723).
 - Code für W11 (`ö` → Էօ, `ü` → Իւ, Großform nach A18): Issue #945.
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele nach ZL-B11 (echte Wörter) fehlen.
