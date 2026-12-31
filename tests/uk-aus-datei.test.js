@@ -80,3 +80,11 @@ test("thaa: Anfuehrungszeichen aus der Schemadatei, Paar \u201d \u201c (DV18, AZ
   assert.equal(convert("\"ba\"", "thaa"), auf);
   assert.equal(convert("<<ba>>", "thaa"), auf);
 });
+
+test("lisu: Anfuehrungszeichen aus der Schemadatei, Paar \u300a \u300b (E13, AZ12)", async () => {
+  schemaCacheLeeren();
+  await schemaBereit("lisu", () => Promise.resolve(lisuJson));
+  const auf = "\u300a\ua4d0\ua4f2\u300b";
+  assert.equal(convert("\"bi\"", "lisu"), auf);
+  assert.equal(convert("<<bi>>", "lisu"), auf);
+});

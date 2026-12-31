@@ -5,6 +5,10 @@
   "scriptGroup": "Bopomofo, Yi und Lisu",
   "schemaVersion": 1,
   "bufferUnit": "wort",
+  "quotes": {
+    "open": "《",
+    "close": "》"
+  },
   "map": {
     "b": "ꓐ",
     "p": "ꓑ",

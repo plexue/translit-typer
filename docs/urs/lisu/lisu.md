@@ -1,6 +1,6 @@
 # Lisu (Fraser), Entscheidungen
 
-Stand: 2026-12-18 (E12 ergänzt, bestätigt, 2026-12-31; E11 ergänzt, bestätigt, 2026-12-31; Schemafelder für Regeltyp 11 ergänzt, Annahme, 2026-12-24; Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
+Stand: 2026-12-31 (E13 neu, #370; E12 ergänzt, bestätigt, 2026-12-31; E11 ergänzt, bestätigt, 2026-12-31; Schemafelder für Regeltyp 11 ergänzt, Annahme, 2026-12-24; Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
 Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9, E10, E11 und E12 (bestätigt).
 Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
@@ -11,6 +11,7 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 - Region: Ostasien
 - Schriftgruppe: Bopomofo, Yi und Lisu
 - Richtung: links-nach-rechts
+- Anführungszeichen: `《` `》`
 - Code: Schema in `src/31-bopomofo-lisu.js` (Blob `e79d74a5`), Region in `src/34-regions.js`, Schriftgruppe in `src/35-scriptgroups.js` (Schriftgruppe: Annahme, aus dem Code gelesen, 2026-12-20).
 - Ordner: `docs/urs/lisu/` (AU-O2). Hilfeseite: keine in `docs/help/de/ostasien` (dort liegt nur `xiaoerjing.md`; nur die Dateiliste gelesen).
 - Zeichenliste: `lisu-zeichenliste.md`. Fragen: `lisu-fragen.md`.
@@ -39,6 +40,7 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 | E10 | Eingabe der Töne | Tonziffer (Regeltyp 11, HS-W13): Die Ziffern `1` bis `6` ergeben ꓸ ꓹ ꓺ ꓻ ꓽ ꓼ, wenn sie unmittelbar hinter einem Lisu-Buchstaben (U+A4D0 bis U+A4F7), hinter 𑾰 (U+11FB0), ʼ oder ˍ stehen, als zweite Ziffer 5 oder 6 hinter einem Ton 1 bis 4 (E8). Das Präfix `^` entfällt, ohne Alias. `+` oder `\` vor der Ziffer unterdrückt die Umwandlung. Andere Ziffern bleiben unverändert (E4). Regeln: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13) | bestätigt (Nutzer, Option A ohne Alias, 2026-12-18); Auslöser nach 𑾰: bestätigt (Nutzer, F7, Option A, 2026-12-18) | 2026-12-18 |
 | E11 | Ziffer hinter Ton 5, Ton 6 oder einem Doppelton | Die Ziffer bleibt eine ASCII-Ziffer und wird kein weiterer Ton: `bi55` ergibt ꓐꓲꓽ5, `bi263` ergibt ꓐꓲꓹꓼ3 (Ausgaben nicht mit der Engine berechnet). Folge aus E10: Auslöser sind nur Lisu-Buchstaben, 𑾰, ʼ und ˍ; ꓽ und ꓼ sind keine Auslöser. Die Doppeltöne nach E8 bleiben die einzige Tonfolge. | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 | E12 | Code-Eintrag `lisu` beim Umstieg auf die Schemadatei | Der Code-Eintrag in `src/31-bopomofo-lisu.js` bleibt wörtlich unverändert als Rückfall bei einem Ladefehler, wie bei `uk` und `thaa` (Kommentar in `src/engines/schema-lader.js`: E87, E88, E94; `docs/urs/editor/editor.md` nicht gelesen). `lisu` wird in die Liste der Schriften aus der Schemadatei aufgenommen; `tests/golden.json` bleibt gleich. Folge: Beim Rückfall gilt die alte Eingabe (`^1` bis `^6`, `^5` = ꓼ). | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
+| E13 | Anführungszeichen in `lisu` | `lisu` hat das Paar 《 》 (U+300A öffnet, U+300B schließt; Kopfzeile "Anführungszeichen", AZ12). r12a nennt 《 》 nur als Zeichen für Buchtitel; für wörtliche Rede ist in den gelesenen Quellen kein Paar belegt. Nach AZ3 bis AZ5 ergibt `"…"` dieses Paar; `<<` und `>>` gelten nach AZ9. Beispiel: `"bi"` ergibt 《ꓐꓲ》 (nicht mit der Engine berechnet). Der Code-Eintrag bleibt als Rückfall unverändert (E12). | bestätigt (Nutzer, Option B, 2026-12-31); Paar für wörtliche Rede: Annahme | 2026-12-31 |
 
 ## Quellen (Lesestand 2026-12-18)
 
