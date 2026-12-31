@@ -1,8 +1,17 @@
 # Armenisch
 
-Stand: 2026-12-31 (A20 ergänzt, Offene Punkte angepasst, 2026-12-31; zuvor 2026-12-29: A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (Kopf, Regeln und Beispiele nach HS-W14 ergänzt, 2026-12-31; A20 ergänzt, Offene Punkte angepasst, 2026-12-31; zuvor 2026-12-29: A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
 
 Schema-Id: `hy` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`). Die Variante `hyw` hat ein eigenes Thema: `docs/urs/westarmenisch/westarmenisch.md`.
+
+## Kopf
+
+- Schema-Id: `hy`
+- Bezeichnung: Armenisch (phonetisch)
+- Region: Kaukasus
+- Schriftgruppe: Georgisch und Armenisch
+- Richtung: links-nach-rechts
+- Anführungszeichen: `«` `»`
 
 ## Ist-Stand
 
@@ -36,6 +45,59 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 | A19 | Woran erkennt der Code Großschrift bei ö und ü? | Großschrift liegt vor, wenn das Wort aus mindestens zwei Buchstaben besteht und alle Buchstaben des Wortes groß sind (Beispiel `GÖZ`). Dann sind alle Buchstaben der Ausgabe groß (`Ö` → ՅՈ, `Ü` → ՅՈՒ). In allen anderen Fällen, auch bei gemischter Schreibung wie `GÖz`, gilt nur der erste Buchstabe der Ausgabe als groß (A18). Wortgrenze ist das erste Zeichen, das kein Buchstabe ist (Annahme). Konkretisiert A18. Der Code folgt nach Einzelbestätigung (#944). | bestätigt (Nutzer: "Option A", 2026-12-29); Wortgrenze: Annahme | 2026-12-29 |
 | A20 | Welcher Regeltyp gilt für die Großform von ö und ü bei `hy`? | Regeltyp 15 (Kontextfunktion) wie bei `hyw` (W11, W12), mit `wordUpper` und `keepCase` nach HS-W19. `hy` nutzt damit die Regeltypen 10, 13 und 15; der Lader muss die Kombination `[10, 13, 15]` annehmen (#999). Konkretisiert A18 und A19. Die Parameter stehen im Abschnitt Regeln (noch anzulegen). | bestätigt (Nutzer: "Option A", 2026-12-31) | 2026-12-31 |
 
+## Regeln
+
+### Regeltyp 10 (Kontextbuchstabe)
+
+Regeln: A10, A11, A13 und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W15). Status: Entwurf.
+
+| Parameter | Wert | Quelle | Status |
+|---|---|---|---|
+| Auslöser Wortanfang | Zeilenanfang oder vorher kein Buchstabe; wie `wordStart` in HS-W19 | HS-W19 | Annahme |
+| Auslöser Wortende | Eingabeende oder nächstes Zeichen kein Buchstabe; wie `wordEnd` in HS-W19 | HS-W15, HS-W19 | Entwurf |
+| Auslöser ganzes Wort | Wortanfang und Wortende zugleich | HS-W15, A13 | Entwurf |
+| Auslöser Konsonant davor | das Ausgabezeichen direkt davor steht in der Konsonantenmenge; Groß- und Kleinschreibung gelten als gleich | HS-W15, A13 | Entwurf |
+| Konsonantenmenge | բ գ դ զ թ ժ լ խ ծ կ հ ձ ղ ճ մ յ ն շ չ պ ջ ռ ս վ տ ր ց փ ք ֆ (ohne ւ) | HS-W15 | Entwurf (Vorschlag) |
+| Kein Auslöser trifft zu | Es gilt die Zuordnung der Zeichenliste: `e` ergibt ե, `o` ergibt ո, `ev` ergibt եվ, `yev` ergibt յեվ; `ye` und `vo` fallen auf `y` plus `e` und `v` plus `o` zurück | A10, A11, A13 | Entwurf |
+| Trenner | `+` und `\` zerlegen die Eingabefolge (ER-T2); es gilt dann die Zuordnung der Zeichenliste (`v+o` ergibt վո, `Ne+vada` ergibt Նեվադա) | A11, A13, HS-W6 (10) | Annahme |
+
+| Eingabe | Auslöser (ODER) | Ausgabe | Quelle |
+|---|---|---|---|
+| `ye` | Wortanfang | ե | A10 |
+| `e` | Wortanfang | է | A10 |
+| `vo` | Wortanfang | ո | A11 |
+| `o` | Wortanfang | օ | A11 |
+| `yev` | ganzes Wort | և | A13 |
+| `ev` | ganzes Wort; Wortende; Konsonant davor | և | A13 |
+
+`eh` (է) und `oh` (օ) sind direkte Zuordnungen und gelten an jeder Stelle (A10, A11).
+
+### Regeltyp 13 (Intonationszeichen)
+
+| Parameter | Wert | Quelle | Status |
+|---|---|---|---|
+| Zeichen | `?` ergibt ՞ (U+055E); `!` ergibt ՜ (U+055C); `^` ergibt ՛ (U+055B) | A7 | bestätigt |
+| Zielvokal | letzter Vokal des Wortes aus ա ե է ի ո օ; ը ist ausgenommen | A17 | bestätigt |
+| Sonderfall ու | steht ու am Ziel, sitzt das Zeichen auf ո (vor ւ) | A14 | bestätigt |
+| Kein Vokal im Wort | das Zeichen steht am Wortende | A17 | bestätigt |
+| Wort | die Buchstaben der Schrift `Armenian` direkt vor dem Zeichen (Ausgabe nach der Umwandlung) | `src/48-punctuation.js` | Annahme |
+| Unterdrückung | `\` direkt vor dem Zeichen: das Zeichen bleibt ASCII, das `\` entfällt | HS-W16, A16 | Annahme (für `hyw` bestätigt, W14) |
+
+### Regeltyp 15 (Kontextfunktion)
+
+Regeln: A18, A19, A20 und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W19). Status: Entwurf.
+
+Feste Schreibung (`keepCase`): `ö` Nr. 3; `ü` Nr. 3
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `ö` | 1 | `wordUpper` | ՅՈ |
+| `ö` | 2 | `wordStart` | յո |
+| `ö` | 3 | (immer) | յո |
+| `ü` | 1 | `wordUpper` | ՅՈՒ |
+| `ü` | 2 | `wordStart` | յու |
+| `ü` | 3 | (immer) | յու |
+
 ## Hinweise
 
 - `hy` und `hyw` ordnen ճ und ջ gegensätzlich zu, weil sie unterschiedliche Aussprachen abbilden (Ost- und Westarmenisch; Omniglot, zuletzt geändert 14.04.2024, nur als Ausschnitt gelesen). Zu `hyw` siehe `docs/urs/westarmenisch/westarmenisch.md`.
@@ -46,12 +108,35 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 - Satzzeichen (A7): Der Bestand steht in `src/48-punctuation.js` (Blob `42e74fe7`, vollständig gelesen). ՝ steht nach dem Wort (Merkblatt hayoclezugrakanutyun.wordpress.com, 2021-03-03; armenische Wikipedia, Հայերենի կետադրություն).
 - Großschreibung (A8): Եվ und ԵՎ nach Wikipedia, Yew (letter) und Library of Congress (Romanization Table, Revisionen 2021). Die Unicode-Großform von և ist ԵՒ (Berechnung); der Bestand liefert vermutlich ԵՒ (Annahme aus dem Code, im Browser nicht getestet).
 
+## Beispiele
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `yerb` | երբ | Zeichenliste Zeile 5 (A10) | Entwurf |
+| `hayeren` | հայերեն | Zeichenliste Zeile 5 (A10) | Entwurf |
+| `heto` | հետո | Zeichenliste Zeilen 5, 24 (A10, A11) | Entwurf |
+| `e` | է | Zeichenliste Zeile 7 (A10) | Entwurf |
+| `vor` | որ | Zeichenliste Zeile 24 (A11) | Entwurf |
+| `ore'` | օրը | Zeichenliste Zeile 38 (A11) | Entwurf |
+| `mijev` | միջև | Zeichenliste Zeile 37 (A13) | Entwurf |
+| `naev` | նաև | Zeichenliste Zeile 37 (A13) | Entwurf |
+| `yev` | և | Zeichenliste Zeile 37 (A13) | Entwurf |
+| `bac'i` | բացի | Zeichenliste Zeile 33 (A12) | Entwurf |
+| `vov?` | ո՞վ | Zeichenliste Zeile 44 (A14) | Entwurf |
+| `ari^` | արի՛ | Zeichenliste Zeile 46 (A7) | Entwurf |
+| `hima.` | հիմա։ | Zeichenliste Zeile 43 | Entwurf |
+| `göz` | գյոզ | Zeichenliste Zeile 41 (A18) | Annahme |
+| `Göz` | Գյոզ | Zeichenliste Zeile 41 (A18) | Annahme |
+| `GÖZ` | ԳՅՈԶ | Zeichenliste Zeile 41 (A19) | Annahme |
+
 ## Offene Punkte
 
 - Wörtliches `;` (A16): Die Wirkung von `\;` vor der Nachbearbeitung ist ungeprüft (der Backslash wird in `convertGeneric` vorher entfernt). Code in Issue #643.
-- Regeltypen: Regeltyp 10 für A10, A11 und A13 (HS-W15), Regeltyp 13 für A14 und A17 (HS-W16), Regeltyp 15 für die Großform von ö und ü (A20). Die Parameter fehlen noch (Abschnitt Regeln). Issue #643, #999.
+- Regeltypen: Regeltyp 10 für A10, A11 und A13 (HS-W15), Regeltyp 13 für A14 und A17 (HS-W16), Regeltyp 15 für die Großform von ö und ü (A20). Die Parameter stehen im Abschnitt Regeln (Entwurf). Issue #643, #999.
 - A18 und A19 (`ö` → յո, `ü` → յու, Großform): Issue #944 ist geschlossen; ob der Code Regeltyp 15 nutzt, ist nicht gelesen. Der Regeltyp gilt nach A20.
 - `hyw` hat eine Schemadatei (`src/schemes/hyw.json`, W16); Satzzeichen von `hyw` stehen in `docs/urs/westarmenisch/westarmenisch.md`.
 - Quellen nach ZL-B12 (Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele der Zeichenliste (ZL-B11): nur als Suchausschnitte gelesen (Azatutyun, Armenpress).
-- Die Abschnitte Kopf, Regeln und Beispiele nach HS-W14 fehlen; die Kopfzeile "Anführungszeichen" ist `«` `»` (AZ12, wie `hyw`, Annahme).
+- Großform von և (A8: `Ew` ergibt Եվ, `EW` ergibt ԵՎ): Der Regeltyp ist offen; Regeltyp 10 hat dafür keinen Parameter, Regeltyp 15 ist in A20 nur für ö und ü entschieden.
+- Konsonantenmenge für Regeltyp 10 (Auslöser "Konsonant davor"): der Vorschlag im Abschnitt Regeln ist nicht bestätigt (HS-W15).
+- Die Region "Kaukasus" im Kopf ist Annahme (wie `hyw`); die Registrierung von `hy` in `src/34-regions.js` ist nicht gelesen.
