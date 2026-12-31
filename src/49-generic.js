@@ -13,13 +13,13 @@ function convertGeneric(text, id, schemeArg, opts) {
     const atStart = !prev || (!isLetter(prev) && prev !== "’");
     const afterVowel = !!prev && VOWELS.includes(prev.toLowerCase());
 
-    let hit = null, res = null;
+    let hit = null, res = null, fest = false;
     for (const k of keys) {
       if (text.substr(i, k.length).toLowerCase() !== k) continue;
       if (ctx[k]) {
         const r = ctx[k](atStart, afterVowel, prev, text, i, out);
         if (r === null) continue;
-        res = r;
+        if (typeof r === "object") { res = r.text; fest = true; } else res = r;
       } else {
         res = map[k];
       }
@@ -30,8 +30,8 @@ function convertGeneric(text, id, schemeArg, opts) {
     if (!hit) { out += text[i++]; continue; }
 
     const src = text.substr(i, hit.length);
-    if (upper && upper[hit] && isUpper(src[0]) && !(sc.upperMid && (i === 0 || !/\p{L}/u.test(text[i - 1])))) res = upper[hit];
-    if (!noCase && isLetter(src[0]) && isUpper(src[0])) {
+    if (!fest && upper && upper[hit] && isUpper(src[0]) && !(sc.upperMid && (i === 0 || !/\p{L}/u.test(text[i - 1])))) res = upper[hit];
+    if (!fest && !noCase && isLetter(src[0]) && isUpper(src[0])) {
       const allCaps = src.length > 1 && isLetter(src[1]) && isUpper(src[1]);
       res = allCaps ? res.toUpperCase() : res.charAt(0).toUpperCase() + res.slice(1);
     }

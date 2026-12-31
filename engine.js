@@ -5693,13 +5693,13 @@ function convertGeneric(text, id, schemeArg, opts) {
     const atStart = !prev || (!isLetter(prev) && prev !== "’");
     const afterVowel = !!prev && VOWELS.includes(prev.toLowerCase());
 
-    let hit = null, res = null;
+    let hit = null, res = null, fest = false;
     for (const k of keys) {
       if (text.substr(i, k.length).toLowerCase() !== k) continue;
       if (ctx[k]) {
         const r = ctx[k](atStart, afterVowel, prev, text, i, out);
         if (r === null) continue;
-        res = r;
+        if (typeof r === "object") { res = r.text; fest = true; } else res = r;
       } else {
         res = map[k];
       }
@@ -5710,8 +5710,8 @@ function convertGeneric(text, id, schemeArg, opts) {
     if (!hit) { out += text[i++]; continue; }
 
     const src = text.substr(i, hit.length);
-    if (upper && upper[hit] && isUpper(src[0]) && !(sc.upperMid && (i === 0 || !/\p{L}/u.test(text[i - 1])))) res = upper[hit];
-    if (!noCase && isLetter(src[0]) && isUpper(src[0])) {
+    if (!fest && upper && upper[hit] && isUpper(src[0]) && !(sc.upperMid && (i === 0 || !/\p{L}/u.test(text[i - 1])))) res = upper[hit];
+    if (!fest && !noCase && isLetter(src[0]) && isUpper(src[0])) {
       const allCaps = src.length > 1 && isLetter(src[1]) && isUpper(src[1]);
       res = allCaps ? res.toUpperCase() : res.charAt(0).toUpperCase() + res.slice(1);
     }
@@ -5780,6 +5780,13 @@ function regeltyp15Bedingung(b, sets, laenge) {
   if (felder.length !== 1) throw new Error("Regeltyp 15: Bedingung mit genau einem Feld erwartet: " + JSON.stringify(b));
   const wert = b[name];
   if (name === "wordStart") return (atStart, afterVowel, prev, text, i) => atStart && !R15_TRENNER.test(text[i - 1] || "");
+  if (name === "wordUpper") return (atStart, afterVowel, prev, text, i) => {
+    let a = i, b = i + laenge;
+    while (a > 0 && (isLetter(text[a - 1]) || R15_TRENNER.test(text[a - 1]))) a--;
+    while (b < text.length && (isLetter(text[b]) || R15_TRENNER.test(text[b]))) b++;
+    const buchstaben = [...text.slice(a, b)].filter((c) => isLetter(c));
+    return buchstaben.length >= 2 && buchstaben.every((c) => isUpper(c));
+  };
   if (name === "wordEnd") return (atStart, afterVowel, prev, text, i) => {
     const c = text[i + laenge];
     return c === undefined || (!isLetter(c) && !R15_TRENNER.test(c));
@@ -5818,11 +5825,12 @@ function regeltyp15Ctx(rules) {
   for (const key of Object.keys(table)) {
     const faelle = table[key].map((f) => {
       if (f.output !== null && typeof f.output !== "string") throw new Error("Regeltyp 15: output muss Zeichenkette oder null sein (Schluessel " + key + ")");
-      return { pruefe: (f.when || []).map((b) => regeltyp15Bedingung(b, sets, key.length)), output: f.output };
+      if (f.keepCase !== undefined && typeof f.keepCase !== "boolean") throw new Error("Regeltyp 15: keepCase muss ein Wahrheitswert sein (Schluessel " + key + ")");
+      return { pruefe: (f.when || []).map((b) => regeltyp15Bedingung(b, sets, key.length)), output: f.output, keepCase: f.keepCase === true };
     });
     ctx[key] = (atStart, afterVowel, prev, text, i, out) => {
       for (const f of faelle) {
-        if (!f.pruefe.length || f.pruefe.some((p) => p(atStart, afterVowel, prev, text, i, out))) return f.output;
+        if (!f.pruefe.length || f.pruefe.some((p) => p(atStart, afterVowel, prev, text, i, out))) return f.keepCase && f.output !== null ? { text: f.output, keepCase: true } : f.output;
       }
       return null;
     };

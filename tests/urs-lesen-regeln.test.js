@@ -159,3 +159,33 @@ test("Regeltyp 15 lesen: ukrainisch.md, Variante latynka ohne Meldung (E22, SS-F
   assert.deepEqual(r.table["\u010fa"], [{ output: "\u0434\u044f" }]);
   assert.equal(r.table.ja.length, 3);
 });
+
+test("Regeltyp 15 lesen: wordUpper und Feste Schreibung (keepCase) (SS-F38, SS-F40)", () => {
+  const { t, r, meldungen } = kontext([
+    MENGEN, "",
+    "Feste Schreibung (`keepCase`): `o`, `u` Nr. 3.", "",
+    ...KONTEXT_KOPF,
+    "| `o`, `u` | 1 | `wordUpper` | XX |",
+    "| `o`, `u` | 2 | `wordStart` | X |",
+    "| `o`, `u` | 3 | (immer) | x |",
+  ]);
+  assert.deepEqual(t.meldungen, []);
+  assert.deepEqual(meldungen, []);
+  const o = [{ when: [{ wordUpper: true }], output: "XX" }, { when: [{ wordStart: true }], output: "X" }, { output: "x", keepCase: true }];
+  assert.deepEqual(r.table, { o, u: o });
+});
+
+test("Regeltyp 15 lesen: Feste Schreibung mit Fehler wird mit Zeile gemeldet (SS-F40)", () => {
+  const faelle = [
+    ["Feste Schreibung (`keepCase`): `o` Nr. 9.", /Feste Schreibung: Eingabe o Nr\. 9 steht nicht in der Tabelle/],
+    ["Feste Schreibung (`keepCase`): `q` Nr. 1.", /Feste Schreibung: Eingabe q Nr\. 1 steht nicht in der Tabelle/],
+    ["Feste Schreibung (`keepCase`): o Nr. 1.", /Feste Schreibung nicht lesbar/],
+  ];
+  for (const [zeile, muster] of faelle) {
+    const { r, meldungen } = kontext([MENGEN, "", zeile, "", ...KONTEXT_KOPF, "| `o` | 1 | (immer) | x |"]);
+    assert.equal(r, null);
+    assert.equal(meldungen.length, 1, JSON.stringify(meldungen));
+    assert.match(meldungen[0].text, muster);
+    assert.ok(Number.isInteger(meldungen[0].zeile));
+  }
+});
