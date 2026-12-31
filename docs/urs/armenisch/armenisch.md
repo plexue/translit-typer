@@ -1,6 +1,6 @@
 # Armenisch
 
-Stand: 2026-12-29 (A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (A20 ergänzt, Offene Punkte angepasst, 2026-12-31; zuvor 2026-12-29: A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
 
 Schema-Id: `hy` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`). Die Variante `hyw` hat ein eigenes Thema: `docs/urs/westarmenisch/westarmenisch.md`.
 
@@ -34,6 +34,7 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 | A17 | Welche Vokale tragen die Intonationszeichen? | Zielvokal ist der letzte Vokal des Wortes aus ա ե է ի ո օ (Regeltyp 13). ը ist ausgenommen; im Code zählt ը heute als Vokal. Enthält das Wort keinen dieser Vokale, steht das Zeichen am Wortende. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "B") | 2026-12-20 |
 | A18 | Wie werden ö und ü eingegeben? | `ö` ergibt յո, `ü` ergibt յու (Schreibung wie bei Ermənbası/Aserbaidschanisch); nur diese Zeichen, keine ASCII-Ersatzeingabe. Für Namen und Dialektwörter. Großform kontextabhängig wie A8: Am Wortanfang ist nur der erste Buchstabe groß (`Ö` → Յո, `Ü` → Յու); in Großschrift sind alle Buchstaben groß (`Ö` → ՅՈ, `Ü` → ՅՈՒ); in der Wortmitte bleibt es klein. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option A"; Ostarmenisch mit յո und յու; Großform kontextabhängig, 2026-12-24) | 2026-12-24 |
 | A19 | Woran erkennt der Code Großschrift bei ö und ü? | Großschrift liegt vor, wenn das Wort aus mindestens zwei Buchstaben besteht und alle Buchstaben des Wortes groß sind (Beispiel `GÖZ`). Dann sind alle Buchstaben der Ausgabe groß (`Ö` → ՅՈ, `Ü` → ՅՈՒ). In allen anderen Fällen, auch bei gemischter Schreibung wie `GÖz`, gilt nur der erste Buchstabe der Ausgabe als groß (A18). Wortgrenze ist das erste Zeichen, das kein Buchstabe ist (Annahme). Konkretisiert A18. Der Code folgt nach Einzelbestätigung (#944). | bestätigt (Nutzer: "Option A", 2026-12-29); Wortgrenze: Annahme | 2026-12-29 |
+| A20 | Welcher Regeltyp gilt für die Großform von ö und ü bei `hy`? | Regeltyp 15 (Kontextfunktion) wie bei `hyw` (W11, W12), mit `wordUpper` und `keepCase` nach HS-W19. `hy` nutzt damit die Regeltypen 10, 13 und 15; der Lader muss die Kombination `[10, 13, 15]` annehmen (#999). Konkretisiert A18 und A19. Die Parameter stehen im Abschnitt Regeln (noch anzulegen). | bestätigt (Nutzer: "Option A", 2026-12-31) | 2026-12-31 |
 
 ## Hinweise
 
@@ -48,8 +49,9 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 ## Offene Punkte
 
 - Wörtliches `;` (A16): Die Wirkung von `\;` vor der Nachbearbeitung ist ungeprüft (der Backslash wird in `convertGeneric` vorher entfernt). Code in Issue #643.
-- Regeltyp für die Kontextregeln (A10, A11, A13) und die Intonationszeichen (A14): zu klären, ob vorher ein Eintrag in `docs/urs-allgemein/` nötig ist. Issue #643.
-- Code für A18 (`ö` → յո, `ü` → յու, Großform): Issue #944.
-- Code von `hyw` für Satzzeichen ungelesen. Issue #641.
+- Regeltypen: Regeltyp 10 für A10, A11 und A13 (HS-W15), Regeltyp 13 für A14 und A17 (HS-W16), Regeltyp 15 für die Großform von ö und ü (A20). Die Parameter fehlen noch (Abschnitt Regeln). Issue #643, #999.
+- A18 und A19 (`ö` → յո, `ü` → յու, Großform): Issue #944 ist geschlossen; ob der Code Regeltyp 15 nutzt, ist nicht gelesen. Der Regeltyp gilt nach A20.
+- `hyw` hat eine Schemadatei (`src/schemes/hyw.json`, W16); Satzzeichen von `hyw` stehen in `docs/urs/westarmenisch/westarmenisch.md`.
 - Quellen nach ZL-B12 (Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele der Zeichenliste (ZL-B11): nur als Suchausschnitte gelesen (Azatutyun, Armenpress).
+- Die Abschnitte Kopf, Regeln und Beispiele nach HS-W14 fehlen; die Kopfzeile "Anführungszeichen" ist `«` `»` (AZ12, wie `hyw`, Annahme).
