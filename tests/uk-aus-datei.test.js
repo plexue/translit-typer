@@ -9,6 +9,7 @@ const { SCHEMES, convert, schemaBereit, schemaCacheLeeren } = require(path.join(
 
 const ukJson = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "uk.json"), "utf8"));
 const thaaJson = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "thaa.json"), "utf8"));
+const lisuJson = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "lisu.json"), "utf8"));
 
 test("uk: Ladefehler lehnt ab, der Code-Eintrag bleibt und rechnet weiter, ein zweiter Versuch ist moeglich (E87)", async () => {
   schemaCacheLeeren();
@@ -29,11 +30,11 @@ test("uk: schemaBereit laedt die Schemadatei trotz Code-Eintrag, ohne das Manife
   assert.equal(convert("zdorovya", "uk"), "\u0437\u0434\u043e\u0440\u043e\u0432\u2019\u044f");
 });
 
-test("uk: armi und lisu bleiben im Code und laden nichts (E87)", async () => {
+test("uk: armi bleibt im Code und laedt nichts (E87)", async () => {
   schemaCacheLeeren();
   const aufrufe = [];
   const holen = (url) => { aufrufe.push(url); return Promise.reject(new Error(url)); };
-  for (const id of ["armi", "lisu"]) await schemaBereit(id, holen);
+  for (const id of ["armi"]) await schemaBereit(id, holen);
   assert.deepEqual(aufrufe, []);
 });
 
@@ -48,4 +49,17 @@ test("thaa: schemaBereit laedt die Schemadatei, bei einem Ladefehler bleibt der 
   assert.deepEqual(aufrufe, ["src/schemes/thaa.json"]);
   assert.notEqual(SCHEMES.thaa, codeEintrag);
   assert.equal(typeof convert("ba", "thaa"), "string");
+});
+
+test("lisu: schemaBereit laedt die Schemadatei, bei einem Ladefehler bleibt der Code-Eintrag (lisu.md E12)", async () => {
+  schemaCacheLeeren();
+  const codeEintrag = SCHEMES.lisu;
+  await assert.rejects(schemaBereit("lisu", () => Promise.reject(new Error("src/schemes/lisu.json: HTTP 404"))), /lisu.*HTTP 404/);
+  assert.equal(SCHEMES.lisu, codeEintrag);
+  assert.equal(convert("bi^5", "lisu"), "\ua4d0\ua4f2\ua4fc");
+  const aufrufe = [];
+  await schemaBereit("lisu", (url) => { aufrufe.push(url); return Promise.resolve(lisuJson); });
+  assert.deepEqual(aufrufe, ["src/schemes/lisu.json"]);
+  assert.notEqual(SCHEMES.lisu, codeEintrag);
+  assert.equal(convert("bi5", "lisu"), "\ua4d0\ua4f2\ua4fd");
 });

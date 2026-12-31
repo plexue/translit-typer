@@ -5537,6 +5537,7 @@ const CONVERTERS = {
   tham: (t, id, sc) => convertTham(t),
   cmap: (t, id, sc) => convertCmap(t, id),
   thaana: (t, id, sc) => convertThaana(t),
+  regeltyp11: (t, id, sc) => convertRegeltyp11(t, sc),
   regeltyp16: (t, id, sc) => convertRegeltyp16(t, sc),
   tibetan: (t, id, sc) => convertTibetan(t),
   sinhala: (t, id, sc) => convertSinhala(t),
@@ -5946,6 +5947,78 @@ function regeltyp16Registrieren(schema) {
   registerSchemes();
   return SCHEMES[schema.id];
 }
+/* Regeltyp 11 (Tonziffer): Laufzeit fuer rules { digits, after, double, suppress } nach HS-W13 und SS-F32 (#618; docs/urs/lisu/lisu.md E3, E8, E10, E11) */
+function regeltyp11Tabelle(schema) {
+  const map = schema.map || {}, r = schema.rules || {};
+  const einzeln = (s) => typeof s === "string" && Array.from(s).length === 1;
+  const d = r.digits;
+  if (!d || typeof d !== "object" || !Object.keys(d).length || !Object.keys(d).every((k) => /^[0-9]$/.test(k) && einzeln(d[k]))) {
+    throw new Error("Regeltyp 11: rules.digits braucht Ziffern mit je einem Zeichen (Schema " + schema.id + ")");
+  }
+  const a = r.after;
+  if (!a || !Array.isArray(a.ranges) || typeof a.chars !== "string" || !a.ranges.every((p) => Array.isArray(p) && p.length === 2 && einzeln(p[0]) && einzeln(p[1]))) {
+    throw new Error("Regeltyp 11: rules.after braucht ranges und chars (Schema " + schema.id + ")");
+  }
+  if (!r.double || typeof r.double.first !== "string" || typeof r.double.second !== "string") {
+    throw new Error("Regeltyp 11: rules.double braucht first und second (Schema " + schema.id + ")");
+  }
+  if (typeof r.suppress !== "string") throw new Error("Regeltyp 11: rules.suppress fehlt oder ist keine Zeichenkette (Schema " + schema.id + ")");
+  const keys = Object.keys(map).map((k) => Array.from(k)).sort((x, y) => y.length - x.length);
+  const bereiche = a.ranges.map((p) => [p[0].codePointAt(0), p[1].codePointAt(0)]);
+  return { r, map, keys, bereiche, chars: Array.from(a.chars) };
+}
+
+function regeltyp11Ausloeser(tab, c) {
+  const p = c.codePointAt(0);
+  return tab.chars.includes(c) || tab.bereiche.some((b) => p >= b[0] && p <= b[1]);
+}
+
+function convertRegeltyp11(text, sc) {
+  const tab = sc.r11, r = tab.r;
+  const t = Array.from(String(text).replace(/[\u02bb\u02bc\u2019\u2018]/g, "'").replace(/[\u201c\u201d]/g, '"'));
+  let out = "", davor = "", tonDavor = null, gesperrt = false, i = 0;
+  while (i < t.length) {
+    const c = t[i];
+    if (c === "\\") { gesperrt = true; i++; continue; }
+    if (Object.prototype.hasOwnProperty.call(r.digits, c)) {
+      const doppelt = tonDavor !== null && r.double.first.includes(tonDavor) && r.double.second.includes(c);
+      if (!gesperrt && davor !== "" && (regeltyp11Ausloeser(tab, davor) || doppelt)) {
+        out += r.digits[c];
+        davor = r.digits[c];
+        tonDavor = c;
+      } else {
+        out += c;
+        davor = c;
+        tonDavor = null;
+      }
+      gesperrt = false;
+      i++;
+      continue;
+    }
+    const k = tab.keys.find((kk) => kk.every((ch, n) => t[i + n] !== undefined && t[i + n].toLowerCase() === ch));
+    if (k) {
+      const aus = tab.map[k.join("")];
+      out += aus;
+      davor = Array.from(aus).pop();
+      i += k.length;
+    } else {
+      out += c;
+      davor = c;
+      i++;
+    }
+    tonDavor = null;
+    gesperrt = false;
+  }
+  return out;
+}
+
+function regeltyp11Registrieren(schema) {
+  const sc = Object.assign({}, schema, { type: "regeltyp11" });
+  sc.r11 = regeltyp11Tabelle(schema);
+  SCHEMES[schema.id] = sc;
+  registerSchemes();
+  return SCHEMES[schema.id];
+}
 /* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
@@ -5964,14 +6037,14 @@ function findMissingWords(words, id) {
 const EXAMPLE_TEXTS = {};
 for (const id of Object.keys(SCHEMES)) EXAMPLE_TEXTS[id] = (EXAMPLES[id] || []).join("\n");
 /* Lader fuer Schemadateien (#653; docs/urs/editor/editor.md E11, E12, E78 bis E85).
-   Holt src/schemes/<id>.json und traegt das Schema in SCHEMES ein. Regeltyp 11 folgt. */
+   Holt src/schemes/<id>.json und traegt das Schema in SCHEMES ein. */
 const SCHEMA_VERSION_MAX = 1;
 const SCHEMA_ORDNER = "src/schemes/";
 const geladeneSchemas = new Map();
 let schemaManifest = null;
 
-/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94); armi und lisu bleiben im Code */
-const SCHEMA_AUS_DATEI = ["uk", "thaa"];
+/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94; docs/urs/lisu/lisu.md E12); armi bleibt im Code */
+const SCHEMA_AUS_DATEI = ["uk", "thaa", "lisu"];
 
 function schemaAusDatei(id) {
   return SCHEMA_AUS_DATEI.includes(id);
@@ -5989,7 +6062,7 @@ function schemaPruefen(def, id) {
   if (!Number.isInteger(def.schemaVersion) || def.schemaVersion > SCHEMA_VERSION_MAX) {
     throw new Error("Schema " + id + ": Schemaversion nicht unterstuetzt (Datei: " + def.schemaVersion + ", Editor: " + SCHEMA_VERSION_MAX + ")");
   }
-  if (def.ruleType !== undefined && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
+  if (def.ruleType !== undefined && def.ruleType !== 11 && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
 }
 
 function ladeSchema(id, holen) {
@@ -5997,7 +6070,7 @@ function ladeSchema(id, holen) {
   const lesen = holen || schemaDateiHolen;
   const p = Promise.resolve(lesen(SCHEMA_ORDNER + id + ".json")).then((def) => {
     schemaPruefen(def, id);
-    const sc = def.ruleType === 16 ? regeltyp16Registrieren(def) : regeltyp15Registrieren(def);
+    const sc = def.ruleType === 11 ? regeltyp11Registrieren(def) : def.ruleType === 16 ? regeltyp16Registrieren(def) : regeltyp15Registrieren(def);
     if (sc.group === undefined) sc.group = def.region;
     return sc;
   });
