@@ -1,4 +1,4 @@
-/* Regeltyp 15 (Kontextfunktion): Laufzeit fuer rules { sets, table } nach HS-W19 und SS-F38 (#863) */
+/* Regeltyp 15 (Kontextfunktion): Laufzeit fuer rules { sets, table } nach HS-W19 und SS-F38 (#863); Regeltyp 10 (hy): wholeWord und capital nach SS-F50 (#999) */
 const R15_TRENNER = /['`\\]/;
 const R15_HAT = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
@@ -23,6 +23,10 @@ function regeltyp15Bedingung(b, sets, laenge) {
     const c = text[i + laenge];
     return c === undefined || (!isLetter(c) && !R15_TRENNER.test(c));
   };
+  if (name === "wholeWord") {
+    const anfang = regeltyp15Bedingung({ wordStart: true }, sets, laenge), ende = regeltyp15Bedingung({ wordEnd: true }, sets, laenge);
+    return (atStart, afterVowel, prev, text, i, out) => anfang(atStart, afterVowel, prev, text, i, out) && ende(atStart, afterVowel, prev, text, i, out);
+  }
   if (name === "vowelBefore" || name === "charBefore") {
     const menge = regeltyp15Menge(sets, wert);
     return (atStart, afterVowel, prev) => !!prev && menge.includes(prev.toLowerCase());
@@ -51,6 +55,21 @@ function regeltyp15Bedingung(b, sets, laenge) {
   throw new Error("Regeltyp 15: unbekannte Bedingung " + name);
 }
 
+/* Regeltyp 10 (hy): Grossform nach SS-F50 (capital): Grossbuchstabe am Anfang der Eingabe ergibt title, Grossschrift des Wortes ergibt upper */
+function regeltyp15Gross(ctx, capital) {
+  if (capital === undefined) return;
+  if (!capital || !Array.isArray(capital.inputs) || typeof capital.title !== "string" || typeof capital.upper !== "string") throw new Error("Regeltyp 10: capital braucht inputs, title und upper");
+  for (const key of capital.inputs) {
+    if (!R15_HAT(ctx, key)) throw new Error("Regeltyp 10: capital nennt die Eingabe " + key + ", die Tabelle hat sie nicht");
+    const orig = ctx[key], wortGross = regeltyp15Bedingung({ wordUpper: true }, {}, key.length);
+    ctx[key] = (atStart, afterVowel, prev, text, i, out) => {
+      const r = orig(atStart, afterVowel, prev, text, i, out);
+      if (typeof r !== "string" || !isLetter(text[i]) || !isUpper(text[i])) return r;
+      return { text: wortGross(atStart, afterVowel, prev, text, i, out) ? capital.upper : capital.title, keepCase: true };
+    };
+  }
+}
+
 function regeltyp15Ctx(rules) {
   const sets = (rules && rules.sets) || {}, table = (rules && rules.table) || {};
   const ctx = {};
@@ -67,6 +86,7 @@ function regeltyp15Ctx(rules) {
       return null;
     };
   }
+  regeltyp15Gross(ctx, rules && rules.capital);
   return ctx;
 }
 
