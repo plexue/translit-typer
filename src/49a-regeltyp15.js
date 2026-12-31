@@ -23,6 +23,7 @@ function regeltyp15Bedingung(b, sets, laenge) {
     const c = text[i + laenge];
     return c === undefined || (!isLetter(c) && !R15_TRENNER.test(c));
   };
+  if (name === "escaped") return (atStart, afterVowel, prev, text, i) => text[i - 1] === "\\";
   if (name === "wholeWord") {
     const anfang = regeltyp15Bedingung({ wordStart: true }, sets, laenge), ende = regeltyp15Bedingung({ wordEnd: true }, sets, laenge);
     return (atStart, afterVowel, prev, text, i, out) => anfang(atStart, afterVowel, prev, text, i, out) && ende(atStart, afterVowel, prev, text, i, out);

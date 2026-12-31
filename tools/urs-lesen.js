@@ -296,7 +296,7 @@ function kontextAusgabe(zelle) {
 }
 
 function kontextBedingung(text, sets) {
-  let m = /^`(wordStart|wordEnd|wordUpper|wholeWord)`$/.exec(text);
+  let m = /^`(wordStart|wordEnd|wordUpper|wholeWord|escaped)`$/.exec(text);
   if (m) return { [m[1]]: true };
   m = /^`(vowelBefore|vowelAfter|charBefore|letterBeforeExcept)` = (.+)$/.exec(text);
   if (m) {

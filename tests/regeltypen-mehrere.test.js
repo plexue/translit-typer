@@ -44,7 +44,8 @@ test("mehrere Regeltypen: falsche Listen und rules werden abgewiesen (SS-F49)", 
 
 const r10 = { sets: {}, table: {
   ew: [{ output: "\u0587" }],
-  yev: [{ when: [{ wholeWord: true }], output: "\u0587" }, { output: null }]
+  yev: [{ when: [{ wholeWord: true }], output: "\u0587" }, { output: null }],
+  ";": [{ when: [{ escaped: true }], output: ";" }, { output: "\u055d" }]
 }, capital: { inputs: ["ew", "yev"], title: "\u0535\u057e", upper: "\u0535\u054e" } };
 
 test("mehrere Regeltypen: Regeltyp 10 mit 13 und 15 teilt eine Tabelle, capital setzt die Grossform (SS-F50)", async () => {
@@ -56,6 +57,9 @@ test("mehrere Regeltypen: Regeltyp 10 mit 13 und 15 teilt eine Tabelle, capital 
   assert.equal(convert("Yev", "rm8"), "\u0535\u057e");
   assert.equal(convert("kat?", "rm8"), "\u056f\u0561\u055e\u057f");
   assert.equal(convert("\u00f6", "rm8"), klein);
+  assert.equal(convert("a;t", "rm8"), "\u0561\u055d\u057f");
+  assert.equal(convert("a\\;t", "rm8"), "\u0561;\u057f");
+  assert.equal(convert("a+;t", "rm8"), "\u0561;\u057f");
 });
 
 test("mehrere Regeltypen: Regeltyp 10 und 15 allein oder mit doppelter Eingabe werden abgewiesen (SS-F50)", async () => {
