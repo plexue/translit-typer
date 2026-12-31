@@ -1,6 +1,6 @@
 # Anführungszeichen
 
-Stand: 2026-12-31 (AZ10 ergänzt; zuvor AZ9 ergänzt; zuvor AZ8 ergänzt; zuvor AZ7 ergänzt; zuvor AZ6 ergänzt; zuvor AZ5 ergänzt; zuvor AZ4 ergänzt; zuvor neu). Status: Entwurf. Issue: #370. Meilenstein: 1.8.7.
+Stand: 2026-12-31 (AZ11 ergänzt; zuvor AZ10 ergänzt; zuvor AZ9 ergänzt; zuvor AZ8 ergänzt; zuvor AZ7 ergänzt; zuvor AZ6 ergänzt; zuvor AZ5 ergänzt; zuvor AZ4 ergänzt; zuvor neu). Status: Entwurf. Issue: #370. Meilenstein: 1.8.7.
 
 Eine Anführungszeichen-Engine setzt die Anführungszeichen je Schrift und Sprache. Das Thema löst die Nachbearbeitung `"…"` in `src/48-punctuation.js` ab und führt `hy`, `hyw` und `el` zusammen.
 
@@ -26,6 +26,7 @@ Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generi
 | AZ8 | Wirkt `+` vor `"`? | `+` direkt vor `"` schützt das Anführungszeichen wie ein Backslash, wenn `+` nach ER-T11 trennt (davor und danach ein Zeichen ohne Leerraum). Sonst bleibt `+` ein Pluszeichen. In Schemata mit eigener Belegung von `+` (ER-T8 bis ER-T10) schützt nur der Backslash. Beispiel bei einem Paar « »: `"a+"a"` ergibt «a"a». | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 | AZ9 | Was ergeben `<<` und `>>`? | `<<` ergibt immer das öffnende und `>>` immer das schließende Anführungszeichen des aktuellen Schemas (`quotes.open`, `quotes.close`), unabhängig von der Reihenfolge. Ohne `quotes` im Schema bleiben beide unverändert (AZ4). Beispiel bei einem Paar « »: `<<a>>` ergibt «a», `>>a<<` ergibt »a«. | bestätigt (Nutzer, 2026-12-31); Wirkung ohne `quotes`: Annahme | 2026-12-31 |
 | AZ10 | Welche Schemata haben `quotes`? | Zielzustand: Jedes Schema hat `quotes`, außer X-SAMPA (`xs`). X-SAMPA ist künftig das einzige Schema ohne `quotes`. Welche Zeichen ein Schema bekommt, legt die jeweilige Schrift-URS fest. Bis zur Umstellung gilt AZ4. | bestätigt (Nutzer, 2026-12-31) als Zielzustand; Umfang und Reihenfolge der Umstellung: offen | 2026-12-31 |
+| AZ11 | Zählen `<<` und `>>` bei `"` mit? | Nein. `<<` und `>>` bleiben bei der Zeilenlesung von `"` (AZ5) außen vor: Sie werden nicht mitgezählt und ändern die Paarbildung von `"` nicht. Beispiel bei einem Paar « »: `"a<<a"` ergibt «a«a». | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
 ## Hinweise
 
@@ -35,7 +36,7 @@ Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generi
 
 - Leser, Generator und Lader für `quotes` (SS-F48): Code folgt nach Einzelbestätigung.
 - Verschachtelung (zweite und dritte Ebene) je Sprache.
-- Wirkung von `<<` und `>>` neben `"` (AZ5), Schutz mit Backslash oder `+` (AZ7, AZ8) und Kollisionen mit Schemata, die `<` oder `>` belegen: nicht entschieden.
+- Schutz von `<<` und `>>` mit Backslash oder `+` (AZ7, AZ8), Folge bei `<<<` und `>>>` und Kollisionen mit Schemata, die `<` oder `>` belegen: nicht entschieden.
 - Umstellung aller Schemata außer `xs` auf `quotes` (AZ10): Liste der Schemata mit ihren Zeichen, Reihenfolge, Meilenstein und die Frage, ob die Kopfzeile "Anführungszeichen" außer bei `xs` Pflicht wird: nicht entschieden.
 - Liste der Schriften mit eigenen Zeichen: nicht erhoben.
 - Zeile 49 der `hyw`-Zeichenliste nennt die Nachbearbeitung als Bestand und ist zu berichtigen.
