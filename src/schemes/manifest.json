@@ -340,8 +340,7 @@
       "id": "hy",
       "label": "Armenisch (phonetisch)",
       "region": "Kaukasus",
-      "scriptGroup": "Georgisch und Armenisch",
-      "builtin": true
+      "scriptGroup": "Georgisch und Armenisch"
     },
     {
       "id": "ab",

@@ -6,7 +6,7 @@ const geladeneSchemas = new Map();
 let schemaManifest = null;
 
 /* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94; docs/urs/lisu/lisu.md E12; docs/urs/westarmenisch/westarmenisch.md W16); armi bleibt im Code */
-const SCHEMA_AUS_DATEI = ["uk", "thaa", "lisu", "hyw"];
+const SCHEMA_AUS_DATEI = ["uk", "thaa", "lisu", "hyw", "hy"];
 
 function schemaAusDatei(id) {
   return SCHEMA_AUS_DATEI.includes(id);
