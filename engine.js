@@ -5746,7 +5746,8 @@ function convertScheme(text, id, opts) {
   const fn = CONVERTERS[sc.type] || convertGeneric;
   const r = fn(plusToSeparator(String(text == null ? "" : text), id), id, sc, opts || {});
   const post = POSTPROCESS[id];
-  return post ? post(r) : r;
+  const out = post ? post(r) : r;
+  return sc.quotes ? quotesAnwenden(out, sc.quotes) : out;
 }
 
 function registerSchemes() {
@@ -6081,6 +6082,26 @@ function regeltyp13Registrieren(schema) {
   registerSchemes();
   return SCHEMES[schema.id];
 }
+/* Anfuehrungszeichen-Engine: Laufzeit fuer quotes { open, close } nach SS-F48 und AZ2 bis AZ6 (#370) */
+function quotesAnwenden(text, quotes) {
+  return String(text).split("\n").map((zeile) => {
+    const teile = [];
+    let n = 0;
+    for (let i = 0; i < zeile.length; i++) {
+      if (zeile[i] !== '"') { teile.push(zeile[i]); continue; }
+      if (zeile[i + 1] === '"') { teile.push('"'); i++; continue; }
+      teile.push(null);
+      n++;
+    }
+    let k = 0;
+    return teile.map((t) => {
+      if (t !== null) return t;
+      const j = k++;
+      if (j % 2 === 0) return j + 1 < n ? quotes.open : '"';
+      return quotes.close;
+    }).join("");
+  }).join("\n");
+}
 /* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;
 function findMissingWords(words, id) {
@@ -6125,6 +6146,10 @@ function schemaPruefen(def, id) {
     throw new Error("Schema " + id + ": Schemaversion nicht unterstuetzt (Datei: " + def.schemaVersion + ", Editor: " + SCHEMA_VERSION_MAX + ")");
   }
   if (def.ruleType !== undefined && def.ruleType !== 11 && def.ruleType !== 13 && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
+  if (def.quotes !== undefined) {
+    const q = def.quotes;
+    if (!q || typeof q !== "object" || typeof q.open !== "string" || q.open === "" || typeof q.close !== "string" || q.close === "") throw new Error("Schema " + id + ": quotes braucht open und close als nichtleere Zeichenketten (SS-F48)");
+  }
 }
 
 function ladeSchema(id, holen) {
