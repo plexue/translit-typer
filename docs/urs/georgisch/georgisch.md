@@ -1,6 +1,6 @@
 # Georgisch (Mchedruli)
 
-Stand: 2026-12-31 (G3 bestätigt, G9 und G6 ergänzt, Kopf, Regeln und Beispiele ergänzt, 2026-12-31; zuvor 2026-12-18). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (G3 bestätigt, G9 und G6 ergänzt, Kopf und Beispiele ergänzt, 2026-12-31; zuvor 2026-12-18). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
 
 Schema-Id: `ka` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`).
 Verwandte Themen: `docs/urs/mingrelisch/mingrelisch.md` (`xmf`), `docs/urs/swanisch/swanisch.md` (`sva`).
@@ -37,14 +37,11 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/32a-kartvelian.js`
 | G8 | Ergibt `c` allein ც? | Ja. `c'` bleibt წ (G4). | bestätigt (Nutzer) | 2026-12-18 |
 | G9 | Welche Anführungszeichen hat `ka`? | „ (U+201E) öffnend und “ (U+201C) schließend (Microsoft, Georgian Style Guide; Wikipedia, Quotation mark). Gilt, sobald `ka` eine Schemadatei hat (AZ12). | Annahme (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
-## Regeln
-
-Kein Regeltyp: Alle Zeilen der Zeichenliste haben die Regel `-`; es gilt die direkte Zuordnung (`map`). `’` wie `'` (G6) braucht keine Regel: `convertGeneric` wandelt `ʻ`, `ʼ`, `’` und `‘` vor der Zuordnung in `'` (Ist-Stand, `src/49-generic.js`; nicht getestet).
-
 ## Hinweise
 
 - Die Tabelle `upper` im Code widerspricht G3. Die URS gilt; die Abweichung ist ein Befund für den Code.
 - Der Code (`src/00b-kartvelian-armenian.js`, Blob `461a9480`) erzeugt `c'` und `q'` nicht. Die URS gilt; die Abweichung ist ein Befund für den Code. G6 erfüllt der Code schon: `convertGeneric` wandelt `ʻ`, `ʼ`, `’` und `‘` vor der Zuordnung in `'` (`src/49-generic.js`, Blob `2d7a0166`; gelesen, nicht getestet).
+- Regeln: Kein Regeltyp; alle Zeilen der Zeichenliste haben die Regel `-`, es gilt die direkte Zuordnung (`map`).
 - Der Code erzeugt auch `c` allein (G8) nicht. Die URS gilt; die Abweichung ist ein Befund für den Code.
 - IPA: EURPhon (Ausschnitt, nur Konsonanten gelesen) weicht von Wikipedia ab bei ღ (`[ʁ]` statt `[ɣ]`), რ (`[ɾ]` statt `[r]`), ვ (`[ʋ]` statt `[v]`), ლ (`[ɫ]` statt `[l]`) und ყ (`[qχʼ]` statt `[qʼ]`) und nennt dentale t̪, d̪, n̪. Wikipedia schreibt die Aspiration als optional (`/t⁽ʰ⁾/`).
 - Beispiele mit `q'`, `c` und `c'` in der Zeichenliste zeigen das Verhalten nach der URS; der Code erzeugt sie noch nicht (#636).
