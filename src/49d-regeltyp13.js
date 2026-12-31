@@ -32,8 +32,7 @@ function convertRegeltyp13(text, sc, opts) {
     const mark = tab.r.marks[z], zeichen = Array.from(w);
     for (let i = zeichen.length - 1; i >= 0; i--) {
       if (tab.vokale.includes(zeichen[i])) {
-        let j = i + 1;
-        if (zeichen[i] === "\u0578" && zeichen[j] === "\u0582") j++;
+        const j = i + 1;
         return zeichen.slice(0, j).join("") + mark + zeichen.slice(j).join("");
       }
     }
