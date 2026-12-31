@@ -47,4 +47,4 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 - Tigre und Bilen: Bilen braucht Zeichen aus den Unicode-Erweiterungsblöcken, die `gez` nicht enthält; Zeichenumfang nicht erhoben.
 - Ein blankes `a` ergibt አ (wie `ä`), die Reihe `'` + `a` ergibt ኣ; ob das gewollt ist, ist nicht belegt.
 - Fehlende Zeichen (siehe Ist-Stand): Aufnahme nicht entschieden.
-- Zeichenliste und Eingabekonventionen je Sprache: noch nicht erstellt.
+- Zeichenliste: Entwurf angelegt (`aethiopisch-zeichenliste.md`, Commit 1c912978ba83d64d1920478ac29c709d514066f3). Sprachzuordnung je Zeichen (welche Zeichen Amharisch und Tigrinya führen) nicht belegt; Eingabekonventionen je Sprache für die bisherige Eingabe nicht entschieden; Stufe 2 (Tigre, Bilen) nicht erhoben.
