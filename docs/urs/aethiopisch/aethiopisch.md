@@ -22,6 +22,7 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 | AE1 | Welche Sprachen unterstützt der Editor außer Ge'ez? | Stufe 1: Amharisch und Tigrinya. Stufe 2: Tigre und Bilen (Blin). | bestätigt (Nutzer, Option B) | 2026-12-31 |
 | AE2 | Oromo? | Nicht im Umfang. Oromo wird seit 1991 lateinisch geschrieben. | Annahme | 2026-12-31 |
 | AE3 | Eigene Schemata oder Variantenschalter für Amharisch und Tigrinya? | Zwei eigene Schemata mit je eigener Eingabekonvention, Kennung, Sprach-Attribut und Hinweis. `gez` bleibt für Ge'ez. Die Zeichenliste ist gemeinsam (`aethiopisch-zeichenliste.md`, eine Spalte je Sprache). Tigre und Bilen kommen später ebenfalls als eigene Schemata. | bestätigt (Nutzer, Option A) | 2026-12-31 |
+| AE4 | Kennungen der Schemata? | Dreistellige ISO-639-Kennungen: `amh` (Amharisch), `tir` (Tigrinya), später `tig` (Tigre) und `byn` (Bilen). `gez` bleibt für Ge'ez. | bestätigt (Nutzer, Option B) | 2026-12-31 |
 
 ## Hinweise
 
@@ -31,7 +32,7 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 ## Offene Punkte
 
 - Harari, Argobba, Gurage-Sprachen (Inor, Mesqan, Sebatbeit, Soddo) und Me'en: Aufnahme offen.
-- Kennungen der neuen Schemata und Verhältnis zu `gez` (bleibt vorerst unverändert, Umbau offen): nicht entschieden.
+- Verhältnis der neuen Schemata zu `gez` (bleibt vorerst unverändert, Umbau offen): nicht entschieden.
 - Eingabekonvention je Sprache (zum Beispiel für ሐ und ዐ, die das Tigrinya anders ausspricht als das Amharische): nicht entschieden.
 - Tigre und Bilen: Bilen braucht Zeichen aus den Unicode-Erweiterungsblöcken, die `gez` nicht enthält; Zeichenumfang nicht erhoben.
 - Ein blankes `a` ergibt አ (wie `ä`), die Reihe `'` + `a` ergibt ኣ; ob das gewollt ist, ist nicht belegt.
