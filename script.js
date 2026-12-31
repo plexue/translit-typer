@@ -832,7 +832,7 @@ umschalten();
 function choose(id) {
   lang.value = id;
   pushRecent(id);
-  onLangChange();
+  umschalten();
   closeMenu();
   langBtn.focus();
 }
