@@ -5744,10 +5744,12 @@ function convertScheme(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
-  const r = fn(plusToSeparator(String(text == null ? "" : text), id), id, sc, opts || {});
+  const roh = plusToSeparator(String(text == null ? "" : text), id);
+  const schutz = sc.quotes ? quotesSchuetzen(roh) : { text: roh, platz: null };
+  const r = fn(schutz.text, id, sc, opts || {});
   const post = POSTPROCESS[id];
   const out = post ? post(r) : r;
-  return sc.quotes ? quotesAnwenden(out, sc.quotes) : out;
+  return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz.platz) : out;
 }
 
 function registerSchemes() {
@@ -6082,9 +6084,17 @@ function regeltyp13Registrieren(schema) {
   registerSchemes();
   return SCHEMES[schema.id];
 }
-/* Anfuehrungszeichen-Engine: Laufzeit fuer quotes { open, close } nach SS-F48 und AZ2 bis AZ6 (#370) */
-function quotesAnwenden(text, quotes) {
-  return String(text).split("\n").map((zeile) => {
+/* Anfuehrungszeichen-Engine: Laufzeit fuer quotes { open, close } nach SS-F48 und AZ2 bis AZ7 (#370) */
+function quotesSchuetzen(text) {
+  if (!/\\"/.test(text)) return { text, platz: null };
+  let c = 0xE000;
+  while (text.includes(String.fromCharCode(c))) c++;
+  const platz = String.fromCharCode(c);
+  return { text: text.replace(/\\"/g, platz), platz };
+}
+
+function quotesAnwenden(text, quotes, platz) {
+  const out = String(text).split("\n").map((zeile) => {
     const teile = [];
     let n = 0;
     for (let i = 0; i < zeile.length; i++) {
@@ -6101,6 +6111,7 @@ function quotesAnwenden(text, quotes) {
       return quotes.close;
     }).join("");
   }).join("\n");
+  return platz ? out.split(platz).join('"') : out;
 }
 /* ---------- Hilfsfunktion f\u00fcr den Live-Hinweis (auch im Web Worker genutzt) ---------- */
 const MISS_LATIN = /\p{Script=Latin}/u, MISS_LETTER = /\p{L}/u;

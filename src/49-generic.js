@@ -64,10 +64,12 @@ function convertScheme(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
-  const r = fn(plusToSeparator(String(text == null ? "" : text), id), id, sc, opts || {});
+  const roh = plusToSeparator(String(text == null ? "" : text), id);
+  const schutz = sc.quotes ? quotesSchuetzen(roh) : { text: roh, platz: null };
+  const r = fn(schutz.text, id, sc, opts || {});
   const post = POSTPROCESS[id];
   const out = post ? post(r) : r;
-  return sc.quotes ? quotesAnwenden(out, sc.quotes) : out;
+  return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz.platz) : out;
 }
 
 function registerSchemes() {
