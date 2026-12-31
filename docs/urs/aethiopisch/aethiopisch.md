@@ -30,6 +30,7 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 | AE9 | Tigrinya mit SERA: eine oder zwei Varianten? | Eine SERA-Variante für `tir`. Sie enthält ሠ, ኀ und ፀ wie die Variante für `amh`; die Orthographie in Eritrea nutzt diese Reihen nicht, sie bleiben tippbar. `a` ergibt ኣ (SERA 1997). | bestätigt (Nutzer, Option A) | 2026-12-31 |
 | AE10 | Alleinstehende Vokale `a` und `A` in der SERA-Variante? | Bei `amh` ist `a` gleich አ und `A` gleich ኣ. Bei `tir` ist `a` gleich ኣ; `A` hat dort keine zusätzliche Bedeutung. Bei beiden Sprachen bleibt `e` gleich አ. Grundlage: SERA-FAQ, Abschnitt 2.3, und SERA 1997. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 | AE11 | Umfang der Tabelle von `gez`? | `gez` enthält nur das klassische Ge'ez: die 26 Grundreihen, die vier Labiovelar-Reihen (qw, kw, gw, xw) und die alleinstehenden Vokale. Es entfallen ሸ ቸ ኘ ዠ ጀ ጨ ቨ (sh, ch, ny, zh, j, ch', v), ኸ (kx), ቐ (qh) und die labialisierten a-Formen (lw, mw, rw, sw, shw, bw, tw, chw, nw, nyw, zw, zhw, dw, jw, fw, pw). Sie stehen künftig nur bei `amh` und `tir`. Grundlage: Wikipedia (en), Geʽez script; Unicode. | bestätigt (Nutzer, Option A) | 2026-12-31 |
+| AE12 | Satzzeichen von `gez`? | `gez` behält die vier bisherigen Umsetzungen unverändert: `.`, `,`, `;` und `?` ergeben vor Leerraum oder am Textende ። ፣ ፤ ፧. Weitere Satzzeichen (፡ ፥ ፦ ፨) nimmt `gez` nicht auf; sie werden zusammen mit der Eingabe für `amh` und `tir` entschieden. Grundlage: W3C, Ethiopic Layout Requirements. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 
 ## Hinweise
 
@@ -39,7 +40,7 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 ## Offene Punkte
 
 - Harari, Argobba, Gurage-Sprachen (Inor, Mesqan, Sebatbeit, Soddo) und Me'en: Aufnahme offen.
-- Umfang der Tabelle von `gez`: Zeichen entschieden (AE11). Satzzeichen von `gez` (heute nur ። ፣ ፤ ፧ vor Leerraum oder am Ende): Umfang nicht entschieden.
+- Umfang der Tabelle von `gez`: Zeichen (AE11) und Satzzeichen (AE12) entschieden. Satzzeichen von `amh` und `tir` bei der bisherigen Eingabe (zum Beispiel ob `?` ፧ ergeben soll): nicht entschieden.
 - Folgen des Umbaus von `gez` (Bezeichnung in der Schemaliste Nr. 189, Beispiele, Hinweise, `tests/golden.json`, gespeicherte Auswahl `translit.lang`): nicht geprüft.
 - Abweichungen der bisherigen Eingabe je Sprache (zum Beispiel für ሐ und ዐ, die das Tigrinya anders ausspricht als das Amharische): nicht entschieden.
 - SERA, Satzzeichen: Die FAQ-Seite (Abschnitt 3) zeigt die äthiopischen Zeichen nicht; die Zuordnung ist aus der Reihenfolge abgeleitet (Wortzwischenraum `:`, Punkt `::`, Absatz `:|:`, Anführungen `<<` und `>>`). Prüfung gegen die Zeichentabelle und die FAQ ab Abschnitt 5: nicht gelesen.
