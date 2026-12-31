@@ -28,6 +28,7 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 | AE7 | Umfang der SERA-Variante? | Buchstaben, Satzzeichen und äthiopische Zahlen (Ziffern mit vorangestelltem `` ` ``). Die Zonen- und Sprach-Escapes (`\` und `\~`) gehören nicht dazu. Grundlage: SERA-FAQ, Abschnitte 2 bis 4. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 | AE8 | Großbuchstaben B, F, J, L, M, O, R, U, V und Y in der SERA-Variante? | Sie gelten wie ihre Kleinbuchstaben (SERA-FAQ, Abschnitt 2.8). Alle anderen Großbuchstaben behalten ihre eigene Bedeutung. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 | AE9 | Tigrinya mit SERA: eine oder zwei Varianten? | Eine SERA-Variante für `tir`. Sie enthält ሠ, ኀ und ፀ wie die Variante für `amh`; die Orthographie in Eritrea nutzt diese Reihen nicht, sie bleiben tippbar. `a` ergibt ኣ (SERA 1997). | bestätigt (Nutzer, Option A) | 2026-12-31 |
+| AE10 | Alleinstehende Vokale `a` und `A` in der SERA-Variante? | Bei `amh` ist `a` gleich አ und `A` gleich ኣ. Bei `tir` ist `a` gleich ኣ; `A` hat dort keine zusätzliche Bedeutung. Bei beiden Sprachen bleibt `e` gleich አ. Grundlage: SERA-FAQ, Abschnitt 2.3, und SERA 1997. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 
 ## Hinweise
 
@@ -42,7 +43,6 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 - Abweichungen der bisherigen Eingabe je Sprache (zum Beispiel für ሐ und ዐ, die das Tigrinya anders ausspricht als das Amharische): nicht entschieden.
 - SERA, Satzzeichen: Die FAQ-Seite (Abschnitt 3) zeigt die äthiopischen Zeichen nicht; die Zuordnung ist aus der Reihenfolge abgeleitet (Wortzwischenraum `:`, Punkt `::`, Absatz `:|:`, Anführungen `<<` und `>>`). Prüfung gegen die Zeichentabelle und die FAQ ab Abschnitt 5: nicht gelesen.
 - SERA, Tabelle: ሐ ist `H` (SERA-FAQ, Abschnitt 2). Die CLDR-Regel zur Gegenprüfung ist nicht gelesen.
-- Tigrinya mit SERA: Wie der Unterschied zwischen `a` für ኣ bei `tir` und `a` für አ bei `amh` im Variantenschalter umgesetzt wird: nicht entschieden.
 - `convertSyllabic` kennt keine Varianten und wandelt Großbuchstaben in Kleinbuchstaben um; SERA unterscheidet Groß- und Kleinschreibung und nutzt `` ` `` und `'` als Zeichen mit Regelwirkung. Ein Umbau wäre nötig (Code, Einzelbestätigung): nicht geplant.
 - Tigre und Bilen: Bilen braucht Zeichen aus den Unicode-Erweiterungsblöcken, die `gez` nicht enthält; Zeichenumfang nicht erhoben.
 - Ein blankes `a` ergibt አ (wie `ä`), die Reihe `'` + `a` ergibt ኣ; ob das gewollt ist, ist nicht belegt.
