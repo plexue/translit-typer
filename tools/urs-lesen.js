@@ -296,7 +296,7 @@ function kontextAusgabe(zelle) {
 }
 
 function kontextBedingung(text, sets) {
-  let m = /^`(wordStart|wordEnd|wordUpper)`$/.exec(text);
+  let m = /^`(wordStart|wordEnd|wordUpper|wholeWord)`$/.exec(text);
   if (m) return { [m[1]]: true };
   m = /^`(vowelBefore|vowelAfter|charBefore|letterBeforeExcept)` = (.+)$/.exec(text);
   if (m) {
@@ -315,7 +315,7 @@ function kontextBedingung(text, sets) {
 
 function leseKontext(regel, meld) {
   let ok = true;
-  const fehler = (zeile, text) => { ok = false; meld(zeile, "Regeltyp 15: " + text); };
+  const fehler = (zeile, text) => { ok = false; meld(zeile, "Regeltyp " + (regel.typ || 15) + ": " + text); };
   const zeilen = regel.zeilen || [];
   const sets = {};
   for (const z of zeilen) {
@@ -388,7 +388,16 @@ function leseKontext(regel, meld) {
     faelle[f.nr - 1].keepCase = true;
   }
   if (!Object.keys(sets).length && !Object.keys(table).length) fehler(regel.zeile, "keine Mengen und keine Tabelle gefunden (SS-F40)");
-  return ok ? { sets, table } : null;
+  let capital;
+  const cp = (regel.parameter || []).find((p) => p.name === "Gro\u00dfform von \u0587");
+  if (cp) {
+    const t = /Anfangsbuchstaben[^;]*?ergibt (\S+?);/.exec(cp.wert), u = /Gro\u00dfschrift[^;]*?ergibt (\S+?);/.exec(cp.wert), g = /G\u00fclt f\u00fcr (.+?)\.?\s*$/.exec(cp.wert);
+    const inputs = g ? kontextEingaben(g[1].replace(/ und /g, ", ")) : null;
+    if (!t || !u || !inputs) fehler(cp.zeile, "Gro\u00dfform von \u0587 nicht lesbar: " + cp.wert);
+    else if (inputs.some((k) => !hat(table, k))) fehler(cp.zeile, "Gro\u00dfform von \u0587 nennt eine Eingabe, die nicht in der Tabelle steht: " + inputs.join(", "));
+    else capital = { inputs, title: t[1], upper: u[1] };
+  }
+  return ok ? Object.assign({ sets, table }, capital ? { capital } : {}) : null;
 }
 
 function leseBeispiele(ab, beispiele, meld) {
