@@ -1,6 +1,6 @@
 # Anführungszeichen
 
-Stand: 2026-12-31 (neu). Status: Entwurf. Issue: #370. Meilenstein: 1.8.7.
+Stand: 2026-12-31 (AZ4 ergänzt; zuvor neu). Status: Entwurf. Issue: #370. Meilenstein: 1.8.7.
 
 Eine Anführungszeichen-Engine setzt die Anführungszeichen je Schrift und Sprache. Das Thema löst die Nachbearbeitung `"…"` in `src/48-punctuation.js` ab und führt `hy`, `hyw` und `el` zusammen.
 
@@ -19,6 +19,7 @@ Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generi
 | AZ1 | Wer regelt die Setzung der Anführungszeichen? | Eine Anführungszeichen-Engine regelt die Setzung pro Schrift und Sprache. | bestätigt (Auftrag des Nutzers) | 2026-12-31 |
 | AZ2 | Was ergibt `""`? | `""` fügt ein einfaches ASCII-`"` ein. | bestätigt (Auftrag des Nutzers) | 2026-12-31 |
 | AZ3 | Was ergibt `"…"`? | Ein Paar `"…"` wird sprach- und schriftspezifisch umgewandelt. Die Zeichen legt jede Schrift fest. | bestätigt (Auftrag des Nutzers) | 2026-12-31 |
+| AZ4 | Wie steht das Anführungszeichenpaar in der Schemadatei? | Als Feld `quotes` mit `open` und `close` (SS-F48 in `docs/urs-allgemein/schema-struktur.md`). Die Quelle ist die optionale Kopfzeile "Anführungszeichen" der Themendatei (HS-W14). Ohne die Zeile wirkt die Engine nicht, die Anführungszeichen bleiben unverändert. | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
 ## Hinweise
 
@@ -26,7 +27,7 @@ Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generi
 
 ## Offene Punkte
 
-- Schemafeld für die Zeichen je Schrift (SS-F-Eintrag folgt).
+- Leser, Generator und Lader für `quotes` (SS-F48): Code folgt nach Einzelbestätigung.
 - Verhalten von `""` neben einem Paar und bei drei oder mehr `"`; Behandlung eines einzelnen `"`.
 - Verschachtelung (zweite und dritte Ebene) je Sprache.
 - Eingabe `<<` und `>>` (Nutzertext in #370) und Kollisionen mit `<` und `>`.
