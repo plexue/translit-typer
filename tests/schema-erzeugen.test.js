@@ -169,6 +169,37 @@ test("Schema erzeugen: Regeltyp 16, fehlerhafte Vornasalierung wird gemeldet (SS
   assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("| Vornasalierung | Zeichen der Zeile 8; Ausl\u00f6ser `n'` direkt vor den Eingaben der Zeilen 5 | Z | Entwurf |") }), mitThaanaV()), /Zeile 5 ohne genau eine Eingabe/));
 });
 
+const REGELN13 = [
+  "### Regeltyp 13 (Intonationszeichen)", "",
+  "| Parameter | Wert | Quelle | Status |", "|---|---|---|---|",
+  "| Zeichen | `?` ergibt \u055e (U+055E); `!` ergibt \u055c (U+055C); `^` ergibt \u055b (U+055B) | A7 | Entwurf |",
+  "| Zielvokal | letzter Vokal des Wortes aus \u0561 \u0565 \u0567 \u056b \u0578 \u0585; \u0568 ist ausgenommen | A17 | Entwurf |",
+  "| Wort | die Buchstaben der Schrift `Armenian` direkt vor dem Zeichen (Ausgabe nach der Umwandlung) | Z | Annahme |",
+  "| Unterdr\u00fcckung | `\\` direkt vor dem Zeichen: das Zeichen bleibt ASCII, das `\\` entf\u00e4llt | HS-W16 | Entwurf |",
+];
+const mitIntonation = () => liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regeltyp 13 (Intonationszeichen)"));
+
+test("Schema erzeugen: Regeltyp 13 ergibt ruleType und rules (SS-F47)", () => {
+  const r = erzeugeSchema(thema({ regeln: REGELN13 }), mitIntonation());
+  assert.deepEqual(r.meldungen, []);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
+  assert.equal(r.schema.ruleType, 13);
+  assert.deepEqual(r.schema.rules, { marks: { "?": "\u055e", "!": "\u055c", "^": "\u055b" }, vowels: "\u0561\u0565\u0567\u056b\u0578\u0585", script: "Armenian", suppress: "\\" });
+  assert.deepEqual(Object.keys(r.schema.rules), ["marks", "vowels", "script", "suppress"]);
+});
+
+test("Schema erzeugen: Regeltyp 13, fehlende oder fehlerhafte Parameter werden gemeldet (SS-F47)", () => {
+  const treffer = (r, muster) => r.schema === null && r.meldungen.some((m) => muster.test(m.text));
+  const ohne = (name) => REGELN13.filter((x) => !x.startsWith("| " + name + " |"));
+  const ersetze = (name, neu) => REGELN13.map((x) => x.startsWith("| " + name + " |") ? neu : x);
+  assert.ok(treffer(erzeugeSchema(thema(), mitIntonation()), /Abschnitt Regeln fehlt \(SS-F47\)/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ohne("Wort") }), mitIntonation()), /Parameter Wort fehlt/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Zeichen", "| Zeichen | nichts | A7 | Entwurf |") }), mitIntonation()), /Parameter Zeichen nicht lesbar/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Zielvokal", "| Zielvokal | alle Vokale | A17 | Entwurf |") }), mitIntonation()), /Parameter Zielvokal nicht lesbar/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Wort", "| Wort | Buchstaben | Z | Annahme |") }), mitIntonation()), /Parameter Wort nicht lesbar/));
+  assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Unterdr\u00fcckung", "| Unterdr\u00fcckung | keine | HS-W16 | Entwurf |") }), mitIntonation()), /Parameter Unterdr\u00fcckung nicht lesbar/));
+});
+
 test("Schema erzeugen: examples sind die Eingaben, notes die Hinweise mit Mittelpunkt (SS-F25, SS-F30)", () => {
   const t = thema({ beispiele: ["| `ab` | AB | q | Annahme |", "| `c d` | CD | q | Annahme |"] });
   const r = erzeugeSchema(t, einfach());
