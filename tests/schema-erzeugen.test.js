@@ -296,7 +296,7 @@ test("thaa: Schemadatei entspricht der URS (HS-W3, SS-F36, SS-F37, DV8)", () => 
   assert.equal(map["'"], "\u0787\u07b0");
   assert.equal(r.schema.rtl, true);
   assert.equal(r.schema.ruleType, 16);
-  assert.deepEqual(r.schema.rules, { consonants: bereich(0x780, 0x786) + bereich(0x788, 0x7a5) + "\u07b1", vowels: bereich(0x7a6, 0x7af), sukun: "\u07b0", alifu: "\u0787", separator: "\\", prenasal: { char: "\u0782", marks: ["n'", "m'"], before: ["b", "dh", "g", "d"] } });
+  assert.deepEqual(r.schema.rules, { consonants: bereich(0x780, 0x786) + bereich(0x788, 0x7a5) + "\u07b1", vowels: bereich(0x7a6, 0x7af), sukun: "\u07b0", alifu: "\u0787", separator: "\\", prenasal: { char: "\u0782", marks: ["n'", "m'"], before: ["b", "dh", "g", "d"] }, doubling: { char: "\u0787\u07b0", nasals: "\u0782\u0789", nasalChar: "\u0782\u07b0" } });
   assert.equal(r.schema.examples.length, 3);
   assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
   assert.ok(!("markdownReserved" in r.schema));

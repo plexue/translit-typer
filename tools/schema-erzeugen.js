@@ -84,6 +84,17 @@ function leseThaana(regel, meld, zeichen, eingaben) {
     }
     return { char, marks, before };
   };
+  const verdopplung = (w, sukun, konsonanten) => {
+    const m = /^Zeichen der Zeile (\d+); Ausl\u00f6ser: dieselbe Eingabe der Zeilen (\d+) bis (\d+) zweimal hintereinander; Nasale der Zeilen (\d+) und (\d+) mit Zeichen der Zeile (\d+) und Sukun davor$/.exec(w);
+    if (!m) { nichtLesbar("Verdopplung", w); return null; }
+    if (!zeichen.has(Number(m[1]))) { meld(regel.zeile, "Regeltyp 16: Parameter Verdopplung nennt Zeile " + m[1] + ", die Zeichenliste hat sie nicht"); return null; }
+    const char = zeichen.get(Number(m[1]));
+    const alle = bereich("Verdopplung", "Zeichen der Zeilen " + m[2] + " bis " + m[3]);
+    const nasal1 = zeile("Verdopplung", Number(m[4]), w), nasal2 = zeile("Verdopplung", Number(m[5]), w), noonu = zeile("Verdopplung", Number(m[6]), w);
+    if (alle === null || nasal1 === null || nasal2 === null || noonu === null) return null;
+    if (alle !== konsonanten) { meld(regel.zeile, "Regeltyp 16: Parameter Verdopplung nennt andere Konsonanten als der Parameter Konsonanten"); return null; }
+    return { char, nasals: nasal1 + nasal2, nasalChar: noonu + sukun };
+  };
   const konsonanten = wert("Konsonanten"), vokale = wert("Vokalzeichen"), sukun = wert("Sukun"), alifu = wert("Alifu"), trenner = wert("Trenner");
   if ([konsonanten, vokale, sukun, alifu, trenner].includes(null)) return null;
   const separator = [...trenner.matchAll(/`([^`]+)`/g)].map((m) => m[1]).join("");
@@ -101,6 +112,12 @@ function leseThaana(regel, meld, zeichen, eingaben) {
     const vn = vornasalierung(vp.wert);
     if (!vn) return null;
     rules.prenasal = vn;
+  }
+  const dp = regel.parameter.find((x) => x.name === "Verdopplung");
+  if (dp) {
+    const vd = verdopplung(dp.wert, rules.sukun, rules.consonants);
+    if (!vd) return null;
+    rules.doubling = vd;
   }
   return rules;
 }
