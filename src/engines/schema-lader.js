@@ -1,12 +1,12 @@
 /* Lader fuer Schemadateien (#653; docs/urs/editor/editor.md E11, E12, E78 bis E85).
-   Holt src/schemes/<id>.json und traegt das Schema in SCHEMES ein. Regeltyp 11 folgt. */
+   Holt src/schemes/<id>.json und traegt das Schema in SCHEMES ein. */
 const SCHEMA_VERSION_MAX = 1;
 const SCHEMA_ORDNER = "src/schemes/";
 const geladeneSchemas = new Map();
 let schemaManifest = null;
 
-/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94); armi und lisu bleiben im Code */
-const SCHEMA_AUS_DATEI = ["uk", "thaa"];
+/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94; docs/urs/lisu/lisu.md E12); armi bleibt im Code */
+const SCHEMA_AUS_DATEI = ["uk", "thaa", "lisu"];
 
 function schemaAusDatei(id) {
   return SCHEMA_AUS_DATEI.includes(id);
@@ -24,7 +24,7 @@ function schemaPruefen(def, id) {
   if (!Number.isInteger(def.schemaVersion) || def.schemaVersion > SCHEMA_VERSION_MAX) {
     throw new Error("Schema " + id + ": Schemaversion nicht unterstuetzt (Datei: " + def.schemaVersion + ", Editor: " + SCHEMA_VERSION_MAX + ")");
   }
-  if (def.ruleType !== undefined && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
+  if (def.ruleType !== undefined && def.ruleType !== 11 && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
 }
 
 function ladeSchema(id, holen) {
@@ -32,7 +32,7 @@ function ladeSchema(id, holen) {
   const lesen = holen || schemaDateiHolen;
   const p = Promise.resolve(lesen(SCHEMA_ORDNER + id + ".json")).then((def) => {
     schemaPruefen(def, id);
-    const sc = def.ruleType === 16 ? regeltyp16Registrieren(def) : regeltyp15Registrieren(def);
+    const sc = def.ruleType === 11 ? regeltyp11Registrieren(def) : def.ruleType === 16 ? regeltyp16Registrieren(def) : regeltyp15Registrieren(def);
     if (sc.group === undefined) sc.group = def.region;
     return sc;
   });
