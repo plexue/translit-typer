@@ -52,3 +52,13 @@ function regeltyp13Registrieren(schema) {
   registerSchemes();
   return SCHEMES[schema.id];
 }
+
+/* Regeltyp 13 als Nachbearbeitung eines schon registrierten Schemas (SS-F49): CTX und keysOf bleiben */
+function regeltyp13Nachbearbeitung(id, schema) {
+  const sc = SCHEMES[id];
+  if (!sc) throw new Error("Regeltyp 13: Schema " + id + " ist nicht registriert");
+  sc.r13 = regeltyp13Tabelle(schema);
+  sc.type = "regeltyp13";
+  registerSchemes();
+  return SCHEMES[id];
+}

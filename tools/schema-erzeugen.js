@@ -179,14 +179,17 @@ function baueTabelle(abschnitt, holeRegel, meld, zusatz = []) {
   }
   const zeichen = new Map(abschnitt.zeilen.map((z) => [z.nr, ausgabeZeichen(z.zeichen)]));
   const eingabenJeZeile = new Map(abschnitt.zeilen.map((z) => [z.nr, z.eingaben]));
-  let ruleType = null, rules = null;
+  const arten = [], je = {};
   for (const t of typen.sort((a, b) => a - b)) {
     if (!LESER[t]) { meld(1, "Regeltyp " + t + " wird noch nicht erzeugt (SS-F29)"); continue; }
     const regel = holeRegel(t);
     if (!regel) continue;
-    ruleType = t;
-    rules = LESER[t][0](regel, meld, zeichen, eingabenJeZeile);
+    arten.push(t);
+    je[t] = LESER[t][0](regel, meld, zeichen, eingabenJeZeile);
   }
+  let ruleType = null, rules = null;
+  if (arten.length === 1) { ruleType = arten[0]; rules = je[arten[0]]; }
+  else if (arten.length > 1) { ruleType = arten; rules = {}; for (const t of arten) rules[String(t)] = je[t]; }
   return { map, ruleType, rules };
 }
 
