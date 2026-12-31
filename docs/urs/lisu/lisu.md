@@ -1,7 +1,7 @@
 # Lisu (Fraser), Entscheidungen
 
-Stand: 2026-12-18 (Schemafelder für Regeltyp 11 ergänzt, Annahme, 2026-12-24; Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
-Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9 und E10 (bestätigt).
+Stand: 2026-12-18 (E11 ergänzt, bestätigt, 2026-12-31; Schemafelder für Regeltyp 11 ergänzt, Annahme, 2026-12-24; Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
+Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9, E10 und E11 (bestätigt).
 Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
 ## Kopf
@@ -37,6 +37,7 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 | E8 | Kombinierte Töne | Doppeltöne entstehen aus zwei Tonziffern (E10): erste Ziffer 1 bis 4, zweite Ziffer 5 oder 6, also acht Folgen `15 16 25 26 35 36 45 46`. Beispiel `bi26` → ꓐꓲꓹꓼ (Ausgabe Annahme). Nach Unicode ist ꓹꓼ die einzige noch gebräuchliche Kombination; die Option B2 mit nur `16 26 36 46` wurde nicht gewählt | bestätigt (Nutzer, Option B1, 2026-12-18) | 2026-12-18 |
 | E9 | Eingabe für ʼ und ˍ | `'` ergibt ʼ (U+02BC, Nasalierung), `_` ergibt ˍ (U+02CD, zweiter Vokal). Beleg: r12a (beide Zeichen gehören zur Orthografie). Im Markdown-Modus beginnt `_` hinter einem Buchstaben oder einer Ziffer, etwa in `yi_` oder `bi4_`, keinen Kursivtext; aus `script.js` gelesen, nicht ausgeführt. Mit `\_` wird ein `_` als Text maskiert. | bestätigt (Nutzer, Option A, 2026-12-18) | 2026-12-18 |
 | E10 | Eingabe der Töne | Tonziffer (Regeltyp 11, HS-W13): Die Ziffern `1` bis `6` ergeben ꓸ ꓹ ꓺ ꓻ ꓽ ꓼ, wenn sie unmittelbar hinter einem Lisu-Buchstaben (U+A4D0 bis U+A4F7), hinter 𑾰 (U+11FB0), ʼ oder ˍ stehen, als zweite Ziffer 5 oder 6 hinter einem Ton 1 bis 4 (E8). Das Präfix `^` entfällt, ohne Alias. `+` oder `\` vor der Ziffer unterdrückt die Umwandlung. Andere Ziffern bleiben unverändert (E4). Regeln: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13) | bestätigt (Nutzer, Option A ohne Alias, 2026-12-18); Auslöser nach 𑾰: bestätigt (Nutzer, F7, Option A, 2026-12-18) | 2026-12-18 |
+| E11 | Ziffer hinter Ton 5, Ton 6 oder einem Doppelton | Die Ziffer bleibt eine ASCII-Ziffer und wird kein weiterer Ton: `bi55` ergibt ꓐꓲꓽ5, `bi263` ergibt ꓐꓲꓹꓼ3 (Ausgaben nicht mit der Engine berechnet). Folge aus E10: Auslöser sind nur Lisu-Buchstaben, 𑾰, ʼ und ˍ; ꓽ und ꓼ sind keine Auslöser. Die Doppeltöne nach E8 bleiben die einzige Tonfolge. | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
 ## Quellen (Lesestand 2026-12-18)
 
@@ -95,7 +96,7 @@ Regeln: E3, E8 und E10 (oben) und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W
 | Doppelton | Ziffer `5` oder `6` unmittelbar hinter einem Ton 1 bis 4; acht Folgen `15 16 25 26 35 36 45 46` | E8 | bestätigt (Nutzer, B1, 2026-12-18) |
 | Unterdrückung | `+` oder `\` vor der Ziffer; sie bleibt eine ASCII-Ziffer | E10 | bestätigt (Nutzer, 2026-12-18) |
 | Andere Stellen | Ziffern bleiben unverändert | E4, ER-Z4 | Annahme; Ausnahme bestätigt (Nutzer, 2026-12-18) |
-| Ziffer nach Ton 5 oder 6 oder nach einem Doppelton (`bi55`, `bi263`) | nicht geregelt | - | Entwurf (2026-12-20) |
+| Ziffer nach Ton 5 oder 6 oder nach einem Doppelton (`bi55`, `bi263`) | Die Ziffer bleibt eine ASCII-Ziffer, kein weiterer Ton (`bi55` ergibt ꓐꓲꓽ5, `bi263` ergibt ꓐꓲꓹꓼ3; Ausgaben nicht mit der Engine berechnet) | E11 | bestätigt (Nutzer, Option A, 2026-12-31) |
 
 Schemafelder (SS-F32): Zuordnung `digits`, Auslöser `after`, Doppelton `double`, Unterdrückung `suppress`. Status: Annahme (2026-12-24).
 
