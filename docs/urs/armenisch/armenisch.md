@@ -1,6 +1,6 @@
 # Armenisch
 
-Stand: 2026-12-31 (Kopf, Regeln und Beispiele nach HS-W14 ergänzt, 2026-12-31; A20 ergänzt, Offene Punkte angepasst, 2026-12-31; zuvor 2026-12-29: A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (A21 ergänzt, Konsonantenmenge bestätigt, 2026-12-31; Kopf, Regeln und Beispiele nach HS-W14 ergänzt, 2026-12-31; A20 ergänzt, Offene Punkte angepasst, 2026-12-31; zuvor 2026-12-29: A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
 
 Schema-Id: `hy` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`). Die Variante `hyw` hat ein eigenes Thema: `docs/urs/westarmenisch/westarmenisch.md`.
 
@@ -44,6 +44,7 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/35b-western-armeni
 | A18 | Wie werden ö und ü eingegeben? | `ö` ergibt յո, `ü` ergibt յու (Schreibung wie bei Ermənbası/Aserbaidschanisch); nur diese Zeichen, keine ASCII-Ersatzeingabe. Für Namen und Dialektwörter. Großform kontextabhängig wie A8: Am Wortanfang ist nur der erste Buchstabe groß (`Ö` → Յո, `Ü` → Յու); in Großschrift sind alle Buchstaben groß (`Ö` → ՅՈ, `Ü` → ՅՈՒ); in der Wortmitte bleibt es klein. Der Code folgt nach Einzelbestätigung. | bestätigt (Nutzer: "Option A"; Ostarmenisch mit յո und յու; Großform kontextabhängig, 2026-12-24) | 2026-12-24 |
 | A19 | Woran erkennt der Code Großschrift bei ö und ü? | Großschrift liegt vor, wenn das Wort aus mindestens zwei Buchstaben besteht und alle Buchstaben des Wortes groß sind (Beispiel `GÖZ`). Dann sind alle Buchstaben der Ausgabe groß (`Ö` → ՅՈ, `Ü` → ՅՈՒ). In allen anderen Fällen, auch bei gemischter Schreibung wie `GÖz`, gilt nur der erste Buchstabe der Ausgabe als groß (A18). Wortgrenze ist das erste Zeichen, das kein Buchstabe ist (Annahme). Konkretisiert A18. Der Code folgt nach Einzelbestätigung (#944). | bestätigt (Nutzer: "Option A", 2026-12-29); Wortgrenze: Annahme | 2026-12-29 |
 | A20 | Welcher Regeltyp gilt für die Großform von ö und ü bei `hy`? | Regeltyp 15 (Kontextfunktion) wie bei `hyw` (W11, W12), mit `wordUpper` und `keepCase` nach HS-W19. `hy` nutzt damit die Regeltypen 10, 13 und 15; der Lader muss die Kombination `[10, 13, 15]` annehmen (#999). Konkretisiert A18 und A19. Die Parameter stehen im Abschnitt Regeln (noch anzulegen). | bestätigt (Nutzer: "Option A", 2026-12-31) | 2026-12-31 |
+| A21 | Welche Konsonantenmenge gilt für den Auslöser "Konsonant davor" in Regeltyp 10? | Die 30 armenischen Konsonantenbuchstaben բ գ դ զ թ ժ լ խ ծ կ հ ձ ղ ճ մ յ ն շ չ պ ջ ռ ս վ տ ր ց փ ք ֆ, ohne ւ. Konkretisiert A13 und HS-W15. | bestätigt (Nutzer: "Option A", 2026-12-31) | 2026-12-31 |
 
 ## Regeln
 
@@ -57,7 +58,7 @@ Regeln: A10, A11, A13 und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W15). Sta
 | Auslöser Wortende | Eingabeende oder nächstes Zeichen kein Buchstabe; wie `wordEnd` in HS-W19 | HS-W15, HS-W19 | Entwurf |
 | Auslöser ganzes Wort | Wortanfang und Wortende zugleich | HS-W15, A13 | Entwurf |
 | Auslöser Konsonant davor | das Ausgabezeichen direkt davor steht in der Konsonantenmenge; Groß- und Kleinschreibung gelten als gleich | HS-W15, A13 | Entwurf |
-| Konsonantenmenge | բ գ դ զ թ ժ լ խ ծ կ հ ձ ղ ճ մ յ ն շ չ պ ջ ռ ս վ տ ր ց փ ք ֆ (ohne ւ) | HS-W15 | Entwurf (Vorschlag) |
+| Konsonantenmenge | բ գ դ զ թ ժ լ խ ծ կ հ ձ ղ ճ մ յ ն շ չ պ ջ ռ ս վ տ ր ց փ ք ֆ (ohne ւ) | HS-W15, A21 | bestätigt (Nutzer, A21) |
 | Kein Auslöser trifft zu | Es gilt die Zuordnung der Zeichenliste: `e` ergibt ե, `o` ergibt ո, `ev` ergibt եվ, `yev` ergibt յեվ; `ye` und `vo` fallen auf `y` plus `e` und `v` plus `o` zurück | A10, A11, A13 | Entwurf |
 | Trenner | `+` und `\` zerlegen die Eingabefolge (ER-T2); es gilt dann die Zuordnung der Zeichenliste (`v+o` ergibt վո, `Ne+vada` ergibt Նեվադա) | A11, A13, HS-W6 (10) | Annahme |
 
@@ -138,5 +139,4 @@ Feste Schreibung (`keepCase`): `ö` Nr. 3; `ü` Nr. 3
 - Quellen nach ZL-B12 (Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele der Zeichenliste (ZL-B11): nur als Suchausschnitte gelesen (Azatutyun, Armenpress).
 - Großform von և (A8: `Ew` ergibt Եվ, `EW` ergibt ԵՎ): Der Regeltyp ist offen; Regeltyp 10 hat dafür keinen Parameter, Regeltyp 15 ist in A20 nur für ö und ü entschieden.
-- Konsonantenmenge für Regeltyp 10 (Auslöser "Konsonant davor"): der Vorschlag im Abschnitt Regeln ist nicht bestätigt (HS-W15).
 - Die Region "Kaukasus" im Kopf ist Annahme (wie `hyw`); die Registrierung von `hy` in `src/34-regions.js` ist nicht gelesen.
