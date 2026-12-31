@@ -62,3 +62,21 @@ test("Anfuehrungszeichen: falsche quotes werden vom Lader gemeldet (SS-F48)", as
   await assert.rejects(ladeSchema("qh", quelle({ qh: def("qh", { quotes: "ab" }) })), /quotes/);
   await assert.rejects(ladeSchema("qi", quelle({ qi: def("qi", { quotes: { open: O } }) })), /quotes/);
 });
+
+test("Anfuehrungszeichen: ein Backslash vor dem Anfuehrungszeichen schuetzt es (AZ7)", async () => {
+  await lade("qj");
+  assert.equal(convert('"a\\"a"', "qj"), O + 'x"x' + C);
+  assert.equal(convert('\\"a"', "qj"), '"x"');
+  assert.equal(convert('\\"a', "qj"), '"x');
+  assert.equal(convert('a\\"\\"a', "qj"), 'x""x');
+});
+
+test("Anfuehrungszeichen: ein Zeichen aus dem Privatbereich in der Eingabe bleibt neben einem geschuetzten erhalten (AZ7)", async () => {
+  await lade("qk");
+  assert.equal(convert('a\ue000\\"', "qk"), 'x\ue000"');
+});
+
+test("Anfuehrungszeichen: ohne quotes entfaellt der Backslash wie bisher (AZ7)", async () => {
+  await lade("ql", { quotes: undefined });
+  assert.equal(convert('\\"a', "ql"), '"x');
+});
