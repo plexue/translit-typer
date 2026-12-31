@@ -122,13 +122,37 @@ function leseThaana(regel, meld, zeichen, eingaben) {
   return rules;
 }
 
+function leseIntonation(regel, meld) {
+  const wert = (name) => {
+    const p = regel.parameter.find((x) => x.name === name);
+    if (!p) meld(regel.zeile, "Regeltyp 13: Parameter " + name + " fehlt (SS-F47)");
+    return p ? p.wert : null;
+  };
+  const nichtLesbar = (name, w) => meld(regel.zeile, "Regeltyp 13: Parameter " + name + " nicht lesbar: " + w);
+  const zeichen = wert("Zeichen"), ziel = wert("Zielvokal"), wort = wert("Wort"), unterdrueckung = wert("Unterdr\u00fcckung");
+  if ([zeichen, ziel, wort, unterdrueckung].includes(null)) return null;
+  let ok = true;
+  const marks = {};
+  for (const m of zeichen.matchAll(/`([^`])`\s+ergibt\s+\S+\s+\(U\+([0-9A-Fa-f]{4,6})\)/g)) marks[m[1]] = hex(m[2]);
+  if (!Object.keys(marks).length || Object.keys(marks).length !== (zeichen.match(/ergibt/g) || []).length) { nichtLesbar("Zeichen", zeichen); ok = false; }
+  const z = /^letzter Vokal des Wortes aus ([^;]+)/.exec(ziel);
+  const vokale = z ? z[1].trim().split(/\s+/) : [];
+  if (!vokale.length || vokale.some((v) => [...v].length !== 1)) { nichtLesbar("Zielvokal", ziel); ok = false; }
+  const s = /Schrift `([A-Za-z]+)`/.exec(wort);
+  if (!s) { nichtLesbar("Wort", wort); ok = false; }
+  const unterdr = [...unterdrueckung.split(" direkt vor ")[0].matchAll(/`([^`]+)`/g)].map((m) => m[1]).join("");
+  if (!unterdr) { nichtLesbar("Unterdr\u00fcckung", unterdrueckung); ok = false; }
+  if (!ok) return null;
+  return { marks, vowels: vokale.join(""), script: s[1], suppress: unterdr };
+}
+
 function markdownReserviert(map) {
   const keys = Object.keys(map);
   return INLINE.filter((c) => keys.some((k) => k.startsWith(c) || k.endsWith(c)));
 }
 
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-const LESER = { 11: [leseTonziffer, "SS-F32"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
+const LESER = { 11: [leseTonziffer, "SS-F32"], 13: [leseIntonation, "SS-F47"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
 
 function baueTabelle(abschnitt, holeRegel, meld, zusatz = []) {
   const typen = [];
