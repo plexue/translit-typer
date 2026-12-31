@@ -25,11 +25,12 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 | AE4 | Kennungen der Schemata? | Dreistellige ISO-639-Kennungen: `amh` (Amharisch), `tir` (Tigrinya), später `tig` (Tigre) und `byn` (Bilen). `gez` bleibt für Ge'ez. | bestätigt (Nutzer, Option B) | 2026-12-31 |
 | AE5 | Was geschieht mit `gez`? | `gez` wird gleichzeitig mit `amh` und `tir` umgebaut: Bezeichnung "Ge'ez", Tabelle auf das Altäthiopische beschränkt. | bestätigt (Nutzer, Option B) | 2026-12-31 |
 | AE6 | Eingabesystem für Amharisch und Tigrinya? | Die bisherige `gez`-Eingabe bleibt Standard. SERA (System for Ethiopic Representation in ASCII, Yacob und Firdyiwek, Fassung 1997) wird für `amh` und für `tir` je eine Variante. Umsetzung als Variantenschalter nach `docs/urs/varianten/varianten.md` (Muster `xej`). Die mnemonische GFF-Tastaturbelegung (Spezifikation, Anhänge B, J, K; Keyman-Tastatur "GFF Amharic") ist nur Vergleichsquelle und keine Variante. | bestätigt (Nutzer, Option A) | 2026-12-31 |
+| AE7 | Umfang der SERA-Variante? | Buchstaben, Satzzeichen und äthiopische Zahlen (Ziffern mit vorangestelltem `` ` ``). Die Zonen- und Sprach-Escapes (`\` und `\~`) gehören nicht dazu. Grundlage: SERA-FAQ, Abschnitte 2 bis 4. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 
 ## Hinweise
 
 - Unicode-Blöcke: Ethiopic U+1200-U+137F, Ethiopic Supplement U+1380-U+139F, Ethiopic Extended U+2D80-U+2DDF, Ethiopic Extended-A U+AB00-U+AB2F, Ethiopic Extended-B U+1E7E0-U+1E7FF.
-- Quellen: Unicode, Kapitel 19.1; Wikipedia (de), Äthiopische Schrift; Yacob und Firdyiwek, The System for Ethiopic Representation in ASCII (ethiopians.com/yitna.html, Tabelle vollständig gelesen); Yacob, The SERA 1997 Standard (academia.edu, Änderungen gegenüber der Erstfassung); GFF-Spezifikation für mnemonische Ethiopic-Keyboards (keyboards.ethiopic.org/specification) und Keyman-Dokumentation "GFF Amharic", nur Vergleich.
+- Quellen: Unicode, Kapitel 19.1; Wikipedia (de), Äthiopische Schrift; Yacob und Firdyiwek, The System for Ethiopic Representation in ASCII (ethiopians.com/yitna.html, Tabelle vollständig gelesen); Yacob, The SERA 1997 Standard (academia.edu, Änderungen gegenüber der Erstfassung); SERA-FAQ (abyssiniagateway.net/fidel/sera-faq_2.html bis sera-faq_4.html, Buchstaben, Satzzeichen, Zahlen); GFF-Spezifikation für mnemonische Ethiopic-Keyboards (keyboards.ethiopic.org/specification) und Keyman-Dokumentation "GFF Amharic", nur Vergleich.
 
 ## Offene Punkte
 
@@ -37,8 +38,9 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 - Umfang der Tabelle von `gez` (Zeichen, die erst Amharisch oder Tigrinya hinzufügen, entfallen aus `gez`): nicht festgelegt.
 - Folgen des Umbaus von `gez` (Bezeichnung in der Schemaliste Nr. 189, Beispiele, Hinweise, `tests/golden.json`, gespeicherte Auswahl `translit.lang`): nicht geprüft.
 - Abweichungen der bisherigen Eingabe je Sprache (zum Beispiel für ሐ und ዐ, die das Tigrinya anders ausspricht als das Amharische): nicht entschieden.
-- SERA, Satzzeichen, Zahlen und Escapes (`\~`, Sprachumschalter, Wortzwischenraum `:` und Colon): Die SERA-FAQ ist nicht gelesen; Umfang der Variante: nicht entschieden.
-- SERA, Tabelle: Die Zeile für ሐ ist in der gelesenen Tabelle verderbt (`H2e`); die FAQ nennt `H` für diese Reihe. Die CLDR-Regel zur Gegenprüfung ist nicht gelesen.
+- SERA, Satzzeichen: Die FAQ-Seite (Abschnitt 3) zeigt die äthiopischen Zeichen nicht; die Zuordnung ist aus der Reihenfolge abgeleitet (Wortzwischenraum `:`, Punkt `::`, Absatz `:|:`, Anführungen `<<` und `>>`). Prüfung gegen die Zeichentabelle und die FAQ ab Abschnitt 5: nicht gelesen.
+- SERA, Tabelle: ሐ ist `H` (SERA-FAQ, Abschnitt 2). Die CLDR-Regel zur Gegenprüfung ist nicht gelesen.
+- SERA, Großbuchstaben: B, F, J, L, M, O, R, U, V und Y gelten wie ihre Kleinbuchstaben (SERA-FAQ, Abschnitt 2.8); Umsetzung in der Variante: nicht entschieden.
 - Tigrinya mit SERA: `a` ergibt ኣ (nicht አ). Ob ሠ, ኀ und ፀ bei `tir` wie bei `amh` belegt werden und ob die Unterschiede Eritrea und Äthiopien eine zweite Variante brauchen: nicht entschieden.
 - `convertSyllabic` kennt keine Varianten und wandelt Großbuchstaben in Kleinbuchstaben um; SERA unterscheidet Groß- und Kleinschreibung und nutzt `` ` `` und `'` als Zeichen mit Regelwirkung. Ein Umbau wäre nötig (Code, Einzelbestätigung): nicht geplant.
 - Tigre und Bilen: Bilen braucht Zeichen aus den Unicode-Erweiterungsblöcken, die `gez` nicht enthält; Zeichenumfang nicht erhoben.
