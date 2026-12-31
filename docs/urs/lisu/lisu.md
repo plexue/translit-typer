@@ -1,7 +1,7 @@
 # Lisu (Fraser), Entscheidungen
 
-Stand: 2026-12-18 (E11 ergänzt, bestätigt, 2026-12-31; Schemafelder für Regeltyp 11 ergänzt, Annahme, 2026-12-24; Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
-Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9, E10 und E11 (bestätigt).
+Stand: 2026-12-18 (E12 ergänzt, bestätigt, 2026-12-31; E11 ergänzt, bestätigt, 2026-12-31; Schemafelder für Regeltyp 11 ergänzt, Annahme, 2026-12-24; Richtung im Kopf ergänzt, Annahme, 2026-12-24; Kopf, Regeln und Beispiele an HS-W14 angepasst, 2026-12-20; Verweise auf main abgestimmt, 2026-12-20). Status: Entwurf. Issue: #618.
+Alle Einträge sind Entwurf oder Annahme, außer E3, E6, E7, E8, E9, E10, E11 und E12 (bestätigt).
 Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehen auch in der Spalte Beispiel von `lisu-zeichenliste.md`.
 
 ## Kopf
@@ -19,9 +19,9 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 
 - 48 Einträge: 30 Konsonanten, 10 Vokale, die Töne `^1` bis `^6`, `,` und `.`. Sie decken den Unicode-Block Lisu (U+A4D0 bis U+A4FF) ab.
 - `noCase:true`: keine Groß- und Kleinschreibung.
-- Heute gilt `^5` = ꓼ (U+A4FC) und `^6` = ꓽ (U+A4FD), also die Reihenfolge im Block. E3 ändert das; der Code folgt in einem eigenen PR.
-- `tests/golden.json` (Blob `2f3d5d0b`) enthält in der Lisu-Zeile 2 die Ausgabe `ꓻ ꓼ ꓽ` für `^4 ^5 ^6`; sie wird mit dem Code zu `ꓻ ꓽ ꓼ`. Weitere Tests: nicht gelesen.
-- E10 ersetzt die Eingabe `^1` bis `^6` durch die Ziffern `1` bis `6`. Die Eingabe `4 5 6` nach einem Leerzeichen wäre danach keine Tonziffer; Beispieleingaben und `tests/golden.json` mit `^`-Tönen sind mit dem Code anzupassen (nicht gelesen).
+- Der Code-Eintrag gilt `^5` = ꓼ (U+A4FC) und `^6` = ꓽ (U+A4FD), also die Reihenfolge im Block. E3 gilt in der Schemadatei `src/schemes/lisu.json`; der Code-Eintrag bleibt als Rückfall unverändert (E12).
+- `tests/golden.json` (Blob `2f3d5d0b`) enthält in der Lisu-Zeile 2 die Ausgabe `ꓻ ꓼ ꓽ` für `^4 ^5 ^6`; sie bleibt, weil der Code-Eintrag unverändert bleibt (E12). Weitere Tests: nicht gelesen.
+- E10 ersetzt die Eingabe `^1` bis `^6` durch die Ziffern `1` bis `6`. Die Eingabe `4 5 6` nach einem Leerzeichen wäre danach keine Tonziffer; der Code-Eintrag und `tests/golden.json` behalten die `^`-Töne (E12).
 
 ## Entscheidungen
 
@@ -38,6 +38,7 @@ Beispiele: Die Ausgaben sind nicht mit der Engine berechnet; die Beispiele stehe
 | E9 | Eingabe für ʼ und ˍ | `'` ergibt ʼ (U+02BC, Nasalierung), `_` ergibt ˍ (U+02CD, zweiter Vokal). Beleg: r12a (beide Zeichen gehören zur Orthografie). Im Markdown-Modus beginnt `_` hinter einem Buchstaben oder einer Ziffer, etwa in `yi_` oder `bi4_`, keinen Kursivtext; aus `script.js` gelesen, nicht ausgeführt. Mit `\_` wird ein `_` als Text maskiert. | bestätigt (Nutzer, Option A, 2026-12-18) | 2026-12-18 |
 | E10 | Eingabe der Töne | Tonziffer (Regeltyp 11, HS-W13): Die Ziffern `1` bis `6` ergeben ꓸ ꓹ ꓺ ꓻ ꓽ ꓼ, wenn sie unmittelbar hinter einem Lisu-Buchstaben (U+A4D0 bis U+A4F7), hinter 𑾰 (U+11FB0), ʼ oder ˍ stehen, als zweite Ziffer 5 oder 6 hinter einem Ton 1 bis 4 (E8). Das Präfix `^` entfällt, ohne Alias. `+` oder `\` vor der Ziffer unterdrückt die Umwandlung. Andere Ziffern bleiben unverändert (E4). Regeln: `docs/urs-allgemein/hilfe-und-schema.md` (HS-W13) | bestätigt (Nutzer, Option A ohne Alias, 2026-12-18); Auslöser nach 𑾰: bestätigt (Nutzer, F7, Option A, 2026-12-18) | 2026-12-18 |
 | E11 | Ziffer hinter Ton 5, Ton 6 oder einem Doppelton | Die Ziffer bleibt eine ASCII-Ziffer und wird kein weiterer Ton: `bi55` ergibt ꓐꓲꓽ5, `bi263` ergibt ꓐꓲꓹꓼ3 (Ausgaben nicht mit der Engine berechnet). Folge aus E10: Auslöser sind nur Lisu-Buchstaben, 𑾰, ʼ und ˍ; ꓽ und ꓼ sind keine Auslöser. Die Doppeltöne nach E8 bleiben die einzige Tonfolge. | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
+| E12 | Code-Eintrag `lisu` beim Umstieg auf die Schemadatei | Der Code-Eintrag in `src/31-bopomofo-lisu.js` bleibt wörtlich unverändert als Rückfall bei einem Ladefehler, wie bei `uk` und `thaa` (Kommentar in `src/engines/schema-lader.js`: E87, E88, E94; `docs/urs/editor/editor.md` nicht gelesen). `lisu` wird in die Liste der Schriften aus der Schemadatei aufgenommen; `tests/golden.json` bleibt gleich. Folge: Beim Rückfall gilt die alte Eingabe (`^1` bis `^6`, `^5` = ꓼ). | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
 ## Quellen (Lesestand 2026-12-18)
 
