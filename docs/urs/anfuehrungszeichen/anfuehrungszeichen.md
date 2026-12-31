@@ -6,7 +6,7 @@ Eine Anführungszeichen-Engine setzt die Anführungszeichen je Schrift und Sprac
 
 ## Ist-Stand
 
-Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generic.js` (Blob `506b925c`), `docs/urs-allgemein/eingabe-regeln.md` (Blob `c0b8a93a`).
+Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generic.js` (Blob `2d7a0166`), `src/49e-quotes.js` (Blob `1e7a3b6a`), `docs/urs-allgemein/eingabe-regeln.md` (Blob `c0b8a93a`).
 
 - `convertGeneric` wandelt typografische Anführungszeichen (U+201C, U+201D) vor der Umwandlung in `"`.
 - Bei `hy` (`armPunct`) und `el` ersetzt die Nachbearbeitung jedes Paar `"…"` ohne Zeilenumbruch durch « ». `hyw` hat keine Nachbearbeitung.
@@ -34,7 +34,7 @@ Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generi
 
 ## Offene Punkte
 
-- Leser, Generator und Lader für `quotes` (SS-F48): Code folgt nach Einzelbestätigung.
+- Tests für Leser (`tools/urs-lesen.js`) und Generator (`tools/schema-erzeugen.js`) zu `quotes`: nicht belegt. Leser, Generator, Lader (`src/engines/schema-lader.js`) und Laufzeit (`src/49e-quotes.js`) sind im Code vorhanden.
 - Verschachtelung (zweite und dritte Ebene) je Sprache.
 - Schutz von `<<` und `>>` mit Backslash oder `+` (AZ7, AZ8), Folge bei `<<<` und `>>>` und Kollisionen mit Schemata, die `<` oder `>` belegen: nicht entschieden.
 - Umstellung aller Schemata außer `xs` auf `quotes` (AZ10): Liste der Schemata mit ihren Zeichen, Reihenfolge, Meilenstein und die Frage, ob die Kopfzeile "Anführungszeichen" außer bei `xs` Pflicht wird: nicht entschieden.
