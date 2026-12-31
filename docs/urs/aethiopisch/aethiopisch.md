@@ -24,12 +24,12 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 | AE3 | Eigene Schemata oder Variantenschalter für Amharisch und Tigrinya? | Zwei eigene Schemata mit je eigener Eingabekonvention, Kennung, Sprach-Attribut und Hinweis. `gez` bleibt für Ge'ez. Die Zeichenliste ist gemeinsam (`aethiopisch-zeichenliste.md`, eine Spalte je Sprache). Tigre und Bilen kommen später ebenfalls als eigene Schemata. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 | AE4 | Kennungen der Schemata? | Dreistellige ISO-639-Kennungen: `amh` (Amharisch), `tir` (Tigrinya), später `tig` (Tigre) und `byn` (Bilen). `gez` bleibt für Ge'ez. | bestätigt (Nutzer, Option B) | 2026-12-31 |
 | AE5 | Was geschieht mit `gez`? | `gez` wird gleichzeitig mit `amh` und `tir` umgebaut: Bezeichnung "Ge'ez", Tabelle auf das Altäthiopische beschränkt. | bestätigt (Nutzer, Option B) | 2026-12-31 |
-| AE6 | Eingabesystem für Amharisch und Tigrinya? | Die bisherige `gez`-Eingabe bleibt Standard. Als weitere Variante kommt die mnemonische Tastenbelegung der Spezifikation "Principles and Specification for Mnemonic Ethiopic Keyboards" hinzu: für `amh` nach Anhang B, für `tir` nach Anhang J (Eritrea) und Anhang K (Äthiopien), also zwei Varianten bei `tir`. Umsetzung als Variantenschalter nach `docs/urs/varianten/varianten.md` (Muster `xej`). | bestätigt (Nutzer, Option A) | 2026-12-31 |
+| AE6 | Eingabesystem für Amharisch und Tigrinya? | Die bisherige `gez`-Eingabe bleibt Standard. SERA (System for Ethiopic Representation in ASCII, Yacob und Firdyiwek, Fassung 1997) wird für `amh` und für `tir` je eine Variante. Umsetzung als Variantenschalter nach `docs/urs/varianten/varianten.md` (Muster `xej`). Die mnemonische GFF-Tastaturbelegung (Spezifikation, Anhänge B, J, K; Keyman-Tastatur "GFF Amharic") ist nur Vergleichsquelle und keine Variante. | bestätigt (Nutzer, Option A) | 2026-12-31 |
 
 ## Hinweise
 
 - Unicode-Blöcke: Ethiopic U+1200-U+137F, Ethiopic Supplement U+1380-U+139F, Ethiopic Extended U+2D80-U+2DDF, Ethiopic Extended-A U+AB00-U+AB2F, Ethiopic Extended-B U+1E7E0-U+1E7FF.
-- Quellen: Unicode, Kapitel 19.1; Wikipedia (de), Äthiopische Schrift; Principles and Specification for Mnemonic Ethiopic Keyboards (keyboards.ethiopic.org/specification), Anhänge B, J, K, nur als Tabellen-Ausschnitte gelesen.
+- Quellen: Unicode, Kapitel 19.1; Wikipedia (de), Äthiopische Schrift; Yacob und Firdyiwek, The System for Ethiopic Representation in ASCII (ethiopians.com/yitna.html, Tabelle vollständig gelesen); Yacob, The SERA 1997 Standard (academia.edu, Änderungen gegenüber der Erstfassung); GFF-Spezifikation für mnemonische Ethiopic-Keyboards (keyboards.ethiopic.org/specification) und Keyman-Dokumentation "GFF Amharic", nur Vergleich.
 
 ## Offene Punkte
 
@@ -37,10 +37,10 @@ Datum: 2026-12-31. Status: Entwurf. Quelle: `src/05-syllabic.js` (Blob 7f8ddb6e)
 - Umfang der Tabelle von `gez` (Zeichen, die erst Amharisch oder Tigrinya hinzufügen, entfallen aus `gez`): nicht festgelegt.
 - Folgen des Umbaus von `gez` (Bezeichnung in der Schemaliste Nr. 189, Beispiele, Hinweise, `tests/golden.json`, gespeicherte Auswahl `translit.lang`): nicht geprüft.
 - Abweichungen der bisherigen Eingabe je Sprache (zum Beispiel für ሐ und ዐ, die das Tigrinya anders ausspricht als das Amharische): nicht entschieden.
-- Amharisch (Anhang B): Die Zeilen für ሐ, ሠ, ኀ und ዐ sind in den gelesenen Ausschnitten nicht enthalten. Der Prinzipientext nennt `H` für ሐ, die gelesene Tabellenzeile zeigt `[hH]` bei ሀ. Der Widerspruch ist nicht aufgelöst.
-- Tigrinya Eritrea (Anhang J): Wiederholte Tastenanschläge von `a` wechseln bei glottalen und pharyngalen Vokalen zwischen erster und vierter Form; ፡ gilt als Komma, ፣ als Semikolon, ፥ ist ungenutzt. Übernahme in die Variante: nicht entschieden.
-- Anhänge B, J und K: Einzelne Tabellenzeilen sind ausgelassen; vollständige Lesung der Linear Tables (`gff-amh-7-table.txt`, `gff-tir-ER-7-table.txt`, `gff-tir-ET-7-table.txt`) nicht erfolgt.
-- `convertSyllabic` kennt keine Varianten und wandelt Großbuchstaben in Kleinbuchstaben um; die mnemonische Belegung unterscheidet Groß- und Kleinschreibung und nutzt Mehrtastenfolgen (zum Beispiel `ie`, `ss`, `hh`). Ein Umbau wäre nötig (Code, Einzelbestätigung): nicht geplant.
+- SERA, Satzzeichen, Zahlen und Escapes (`\~`, Sprachumschalter, Wortzwischenraum `:` und Colon): Die SERA-FAQ ist nicht gelesen; Umfang der Variante: nicht entschieden.
+- SERA, Tabelle: Die Zeile für ሐ ist in der gelesenen Tabelle verderbt (`H2e`); die FAQ nennt `H` für diese Reihe. Die CLDR-Regel zur Gegenprüfung ist nicht gelesen.
+- Tigrinya mit SERA: `a` ergibt ኣ (nicht አ). Ob ሠ, ኀ und ፀ bei `tir` wie bei `amh` belegt werden und ob die Unterschiede Eritrea und Äthiopien eine zweite Variante brauchen: nicht entschieden.
+- `convertSyllabic` kennt keine Varianten und wandelt Großbuchstaben in Kleinbuchstaben um; SERA unterscheidet Groß- und Kleinschreibung und nutzt `` ` `` und `'` als Zeichen mit Regelwirkung. Ein Umbau wäre nötig (Code, Einzelbestätigung): nicht geplant.
 - Tigre und Bilen: Bilen braucht Zeichen aus den Unicode-Erweiterungsblöcken, die `gez` nicht enthält; Zeichenumfang nicht erhoben.
 - Ein blankes `a` ergibt አ (wie `ä`), die Reihe `'` + `a` ergibt ኣ; ob das gewollt ist, ist nicht belegt.
 - Fehlende Zeichen (siehe Ist-Stand): Aufnahme nicht entschieden.
