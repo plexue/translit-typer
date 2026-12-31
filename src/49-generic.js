@@ -66,7 +66,8 @@ function convertScheme(text, id, opts) {
   const fn = CONVERTERS[sc.type] || convertGeneric;
   const r = fn(plusToSeparator(String(text == null ? "" : text), id), id, sc, opts || {});
   const post = POSTPROCESS[id];
-  return post ? post(r) : r;
+  const out = post ? post(r) : r;
+  return sc.quotes ? quotesAnwenden(out, sc.quotes) : out;
 }
 
 function registerSchemes() {

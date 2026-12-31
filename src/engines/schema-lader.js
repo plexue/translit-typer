@@ -25,6 +25,10 @@ function schemaPruefen(def, id) {
     throw new Error("Schema " + id + ": Schemaversion nicht unterstuetzt (Datei: " + def.schemaVersion + ", Editor: " + SCHEMA_VERSION_MAX + ")");
   }
   if (def.ruleType !== undefined && def.ruleType !== 11 && def.ruleType !== 13 && def.ruleType !== 15 && def.ruleType !== 16) throw new Error("Schema " + id + ": Regeltyp " + def.ruleType + " wird vom Lader noch nicht unterstuetzt");
+  if (def.quotes !== undefined) {
+    const q = def.quotes;
+    if (!q || typeof q !== "object" || typeof q.open !== "string" || q.open === "" || typeof q.close !== "string" || q.close === "") throw new Error("Schema " + id + ": quotes braucht open und close als nichtleere Zeichenketten (SS-F48)");
+  }
 }
 
 function ladeSchema(id, holen) {
