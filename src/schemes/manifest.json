@@ -522,8 +522,7 @@
       "id": "hyw",
       "label": "Westarmenisch",
       "region": "Kaukasus",
-      "scriptGroup": "Georgisch und Armenisch",
-      "builtin": true
+      "scriptGroup": "Georgisch und Armenisch"
     },
     {
       "id": "ar",
