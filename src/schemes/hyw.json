@@ -1,0 +1,150 @@
+{
+  "id": "hyw",
+  "label": "Westarmenisch",
+  "region": "Kaukasus",
+  "scriptGroup": "Georgisch und Armenisch",
+  "schemaVersion": 1,
+  "bufferUnit": "wort",
+  "quotes": {
+    "open": "«",
+    "close": "»"
+  },
+  "map": {
+    "a": "ա",
+    "p": "բ",
+    "k": "գ",
+    "t": "դ",
+    "e": "ե",
+    "ye": "ե",
+    "z": "զ",
+    "eh": "է",
+    "ē": "է",
+    "e'": "ը",
+    "ë": "ը",
+    "ə": "ը",
+    "t'": "թ",
+    "th": "թ",
+    "zh": "ժ",
+    "i": "ի",
+    "l": "լ",
+    "kh": "խ",
+    "x": "խ",
+    "dz": "ծ",
+    "g": "կ",
+    "h": "հ",
+    "ts": "ձ",
+    "c": "ձ",
+    "gh": "ղ",
+    "j": "ճ",
+    "m": "մ",
+    "y": "յ",
+    "n": "ն",
+    "sh": "շ",
+    "o": "ո",
+    "ch'": "չ",
+    "b": "պ",
+    "ch": "ջ",
+    "rr": "ռ",
+    "s": "ս",
+    "v": "վ",
+    "d": "տ",
+    "r": "ր",
+    "ts'": "ց",
+    "c'": "ց",
+    "u": "ու",
+    "p'": "փ",
+    "ph": "փ",
+    "k'": "ք",
+    "q": "ք",
+    "oh": "օ",
+    "ô": "օ",
+    "f": "ֆ",
+    "w": "ւ",
+    "&": "և",
+    ".": "։",
+    ";": "՝",
+    "...": "…"
+  },
+  "ruleType": [
+    13,
+    15
+  ],
+  "rules": {
+    "13": {
+      "marks": {
+        "?": "՞",
+        "!": "՜",
+        "^": "՛"
+      },
+      "vowels": "աեէիոօ",
+      "script": "Armenian",
+      "suppress": "\\"
+    },
+    "15": {
+      "sets": {},
+      "table": {
+        "ö": [
+          {
+            "when": [
+              {
+                "wordUpper": true
+              }
+            ],
+            "output": "ԷՕ"
+          },
+          {
+            "when": [
+              {
+                "wordStart": true
+              }
+            ],
+            "output": "էօ"
+          },
+          {
+            "output": "էօ",
+            "keepCase": true
+          }
+        ],
+        "ü": [
+          {
+            "when": [
+              {
+                "wordUpper": true
+              }
+            ],
+            "output": "ԻՒ"
+          },
+          {
+            "when": [
+              {
+                "wordStart": true
+              }
+            ],
+            "output": "իւ"
+          },
+          {
+            "output": "իւ",
+            "keepCase": true
+          }
+        ]
+      }
+    }
+  },
+  "examples": [
+    "hayasdan",
+    "peran",
+    "garravarut'iwne'",
+    "tsew",
+    "ts'ul",
+    "minch'ew",
+    "Özhehni",
+    "ÖZHEHNI",
+    "hür",
+    "HÜR",
+    "hayasdan.",
+    "lurer?",
+    "lurer\\?",
+    "\"ashkhadank'\""
+  ],
+  "notes": "`hy` und `hyw` ordnen ճ und ջ gegensätzlich zu, weil sie unterschiedliche Aussprachen abbilden (Ost- und Westarmenisch; Omniglot, zuletzt geändert 14.04.2024, nur als Ausschnitt gelesen). Zu `hy` siehe `docs/urs/armenisch/armenisch.md`. · Rechtschreibung (W2): Das Westarmenische schreibt klassisch (Wikipedia, Western Armenian; Ausschnitt gelesen). Die klassische Rechtschreibung nutzt die Diaspora einschließlich aller Sprecher des Westarmenischen, `hy` dagegen die reformierte (Wikipedia, Classical Armenian orthography und Armenian orthography reform; Ausschnitte, abgerufen 2026-12-23). · IPA (W4): Quelle ist Wikipedia, Help:IPA/Armenian (Ausschnitt, abgerufen 2026-12-19). Die im Osten stimmhaften Plosive und Affrikaten sind im Westen behaucht, zum Beispiel բ → `[pʰ]`. · Satzzeichen (W5): Das Westarmenische nutzt dieselben Zeichen (Universal Dependencies, hyw). Im Code setzt `src/48-punctuation.js` Armenisch nur für `hy`. · Ligatur (W6): Die deutsche Wikipedia (Եւ, 2025-03-16) nennt և im Westarmenischen nicht vorkommend; Reddit, r/armenian (2024-10-14), nennt ԵՒ für \"und\" in Großschrift. · Großform (W9): և hat keine eigene Großform; klassisch steht Եւ, reformiert Եվ (Wikipedia, Armenian alphabet und Yew (letter); r12a, Armenian orthography notes; Ausschnitte, abgerufen 2026-12-23). · Unterschiede zu `hy`: Rechtschreibung (W2, A4), kein `ew` (W8, A13) und keine Großform Եվ/ԵՎ (W9, A8). Gleich ist `c'` für ց (W10, A12); bei `hyw` ergibt `c` ձ, bei `hy` ծ. · ö und ü (W11): Die Schreibung Էօ und Իւ folgt der klassischen Rechtschreibung (W2). Die Beispiele der Zeichenliste sind Annahmen (ZL-B11); `Özhehni` für Eugenie lehnt sich an Eugene Էօժէն (VLACH, nicht gelesen) an."
+}
