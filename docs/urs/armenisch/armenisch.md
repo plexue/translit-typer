@@ -1,6 +1,6 @@
 # Armenisch
 
-Stand: 2026-12-31 (A22 ergänzt, Großform von և, 2026-12-31; A21 ergänzt, Konsonantenmenge bestätigt, 2026-12-31; Kopf, Regeln und Beispiele nach HS-W14 ergänzt, 2026-12-31; A20 ergänzt, Offene Punkte angepasst, 2026-12-31; zuvor 2026-12-29: A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (Regeltyp 10 im Format von Regeltyp 15, 2026-12-31; A22 ergänzt, Großform von և, 2026-12-31; A21 ergänzt, Konsonantenmenge bestätigt, 2026-12-31; Kopf, Regeln und Beispiele nach HS-W14 ergänzt, 2026-12-31; A20 ergänzt, Offene Punkte angepasst, 2026-12-31; zuvor 2026-12-29: A19 ergänzt; zuvor 2026-12-24: A18 ergänzt; 2026-12-20: A10, A11 und A17 ergänzt; davor 2026-12-19). Status: Entwurf. Issue: #633. Meilenstein: 1.8.8.
 
 Schema-Id: `hy` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`). Die Variante `hyw` hat ein eigenes Thema: `docs/urs/westarmenisch/westarmenisch.md`.
 
@@ -59,21 +59,30 @@ Regeln: A10, A11, A13 und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W15). Sta
 | Auslöser Wortende | Eingabeende oder nächstes Zeichen kein Buchstabe; wie `wordEnd` in HS-W19 | HS-W15, HS-W19 | Entwurf |
 | Auslöser ganzes Wort | Wortanfang und Wortende zugleich | HS-W15, A13 | Entwurf |
 | Auslöser Konsonant davor | das Ausgabezeichen direkt davor steht in der Konsonantenmenge; Groß- und Kleinschreibung gelten als gleich | HS-W15, A13 | Entwurf |
-| Konsonantenmenge | բ գ դ զ թ ժ լ խ ծ կ հ ձ ղ ճ մ յ ն շ չ պ ջ ռ ս վ տ ր ց փ ք ֆ (ohne ւ) | HS-W15, A21 | bestätigt (Nutzer, A21) |
+| Konsonantenmenge | die Menge `consonants` (Zeile Mengen unter den Parametern) | HS-W15, A21 | bestätigt (Nutzer, A21) |
 | Großform von և | Eingabe mit großem Anfangsbuchstaben (`Ew`, `Ev`, `Yev`) ergibt Եվ; Wort in Großschrift (mindestens zwei Buchstaben, alle groß) ergibt ԵՎ; sonst և. Gilt für `ew`, `ev` und `yev` | A8, A22 | Entwurf (Wortgrenze wie bei `wordUpper`: Annahme) |
-| Kein Auslöser trifft zu | Es gilt die Zuordnung der Zeichenliste: `e` ergibt ե, `o` ergibt ո, `ev` ergibt եվ, `yev` ergibt յեվ; `ye` und `vo` fallen auf `y` plus `e` und `v` plus `o` zurück | A10, A11, A13 | Entwurf |
+| Kein Fall trifft zu | Die Ausgabe `nicht anwenden`: es gilt die nächstkürzere Eingabe (`ye` fällt auf `y` plus `e`, `vo` auf `v` plus `o`, `ev` auf `e` plus `v`); die Tabelle enthält alle Eingaben der Zeilen mit Regeltyp 10 | A10, A11, A13, SS-F45 | Entwurf |
 | Trenner | `+` und `\` zerlegen die Eingabefolge (ER-T2); es gilt dann die Zuordnung der Zeichenliste (`v+o` ergibt վո, `Ne+vada` ergibt Նեվադա) | A11, A13, HS-W6 (10) | Annahme |
 
-| Eingabe | Auslöser (ODER) | Ausgabe | Quelle |
-|---|---|---|---|
-| `ye` | Wortanfang | ե | A10 |
-| `e` | Wortanfang | է | A10 |
-| `vo` | Wortanfang | ո | A11 |
-| `o` | Wortanfang | օ | A11 |
-| `yev` | ganzes Wort | և | A13 |
-| `ev` | ganzes Wort; Wortende; Konsonant davor | և | A13 |
+Mengen (`sets`), in Kleinschreibung: `consonants` = բ գ դ զ թ ժ լ խ ծ կ հ ձ ղ ճ մ յ ն շ չ պ ջ ռ ս վ տ ր ց փ ք ֆ (A21, bestätigt, ohne ւ)
 
-`eh` (է) und `oh` (օ) sind direkte Zuordnungen und gelten an jeder Stelle (A10, A11).
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `ye` | 1 | `wordStart` | ե |
+| `ye` | 2 | (immer) | nicht anwenden |
+| `e` | 1 | `wordStart` | է |
+| `e` | 2 | (immer) | ե |
+| `eh` | 1 | (immer) | է |
+| `vo` | 1 | `wordStart` | ո |
+| `vo` | 2 | (immer) | nicht anwenden |
+| `o` | 1 | `wordStart` | օ |
+| `o` | 2 | (immer) | ո |
+| `oh` | 1 | (immer) | օ |
+| `ew` | 1 | (immer) | և |
+| `yev` | 1 | `wholeWord` | և |
+| `yev` | 2 | (immer) | nicht anwenden |
+| `ev` | 1 | `wholeWord` oder `wordEnd` oder `charBefore` = `consonants` | և |
+| `ev` | 2 | (immer) | nicht anwenden |
 
 ### Regeltyp 13 (Intonationszeichen)
 
