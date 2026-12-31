@@ -1,6 +1,6 @@
 # Westarmenisch
 
-Stand: 2026-12-31 (W13 ergänzt; zuvor 2026-12-29: W12 ergänzt; zuvor 2026-12-29: W11 bestätigt; davor 2026-12-29: W11 ergänzt; 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (Regeln: Regeltyp 13 (Entwurf) ergänzt; zuvor 2026-12-31: W13 ergänzt; zuvor 2026-12-29: W12 ergänzt; zuvor 2026-12-29: W11 bestätigt; davor 2026-12-29: W11 ergänzt; 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
 
@@ -28,6 +28,19 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | W11 | Wie werden ö und ü eingegeben? | `ö` ergibt Էօ (klein էօ), `ü` ergibt Իւ (klein իւ); keine ASCII-Ersatzeingabe. Großform wie A18 in `docs/urs/armenisch/armenisch.md`: Am Wortanfang ist nur der erste Buchstabe groß, in Großschrift sind alle Buchstaben groß, in der Wortmitte bleibt es klein. Die Eingabe `iw` ergibt weiterhin իւ. Der Code fehlt noch. | bestätigt (Nutzer: "Option A", 2026-12-29) | 2026-12-29 |
 | W12 | Woran erkennt der Code Großschrift bei ö und ü? | Wie A19 in `docs/urs/armenisch/armenisch.md`: Großschrift liegt vor, wenn das Wort aus mindestens zwei Buchstaben besteht und alle Buchstaben groß sind (`Ö` → ԷՕ, `Ü` → ԻՒ). Sonst gilt nur der erste Buchstabe der Ausgabe als groß (W11). Der Code folgt nach Einzelbestätigung (#945). | bestätigt (Nutzer: "Option A", 2026-12-29); Wortgrenze: Annahme | 2026-12-29 |
 | W13 | Gilt Regeltyp 13 (Intonationszeichen) für `hyw`? | Ja. `hyw` nutzt Regeltyp 13 nach HS-W16 mit denselben Zeichen und Zielvokalen wie `hy` (A7, A14, A16, A17): `?` ergibt ՞, `!` ergibt ՜, `^` ergibt ՛, jeweils auf dem letzten Vokal des Wortes aus ա ե է ի ո օ (ը ausgenommen), bei ու auf ո; Unterdrückung mit `\`. Konkretisiert W5 und W7. Der Code folgt nach Einzelbestätigung (#641). | bestätigt (Nutzer: "Option A", 2026-12-31) | 2026-12-31 |
+
+## Regeln
+
+### Regeltyp 13 (Intonationszeichen)
+
+| Parameter | Wert | Quelle | Status |
+|---|---|---|---|
+| Zeichen | `?` ergibt ՞ (U+055E); `!` ergibt ՜ (U+055C); `^` ergibt ՛ (U+055B) | A7, W13 | bestätigt |
+| Zielvokal | letzter Vokal des Wortes aus ա ե է ի ո օ; ը ist ausgenommen | A17, W13 | bestätigt |
+| Sonderfall ու | steht ու am Ziel, sitzt das Zeichen auf ո (vor ւ) | A14, W13 | bestätigt |
+| Kein Vokal im Wort | das Zeichen steht am Wortende | A17, W13 | bestätigt |
+| Wort | die armenischen Buchstaben direkt vor dem Zeichen (Ausgabe nach der Umwandlung) | `src/48-punctuation.js` | Annahme |
+| Unterdrückung | `\` direkt vor dem Zeichen: das Zeichen bleibt ASCII | HS-W16, A16 | Entwurf |
 
 ## Hinweise
 
