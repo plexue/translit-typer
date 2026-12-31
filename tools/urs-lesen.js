@@ -145,8 +145,8 @@ function leseDatei(pfad) {
 const ABSCHNITTE = ["Kopf", "Hinweise", "Regeln", "Beispiele"];
 const BEISPIELE_KOPF = ["Eingabe", "Ausgabe", "Quelle", "Status"];
 const PARAMETER_KOPF = ["Parameter", "Wert", "Quelle", "Status"];
-const KOPF_FELDER = { "Bezeichnung": "bezeichnung", "Region": "region", "Schriftgruppe": "schriftgruppe", "Richtung": "richtung", "Puffereinheit": "puffereinheit", "Variantentitel": "variantentitel" };
-const KOPF_OPTIONAL = ["Puffereinheit", "Variantentitel"];
+const KOPF_FELDER = { "Bezeichnung": "bezeichnung", "Region": "region", "Schriftgruppe": "schriftgruppe", "Richtung": "richtung", "Puffereinheit": "puffereinheit", "Variantentitel": "variantentitel", "Anf\u00fchrungszeichen": "anfuehrungszeichen" };
+const KOPF_OPTIONAL = ["Puffereinheit", "Variantentitel", "Anf\u00fchrungszeichen"];
 const RICHTUNGEN = ["links-nach-rechts", "rechts-nach-links", "vertikal"];
 const PUFFEREINHEITEN = ["wort", "silbe", "wort-auswahl"];
 
@@ -188,6 +188,11 @@ function leseKopf(ab, kopf, meld) {
         if (!wert) meld(z.zeile, feld + " ist leer");
         else if (feld === "Richtung" && !RICHTUNGEN.includes(wert)) meld(z.zeile, "Richtung nicht lesbar (erwartet " + RICHTUNGEN.join(", ") + "): " + wert);
         else if (feld === "Puffereinheit" && !PUFFEREINHEITEN.includes(wert)) meld(z.zeile, "Puffereinheit nicht lesbar (erwartet " + PUFFEREINHEITEN.join(", ") + "): " + wert);
+        else if (feld === "Anf\u00fchrungszeichen") {
+          const q = /^`([^`]+)`\s+`([^`]+)`$/.exec(wert);
+          kopf[k] = q ? { open: q[1], close: q[2] } : null;
+          if (!q) meld(z.zeile, "Anf\u00fchrungszeichen nicht lesbar (erwartet `<open>` `<close>`): " + wert);
+        }
       }
     }
   }
@@ -419,7 +424,7 @@ function leseThema(text, datei) {
   const meld = (zeile, t) => meldungen.push({ datei, zeile, text: t });
   const zeilen = text.replace(/\r\n/g, "\n").split("\n");
   const ab = abschnitte(zeilen, meld);
-  const thema = { kopf: { schemaIds: [], bezeichnung: null, region: null, schriftgruppe: null, richtung: null, puffereinheit: null, variantentitel: null, varianten: [] }, hinweise: [], regeln: [], beispiele: [], meldungen };
+  const thema = { kopf: { schemaIds: [], bezeichnung: null, region: null, schriftgruppe: null, richtung: null, puffereinheit: null, variantentitel: null, anfuehrungszeichen: null, varianten: [] }, hinweise: [], regeln: [], beispiele: [], meldungen };
   for (const n of ["Kopf", "Hinweise", "Beispiele"]) if (!ab[n]) meld(1, "Abschnitt " + n + " fehlt");
   if (ab.Kopf) leseKopf(ab.Kopf, thema.kopf, meld);
   if (ab.Hinweise) leseHinweise(ab.Hinweise, thema.hinweise, meld);

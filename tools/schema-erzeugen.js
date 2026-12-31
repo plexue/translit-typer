@@ -245,6 +245,7 @@ function erzeugeSchema(thema, liste, zusatz = [], akzent = null) {
   if (kopf.richtung === "rechts-nach-links") schema.rtl = true;
   if (kopf.richtung === "vertikal") schema.vertical = true;
   schema.bufferUnit = kopf.puffereinheit;
+  if (kopf.anfuehrungszeichen && typeof kopf.anfuehrungszeichen === "object") schema.quotes = { open: kopf.anfuehrungszeichen.open, close: kopf.anfuehrungszeichen.close };
   schema.map = standard.map;
   if (standard.ruleType !== null) { schema.ruleType = standard.ruleType; schema.rules = standard.rules; }
   const belegt = markdownReserviert(standard.map);
