@@ -5,8 +5,8 @@ const SCHEMA_ORDNER = "src/schemes/";
 const geladeneSchemas = new Map();
 let schemaManifest = null;
 
-/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88); armi, lisu und thaa bleiben im Code */
-const SCHEMA_AUS_DATEI = ["uk"];
+/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94); armi und lisu bleiben im Code */
+const SCHEMA_AUS_DATEI = ["uk", "thaa"];
 
 function schemaAusDatei(id) {
   return SCHEMA_AUS_DATEI.includes(id);
