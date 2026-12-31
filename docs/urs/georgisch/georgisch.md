@@ -1,9 +1,18 @@
 # Georgisch (Mchedruli)
 
-Stand: 2026-12-18. Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (G3 bestätigt, G9 und G6 ergänzt, Kopf, Regeln und Beispiele ergänzt, 2026-12-31; zuvor 2026-12-18). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
 
 Schema-Id: `ka` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`).
 Verwandte Themen: `docs/urs/mingrelisch/mingrelisch.md` (`xmf`), `docs/urs/swanisch/swanisch.md` (`sva`).
+
+## Kopf
+
+- Schema-Id: `ka`
+- Bezeichnung: Georgisch (Mchedruli)
+- Region: Kaukasus
+- Schriftgruppe: Georgisch und Armenisch
+- Richtung: links-nach-rechts
+- Anführungszeichen: `„` `“`
 
 ## Ist-Stand
 
@@ -20,22 +29,43 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/32a-kartvelian.js`
 |---|---|---|---|---|
 | G1 | Welche Sprachen gehören zum Thema? | Georgisch, Mingrelisch und Swanisch. | bestätigt (Nutzer) | 2026-12-18 |
 | G2 | Aufbau? | Option A: drei Themen mit je eigener Zeichenliste und Hilfeseite. Der Kopf verweist auf die beiden anderen. | bestätigt (Nutzer, Option A) | 2026-12-18 |
-| G3 | Großbuchstaben für Ejektive? | Entfallen (Text in #198). | Entwurf | 2026-12-18 |
+| G3 | Großbuchstaben für Ejektive? | Entfallen (Text in #198). Die Tabelle `upper` entfällt; Großbuchstaben ergeben dieselben Zeichen wie Kleinbuchstaben (`noCase`; Annahme): `T` ergibt თ, `K` ქ, `P` ფ, `TS` ც, `CH` ჩ. Ejektive stehen nur mit Apostroph (G4 bis G6). Betrifft auch `xmf` und `sva`, die `upper` aus `ka` erben. | bestätigt (Nutzer, 2026-12-31) | 2026-12-31 |
 | G4 | `c'` als Alternative zu `ts'`? | Ja (Kommentar in #198). | bestätigt (Nutzer) | 2026-12-18 |
 | G5 | `q'` für ყ? | Ja, wie `q`. | bestätigt (Nutzer) | 2026-12-18 |
 | G6 | Typografischer Apostroph? | `’` (U+2019) gilt wie `'` in allen Ejektiv-Eingaben (`t’`, `k’`, `p’`, `ts’`, `c’`, `ch’`, `q’`). Die Zeichenliste führt nur die Formen mit `'` auf. | bestätigt (Nutzer) | 2026-12-18 |
 | G7 | Welche IPA gilt in der Zeichenliste? | Option A: Wikipedia (Georgian scripts) ist Grundlage, mit den Schreibweisen aus ZL-Z11 (eckige Klammern, Bogen bei Affrikaten, `ɡ` U+0261). Die Aspiration steht als `[tʰ]`, wie im Omniglot-Beispielsatz. Abweichungen von EURPhon stehen in den Hinweisen. | bestätigt (Nutzer, Option A) | 2026-12-18 |
 | G8 | Ergibt `c` allein ც? | Ja. `c'` bleibt წ (G4). | bestätigt (Nutzer) | 2026-12-18 |
+| G9 | Welche Anführungszeichen hat `ka`? | „ (U+201E) öffnend und “ (U+201C) schließend (Microsoft, Georgian Style Guide; Wikipedia, Quotation mark). Gilt, sobald `ka` eine Schemadatei hat (AZ12). | Annahme (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
+
+## Regeln
+
+Kein Regeltyp: Alle Zeilen der Zeichenliste haben die Regel `-`; es gilt die direkte Zuordnung (`map`). `’` wie `'` (G6) braucht keine Regel: `convertGeneric` wandelt `ʻ`, `ʼ`, `’` und `‘` vor der Zuordnung in `'` (Ist-Stand, `src/49-generic.js`; nicht getestet).
 
 ## Hinweise
 
 - Die Tabelle `upper` im Code widerspricht G3. Die URS gilt; die Abweichung ist ein Befund für den Code.
-- Der Code (`src/00b-kartvelian-armenian.js`, Blob `461a9480`) erzeugt `c'`, `q'` und die Regel G6 nicht. Die URS gilt; die Abweichung ist ein Befund für den Code.
+- Der Code (`src/00b-kartvelian-armenian.js`, Blob `461a9480`) erzeugt `c'` und `q'` nicht. Die URS gilt; die Abweichung ist ein Befund für den Code. G6 erfüllt der Code schon: `convertGeneric` wandelt `ʻ`, `ʼ`, `’` und `‘` vor der Zuordnung in `'` (`src/49-generic.js`, Blob `2d7a0166`; gelesen, nicht getestet).
 - Der Code erzeugt auch `c` allein (G8) nicht. Die URS gilt; die Abweichung ist ein Befund für den Code.
 - IPA: EURPhon (Ausschnitt, nur Konsonanten gelesen) weicht von Wikipedia ab bei ღ (`[ʁ]` statt `[ɣ]`), რ (`[ɾ]` statt `[r]`), ვ (`[ʋ]` statt `[v]`), ლ (`[ɫ]` statt `[l]`) und ყ (`[qχʼ]` statt `[qʼ]`) und nennt dentale t̪, d̪, n̪. Wikipedia schreibt die Aspiration als optional (`/t⁽ʰ⁾/`).
 - Beispiele mit `q'`, `c` und `c'` in der Zeichenliste zeigen das Verhalten nach der URS; der Code erzeugt sie noch nicht (#636).
 
+## Beispiele
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `kali` | ქალი | Zeichenliste Zeile 22 | Entwurf |
+| `nik'a` | ნიკა | Zeichenliste Zeile 10 | Entwurf |
+| `ts'els` | წელს | Zeichenliste Zeile 29 | Entwurf |
+| `c'qaro` | წყარო | Zeichenliste Zeile 29 (G4) | Entwurf |
+| `q'opili` | ყოფილი | Zeichenliste Zeile 24 (G5) | Entwurf |
+| `dacul` | დაცულ | Zeichenliste Zeile 27 (G8) | Entwurf |
+| `Kali` | ქალი | Zeichenliste Zeile 22 (G3) | Annahme |
+| `TSIKHE` | ციხე | Zeichenliste Zeile 27 (G3) | Annahme |
+| `nik’a` | ნიკა | Zeichenliste Zeile 10 (G6) | Annahme |
+
 ## Offene Punkte
 
-- Zeichenliste mit neun Spalten (ZL-Z10).
+- Anführungszeichen (G9): Annahme, Bestätigung offen.
+- Meilenstein: #198 nennt 1.8.7, diese URS und #636 nennen 1.8.8.
+- Test zu G6 mit `’` für `ka`: nicht gelesen.
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
