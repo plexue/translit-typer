@@ -152,7 +152,7 @@ function markdownReserviert(map) {
 }
 
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-const LESER = { 11: [leseTonziffer, "SS-F32"], 13: [leseIntonation, "SS-F47"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
+const LESER = { 10: [leseKontext, "SS-F50"], 11: [leseTonziffer, "SS-F32"], 13: [leseIntonation, "SS-F47"], 15: [leseKontext, "SS-F40"], 16: [leseThaana, "SS-F37"] };
 
 function baueTabelle(abschnitt, holeRegel, meld, zusatz = []) {
   const typen = [];

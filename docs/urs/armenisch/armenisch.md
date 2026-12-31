@@ -145,7 +145,7 @@ Feste Schreibung (`keepCase`): `ö` Nr. 3; `ü` Nr. 3
 | `göz` | գյոզ | Zeichenliste Zeile 41 (A18) | Annahme |
 | `Göz` | Գյոզ | Zeichenliste Zeile 41 (A18) | Annahme |
 | `GÖZ` | ԳՅՈԶ | Zeichenliste Zeile 41 (A19) | Annahme |
-| `a\;b` | a;b | Zeichenliste Zeile 47 (A16, A24) | Entwurf |
+| `a\;b` | ա;բ | Zeichenliste Zeile 47 (A16, A24) | Entwurf |
 | `ayspisov;` | այսպիսով՝ | Zeichenliste Zeile 47 (A7) | Entwurf |
 
 ## Offene Punkte
