@@ -1,8 +1,17 @@
 # Westarmenisch
 
-Stand: 2026-12-31 (W14 ergänzt, Regeln: Wort und Unterdrückung geändert; zuvor 2026-12-31: Regeln: Regeltyp 13 (Entwurf) ergänzt; zuvor 2026-12-31: W13 ergänzt; zuvor 2026-12-29: W12 ergänzt; zuvor 2026-12-29: W11 bestätigt; davor 2026-12-29: W11 ergänzt; 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (Kopf, Regeltyp 15 und Beispiele nach HS-W14 ergänzt, W15 und W16 neu, 2026-12-31; W14 ergänzt, Regeln: Wort und Unterdrückung geändert; zuvor 2026-12-31: Regeln: Regeltyp 13 (Entwurf) ergänzt; zuvor 2026-12-31: W13 ergänzt; zuvor 2026-12-29: W12 ergänzt; zuvor 2026-12-29: W11 bestätigt; davor 2026-12-29: W11 ergänzt; 2026-12-24: W10 `c` ergibt ձ; 2026-12-23: W2 bestätigt, W8 bis W10 neu, `c'` in W10 ergänzt; davor 2026-12-21). Status: Entwurf. Issue: #641. Meilenstein: 1.8.8.
 
 Schema-Id: `hyw` (Datei `src/35b-western-armenian.js`, Blob `40f96aa5`). Das Schwesterthema `hy` steht in `docs/urs/armenisch/armenisch.md`.
+
+## Kopf
+
+- Schema-Id: `hyw`
+- Bezeichnung: Westarmenisch
+- Region: Kaukasus
+- Schriftgruppe: Georgisch und Armenisch
+- Richtung: links-nach-rechts
+- Anführungszeichen: `«` `»`
 
 ## Ist-Stand
 
@@ -29,6 +38,8 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | W12 | Woran erkennt der Code Großschrift bei ö und ü? | Wie A19 in `docs/urs/armenisch/armenisch.md`: Großschrift liegt vor, wenn das Wort aus mindestens zwei Buchstaben besteht und alle Buchstaben groß sind (`Ö` → ԷՕ, `Ü` → ԻՒ). Sonst gilt nur der erste Buchstabe der Ausgabe als groß (W11). Der Code folgt nach Einzelbestätigung (#945). | bestätigt (Nutzer: "Option A", 2026-12-29); Wortgrenze: Annahme | 2026-12-29 |
 | W13 | Gilt Regeltyp 13 (Intonationszeichen) für `hyw`? | Ja. `hyw` nutzt Regeltyp 13 nach HS-W16 mit denselben Zeichen und Zielvokalen wie `hy` (A7, A14, A16, A17): `?` ergibt ՞, `!` ergibt ՜, `^` ergibt ՛, jeweils auf dem letzten Vokal des Wortes aus ա ե է ի ո օ (ը ausgenommen), bei ու auf ո; Unterdrückung mit `\`. Konkretisiert W5 und W7. Der Code folgt nach Einzelbestätigung (#641). | bestätigt (Nutzer: "Option A", 2026-12-31) | 2026-12-31 |
 | W14 | Wie wirkt die Unterdrückung bei Regeltyp 13? | Ein `\` direkt vor `?`, `!` oder `^` verhindert das Intonationszeichen: Das Zeichen bleibt ASCII, das `\` entfällt. Dazu schützt die Umwandlung das `\` vor diesen Zeichen, bis die Nachbearbeitung gelaufen ist. Konkretisiert W13 und HS-W16. Der Code folgt nach Einzelbestätigung (#641). | bestätigt (Nutzer: "Option A mit Backslash-Schutz", 2026-12-31) | 2026-12-31 |
+| W15 | Welches Anführungszeichenpaar hat `hyw`? | `«` `»` (U+00AB, U+00BB): `"…"` ergibt « » wie bei `hy` (A7); Kopfzeile "Anführungszeichen" nach AZ12. | Annahme (aus W5 und W7; `docs/urs/anfuehrungszeichen/anfuehrungszeichen.md`, Hinweise) | 2026-12-31 |
+| W16 | Was geschieht mit dem Code-Eintrag `hyw` beim Umstieg auf die Schemadatei? | Der Code-Eintrag in `src/35b-western-armenian.js` bleibt wörtlich unverändert als Rückfall bei einem Ladefehler, wie bei `lisu` (E12). `hyw` kommt in die Liste der Schriften aus der Schemadatei. Beim Rückfall gilt die alte Eingabe (`c` ergibt ց, keine Satzzeichen). | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
 ## Regeln
 
@@ -43,6 +54,21 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 | Wort | die Buchstaben der Schrift `Armenian` direkt vor dem Zeichen (Ausgabe nach der Umwandlung) | `src/48-punctuation.js` | Annahme |
 | Unterdrückung | `\` direkt vor dem Zeichen: das Zeichen bleibt ASCII, das `\` entfällt | HS-W16, A16, W14 | bestätigt |
 
+### Regeltyp 15 (Kontextfunktion)
+
+Regeln: W11, W12 und `docs/urs-allgemein/hilfe-und-schema.md` (HS-W19). Status: Entwurf.
+
+Feste Schreibung (`keepCase`): `ö` Nr. 3; `ü` Nr. 3
+
+| Eingabe | Nr. | Bedingung (ODER) | Ausgabe |
+|---|---|---|---|
+| `ö` | 1 | `wordUpper` | ԷՕ |
+| `ö` | 2 | `wordStart` | էօ |
+| `ö` | 3 | (immer) | էօ |
+| `ü` | 1 | `wordUpper` | ԻՒ |
+| `ü` | 2 | `wordStart` | իւ |
+| `ü` | 3 | (immer) | իւ |
+
 ## Hinweise
 
 - `hy` und `hyw` ordnen ճ und ջ gegensätzlich zu, weil sie unterschiedliche Aussprachen abbilden (Ost- und Westarmenisch; Omniglot, zuletzt geändert 14.04.2024, nur als Ausschnitt gelesen). Zu `hy` siehe `docs/urs/armenisch/armenisch.md`.
@@ -54,11 +80,29 @@ Gelesen am 2026-12-18: `src/35b-western-armenian.js`.
 - Unterschiede zu `hy`: Rechtschreibung (W2, A4), kein `ew` (W8, A13) und keine Großform Եվ/ԵՎ (W9, A8). Gleich ist `c'` für ց (W10, A12); bei `hyw` ergibt `c` ձ, bei `hy` ծ.
 - ö und ü (W11): Die Schreibung Էօ und Իւ folgt der klassischen Rechtschreibung (W2). Die Beispiele der Zeichenliste sind Annahmen (ZL-B11); `Özhehni` für Eugenie lehnt sich an Eugene Էօժէն (VLACH, nicht gelesen) an.
 
+## Beispiele
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `hayasdan` | հայաստան | Zeichenliste Zeile 1 | Annahme |
+| `peran` | բերան | Zeichenliste Zeile 2 | Annahme |
+| `garravarut'iwne'` | կառավարութիւնը | Zeichenliste Zeilen 8, 15, 28, 40 | Annahme |
+| `tsew` | ձեւ | Zeichenliste Zeile 17 | Annahme |
+| `ts'ul` | ցուլ | Zeichenliste Zeile 33 (W10) | Annahme |
+| `minch'ew` | մինչեւ | Zeichenliste Zeile 37 | Annahme |
+| `Özhehni` | Էօժէնի | Zeichenliste Zeile 42 (W11) | Annahme |
+| `ÖZHEHNI` | ԷՕԺԷՆԻ | Zeichenliste Zeile 42 (W12) | Annahme |
+| `hür` | հիւր | Zeichenliste Zeile 43 | Annahme |
+| `HÜR` | ՀԻՒՐ | Zeichenliste Zeile 43 (W12) | Annahme |
+| `hayasdan.` | հայաստան։ | Zeichenliste Zeile 44 | Annahme |
+| `lurer?` | լուրե՞ր | Zeichenliste Zeile 45 (W13) | Annahme |
+| `lurer\?` | լուրեր? | W14 (Unterdrückung) | Annahme |
+| `"ashkhadank'"` | «աշխատանք» | Zeichenliste Zeile 49 (Aztag, 2026-12-23) | Annahme |
+
 ## Offene Punkte
 
 - Code für ՛, ՝ und die Satzzeichen von `hyw`: Aufnahme in Issue #641.
 - Code für W10 (`c` → ձ, `c'` → ց): Issue #723.
 - Code für W11 (`ö` → Էօ, `ü` → Իւ, Großform nach A18): Issue #945.
-- Zeichenliste mit neun Spalten (ZL-Z10).
 - Quellen nach ZL-B12 (Wikipedia, Erstquellen, eurphon.info, languages.fandom.com) nicht gelesen.
 - Beispiele nach ZL-B11 (echte Wörter) fehlen.
