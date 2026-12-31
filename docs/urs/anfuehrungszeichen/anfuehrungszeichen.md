@@ -1,6 +1,6 @@
 # Anführungszeichen
 
-Stand: 2026-12-31 (AZ5 ergänzt; zuvor AZ4 ergänzt; zuvor neu). Status: Entwurf. Issue: #370. Meilenstein: 1.8.7.
+Stand: 2026-12-31 (AZ6 ergänzt; zuvor AZ5 ergänzt; zuvor AZ4 ergänzt; zuvor neu). Status: Entwurf. Issue: #370. Meilenstein: 1.8.7.
 
 Eine Anführungszeichen-Engine setzt die Anführungszeichen je Schrift und Sprache. Das Thema löst die Nachbearbeitung `"…"` in `src/48-punctuation.js` ab und führt `hy`, `hyw` und `el` zusammen.
 
@@ -21,6 +21,7 @@ Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generi
 | AZ3 | Was ergibt `"…"`? | Ein Paar `"…"` wird sprach- und schriftspezifisch umgewandelt. Die Zeichen legt jede Schrift fest. | bestätigt (Auftrag des Nutzers) | 2026-12-31 |
 | AZ4 | Wie steht das Anführungszeichenpaar in der Schemadatei? | Als Feld `quotes` mit `open` und `close` (SS-F48 in `docs/urs-allgemein/schema-struktur.md`). Die Quelle ist die optionale Kopfzeile "Anführungszeichen" der Themendatei (HS-W14). Ohne die Zeile wirkt die Engine nicht, die Anführungszeichen bleiben unverändert. | bestätigt (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 | AZ5 | Wie liest die Engine `"` in einer Zeile? | Die Zeile wird von links gelesen. Zwei `"` hintereinander ergeben immer ein ASCII-`"` (AZ2); die übrigen `"` öffnen und schließen der Reihe nach (AZ3). Zum Beispiel ergibt `"a""b"` bei einem Paar « » den Text «a"b». Ein einzelnes `"` ohne Partner in derselben Zeile bleibt unverändert. Drei `"` hintereinander ergeben demnach ein ASCII-`"` und ein einzelnes `"`. | bestätigt (Nutzer, Option A, 2026-12-31); Folge bei drei `"`: Annahme | 2026-12-31 |
+| AZ6 | Wo steht `quotes` in der Schemadatei? | Hinter `bufferUnit` und vor `map` (SS-F48 in `docs/urs-allgemein/schema-struktur.md`), weil die Felder aus dem Kopf der Themendatei zusammenstehen. | Annahme (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
 ## Hinweise
 
@@ -29,7 +30,6 @@ Gelesen am 2026-12-31: `src/48-punctuation.js` (Blob `42e74fe7`), `src/49-generi
 ## Offene Punkte
 
 - Leser, Generator und Lader für `quotes` (SS-F48): Code folgt nach Einzelbestätigung.
-- Stelle von `quotes` in der Feldreihenfolge des Schemas (SS-F35, SS-F48): nicht festgelegt.
 - Verschachtelung (zweite und dritte Ebene) je Sprache.
 - Eingabe `<<` und `>>` (Nutzertext in #370) und Kollisionen mit `<` und `>`.
 - Wirkung von `\` und `+` vor dem Zeichen (ER-T2); `docs/urs-allgemein/eingabe-regeln.md` nicht gelesen.
