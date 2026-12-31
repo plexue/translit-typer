@@ -1,4 +1,4 @@
-/* Regeltyp 16 (Thaana-Vokalisierung): Laufzeit fuer rules { consonants, vowels, sukun, alifu, separator, prenasal } nach HS-W21, SS-F36 und SS-F37 (#653; docs/urs/editor/editor.md E92, E93) */
+/* Regeltyp 16 (Thaana-Vokalisierung): Laufzeit fuer rules { consonants, vowels, sukun, alifu, separator, prenasal, doubling } nach HS-W21, SS-F36 und SS-F37 (#653; docs/urs/editor/editor.md E92, E93; docs/urs/dhivehi/dhivehi.md DV17) */
 function regeltyp16Tabelle(schema) {
   const map = schema.map || {}, r = schema.rules || {};
   for (const f of ["consonants", "vowels", "sukun", "alifu", "separator"]) {
@@ -8,6 +8,10 @@ function regeltyp16Tabelle(schema) {
   if (pn && (typeof pn.char !== "string" || !Array.isArray(pn.marks) || !Array.isArray(pn.before))) {
     throw new Error("Regeltyp 16: rules.prenasal braucht char, marks und before (Schema " + schema.id + ")");
   }
+  const dp = r.doubling || null;
+  if (dp && (typeof dp.char !== "string" || dp.char === "" || typeof dp.nasals !== "string" || typeof dp.nasalChar !== "string")) {
+    throw new Error("Regeltyp 16: rules.doubling braucht char, nasals und nasalChar (Schema " + schema.id + ")");
+  }
   const nachLaenge = {};
   let max = 0;
   for (const k of Object.keys(map)) {
@@ -16,7 +20,7 @@ function regeltyp16Tabelle(schema) {
     (nachLaenge[zeichen.length] = nachLaenge[zeichen.length] || []).push({ zeichen, aus, art });
     if (zeichen.length > max) max = zeichen.length;
   }
-  return { r, pn, nachLaenge, max };
+  return { r, pn, dp, nachLaenge, max };
 }
 
 function regeltyp16Finde(tab, t, i) {
@@ -39,7 +43,11 @@ function regeltyp16Vornasal(tab, t, i) {
     const m = Array.from(mark);
     if (!m.every((ch, n) => t[i + n] === ch)) continue;
     const j = i + m.length;
-    if (tab.pn.before.some((b) => Array.from(b).every((ch, n) => t[j + n] === ch))) return m.length;
+    const treffer = tab.pn.before.find((b) => Array.from(b).every((ch, n) => t[j + n] === ch));
+    if (!treffer) continue;
+    const b = Array.from(treffer);
+    if (tab.dp && b.every((ch, n) => t[j + b.length + n] === ch)) continue;
+    return m.length;
   }
   return 0;
 }
@@ -55,7 +63,15 @@ function convertRegeltyp16(text, sc) {
     const n = regeltyp16Vornasal(tab, t, i);
     if (n) { teile.push({ art: "N", aus: tab.pn.char }); i += n; continue; }
     const e = regeltyp16Finde(tab, t, i);
-    if (e) { teile.push({ art: e.art, aus: e.aus }); i += e.zeichen.length; continue; }
+    if (e) {
+      const eingabe = e.zeichen.join(""), letzte = teile[teile.length - 1];
+      if (e.art === "K" && tab.dp && letzte && letzte.art === "K" && letzte.eingabe === eingabe && !letzte.gedoppelt) {
+        teile[teile.length - 1] = { art: "P", aus: tab.dp.nasals.includes(e.aus) ? tab.dp.nasalChar : tab.dp.char };
+        teile.push({ art: "K", aus: e.aus, eingabe, gedoppelt: true });
+      } else teile.push({ art: e.art, aus: e.aus, eingabe });
+      i += e.zeichen.length;
+      continue;
+    }
     teile.push({ art: "P", aus: c });
     i++;
   }
