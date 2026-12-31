@@ -6,6 +6,10 @@
   "schemaVersion": 1,
   "rtl": true,
   "bufferUnit": "wort",
+  "quotes": {
+    "open": "”",
+    "close": "“"
+  },
   "map": {
     "h": "ހ",
     "sh": "ށ",

@@ -72,3 +72,11 @@ test("uk: Anfuehrungszeichen aus der Schemadatei, \" ergibt kein Apostroph mehr 
   assert.equal(convert("<<hovoryty>>", "uk"), auf);
   assert.equal(convert("bur''yan", "uk"), "\u0431\u0443\u0440\u2019\u044f\u043d");
 });
+
+test("thaa: Anfuehrungszeichen aus der Schemadatei, Paar \u201d \u201c (DV18, AZ12)", async () => {
+  schemaCacheLeeren();
+  await schemaBereit("thaa", () => Promise.resolve(thaaJson));
+  const auf = "\u201d\u0784\u07a6\u201c";
+  assert.equal(convert("\"ba\"", "thaa"), auf);
+  assert.equal(convert("<<ba>>", "thaa"), auf);
+});
