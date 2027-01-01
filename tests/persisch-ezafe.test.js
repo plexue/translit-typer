@@ -50,3 +50,16 @@ test("U1: Urdu, stummes ہ mit -ye ergibt ۂ, gesprochenes ہ mit -e ein Zer", (
   assert.equal(off("ur", "jazbah-e"), "\u062C\u0632\u0628\u06C1");
   assert.ok(on("ur", "jazbah-e").endsWith("\u06C1\u0650"));
 });
+
+test("P5: Persisch, Bindestrich zwischen zwei Buchstaben ergibt ZWNJ", () => {
+  assert.equal(off("fa", "mi-tav\u00E2n"), "\u0645\u06CC\u200C\u062A\u0648\u0627\u0646");
+  assert.equal(off("fa", "sakhte-am"), "\u0633\u062E\u062A\u0647\u200C\u0627\u0645");
+  assert.equal(off("fa", "zab\u00E2n-h\u00E2ye"), "\u0632\u0628\u0627\u0646\u200C\u0647\u0627\u06CC\u0647");
+  assert.equal(on("fa", "mi-tav\u00E2n").includes("\u200C"), true);
+});
+
+test("P5: Bindestrich zwischen Ziffern bleibt, ur behaelt den Bindestrich", () => {
+  assert.equal(off("fa", "1-2"), "\u06F1-\u06F2");
+  assert.ok(off("ur", "mi-tavan").includes("-"));
+  assert.ok(!off("ur", "mi-tavan").includes("\u200C"));
+});
