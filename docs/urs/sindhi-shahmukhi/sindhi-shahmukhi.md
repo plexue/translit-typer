@@ -11,13 +11,14 @@ Stand: 2027-01-01. Issue #1065, Meilenstein 1.8.5. Status je Eintrag: Entwurf, b
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
-| S1 | Gilt Arabizi in Sindhi (`sd`) und Shahmukhi (`pnb`)? | Ja, zusätzlich und ohne Schalter wie in `fa` (P1, P2): Ziffern im Wort sind Buchstaben nach der Tabelle P2 (`2` ء, `3` ع, `3'` غ, `5` خ, `6` ط, `6'` ظ, `7` ح, `9` ص, `9'` ض), reine Zahlen bleiben Ziffern. Tanwin, Hamza-Träger und die Option „Vokalzeichen“ kommen dadurch nicht hinzu. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| S1 | Gilt Arabizi in Sindhi (`sd`) und Shahmukhi (`pnb`)? | Ja, zusätzlich und ohne Schalter wie in `fa` (P1, P2): Ziffern im Wort sind Buchstaben nach der Tabelle P2 (`2` ء in `sd`, in `pnb` löst `2` die Hamza-Regeln aus (`docs/urs/hamza/hamza.md`, HZ-S1), `3` ع, `3'` غ, `5` خ, `6` ط, `6'` ظ, `7` ح, `9` ص, `9'` ض), reine Zahlen bleiben Ziffern. Tanwin und die Option „Vokalzeichen“ kommen dadurch nicht hinzu. Hamza-Träger kommen in `sd` nicht hinzu (HZ-D1), in `pnb` gelten sie nach HZ-S1. | bestätigt (Nutzer, Option A; `2` in `pnb` geändert am 2027-01-01: Ja) | 2027-01-01 |
 | S2 | Gilt Arabizi in Bosnisch-Arabisch (`bsar`, Arebica)? | Nein. `bsar` bleibt ohne Arabizi; die Ziffern `2 3 5 6 7 9` bleiben dort Ziffern. Der Code ändert sich nicht. | bestätigt (Nutzer, Option B) | 2027-01-01 |
 | S3 | Gilt Arabizi in Belarussisch-Arabisch (`bear`, Kitab)? | Nein. `bear` bleibt ohne Arabizi; die Eingabe ist die Łacinka, und jede Ziffer ergibt eine arabisch-indische Ziffer. Der Code ändert sich nicht. | bestätigt (Nutzer, Option B) | 2027-01-01 |
 
 ## Offene Punkte
 
 - Eine URS für die übrigen Regeln von `sd` und `pnb`: fehlt.
+- Hamza-Träger in `pnb` (HZ-S1 in `docs/urs/hamza/hamza.md`): im Code noch nicht umgesetzt.
 
 ## Quellen (Lesestand 2027-01-01)
 
@@ -25,4 +26,5 @@ Stand: 2027-01-01. Issue #1065, Meilenstein 1.8.5. Status je Eintrag: Entwurf, b
 |---|---|
 | `src/29a-sindhi-shahmukhi.js`, `src/39a-sd-pnb-texts.js`, `src/29-perso-arabic.js`, `src/47h-vowels-register.js` | vollständig |
 | docs/urs/persisch/persisch.md (P1 bis P3) | vollständig |
+| docs/urs/hamza/hamza.md (HZ-D1, HZ-S1) | vollständig |
 | Tests zu `sd` und `pnb`, Hinweistext in `index.html` | nicht gelesen |
