@@ -29,26 +29,40 @@ Ist-Stand: `src/29d-perso-vowels.js`, gelesen am 2027-01-01. Nur Abweichungen vo
 
 | Nr. | Frage | Regel | Status | Datum |
 |---|---|---|---|---|
-| HZ-F1 | Wie verhält sich `fa` zu `ar`? | `fa` folgt HZ-A1 bis HZ-A7, außer in HZ-F2 bis HZ-F4. Arabizi `2` ergibt weiter immer ء (`docs/urs/persisch/persisch.md` P2). | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| HZ-F1 | Wie verhält sich `fa` zu `ar`? | `fa` folgt HZ-A1 bis HZ-A7, außer in HZ-F2 bis HZ-F4. Arabizi `2` löst wie `'` alle Hamza-Regeln aus (ersetzt `docs/urs/persisch/persisch.md` P2 für `2`). | bestätigt (Nutzer, Option A; `2`: Ja) | 2027-01-01 |
 | HZ-F2 | Was gilt am Wortanfang? | Hamza mit `a`, `u` oder `i` ergibt ein schlichtes ا ohne Hamza-Zeichen, mit langem `ā` آ. Ohne Vokal ء. أ und إ entfallen. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | HZ-F3 | Was gilt nach langem ā in der Wortmitte? | Der Träger ist immer ئ, egal welcher Vokal folgt. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | HZ-F4 | Was gilt am Wortende nach langem ā? | Das Hamza entfällt (انشا statt انشاء). | bestätigt (Nutzer, Option A) | 2027-01-01 |
+
+## Urdu (`ur`)
+
+Ist-Stand: `src/29d-perso-vowels.js`, gelesen am 2027-01-01 (gleicher Konverter wie `fa`). Nur Abweichungen von `fa`.
+
+| Nr. | Frage | Regel | Status | Datum |
+|---|---|---|---|---|
+| HZ-U1 | Welcher Träger gilt in der Wortmitte nach langem Vokal? | Der folgende Vokal entscheidet: i, ī und e ergeben ئ, ū und o ergeben ؤ (آؤ, پاؤں, کوئی, آئے). Quellen: Columbia-Handout „Hamza(h)“, املا نامہ. | bestätigt (Nutzer, Option B) | 2027-01-01 |
+| HZ-U2 | Was gilt am Wortende nach langem Vokal? | Das Hamza bleibt als ء stehen (جزء). Quelle: Urdu-Wikipedia. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| HZ-U3 | Was gilt nach langem Vokal vor kurzem a? | Der Träger ist ئ wie in `fa` (HZ-F3). Eine Urdu-Quelle dazu wurde nicht gefunden. | bestätigt (Nutzer, Option B) | 2027-01-01 |
+| HZ-U4 | Was gilt nach Kasra vor einem folgenden Vokal? | Es steht ein schlichtes ی statt eines Hamza-Trägers (کِیے, لِیے). Quelle: املا نامہ. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| HZ-U5 | Wie verhält sich `ur` zu `fa`? | `ur` folgt `fa` (HZ-F1 bis HZ-F4, damit HZ-A1 bis HZ-A7), außer in HZ-U1 bis HZ-U4. Arabizi `2` löst alle Hamza-Regeln aus (ersetzt `docs/urs/persisch/persisch.md` P2 und P3 für `2`). | bestätigt (Nutzer, Option A; `2`: Ja) | 2027-01-01 |
 
 ## Offene Punkte
 
 - Code: HZ-A1 (`ʼ` entfällt) und HZ-A5 (Tabelle nach langem Vokal) müssen in `src/29e-arabic-b.js` umgesetzt werden. Ob Waw und Ya mit Sukun (Diphthonge `aw`, `ay`) dort schon als Vorgänger erkannt werden, ist nicht geprüft.
 - Code `fa`: `ʾ` als neuer Auslöser, `ʼ` entfällt, Anlaut (HZ-F2), Wortmitte nach ā (HZ-F3) und Wortende nach ā (HZ-F4) müssen in `src/29d-perso-vowels.js` umgesetzt werden.
+- Code `fa` und `ur`: Arabizi `2` ist dort bisher ein gewöhnlicher Konsonant (ء) und läuft nicht durch die Trägerwahl. HZ-U1 bis HZ-U4 fehlen im Code.
 - HZ-A5: Die englische Wikipedia nennt für ū plus u ؤ statt ء. Gewählt ist die Tabelle der arabischen Wikipedia.
-- Arabizi `2` läuft in `ar` durch dieselbe Trägerwahl, in `fa`, `ur`, `ps`, `ckb`, `sd` und `pnb` ergibt es immer ء. Das entscheidet der Abschnitt der jeweiligen Schrift.
-- Tests zu Hamza in `ar` und `fa`: nicht gelesen.
-- Abschnitte für `ur`, `ps`, `ckb`, `sd`, `pnb`, `bsar`, `bear`: folgen.
+- Arabizi `2` löst in `ar`, `fa` und `ur` alle Hamza-Regeln aus. In `ps`, `ckb`, `sd` und `pnb` ergibt es bisher immer ء; das entscheidet der Abschnitt der jeweiligen Schrift.
+- Tests zu Hamza in `ar`, `fa` und `ur`: nicht gelesen.
+- Abschnitte für `ps`, `ckb`, `sd`, `pnb`, `bsar`, `bear`: folgen.
 
 ## Quellen (Lesestand 2027-01-01)
 
 | Quelle | Lesestand |
 |---|---|
 | `src/29e-arabic-b.js`, `docs/urs/arabisch/arabisch-schema.md` | vollständig |
-| `src/29d-perso-vowels.js`, `docs/urs/persisch/persisch.md` | vollständig |
+| `src/29d-perso-vowels.js`, `docs/urs/persisch/persisch.md`, `docs/urs/urdu/urdu.md` | vollständig |
 | `src/47j-arabic-b-register.js` | Ausschnitt |
 | Wikipedia „Hamza“ (en), Wikipedia „همزة“ (ar), abuarabacademy.com „Hamza in Arabic“ | Ausschnitt (Regelteile) |
 | Persian Online (University of Texas) „Hamze“, wetype.ir, utype.ir, Wikipedia „Hamza“ (de) | Ausschnitt (Regelteile) |
+| Columbia-Handout „Hamza(h)“, Wikipedia „ہمزہ“ (ur), املا نامہ (urduweb.github.io/imla), UT Austin „Urdu Script & Pronunciation“, Library of Congress Urdu Romanization Table | Ausschnitt (Regelteile) |
