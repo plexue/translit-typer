@@ -4,8 +4,8 @@ Stand: 2027-01-01. Issue #206, Meilenstein 1.8.5. Status je Eintrag: Entwurf, be
 
 ## Ist-Stand
 
-- Schema `fa` (Persisch): Konverter `convertPersoVowels` in `src/29d-perso-vowels.js` (vollständig gelesen). Ziffern zählen dort nicht zum Wort (`WORD` ohne `\p{N}`); eine Ziffer im Wort ergibt die persische Ziffer.
-- Arabizi kennt im Code nur das Schema `ar` (`src/29e-arabic-b.js`): Innerhalb eines Wortes sind `2 3 3' 5 6 6' 7 8 9 9'` Buchstaben (Arabisch-URS A2, `docs/urs/arabisch/arabisch-schema.md`).
+- Schema `fa` (Persisch): Konverter `convertPersoVowels` in `src/29d-perso-vowels.js` (vollständig gelesen). Ziffern im Wort sind Arabizi-Buchstaben (P2; im Code seit #206 für `fa`, seit #1062 auch für `ur`, `ps` und `ckb`); reine Zahlen ergeben die Ziffern der Schrift.
+- Arabizi kennt der Code in `ar` (`src/29e-arabic-b.js`) und seit #206 in `fa` (P1, P2): Innerhalb eines Wortes sind `2 3 3' 5 6 6' 7 8 9 9'` Buchstaben (Arabisch-URS A2, `docs/urs/arabisch/arabisch-schema.md`).
 - Die Tabelle `PERSO` (`src/29-perso-arabic.js`, vollständig gelesen) belegt پ چ ژ گ mit `p`, `ch` und `č`, `zh` und `ž`, `g`; `S T D Z H` ergeben ص ط ض ظ ح, der Backtick und `ʿ` ergeben ع, der Apostroph ergibt ء. Der Hilfetext zu Persisch in `index.html` ist nicht gelesen.
 
 ## Entscheidungen
@@ -14,11 +14,13 @@ Stand: 2027-01-01. Issue #206, Meilenstein 1.8.5. Status je Eintrag: Entwurf, be
 |---|---|---|---|---|
 | P1 | Gilt Arabizi in Persisch (`fa`)? | Ja, als zusätzliche, immer gültige Eingabe ohne Schalter, wie bei `ar` (Arabisch-URS A2): Ziffern innerhalb eines Wortes sind Buchstaben, reine Zahlen ergeben nach ER-Z1 die Ziffern der Schrift. Die Ziffern regelt P2. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | P2 | Welche Arabizi-Ziffern gelten in Persisch (`fa`) innerhalb eines Wortes? | Die Tabelle der Arabisch-URS (`docs/urs/arabisch/arabisch-schema.md`, Abschnitt B): `2` ergibt ء, `3` ع, `3'` غ, `5` خ, `6` ط, `6'` ظ, `7` ح, `9` ص, `9'` ض. `8` und `4` gelten nicht. پ چ ژ گ bleiben bei `p`, `ch`, `zh`, `g` wie heute. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| P3 | Gilt Arabizi in Urdu (`ur`), Paschto (`ps`) und Sorani (`ckb`)? | Ja, zusätzlich und ohne Schalter wie in `fa` (P1, P2): Ziffern im Wort sind Buchstaben nach der Tabelle P2, reine Zahlen bleiben Ziffern. In `ckb` ergibt `2` ebenfalls ء (nicht ئ wie der Apostroph). Arabizi in `sd`, `pnb`, `bsar` und `bear` bleibt offen (Issue #194). | bestätigt (Nutzer, Option A; `2` in `ckb`: Option B) | 2027-01-01 |
+| P4 | Wie wird das Ezafe in Persisch (`fa`) nach stummem ه geschrieben? | `-ye` nach einem Wort auf ه ergibt ه plus U+0654 (هٔ), mit und ohne Vokalzeichen; `-e` nach stummem ه bleibt wie bisher. Urdu: siehe docs/urs/urdu/urdu.md (U1). | bestätigt (Nutzer, Option A; Eingabe: Option B) | 2027-01-01 |
 
 ## Offene Punkte
 
 - Widersprüche zwischen Arabisch-URS und Code bei Arabizi `8`, `7'` und `x` (`docs/urs/arabisch/arabisch-schema.md`, Abschnitt B); sie betreffen `ar`, nicht `fa`.
-- Code: Der Konverter von `fa` muss Ziffern im Wort zulassen; die Umsetzung folgt nach der URS (Issue #206).
+- Code: Arabizi ist in `fa` mit #206 und in `ur`, `ps` und `ckb` mit #1062 umgesetzt.
 
 ## Quellen (Lesestand 2027-01-01)
 

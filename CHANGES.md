@@ -68,6 +68,13 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 - 699 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit bea03b9), davon 0 fehlgeschlagen. Neu: 0 Tests; vorher 699 laut Eintrag zu #206. Schriften: unverändert (keine neue Schrift).
 - Quellen: Entscheidungen in docs/urs/persisch/persisch.md (P1, P2). Hilfeseiten zu Persisch: nicht gelesen.
 - Hinweis: Dieser Eintrag beschreibt nur den Teil zu #1059; weitere Teile von 1.8.5: nicht belegt.
+- Neu (#1062; P3 in docs/urs/persisch/persisch.md): Arabizi gilt jetzt auch in Urdu (ur), Paschto (ps) und Sorani (ckb), zusätzlich und ohne Schalter, mit denselben Ziffern wie bei fa (Tabelle P2). In ckb ergibt 2 ء, nicht ئ. Offen bleibt Arabizi bei sd, pnb, bsar und bear (#194).
+- Neu (#1063; P4 in docs/urs/persisch/persisch.md, U1 in docs/urs/urdu/urdu.md): Persisch (fa): -ye nach stummem ه ergibt ه mit Hamza (هٔ), mit und ohne Vokalzeichen; -e bleibt unverändert. Urdu (ur): Das Ezafe -e oder -ye richtet sich nach dem letzten Buchstaben des Wortes. Nach Konsonant und ی folgt ein Zer (nur mit Vokalzeichen), nach ے folgt ۓ, nach ا und و folgt ئے. Nach ہ ergibt -ye ۂ und -e ein Zer. Offen bleibt das Ezafe bei ckb und Osmanisch.
+- Geändert (#1062, #1063): Hinweistext: Der Arabizi-Listenpunkt gilt für fa, ur, ps und ckb. Der Satz zum Ezafe nennt die Regeln für Persisch und Urdu.
+- Hinweis: Im Eintrag zu #206 steht, ur, ps und ckb blieben unverändert. Das gilt für Arabizi nicht mehr. engine.js wurde neu erzeugt, tests/golden.json ist unverändert.
+- 704 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit 121a1c9), davon 0 fehlgeschlagen. Neu: 5 Tests in tests/persisch-ezafe.test.js; der Urdu-Test in tests/persisch-arabizi.test.js ist geändert; vorher 699 laut Eintrag zu #1059. Schriften: unverändert (keine neue Schrift).
+- Quellen: docs/urs/persisch/persisch.md (P3, P4) und docs/urs/urdu/urdu.md (U1). Die Urdu-Regeln der Muqtadira Qaumi Zaban stammen aus einer Wiedergabe, das Original ist nicht gelesen.
+- Hinweis: Dieser Eintrag beschreibt nur die Teile zu #1062 und #1063; weitere Teile von 1.8.5: nicht belegt.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
