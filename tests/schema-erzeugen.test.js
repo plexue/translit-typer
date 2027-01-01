@@ -259,7 +259,7 @@ test("lisu: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F32, SS-F35)", () 
   assert.deepEqual(r.meldungen, []);
   assert.equal(fs.readFileSync(lisuJson, "utf8"), serialisiere(r.schema));
   assert.equal(Object.keys(r.schema.map).length, 45);
-  assert.ok(!("examples" in r.schema) && !("exampleText" in r.schema));
+  assert.ok(!("examples" in r.schema) && typeof r.schema.exampleText === "string");
   assert.equal(r.thema.hinweise.length, 13);
   assert.equal(r.schema.notes.split(" \u00b7 ").length, 13);
   assert.equal(r.schema.ruleType, 11);
@@ -290,7 +290,7 @@ test("armi: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F35, SS-F36)", () 
   assert.equal(r.schema.map.c, "\u{10851}");
   assert.ok(!("C" in r.schema.map));
   assert.equal(r.schema.rtl, true);
-  assert.ok(!("examples" in r.schema) && !("exampleText" in r.schema));
+  assert.ok(!("examples" in r.schema) && typeof r.schema.exampleText === "string");
   assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
   assert.deepEqual(r.schema.markdownReserved, ["`"]);
 });
