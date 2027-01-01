@@ -8,7 +8,7 @@ Gelesen am 2026-12-02: Die bisherige Umsetzung ist die Zeile `kbd` in `src/04-cy
 
 ## Stand
 
-Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgelegt. Gruppen 1 bis 14 sind besprochen; damit sind die Eingaben aller Konsonanten und aller Vokalbuchstaben (А, Э, Е, Ё, И, О, У, Ы, Ю, Я) festgelegt (ab Gruppe 10 mit sieben Buchstaben je Gruppe, Gruppe 14 mit zwei; Status je Zeile in der Tabelle). Auch Ъ und die einzelne Palochka sind festgelegt (K11, K12).
+Stand 2027-01-01: Alle Gruppen sind besprochen. Die Tastenzuordnung (Schritt 1, PR #1072) ist gemergt; die Palochka ergibt dabei vorerst immer ӏ (U+04CF). Offen im Code: K15 (Standard Ӏ/ӏ) und K18, beide nach K20 in Version 1.8.5. Das Dropdown aus K15 folgt mit #170.
 
 ## Entscheidungen
 
@@ -22,7 +22,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K6 | Gibt es weitere Schriften (Latein nach ADDER, Perso-Arabisch)? | Nicht Teil dieses Entwurfs | offen |
 | K7 | Dialektale Lautwerte von Кӏ und Дж | Betreffen die Aussprache, nicht die Schreibung; die Tabelle nennt beide | Annahme |
 | K8 | Zeichen im Code | Nicht-ASCII als `\uXXXX` (Palochka Ӏ U+04C0, ӏ U+04CF) nach der Zeichenregel | Annahme |
-| K9 | Welche Taste steht für die Palochka in Buchstabenfolgen? | `'` (U+0027), also `k'`, `ch'`, `p'`, `t'`, `c'`, `f'`, `l'`, `shch'`; `\|` entfällt | bestätigt (Nutzer 2026-12-02) |
+| K9 | Welche Taste steht für die Palochka in Buchstabenfolgen? | `'` (U+0027), also `k'`, `ch'`, `p'`, `t'`, `c'`, `f'`, `l'`, `shch'`; `\|` entfällt. Spätere Entscheidungen gehen vor: K12 führt `|` wieder als Eingabe der Palochka, K13 und Zeile 52 nennen `sh'` statt `shch'`. | bestätigt (Nutzer 2026-12-02) |
 | K10 | Trennzeichen | `\` trennt Folgen, die sonst einen anderen Buchstaben ergäben | bestätigt (Nutzer 2026-12-02, "wie immer"); Beispiele wie `d\j` und `k\x` sind Annahme |
 | K11 | Eingabe für ъ | `"` (U+0022), wie in der Basisbelegung. Die ъ-Buchstaben ergeben sich ohne eigenen Eintrag: `g"` → гъ, `k"` → къ, `l"` → лъ, `x"` → хъ. Wegen des Kürzels `kx` (Annahme: längste Übereinstimmung, K14) ergäbe `kx"` ein doppeltes ъ; кх+ъ als `k\x"` | bestätigt (Nutzer 2026-12-03) |
 | K12 | Eingaben für die einzelne Palochka | `'` (U+0027) und `|` (U+007C); in Buchstabenfolgen gilt `'` (K9); Ӏ oder ӏ bestimmt K15 | bestätigt (Nutzer 2026-12-03) |
@@ -33,6 +33,7 @@ Stand 2026-12-02 abends: Die Eingaben der Konsonanten werden in Gruppen festgele
 | K17 | y nur noch ы | `y` ist nur noch ы: `ya` → ыэ, `yaa` → ыа, `yu` → ыу, `yo` → ыо, `ye` → ые. Е: `ja`, `je`, `e`; Ё: `jo`; Ю: `ju`; Я: `jaa`. Entfallen: `ya`, `ye` (Е), `yo` (Ё), `yu` (Ю), `yaa` (Я). й+э als `j\a`, й+а als `j\aa`, й+о als `j\o`, й+у als `jw`. Ändert die früheren Bestätigungen in den Zeilen 12, 13, 56, 57 | bestätigt (Nutzer 2026-12-03) |
 | K18 | Großschreibung bei mehrzeichiger Ausgabe | Gilt für eine Eingabe aus einem einzelnen Großbuchstaben, deren Ausgabe aus mehreren Buchstaben besteht (`H` → Хь, `Q` → Къ). Folgt direkt ein Kleinbuchstabe, wird nur das erste Zeichen groß (Хь, Къ). Folgt ein Großbuchstabe oder das Wortende bei einem komplett großgeschriebenen Wort, wird alles groß (ХЬ, КЪ). Annahme: Eingaben aus mehreren Zeichen folgen ihrer eigenen Schreibweise (`Gh` → Гъ, `GH` → ГЪ). Palochka nach K15 | bestätigt (Nutzer 2026-12-03); letzter Satz Annahme |
 | K19 | `e` bei Regeltyp 15 (HS-W20) | `e` ergibt е ohne Kontext (Zeile 12, K17); `kbd` gehört nicht zum Standardfall der `e`-Regel. Der Code (`src/41-context.js`) gibt `e` am Wortanfang als э; Abweichung, Issue #745 | bestätigt (Nutzer, Option A, 2026-12-24) |
+| K20 | Umfang von K15 und K18 in Version 1.8.5 | Der Standard von K15 (Ӏ, U+04C0, vor einem Großbuchstaben oder am Ende eines Wortes in Großbuchstaben, sonst ӏ, U+04CF) und K18 werden in 1.8.5 umgesetzt, ohne Dropdown. Das Dropdown "Nur groß" und "Nur klein" (K15, docs/urs-1.8.8/palochka.md B3) folgt mit #170 in 1.8.9 | bestätigt (Nutzer 2027-01-01, Option A) |
 
 ## Zeichentabelle (Entwurf)
 
