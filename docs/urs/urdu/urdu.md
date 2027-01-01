@@ -4,7 +4,7 @@ Stand: 2027-01-01. Issue #1063, Meilenstein 1.8.5. Status je Eintrag: Entwurf, b
 
 ## Ist-Stand
 
-- Schema `ur` (Urdu): Konverter `convertPersoVowels` in `src/29d-perso-vowels.js`. Das Ezafe ist dort bisher nur für `fa` umgesetzt; in `ur` bleibt der Bindestrich stehen und das `e` wird als Wort gelesen.
+- Schema `ur` (Urdu): Konverter `convertPersoVowels` in `src/29d-perso-vowels.js`. Das Ezafe ist seit #1063 für `fa` und `ur` umgesetzt (U1); in `ps` und `ckb` bleibt der Bindestrich stehen und das `e` wird als Wort gelesen.
 - Hilfetext und Tests zu Urdu: nicht gelesen.
 
 ## Entscheidungen
