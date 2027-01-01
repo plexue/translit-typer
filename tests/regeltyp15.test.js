@@ -121,6 +121,13 @@ test("Regeltyp 15: Beispiele aus ukrainisch.md, Schema aus Themendatei und Zeich
   for (const [eingabe, erwartet] of faelle) assert.equal(convert(eingabe, id), erwartet, eingabe);
 });
 
+test("Regeltyp 15: mya\u00b4so mit der Schemadatei uk.json, Akzentregeln zusammengefuehrt (SS-F39, #863)", () => {
+  const fs = require("fs");
+  const json = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "uk.json"), "utf8"));
+  regeltyp15Registrieren(Object.assign({}, json, { id: "ukj" }));
+  assert.equal(convert("mya\u00b4so", "ukj"), "\u043c\u2019\u044f\u0301\u0441\u043e");
+});
+
 test("Regeltyp 15: wordUpper gilt nur im Wort aus mindestens zwei Grossbuchstaben (HS-W19)", () => {
   const id = registriere({ b: "B" }, { sets: {}, table: { x: [{ when: [{ wordUpper: true }], output: "XX" }, { output: "x" }] } });
   assert.equal(convert("BX", id), "BXX");
