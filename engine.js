@@ -1589,6 +1589,7 @@ const convertPersoVowels = (() => {
     ckb: { i: KASRA }
   };
   const NO_SUKUN = new Set(["\u0621", "\u0626"]);
+  const AZ_IDS = new Set(["fa", "ur", "ps", "ckb"]);
   const APOS = new Set(["'", "\u02BC"]);
   const MADDA = new Set(["â", "ā", "aa"]);
   const WORD_FA = /([\p{L}\p{M}\p{N}'`\\]+(?:\+(?:an|in|un)(?![\p{L}\p{M}\p{N}'`\\]))?)/iu;
@@ -1597,6 +1598,18 @@ const convertPersoVowels = (() => {
   const RANK = { a: 1, u: 2, i: 3 };
   const rank = (k) => (k ? RANK[k] : 0);
   const CARRIER = { a: "\u0623", u: "\u0624", i: "\u0626" };
+
+  function ezafe(c, z, id, marks) {
+    const b = c[0], zer = marks ? KASRA : "";
+    if (id === "ur") {
+      if (b === "\u06D2") return "\u06D3";
+      if (b === "\u0627" || b === "\u0648") return c + "\u0626\u06D2";
+      if (b === "\u06C1" && z === "\uE001") return "\u06C2" + c.slice(1);
+      return c + zer;
+    }
+    if (z === "\uE001") return b === "\u0647" ? c + "\u0654" : c + "\u06CC" + zer;
+    return c + zer;
+  }
 
   function addTanwin(s, t) {
     if (t === "an") {
@@ -1626,7 +1639,7 @@ const convertPersoVowels = (() => {
     let prevShort = null;
     for (let j = 0; j < real.length; j++) {
       const t = real[j], first = j === 0, last = j === real.length - 1;
-      if (t.lit !== undefined) { pieces.push({ kind: "lit", text: id === "fa" && /^[0-9]$/.test(t.lit) ? D.dig[+t.lit] : t.lit }); prevShort = null; continue; }
+      if (t.lit !== undefined) { pieces.push({ kind: "lit", text: AZ_IDS.has(id) && /^[0-9]$/.test(t.lit) ? D.dig[+t.lit] : t.lit }); prevShort = null; continue; }
       const v = D.vow[t.k];
       if (v) {
         let s = first ? v[0] : last ? v[2] : v[1];
@@ -1670,25 +1683,26 @@ const convertPersoVowels = (() => {
   return function (text, id, marks = true) {
     const D = PERSO[id];
     let src = text.normalize("NFC");
-    if (id === "fa") {
-      src = marks ? src.replace(/-e(?![\p{L}'`\\])/gu, "\uE000").replace(/-ye(?![\p{L}'`\\])/gu, "\uE001")
-        : src.replace(/-e(?![\p{L}'`\\])/gu, "").replace(/-ye(?![\p{L}'`\\])/gu, "\u06CC");
+    if (id === "fa" || id === "ur") {
+      src = src.replace(/-e(?![\p{L}'`\\])/gu, "\uE000").replace(/-ye(?![\p{L}'`\\])/gu, "\uE001");
     }
-    const parts = src.split(id === "fa" ? WORD_FA : WORD);
+    const parts = src.split(AZ_IDS.has(id) ? WORD_FA : WORD);
     const PUNCT = { ",": "\u060C", ";": "\u061B", "?": "\u061F" };
-    return parts.map((p, n) => n % 2 && !(id === "fa" && /^\p{N}+$/u.test(p)) ? word(p, D, id, marks)
+    return parts.map((p, n) => n % 2 && !(AZ_IDS.has(id) && /^\p{N}+$/u.test(p)) ? word(p, D, id, marks)
       : p.replace(/[0-9]/g, (d) => D.dig[+d]).replace(/[,;?]/g, (c) => PUNCT[c])).join("")
-      .replace(/\uE000/g, KASRA).replace(/\uE001/g, "\u06CC" + KASRA);
+      .replace(/([^\uE000\uE001][\u064B-\u0652]*)([\uE000\uE001])/gu, (m, c, z) => ezafe(c, z, id, marks)).replace(/[\uE000\uE001]/g, "");
   };
 })();
 
-/* Arabizi in Persisch (docs/urs/persisch/persisch.md, P1, P2): Ziffern im Wort sind Buchstaben */
+/* Arabizi in Persisch, Urdu, Paschto und Sorani (docs/urs/persisch/persisch.md, P1 bis P3): Ziffern im Wort sind Buchstaben */
 (() => {
-  const D = PERSO.fa;
   const AZ = { "2": "\u0621", "3": "\u0639", "3'": "\u063A", "5": "\u062E", "6": "\u0637", "6'": "\u0638", "7": "\u062D", "9": "\u0635", "9'": "\u0636" };
-  Object.assign(D.cons, AZ);
-  D.keys = Object.keys(Object.assign({}, D.cons, D.vow)).sort(byLen);
-  Object.assign(SCHEMES.fa.map, AZ);
+  for (const id of ["fa", "ur", "ps", "ckb"]) {
+    const D = PERSO[id];
+    Object.assign(D.cons, AZ);
+    D.keys = Object.keys(Object.assign({}, D.cons, D.vow)).sort(byLen);
+    Object.assign(SCHEMES[id].map, AZ);
+  }
 })();
 /* ---------- Arabisch B: Hocharabisch aus gängiger Umschrift (DIN 31635 mit ASCII-Ersatz und Arabizi) ---------- */
 /* Eingabe: ā ī ū (oder aa ii uu, ee oo), ṯ ǧ ḥ ḫ ḏ š ṣ ḍ ṭ ẓ ʿ ġ ʾ sowie th j kh dh sh gh; S T D Z H = ص ط ض ظ ح.

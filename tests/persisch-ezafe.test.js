@@ -1,0 +1,37 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { latest } = require("./_helpers");
+const { SCHEMES } = require(latest("engine"));
+const off = (id, t) => SCHEMES[id].convert(t);
+const on = (id, t) => SCHEMES[id].convert(t, { vowels: true });
+
+test("P4: Persisch, -ye nach stummem He ergibt He mit Hamza, mit und ohne Vokalzeichen", () => {
+  assert.equal(off("fa", "khane-ye"), "\u062E\u0646\u0647\u0654");
+  assert.equal(on("fa", "khane-ye"), "\u062E\u064E\u0646\u0647\u0654");
+});
+
+test("P4: Persisch, bisherige Ezafe-Regeln bleiben", () => {
+  assert.equal(off("fa", "ketab-e"), "\u06A9\u062A\u0628");
+  assert.equal(on("fa", "ketab-e"), "\u06A9\u0650\u062A\u064E\u0628\u0650");
+  assert.equal(off("fa", "d\u00E2-ye"), "\u062F\u0627\u06CC");
+});
+
+test("U1: Urdu, Ezafe nach Konsonant und ی ist ein Zer nur mit Vokalzeichen", () => {
+  assert.equal(off("ur", "kitab-e"), "\u06A9\u062A\u0628");
+  assert.ok(on("ur", "kitab-e").endsWith("\u0628\u0650"));
+  assert.equal(off("ur", "kh\u0101li-e"), "\u062E\u0627\u0644\u06CC");
+  assert.ok(on("ur", "kh\u0101li-ye").endsWith("\u06CC\u0650"));
+});
+
+test("U1: Urdu, Ezafe nach ے, ا und و mit Hamza, auch ohne Vokalzeichen", () => {
+  assert.equal(off("ur", "parde-e"), "\u067E\u0631\u062F\u06D3");
+  assert.equal(off("ur", "sada-e"), "\u0633\u062F\u0627\u0626\u06D2");
+  assert.equal(off("ur", "bu-ye"), "\u0628\u0648\u0626\u06D2");
+});
+
+test("U1: Urdu, stummes ہ mit -ye ergibt ۂ, gesprochenes ہ mit -e ein Zer", () => {
+  assert.equal(off("ur", "jazbah-ye"), "\u062C\u0632\u0628\u06C2");
+  assert.equal(off("ur", "jazbah-e"), "\u062C\u0632\u0628\u06C1");
+  assert.ok(on("ur", "jazbah-e").endsWith("\u06C1\u0650"));
+});
