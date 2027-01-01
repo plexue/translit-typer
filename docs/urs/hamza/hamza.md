@@ -23,18 +23,32 @@ Ist-Stand: `src/29e-arabic-b.js` (`resolveHamza`), gelesen am 2027-01-01, in der
 | HZ-A6 | Was gilt am Wortende? | Nach kurzem Vokal steht der zugehörige Träger (أ, ؤ, ئ). Nach einem langen Vokal oder ohne Vokal davor steht ء. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | HZ-A7 | Wirkt die Option „Vokalzeichen“ auf den Träger? | Nein. Die Träger und آ gelten immer. Fatha, Kasra, Damma, Sukun und Schadda stehen nur mit der Option (`docs/urs/arabisch/arabisch-schema.md` A5). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
+## Persisch (`fa`)
+
+Ist-Stand: `src/29d-perso-vowels.js`, gelesen am 2027-01-01. Nur Abweichungen von `ar`.
+
+| Nr. | Frage | Regel | Status | Datum |
+|---|---|---|---|---|
+| HZ-F1 | Wie verhält sich `fa` zu `ar`? | `fa` folgt HZ-A1 bis HZ-A7, außer in HZ-F2 bis HZ-F4. Arabizi `2` ergibt weiter immer ء (`docs/urs/persisch/persisch.md` P2). | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| HZ-F2 | Was gilt am Wortanfang? | Hamza mit `a`, `u` oder `i` ergibt ein schlichtes ا ohne Hamza-Zeichen, mit langem `ā` آ. Ohne Vokal ء. أ und إ entfallen. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| HZ-F3 | Was gilt nach langem ā in der Wortmitte? | Der Träger ist immer ئ, egal welcher Vokal folgt. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| HZ-F4 | Was gilt am Wortende nach langem ā? | Das Hamza entfällt (انشا statt انشاء). | bestätigt (Nutzer, Option A) | 2027-01-01 |
+
 ## Offene Punkte
 
 - Code: HZ-A1 (`ʼ` entfällt) und HZ-A5 (Tabelle nach langem Vokal) müssen in `src/29e-arabic-b.js` umgesetzt werden. Ob Waw und Ya mit Sukun (Diphthonge `aw`, `ay`) dort schon als Vorgänger erkannt werden, ist nicht geprüft.
+- Code `fa`: `ʾ` als neuer Auslöser, `ʼ` entfällt, Anlaut (HZ-F2), Wortmitte nach ā (HZ-F3) und Wortende nach ā (HZ-F4) müssen in `src/29d-perso-vowels.js` umgesetzt werden.
 - HZ-A5: Die englische Wikipedia nennt für ū plus u ؤ statt ء. Gewählt ist die Tabelle der arabischen Wikipedia.
 - Arabizi `2` läuft in `ar` durch dieselbe Trägerwahl, in `fa`, `ur`, `ps`, `ckb`, `sd` und `pnb` ergibt es immer ء. Das entscheidet der Abschnitt der jeweiligen Schrift.
-- Tests zu Hamza in `ar`: nicht gelesen.
-- Abschnitte für `fa`, `ur`, `ps`, `ckb`, `sd`, `pnb`, `bsar`, `bear`: folgen.
+- Tests zu Hamza in `ar` und `fa`: nicht gelesen.
+- Abschnitte für `ur`, `ps`, `ckb`, `sd`, `pnb`, `bsar`, `bear`: folgen.
 
 ## Quellen (Lesestand 2027-01-01)
 
 | Quelle | Lesestand |
 |---|---|
 | `src/29e-arabic-b.js`, `docs/urs/arabisch/arabisch-schema.md` | vollständig |
+| `src/29d-perso-vowels.js`, `docs/urs/persisch/persisch.md` | vollständig |
 | `src/47j-arabic-b-register.js` | Ausschnitt |
 | Wikipedia „Hamza“ (en), Wikipedia „همزة“ (ar), abuarabacademy.com „Hamza in Arabic“ | Ausschnitt (Regelteile) |
+| Persian Online (University of Texas) „Hamze“, wetype.ir, utype.ir, Wikipedia „Hamza“ (de) | Ausschnitt (Regelteile) |
