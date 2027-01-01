@@ -23,7 +23,7 @@ Bezug: Issue #235, Entscheidung H18 in `hilfedateien.md`. Auftrag des Nutzers (2
 | E6 | Konsonant [j] | ی mit der Eingabe `y` vor einem Vokal, sonst steht `y` für den Vokal [ɨ] (Nutzer: „3. … y sollte für dieses zeichen die eingabe sein“) | bestätigt | 2026-12-08 |
 | E7 | Vokal o | Hauptzeile und, wie im Code, die zerlegte Form و + U+065A; ۆ U+06C6 (Wikipedia) steht als Variante in der Begründung (Nutzer: „Passt alles“) | bestätigt | 2026-12-08 |
 | E8 | Zeichen, die das Schema nicht erzeugt | In der Zeichenliste als Zeilen 61 bis 65: Ziffern, Satzzeichen, Jazm bei -r und -j, ء, Gemination (Nutzer: „5. recherchiere. ergänzen?“ und „Passt alles“); ء und die Gemination sind Annahme | bestätigt | 2026-12-08 |
-| E9 | Ziffern und Satzzeichen im Schema | Sollen umgesetzt werden (Nutzer: „Lesart 2 für Ziffern und Satzzeichen“), Issue #337 | bestätigt | 2026-12-08 |
+| E9 | Ziffern und Satzzeichen im Schema | Sollen umgesetzt werden (Nutzer: „Lesart 2 für Ziffern und Satzzeichen“), Issue #337; die Ziffernform legt ER-Z10 in docs/urs-allgemein/eingabe-regeln.md fest: erweiterte arabisch-indische Ziffern (U+06F0 bis U+06F9); eine ASCII-Ziffer ergibt die Schriftziffer, # davor die westliche | bestätigt | 2026-12-08 |
 | E10 | Abweichung von `ks.json` | Die Zeichenliste weicht von der JSON-Datei ab (Zusatzzeilen, ہ, ی, Zweitwerte); die JSON-Datei ist nicht angepasst; Frage F7 | Annahme | 2026-12-08 |
 
 ## Offene Punkte
