@@ -75,6 +75,11 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 - 704 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit 121a1c9), davon 0 fehlgeschlagen. Neu: 5 Tests in tests/persisch-ezafe.test.js; der Urdu-Test in tests/persisch-arabizi.test.js ist geändert; vorher 699 laut Eintrag zu #1059. Schriften: unverändert (keine neue Schrift).
 - Quellen: docs/urs/persisch/persisch.md (P3, P4) und docs/urs/urdu/urdu.md (U1). Die Urdu-Regeln der Muqtadira Qaumi Zaban stammen aus einer Wiedergabe, das Original ist nicht gelesen.
 - Hinweis: Dieser Eintrag beschreibt nur die Teile zu #1062 und #1063; weitere Teile von 1.8.5: nicht belegt.
+- Neu (#1065; S1 in docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md, Ziffern nach P2 in docs/urs/persisch/persisch.md): Arabizi gilt jetzt auch in Sindhi (sd) und Shahmukhi (pnb), zusätzlich und ohne Schalter, mit denselben Ziffern wie bei fa. Reine Zahlen bleiben Ziffern. Tanwin, Hamza-Träger und die Option "Vokalzeichen" kommen dabei nicht hinzu, weil sd und pnb den älteren Konverter convertPerso nutzen. Offen bleibt Arabizi bei bsar und bear (#194).
+- Geändert (#1065): Hinweistext: Der Arabizi-Listenpunkt gilt auch für sd und pnb.
+- Hinweis: Neu ist docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md; eine URS zu den übrigen Regeln von sd und pnb fehlt. engine.js wurde neu erzeugt, tests/golden.json ist unverändert.
+- 705 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit f17b434), davon 0 fehlgeschlagen. Neu: 1 Test in tests/persisch-arabizi.test.js; vorher 704 laut Eintrag zu #1062 und #1063. Schriften: unverändert (keine neue Schrift).
+- Quellen: docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md (S1) und docs/urs/persisch/persisch.md (P2, P3). Hinweis: Dieser Eintrag beschreibt nur den Teil zu #1065; weitere Teile von 1.8.5: nicht belegt.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
