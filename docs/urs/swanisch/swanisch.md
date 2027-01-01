@@ -1,6 +1,6 @@
 # Swanisch (Mchedruli)
 
-Stand: 2027-01-01 (Kopf, Beispiele und S15 ergänzt, 2027-01-01; zuvor 2026-12-19). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2027-01-01 (Kopf, Beispiele, S15 und S16 ergänzt, 2027-01-01; zuvor 2026-12-19). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
 
 Schema-Id: `sva` (Datei `src/32a-kartvelian.js`, Blob `81835fe2`).
 Verwandte Themen: `docs/urs/georgisch/georgisch.md` (`ka`), `docs/urs/mingrelisch/mingrelisch.md` (`xmf`).
@@ -44,6 +44,7 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 | S13 | Direkteingaben für Länge? | `ā`, `ē`, `ī`, `ō`, `ū`, `ǟ`, `ȫ`, `ǖ` bleiben. `ē` ergibt ე̄ (nicht mehr ჱ). | bestätigt (Nutzer) | 2026-12-19 |
 | S14 | ASCII-Ersatz `_` und `~`? | Entfallen. | bestätigt (Nutzer) | 2026-12-19 |
 | S15 | Kopfwerte von `sva`? | Wie bei `ka` (G9, G10) und `xmf` (M6): Region Kaukasus, Schriftgruppe Georgisch und Armenisch, links-nach-rechts, Groß- und Kleinschreibung keine (`noCase: true`), Anführungszeichen „ (U+201E) und “ (U+201C). Gilt, sobald `sva` eine Schemadatei hat (AZ12). | Annahme (Nutzer, 2027-01-01) | 2027-01-01 |
+| S16 | Laden von `sva` | `sva` lädt aus `src/schemes/sva.json` (`SCHEMA_AUS_DATEI` in `src/engines/schema-lader.js`). Der Code-Eintrag in `src/32a-kartvelian.js` bleibt wörtlich unverändert als Rückfall bei einem Ladefehler, wie bei `ka`, `xmf`, `uk`, `thaa`, `lisu`, `hy` und `hyw`. Beim Rückfall gilt die alte Eingabe (G3 und S3 bis S14 nicht erfüllt). Die Regelspalte der Zeichenliste steht in allen Zeilen auf `-`; die Verweise auf S3 bis S13 stehen in der Begründung. | Annahme | 2027-01-01 |
 
 ## Hinweise
 
