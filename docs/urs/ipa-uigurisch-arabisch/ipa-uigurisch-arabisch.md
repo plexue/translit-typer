@@ -21,6 +21,7 @@ Bezug: Issue #235, Entscheidung H18 in `hilfedateien.md`. Auftrag des Nutzers (2
 | E4 | Zeile 35 der Zeichenliste: Satzzeichen | Das Schema erzeugt ، ؛ ؟ aus `,` `;` `?` | bestätigt | 2026-12-08 |
 | E5 | Zeile 37 der Zeichenliste: Anführungszeichen | « » bleiben als Zeichen der Schrift ohne Eingabe im Schema | bestätigt | 2026-12-08 |
 | E6 | Trenner bei Satzzeichen | `\,`, `\;` und `\?` ergeben `,`, `;` und `?`; der Backslash verschwindet. Gilt wie A10 in `docs/urs/arabisch/arabisch-schema.md` für alle arabischen Schemata. | bestätigt (Nutzer, Option A; zuvor am 2026-12-08 im Issue #346 vermerkt) | 2027-01-01 |
+| E7 | Zeile 34 der Zeichenliste: Ziffern | Das Schema erzeugt die erweiterten arabisch-indischen Ziffern (U+06F0 bis U+06F9) aus `0` bis `9`, `#` davor ergibt die westliche Ziffer (ER-Z19). | bestätigt (Nutzer) | 2027-01-01 |
 
 ## Offene Punkte
 

@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z7, ER-Z8, ER-Z9 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z3 (Status), ER-Z4, ER-Z5, ER-Z6, ER-Z7, ER-Z8, ER-Z9, ER-Z10, ER-Z11, ER-Z12, ER-Z13, ER-Z14, ER-Z15, ER-Z16, ER-Z17, ER-Z18, ER-Z19 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -53,13 +53,23 @@ Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zu
 |---|---|---|---|---|
 | ER-Z1 | Grundregel | Für Schriften mit eigenen Dezimalziffern ergibt eine normale (ASCII-)Ziffer die Ziffer der Schrift. `#` unmittelbar vor einer Ziffer ergibt die westliche Ziffer; das `#` entfällt. | bestätigt (Nutzer, "grob") | 2026-12-08 |
 | ER-Z2 | Lepcha | `lep` bleibt zunächst wie es ist: Ziffern bleiben westlich, `#` vor den Ziffern ergibt Lepcha-Ziffern. | bestätigt (Nutzer) | 2026-12-08 |
-| ER-Z3 | Wirkung von `#` | `#` wirkt auf die ganze folgende Ziffernfolge (wie bei `lep`: `#2026`). Steht keine Ziffer danach, bleibt `#` unverändert (`#a` ergibt `#` plus a). | Annahme | 2026-12-08 |
-| ER-Z4 | Schriften ohne eigene Ziffern | Ziffern bleiben unverändert; `#` vor einer Ziffer hat keine Wirkung. | Annahme | 2026-12-08 |
-| ER-Z5 | Schriften mit mehreren Ziffernformen | Die heutige Form gilt weiter (siehe Bestandsaufnahme); Änderungen je Schrift später. | Annahme | 2026-12-08 |
-| ER-Z6 | Mende | `mnd` hat nur 1 bis 9; `0` bleibt `0`. | Annahme | 2026-12-08 |
+| ER-Z3 | Wirkung von `#` | `#` wirkt auf die ganze folgende Ziffernfolge (wie bei `lep`: `#2026`). Steht keine Ziffer danach, bleibt `#` unverändert (`#a` ergibt `#` plus a). | bestätigt (Nutzer, 2027-01-01) | 2026-12-08 |
+| ER-Z4 | Schriften ohne eigene Ziffern | Ziffern bleiben unverändert; `#` vor einer Ziffer hat keine Wirkung und bleibt stehen (`#12` bleibt `#12`). | bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
+| ER-Z5 | Schriften mit mehreren Ziffernformen | Die heutige Form gilt weiter, außer bei Jawi: `jawi` bekommt wie `pegj` und `pegs` die arabisch-indischen Ziffern (U+0660 bis U+0669). Es gilt ER-Z1: `#` davor ergibt die westliche Ziffer. Die `2` direkt nach einem Buchstaben ergibt weiterhin ٢ (Wiederholungszeichen). Änderungen bei anderen Schemata je Schrift später. | bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
+| ER-Z6 | Mende | `mnd` hat nur 1 bis 9; `0` bleibt `0`. | bestätigt (Nutzer, 2027-01-01) | 2026-12-08 |
 | ER-Z7 | Reihenfolge | Erst diese URS, dann der Code. Der Code kommt mit Meilenstein 1.8.5 (Issue #350) in einem eigenen PR. | bestätigt (Nutzer): Meilenstein 1.8.8; Reihenfolge nach Projektanweisung; Meilenstein 1.8.5: bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
 | ER-Z8 | Arabisch (`ar`, bis A9 `arn`): Gilt A3 oder ER-Z1 (ER-K2)? | ER-Z1 gilt. Eine ASCII-Ziffer ergibt die arabisch-indische Ziffer, `#` davor die westliche. Die Arabizi-Buchstaben `3 5 6 7 8 9` bleiben innerhalb eines Wortes Buchstaben wie heute im Code. A3 in `docs/urs/arabisch/arabisch-schema.md` entfällt (A13). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | ER-Z9 | Altungarisch (`hung`): Bleibt `#` plus Zahl für Rovás-Zahlzeichen, oder gilt ER-Z1 (ER-K3)? | `hung` ist eine Ausnahme von ER-Z1, wie `lep` in ER-Z2: `#` plus Zahl von 1 bis 999999 ergibt die Rovás-Zahlzeichen (U+10CFA bis U+10CFF); normale Ziffern bleiben unverändert. Bei `#0` oder Zahlen über 999999 bleibt der Text unverändert, wie heute im Code. | bestätigt (Nutzer) | 2027-01-01 |
+| ER-Z10 | Kaschmiri (`ks`): Welche Ziffernform gilt (ER-K4)? | Die erweiterten arabisch-indischen Ziffern (U+06F0 bis U+06F9), wie Urdu. Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Bezug: E9 in `docs/urs/ipa-kaschmiri-arabisch/ipa-kaschmiri-arabisch.md` (Issue #337). | bestätigt (Nutzer) | 2027-01-01 |
+| ER-Z11 | Kasachisch China (`kkar`): Welche Ziffernform gilt (ER-K4)? | Die erweiterten arabisch-indischen Ziffern (U+06F0 bis U+06F9), wie Urdu und Kaschmiri (ER-Z10). Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Die Eingabe der Ziffern als ASCII wie bei `ugar` hat der Nutzer abgelehnt. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z12 | Berber Tashelhit (`shi`): Welche Ziffernform gilt (ER-K4)? | Die arabisch-indischen Ziffern (U+0660 bis U+0669), wie im Arabischen (ER-Z8). Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Westliche Ziffern als Standard, wie sie in Marokko üblich sind, hat der Nutzer abgelehnt. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z13 | Swahili Ajami (`sw`): Welche Ziffernform gilt (ER-K4)? | Die arabisch-indischen Ziffern (U+0660 bis U+0669), wie im Arabischen (ER-Z8) und bei `shi` (ER-Z12). Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Westliche Ziffern als Standard hat der Nutzer abgelehnt. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z14 | Schemata mit eigenen Ziffern, die sie heute unverändert lassen (ER-K1): Umstellen? | Ja, alle. Betroffen sind `hi`, `bn`, `pa`, `gu`, `or`, `ta`, `te`, `kn`, `ml`, `mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp`, `as`, `new`, `si`, `th` und `lo`. Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Dezimalziffer der Schrift, `#` davor die westliche, auch wo im Alltag westliche Ziffern üblich sind (Hindi, Tamil, Telugu, Thai). `ks`, `kkar`, `shi` und `sw` regeln ER-Z10 bis ER-Z13, `ugar` regelt ER-Z19. Schriften mit mehreren Ziffernformen regelt ER-Z5. | bestätigt (Nutzer) | 2027-01-01 |
+| ER-Z15 | Paiboon-Eingaben (`thp`, künftig `lo` und `km`): Tonziffer oder ER-Z1? | Eine Ziffer 1 bis 5 direkt hinter einer Silbe ergibt das Tonzeichen (`docs/urs/thai/thai.md` E10). Jede andere ASCII-Ziffer ergibt die Ziffer der Schrift (thai.md E12, ER-Z1), `#` davor die westliche. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z16 | Thai, Rota (`th`): Gilt ER-Z14 trotz der unveränderten Rota-Belegung in `docs/urs/thai/thai.md`? | Ja. ER-Z14 gilt für `th`: Eine ASCII-Ziffer ergibt die Thai-Ziffer, `#` davor die westliche. Die Aussage in `thai.md`, die Rota-Belegung bleibe unverändert, gilt für Ziffern nicht; die Kopfzeile von `thai.md` ist anzupassen. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z17 | Paiboon-Eingaben: `#` hinter einem Buchstaben und vor einer Ziffer (zum Beispiel `am#2`)? | Ein `#` unmittelbar hinter einem Buchstaben bleibt Zählzeichen oder Umschalter (`docs/urs/thai/thai.md` E13, E23, E24, E43); eine Ziffer danach ist die Tonziffer nach ER-Z15. Das Präfix `#` für westliche Ziffern (ER-Z1, ER-Z3) gilt dort nur am Wortanfang, nach Leerzeichen oder nach einem Nicht-Buchstaben. Eine westliche Ziffer direkt hinter einer Silbe schreibt man mit Trenner (`-#1`). | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z18 | Xiao'erjing (`xej`): Welche Ziffernform gilt? | Die arabisch-indischen Ziffern (U+0660 bis U+0669), wie im Arabischen (ER-Z8). Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z19 | Uigurisch arabisch (`ugar`): Bleibt es bei ASCII-Ziffern (ER-K4)? | Nein. Es gilt ER-Z1 mit den erweiterten arabisch-indischen Ziffern (U+06F0 bis U+06F9, wie Urdu und Kaschmiri): Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Die Aussage von r12a, Uigurisch verwende ASCII-Ziffern, gilt dafür nicht mehr. Bezug: `docs/urs/uigurisch/uigurisch.md` E13. | bestätigt (Nutzer) | 2027-01-01 |
 
 ### Bestandsaufnahme der Ziffern (Code, Stand 2026-12-08)
 
@@ -81,9 +91,9 @@ Eigene Ziffern vorhanden (nach Unicode), Schema lässt sie unverändert:
 |---|---|
 | Indische Schriften | `hi`, `bn`, `pa`, `gu`, `or`, `ta`, `te`, `kn`, `ml`, `mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp`, `as`, `new` |
 | Singhalesisch, Thai, Lao | `si`, `th`, `lo` (Rota-Tastenbelegung) |
-| Arabische Schrift | `ugar` (r12a: ASCII-Ziffern, damit heute richtig), `kkar`, `shi`, `ks` (Kaschmiri-URS E9: Umsetzung geplant, Issue #337), `sw` |
+| Arabische Schrift | `ugar` (r12a: ASCII-Ziffern, damit heute richtig; ab ER-Z19 erweiterte arabisch-indische Ziffern), `xej` (ab ER-Z18 arabisch-indische Ziffern), `kkar`, `shi`, `ks` (Kaschmiri-URS E9: Umsetzung geplant, Issue #337), `sw` |
 
-Unverändert, weil die Schrift keine eigenen Dezimalziffern hat (nach Unicode, nicht einzeln im Code geprüft): Kyrillisch, Griechisch, Georgisch, Armenisch, Hebräisch, Syrisch, Samaritanisch, Mandäisch, Phönizisch, Ugaritisch, Altpersisch, Thaana, Hangul, Kana, Bopomofo, Lisu, Yi, Tifinagh, Geʽez, Koptisch, Ägyptisch, Meroitisch, Cherokee, Cree, Ojibwe, Inuktitut, Deseret, Runen, Ogham, Gotisch, Alt-Italisch, Glagolitisch, Linear B, Vietnamesisch (lateinisch), Bamum (`bam`, gelesen), Rejang, Lontara, Batak (im Code `dig: null`). Armi und Zypriotisch lassen Ziffern bewusst unverändert (URS Imperial Aramaic A3). Die Aussage, dass diese Schriften keine eigenen Dezimalziffern haben, stammt aus dem Unicode-Standard (Terminology for Digits, Kapitel 22), nicht aus dem Code.
+Unverändert, weil die Schrift keine eigenen Dezimalziffern hat (nach Unicode, nicht einzeln im Code geprüft): Kyrillisch, Griechisch, Georgisch, Armenisch, Hebräisch, Syrisch, Samaritanisch, Mandäisch, Phönizisch, Ugaritisch, Altpersisch, Thaana, Hangul, Kana, Bopomofo, Lisu, Yi, Tifinagh, Geʽez, Koptisch, Ägyptisch, Meroitisch, Cherokee, Cree, Ojibwe, Inuktitut, Deseret, Runen, Ogham, Gotisch, Alt-Italisch, Glagolitisch, Linear B, Vietnamesisch (lateinisch), Bamum (`bam`, gelesen), Rejang, Lontara, Batak (im Code `dig: null`), Phags-pa, Shavian, Todhri, Alttürkisch, Osage, Bassa Vah, Baybayin, Hanunó'o, Buhid, Tagbanwa. Armi und Zypriotisch lassen Ziffern bewusst unverändert (URS Imperial Aramaic A3). Die Aussage, dass diese Schriften keine eigenen Dezimalziffern haben, stammt aus dem Unicode-Standard (Terminology for Digits, Kapitel 22), nicht aus dem Code.
 
 Belegung von `#` im Code:
 
@@ -122,11 +132,15 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-T10 und ER-T14 nennen unterschiedliche Listen von Schemata mit eigener Belegung von `+` (T10: `nko`, `si`; T14: `ko`). Abgleich nicht geprüft.
 - ER-T16: Code und Tests in Issue #330.
 - ER-P2: Ergebnis der Erhebung durch den Prototyp (`docs/urs/editor/editor-fragen.md` F4).
-- ER-K1: Die Schemata der zweiten Bestandstabelle (eigene Ziffern vorhanden, heute unverändert) auf eigene Ziffern umstellen, auch wo der Alltag westliche nutzt (Hindi, Telugu, Thai)? Oder nur eine Auswahl?
+- ER-K1: Entschieden am 2027-01-01 (ER-Z14).
 - ER-K2: Entschieden am 2027-01-01 (ER-Z8).
 - ER-K3: Entschieden am 2027-01-01 (ER-Z9).
-- ER-K4: Ziffernform für `kkar`, `shi`, `ks`, `sw`: erweitert (۰ bis ۹) oder arabisch-indisch (٠ bis ٩)? `ugar` bleibt bei ASCII.
+- ER-K4: Entschieden am 2027-01-01 (ER-Z10 bis ER-Z13). `ugar`: geändert durch ER-Z19.
 - ER-K5: Entschieden (Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus), siehe `docs/urs/editor/editor.md` E17.
-- ER-Z3 bis ER-Z6 bestätigen oder ändern.
+- ER-Z3: Bestätigt am 2027-01-01.
+- ER-Z4: Bestätigt am 2027-01-01.
+- ER-Z5: Bestätigt am 2027-01-01 (Jawi; andere Schemata mit mehreren Ziffernformen nicht geprüft).
+- ER-Z6: Bestätigt am 2027-01-01.
+- ER-Z15, offen: die Kopfzeile von `docs/urs/thai/thai.md` ist an ER-Z16 anzupassen; Ahom-Ziffern sind in `docs/urs/ahom/ahom.md` E13 geregelt (PR #1056); `docs/urs/thai/thai.md` ab E66 nicht gelesen.
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.
