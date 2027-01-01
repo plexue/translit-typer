@@ -59,6 +59,11 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 - 694 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit ea7bb6c), davon 0 fehlgeschlagen. Neu: 8 Tests in tests/ziffern.test.js; vorher 686 laut Eintrag zu #346. Schriften: unverändert (keine neue Schrift).
 - Quellen: Entscheidungen in docs/urs-allgemein/eingabe-regeln.md (ER-Z1 bis ER-Z19); Quellen der einzelnen Schriften: nicht belegt.
 - Hinweis: Dieser Eintrag beschreibt nur den Teil zu #350; weitere Teile von 1.8.5: nicht belegt.
+- Neu (#206; P1, P2 in docs/urs/persisch/persisch.md): Persisch (fa): Arabizi gilt zusätzlich und ohne Schalter. Innerhalb eines Wortes ergeben 2 ء, 3 ع, 3' غ, 5 خ, 6 ط, 6' ظ, 7 ح, 9 ص, 9' ض; 8 und 4 gelten nicht. Reine Zahlen bleiben Ziffern (ER-Z1), ein # davor ergibt westliche Ziffern; andere Ziffern im Wort (0, 1, 4, 8) ergeben persische Ziffern. پ چ ژ گ bleiben bei p, ch, zh, g. ur, ps und ckb bleiben unverändert.
+- Hinweis (#206): Der Hinweistext zu Persisch nennt Arabizi noch nicht (nicht gelesen). Die Widersprüche bei Arabizi 8, 7' und x in der Arabisch-URS betreffen ar, nicht fa. engine.js wurde neu erzeugt; Änderungen an tests/golden.json: nicht belegt.
+- 699 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit 76dd1c9), davon 0 fehlgeschlagen. Neu: 5 Tests in tests/persisch-arabizi.test.js; vorher 694 laut Eintrag zu #350. Schriften: unverändert (keine neue Schrift).
+- Quellen: Entscheidungen in docs/urs/persisch/persisch.md (P1, P2); Quellen der Schrift: nicht belegt.
+- Hinweis: Dieser Eintrag beschreibt nur den Teil zu #206; weitere Teile von 1.8.5: nicht belegt.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
