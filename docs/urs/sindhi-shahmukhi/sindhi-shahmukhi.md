@@ -12,10 +12,11 @@ Stand: 2027-01-01. Issue #1065, Meilenstein 1.8.5. Status je Eintrag: Entwurf, b
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
 | S1 | Gilt Arabizi in Sindhi (`sd`) und Shahmukhi (`pnb`)? | Ja, zusätzlich und ohne Schalter wie in `fa` (P1, P2): Ziffern im Wort sind Buchstaben nach der Tabelle P2 (`2` ء, `3` ع, `3'` غ, `5` خ, `6` ط, `6'` ظ, `7` ح, `9` ص, `9'` ض), reine Zahlen bleiben Ziffern. Tanwin, Hamza-Träger und die Option „Vokalzeichen“ kommen dadurch nicht hinzu. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| S2 | Gilt Arabizi in Bosnisch-Arabisch (`bsar`, Arebica)? | Nein. `bsar` bleibt ohne Arabizi; die Ziffern `2 3 5 6 7 9` bleiben dort Ziffern. Der Code ändert sich nicht. | bestätigt (Nutzer, Option B) | 2027-01-01 |
 
 ## Offene Punkte
 
-- Arabizi in `bsar` und `bear` (Issue #194): nicht entschieden; `bear` hat einen eigenen Konverter.
+- Arabizi in `bear` (Issue #194): nicht entschieden; `bear` hat einen eigenen Konverter.
 - Eine URS für die übrigen Regeln von `sd` und `pnb`: fehlt.
 
 ## Quellen (Lesestand 2027-01-01)
