@@ -247,6 +247,7 @@ function erzeugeSchema(thema, liste, zusatz = [], akzent = null) {
   const schema = { id: kopf.schemaIds[0].id, label: kopf.bezeichnung, region: kopf.region, scriptGroup: kopf.schriftgruppe, schemaVersion: SCHEMA_VERSION };
   if (kopf.richtung === "rechts-nach-links") schema.rtl = true;
   if (kopf.richtung === "vertikal") schema.vertical = true;
+  if (kopf.grossKleinschreibung === "keine") schema.noCase = true;
   schema.bufferUnit = kopf.puffereinheit;
   if (kopf.anfuehrungszeichen && typeof kopf.anfuehrungszeichen === "object") schema.quotes = { open: kopf.anfuehrungszeichen.open, close: kopf.anfuehrungszeichen.close };
   schema.map = standard.map;
