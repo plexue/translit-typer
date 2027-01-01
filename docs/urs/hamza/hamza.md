@@ -55,25 +55,45 @@ Ist-Stand: `src/29d-perso-vowels.js`, gelesen am 2027-01-01 (gleicher Konverter 
 | HZ-P1 | Wie verhält sich `ps` zu `fa`? | `ps` folgt `fa` (HZ-F1 bis HZ-F4, damit HZ-A1 bis HZ-A7) ohne Abweichung. Hamza kommt im Paschto nur in arabischen Lehnwörtern vor; eine abweichende Paschto-Quelle wurde nicht gefunden. | bestätigt (Nutzer, Option B) | 2027-01-01 |
 | HZ-P2 | Löst Arabizi `2` in `ps` die Hamza-Regeln aus? | Ja, wie in `ar`, `fa` und `ur` (ersetzt `docs/urs/persisch/persisch.md` P3 für `2` in `ps`). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
+## Sorani (`ckb`)
+
+Ist-Stand: `src/29d-perso-vowels.js` (`hamza = id !== "ckb"`), gelesen am 2027-01-01. Die Tabelle `ckb` in `src/29-perso-arabic.js` ist nicht gelesen.
+
+| Nr. | Frage | Regel | Status | Datum |
+|---|---|---|---|---|
+| HZ-K1 | Wie verhält sich `ckb` zu `ar`? | `ckb` hat keine Hamza-Trägerwahl. `'` ergibt ئ, Arabizi `2` ergibt ء (`docs/urs/persisch/persisch.md` P3); أ, إ, ؤ und آ entfallen. Im Sorani steht Hamza nur als ئ, damit nicht zwei Vokale zusammenstoßen. Quellen: Kurdische Wikipedia „ڕێنووسی زمانی کوردی“, Romanization of Kurdish (UK, 2022). | bestätigt (Nutzer, Option A) | 2027-01-01 |
+
+## Shahmukhi (`pnb`)
+
+Ist-Stand: `convertPerso` in `src/29-perso-arabic.js` (laut `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` vollständig gelesen), ohne Hamza-Träger. Nur Abweichungen von `ur`.
+
+| Nr. | Frage | Regel | Status | Datum |
+|---|---|---|---|---|
+| HZ-S1 | Wie verhält sich `pnb` zu `ur`? | `pnb` folgt `ur` (HZ-U1 bis HZ-U5, damit HZ-F1 bis HZ-F4 und HZ-A1 bis HZ-A7) ohne Abweichung, einschließlich Arabizi `2` als Auslöser. Quelle: Ladoo „Shahmukhi Alphabet“ (ئ in کوئی, ؤ in آؤ). Der Code braucht dafür eine Trägerwahl, die `convertPerso` nicht hat. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+
 ## Offene Punkte
 
 - Code: HZ-A1 (`ʼ` entfällt) und HZ-A5 (Tabelle nach langem Vokal) müssen in `src/29e-arabic-b.js` umgesetzt werden. Ob Waw und Ya mit Sukun (Diphthonge `aw`, `ay`) dort schon als Vorgänger erkannt werden, ist nicht geprüft.
 - Code `fa`: `ʾ` als neuer Auslöser, `ʼ` entfällt, Anlaut (HZ-F2), Wortmitte nach ā (HZ-F3) und Wortende nach ā (HZ-F4) müssen in `src/29d-perso-vowels.js` umgesetzt werden; `ur` und `ps` nutzen denselben Konverter.
 - Code `fa`, `ur` und `ps`: Arabizi `2` ist dort bisher ein gewöhnlicher Konsonant (ء) und läuft nicht durch die Trägerwahl. HZ-U1 bis HZ-U4 fehlen im Code.
+- Code `pnb`: Die Trägerwahl nach HZ-S1 fehlt in `convertPerso`; ob `pnb` den Konverter von `fa` und `ur` nutzen kann, ist nicht geprüft.
+- Widerspruch: `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` S1 (bestätigt) nennt `2` in `pnb` als ء und schließt Hamza-Träger aus. Das gilt für `pnb` nach HZ-S1 nicht mehr; die Änderung in S1 ist noch nicht geschrieben.
 - HZ-A5: Die englische Wikipedia nennt für ū plus u ؤ statt ء. Gewählt ist die Tabelle der arabischen Wikipedia.
-- Arabizi `2` löst in `ar`, `fa`, `ur` und `ps` alle Hamza-Regeln aus. In `ckb`, `sd` und `pnb` ergibt es bisher immer ء; das entscheidet der Abschnitt der jeweiligen Schrift.
+- Arabizi `2` löst in `ar`, `fa`, `ur`, `ps` und `pnb` alle Hamza-Regeln aus. In `ckb` ergibt es ء (HZ-K1); in `sd` ergibt es bisher ء, das entscheidet der Abschnitt zu `sd`.
 - Paschto: Die Eingaben für ۀ, ئ und ۍ (eigene Buchstaben mit Hamza-Zeichen) und ihr Verhältnis zur Trägerwahl sind nicht gelesen.
-- Tests zu Hamza in `ar`, `fa`, `ur` und `ps`: nicht gelesen.
-- Abschnitte für `ckb`, `sd`, `pnb`, `bsar`, `bear`: folgen.
+- Tests zu Hamza in `ar`, `fa`, `ur`, `ps`, `ckb` und `pnb`: nicht gelesen.
+- Abschnitte für `sd`, `bsar`, `bear`: folgen.
 
 ## Quellen (Lesestand 2027-01-01)
 
 | Quelle | Lesestand |
 |---|---|
 | `src/29e-arabic-b.js`, `docs/urs/arabisch/arabisch-schema.md` | vollständig |
-| `src/29d-perso-vowels.js`, `docs/urs/persisch/persisch.md`, `docs/urs/urdu/urdu.md` | vollständig |
+| `src/29d-perso-vowels.js`, `docs/urs/persisch/persisch.md`, `docs/urs/urdu/urdu.md`, `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` | vollständig |
 | `src/47j-arabic-b-register.js` | Ausschnitt |
 | Wikipedia „Hamza“ (en), Wikipedia „همزة“ (ar), abuarabacademy.com „Hamza in Arabic“ | Ausschnitt (Regelteile) |
 | Persian Online (University of Texas) „Hamze“, wetype.ir, utype.ir, Wikipedia „Hamza“ (de) | Ausschnitt (Regelteile) |
 | Columbia-Handout „Hamza(h)“, Wikipedia „ہمزہ“ (ur), املا نامہ (urduweb.github.io/imla), UT Austin „Urdu Script & Pronunciation“, Library of Congress Urdu Romanization Table | Ausschnitt (Regelteile) |
 | Wikipedia „Pashto alphabet“ und „Hā with hamza above“ (en), Taand-Artikel „همزه (ء) په پښتو کې“ | Ausschnitt (Regelteile) |
+| Kurdische Wikipedia „ڕێنووسی زمانی کوردی“, Romanization of Kurdish (UK, 2022), Library of Congress Kurdish Romanization Table, MELL, Kurdish alphabets (Wikipedia en) | Ausschnitt (Regelteile) |
+| Ladoo „Shahmukhi Alphabet Chart“, Sindhi Language Authority, everyalphabet.com „Sindhi“ | Ausschnitt (Regelteile) |
