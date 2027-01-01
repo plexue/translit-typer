@@ -185,4 +185,4 @@ const convertArabicB = (() => {
   fn.map = map;
   return fn;
 })();
-SCHEMES.arn = { group: "", label: "Arabisch, Umschrift (DIN 31635)", type: "arabb", rtl: true, noCase: true, map: convertArabicB.map };
+SCHEMES.ar = { group: "", label: "Arabisch, Umschrift (DIN 31635)", type: "arabb", rtl: true, noCase: true, map: convertArabicB.map };
