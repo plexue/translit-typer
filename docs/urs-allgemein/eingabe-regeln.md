@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z8 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z7, ER-Z8 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -57,7 +57,7 @@ Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zu
 | ER-Z4 | Schriften ohne eigene Ziffern | Ziffern bleiben unverändert; `#` vor einer Ziffer hat keine Wirkung. | Annahme | 2026-12-08 |
 | ER-Z5 | Schriften mit mehreren Ziffernformen | Die heutige Form gilt weiter (siehe Bestandsaufnahme); Änderungen je Schrift später. | Annahme | 2026-12-08 |
 | ER-Z6 | Mende | `mnd` hat nur 1 bis 9; `0` bleibt `0`. | Annahme | 2026-12-08 |
-| ER-Z7 | Reihenfolge | Erst diese URS, dann der Code. Der Code kommt mit Meilenstein 1.8.8 (Issue #350) in einem eigenen PR. | bestätigt (Nutzer): Meilenstein 1.8.8; Reihenfolge nach Projektanweisung | 2026-12-08 |
+| ER-Z7 | Reihenfolge | Erst diese URS, dann der Code. Der Code kommt mit Meilenstein 1.8.5 (Issue #350) in einem eigenen PR. | bestätigt (Nutzer): Meilenstein 1.8.8; Reihenfolge nach Projektanweisung; Meilenstein 1.8.5: bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
 | ER-Z8 | Arabisch (`ar`, bis A9 `arn`): Gilt A3 oder ER-Z1 (ER-K2)? | ER-Z1 gilt. Eine ASCII-Ziffer ergibt die arabisch-indische Ziffer, `#` davor die westliche. Die Arabizi-Buchstaben `3 5 6 7 8 9` bleiben innerhalb eines Wortes Buchstaben wie heute im Code. A3 in `docs/urs/arabisch/arabisch-schema.md` entfällt (A13). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
 ### Bestandsaufnahme der Ziffern (Code, Stand 2026-12-08)
