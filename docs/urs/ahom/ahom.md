@@ -26,6 +26,7 @@ Auftrag des Nutzers (2026-12-08): "Ahom als neue Schrift", Meilenstein 1.8.6.
 | E10 | Vokalzeichen A 𑜠 (U+11720) | Eingabe `a_`. Die Quellen nennen keine belastbare Regel, wann 𑜠 statt des inhaerenten a steht (Ishida: unklar) | bestaetigt (Nutzer), Verwendung offen | 2026-12-08 |
 | E11 | Retroflexe (Nr. 29 bis 34) | Eingabe mit Grossbuchstaben: `Ta`, `Tha`, `Da`, `Dha`, `Na`, `La`. Voraussetzung: das Schema unterscheidet Gross- und Kleinschreibung bei der Eingabe (nicht geprueft) | Entwurf (Nutzer: Option 1; Gruppen K6 und K7 nicht bestaetigt) | 2026-12-08 |
 | E12 | Umfang und Zeitpunkt | Das Thema Ahom wird nach 1.9.9 geschoben (Issue #355, Meilenstein 1.9.9) | bestaetigt (Nutzer: "Wir schieben das ganze Thema nach 1.9.9") | 2026-12-08 |
+| E13 | Ziffern | ER-Z1 gilt (docs/urs-allgemein/eingabe-regeln.md): Eine ASCII-Ziffer 0 bis 9 ergibt die Ahom-Ziffer (U+11730 bis U+11739), `#` davor die westliche Ziffer. Die Zahlzeichen fuer 10 und 20 (U+1173A, U+1173B) haben keine Eingabe; `10` ergibt die Ziffern 1 und 0. Eine Zerlegung von Zahlen in 20, 10 und Einer (Beispiel der Quelle: 2, 20, 10, 8 ergibt 58; Unicode-Antrag N4321R) findet nicht statt. | bestaetigt (Nutzer, Option A) | 2027-01-01 |
 
 ## Hinweise
 

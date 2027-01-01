@@ -20,7 +20,7 @@ Vor jeder Verhaltensfrage gelesen: en.wikipedia.org (Ahom script, vollstaendig) 
 | F2 | Welche IPA- und Latein-Zuordnung gilt: Wikipedia oder Omniglot (SEAlang-Chart)? | Wikipedia genuegt vorerst (E5) | bestaetigt (Nutzer, 2026-12-08) |
 | F3 | Varianten (ga 𑜕/𑜖, ta 𑜄/𑜅, ba 𑜈/𑜚): ein oder mehrere Eingaben? | Einfache Varianten mit Suffix `_` hinter dem Konsonantenbuchstaben (E8) | bestaetigt (Nutzer, 2026-12-08) |
 | F4 | Wie wird die Virama 𑜫 eingegeben? | Ein bloszer Konsonant bekommt sie automatisch (E7). Eine eigene Eingabe, etwa fuer ein explizites Setzen, ist offen | teilweise beantwortet (Nutzer, 2026-12-08) |
-| F5 | Kommen die Ziffern 0 bis 20 in die Zeichenliste (siehe `zahlenbehandlung.md`, nicht gelesen)? | offen | offen |
+| F5 | Kommen die Ziffern 0 bis 20 in die Zeichenliste (siehe `zahlenbehandlung.md`, nicht gelesen)? | Ja: Ziffern 0 bis 9 mit Eingabe nach ER-Z1 (E13); 10 und 20 nur in der Zeichenliste, ohne Eingabe | bestaetigt (Nutzer, 2027-01-01) |
 | F6 | Wie sind Zeichen ausserhalb der BMP im Code zu schreiben (`\u{...}` oder Surrogatpaar) und besteht `tests/ascii.test.js`? | nach Lesen von Test und `src/` | offen |
 | F7 | Hilfeseite: Wie entsteht die Hilfedatei einer neuen Schrift (`hilfedateien-neue-schriften.md`, Punkt offen)? | offen | offen |
 | F8 | Anzeigeschrift: Welche Schriftart zeigt Ahom (z. B. Noto Serif Ahom)? Beim Nutzer erschienen U+11740 bis U+11746 (Nr. 28 bis 34, Unicode 14.0) als Kaestchen. Fontsource nennt fuer Noto Serif Ahom 63 unterstuetzte Zeichen des Blocks; welche zwei fehlen, ist nicht geprueft | nicht geprueft | offen |

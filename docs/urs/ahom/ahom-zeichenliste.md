@@ -70,18 +70,18 @@ Datum: 2026-12-08. Issue: #355. Status: Entwurf. Quelle: en.wikipedia.org/wiki/A
 
 | Nr. | Zeichen | Codepoint | IPA | Latein | Eingabevorschlag | Begruendung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
-| 50 | 𑜰 | U+11730 | - | 0 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 51 | 𑜱 | U+11731 | - | 1 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 52 | 𑜲 | U+11732 | - | 2 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 53 | 𑜳 | U+11733 | - | 3 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 54 | 𑜴 | U+11734 | - | 4 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 55 | 𑜵 | U+11735 | - | 5 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 56 | 𑜶 | U+11736 | - | 6 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 57 | 𑜷 | U+11737 | - | 7 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 58 | 𑜸 | U+11738 | - | 8 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 59 | 𑜹 | U+11739 | - | 9 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 60 | 𑜺 | U+1173A | - | 10 | offen | Wikipedia | - | Entwurf (2026-12-08) |
-| 61 | 𑜻 | U+1173B | - | 20 | offen | Wikipedia | - | Entwurf (2026-12-08) |
+| 50 | 𑜰 | U+11730 | - | 0 | `0` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 51 | 𑜱 | U+11731 | - | 1 | `1` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 52 | 𑜲 | U+11732 | - | 2 | `2` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 53 | 𑜳 | U+11733 | - | 3 | `3` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 54 | 𑜴 | U+11734 | - | 4 | `4` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 55 | 𑜵 | U+11735 | - | 5 | `5` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 56 | 𑜶 | U+11736 | - | 6 | `6` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 57 | 𑜷 | U+11737 | - | 7 | `7` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 58 | 𑜸 | U+11738 | - | 8 | `8` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 59 | 𑜹 | U+11739 | - | 9 | `9` | Wikipedia, ER-Z1, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 60 | 𑜺 | U+1173A | - | 10 | keine Eingabe | Wikipedia, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
+| 61 | 𑜻 | U+1173B | - | 20 | keine Eingabe | Wikipedia, E13 | - | bestaetigt (Nutzer, 2027-01-01) |
 
 ## Satzzeichen (Ahom)
 
