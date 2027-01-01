@@ -63,6 +63,14 @@ Ist-Stand: `src/29d-perso-vowels.js` (`hamza = id !== "ckb"`), gelesen am 2027-0
 |---|---|---|---|---|
 | HZ-K1 | Wie verhält sich `ckb` zu `ar`? | `ckb` hat keine Hamza-Trägerwahl. `'` ergibt ئ, Arabizi `2` ergibt ء (`docs/urs/persisch/persisch.md` P3); أ, إ, ؤ und آ entfallen. Im Sorani steht Hamza nur als ئ, damit nicht zwei Vokale zusammenstoßen. Quellen: Kurdische Wikipedia „ڕێنووسی زمانی کوردی“, Romanization of Kurdish (UK, 2022). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
+## Sindhi (`sd`)
+
+Ist-Stand: `convertPerso` in `src/29-perso-arabic.js` (laut `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` vollständig gelesen), ohne Hamza-Träger.
+
+| Nr. | Frage | Regel | Status | Datum |
+|---|---|---|---|---|
+| HZ-D1 | Wie verhält sich `sd`? | `sd` hat keine Hamza-Trägerwahl. `'` und Arabizi `2` ergeben immer ء (`docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` S1). Im Sindhi ist ئ ein eigener Buchstabe, und ء steht in Wörtern wie پوءِ allein; eine Regel zur Trägerwahl wurde nicht gefunden. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+
 ## Shahmukhi (`pnb`)
 
 Ist-Stand: `convertPerso` in `src/29-perso-arabic.js` (laut `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` vollständig gelesen), ohne Hamza-Träger. Nur Abweichungen von `ur`.
@@ -77,12 +85,12 @@ Ist-Stand: `convertPerso` in `src/29-perso-arabic.js` (laut `docs/urs/sindhi-sha
 - Code `fa`: `ʾ` als neuer Auslöser, `ʼ` entfällt, Anlaut (HZ-F2), Wortmitte nach ā (HZ-F3) und Wortende nach ā (HZ-F4) müssen in `src/29d-perso-vowels.js` umgesetzt werden; `ur` und `ps` nutzen denselben Konverter.
 - Code `fa`, `ur` und `ps`: Arabizi `2` ist dort bisher ein gewöhnlicher Konsonant (ء) und läuft nicht durch die Trägerwahl. HZ-U1 bis HZ-U4 fehlen im Code.
 - Code `pnb`: Die Trägerwahl nach HZ-S1 fehlt in `convertPerso`; ob `pnb` den Konverter von `fa` und `ur` nutzen kann, ist nicht geprüft.
-- Widerspruch: `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` S1 (bestätigt) nennt `2` in `pnb` als ء und schließt Hamza-Träger aus. Das gilt für `pnb` nach HZ-S1 nicht mehr; die Änderung in S1 ist noch nicht geschrieben.
+- Widerspruch: `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` S1 (bestätigt) nennt `2` in `pnb` als ء und schließt Hamza-Träger aus. Das gilt für `pnb` nach HZ-S1 nicht mehr; die Änderung in S1 ist noch nicht geschrieben. Für `sd` bleibt S1 unverändert (HZ-D1).
 - HZ-A5: Die englische Wikipedia nennt für ū plus u ؤ statt ء. Gewählt ist die Tabelle der arabischen Wikipedia.
-- Arabizi `2` löst in `ar`, `fa`, `ur`, `ps` und `pnb` alle Hamza-Regeln aus. In `ckb` ergibt es ء (HZ-K1); in `sd` ergibt es bisher ء, das entscheidet der Abschnitt zu `sd`.
+- Arabizi `2` löst in `ar`, `fa`, `ur`, `ps` und `pnb` alle Hamza-Regeln aus. In `ckb` und `sd` ergibt es ء (HZ-K1, HZ-D1).
 - Paschto: Die Eingaben für ۀ, ئ und ۍ (eigene Buchstaben mit Hamza-Zeichen) und ihr Verhältnis zur Trägerwahl sind nicht gelesen.
-- Tests zu Hamza in `ar`, `fa`, `ur`, `ps`, `ckb` und `pnb`: nicht gelesen.
-- Abschnitte für `sd`, `bsar`, `bear`: folgen.
+- Tests zu Hamza in `ar`, `fa`, `ur`, `ps`, `ckb`, `sd` und `pnb`: nicht gelesen.
+- Abschnitte für `bsar`, `bear`: folgen.
 
 ## Quellen (Lesestand 2027-01-01)
 
