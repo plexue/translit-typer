@@ -25,7 +25,7 @@ Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Z1 bis Z7, Issue #323)
 | 11 | Ј ј | /j/ | J j | `j` | heute `j`, unverändert | `jednaka` → једнака (Omniglot); `jama` → јама (Annahme); `maj` → мај (Annahme) | bestätigt (06.12.2026) |
 | 12 | К к | /k/ | K k | `k` | heute `k`, unverändert | `kuća` → кућа (Annahme); `kod` → код (Annahme); `jabuka` → јабука (Annahme) | bestätigt (06.12.2026) |
 | 13 | Л л | /l/ | L l | `l` | heute `l`, unverändert | `slobodna` → слободна (Omniglot); `lipa` → липа (Annahme); `sol` → сол (Annahme) | bestätigt (06.12.2026) |
-| 14 | Љ љ | /ʎ/ | Lj lj | `lj` | heute `lj`, unverändert; Digraph; `\` trennt, Großschreibung siehe Abschnitt E | `ljudska` → лјудска (Omniglot); `ljubav` → љубав (Annahme); `polje` → поље (Annahme) | bestätigt (06.12.2026) |
+| 14 | Љ љ | /ʎ/ | Lj lj | `lj` | heute `lj`, unverändert; Digraph; `\` trennt, Großschreibung siehe Abschnitt E | `ljudska` → људска (Omniglot); `ljubav` → љубав (Annahme); `polje` → поље (Annahme) | bestätigt (06.12.2026) |
 | 15 | М м | /m/ | M m | `m` | heute `m`, unverändert | `razumom` → разумом (Omniglot); `more` → море (Annahme); `mama` → мама (Annahme) | bestätigt (06.12.2026) |
 | 16 | Н н | /n/ | N n | `n` | heute `n`, unverändert | `nos` → нос (Annahme); `dan` → дан (Annahme); `ona` → она (Omniglot) | bestätigt (06.12.2026) |
 | 17 | Њ њ | /ɲ/ | Nj nj | `nj` | heute `nj`, unverändert; Digraph; `\` trennt, Großschreibung siehe Abschnitt E | `njiva` → њива (Annahme); `konj` → коњ (Annahme); `in\jekcija` → инјекција (Annahme) | bestätigt (06.12.2026) |
