@@ -54,3 +54,13 @@ test("ER-Z10 bis ER-Z13, ER-Z18, ER-Z19: Schriftziffern von ks, kkar, ugar, shi,
     assert.equal(cv(id, "1#23"), ziffern(z, "1") + "23", id);
   }
 });
+
+test("ER-Z1, ER-Z8: arabische Schemata, Ziffern und # (#1069)", () => {
+  const Z = { ar: 0x660, ur: 0x6F0, ps: 0x6F0, sd: 0x6F0, pnb: 0x6F0, bsar: 0x660, bear: 0x660 };
+  if (SCHEMES.arn) Z.arn = 0x660;
+  for (const [id, z] of Object.entries(Z)) {
+    assert.equal(cv(id, "2027"), ziffern(z, "2027"), id);
+    assert.equal(cv(id, "#2027"), "2027", id);
+    assert.equal(cv(id, "1#23"), ziffern(z, "1") + "23", id);
+  }
+});
