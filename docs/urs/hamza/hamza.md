@@ -79,6 +79,14 @@ Ist-Stand: `convertPerso` in `src/29-perso-arabic.js` (laut `docs/urs/sindhi-sha
 |---|---|---|---|---|
 | HZ-S1 | Wie verhält sich `pnb` zu `ur`? | `pnb` folgt `ur` (HZ-U1 bis HZ-U5, damit HZ-F1 bis HZ-F4 und HZ-A1 bis HZ-A7) ohne Abweichung, einschließlich Arabizi `2` als Auslöser. Quelle: Ladoo „Shahmukhi Alphabet“ (ئ in کوئی, ؤ in آؤ). Der Code braucht dafür eine Trägerwahl, die `convertPerso` nicht hat. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
+## Bosnisch-Arabisch (`bsar`) und Belarussisch-Arabisch (`bear`)
+
+Ist-Stand: Die Hamza-Behandlung im Code ist nicht gelesen; die Suche nach Hamza-Zeichen in `src/` ergab keinen Treffer für beide Schemata. Arabizi gilt dort nicht (`docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` S2 und S3).
+
+| Nr. | Frage | Regel | Status | Datum |
+|---|---|---|---|---|
+| HZ-B1 | Wie verhalten sich `bsar` und `bear`? | Beide haben keine Hamza-Trägerwahl: أ, إ, ؤ, ئ und آ entstehen dort nicht aus einem Hamza-Auslöser. Der Code ändert sich nicht. Im Kitab steht ء als Konsonantenzeichen, anlautende Vokale stehen mit ا plus Vokalzeichen. Quellen: Wikipedia „Belarusian Arabic alphabet“, Wiener Masterarbeit zu Arabismen im bosnischen Aljamiado. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+
 ## Offene Punkte
 
 - Code: HZ-A1 (`ʼ` entfällt) und HZ-A5 (Tabelle nach langem Vokal) müssen in `src/29e-arabic-b.js` umgesetzt werden. Ob Waw und Ya mit Sukun (Diphthonge `aw`, `ay`) dort schon als Vorgänger erkannt werden, ist nicht geprüft.
@@ -87,10 +95,10 @@ Ist-Stand: `convertPerso` in `src/29-perso-arabic.js` (laut `docs/urs/sindhi-sha
 - Code `pnb`: Die Trägerwahl nach HZ-S1 fehlt in `convertPerso`; ob `pnb` den Konverter von `fa` und `ur` nutzen kann, ist nicht geprüft.
 - Widerspruch: `docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md` S1 (bestätigt) nennt `2` in `pnb` als ء und schließt Hamza-Träger aus. Das gilt für `pnb` nach HZ-S1 nicht mehr; die Änderung in S1 ist noch nicht geschrieben. Für `sd` bleibt S1 unverändert (HZ-D1).
 - HZ-A5: Die englische Wikipedia nennt für ū plus u ؤ statt ء. Gewählt ist die Tabelle der arabischen Wikipedia.
-- Arabizi `2` löst in `ar`, `fa`, `ur`, `ps` und `pnb` alle Hamza-Regeln aus. In `ckb` und `sd` ergibt es ء (HZ-K1, HZ-D1).
+- Arabizi `2` löst in `ar`, `fa`, `ur`, `ps` und `pnb` alle Hamza-Regeln aus. In `ckb` und `sd` ergibt es ء (HZ-K1, HZ-D1); in `bsar` und `bear` gibt es kein Arabizi.
 - Paschto: Die Eingaben für ۀ, ئ und ۍ (eigene Buchstaben mit Hamza-Zeichen) und ihr Verhältnis zur Trägerwahl sind nicht gelesen.
-- Tests zu Hamza in `ar`, `fa`, `ur`, `ps`, `ckb`, `sd` und `pnb`: nicht gelesen.
-- Abschnitte für `bsar`, `bear`: folgen.
+- Code `bsar` und `bear`: Die Hamza-Behandlung ist nicht gelesen; HZ-B1 setzt voraus, dass der Code keine Trägerwahl enthält.
+- Tests zu Hamza in allen neun Schemata: nicht gelesen.
 
 ## Quellen (Lesestand 2027-01-01)
 
@@ -105,3 +113,4 @@ Ist-Stand: `convertPerso` in `src/29-perso-arabic.js` (laut `docs/urs/sindhi-sha
 | Wikipedia „Pashto alphabet“ und „Hā with hamza above“ (en), Taand-Artikel „همزه (ء) په پښتو کې“ | Ausschnitt (Regelteile) |
 | Kurdische Wikipedia „ڕێنووسی زمانی کوردی“, Romanization of Kurdish (UK, 2022), Library of Congress Kurdish Romanization Table, MELL, Kurdish alphabets (Wikipedia en) | Ausschnitt (Regelteile) |
 | Ladoo „Shahmukhi Alphabet Chart“, Sindhi Language Authority, everyalphabet.com „Sindhi“ | Ausschnitt (Regelteile) |
+| Wikipedia „Belarusian Arabic alphabet“ und „Arebica“, Unicode-Antrag zu Bosnisch-Arabisch, Wiener Masterarbeit zu Arabismen im bosnischen Aljamiado | Ausschnitt (Regelteile) |
