@@ -9,6 +9,12 @@ const CYR = mk({
   ye:"е",je:"е" });
 const cyr = (extra) => Object.assign({}, CYR, extra);
 
+/* Eingaben q, w, x, y fuer bsc und mk (bsc.md B1, makedonisch.md K5). Nur ASCII, Zeichen als Codepoints. */
+const SLAV_QWXY = {
+  qu: "\u043a\u0432", q: "\u043a\u0432", w: "\u0432", x: "\u043a\u0441",
+  y: "\u0438", ya: "\u0458\u0430", ye: "\u0458\u0435", yi: "\u0458\u0438", yo: "\u0458\u043e", yu: "\u0458\u0443"
+};
+
 /* Das Feld "group" wird unten durch REGIONS überschrieben. */
 const SCHEMES = {
   ru: { group:"", label:"Russisch", map: mk({
@@ -35,9 +41,10 @@ const SCHEMES = {
     zh:"ж",kh:"х",ch:"ч",sh:"ш",sht:"щ",shch:"щ",
     yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь" })},
 
-  sr: { group:"", label:"Serbisch", map: mk({
+  bsc: { group:"", label:"Bosnisch, Serbisch, Kroatisch", map: mk(Object.assign({
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","ć":"ћ","š":"ш","ž":"ж","đ":"ђ",
-    ch:"ч",sh:"ш",zh:"ж",dj:"ђ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" })},
+    ch:"ч",sh:"ш",zh:"ж",dj:"ђ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" },
+    SLAV_QWXY, { tj: "\u045b", cj: "\u045b" })) },
 
   mk: { group:"", label:"Makedonisch", map: mk({
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","š":"ш","ž":"ж",
@@ -2013,7 +2020,7 @@ SCHEMES.ko = { group:"", label:"Hangul (Koreanisch)", type:"hangul", map: Object
 /* ---------- Weitere kyrillische Schriften (v55 bis v59); Mingrelisch und Swanisch: 32a-kartvelian.js ---------- */
 Object.assign(SCHEMES, {
   /* Montenegrinisch: Serbisch plus ś → с́ und ź → з́ (c mit kombinierendem Akut U+0301) */
-  cnr: { group:"", label:"Montenegrinisch", map: Object.assign({}, SCHEMES.sr.map, {
+  cnr: { group:"", label:"Montenegrinisch", map: Object.assign({}, SCHEMES.bsc.map, {
     "ś":"с\u0301", "ź":"з\u0301" }) },
   /* Kirchenslawisch (Altkirchenslawisch), Frühkyrillisch in wissenschaftlicher Umschrift */
   cu: { group:"", label:"Altkirchenslawisch (Kirchenslawisch)", map: mk({
@@ -2131,9 +2138,7 @@ Object.assign(SCHEMES, {
    Die Karte in 32-cyrillic-kartvelian.js bleibt unveraendert; diese Datei ergaenzt sie vor dem Aufbau der
    Schluesselliste (43-keysof.js). Nur ASCII, Zeichen als Codepoints. */
 Object.assign(SCHEMES.cnr.map, {
-  sj: "\u0441\u0301", zj: "\u0437\u0301", tj: "\u045b", cj: "\u045b",
-  qu: "\u043a\u0432", q: "\u043a\u0432", w: "\u0432", x: "\u043a\u0441",
-  y: "\u0438", ya: "\u0458\u0430", ye: "\u0458\u0435", yi: "\u0458\u0438", yo: "\u0458\u043e", yu: "\u0458\u0443"
+  sj: "\u0441\u0301", zj: "\u0437\u0301"
 });
 SCHEMES.cnr.type = "cnr";
 /* ---------- Weitere südasiatische Sprachen (Devanagari-Familie und Assamesisch) ---------- */
@@ -2172,28 +2177,20 @@ Object.assign(SCHEMES, {
   "sjd": { group:"", label:"Kildin-Samisch", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"һ","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"ё","ju":"ю","ja":"я","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"е","c":"ц","ä":"ӓ","ae":"ӓ","ā":"а̄","ǟ":"ӓ̄","ē":"е̄","ī":"ӣ","ō":"о̄","ū":"ӯ","ë":"ӭ","lh":"ӆ","mh":"ӎ","nh":"ӊ","ng":"ӈ","ñ":"ӈ","rh":"ҏ","jh":"ј"} },
   "gag": { group:"", label:"Gagausisch (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"х","i":"и","j":"й","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"ё","ju":"ю","ja":"я","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"е","c":"ц","ä":"ӓ","ae":"ӓ","ö":"ӧ","oe":"ӧ","ü":"ӱ","ue":"ӱ","dj":"ӂ","dzh":"ӂ","ç":"ч","ş":"ш"} },
   "wbl": { group:"", label:"Wachi (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"ҳ","i":"и","j":"ҷ","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"ё","ju":"ю","ja":"я","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"е","c":"ц","w":"в̌","g^":"г̌","d^":"д̌","t^":"т̌","x^":"х̌","d~":"д̣","t~":"т̣","zh~":"ж̣","ch~":"ч̣","j~":"ҷ̣","sh~":"ш̣","gh":"ғ","q":"қ","yj":"й","dz":"ҙ","ə":"ә"} },
-  "bs": { group:"", label:"Bosnisch (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"х","i":"и","j":"ј","c":"ц","č":"ч","ć":"ћ","š":"ш","ž":"ж","đ":"ђ","ch":"ч","sh":"ш","zh":"ж","dj":"ђ","dž":"џ","dzh":"џ","lj":"љ","nj":"њ"} }
 });
 
-/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Ergaenzungen der Karten nach docs/urs/serbisch/serbisch.md (S6, S9)
+/* Bosnisch-Serbisch-Kroatisch und Makedonisch (bsc, mk): Typ und Ergaenzungen (SLAV_QWXY steht in 00-cyrillic-basis.js) nach docs/urs/bsc/bsc.md (S6, S9)
    und makedonisch.md (K5, K6). Die Datei laeuft nach 33a (dort entsteht bs) und vor dem Aufbau der
    Schluesselliste (43-keysof.js). Die Karte von cnr (32-cyrillic-kartvelian.js) ist eine Kopie und bleibt unveraendert.
    Nur ASCII, Zeichen als Codepoints. */
-const SLAV_QWXY = {
-  qu: "\u043a\u0432", q: "\u043a\u0432", w: "\u0432", x: "\u043a\u0441",
-  y: "\u0438", ya: "\u0458\u0430", ye: "\u0458\u0435", yi: "\u0458\u0438", yo: "\u0458\u043e", yu: "\u0458\u0443"
-};
-Object.assign(SCHEMES.sr.map, SLAV_QWXY, { tj: "\u045b", cj: "\u045b" });
-Object.assign(SCHEMES.bs.map, SLAV_QWXY, { tj: "\u045b", cj: "\u045b" });
 Object.assign(SCHEMES.mk.map, SLAV_QWXY, { "\u01f5": "\u0453", "\u1e31": "\u045c" });
-SCHEMES.sr.type = "slavsr";
-SCHEMES.bs.type = "slavsr";
+SCHEMES.bsc.type = "slavsr";
 SCHEMES.mk.type = "slavmk";
 /* ---------- Regionen ---------- */
 const REGIONS = [
   { name:"Osteuropa",              ids:["ru","be","uk","rue","rsk","mol","crh","krl","sjd","gag"] },
   { name:"Wolga und Ural",         ids:["tt","ba","cv","xal","kv","udm","mhr","mrj","myv","mdf"] },
-  { name:"Balkan und Südeuropa",   ids:["bg","sr","cnr","mk","el","bs"] },
+  { name:"Balkan und Südeuropa",   ids:["bg","bsc","cnr","mk","el"] },
   { name:"Historisches Europa",    ids:["run","run2","fuh","ogam","got","ital","glag","cu","linb","bsar","bear"] },
   { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddo","kjj","ani","udi","ttt"] },
   { name:"Naher Osten",            ids:["ar","fa","ur","ps","ckb","he","syr","thaa","sam","man","phn","uga","peo"] },
@@ -2209,7 +2206,7 @@ REGIONS.forEach(r => r.ids.forEach(id => { SCHEMES[id].group = r.name; }));
 
 /* Zweite Ansicht der Sprachauswahl: Gruppierung nach Schriftsystem */
 const SCRIPTGROUPS = [
-  { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddo", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl", "bs"] },
+  { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "bsc", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddo", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl"] },
   { name:"Griechisch", ids:["el"] },
   { name:"Georgisch und Armenisch", ids:["ka", "xmf", "sva", "hy"] },
   { name:"Arabische Schrift", ids:["ar", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "bear"] },
@@ -4055,7 +4052,7 @@ const EXAMPLES = {
   bg: ["Vsichki hora se razhdat svobodni i ravni po dostojnstvo i prava. Te sa nadareni s razum i syvest i sledva da se otnasyat pomezhdu si v dukh na bratstvo.",
        "Bylgarskiyat ezik e yuzhnoslavyanski ezik. Toj e oficialen ezik na Bylgariya i na Evropejskiya syyuz i se pishe s kirilica.",
        "Ygyl, kryv, shtastie, cvyat, yuli, yabylka, chas, zhaba."],
-  sr: ["Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Ona su obdarena razumom i svešću i treba jedni prema drugima da postupaju u duhu bratstva.",
+  bsc: ["Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Ona su obdarena razumom i svešću i treba jedni prema drugima da postupaju u duhu bratstva.",
        "Srpski je južnoslovenski jezik. Zvaničan je u Srbiji, a piše se ćirilicom i latinicom.",
        "Đak, šuma, čaj, ćup, žaba, džem, ljubav, njiva, in\\jekcija."],
   mk: ["Site čovečki suštestva se ragjaat slobodni i ednakvi po dostoinstvo i prava. Tie se obdareni so razum i sovest i treba da se odnesuvaat eden kon drug vo duhot na opšto čovečkata pripadnost.",
@@ -4346,7 +4343,7 @@ const NOTES = {
   be: `c → ц · e → э immer · ie/ye/je → е · ia/ya/ja → я · io/yo/jo → ё · iu/yu/ju → ю · yje/yye → ые · w → ў · i\\a = і + а`,
   uk: `c → ц · y → и · i → і · yi/ji → ї · ye/ie → є · ' → ь · '' → ’`,
   bg: `c → ц · y → ъ · sht/shch → щ · ' → ь`,
-  sr: `c → ц · Gajica (č ć š ž đ) oder ch, sh, zh, dj · lj, nj, dž/dzh`,
+  bsc: `c → ц · Gajica (č ć š ž đ) oder ch, sh, zh, dj · lj, nj, dž/dzh`,
   mk: `c → ц · gj → ѓ · kj → ќ · dz → ѕ · lj, nj, dzh`,
   uz: `o' → ў · g' → ғ · q → қ · h → ҳ · e → э am Wortanfang`,
   ky: `ng/ñ → ң · ö/oe → ө · ü/ue → ү · e → э am Wortanfang`,
@@ -4870,7 +4867,6 @@ Object.assign(EXAMPLES, {
   "sjd": ["Kīllt sām' kīll","Lovozero, Murmansk, Kola.","ā ǟ ē ī ō ū ä ë lh mh nh ng rh jh h x"],
   "gag": ["Gagauz, Komrat, Moldova.","Komrat, Chadyr-Lunga, Moldova.","ä ö ü dj dzh ç ş zh y j"],
   "wbl": ["x^ik zik","Pamir, Khorog, Badakhshan.","w g^ d^ t^ x^ d~ t~ zh~ ch~ j~ sh~ gh q h j dz ə yj"],
-  "bs": ["Bosna i Hercegovina, Sarajevo, Banja Luka.","Bosanski jezik se piše latinicom i ćirilicom.","č ć š ž đ dž lj nj"]
 });
 
 /* ---------- Beispiele für Arabisch, Umschrift (eigene Sätze) ---------- */
@@ -5726,7 +5722,7 @@ CONVERTERS.cnr = (t, id) => convertGeneric(CNR_PRE.reduce((s, [re, to]) => s.rep
 POSTPROCESS.cnr = (s) => s
   .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
   .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
-/* Serbisch, Bosnisch und Makedonisch (sr, bs, mk): Konverter und Nachbearbeitung nach docs/urs/serbisch/serbisch.md (S6)
+/* Bosnisch-Serbisch-Kroatisch und Makedonisch (bsc, mk): Konverter und Nachbearbeitung nach docs/urs/bsc/bsc.md (S6)
    und makedonisch.md (K5, K8). Die Konverter haengen am Typ (siehe 33b-slavic-q.js), die Nachbearbeitung an der Schema-Id.
    lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron;
    bei Makedonisch auch gJ, kJ und dZ zu Gj, Kj und Dz.
@@ -5740,8 +5736,7 @@ CONVERTERS.slavmk = (t, id) => convertGeneric(slavPre(SLAV_PRE_MK, t), id);
 const SLAV_POST = (s) => s
   .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
   .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
-POSTPROCESS.sr = SLAV_POST;
-POSTPROCESS.bs = SLAV_POST;
+POSTPROCESS.bsc = SLAV_POST;
 POSTPROCESS.mk = SLAV_POST;
 /* Gagausisch (gag), F4, Abschnitt C: Konverter und Nachbearbeitung (docs/urs/gagausisch/).
    Grosses I mit Punkt (U+0130) wird vor der Umwandlung zu I (ergibt wie i den Buchstaben U+0418).

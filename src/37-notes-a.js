@@ -4,7 +4,7 @@ const NOTES = {
   be: `c → ц · e → э immer · ie/ye/je → е · ia/ya/ja → я · io/yo/jo → ё · iu/yu/ju → ю · yje/yye → ые · w → ў · i\\a = і + а`,
   uk: `c → ц · y → и · i → і · yi/ji → ї · ye/ie → є · ' → ь · '' → ’`,
   bg: `c → ц · y → ъ · sht/shch → щ · ' → ь`,
-  sr: `c → ц · Gajica (č ć š ž đ) oder ch, sh, zh, dj · lj, nj, dž/dzh`,
+  bsc: `c → ц · Gajica (č ć š ž đ) oder ch, sh, zh, dj · lj, nj, dž/dzh`,
   mk: `c → ц · gj → ѓ · kj → ќ · dz → ѕ · lj, nj, dzh`,
   uz: `o' → ў · g' → ғ · q → қ · h → ҳ · e → э am Wortanfang`,
   ky: `ng/ñ → ң · ö/oe → ө · ü/ue → ү · e → э am Wortanfang`,

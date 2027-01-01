@@ -116,7 +116,7 @@ const EXAMPLES = {
   bg: ["Vsichki hora se razhdat svobodni i ravni po dostojnstvo i prava. Te sa nadareni s razum i syvest i sledva da se otnasyat pomezhdu si v dukh na bratstvo.",
        "Bylgarskiyat ezik e yuzhnoslavyanski ezik. Toj e oficialen ezik na Bylgariya i na Evropejskiya syyuz i se pishe s kirilica.",
        "Ygyl, kryv, shtastie, cvyat, yuli, yabylka, chas, zhaba."],
-  sr: ["Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Ona su obdarena razumom i svešću i treba jedni prema drugima da postupaju u duhu bratstva.",
+  bsc: ["Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Ona su obdarena razumom i svešću i treba jedni prema drugima da postupaju u duhu bratstva.",
        "Srpski je južnoslovenski jezik. Zvaničan je u Srbiji, a piše se ćirilicom i latinicom.",
        "Đak, šuma, čaj, ćup, žaba, džem, ljubav, njiva, in\\jekcija."],
   mk: ["Site čovečki suštestva se ragjaat slobodni i ednakvi po dostoinstvo i prava. Tie se obdareni so razum i sovest i treba da se odnesuvaat eden kon drug vo duhot na opšto čovečkata pripadnost.",

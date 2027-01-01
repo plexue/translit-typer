@@ -1,12 +1,12 @@
-# Serbisch und Bosnisch: Zeichenliste
+# Bosnisch, Serbisch, Kroatisch: Zeichenliste
 
-Stand: 06.12.2026; Angaben „heute“ am 08.12.2026 mit dem Code auf `main` (`de9e75d8`) abgeglichen. Status: bestätigt (Zeilen 1 bis 30 und Abschnitte B bis E am 06.12.2026 durchgegangen; Beispiele ohne Quellenangabe sind Annahmen). Gilt für `sr` und `bs` (gleiche Karte, siehe F3 in `serbisch-fragen.md`). Grundlage sind [Wikipedia en: Serbian Cyrillic alphabet](https://en.wikipedia.org/wiki/Serbian_Cyrillic_alphabet) (30 Buchstaben, vollständig gelesen), [mylanguages.org: Serbian Alphabet](https://mylanguages.org/serbian_alphabet.php) (30 Buchstaben, vollständig gelesen) und [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) (IPA, zuletzt für Montenegrinisch vollständig gelesen).
+Stand: 2027-01-01, übernommen aus `serbisch-zeichenliste.md` (Stand 06.12.2026; Angaben „heute“ am 08.12.2026 mit dem Code auf `main` (`de9e75d8`) abgeglichen, vor #479). Status: bestätigt (Zeilen 1 bis 30 und Abschnitte B bis E am 06.12.2026 durchgegangen; Beispiele ohne Quellenangabe sind Annahmen). Gilt für `bsc` (früher `sr` und `bs`, gleiche Karte, siehe F3 in `bsc-fragen.md`). Grundlage sind [Wikipedia en: Serbian Cyrillic alphabet](https://en.wikipedia.org/wiki/Serbian_Cyrillic_alphabet) (30 Buchstaben, vollständig gelesen), [mylanguages.org: Serbian Alphabet](https://mylanguages.org/serbian_alphabet.php) (30 Buchstaben, vollständig gelesen) und [Wikipedia en: Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) (IPA, zuletzt für Montenegrinisch vollständig gelesen).
 
 Die Spalte „Beispiel“ zeigt Eingabe → Ausgabe, je Zeile zwei bis drei. „(Omniglot)“ heißt: Wort und kyrillische Schreibung stehen im Beispieltext der Omniglot-Seite (Serbisch; dort in Kyrillisch und Latein). „(Wikipedia)“ heißt: Wort und kyrillische Schreibung stehen in der Wikipedia-Quelle. „(Annahme)“ bedeutet: Das Wort stammt nicht aus einer gelesenen Quelle und die Ausgabe ist mit einer Nachbildung der Regeln berechnet, nicht mit der Engine. „-“ heißt: Das Schema ändert die Eingabe nicht.
 
 IPA: Gaj's Latin alphabet (breite Werte), wie bei Montenegrinisch (Entscheidung S4). Die Wikipedia-Seite zu Serbisch nennt für ж, ч, џ, ш /ʐ/, /t͡ʂ/, /d͡ʐ/, /ʂ/ und für в /v/; mylanguages.org nennt /ʒ/, /tʃ/, /dʒ/, /ʃ/ und /ʋ/.
 
-Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Z1 bis Z7, Issue #323). „heute“ in der Begründung gibt den Stand der Karte `sr` an: `src/00-cyrillic-basis.js` (Blob `fca42519`) plus die Ergänzungen in `src/33b-slavic-q.js` (Blob `d924ba36`), `main` `de9e75d8` (08.12.2026).
+Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Z1 bis Z7, Issue #323). „heute“ in der Begründung gibt den Stand der Karte `sr` an: `src/00-cyrillic-basis.js` (Blob `fca42519`) plus die Ergänzungen in `src/33b-slavic-q.js` (Blob `d924ba36`), `main` `de9e75d8` (08.12.2026). Seit #479 steht die Karte als `bsc` in `src/00-cyrillic-basis.js` (`q w x y`, `tj`, `cj` eingeschlossen).
 
 ## A. Buchstaben
 

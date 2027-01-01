@@ -1,6 +1,6 @@
 # Schemaliste (Regionen, Schriftgruppen, Reihenfolge)
 
-Datum: 2026-12-24. Status: Entwurf. Bezug: SS-F15 in `docs/urs-allgemein/schema-struktur.md`, HS-W14 in `docs/urs-allgemein/hilfe-und-schema.md`, E12 in `docs/urs/editor/editor.md`. Ergänzt 2026-12-24: SL6 und Spalte Bezeichnung (Annahme).
+Datum: 2026-12-24. Status: Entwurf. Bezug: SS-F15 in `docs/urs-allgemein/schema-struktur.md`, HS-W14 in `docs/urs-allgemein/hilfe-und-schema.md`, E12 in `docs/urs/editor/editor.md`. Ergänzt 2026-12-24: SL6 und Spalte Bezeichnung (Annahme). Ergänzt 2027-01-01: SL8 (Annahme).
 
 Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scriptgroups.js` (Blob c726ec36), Stand `main` 5d0f6002. Ausschnitte (Codesuche am 2026-12-24): die 27 Dateien aus SL5. Nicht gelesen: der Kopf der Themendateien (Zeilen "Region" und "Schriftgruppe"), außer `docs/urs/lisu/lisu.md` (Ausschnitt). Bezeichnungen (SL6), gelesen am 2026-12-24 (Stand `main` b5af8692): vollständig `src/00-cyrillic-basis.js`, `src/01-indic.js`, `src/04-cyrillic-more.js`, `src/05-syllabic.js`, `src/07-kana.js`, `src/11-vai.js`, `src/12-bamum.js`, `src/13-osmanya.js`, `src/16-coptic.js`, `src/17-mende.js`, `src/19-meroitic.js`, `src/20-hieroglyphs.js`, `src/25-near-east.js`, `src/28-mongolian-yi.js`, `src/29-perso-arabic.js`, `src/30-historic-europe.js`, `src/32-cyrillic-kartvelian.js`, `src/33a-cyrillic-v65.js`; als Ausschnitt (Codesuche nach `label`) 50 weitere Dateien; nicht gelesen: `src/06-hangul.js`, `src/29d-perso-vowels.js`, `src/32b-montenegrin.js`, `src/33b-slavic-q.js`, `src/35l-hungarian-extra.js`, `src/35z-evenki.js`, `src/35z-khanty.js`, `src/36a-selkup.js`. Ein späteres Überschreiben von `label` in nicht gelesenen Dateien ist nicht ausgeschlossen.
 
@@ -11,10 +11,11 @@ Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scri
 | SL1 | Wo stehen Namen und Reihenfolge von Regionen und Schriftgruppen? | In dieser Datei, in den Tabellen "Regionen" und "Schriftgruppen". Der Generator schreibt daraus `regions` und `scriptGroups` im Manifest (SS-F15). | bestätigt (Nutzer, Option A) | 2026-12-24 |
 | SL2 | Wo steht die Reihenfolge der Schemata? | In der Tabelle "Schemata", einmal für beide Ansichten. Grundlage ist die Reihenfolge von `REGIONS`. Der Generator schreibt `schemes` in dieser Reihenfolge. | bestätigt (Nutzer, Option A) | 2026-12-24 |
 | SL3 | Woher kommen Region und Schriftgruppe je Schrift? | Aus dem Kopf der Themendatei (HS-W14). Die Spalten in der Tabelle "Schemata" sind Prüfwerte; ein Test vergleicht beides. | bestätigt (Nutzer, Option A) | 2026-12-24 |
-| SL4 | Inhalt der Tabellen | Aus dem Code übernommen: 14 Regionen, 20 Schriftgruppen, 212 Schemata. Nicht gegen die Themendateien geprüft. | Annahme | 2026-12-24 |
+| SL4 | Inhalt der Tabellen | Aus dem Code übernommen: 14 Regionen, 20 Schriftgruppen, 211 Schemata (nach SL8). Nicht gegen die Themendateien geprüft. | Annahme | 2026-12-24 |
 | SL5 | Welche Schemata ergänzen die Basisliste? | 31 Schemata, die 27 Quelldateien (`src/35a-` bis `src/35z-*`, `src/40f-texts-batak.js`) per `ids.push` ergänzen, dazu die Region "Phonetik" (`src/35a-xsampa.js`, `REGIONS.push`). Sie stehen am Ende ihrer Region, in der Ladereihenfolge der Dateinamen. | Annahme (Ausschnitte einer Codesuche am 2026-12-24) | 2026-12-24 |
 | SL6 | Woher kommt die Bezeichnung der Bestandsschriften? | Aus dem Code (`label` in `SCHEMES`), als Spalte "Bezeichnung" der Tabelle "Schemata". Der Generator schreibt sie als `label` der Manifest-Einträge ohne Schemadatei (SS-F34). Bei Ids mit Schemadatei muss das `label` der Schemadatei der Bezeichnung entsprechen. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
 | SL7 | Was geschieht mit `ar` (Buckwalter) und `arn`? | Arabisch: `ar` (Buckwalter) entfällt, `arn` (DIN 31635) heißt künftig `ar`. Bezug: A9 in `docs/urs/arabisch/arabisch-schema.md`. | Annahme | 2027-01-01 |
+| SL8 | Was geschieht mit `sr` und `bs`? | `sr` und `bs` entfallen als Ids. `bsc` (Bezeichnung „Bosnisch, Serbisch, Kroatisch“, Region „Balkan und Südeuropa“, Schriftgruppe „Kyrillisch“) steht an der Stelle von `sr`. Bezug: D8 in `docs/urs/varianten/varianten.md`, B3 bis B5 in `docs/urs/bsc/bsc.md`, Issue #479. | Annahme | 2027-01-01 |
 
 ## Regionen
 
@@ -85,197 +86,196 @@ Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scri
 | 19 | `myv` | Ersja (Mordwinisch) | Wolga und Ural | Kyrillisch |
 | 20 | `mdf` | Mokscha (Mordwinisch) | Wolga und Ural | Kyrillisch |
 | 21 | `bg` | Bulgarisch | Balkan und Südeuropa | Kyrillisch |
-| 22 | `sr` | Serbisch | Balkan und Südeuropa | Kyrillisch |
+| 22 | `bsc` | Bosnisch, Serbisch, Kroatisch | Balkan und Südeuropa | Kyrillisch |
 | 23 | `cnr` | Montenegrinisch | Balkan und Südeuropa | Kyrillisch |
 | 24 | `mk` | Makedonisch | Balkan und Südeuropa | Kyrillisch |
 | 25 | `el` | Neugriechisch | Balkan und Südeuropa | Griechisch |
-| 26 | `bs` | Bosnisch (Kyrillisch) | Balkan und Südeuropa | Kyrillisch |
-| 27 | `tsa` | Tsakonisch (Digraphen) | Balkan und Südeuropa | Griechisch |
-| 28 | `tsc` | Tsakonisch (Costakis) | Balkan und Südeuropa | Griechisch |
-| 29 | `aat` | Arvanitisch | Balkan und Südeuropa | Griechisch |
-| 30 | `pnt` | Pontisch | Balkan und Südeuropa | Griechisch |
-| 31 | `run` | Runen (Älteres Futhark) | Historisches Europa | Runen und Ogham |
-| 32 | `run2` | Runen (Jüngeres Futhark) | Historisches Europa | Runen und Ogham |
-| 33 | `fuh` | Runen (Angelsächsisches Futhorc) | Historisches Europa | Runen und Ogham |
-| 34 | `ogam` | Ogham | Historisches Europa | Runen und Ogham |
-| 35 | `got` | Gotisch | Historisches Europa | Antike und frühe Alphabete |
-| 36 | `ital` | Alt-Italisch (Etruskisch) | Historisches Europa | Antike und frühe Alphabete |
-| 37 | `glag` | Glagolitisch | Historisches Europa | Antike und frühe Alphabete |
-| 38 | `cu` | Altkirchenslawisch (Kirchenslawisch) | Historisches Europa | Kyrillisch |
-| 39 | `linb` | Linear B (Mykenisch) | Historisches Europa | Antike und frühe Alphabete |
-| 40 | `bsar` | Bosnisch-Arabisch (Arebica) | Historisches Europa | Arabische Schrift |
-| 41 | `bear` | Belarussisch-Arabisch (Kitab) | Historisches Europa | Arabische Schrift |
-| 42 | `shaw` | Shavian (Shaw-Alphabet, Englisch) | Historisches Europa | Weitere Schriften |
-| 43 | `hung` | Altungarisch (Rovás) | Historisches Europa | Runen und Ogham |
-| 44 | `todr` | Todhri (Albanisch) | Historisches Europa | Weitere Schriften |
-| 45 | `cprt` | Kyprische Silbenschrift | Historisches Europa | Antike und frühe Alphabete |
-| 46 | `ka` | Georgisch (Mchedruli) | Kaukasus | Georgisch und Armenisch |
-| 47 | `xmf` | Mingrelisch (Mchedruli) | Kaukasus | Georgisch und Armenisch |
-| 48 | `sva` | Swanisch (Mchedruli) | Kaukasus | Georgisch und Armenisch |
-| 49 | `hy` | Armenisch (phonetisch) | Kaukasus | Georgisch und Armenisch |
-| 50 | `ab` | Abchasisch | Kaukasus | Kyrillisch |
-| 51 | `abq` | Abasinisch (Abasa) | Kaukasus | Kyrillisch |
-| 52 | `ady` | Adygeisch | Kaukasus | Kyrillisch |
-| 53 | `kbd` | Kabardinisch | Kaukasus | Kyrillisch |
-| 54 | `ce` | Tschetschenisch | Kaukasus | Kyrillisch |
-| 55 | `inh` | Inguschisch | Kaukasus | Kyrillisch |
-| 56 | `av` | Awarisch | Kaukasus | Kyrillisch |
-| 57 | `dar` | Darginisch (Dargwa) | Kaukasus | Kyrillisch |
-| 58 | `lbe` | Lakisch | Kaukasus | Kyrillisch |
-| 59 | `lez` | Lesgisch | Kaukasus | Kyrillisch |
-| 60 | `agx` | Agulisch | Kaukasus | Kyrillisch |
-| 61 | `rut` | Rutulisch | Kaukasus | Kyrillisch |
-| 62 | `tab` | Tabasaranisch | Kaukasus | Kyrillisch |
-| 63 | `nog` | Nogaisch | Kaukasus | Kyrillisch |
-| 64 | `os` | Ossetisch | Kaukasus | Kyrillisch |
-| 65 | `krc` | Karatschai-Balkarisch | Kaukasus | Kyrillisch |
-| 66 | `kum` | Kumykisch | Kaukasus | Kyrillisch |
-| 67 | `kmr` | Kurdisch (Kyrillisch) | Kaukasus | Kyrillisch |
-| 68 | `az` | Aserbaidschanisch (Kyrillisch) | Kaukasus | Kyrillisch |
-| 69 | `tkr` | Tsachurisch | Kaukasus | Kyrillisch |
-| 70 | `ddo` | Tsesisch (Dido) | Kaukasus | Kyrillisch |
-| 71 | `kjj` | Chinalugisch (Kyrillisch) | Kaukasus | Kyrillisch |
-| 72 | `ani` | Andisch | Kaukasus | Kyrillisch |
-| 73 | `udi` | Udisch (Kyrillisch) | Kaukasus | Kyrillisch |
-| 74 | `ttt` | Tatisch und Juhuri (Dagestan-Kyrillisch) | Kaukasus | Kyrillisch |
-| 75 | `hyw` | Westarmenisch | Kaukasus | Georgisch und Armenisch |
-| 76 | `ar` | Arabisch, Umschrift (DIN 31635) | Naher Osten | Arabische Schrift |
-| 77 | `fa` | Persisch (Farsi) | Naher Osten | Arabische Schrift |
-| 78 | `ur` | Urdu | Naher Osten | Arabische Schrift |
-| 79 | `ps` | Paschto | Naher Osten | Arabische Schrift |
-| 80 | `ckb` | Kurdisch (Sorani) | Naher Osten | Arabische Schrift |
-| 81 | `he` | Hebräisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
-| 82 | `syr` | Syrisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
-| 83 | `thaa` | Thaana (Dhivehi) | Naher Osten | Weitere Schriften |
-| 84 | `sam` | Samaritanisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
-| 85 | `man` | Mandäisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
-| 86 | `phn` | Phönizisch | Naher Osten | Altorientalische Schriften |
-| 87 | `uga` | Ugaritisch | Naher Osten | Altorientalische Schriften |
-| 88 | `peo` | Altpersisch (Keilschrift) | Naher Osten | Altorientalische Schriften |
-| 89 | `ota` | Ottomanisch (Umschrift) | Naher Osten | Arabische Schrift |
-| 90 | `otm` | Ottomanisch (modernes Türkisch) | Naher Osten | Arabische Schrift |
-| 91 | `armi` | Imperial Aramaic (Reichsaramäisch) | Naher Osten | Hebräisch, Syrisch und Verwandte |
-| 92 | `sah` | Jakutisch (Sacha) | Sibirien | Kyrillisch |
-| 93 | `bua` | Burjatisch | Sibirien | Kyrillisch |
-| 94 | `tyv` | Tuwinisch | Sibirien | Kyrillisch |
-| 95 | `alt` | Altaisch | Sibirien | Kyrillisch |
-| 96 | `kjh` | Chakassisch | Sibirien | Kyrillisch |
-| 97 | `cjs` | Schorisch | Sibirien | Kyrillisch |
-| 98 | `evn` | Ewenkisch | Sibirien | Kyrillisch |
-| 99 | `ckt` | Tschuktschisch | Sibirien | Kyrillisch |
-| 100 | `yrk` | Nenzisch (Tundra) | Sibirien | Kyrillisch |
-| 101 | `kca` | Chantisch | Sibirien | Kyrillisch |
-| 102 | `mns` | Mansisch | Sibirien | Kyrillisch |
-| 103 | `sel` | Selkupisch | Sibirien | Kyrillisch |
-| 104 | `eve` | Ewenisch | Sibirien | Kyrillisch |
-| 105 | `gld` | Nanaisch | Sibirien | Kyrillisch |
-| 106 | `itl` | Itelmenisch | Sibirien | Kyrillisch |
-| 107 | `dlg` | Dolganisch | Sibirien | Kyrillisch |
-| 108 | `kpy` | Korjakisch | Sibirien | Kyrillisch |
-| 109 | `alr` | Alutorisch | Sibirien | Kyrillisch |
-| 110 | `niv` | Niwchisch | Sibirien | Kyrillisch |
-| 111 | `neg` | Negidalisch | Sibirien | Kyrillisch |
-| 112 | `ude` | Udegeisch (Petersburger Alphabet) | Sibirien | Kyrillisch |
-| 113 | `tof` | Tofalarisch | Sibirien | Kyrillisch |
-| 114 | `ess` | Zentralsibirisches Yupik (Tschaplino) | Sibirien | Kyrillisch |
-| 115 | `uz` | Usbekisch (Kyrillisch) | Zentralasien | Kyrillisch |
-| 116 | `kk` | Kasachisch | Zentralasien | Kyrillisch |
-| 117 | `ky` | Kirgisisch | Zentralasien | Kyrillisch |
-| 118 | `tg` | Tadschikisch | Zentralasien | Kyrillisch |
-| 119 | `tk` | Turkmenisch (Kyrillisch) | Zentralasien | Kyrillisch |
-| 120 | `kaa` | Karakalpakisch (Kyrillisch) | Zentralasien | Kyrillisch |
-| 121 | `ug` | Uigurisch (Kyrillisch) | Zentralasien | Kyrillisch |
-| 122 | `dng` | Dunganisch | Zentralasien | Kyrillisch |
-| 123 | `mn` | Mongolisch | Zentralasien | Kyrillisch |
-| 124 | `wbl` | Wachi (Kyrillisch) | Zentralasien | Kyrillisch |
-| 125 | `ugar` | Uigurisch (arabisch) | Zentralasien | Arabische Schrift |
-| 126 | `kkar` | Kasachisch, China (arabisch) | Zentralasien | Arabische Schrift |
-| 127 | `otk` | Alttürkisch (Orkhon) | Zentralasien | Runen und Ogham |
-| 128 | `ko` | Hangul (Koreanisch) | Ostasien | Koreanisch und Japanisch |
-| 129 | `hira` | Hiragana (Japanisch) | Ostasien | Koreanisch und Japanisch |
-| 130 | `kata` | Katakana (Japanisch) | Ostasien | Koreanisch und Japanisch |
-| 131 | `bopo` | Bopomofo (Zhuyin, aus Pinyin) | Ostasien | Bopomofo, Yi und Lisu |
-| 132 | `mnt` | Mongolisch (traditionell, vertikal) | Ostasien | Mongolisch und Phags-pa |
-| 133 | `mnc` | Mandschu (traditionell, vertikal) | Ostasien | Mongolisch und Phags-pa |
-| 134 | `sib` | Sibe (traditionell, vertikal) | Ostasien | Mongolisch und Phags-pa |
-| 135 | `tod` | Todo (Oiratisch, vertikal) | Ostasien | Mongolisch und Phags-pa |
-| 136 | `phags` | Phags-pa (tibetische Umschrift) | Ostasien | Mongolisch und Phags-pa |
-| 137 | `lisu` | Lisu (Fraser) | Ostasien | Bopomofo, Yi und Lisu |
-| 138 | `ii` | Yi (Nuosu) | Ostasien | Bopomofo, Yi und Lisu |
-| 139 | `xej` | Xiao'erjing (Pinyin) | Ostasien | Arabische Schrift |
-| 140 | `hi` | Hindi (Devanagari) | Südasien | Indische Schriften (Brahmi) |
-| 141 | `bn` | Bengalisch | Südasien | Indische Schriften (Brahmi) |
-| 142 | `pa` | Punjabi (Gurmukhi) | Südasien | Indische Schriften (Brahmi) |
-| 143 | `gu` | Gujarati | Südasien | Indische Schriften (Brahmi) |
-| 144 | `or` | Odia | Südasien | Indische Schriften (Brahmi) |
-| 145 | `ta` | Tamil | Südasien | Indische Schriften (Brahmi) |
-| 146 | `te` | Telugu | Südasien | Indische Schriften (Brahmi) |
-| 147 | `kn` | Kannada | Südasien | Indische Schriften (Brahmi) |
-| 148 | `ml` | Malayalam | Südasien | Indische Schriften (Brahmi) |
-| 149 | `si` | Singhalesisch (Sinhala) | Südasien | Indische Schriften (Brahmi) |
-| 150 | `bo` | Tibetisch (Wylie) | Südasien | Indische Schriften (Brahmi) |
-| 151 | `olck` | Ol Chiki (Santali) | Südasien | Weitere Schriften |
-| 152 | `mr` | Marathi | Südasien | Indische Schriften (Brahmi) |
-| 153 | `ne` | Nepalesisch | Südasien | Indische Schriften (Brahmi) |
-| 154 | `sa` | Sanskrit (Devanagari) | Südasien | Indische Schriften (Brahmi) |
-| 155 | `mai` | Maithili | Südasien | Indische Schriften (Brahmi) |
-| 156 | `doi` | Dogri (Devanagari) | Südasien | Indische Schriften (Brahmi) |
-| 157 | `hne` | Chhattisgarhi | Südasien | Indische Schriften (Brahmi) |
-| 158 | `anp` | Angika | Südasien | Indische Schriften (Brahmi) |
-| 159 | `as` | Assamesisch | Südasien | Indische Schriften (Brahmi) |
-| 160 | `sd` | Sindhi (Arabische Schrift) | Südasien | Arabische Schrift |
-| 161 | `pnb` | Shahmukhi (Punjabi) | Südasien | Arabische Schrift |
-| 162 | `mni` | Meetei Mayek (Manipuri) | Südasien | Indische Schriften (Brahmi) |
-| 163 | `ks` | Kaschmiri (arabisch) | Südasien | Arabische Schrift |
-| 164 | `new` | Newa (Nepal Bhasa) | Südasien | Indische Schriften (Brahmi) |
-| 165 | `lep` | Lepcha (Róng) | Südasien | Indische Schriften (Brahmi) |
-| 166 | `th` | Thai (Rota, QWERTY Farang) | Südostasien | Festlandsüdostasien |
-| 167 | `lo` | Laotisch (Rota) | Südostasien | Festlandsüdostasien |
-| 168 | `my` | Myanmar (Birmanisch) | Südostasien | Festlandsüdostasien |
-| 169 | `km` | Khmer | Südostasien | Festlandsüdostasien |
-| 170 | `tth` | Tai Tham (Lanna) | Südostasien | Festlandsüdostasien |
-| 171 | `ntl` | New Tai Lue (Tai Lü) | Südostasien | Festlandsüdostasien |
-| 172 | `vi` | Vietnamesisch (Telex) | Südostasien | Weitere Schriften |
-| 173 | `jv` | Javanisch (Hanacaraka) | Südostasien | Indonesische Schriften |
-| 174 | `ban` | Balinesisch | Südostasien | Indonesische Schriften |
-| 175 | `sun` | Sundanesisch | Südostasien | Indonesische Schriften |
-| 176 | `rej` | Rejang | Südostasien | Indonesische Schriften |
-| 177 | `bug` | Lontara (Bugis) | Südostasien | Indonesische Schriften |
-| 178 | `bay` | Baybayin (Tagalog) | Südostasien | Philippinische Schriften |
-| 179 | `hnn` | Hanunó'o (Mangyan) | Südostasien | Philippinische Schriften |
-| 180 | `buh` | Buhid (Mangyan) | Südostasien | Philippinische Schriften |
-| 181 | `tbw` | Tagbanwa | Südostasien | Philippinische Schriften |
-| 182 | `jawi` | Jawi (Malaiisch) | Südostasien | Arabische Schrift |
-| 183 | `pegj` | Pegon (Javanisch) | Südostasien | Arabische Schrift |
-| 184 | `pegs` | Pegon (Sundanesisch) | Südostasien | Arabische Schrift |
-| 185 | `thp` | Thai (Paiboon) | Südostasien | Festlandsüdostasien |
-| 186 | `bbc` | Batak (Toba) | Südostasien | Indonesische Schriften |
-| 187 | `tfng` | Tifinagh (Neo-Tifinagh) | Afrika | Nordafrika und Äthiopien |
-| 188 | `gez` | Ge'ez (Amharisch/Tigrinya) | Afrika | Nordafrika und Äthiopien |
-| 189 | `cop` | Koptisch | Afrika | Ägypten und Nubien |
-| 190 | `egy` | Ägyptische Hieroglyphen | Afrika | Ägypten und Nubien |
-| 191 | `mrc` | Meroitisch (Kursiv) | Afrika | Ägypten und Nubien |
-| 192 | `mrh` | Meroitisch (Hieroglyphen) | Afrika | Ägypten und Nubien |
-| 193 | `nko` | N'Ko (Manding) | Afrika | Neuere afrikanische Schriften |
-| 194 | `adlm` | Adlam (Fulfulde) | Afrika | Neuere afrikanische Schriften |
-| 195 | `vai` | Vai (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
-| 196 | `bam` | Bamum (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
-| 197 | `osm` | Osmanya (Somali) | Afrika | Neuere afrikanische Schriften |
-| 198 | `bass` | Bassa Vah (Bassa) | Afrika | Neuere afrikanische Schriften |
-| 199 | `gara` | Garay (Wolof) | Afrika | Neuere afrikanische Schriften |
-| 200 | `mnd` | Mende Kikakui | Afrika | Neuere afrikanische Schriften |
-| 201 | `med` | Medefaidrin | Afrika | Neuere afrikanische Schriften |
-| 202 | `wol` | Wolofal (Wolof) | Afrika | Arabische Schrift |
-| 203 | `hau` | Hausa Ajami | Afrika | Arabische Schrift |
-| 204 | `shi` | Berber, Tashelhit (arabisch) | Afrika | Arabische Schrift |
-| 205 | `sw` | Swahili Ajami (arabisch) | Afrika | Arabische Schrift |
-| 206 | `chr` | Cherokee (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 207 | `cr` | Cree (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 208 | `oj` | Ojibwe (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 209 | `iu` | Inuktitut (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
-| 210 | `dsrt` | Deseret | Nordamerika | Weitere Schriften |
-| 211 | `osge` | Osage | Nordamerika | Weitere Schriften |
-| 212 | `xs` | IPA (Eingabe in X-SAMPA) | Phonetik | Weitere Schriften |
+| 26 | `tsa` | Tsakonisch (Digraphen) | Balkan und Südeuropa | Griechisch |
+| 27 | `tsc` | Tsakonisch (Costakis) | Balkan und Südeuropa | Griechisch |
+| 28 | `aat` | Arvanitisch | Balkan und Südeuropa | Griechisch |
+| 29 | `pnt` | Pontisch | Balkan und Südeuropa | Griechisch |
+| 30 | `run` | Runen (Älteres Futhark) | Historisches Europa | Runen und Ogham |
+| 31 | `run2` | Runen (Jüngeres Futhark) | Historisches Europa | Runen und Ogham |
+| 32 | `fuh` | Runen (Angelsächsisches Futhorc) | Historisches Europa | Runen und Ogham |
+| 33 | `ogam` | Ogham | Historisches Europa | Runen und Ogham |
+| 34 | `got` | Gotisch | Historisches Europa | Antike und frühe Alphabete |
+| 35 | `ital` | Alt-Italisch (Etruskisch) | Historisches Europa | Antike und frühe Alphabete |
+| 36 | `glag` | Glagolitisch | Historisches Europa | Antike und frühe Alphabete |
+| 37 | `cu` | Altkirchenslawisch (Kirchenslawisch) | Historisches Europa | Kyrillisch |
+| 38 | `linb` | Linear B (Mykenisch) | Historisches Europa | Antike und frühe Alphabete |
+| 39 | `bsar` | Bosnisch-Arabisch (Arebica) | Historisches Europa | Arabische Schrift |
+| 40 | `bear` | Belarussisch-Arabisch (Kitab) | Historisches Europa | Arabische Schrift |
+| 41 | `shaw` | Shavian (Shaw-Alphabet, Englisch) | Historisches Europa | Weitere Schriften |
+| 42 | `hung` | Altungarisch (Rovás) | Historisches Europa | Runen und Ogham |
+| 43 | `todr` | Todhri (Albanisch) | Historisches Europa | Weitere Schriften |
+| 44 | `cprt` | Kyprische Silbenschrift | Historisches Europa | Antike und frühe Alphabete |
+| 45 | `ka` | Georgisch (Mchedruli) | Kaukasus | Georgisch und Armenisch |
+| 46 | `xmf` | Mingrelisch (Mchedruli) | Kaukasus | Georgisch und Armenisch |
+| 47 | `sva` | Swanisch (Mchedruli) | Kaukasus | Georgisch und Armenisch |
+| 48 | `hy` | Armenisch (phonetisch) | Kaukasus | Georgisch und Armenisch |
+| 49 | `ab` | Abchasisch | Kaukasus | Kyrillisch |
+| 50 | `abq` | Abasinisch (Abasa) | Kaukasus | Kyrillisch |
+| 51 | `ady` | Adygeisch | Kaukasus | Kyrillisch |
+| 52 | `kbd` | Kabardinisch | Kaukasus | Kyrillisch |
+| 53 | `ce` | Tschetschenisch | Kaukasus | Kyrillisch |
+| 54 | `inh` | Inguschisch | Kaukasus | Kyrillisch |
+| 55 | `av` | Awarisch | Kaukasus | Kyrillisch |
+| 56 | `dar` | Darginisch (Dargwa) | Kaukasus | Kyrillisch |
+| 57 | `lbe` | Lakisch | Kaukasus | Kyrillisch |
+| 58 | `lez` | Lesgisch | Kaukasus | Kyrillisch |
+| 59 | `agx` | Agulisch | Kaukasus | Kyrillisch |
+| 60 | `rut` | Rutulisch | Kaukasus | Kyrillisch |
+| 61 | `tab` | Tabasaranisch | Kaukasus | Kyrillisch |
+| 62 | `nog` | Nogaisch | Kaukasus | Kyrillisch |
+| 63 | `os` | Ossetisch | Kaukasus | Kyrillisch |
+| 64 | `krc` | Karatschai-Balkarisch | Kaukasus | Kyrillisch |
+| 65 | `kum` | Kumykisch | Kaukasus | Kyrillisch |
+| 66 | `kmr` | Kurdisch (Kyrillisch) | Kaukasus | Kyrillisch |
+| 67 | `az` | Aserbaidschanisch (Kyrillisch) | Kaukasus | Kyrillisch |
+| 68 | `tkr` | Tsachurisch | Kaukasus | Kyrillisch |
+| 69 | `ddo` | Tsesisch (Dido) | Kaukasus | Kyrillisch |
+| 70 | `kjj` | Chinalugisch (Kyrillisch) | Kaukasus | Kyrillisch |
+| 71 | `ani` | Andisch | Kaukasus | Kyrillisch |
+| 72 | `udi` | Udisch (Kyrillisch) | Kaukasus | Kyrillisch |
+| 73 | `ttt` | Tatisch und Juhuri (Dagestan-Kyrillisch) | Kaukasus | Kyrillisch |
+| 74 | `hyw` | Westarmenisch | Kaukasus | Georgisch und Armenisch |
+| 75 | `ar` | Arabisch, Umschrift (DIN 31635) | Naher Osten | Arabische Schrift |
+| 76 | `fa` | Persisch (Farsi) | Naher Osten | Arabische Schrift |
+| 77 | `ur` | Urdu | Naher Osten | Arabische Schrift |
+| 78 | `ps` | Paschto | Naher Osten | Arabische Schrift |
+| 79 | `ckb` | Kurdisch (Sorani) | Naher Osten | Arabische Schrift |
+| 80 | `he` | Hebräisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
+| 81 | `syr` | Syrisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
+| 82 | `thaa` | Thaana (Dhivehi) | Naher Osten | Weitere Schriften |
+| 83 | `sam` | Samaritanisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
+| 84 | `man` | Mandäisch | Naher Osten | Hebräisch, Syrisch und Verwandte |
+| 85 | `phn` | Phönizisch | Naher Osten | Altorientalische Schriften |
+| 86 | `uga` | Ugaritisch | Naher Osten | Altorientalische Schriften |
+| 87 | `peo` | Altpersisch (Keilschrift) | Naher Osten | Altorientalische Schriften |
+| 88 | `ota` | Ottomanisch (Umschrift) | Naher Osten | Arabische Schrift |
+| 89 | `otm` | Ottomanisch (modernes Türkisch) | Naher Osten | Arabische Schrift |
+| 90 | `armi` | Imperial Aramaic (Reichsaramäisch) | Naher Osten | Hebräisch, Syrisch und Verwandte |
+| 91 | `sah` | Jakutisch (Sacha) | Sibirien | Kyrillisch |
+| 92 | `bua` | Burjatisch | Sibirien | Kyrillisch |
+| 93 | `tyv` | Tuwinisch | Sibirien | Kyrillisch |
+| 94 | `alt` | Altaisch | Sibirien | Kyrillisch |
+| 95 | `kjh` | Chakassisch | Sibirien | Kyrillisch |
+| 96 | `cjs` | Schorisch | Sibirien | Kyrillisch |
+| 97 | `evn` | Ewenkisch | Sibirien | Kyrillisch |
+| 98 | `ckt` | Tschuktschisch | Sibirien | Kyrillisch |
+| 99 | `yrk` | Nenzisch (Tundra) | Sibirien | Kyrillisch |
+| 100 | `kca` | Chantisch | Sibirien | Kyrillisch |
+| 101 | `mns` | Mansisch | Sibirien | Kyrillisch |
+| 102 | `sel` | Selkupisch | Sibirien | Kyrillisch |
+| 103 | `eve` | Ewenisch | Sibirien | Kyrillisch |
+| 104 | `gld` | Nanaisch | Sibirien | Kyrillisch |
+| 105 | `itl` | Itelmenisch | Sibirien | Kyrillisch |
+| 106 | `dlg` | Dolganisch | Sibirien | Kyrillisch |
+| 107 | `kpy` | Korjakisch | Sibirien | Kyrillisch |
+| 108 | `alr` | Alutorisch | Sibirien | Kyrillisch |
+| 109 | `niv` | Niwchisch | Sibirien | Kyrillisch |
+| 110 | `neg` | Negidalisch | Sibirien | Kyrillisch |
+| 111 | `ude` | Udegeisch (Petersburger Alphabet) | Sibirien | Kyrillisch |
+| 112 | `tof` | Tofalarisch | Sibirien | Kyrillisch |
+| 113 | `ess` | Zentralsibirisches Yupik (Tschaplino) | Sibirien | Kyrillisch |
+| 114 | `uz` | Usbekisch (Kyrillisch) | Zentralasien | Kyrillisch |
+| 115 | `kk` | Kasachisch | Zentralasien | Kyrillisch |
+| 116 | `ky` | Kirgisisch | Zentralasien | Kyrillisch |
+| 117 | `tg` | Tadschikisch | Zentralasien | Kyrillisch |
+| 118 | `tk` | Turkmenisch (Kyrillisch) | Zentralasien | Kyrillisch |
+| 119 | `kaa` | Karakalpakisch (Kyrillisch) | Zentralasien | Kyrillisch |
+| 120 | `ug` | Uigurisch (Kyrillisch) | Zentralasien | Kyrillisch |
+| 121 | `dng` | Dunganisch | Zentralasien | Kyrillisch |
+| 122 | `mn` | Mongolisch | Zentralasien | Kyrillisch |
+| 123 | `wbl` | Wachi (Kyrillisch) | Zentralasien | Kyrillisch |
+| 124 | `ugar` | Uigurisch (arabisch) | Zentralasien | Arabische Schrift |
+| 125 | `kkar` | Kasachisch, China (arabisch) | Zentralasien | Arabische Schrift |
+| 126 | `otk` | Alttürkisch (Orkhon) | Zentralasien | Runen und Ogham |
+| 127 | `ko` | Hangul (Koreanisch) | Ostasien | Koreanisch und Japanisch |
+| 128 | `hira` | Hiragana (Japanisch) | Ostasien | Koreanisch und Japanisch |
+| 129 | `kata` | Katakana (Japanisch) | Ostasien | Koreanisch und Japanisch |
+| 130 | `bopo` | Bopomofo (Zhuyin, aus Pinyin) | Ostasien | Bopomofo, Yi und Lisu |
+| 131 | `mnt` | Mongolisch (traditionell, vertikal) | Ostasien | Mongolisch und Phags-pa |
+| 132 | `mnc` | Mandschu (traditionell, vertikal) | Ostasien | Mongolisch und Phags-pa |
+| 133 | `sib` | Sibe (traditionell, vertikal) | Ostasien | Mongolisch und Phags-pa |
+| 134 | `tod` | Todo (Oiratisch, vertikal) | Ostasien | Mongolisch und Phags-pa |
+| 135 | `phags` | Phags-pa (tibetische Umschrift) | Ostasien | Mongolisch und Phags-pa |
+| 136 | `lisu` | Lisu (Fraser) | Ostasien | Bopomofo, Yi und Lisu |
+| 137 | `ii` | Yi (Nuosu) | Ostasien | Bopomofo, Yi und Lisu |
+| 138 | `xej` | Xiao'erjing (Pinyin) | Ostasien | Arabische Schrift |
+| 139 | `hi` | Hindi (Devanagari) | Südasien | Indische Schriften (Brahmi) |
+| 140 | `bn` | Bengalisch | Südasien | Indische Schriften (Brahmi) |
+| 141 | `pa` | Punjabi (Gurmukhi) | Südasien | Indische Schriften (Brahmi) |
+| 142 | `gu` | Gujarati | Südasien | Indische Schriften (Brahmi) |
+| 143 | `or` | Odia | Südasien | Indische Schriften (Brahmi) |
+| 144 | `ta` | Tamil | Südasien | Indische Schriften (Brahmi) |
+| 145 | `te` | Telugu | Südasien | Indische Schriften (Brahmi) |
+| 146 | `kn` | Kannada | Südasien | Indische Schriften (Brahmi) |
+| 147 | `ml` | Malayalam | Südasien | Indische Schriften (Brahmi) |
+| 148 | `si` | Singhalesisch (Sinhala) | Südasien | Indische Schriften (Brahmi) |
+| 149 | `bo` | Tibetisch (Wylie) | Südasien | Indische Schriften (Brahmi) |
+| 150 | `olck` | Ol Chiki (Santali) | Südasien | Weitere Schriften |
+| 151 | `mr` | Marathi | Südasien | Indische Schriften (Brahmi) |
+| 152 | `ne` | Nepalesisch | Südasien | Indische Schriften (Brahmi) |
+| 153 | `sa` | Sanskrit (Devanagari) | Südasien | Indische Schriften (Brahmi) |
+| 154 | `mai` | Maithili | Südasien | Indische Schriften (Brahmi) |
+| 155 | `doi` | Dogri (Devanagari) | Südasien | Indische Schriften (Brahmi) |
+| 156 | `hne` | Chhattisgarhi | Südasien | Indische Schriften (Brahmi) |
+| 157 | `anp` | Angika | Südasien | Indische Schriften (Brahmi) |
+| 158 | `as` | Assamesisch | Südasien | Indische Schriften (Brahmi) |
+| 159 | `sd` | Sindhi (Arabische Schrift) | Südasien | Arabische Schrift |
+| 160 | `pnb` | Shahmukhi (Punjabi) | Südasien | Arabische Schrift |
+| 161 | `mni` | Meetei Mayek (Manipuri) | Südasien | Indische Schriften (Brahmi) |
+| 162 | `ks` | Kaschmiri (arabisch) | Südasien | Arabische Schrift |
+| 163 | `new` | Newa (Nepal Bhasa) | Südasien | Indische Schriften (Brahmi) |
+| 164 | `lep` | Lepcha (Róng) | Südasien | Indische Schriften (Brahmi) |
+| 165 | `th` | Thai (Rota, QWERTY Farang) | Südostasien | Festlandsüdostasien |
+| 166 | `lo` | Laotisch (Rota) | Südostasien | Festlandsüdostasien |
+| 167 | `my` | Myanmar (Birmanisch) | Südostasien | Festlandsüdostasien |
+| 168 | `km` | Khmer | Südostasien | Festlandsüdostasien |
+| 169 | `tth` | Tai Tham (Lanna) | Südostasien | Festlandsüdostasien |
+| 170 | `ntl` | New Tai Lue (Tai Lü) | Südostasien | Festlandsüdostasien |
+| 171 | `vi` | Vietnamesisch (Telex) | Südostasien | Weitere Schriften |
+| 172 | `jv` | Javanisch (Hanacaraka) | Südostasien | Indonesische Schriften |
+| 173 | `ban` | Balinesisch | Südostasien | Indonesische Schriften |
+| 174 | `sun` | Sundanesisch | Südostasien | Indonesische Schriften |
+| 175 | `rej` | Rejang | Südostasien | Indonesische Schriften |
+| 176 | `bug` | Lontara (Bugis) | Südostasien | Indonesische Schriften |
+| 177 | `bay` | Baybayin (Tagalog) | Südostasien | Philippinische Schriften |
+| 178 | `hnn` | Hanunó'o (Mangyan) | Südostasien | Philippinische Schriften |
+| 179 | `buh` | Buhid (Mangyan) | Südostasien | Philippinische Schriften |
+| 180 | `tbw` | Tagbanwa | Südostasien | Philippinische Schriften |
+| 181 | `jawi` | Jawi (Malaiisch) | Südostasien | Arabische Schrift |
+| 182 | `pegj` | Pegon (Javanisch) | Südostasien | Arabische Schrift |
+| 183 | `pegs` | Pegon (Sundanesisch) | Südostasien | Arabische Schrift |
+| 184 | `thp` | Thai (Paiboon) | Südostasien | Festlandsüdostasien |
+| 185 | `bbc` | Batak (Toba) | Südostasien | Indonesische Schriften |
+| 186 | `tfng` | Tifinagh (Neo-Tifinagh) | Afrika | Nordafrika und Äthiopien |
+| 187 | `gez` | Ge'ez (Amharisch/Tigrinya) | Afrika | Nordafrika und Äthiopien |
+| 188 | `cop` | Koptisch | Afrika | Ägypten und Nubien |
+| 189 | `egy` | Ägyptische Hieroglyphen | Afrika | Ägypten und Nubien |
+| 190 | `mrc` | Meroitisch (Kursiv) | Afrika | Ägypten und Nubien |
+| 191 | `mrh` | Meroitisch (Hieroglyphen) | Afrika | Ägypten und Nubien |
+| 192 | `nko` | N'Ko (Manding) | Afrika | Neuere afrikanische Schriften |
+| 193 | `adlm` | Adlam (Fulfulde) | Afrika | Neuere afrikanische Schriften |
+| 194 | `vai` | Vai (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
+| 195 | `bam` | Bamum (Silbenschrift) | Afrika | Neuere afrikanische Schriften |
+| 196 | `osm` | Osmanya (Somali) | Afrika | Neuere afrikanische Schriften |
+| 197 | `bass` | Bassa Vah (Bassa) | Afrika | Neuere afrikanische Schriften |
+| 198 | `gara` | Garay (Wolof) | Afrika | Neuere afrikanische Schriften |
+| 199 | `mnd` | Mende Kikakui | Afrika | Neuere afrikanische Schriften |
+| 200 | `med` | Medefaidrin | Afrika | Neuere afrikanische Schriften |
+| 201 | `wol` | Wolofal (Wolof) | Afrika | Arabische Schrift |
+| 202 | `hau` | Hausa Ajami | Afrika | Arabische Schrift |
+| 203 | `shi` | Berber, Tashelhit (arabisch) | Afrika | Arabische Schrift |
+| 204 | `sw` | Swahili Ajami (arabisch) | Afrika | Arabische Schrift |
+| 205 | `chr` | Cherokee (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 206 | `cr` | Cree (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 207 | `oj` | Ojibwe (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 208 | `iu` | Inuktitut (Silbenschrift) | Nordamerika | Silbenschriften Nordamerikas |
+| 209 | `dsrt` | Deseret | Nordamerika | Weitere Schriften |
+| 210 | `osge` | Osage | Nordamerika | Weitere Schriften |
+| 211 | `xs` | IPA (Eingabe in X-SAMPA) | Phonetik | Weitere Schriften |
 
 ## Offene Punkte
 

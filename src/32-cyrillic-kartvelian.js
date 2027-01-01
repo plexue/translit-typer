@@ -1,7 +1,7 @@
 /* ---------- Weitere kyrillische Schriften (v55 bis v59); Mingrelisch und Swanisch: 32a-kartvelian.js ---------- */
 Object.assign(SCHEMES, {
   /* Montenegrinisch: Serbisch plus ś → с́ und ź → з́ (c mit kombinierendem Akut U+0301) */
-  cnr: { group:"", label:"Montenegrinisch", map: Object.assign({}, SCHEMES.sr.map, {
+  cnr: { group:"", label:"Montenegrinisch", map: Object.assign({}, SCHEMES.bsc.map, {
     "ś":"с\u0301", "ź":"з\u0301" }) },
   /* Kirchenslawisch (Altkirchenslawisch), Frühkyrillisch in wissenschaftlicher Umschrift */
   cu: { group:"", label:"Altkirchenslawisch (Kirchenslawisch)", map: mk({

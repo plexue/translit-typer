@@ -1,6 +1,6 @@
-# Serbisch und Bosnisch: Fragen und Widersprüche
+# Bosnisch, Serbisch, Kroatisch: Fragen und Widersprüche
 
-Stand: 06.12.2026. Zu `serbisch.md` und `serbisch-zeichenliste.md`.
+Stand: 2027-01-01, übernommen aus `serbisch-fragen.md` (Stand 06.12.2026). Zu `bsc.md` und `bsc-zeichenliste.md`.
 
 ## Beantwortet
 

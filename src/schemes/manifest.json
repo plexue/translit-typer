@@ -148,8 +148,8 @@
       "builtin": true
     },
     {
-      "id": "sr",
-      "label": "Serbisch",
+      "id": "bsc",
+      "label": "Bosnisch, Serbisch, Kroatisch",
       "region": "Balkan und Südeuropa",
       "scriptGroup": "Kyrillisch",
       "builtin": true
@@ -173,13 +173,6 @@
       "label": "Neugriechisch",
       "region": "Balkan und Südeuropa",
       "scriptGroup": "Griechisch",
-      "builtin": true
-    },
-    {
-      "id": "bs",
-      "label": "Bosnisch (Kyrillisch)",
-      "region": "Balkan und Südeuropa",
-      "scriptGroup": "Kyrillisch",
       "builtin": true
     },
     {

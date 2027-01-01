@@ -149,8 +149,8 @@ test("Akzent: Schriften ausserhalb der Liste bleiben unveraendert (E13)", () => 
     ["myv", "a\u00b4", "\u0430\u00b4"],
     ["myv", "\u00e1", "\u00e1"],
     ["mdf", "a\u00b4", "\u0430\u00b4"],
-    ["sr", "a\u00b4", "\u0430\u00b4"],
-    ["sr", "\u00e1", "\u00e1"],
+    ["bsc", "a\u00b4", "\u0430\u00b4"],
+    ["bsc", "\u00e1", "\u00e1"],
   ]) {
     assert.ok(SCHEMES[id], id + ": Schema fehlt");
     assert.equal(SCHEMES[id].convert(input), expected, id + " | " + JSON.stringify(input));

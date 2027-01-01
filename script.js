@@ -157,7 +157,7 @@ function update() {
   bus.emit("render");
 }
 
-const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "sr": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddo": "ddo", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "bs": "bs", "sd": "sd", "pnb": "pa-Arab", "bsar": "bs-Arab", "bear": "be-Arab", "ar": "ar"};
+const LANG_TAG = {"ru": "ru", "be": "be", "uk": "uk", "bg": "bg", "bsc": "sr-Cyrl", "mk": "mk", "tt": "tt", "ba": "ba", "cv": "cv", "xal": "xal", "kv": "kv", "udm": "udm", "mhr": "mhr", "ab": "ab", "ady": "ady", "kbd": "kbd", "ce": "ce", "av": "av", "os": "os", "az": "az", "sah": "sah", "bua": "bua", "tyv": "tyv", "alt": "alt", "kjh": "kjh", "uz": "uz", "kk": "kk", "ky": "ky", "tg": "tg", "tk": "tk", "kaa": "kaa", "ug": "ug", "mn": "mn", "cnr": "cnr-Cyrl", "cu": "cu", "rue": "rue", "lez": "lez", "krc": "krc", "kum": "kum", "dng": "dng", "evn": "evn", "abq": "abq", "kmr": "kmr-Cyrl", "rsk": "rsk", "mrj": "mrj", "myv": "myv", "inh": "inh", "dar": "dar", "lbe": "lbe", "mdf": "mdf", "ckt": "ckt", "mol": "ro-Cyrl", "agx": "agx", "rut": "rut", "tab": "tab", "nog": "nog", "mr": "mr", "ne": "ne", "sa": "sa", "mai": "mai", "doi": "doi", "hne": "hne", "anp": "anp", "as": "as", "crh": "crh", "cjs": "cjs", "xmf": "xmf", "sva": "sva", "tkr": "tkr", "ddo": "ddo", "kjj": "kjj", "ani": "ani", "udi": "udi", "ttt": "ttt", "yrk": "yrk", "kca": "kca", "mns": "mns", "sel": "sel", "eve": "eve", "gld": "gld", "itl": "itl", "dlg": "dlg", "kpy": "kpy", "alr": "alr", "niv": "niv", "neg": "neg", "ude": "ude", "tof": "tof", "ess": "ess", "krl": "krl", "sjd": "sjd", "gag": "gag", "wbl": "wbl", "sd": "sd", "pnb": "pa-Arab", "bsar": "bs-Arab", "bear": "be-Arab", "ar": "ar"};
 function onLangChange() {
   langBtn.textContent = SCHEMES[lang.value].label;
   $("rules").dataset.lang = LANG_TAG[lang.value] || "";
@@ -386,6 +386,7 @@ let savedLang = null;
 try {
   savedLang = localStorage.getItem("translit.lang");
 } catch (e) {}
+if (savedLang === "sr" || savedLang === "bs") savedLang = "bsc";
 lang.value = SCHEMES[savedLang] ? savedLang : "ru";
 applyTheme();
 umschalten();
@@ -565,7 +566,7 @@ umschalten();
   "use strict";
   const ALIAS = {};
   const addAlias = (ids, words) => ids.split(" ").forEach(id => { ALIAS[id] = (ALIAS[id] || "") + " " + words; });
-  addAlias("ru be uk bg sr mk tt ba cv xal kv udm mhr ab ady ce os av kbd az sah bua tyv alt kjh uz kk ky tg tk kaa ug mn cnr cu rue rsk lez dar lbe agx rut tab nog crh cjs inh abq krc kum dng evn mrj myv mdf ckt kmr mol tkr ddd kjj ani udi ttt yrk kca mns sel eve gld itl dlg kpy alr niv neg ude tof ess krl sjd gag wbl bs", "kyrillisch kyrillische cyrillic");
+  addAlias("ru be uk bg bsc mk tt ba cv xal kv udm mhr ab ady ce os av kbd az sah bua tyv alt kjh uz kk ky tg tk kaa ug mn cnr cu rue rsk lez dar lbe agx rut tab nog crh cjs inh abq krc kum dng evn mrj myv mdf ckt kmr mol tkr ddd kjj ani udi ttt yrk kca mns sel eve gld itl dlg kpy alr niv neg ude tof ess krl sjd gag wbl", "kyrillisch kyrillische cyrillic");
   addAlias("mk", "mazedonisch");
   addAlias("cnr", "montenegrinisch crnogorski montenegro serbokroatisch"); addAlias("cu", "altkirchenslawisch kirchenslawisch church slavonic ocs altbulgarisch");
   addAlias("rue rsk", "rusinisch ruthenisch rusyn karpatenrusinisch pannonisch vojvodina"); addAlias("lez", "lesgisch lezgi lezgin dagestan");
@@ -588,7 +589,7 @@ umschalten();
   addAlias("ude", "udegeisch udege udihe primorje"); addAlias("tof", "tofalarisch tofa karagassisch irkutsk");
   addAlias("ess", "yupik jupik tschaplino chaplino eskimo tschukotka sibirisch"); addAlias("krl", "karelisch karelian karjalan tver karelien");
   addAlias("sjd", "kildinsamisch kildin saami sami lappisch kola murmansk"); addAlias("gag", "gagausisch gagauz moldau komrat");
-  addAlias("wbl", "wachi wakhi pamir tadschikistan"); addAlias("bs", "bosnisch bosnian bosanski bosnien serbokroatisch");
+  addAlias("wbl", "wachi wakhi pamir tadschikistan"); addAlias("bsc", "bosnisch bosnian bosanski bosnien serbokroatisch serbisch serbian srpski kroatisch croatian hrvatski");
   addAlias("abq", "abasinisch abaza abasa tscherkessien"); addAlias("krc", "karatschai balkarisch karachay balkar"); addAlias("kum", "kumykisch kumyk dagestan");
   addAlias("dng", "dunganisch dungan hui"); addAlias("evn", "ewenkisch evenki tungusisch"); addAlias("mrj", "bergmari hill mari mari");
   addAlias("myv", "ersja ersjanisch erzya mordwinisch mordwa"); addAlias("mdf", "mokscha moksha mordwinisch mordwa");
