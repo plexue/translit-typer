@@ -129,7 +129,7 @@ test("av: Gross- und Kleinschreibung der Digraphe", () => {
   ]);
 });
 
-test("av: kbd bleibt unveraendert (AV7), h ergibt dort weiter U+0445", () => {
-  assert.equal(SCHEMES.kbd.convert("h"), "\u0445");
+test("av: kbd hat eine eigene Karte (AV7), h ergibt dort U+0445 U+044C, bei av U+0433 U+044C", () => {
+  assert.equal(SCHEMES.kbd.convert("h"), "\u0445\u044c");
   assert.equal(SCHEMES.av.convert("h"), "\u0433\u044c");
 });
