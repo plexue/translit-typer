@@ -2,7 +2,7 @@
 const REGIONS = [
   { name:"Osteuropa",              ids:["ru","be","uk","rue","rsk","mol","crh","krl","sjd","gag"] },
   { name:"Wolga und Ural",         ids:["tt","ba","cv","xal","kv","udm","mhr","mrj","myv","mdf"] },
-  { name:"Balkan und Südeuropa",   ids:["bg","sr","cnr","mk","el","bs"] },
+  { name:"Balkan und Südeuropa",   ids:["bg","bsc","cnr","mk","el"] },
   { name:"Historisches Europa",    ids:["run","run2","fuh","ogam","got","ital","glag","cu","linb","bsar","bear"] },
   { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddo","kjj","ani","udi","ttt"] },
   { name:"Naher Osten",            ids:["ar","fa","ur","ps","ckb","he","syr","thaa","sam","man","phn","uga","peo"] },

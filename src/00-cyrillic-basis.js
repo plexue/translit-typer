@@ -9,6 +9,12 @@ const CYR = mk({
   ye:"е",je:"е" });
 const cyr = (extra) => Object.assign({}, CYR, extra);
 
+/* Eingaben q, w, x, y fuer bsc und mk (bsc.md B1, makedonisch.md K5). Nur ASCII, Zeichen als Codepoints. */
+const SLAV_QWXY = {
+  qu: "\u043a\u0432", q: "\u043a\u0432", w: "\u0432", x: "\u043a\u0441",
+  y: "\u0438", ya: "\u0458\u0430", ye: "\u0458\u0435", yi: "\u0458\u0438", yo: "\u0458\u043e", yu: "\u0458\u0443"
+};
+
 /* Das Feld "group" wird unten durch REGIONS überschrieben. */
 const SCHEMES = {
   ru: { group:"", label:"Russisch", map: mk({
@@ -35,9 +41,10 @@ const SCHEMES = {
     zh:"ж",kh:"х",ch:"ч",sh:"ш",sht:"щ",shch:"щ",
     yu:"ю",ya:"я",ju:"ю",ja:"я","'":"ь" })},
 
-  sr: { group:"", label:"Serbisch", map: mk({
+  bsc: { group:"", label:"Bosnisch, Serbisch, Kroatisch", map: mk(Object.assign({
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","ć":"ћ","š":"ш","ž":"ж","đ":"ђ",
-    ch:"ч",sh:"ш",zh:"ж",dj:"ђ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" })},
+    ch:"ч",sh:"ш",zh:"ж",dj:"ђ","dž":"џ",dzh:"џ",lj:"љ",nj:"њ" },
+    SLAV_QWXY, { tj: "\u045b", cj: "\u045b" })) },
 
   mk: { group:"", label:"Makedonisch", map: mk({
     g:"г",h:"х",i:"и",j:"ј",c:"ц","č":"ч","š":"ш","ž":"ж",

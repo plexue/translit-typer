@@ -25,6 +25,5 @@ Object.assign(EXAMPLES, {
   "sjd": ["Kīllt sām' kīll","Lovozero, Murmansk, Kola.","ā ǟ ē ī ō ū ä ë lh mh nh ng rh jh h x"],
   "gag": ["Gagauz, Komrat, Moldova.","Komrat, Chadyr-Lunga, Moldova.","ä ö ü dj dzh ç ş zh y j"],
   "wbl": ["x^ik zik","Pamir, Khorog, Badakhshan.","w g^ d^ t^ x^ d~ t~ zh~ ch~ j~ sh~ gh q h j dz ə yj"],
-  "bs": ["Bosna i Hercegovina, Sarajevo, Banja Luka.","Bosanski jezik se piše latinicom i ćirilicom.","č ć š ž đ dž lj nj"]
 });
 

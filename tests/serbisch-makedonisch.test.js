@@ -5,120 +5,63 @@ const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
 const { SCHEMES } = require(latest("engine"));
 
-const sr = (x) => SCHEMES.sr.convert(x);
-const bs = (x) => SCHEMES.bs.convert(x);
+const bsc = (x) => SCHEMES.bsc.convert(x);
 const mkc = (x) => SCHEMES.mk.convert(x);
 
-test("sr: Trenner, tj und cj, Aliase (S8, S9)", () => {
-  assert.equal(sr("nad\\\u017eiveti"), "\u043d\u0430\u0434\u0436\u0438\u0432\u0435\u0442\u0438");
-  assert.equal(sr("in\\jekcija"), "\u0438\u043d\u0458\u0435\u043a\u0446\u0438\u0458\u0430");
-  assert.equal(sr("c\\jelina"), "\u0446\u0458\u0435\u043b\u0438\u043d\u0430");
-  assert.equal(sr("t\\jelo"), "\u0442\u0458\u0435\u043b\u043e");
-  assert.equal(sr("cjelina"), "\u045b\u0435\u043b\u0438\u043d\u0430");
-  assert.equal(sr("tjup"), "\u045b\u0443\u043f");
-  assert.equal(sr("cjup"), "\u045b\u0443\u043f");
-  assert.equal(sr("notj"), "\u043d\u043e\u045b");
-  assert.equal(sr("Tjup"), "\u040b\u0443\u043f");
-  assert.equal(sr("TJUP"), "\u040b\u0423\u041f");
-  assert.equal(sr("djak"), "\u0452\u0430\u043a");
-  assert.equal(sr("chovek"), "\u0447\u043e\u0432\u0435\u043a");
-  assert.equal(sr("shuma"), "\u0448\u0443\u043c\u0430");
-  assert.equal(sr("zhena"), "\u0436\u0435\u043d\u0430");
-  assert.equal(sr("dzhep"), "\u045f\u0435\u043f");
-  assert.equal(sr("\u0107up"), "\u045b\u0443\u043f");
-  assert.equal(sr("sve\u0161\u0107u"), "\u0441\u0432\u0435\u0448\u045b\u0443");
+test("bsc: Trenner, tj und cj, Aliase (S8, S9)", () => {
+  assert.equal(bsc("nad\\\u017eiveti"), "\u043d\u0430\u0434\u0436\u0438\u0432\u0435\u0442\u0438");
+  assert.equal(bsc("in\\jekcija"), "\u0438\u043d\u0458\u0435\u043a\u0446\u0438\u0458\u0430");
+  assert.equal(bsc("c\\jelina"), "\u0446\u0458\u0435\u043b\u0438\u043d\u0430");
+  assert.equal(bsc("t\\jelo"), "\u0442\u0458\u0435\u043b\u043e");
+  assert.equal(bsc("cjelina"), "\u045b\u0435\u043b\u0438\u043d\u0430");
+  assert.equal(bsc("tjup"), "\u045b\u0443\u043f");
+  assert.equal(bsc("cjup"), "\u045b\u0443\u043f");
+  assert.equal(bsc("notj"), "\u043d\u043e\u045b");
+  assert.equal(bsc("Tjup"), "\u040b\u0443\u043f");
+  assert.equal(bsc("TJUP"), "\u040b\u0423\u041f");
+  assert.equal(bsc("djak"), "\u0452\u0430\u043a");
+  assert.equal(bsc("chovek"), "\u0447\u043e\u0432\u0435\u043a");
+  assert.equal(bsc("shuma"), "\u0448\u0443\u043c\u0430");
+  assert.equal(bsc("zhena"), "\u0436\u0435\u043d\u0430");
+  assert.equal(bsc("dzhep"), "\u045f\u0435\u043f");
+  assert.equal(bsc("\u0107up"), "\u045b\u0443\u043f");
+  assert.equal(bsc("sve\u0161\u0107u"), "\u0441\u0432\u0435\u0448\u045b\u0443");
 });
 
-test("sr: Digraphe in jeder Grossschreibung (M9)", () => {
-  assert.equal(sr("Ljubav"), "\u0409\u0443\u0431\u0430\u0432");
-  assert.equal(sr("LJUBAV"), "\u0409\u0423\u0411\u0410\u0412");
-  assert.equal(sr("lJudi"), "\u0409\u0443\u0434\u0438");
-  assert.equal(sr("nJiva"), "\u040a\u0438\u0432\u0430");
-  assert.equal(sr("NJIVA"), "\u040a\u0418\u0412\u0410");
-  assert.equal(sr("D\u017eep"), "\u040f\u0435\u043f");
-  assert.equal(sr("D\u017dEP"), "\u040f\u0415\u041f");
-  assert.equal(sr("d\u017dep"), "\u040f\u0435\u043f");
+test("bsc: Digraphe in jeder Grossschreibung (M9)", () => {
+  assert.equal(bsc("Ljubav"), "\u0409\u0443\u0431\u0430\u0432");
+  assert.equal(bsc("LJUBAV"), "\u0409\u0423\u0411\u0410\u0412");
+  assert.equal(bsc("lJudi"), "\u0409\u0443\u0434\u0438");
+  assert.equal(bsc("nJiva"), "\u040a\u0438\u0432\u0430");
+  assert.equal(bsc("NJIVA"), "\u040a\u0418\u0412\u0410");
+  assert.equal(bsc("D\u017eep"), "\u040f\u0435\u043f");
+  assert.equal(bsc("D\u017dEP"), "\u040f\u0415\u041f");
+  assert.equal(bsc("d\u017dep"), "\u040f\u0435\u043f");
 });
 
-test("sr: q, w, x, y und Grossschreibung (S6, M11 bis M13)", () => {
-  assert.equal(sr("quiz"), "\u043a\u0432\u0438\u0437");
-  assert.equal(sr("qatar"), "\u043a\u0432\u0430\u0442\u0430\u0440");
-  assert.equal(sr("faq"), "\u0444\u0430\u043a\u0432");
-  assert.equal(sr("web"), "\u0432\u0435\u0431");
-  assert.equal(sr("taxi"), "\u0442\u0430\u043a\u0441\u0438");
-  assert.equal(sr("yoga"), "\u0458\u043e\u0433\u0430");
-  assert.equal(sr("system"), "\u0441\u0438\u0441\u0442\u0435\u043c");
-  assert.equal(sr("hobby"), "\u0445\u043e\u0431\u0431\u0438");
-  assert.equal(sr("gym"), "\u0433\u0438\u043c");
-  assert.equal(sr("Yemen"), "\u0408\u0435\u043c\u0435\u043d");
-  assert.equal(sr("Quiz"), "\u041a\u0432\u0438\u0437");
-  assert.equal(sr("QUIZ"), "\u041a\u0412\u0418\u0417");
-  assert.equal(sr("Qatar"), "\u041a\u0432\u0430\u0442\u0430\u0440");
-  assert.equal(sr("QATAR"), "\u041a\u0412\u0410\u0422\u0410\u0420");
-  assert.equal(sr("Xerox"), "\u041a\u0441\u0435\u0440\u043e\u043a\u0441");
-  assert.equal(sr("XEROX"), "\u041a\u0421\u0415\u0420\u041e\u041a\u0421");
-  assert.equal(sr("Web"), "\u0412\u0435\u0431");
-  assert.equal(sr("WEB"), "\u0412\u0415\u0411");
-  assert.equal(sr("Yoga"), "\u0408\u043e\u0433\u0430");
-  assert.equal(sr("YOGA"), "\u0408\u041e\u0413\u0410");
-  assert.equal(sr("System"), "\u0421\u0438\u0441\u0442\u0435\u043c");
-  assert.equal(sr("SYSTEM"), "\u0421\u0418\u0421\u0422\u0415\u041c");
-});
-
-test("bs: Trenner, tj und cj, Aliase (S8, S9)", () => {
-  assert.equal(bs("nad\\\u017eiveti"), "\u043d\u0430\u0434\u0436\u0438\u0432\u0435\u0442\u0438");
-  assert.equal(bs("in\\jekcija"), "\u0438\u043d\u0458\u0435\u043a\u0446\u0438\u0458\u0430");
-  assert.equal(bs("c\\jelina"), "\u0446\u0458\u0435\u043b\u0438\u043d\u0430");
-  assert.equal(bs("t\\jelo"), "\u0442\u0458\u0435\u043b\u043e");
-  assert.equal(bs("cjelina"), "\u045b\u0435\u043b\u0438\u043d\u0430");
-  assert.equal(bs("tjup"), "\u045b\u0443\u043f");
-  assert.equal(bs("cjup"), "\u045b\u0443\u043f");
-  assert.equal(bs("notj"), "\u043d\u043e\u045b");
-  assert.equal(bs("Tjup"), "\u040b\u0443\u043f");
-  assert.equal(bs("TJUP"), "\u040b\u0423\u041f");
-  assert.equal(bs("djak"), "\u0452\u0430\u043a");
-  assert.equal(bs("chovek"), "\u0447\u043e\u0432\u0435\u043a");
-  assert.equal(bs("shuma"), "\u0448\u0443\u043c\u0430");
-  assert.equal(bs("zhena"), "\u0436\u0435\u043d\u0430");
-  assert.equal(bs("dzhep"), "\u045f\u0435\u043f");
-  assert.equal(bs("\u0107up"), "\u045b\u0443\u043f");
-  assert.equal(bs("sve\u0161\u0107u"), "\u0441\u0432\u0435\u0448\u045b\u0443");
-});
-
-test("bs: Digraphe in jeder Grossschreibung (M9)", () => {
-  assert.equal(bs("Ljubav"), "\u0409\u0443\u0431\u0430\u0432");
-  assert.equal(bs("LJUBAV"), "\u0409\u0423\u0411\u0410\u0412");
-  assert.equal(bs("lJudi"), "\u0409\u0443\u0434\u0438");
-  assert.equal(bs("nJiva"), "\u040a\u0438\u0432\u0430");
-  assert.equal(bs("NJIVA"), "\u040a\u0418\u0412\u0410");
-  assert.equal(bs("D\u017eep"), "\u040f\u0435\u043f");
-  assert.equal(bs("D\u017dEP"), "\u040f\u0415\u041f");
-  assert.equal(bs("d\u017dep"), "\u040f\u0435\u043f");
-});
-
-test("bs: q, w, x, y und Grossschreibung (S6, M11 bis M13)", () => {
-  assert.equal(bs("quiz"), "\u043a\u0432\u0438\u0437");
-  assert.equal(bs("qatar"), "\u043a\u0432\u0430\u0442\u0430\u0440");
-  assert.equal(bs("faq"), "\u0444\u0430\u043a\u0432");
-  assert.equal(bs("web"), "\u0432\u0435\u0431");
-  assert.equal(bs("taxi"), "\u0442\u0430\u043a\u0441\u0438");
-  assert.equal(bs("yoga"), "\u0458\u043e\u0433\u0430");
-  assert.equal(bs("system"), "\u0441\u0438\u0441\u0442\u0435\u043c");
-  assert.equal(bs("hobby"), "\u0445\u043e\u0431\u0431\u0438");
-  assert.equal(bs("gym"), "\u0433\u0438\u043c");
-  assert.equal(bs("Yemen"), "\u0408\u0435\u043c\u0435\u043d");
-  assert.equal(bs("Quiz"), "\u041a\u0432\u0438\u0437");
-  assert.equal(bs("QUIZ"), "\u041a\u0412\u0418\u0417");
-  assert.equal(bs("Qatar"), "\u041a\u0432\u0430\u0442\u0430\u0440");
-  assert.equal(bs("QATAR"), "\u041a\u0412\u0410\u0422\u0410\u0420");
-  assert.equal(bs("Xerox"), "\u041a\u0441\u0435\u0440\u043e\u043a\u0441");
-  assert.equal(bs("XEROX"), "\u041a\u0421\u0415\u0420\u041e\u041a\u0421");
-  assert.equal(bs("Web"), "\u0412\u0435\u0431");
-  assert.equal(bs("WEB"), "\u0412\u0415\u0411");
-  assert.equal(bs("Yoga"), "\u0408\u043e\u0433\u0430");
-  assert.equal(bs("YOGA"), "\u0408\u041e\u0413\u0410");
-  assert.equal(bs("System"), "\u0421\u0438\u0441\u0442\u0435\u043c");
-  assert.equal(bs("SYSTEM"), "\u0421\u0418\u0421\u0422\u0415\u041c");
+test("bsc: q, w, x, y und Grossschreibung (S6, M11 bis M13)", () => {
+  assert.equal(bsc("quiz"), "\u043a\u0432\u0438\u0437");
+  assert.equal(bsc("qatar"), "\u043a\u0432\u0430\u0442\u0430\u0440");
+  assert.equal(bsc("faq"), "\u0444\u0430\u043a\u0432");
+  assert.equal(bsc("web"), "\u0432\u0435\u0431");
+  assert.equal(bsc("taxi"), "\u0442\u0430\u043a\u0441\u0438");
+  assert.equal(bsc("yoga"), "\u0458\u043e\u0433\u0430");
+  assert.equal(bsc("system"), "\u0441\u0438\u0441\u0442\u0435\u043c");
+  assert.equal(bsc("hobby"), "\u0445\u043e\u0431\u0431\u0438");
+  assert.equal(bsc("gym"), "\u0433\u0438\u043c");
+  assert.equal(bsc("Yemen"), "\u0408\u0435\u043c\u0435\u043d");
+  assert.equal(bsc("Quiz"), "\u041a\u0432\u0438\u0437");
+  assert.equal(bsc("QUIZ"), "\u041a\u0412\u0418\u0417");
+  assert.equal(bsc("Qatar"), "\u041a\u0432\u0430\u0442\u0430\u0440");
+  assert.equal(bsc("QATAR"), "\u041a\u0412\u0410\u0422\u0410\u0420");
+  assert.equal(bsc("Xerox"), "\u041a\u0441\u0435\u0440\u043e\u043a\u0441");
+  assert.equal(bsc("XEROX"), "\u041a\u0421\u0415\u0420\u041e\u041a\u0421");
+  assert.equal(bsc("Web"), "\u0412\u0435\u0431");
+  assert.equal(bsc("WEB"), "\u0412\u0415\u0411");
+  assert.equal(bsc("Yoga"), "\u0408\u043e\u0433\u0430");
+  assert.equal(bsc("YOGA"), "\u0408\u041e\u0413\u0410");
+  assert.equal(bsc("System"), "\u0421\u0438\u0441\u0442\u0435\u043c");
+  assert.equal(bsc("SYSTEM"), "\u0421\u0418\u0421\u0422\u0415\u041c");
 });
 
 test("mk: gj, kj, dz, Trenner, zusaetzliche Eingaben (K6, K7)", () => {
