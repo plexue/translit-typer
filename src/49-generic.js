@@ -48,7 +48,7 @@ const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "
 const TW_BEFORE = /[\p{L}\p{M}'`\\]/u;
 const TW_END = /^(?:an|in|un)(?![\p{L}\p{M}'`\\])/iu;
 const TW_END_ARN = /^(?:an|in|un)(?![\p{L}\p{M}\p{N}'`\u02BB\u02BC\u02BE\u02BF\\_-])/iu;
-const TANWIN_END = { fa: TW_END, ur: TW_END, ps: TW_END, ckb: TW_END, arn: TW_END_ARN };
+const TANWIN_END = { fa: TW_END, ur: TW_END, ps: TW_END, ckb: TW_END, ar: TW_END_ARN };
 function plusToSeparator(text, id) {
   if (text.indexOf("+") < 0 || PLUS_OWN.has(id)) return text;
   const tw = TANWIN_END[id];
