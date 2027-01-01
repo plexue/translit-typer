@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z3 (Status), ER-Z4, ER-Z5, ER-Z6, ER-Z7, ER-Z8, ER-Z9, ER-Z10, ER-Z11, ER-Z12, ER-Z13, ER-Z14, ER-Z15, ER-Z16 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z3 (Status), ER-Z4, ER-Z5, ER-Z6, ER-Z7, ER-Z8, ER-Z9, ER-Z10, ER-Z11, ER-Z12, ER-Z13, ER-Z14, ER-Z15, ER-Z16, ER-Z17 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -67,6 +67,7 @@ Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zu
 | ER-Z14 | Schemata mit eigenen Ziffern, die sie heute unverändert lassen (ER-K1): Umstellen? | Ja, alle. Betroffen sind `hi`, `bn`, `pa`, `gu`, `or`, `ta`, `te`, `kn`, `ml`, `mr`, `ne`, `sa`, `mai`, `doi`, `hne`, `anp`, `as`, `new`, `si`, `th` und `lo`. Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Dezimalziffer der Schrift, `#` davor die westliche, auch wo im Alltag westliche Ziffern üblich sind (Hindi, Tamil, Telugu, Thai). `ks`, `kkar`, `shi` und `sw` regeln ER-Z10 bis ER-Z13, `ugar` bleibt bei ASCII (ER-K4). Schriften mit mehreren Ziffernformen regelt ER-Z5. | bestätigt (Nutzer) | 2027-01-01 |
 | ER-Z15 | Paiboon-Eingaben (`thp`, künftig `lo` und `km`): Tonziffer oder ER-Z1? | Eine Ziffer 1 bis 5 direkt hinter einer Silbe ergibt das Tonzeichen (`docs/urs/thai/thai.md` E10). Jede andere ASCII-Ziffer ergibt die Ziffer der Schrift (thai.md E12, ER-Z1), `#` davor die westliche. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | ER-Z16 | Thai, Rota (`th`): Gilt ER-Z14 trotz der unveränderten Rota-Belegung in `docs/urs/thai/thai.md`? | Ja. ER-Z14 gilt für `th`: Eine ASCII-Ziffer ergibt die Thai-Ziffer, `#` davor die westliche. Die Aussage in `thai.md`, die Rota-Belegung bleibe unverändert, gilt für Ziffern nicht; die Kopfzeile von `thai.md` ist anzupassen. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| ER-Z17 | Paiboon-Eingaben: `#` hinter einem Buchstaben und vor einer Ziffer (zum Beispiel `am#2`)? | Ein `#` unmittelbar hinter einem Buchstaben bleibt Zählzeichen oder Umschalter (`docs/urs/thai/thai.md` E13, E23, E24, E43); eine Ziffer danach ist die Tonziffer nach ER-Z15. Das Präfix `#` für westliche Ziffern (ER-Z1, ER-Z3) gilt dort nur am Wortanfang, nach Leerzeichen oder nach einem Nicht-Buchstaben. Eine westliche Ziffer direkt hinter einer Silbe schreibt man mit Trenner (`-#1`). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
 ### Bestandsaufnahme der Ziffern (Code, Stand 2026-12-08)
 
@@ -138,6 +139,6 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-Z4: Bestätigt am 2027-01-01.
 - ER-Z5: Bestätigt am 2027-01-01 (Jawi; andere Schemata mit mehreren Ziffernformen nicht geprüft).
 - ER-Z6: Bestätigt am 2027-01-01.
-- ER-Z15, offen: die Kopfzeile von `docs/urs/thai/thai.md` ist an ER-Z16 anzupassen; `#` hinter einem Konsonanten und vor einer Ziffer (zum Beispiel `k#1`) in `thp`, `lo` und `km`; Ziffern bei Ahom; `docs/urs/thai/thai.md` ab E66 nicht gelesen.
+- ER-Z15, offen: die Kopfzeile von `docs/urs/thai/thai.md` ist an ER-Z16 anzupassen; Ziffern bei Ahom; `docs/urs/thai/thai.md` ab E66 nicht gelesen.
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.
