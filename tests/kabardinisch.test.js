@@ -59,4 +59,7 @@ test("kbd: Grossschreibung bei mehrzeichiger Ausgabe (K18)", () => {
   assert.equal(cv("GH"), "\u0413\u042a");
   assert.equal(cv("Gha"), "\u0413\u044a\u044d");
   assert.equal(cv("GHA"), "\u0413\u042a\u042d");
+  assert.equal(cv("H"), "\u0425\u042c");
+  assert.equal(cv("Q"), "\u041a\u042a");
+  assert.equal(cv("H A"), "\u0425\u042c \u042d");
 });
