@@ -325,8 +325,7 @@
       "id": "xmf",
       "label": "Mingrelisch (Mchedruli)",
       "region": "Kaukasus",
-      "scriptGroup": "Georgisch und Armenisch",
-      "builtin": true
+      "scriptGroup": "Georgisch und Armenisch"
     },
     {
       "id": "sva",
