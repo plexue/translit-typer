@@ -14,13 +14,13 @@ Stand: 2027-01-01. Issue #206, Meilenstein 1.8.5. Status je Eintrag: Entwurf, be
 |---|---|---|---|---|
 | P1 | Gilt Arabizi in Persisch (`fa`)? | Ja, als zusätzliche, immer gültige Eingabe ohne Schalter, wie bei `ar` (Arabisch-URS A2): Ziffern innerhalb eines Wortes sind Buchstaben, reine Zahlen ergeben nach ER-Z1 die Ziffern der Schrift. Die Ziffern regelt P2. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | P2 | Welche Arabizi-Ziffern gelten in Persisch (`fa`) innerhalb eines Wortes? | Die Tabelle der Arabisch-URS (`docs/urs/arabisch/arabisch-schema.md`, Abschnitt B): `2` löst alle Hamza-Regeln aus (`docs/urs/hamza/hamza.md`, HZ-F1), `3` ع, `3'` غ, `5` خ, `6` ط, `6'` ظ, `7` ح, `9` ص, `9'` ض. `8` und `4` gelten nicht. پ چ ژ گ bleiben bei `p`, `ch`, `zh`, `g` wie heute. | bestätigt (Nutzer, Option A; `2` geändert am 2027-01-01: Ja) | 2027-01-01 |
-| P3 | Gilt Arabizi in Urdu (`ur`), Paschto (`ps`) und Sorani (`ckb`)? | Ja, zusätzlich und ohne Schalter wie in `fa` (P1, P2): Ziffern im Wort sind Buchstaben nach der Tabelle P2, reine Zahlen bleiben Ziffern. In `ur` löst `2` die Hamza-Regeln aus (`docs/urs/hamza/hamza.md`, HZ-U5). In `ckb` ergibt `2` ء (nicht ئ wie der Apostroph); in `ps` bleibt `2` vorerst ء. Arabizi in `sd` und `pnb`: siehe docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md (S1); in `bsar` und `bear` bleibt es offen (Issue #194). | bestätigt (Nutzer, Option A; `2` in `ckb`: Option B; `2` in `ur` geändert am 2027-01-01: Ja) | 2027-01-01 |
+| P3 | Gilt Arabizi in Urdu (`ur`), Paschto (`ps`) und Sorani (`ckb`)? | Ja, zusätzlich und ohne Schalter wie in `fa` (P1, P2): Ziffern im Wort sind Buchstaben nach der Tabelle P2, reine Zahlen bleiben Ziffern. In `ur` und `ps` löst `2` die Hamza-Regeln aus (`docs/urs/hamza/hamza.md`, HZ-U5 und HZ-P2). In `ckb` ergibt `2` ء (nicht ئ wie der Apostroph). Arabizi in `sd` und `pnb`: siehe docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md (S1); in `bsar` und `bear` bleibt es offen (Issue #194). | bestätigt (Nutzer, Option A; `2` in `ckb`: Option B; `2` in `ur` und `ps` geändert am 2027-01-01: Ja) | 2027-01-01 |
 | P4 | Wie wird das Ezafe in Persisch (`fa`) nach stummem ه geschrieben? | `-ye` nach einem Wort auf ه ergibt ه plus U+0654 (هٔ), mit und ohne Vokalzeichen; `-e` nach stummem ه bleibt wie bisher. Urdu: siehe docs/urs/urdu/urdu.md (U1). | bestätigt (Nutzer, Option A; Eingabe: Option B) | 2027-01-01 |
 
 ## Offene Punkte
 
 - Widersprüche zwischen Arabisch-URS und Code bei Arabizi `8`, `7'` und `x` (`docs/urs/arabisch/arabisch-schema.md`, Abschnitt B); sie betreffen `ar`, nicht `fa`.
-- Code: Arabizi ist in `fa` mit #206 und in `ur`, `ps` und `ckb` mit #1062 umgesetzt. Arabizi `2` als Hamza-Auslöser in `fa` und `ur`: noch nicht umgesetzt (siehe `docs/urs/hamza/hamza.md`).
+- Code: Arabizi ist in `fa` mit #206 und in `ur`, `ps` und `ckb` mit #1062 umgesetzt. Arabizi `2` als Hamza-Auslöser in `fa`, `ur` und `ps`: noch nicht umgesetzt (siehe `docs/urs/hamza/hamza.md`).
 
 ## Quellen (Lesestand 2027-01-01)
 
