@@ -331,8 +331,7 @@
       "id": "sva",
       "label": "Swanisch (Mchedruli)",
       "region": "Kaukasus",
-      "scriptGroup": "Georgisch und Armenisch",
-      "builtin": true
+      "scriptGroup": "Georgisch und Armenisch"
     },
     {
       "id": "hy",

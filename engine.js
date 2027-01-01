@@ -6184,8 +6184,8 @@ const SCHEMA_ORDNER = "src/schemes/";
 const geladeneSchemas = new Map();
 let schemaManifest = null;
 
-/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94; docs/urs/lisu/lisu.md E12; docs/urs/westarmenisch/westarmenisch.md W16; docs/urs/georgisch/georgisch.md G11; docs/urs/mingrelisch/mingrelisch.md M7); armi bleibt im Code */
-const SCHEMA_AUS_DATEI = ["uk", "thaa", "lisu", "hyw", "hy", "ka", "xmf"];
+/* Schriften, die aus der Schemadatei laden und den Code-Eintrag ersetzen (E87, E88, E94; docs/urs/lisu/lisu.md E12; docs/urs/westarmenisch/westarmenisch.md W16; docs/urs/georgisch/georgisch.md G11; docs/urs/mingrelisch/mingrelisch.md M7; docs/urs/swanisch/swanisch.md S16); armi bleibt im Code */
+const SCHEMA_AUS_DATEI = ["uk", "thaa", "lisu", "hyw", "hy", "ka", "xmf", "sva"];
 
 function schemaAusDatei(id) {
   return SCHEMA_AUS_DATEI.includes(id);
