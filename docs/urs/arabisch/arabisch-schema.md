@@ -27,6 +27,7 @@ Stand: 03.12.2026. Issue #205, Meilenstein 1.8.5. Status je Zeile: Entwurf, best
 | A9 | Buckwalter entfällt ersatzlos, es gibt keine Variante dafür. Das Schema `arn` (DIN 31635) heißt künftig `ar`; das bisherige `ar` (Buckwalter) entfällt. Die Eingabe bleibt die von A1 (DMG/DIN 31635 mit ASCII-Kürzeln). | bestätigt (Nutzer, Option A) | 01.01.2027 |
 | A10 | Satzzeichen: `,` `;` `?` ergeben ، ؛ ؟. Ein Backslash davor unterdrückt die Umwandlung (`\,` ergibt `,`, `\;` ergibt `;`, `\?` ergibt `?`). Die Regel gilt für alle arabischen Schemata (Issue #346). | bestätigt (Nutzer, Option A) | 01.01.2027 |
 | A11 | Umfang von A10: Alle Schemata mit Ausgabe in arabischer Schrift, also die Gruppe "Arabische Schrift" (`ar`, `fa`, `ur`, `ps`, `ckb`, `sd`, `pnb`, `bsar`, `bear`) und `ugar`, `kkar`, `shi`, `ks`, `sw`, `xej`, Wolofal (`wol`), Hausa-Ajami (`hau`), Osmanisch, Jawi und Pegon, Kitab und Arebica. Der Code setzt A10 noch nicht überall um (Issue #346). | bestätigt (Nutzer, Option A) | 01.01.2027 |
+| A12 | Jawi und Pegon: `,` `;` `?` ergeben wie in A10 ، ؛ ؟, in allen Varianten. Die bisherige Ausgabe ⹁ ⁏ ؟ der Jawi-Variante mit westlichen Ziffern entfällt. Der Backslash davor unterdrückt die Umwandlung wie in A10 (Issue #346). | bestätigt (Nutzer) | 01.01.2027 |
 
 ## B. Konsonanten
 
@@ -111,4 +112,3 @@ Sonnenbuchstaben (14): ت ث د ذ ر ز س ش ص ض ط ظ ل ن.
 - Meilenstein von Issue #205: 1.8.5 (am 03.12.2026 bestätigt, passt zu A7).
 - Persisch: Arabizi (Issue #206).
 - Annahmen aus A4, A6, D, E7 und E8 sind noch nicht bestätigt.
-- Jawi (Variante mit westlichen Ziffern) erzeugt im Code ⹁ ⁏ ؟ statt ، ؛ ؟; ob A10 dort gilt, ist nicht entschieden (Issue #346).
