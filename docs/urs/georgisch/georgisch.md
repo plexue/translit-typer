@@ -1,6 +1,6 @@
 # Georgisch (Mchedruli)
 
-Stand: 2026-12-31 (G3 bestätigt, G9 und G6 ergänzt, Kopf und Beispiele ergänzt, 2026-12-31; zuvor 2026-12-18). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2026-12-31 (Kopfzeile Groß- und Kleinschreibung, G10, 2026-12-31; G3 bestätigt, G9 und G6 ergänzt, Kopf und Beispiele ergänzt, 2026-12-31; zuvor 2026-12-18). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
 
 Schema-Id: `ka` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`).
 Verwandte Themen: `docs/urs/mingrelisch/mingrelisch.md` (`xmf`), `docs/urs/swanisch/swanisch.md` (`sva`).
@@ -12,6 +12,7 @@ Verwandte Themen: `docs/urs/mingrelisch/mingrelisch.md` (`xmf`), `docs/urs/swani
 - Region: Kaukasus
 - Schriftgruppe: Georgisch und Armenisch
 - Richtung: links-nach-rechts
+- Groß- und Kleinschreibung: keine
 - Anführungszeichen: `„` `“`
 
 ## Ist-Stand
@@ -36,6 +37,7 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/32a-kartvelian.js`
 | G7 | Welche IPA gilt in der Zeichenliste? | Option A: Wikipedia (Georgian scripts) ist Grundlage, mit den Schreibweisen aus ZL-Z11 (eckige Klammern, Bogen bei Affrikaten, `ɡ` U+0261). Die Aspiration steht als `[tʰ]`, wie im Omniglot-Beispielsatz. Abweichungen von EURPhon stehen in den Hinweisen. | bestätigt (Nutzer, Option A) | 2026-12-18 |
 | G8 | Ergibt `c` allein ც? | Ja. `c'` bleibt წ (G4). | bestätigt (Nutzer) | 2026-12-18 |
 | G9 | Welche Anführungszeichen hat `ka`? | „ (U+201E) öffnend und “ (U+201C) schließend (Microsoft, Georgian Style Guide; Wikipedia, Quotation mark). Gilt, sobald `ka` eine Schemadatei hat (AZ12). | Annahme (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
+| G10 | Kopfzeile "Groß- und Kleinschreibung"? | Wert "keine" (ergibt `noCase: true`, SS-F51, HS-W14). Das Feld im Schema folgt aus G3 und dieser Zeile. | Annahme (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 
 ## Hinweise
 
