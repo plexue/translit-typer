@@ -46,6 +46,22 @@ test("hy: Grossform von \u0587, ganzes Wort und Wortende (A13, A22)", async () =
   assert.equal(convert("mijev", "hy"), "\u0574\u056b\u057b\u0587");
 });
 
+test("hy: behauchte Laute, c und c', Rueckfall von ye und vo, eh und oh am Wortanfang (A9, A10, A11, A12)", async () => {
+  schemaCacheLeeren();
+  await schemaBereit("hy", () => Promise.resolve(hyJson));
+  assert.equal(convert("t'a", "hy"), "\u0569\u0561");
+  assert.equal(convert("p'a", "hy"), "\u0583\u0561");
+  assert.equal(convert("k'a", "hy"), "\u0584\u0561");
+  assert.equal(convert("ts'a", "hy"), "\u0581\u0561");
+  assert.equal(convert("ch'a", "hy"), "\u0579\u0561");
+  assert.equal(convert("ca", "hy"), "\u056e\u0561");
+  assert.equal(convert("c'a", "hy"), "\u0581\u0561");
+  assert.equal(convert("aye", "hy"), "\u0561\u0575\u0565");
+  assert.equal(convert("avo", "hy"), "\u0561\u057e\u0578");
+  assert.equal(convert("eh", "hy"), "\u0567");
+  assert.equal(convert("oh", "hy"), "\u0585");
+});
+
 test("hy: \u00f6 und \u00fc, Punkt und Ziffern (A18, A19, A23)", async () => {
   schemaCacheLeeren();
   await schemaBereit("hy", () => Promise.resolve(hyJson));
