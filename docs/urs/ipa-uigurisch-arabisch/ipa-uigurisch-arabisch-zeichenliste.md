@@ -51,6 +51,6 @@ Die Ausgaben bei „Beispiel“ hat Perplexity mit einem Nachbau von `ugWord` be
 | 32 | ي | [j] | `y` | heute `y` → ي; Wikipedia 32 | `Yüsüp` → يۈسۈپ (Wikipedia) | Entwurf (2026-12-08) |
 | 33 | ئ | [ʔ] | automatisch vor Vokal am Wortanfang und nach Vokal; `\` unterdrückt es | heute `a` am Wortanfang → ئا; Wikipedia (Anmerkung zu ئ), r12a (Hamza auf Zahn) | `irade` → ئىرادە (r12a-ug) | Entwurf (2026-12-08) |
 | 34 | 0 bis 9 | - | - | heute nicht im Schema, Ziffern bleiben unverändert; r12a: Uigurisch verwendet ASCII-Ziffern | - | Entwurf (2026-12-08) |
-| 35 | ، ؛ ؟ | - | `,` `;` `?` | heute nicht im Schema, `,` `;` `?` bleiben unverändert; das Schema soll sie erzeugen (Nutzer, 2026-12-08); r12a nennt ، ؛ ؟ als Satzzeichen | - | bestätigt (2026-12-08); Ausnahme mit `\` offen |
+| 35 | ، ؛ ؟ | - | `,` `;` `?` | heute nicht im Schema, `,` `;` `?` bleiben unverändert; das Schema soll sie erzeugen (Nutzer, 2026-12-08); r12a nennt ، ؛ ؟ als Satzzeichen | - | bestätigt (2026-12-08); Ausnahme mit `\` bestätigt (2027-01-01, E6) |
 | 36 | . ! : ( ) | - | - | heute nicht im Schema, bleiben unverändert; r12a nennt diese ASCII-Zeichen als Satzzeichen der Schrift | - | Entwurf (2026-12-08) |
 | 37 | « » | - | - | heute nicht im Schema; r12a nennt « » als Anführungszeichen (mit Vorbehalt, ASCII-Anführungszeichen möglich) | - | bestätigt (2026-12-08) |
