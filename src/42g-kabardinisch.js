@@ -41,4 +41,11 @@ SCHEMES.kbd.map = {
   for (const key of Object.keys(SCHEMES.kbd.map)) {
     if (SCHEMES.kbd.map[key].indexOf(P) >= 0) CTX.kbd[key] = palochka(key);
   }
+  const grossMehr = (key) => (atStart, afterVowel, prev, text, i) => {
+    const res = SCHEMES.kbd.map[key];
+    if (!istGross(text[i])) return res;
+    const alles = istGross(text[i + 1]) || wortendeGross(text, i, 1);
+    return { text: alles ? res.toUpperCase() : res.charAt(0).toUpperCase() + res.slice(1) };
+  };
+  for (const key of ["h", "q"]) CTX.kbd[key] = grossMehr(key);
 })();
