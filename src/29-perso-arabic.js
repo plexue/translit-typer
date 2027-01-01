@@ -9,7 +9,7 @@ for (const id in PERSO) {
   for (const k in D.vow) { const f = D.vow[k]; map[k] = [...new Set([f[0], f[1] || "∅", f[2]])].join(" · "); }
   SCHEMES[id] = { group:"", label:PERSO_LABEL[id], type:"perso", rtl:true, noCase:true, map };
 }
-function persoWord(w, D) {
+function persoWord(w, D, az) {
   const toks = [];
   for (let i = 0; i < w.length;) {
     if (w[i] === "\\") { toks.push({ sep:true }); i++; continue; }
@@ -25,20 +25,22 @@ function persoWord(w, D) {
     if (t.sep) continue;
     const first = idx === 0, last = idx === real.length - 1;
     idx++;
-    if (t.lit !== undefined) { out += t.lit; continue; }
+    if (t.lit !== undefined) { out += az && /^[0-9]$/.test(t.lit) ? D.dig[+t.lit] : t.lit; continue; }
     const v = D.vow[t.k];
     if (v) { out += first ? v[0] : last ? v[2] : v[1]; continue; }
     out += (t.up && D.upper[t.k]) || D.cons[t.k];
   }
   return out;
 }
+const AZ_OLD = new Set(["sd", "pnb"]);
 function convertPerso(text, id) {
   const D = PERSO[id];
   let src = text.normalize("NFC");
   if (id === "fa") src = src.replace(/-e(?![\p{L}'`\\])/gu, "").replace(/-ye(?![\p{L}'`\\])/gu, "ی");
-  const parts = src.split(/([\p{L}\p{M}'`\\]+)/u);
+  const az = AZ_OLD.has(id);
+  const parts = src.split(az ? /([\p{L}\p{M}\p{N}'`\\]+)/u : /([\p{L}\p{M}'`\\]+)/u);
   const PUNCT = { ",":"،", ";":"؛", "?":"؟" };
-  return parts.map((p, n) => n % 2 ? persoWord(p, D)
+  return parts.map((p, n) => n % 2 && !(az && /^\p{N}+$/u.test(p)) ? persoWord(p, D, az)
     : p.replace(/[0-9]/g, d => D.dig[+d]).replace(/[,;?]/g, c => PUNCT[c])).join("");
 }
 

@@ -7,6 +7,8 @@ const fa = (t) => SCHEMES.fa.convert(t);
 const ur = (t) => SCHEMES.ur.convert(t);
 const ps = (t) => SCHEMES.ps.convert(t);
 const ckb = (t) => SCHEMES.ckb.convert(t);
+const sd = (t) => SCHEMES.sd.convert(t);
+const pnb = (t) => SCHEMES.pnb.convert(t);
 
 test("P1, P2: Arabizi-Ziffern im Wort sind Buchstaben", () => {
   assert.equal(fa("b2"), "\u0628\u0621");
@@ -43,4 +45,15 @@ test("P3: Arabizi gilt auch in Urdu, Paschto und Sorani", () => {
   assert.equal(ckb("3ali"), "\u0639\u0627\u0644\u06CC");
   assert.equal(ckb("b2"), "\u0628\u0621");
   assert.equal(ckb("12"), "\u0661\u0662");
+});
+
+test("S1: Arabizi gilt auch in Sindhi und Shahmukhi", () => {
+  assert.equal(sd("3ali"), "\u0639\u0644\u064A");
+  assert.equal(sd("b2"), "\u0628\u0621");
+  assert.equal(sd("3'arb"), "\u063A\u0631\u0628");
+  assert.equal(sd("3"), "\u06F3");
+  assert.equal(pnb("3ali"), "\u0639\u0644\u06CC");
+  assert.equal(pnb("b2"), "\u0628\u0621");
+  assert.equal(pnb("3'arb"), "\u063A\u0631\u0628");
+  assert.equal(pnb("b1"), "\u0628\u06F1");
 });
