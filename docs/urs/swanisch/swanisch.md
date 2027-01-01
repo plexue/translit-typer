@@ -1,6 +1,6 @@
 # Swanisch (Mchedruli)
 
-Stand: 2027-01-01 (Kopf, Beispiele, S15 und S16 ergänzt, 2027-01-01; zuvor 2026-12-19). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2027-01-01 (Hinweise und Offene Punkte an S16 angepasst, 2027-01-01; zuvor Kopf, Beispiele, S15 und S16 ergänzt, 2027-01-01; zuvor 2026-12-19). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
 
 Schema-Id: `sva` (Datei `src/32a-kartvelian.js`, Blob `81835fe2`).
 Verwandte Themen: `docs/urs/georgisch/georgisch.md` (`ka`), `docs/urs/mingrelisch/mingrelisch.md` (`xmf`).
@@ -48,9 +48,9 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 
 ## Hinweise
 
-- `sva` erbt im Code die `upper`-Tabelle von `ka`. G3 ist bestätigt und gilt auch hier: Großbuchstaben ergeben dieselben Zeichen wie Kleinbuchstaben. Die Tabelle im Code widerspricht. Die URS gilt; die Abweichung ist ein Befund für den Code.
-- Der Code weicht von S3 bis S14 ab: Er kennt `qh` und `q` für ყ (S4), `ē` → ჱ (S12, S13), `ɔ` → ჸ (S6), `_` und `~` (S14), und er erzeugt `c`, `c'`, `q'`, `'`, `eh`, `we`, `wi`, `ae`, `oe`, `ue` und die Verdopplung nicht. Es gilt die URS; die Abweichungen werden als Issue gemeldet.
-- Eingaben, die sich überschneiden: `ae`, `oe`, `ue` (Umlaut) gegenüber den Folgen აე, ოე, უე; Doppelvokale (Länge) gegenüber Folgen wie `ii`; `eh` gegenüber ე plus ჰ; `we` und `wi` gegenüber ვე und ვი mit `v`. Aufgelöst wird das durch den globalen Trenner. Dessen Regel ist hier nicht gelesen.
+- Die Schemadatei `src/schemes/sva.json` setzt G3 um: Großbuchstaben ergeben dieselben Zeichen wie Kleinbuchstaben (Test `tests/sva-aus-datei.test.js`). Nur der Code-Eintrag in `src/32a-kartvelian.js` erbt die `upper`-Tabelle von `ka`; er ist Rückfall bei einem Ladefehler (S16).
+- `sva.json` setzt S3 bis S14 um (Test `tests/sva-aus-datei.test.js`). Der Rückfall im Code weicht davon weiter ab: Er kennt `qh` und `q` für ყ (S4), `ē` → ჱ (S12, S13), `ɔ` → ჸ (S6), `_` und `~` (S14), und er erzeugt `c`, `c'`, `q'`, `'`, `eh`, `we`, `wi`, `ae`, `oe`, `ue` und die Verdopplung nicht. Das ist gewollt (S16).
+- Eingaben, die sich überschneiden: `ae`, `oe`, `ue` (Umlaut) gegenüber den Folgen აე, ოე, უე; Doppelvokale (Länge) gegenüber Folgen wie `ii`; `eh` gegenüber ე plus ჰ; `we` und `wi` gegenüber ვე und ვი mit `v`. Aufgelöst wird das durch den Trenner `+` oder `\` (ER-T1 und ER-T2 in `docs/urs-allgemein/eingabe-regeln.md`).
 - `w` ergibt უ mit U+0302 (/w/); in `ka` und `xmf` ergibt `w` noch ვ.
 - IPA der Längen (zum Beispiel [ɑː], [eː], [iː]) ist eine Annahme aus der Vokaltafel bei Tuite (Upper Bal) und nicht als eigener Laut in Wikipedia belegt. Längen gibt es nur in Upper Bal, Cholur und Lashkh, nicht in Lower Bal und Lentekh. ჳი und ჳე werden vor allem in Lower Bal und Lentekh benutzt.
 - Wikipedia führt ჶ nur als Variante von /w/ im Dialekt Lentekh; die Tabelle führt ჶ als [f]. ყ und ჴ werden oft als Affrikaten [q͡χʼ] und [q͡χ] gesprochen; die Tabelle bleibt bei [qʼ] und [qʰ].
@@ -75,6 +75,5 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 
 - Beispiele nach ZL-B11: Die Themendatei hat zehn Beispiele aus Wiktionary-Lemmalisten und Omniglot (Ausschnitt, bei Wiktionary Bedeutungen nicht gelesen). Die Spalte „Beispiel“ der Zeichenliste ist noch offen. Für ჱ, ჸ, ჳი, ჳე und die Längen ა̄̈, ო̄̈, უ̄̈ gibt es kein belegtes Wort.
 - Quellen nach ZL-B12: Wikipedia (Svan language), Omniglot, Fandom, Tuite, EURPhon und fr.wikipedia nur als Ausschnitt gelesen; die Zeichentabelle von Omniglot nicht gelesen; eurphon.info (Vokale) und Erstquellen nicht gelesen.
-- Die Regel des globalen Trenners ist nicht gelesen.
 - Zeichenliste: Status Entwurf, Beispiele und Längen-IPA offen.
 - Kopfwerte (S15): Annahme, Bestätigung offen.
