@@ -1,6 +1,6 @@
 # Bosnisch, Serbisch, Kroatisch (bsc): q, w, x, y und Digraph-Großschreibung
 
-Stand: 2027-01-01 (B4 und B5 ergänzt, 2027-01-01; zuvor 06.12.2026). Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs/montenegrinisch/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
+Stand: 2027-01-01 (B4 bis B6 ergänzt, 2027-01-01; zuvor 06.12.2026). Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs/montenegrinisch/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
 
 Zusammenhänge: `docs/urs/varianten/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), `docs/urs/montenegrinisch/montenegrinisch.md` und `montenegrinisch-zeichenliste.md` (Abschnitte C und E).
 
@@ -32,6 +32,7 @@ Zusammenhänge: `docs/urs/varianten/varianten.md` D8 (`bsc` ersetzt `sr` und `bs
 | B3 | Zeitpunkt: `sr` und `bs` bilden `q w x y`, `tj`, `cj` und die Großschreibung schon in 1.8.4 ab (S3 in `docs/urs/serbisch/serbisch.md`, M16). In 1.8.5 ersetzt `bsc` `sr` und `bs` und übernimmt deren Karte und Nachbearbeitung; `cnr` wechselt dann auf `SCHEMES.bsc.map` und lässt die eigene `q w x y`-Ergänzung aus 1.8.4 fallen. | bestätigt (Wortlaut neu gefasst 06.12.2026, folgt M16 und S3); bisheriger Wortlaut in Commit `b75f528` | 06.12.2026 |
 | B4 | `bsar` (Bosnisch in Arabischer Schrift, Arebica, `src/29b-arebica.js`) bleibt beim Ersatz von `sr` und `bs` durch `bsc` ein eigener Eintrag der Liste. `bsc` bekommt keine Varianten (`variants`). Die Variante nach D8 und D10 in `docs/urs/varianten/varianten.md` folgt mit dem Mechanismus `variantOf` (Issue #246, Meilenstein 1.8.7). Schränkt D8 bis dahin ein. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | B5 | Zeitpunkt: Der Ersatz von `sr` und `bs` durch `bsc` (Issue #479) erfolgt in Version 1.8.5. Überholt die Angabe in D12 (`docs/urs/varianten/varianten.md`), der Zeitpunkt bleibe offen. | Annahme (Meilenstein von #479 ist 1.8.5; Nutzer 2027-01-01: nur Issues für 1.8.5) | 2027-01-01 |
+| B6 | Hinweistext für `bsc` (D5, D8, S10): Der bisherige Hinweis von `sr` bleibt wörtlich unverändert und gilt für `bsc`: „c → ц · Gajica (č ć š ž đ) oder ch, sh, zh, dj · lj, nj, dž/dzh“. `q w x y`, `tj`, `cj` und der Trenner `\` werden im Hinweis nicht genannt. Keine Aussage zur Amtlichkeit der Schrift (D8). | bestätigt (Nutzer, Option B) | 2027-01-01 |
 
 ## Zeichentabelle: geänderte Zeilen
 
@@ -54,6 +55,5 @@ Alle anderen Zeilen bleiben wie in der Karte von `sr`. Die Beispiele sind mit ei
 ## Offene Punkte
 
 - `tests/golden.json`: Die Zeilen von `bsc` ersetzen die von `sr` und `bs` (D3). In #282 ändern sich bei `sr`, `bs` und `mk` je die 4. und 6. Beispielzeile (`serbisch-fragen.md` F6). Ob der Ersatz durch `bsc` weitere Zeilen ändert, ist nicht gelesen.
-- Hinweistext für `bsc` (D5, D8): kommt mit `bsc` in 1.8.5 (S10); ob er `q w x y` und den Trenner `\` nennt, ist nicht entschieden.
 - Kroatisch und Bosnisch teilen die Karte; eine abweichende Erwartung von Nutzern an `q w x y` ist nicht bekannt (S11, F7 in `serbisch-fragen.md`).
 - Reihenfolge beim Bau: `cnr` (`48a`) sowie `sr`, `bs` und `mk` (`48b`) in 1.8.4, danach übernimmt `bsc` in 1.8.5 Karte und Nachbearbeitung.
