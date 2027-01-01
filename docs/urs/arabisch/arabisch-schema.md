@@ -25,6 +25,7 @@ Stand: 03.12.2026. Issue #205, Meilenstein 1.8.5. Status je Zeile: Entwurf, best
 | A7 | Buckwalter-Variante: Variantenbutton über dem Ausgabefeld. Die Umsetzung gehört in den Meilenstein 1.8.5 (Varianten-Schalter für Bestandsschriften). Die vorhandenen Variantenbuttons im Code sind nicht gelesen. | ersetzt durch A9 | 03.12.2026 |
 | A8 | Judäo-Arabisch nimmt dieses Arabisch-Schema als Grundlage, die hebräischen Zeichen kommen als Ergänzung (siehe docs/urs-1.9.0/hebraeische-schriften.md, H5 und H22). | bestätigt | 03.12.2026 |
 | A9 | Buckwalter entfällt ersatzlos, es gibt keine Variante dafür. Das Schema `arn` (DIN 31635) heißt künftig `ar`; das bisherige `ar` (Buckwalter) entfällt. Die Eingabe bleibt die von A1 (DMG/DIN 31635 mit ASCII-Kürzeln). | bestätigt (Nutzer, Option A) | 01.01.2027 |
+| A10 | Satzzeichen: `,` `;` `?` ergeben ، ؛ ؟. Ein Backslash davor unterdrückt die Umwandlung (`\,` ergibt `,`, `\;` ergibt `;`, `\?` ergibt `?`). Die Regel gilt für alle arabischen Schemata (Issue #346). | bestätigt (Nutzer, Option A) | 01.01.2027 |
 
 ## B. Konsonanten
 
