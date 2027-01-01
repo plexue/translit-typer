@@ -139,6 +139,6 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-Z4: Bestätigt am 2027-01-01.
 - ER-Z5: Bestätigt am 2027-01-01 (Jawi; andere Schemata mit mehreren Ziffernformen nicht geprüft).
 - ER-Z6: Bestätigt am 2027-01-01.
-- ER-Z15, offen: die Kopfzeile von `docs/urs/thai/thai.md` ist an ER-Z16 anzupassen; Ziffern bei Ahom; `docs/urs/thai/thai.md` ab E66 nicht gelesen.
+- ER-Z15, offen: die Kopfzeile von `docs/urs/thai/thai.md` ist an ER-Z16 anzupassen; Ahom-Ziffern sind in `docs/urs/ahom/ahom.md` E13 geregelt (PR #1056); `docs/urs/thai/thai.md` ab E66 nicht gelesen.
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.
