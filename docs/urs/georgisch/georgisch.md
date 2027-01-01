@@ -1,6 +1,6 @@
 # Georgisch (Mchedruli)
 
-Stand: 2026-12-31 (Kopfzeile Groß- und Kleinschreibung, G10, 2026-12-31; G3 bestätigt, G9 und G6 ergänzt, Kopf und Beispiele ergänzt, 2026-12-31; zuvor 2026-12-18). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2027-01-01 (G11 ergänzt, 2027-01-01; Kopfzeile Groß- und Kleinschreibung, G10, 2026-12-31; G3 bestätigt, G9 und G6 ergänzt, Kopf und Beispiele ergänzt, 2026-12-31; zuvor 2026-12-18). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
 
 Schema-Id: `ka` (Datei `src/00b-kartvelian-armenian.js`, Blob `461a9480`).
 Verwandte Themen: `docs/urs/mingrelisch/mingrelisch.md` (`xmf`), `docs/urs/swanisch/swanisch.md` (`sva`).
@@ -38,6 +38,7 @@ Gelesen am 2026-12-18: `src/00b-kartvelian-armenian.js`, `src/32a-kartvelian.js`
 | G8 | Ergibt `c` allein ც? | Ja. `c'` bleibt წ (G4). | bestätigt (Nutzer) | 2026-12-18 |
 | G9 | Welche Anführungszeichen hat `ka`? | „ (U+201E) öffnend und “ (U+201C) schließend (Microsoft, Georgian Style Guide; Wikipedia, Quotation mark). Gilt, sobald `ka` eine Schemadatei hat (AZ12). | Annahme (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
 | G10 | Kopfzeile "Groß- und Kleinschreibung"? | Wert "keine" (ergibt `noCase: true`, SS-F51, HS-W14). Das Feld im Schema folgt aus G3 und dieser Zeile. | Annahme (Nutzer, Option A, 2026-12-31) | 2026-12-31 |
+| G11 | Laden von `ka` | `ka` lädt aus `src/schemes/ka.json` (`SCHEMA_AUS_DATEI` in `src/engines/schema-lader.js`). Der Code-Eintrag in `src/00b-kartvelian-armenian.js` bleibt wörtlich unverändert als Rückfall bei einem Ladefehler, wie bei `uk`, `thaa`, `lisu`, `hy` und `hyw`. Beim Rückfall gilt die alte Eingabe (G3 bis G8 nicht erfüllt). `xmf` und `sva` bleiben im Code. | Annahme | 2027-01-01 |
 
 ## Hinweise
 
