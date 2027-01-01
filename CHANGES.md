@@ -64,6 +64,10 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 - 699 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit 76dd1c9), davon 0 fehlgeschlagen. Neu: 5 Tests in tests/persisch-arabizi.test.js; vorher 694 laut Eintrag zu #350. Schriften: unverändert (keine neue Schrift).
 - Quellen: Entscheidungen in docs/urs/persisch/persisch.md (P1, P2); Quellen der Schrift: nicht belegt.
 - Hinweis: Dieser Eintrag beschreibt nur den Teil zu #206; weitere Teile von 1.8.5: nicht belegt.
+- Geändert (#1059; P1, P2 in docs/urs/persisch/persisch.md): Hinweistext zu Persisch: Neuer Listenpunkt nur für fa zu Arabizi (Ziffern innerhalb eines Wortes sind Buchstaben, reine Zahlen bleiben Ziffern, ein # davor ergibt westliche Ziffern). Der Listenpunkt für fa, ur, ps und ckb bleibt unverändert.
+- 699 Tests (Lauf vom 2027-01-01 auf version/1.8.5, vor Commit bea03b9), davon 0 fehlgeschlagen. Neu: 0 Tests; vorher 699 laut Eintrag zu #206. Schriften: unverändert (keine neue Schrift).
+- Quellen: Entscheidungen in docs/urs/persisch/persisch.md (P1, P2). Hilfeseiten zu Persisch: nicht gelesen.
+- Hinweis: Dieser Eintrag beschreibt nur den Teil zu #1059; weitere Teile von 1.8.5: nicht belegt.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
