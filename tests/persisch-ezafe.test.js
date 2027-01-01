@@ -20,6 +20,12 @@ test("P4: Persisch, -ye nach stummem He ergibt He, ZWNJ und Ye, mit und ohne Vok
   assert.equal(on("fa", "khaale-ye"), "\u062E\u0627\u0644\u0647\u200C\u06CC");
 });
 
+test("P4: Persisch, gesprochenes h am Wortende bekommt die Ezafe wie ein Konsonant", () => {
+  assert.equal(off("fa", "m\u00E2h-e"), "\u0645\u0627\u0647");
+  assert.equal(on("fa", "m\u00E2h-e"), "\u0645\u0627\u0647\u0650");
+  assert.equal(off("fa", "m\u00E2h-ye"), "\u0645\u0627\u0647\u06CC");
+});
+
 test("P4: Persisch, bisherige Ezafe-Regeln bleiben", () => {
   assert.equal(off("fa", "ketab-e"), "\u06A9\u062A\u0628");
   assert.equal(on("fa", "ketab-e"), "\u06A9\u0650\u062A\u064E\u0628\u0650");
