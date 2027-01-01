@@ -1,6 +1,6 @@
 # Awarisch (av)
 
-Datum: 2026-12-12. Status: Entwurf. Issue: #396 (Teil von #386). Vorbild: `docs/urs/inguschisch/inguschisch.md` (Issue #390) und `docs/urs-1.8.8/kabardinisch.md` (Issue #172).
+Datum: 2026-12-12. Status: Entwurf. Issue: #396 (Teil von #386). Vorbild: `docs/urs/inguschisch/inguschisch.md` (Issue #390) und `docs/urs/kabardinisch/kabardinisch.md` (Issue #172).
 
 Zeichenliste: awarisch-zeichenliste.md. Fragen: awarisch-fragen.md.
 

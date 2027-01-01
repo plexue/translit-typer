@@ -1,6 +1,6 @@
 # Abasinisch (abq)
 
-Datum: 2026-12-11. Status: Entwurf. Issue: #392 (Teil von #386). Vorbild: `docs/urs-1.8.8/kabardinisch.md` (Issue #172).
+Datum: 2026-12-11. Status: Entwurf. Issue: #392 (Teil von #386). Vorbild: `docs/urs/kabardinisch/kabardinisch.md` (Issue #172).
 
 Zeichenliste: abasinisch-zeichenliste.md. Fragen: abasinisch-fragen.md.
 
