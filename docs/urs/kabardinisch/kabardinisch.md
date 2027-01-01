@@ -78,7 +78,7 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 36 | С с | [s] | `s` | bestätigt | |
 | 37 | Т т | [t] | `t` | bestätigt | т+с als `t\s` |
 | 38 | Тӏ тӏ | [tʼ] | `t'` | bestätigt | |
-| 39 | У у | [w/əw] | `u` und `w` | bestätigt (K16) | `wy`, `yw`, `uy` entfallen: у+ы als `uy` oder `wy`, ы+у als `yw`; у+А als `uaa` |
+| 39 | У у | [w/əw] | `u` und `w` | bestätigt (K16) | `wy`, `yw`, `uy` entfallen; у+ы als `uy` oder `wy`, ы+у als `yw`; у+А als `uaa` |
 | 40 | Ф ф | [f] | `f` | bestätigt | |
 | 41 | Фӏ фӏ | [fʼ] | `f'` | bestätigt | |
 | 42 | Х х | [x] | `x` | bestätigt | |
@@ -96,7 +96,7 @@ Grundlage: Wikipedia (en), Abschnitt Cyrillic alphabet; Abweichungen zu Fandom s
 | 54 | Ы ы | [ə] | `y`, `ı` und `ə` | bestätigt | `y` aus der Basis; `ı` (ADDER) und `ə` (wissenschaftlich) als Zusatz; im Code `\u0131` und `\u0259`; ы+э als `ya`, ы+а als `yaa`, ы+е als `ye`, ы+о als `yo`, ы+у als `yu` oder `yw` (alle ohne Trenner, K17) |
 | 55 | Ь ь | [ʲ] | `` ` `` | bestätigt (K13) | Modifikator |
 | 56 | Ю ю | [ju] | `ju` | bestätigt (K17) | Basis; `yu` entfällt (ы+у); й+у als `jw` |
-| 57 | Я я | [jaː] | `jaa` | bestätigt (K17) | Basis; `yaa` entfällt (ы+а); й+а als `j\aa` |
+| 57 | Я я | [jaː] | `jaa` | bestätigt (K17) | `yaa` entfällt (ы+а); й+а als `j\aa` |
 | 58 | Ӏ ӏ | [ʔ] | `'` und `|` | bestätigt (K12) | Palochka; Zeichen nach K15 |
 | 59 | Ӏу ӏу | [ʔʷ] | `'u` und `|u` | bestätigt (K12) | Folge aus Ӏ und у |
 | zusätzlich | Чӏ чӏ | [t͡ʃʼ] | `ch'` | bestätigt | dialektale Variante, nur bei Fandom (K4) |
