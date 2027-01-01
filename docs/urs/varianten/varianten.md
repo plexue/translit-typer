@@ -19,7 +19,7 @@ Befund aus `script.js`: `rtl`, Sprach-Attribut (`LANG_TAG`), Karte (Regeltabelle
 | D1 | Tsakonisch | Variante: ein Eintrag „Tsakonisch“ mit den Varianten „Digraphen“ (Standard) und „Costakis“; `tsa` und `tsc` bleiben als Schemata bestehen, `tsc` erscheint nicht mehr einzeln in der Liste | bestätigt | 2026-11-29 |
 | D2 | Alte Kennungen | Nur `sr` und `bs` entfallen als Kennungen (siehe D8); `tsc`, `otm`, `pegs`, `bsar`, `bear` bleiben bestehen. Gespeicherte Auswahl (`translit.lang`) wird auf `bsc` abgebildet. Fundstellen siehe unten | bestätigt | 2026-11-29 |
 | D3 | Tests und `tests/golden.json` | Die Zeilen von `sr` und `bs` (Zeilen 42 und 1822) werden durch `bsc` ersetzt (absichtliche Änderung, `git diff --numstat` prüfen, in `CHANGES.md` vermerken); die übrigen Zeilen bleiben. Die Eingabe-Ausgabe-Fälle von `bsc` bleiben als feste Tests erhalten | bestätigt | 2026-11-29 |
-| D4 | Weitere Fälle | Varianten: `ota` und `otm`; `pegj` und `pegs`; `bsar` als Variante von `bsc`; `bear` als Variante von `be`. Getrennt bleiben `run`, `run2`, `fuh`, `ar`, `arn`, `jawi`, `cnr` | bestätigt (`cnr` getrennt vom Nutzer bestätigt; `run`-Gruppe und `ar`/`arn` Annahme) | 2026-11-29 |
+| D4 | Weitere Fälle | Varianten: `ota` und `otm`; `pegj` und `pegs`; `bsar` als Variante von `bsc`; `bear` als Variante von `be`. Getrennt bleiben `run`, `run2`, `fuh`, `ar`, `jawi`, `cnr` | bestätigt (`cnr` getrennt vom Nutzer bestätigt; `run`-Gruppe und `ar`/`arn` Annahme) | 2026-11-29 |
 | D5 | Hinweistexte | ein Hinweis je Eintrag der Liste (höchstens 450 Zeichen), Varianten darin benannt; der Hinweis hängt am Elternschema, das Kindschema zeigt denselben Text; jede Variante behält ihr eigenes Beispiel | bestätigt | 2026-11-29 |
 | D6 | Verhältnis zu Version 1.8.2 | Tabelle 1 gilt für 1.8.5; neue Kandidaten aus den Prüfrunden kommen in `TODO.md` und werden zu Beginn von 1.8.5 entschieden | bestätigt | 2026-11-29 |
 | D7 | Varianten mit Wechsel der Schrift | Option (d): Die Oberfläche zeigt einen Eintrag mit Variantenumschalter; jede Variante verweist auf ein vorhandenes Schema, das intern bestehen bleibt. Gilt für alle Fälle aus D4 | bestätigt | 2026-11-29 |
@@ -46,7 +46,7 @@ Eine Variante liegt vor, wenn dieselbe Sprache oder dieselbe Schriftfamilie mit 
 | Belarussisch | Kyrillisch (`be`, Standard), Kitab (`bear`) | `bear` (`src/29c-kitab.js`): Typ `kitab`, Eingabe in der Łacinka, `rtl:true`, Sprach-Attribut `be-Arab`; `be` hat eine eigene Eingabekarte (`src/00-cyrillic-basis.js`) | Variante (bestätigt) |
 | Montenegrinisch | – (`cnr`) | baut auf `SCHEMES.sr.map` (`src/32-cyrillic-kartvelian.js`, Zeile 4) und ergänzt ś und ź als с́ und з́ | getrennt (bestätigt) |
 | Runen | `run`, `run2`, `fuh` | drei Zeichenkarten, kein gemeinsamer Konverter | getrennt (Annahme) |
-| Arabisch | `ar`, `arn` | `ar` Typ `cmap` (Buckwalter), `arn` laut `TODO.md` eigene Eingabesystematik (nicht gelesen) | getrennt (Annahme) |
+| Arabisch | `ar` (DIN 31635; Buckwalter entfällt, siehe A9) | `ar` Typ `cmap` (Buckwalter), `arn` laut `TODO.md` eigene Eingabesystematik (nicht gelesen) | getrennt (Annahme) |
 
 ## Fundstellen von `sr` und `bs` (D2, D8)
 
