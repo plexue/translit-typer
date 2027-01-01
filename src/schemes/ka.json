@@ -50,16 +50,6 @@
     "j": "ჯ",
     "h": "ჰ"
   },
-  "examples": [
-    "kali",
-    "nik'a",
-    "ts'els",
-    "c'qaro",
-    "q'opili",
-    "dacul",
-    "Kali",
-    "TSIKHE",
-    "nik’a"
-  ],
+  "exampleText": "Gamarjoba! Me vts'avlob kartul enas da miqvars Tbilisi.\nSakartvelo lamazi kveqanaa: mtebi, tsisperi zghva da ghvino akvs. Rogor khar?\nT'bilisi, K'utaisi, P'ankisi, Ts'ablana, Ch'iatura.\nqvela adamiani ibadeba tavisupali da tanasts'ori tavisi ghirsebita da uplebebit. mat minich'ebuli akvt goneba da sindisi da ertmanetis mimart unda iktseodnen dzmobis sulisk'vetebit.",
   "notes": "Die Tabelle `upper` im Code widerspricht G3. Die URS gilt; die Abweichung ist ein Befund für den Code. · Der Code (`src/00b-kartvelian-armenian.js`, Blob `461a9480`) erzeugt `c'` und `q'` nicht. Die URS gilt; die Abweichung ist ein Befund für den Code. G6 erfüllt der Code schon: `convertGeneric` wandelt `ʻ`, `ʼ`, `’` und `‘` vor der Zuordnung in `'` (`src/49-generic.js`, Blob `2d7a0166`; gelesen, nicht getestet). · Regeln: Kein Regeltyp; alle Zeilen der Zeichenliste haben die Regel `-`, es gilt die direkte Zuordnung (`map`). · Der Code erzeugt auch `c` allein (G8) nicht. Die URS gilt; die Abweichung ist ein Befund für den Code. · IPA: EURPhon (Ausschnitt, nur Konsonanten gelesen) weicht von Wikipedia ab bei ღ (`[ʁ]` statt `[ɣ]`), რ (`[ɾ]` statt `[r]`), ვ (`[ʋ]` statt `[v]`), ლ (`[ɫ]` statt `[l]`) und ყ (`[qχʼ]` statt `[qʼ]`) und nennt dentale t̪, d̪, n̪. Wikipedia schreibt die Aspiration als optional (`/t⁽ʰ⁾/`). · Beispiele mit `q'`, `c` und `c'` in der Zeichenliste zeigen das Verhalten nach der URS; der Code erzeugt sie noch nicht (#636)."
 }

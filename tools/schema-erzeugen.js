@@ -193,7 +193,24 @@ function baueTabelle(abschnitt, holeRegel, meld, zusatz = []) {
   return { map, ruleType, rules };
 }
 
-function erzeugeSchema(thema, liste, zusatz = [], akzent = null) {
+function leseBeispieltext(id, wurzel = path.join(root, "docs", "beispieltexte")) {
+  const meldungen = [];
+  if (!id || !fs.existsSync(wurzel)) return { text: null, meldungen };
+  const treffer = fs.readdirSync(wurzel, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => path.join(wurzel, d.name, id + ".txt"))
+    .filter((p) => fs.existsSync(p));
+  if (!treffer.length) return { text: null, meldungen };
+  if (treffer.length > 1) { meldungen.push(id + ".txt liegt in mehreren Regionen (SS-F52)"); return { text: null, meldungen }; }
+  const zeilen = fs.readFileSync(treffer[0], "utf8").replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+  if (zeilen.length < 3 || zeilen.length > 4 || zeilen.some((z) => !z.trim())) {
+    meldungen.push(path.basename(treffer[0]) + ": drei oder vier Zeilen ohne Leerzeilen erwartet (BT2, SS-F52)");
+    return { text: null, meldungen };
+  }
+  return { text: zeilen.join("\n"), meldungen };
+}
+
+function erzeugeSchema(thema, liste, zusatz = [], akzent = null, beispieltext = null) {
   const meldungen = [];
   const meld = (zeile, text) => meldungen.push({ zeile, text });
   const kopf = thema.kopf;
@@ -256,7 +273,7 @@ function erzeugeSchema(thema, liste, zusatz = [], akzent = null) {
   if (belegt.length) schema.markdownReserved = belegt;
   if (kopf.variantentitel !== null) schema.variantTitle = kopf.variantentitel;
   if (varianten.length) schema.variants = varianten;
-  schema.examples = thema.beispiele.map((b) => b.eingabe);
+  if (beispieltext !== null) schema.exampleText = beispieltext;
   if (thema.hinweise.length) schema.notes = thema.hinweise.map((h) => h.text).join(" \u00b7 ");
   return { schema, meldungen };
 }
@@ -319,14 +336,17 @@ function erzeugeDatei(themaPfad) {
   meldungen.push(...az.meldungen);
   const ar = akzentRegeln(thema.kopf.schemaIds.length === 1 ? thema.kopf.schemaIds[0].id : "");
   meldungen.push(...ar.meldungen);
-  const r = erzeugeSchema(thema, liste, az.zeilen, ar);
+  const btId = thema.kopf.schemaIds.length === 1 ? thema.kopf.schemaIds[0].id : "";
+  const bt = leseBeispieltext(btId);
+  for (const t of bt.meldungen) meldungen.push({ datei: themaPfad, zeile: 1, text: t });
+  const r = erzeugeSchema(thema, liste, az.zeilen, ar, bt.text);
   for (const m of r.meldungen) meldungen.push({ datei: themaPfad, zeile: m.zeile, text: m.text });
   const id = thema.kopf.schemaIds.length === 1 ? thema.kopf.schemaIds[0].id : "";
   if (id && thema.kopf.anfuehrungszeichen === null && !AZ_AUSNAHMEN.includes(id) && !meldungen.some((m) => /Anf\u00fchrungszeichen/.test(m.text))) meldungen.push({ datei: themaPfad, zeile: 1, text: "Kopf: Zeile Anf\u00fchrungszeichen fehlt (AZ12)" });
   return { thema, liste, schema: r.schema, meldungen };
 }
 
-module.exports = { erzeugeSchema, serialisiere, erzeugeDatei, markdownReserviert };
+module.exports = { erzeugeSchema, serialisiere, erzeugeDatei, markdownReserviert, leseBeispieltext };
 
 if (require.main === module) {
   const gruen = (s) => "\u001b[32m" + s + "\u001b[0m", rot = (s) => "\u001b[31m" + s + "\u001b[0m";
@@ -352,7 +372,7 @@ if (require.main === module) {
     } else {
       fs.mkdirSync(path.dirname(ziel), { recursive: true });
       fs.writeFileSync(ziel, text, "utf8");
-      console.log(gruen(path.relative(root, ziel) + " geschrieben (" + Object.keys(r.schema.map).length + " Zuordnungen, " + r.schema.examples.length + " Beispiele)"));
+      console.log(gruen(path.relative(root, ziel) + " geschrieben (" + Object.keys(r.schema.map).length + " Zuordnungen, " + (r.schema.exampleText ? r.schema.exampleText.split("\n").length + " Beispielzeilen" : "ohne Beispieltext") + ")"));
     }
   }
   process.exit(fehler ? 1 : 0);

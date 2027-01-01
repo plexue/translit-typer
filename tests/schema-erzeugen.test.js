@@ -34,7 +34,7 @@ const mitTon = () => liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Regelt
 test("Schema erzeugen: Kopffelder, Standardwerte und Reihenfolge (SS-F26, SS-F3)", () => {
   const r = erzeugeSchema(thema(), einfach());
   assert.deepEqual(r.meldungen, []);
-  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "examples", "notes"]);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "notes"]);
   assert.equal(r.schema.id, "tst");
   assert.equal(r.schema.label, "Test (Schrift)");
   assert.equal(r.schema.region, "Ostasien");
@@ -89,7 +89,7 @@ test("Schema erzeugen: nicht unterst\u00fctzte F\u00e4lle werden gemeldet, kein 
 test("Schema erzeugen: Regeltyp 11 ergibt ruleType und rules (SS-F32)", () => {
   const r = erzeugeSchema(thema({ regeln: REGELN11 }), mitTon());
   assert.deepEqual(r.meldungen, []);
-  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "notes"]);
   assert.equal(r.schema.ruleType, 11);
   assert.deepEqual(r.schema.rules, { digits: { 1: "A", 2: "B", 3: "C" }, after: { ranges: [["a", "z"]], chars: "\u00df\u00e4" }, double: { first: "12", second: "3" }, suppress: "+\\" });
 });
@@ -106,7 +106,7 @@ const mitKontext = () => liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", "Re
 test("Schema erzeugen: Regeltyp 15 ergibt ruleType und rules (SS-F38, SS-F40)", () => {
   const r = erzeugeSchema(thema({ regeln: REGELN15 }), mitKontext());
   assert.deepEqual(r.meldungen, []);
-  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "notes"]);
   assert.equal(r.schema.ruleType, 15);
   assert.deepEqual(r.schema.rules, { sets: { v: "ae" }, table: { ja: [{ when: [{ vowelBefore: "v" }], output: "X" }, { output: "Y" }] } });
   assert.deepEqual(Object.keys(r.schema.rules), ["sets", "table"]);
@@ -132,7 +132,7 @@ const mitThaana = () => liste(zeile(1, "K", "`k`", "-"), zeile(2, "L", "`l`", "-
 test("Schema erzeugen: Regeltyp 16 ergibt ruleType und rules (SS-F37)", () => {
   const r = erzeugeSchema(thema({ regeln: REGELN16 }), mitThaana());
   assert.deepEqual(r.meldungen, []);
-  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "notes"]);
   assert.equal(r.schema.ruleType, 16);
   assert.deepEqual(r.schema.rules, { consonants: "KL", vowels: "AE", sukun: "S", alifu: "I", separator: "\\" });
   assert.deepEqual(Object.keys(r.schema.rules), ["consonants", "vowels", "sukun", "alifu", "separator"]);
@@ -182,7 +182,7 @@ const mitIntonation = () => liste(zeile(1, "X", "`x`", "-"), zeile(2, "T", "-", 
 test("Schema erzeugen: Regeltyp 13 ergibt ruleType und rules (SS-F47)", () => {
   const r = erzeugeSchema(thema({ regeln: REGELN13 }), mitIntonation());
   assert.deepEqual(r.meldungen, []);
-  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "examples", "notes"]);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "notes"]);
   assert.equal(r.schema.ruleType, 13);
   assert.deepEqual(r.schema.rules, { marks: { "?": "\u055e", "!": "\u055c", "^": "\u055b" }, vowels: "\u0561\u0565\u0567\u056b\u0578\u0585", script: "Armenian", suppress: "\\" });
   assert.deepEqual(Object.keys(r.schema.rules), ["marks", "vowels", "script", "suppress"]);
@@ -200,10 +200,10 @@ test("Schema erzeugen: Regeltyp 13, fehlende oder fehlerhafte Parameter werden g
   assert.ok(treffer(erzeugeSchema(thema({ regeln: ersetze("Unterdr\u00fcckung", "| Unterdr\u00fcckung | keine | HS-W16 | Entwurf |") }), mitIntonation()), /Parameter Unterdr\u00fcckung nicht lesbar/));
 });
 
-test("Schema erzeugen: examples sind die Eingaben, notes die Hinweise mit Mittelpunkt (SS-F25, SS-F30)", () => {
+test("Schema erzeugen: notes sind die Hinweise mit Mittelpunkt, examples gibt es nicht (SS-F30, SS-F52)", () => {
   const t = thema({ beispiele: ["| `ab` | AB | q | Annahme |", "| `c d` | CD | q | Annahme |"] });
   const r = erzeugeSchema(t, einfach());
-  assert.deepEqual(r.schema.examples, ["ab", "c d"]);
+  assert.ok(!("examples" in r.schema));
   assert.equal(r.schema.notes, "Erster Hinweis. \u00b7 Zweiter Hinweis.");
 });
 
@@ -219,12 +219,12 @@ test("markdownReserved: erstes oder letztes Zeichen eines map-Schl\u00fcssels, f
   assert.deepEqual(markdownReserviert({ "[": "A", "#": "B", "<": "C" }), []);
 });
 
-test("Schema erzeugen: markdownReserved steht nach map und rules, vor examples, und fehlt ohne belegte Zeichen (SS-F35)", () => {
+test("Schema erzeugen: markdownReserved steht nach map und rules, vor notes, und fehlt ohne belegte Zeichen (SS-F35)", () => {
   const mit = erzeugeSchema(thema(), liste(zeile(1, "X", "`x_`", "-"))).schema;
   assert.deepEqual(mit.markdownReserved, ["_"]);
-  assert.deepEqual(Object.keys(mit), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "markdownReserved", "examples", "notes"]);
+  assert.deepEqual(Object.keys(mit), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "markdownReserved", "notes"]);
   const ton = erzeugeSchema(thema({ regeln: REGELN11 }), liste(zeile(1, "X", "`x_`", "-"), zeile(2, "T", "-", "Regeltyp 11 (Tonziffer, Ziffer 1)"))).schema;
-  assert.deepEqual(Object.keys(ton), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "markdownReserved", "examples", "notes"]);
+  assert.deepEqual(Object.keys(ton), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "ruleType", "rules", "markdownReserved", "notes"]);
   assert.ok(!("markdownReserved" in erzeugeSchema(thema(), einfach()).schema));
 });
 
@@ -259,7 +259,7 @@ test("lisu: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F32, SS-F35)", () 
   assert.deepEqual(r.meldungen, []);
   assert.equal(fs.readFileSync(lisuJson, "utf8"), serialisiere(r.schema));
   assert.equal(Object.keys(r.schema.map).length, 45);
-  assert.equal(r.schema.examples.length, 17);
+  assert.ok(!("examples" in r.schema) && !("exampleText" in r.schema));
   assert.equal(r.thema.hinweise.length, 13);
   assert.equal(r.schema.notes.split(" \u00b7 ").length, 13);
   assert.equal(r.schema.ruleType, 11);
@@ -290,7 +290,7 @@ test("armi: Schemadatei entspricht der URS (HS-W3, SS-F29, SS-F35, SS-F36)", () 
   assert.equal(r.schema.map.c, "\u{10851}");
   assert.ok(!("C" in r.schema.map));
   assert.equal(r.schema.rtl, true);
-  assert.equal(r.schema.examples.length, 3);
+  assert.ok(!("examples" in r.schema) && !("exampleText" in r.schema));
   assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
   assert.deepEqual(r.schema.markdownReserved, ["`"]);
 });
@@ -328,7 +328,7 @@ test("thaa: Schemadatei entspricht der URS (HS-W3, SS-F36, SS-F37, DV8)", () => 
   assert.equal(r.schema.rtl, true);
   assert.equal(r.schema.ruleType, 16);
   assert.deepEqual(r.schema.rules, { consonants: bereich(0x780, 0x786) + bereich(0x788, 0x7a5) + "\u07b1", vowels: bereich(0x7a6, 0x7af), sukun: "\u07b0", alifu: "\u0787", separator: "\\", prenasal: { char: "\u0782", marks: ["n'", "m'"], before: ["b", "dh", "g", "d"] }, doubling: { char: "\u0787\u07b0", nasals: "\u0782\u0789", nasalChar: "\u0782\u07b0" } });
-  assert.equal(r.schema.examples.length, 3);
+  assert.ok(!("examples" in r.schema) && typeof r.schema.exampleText === "string");
   assert.equal(r.schema.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
   assert.ok(!("markdownReserved" in r.schema));
 });
@@ -360,11 +360,11 @@ test("Schema erzeugen: Varianten tragen die volle Tabelle, die oberste Ebene wie
   assert.ok(!("variantTitle" in r.schema));
 });
 
-test("Schema erzeugen: variantTitle und variants stehen nach markdownReserved, vor examples (SS-F35, SS-F44)", () => {
+test("Schema erzeugen: variantTitle und variants stehen nach markdownReserved, vor notes (SS-F35, SS-F44)", () => {
   const l = listeV([zeile(1, "X", "`x_`", "-")], [zeile(1, "X", "`x`", "-")]);
   const r = erzeugeSchema(thema({ kopf: ["- Variantentitel: Schreibung", ...VARIANTEN] }), l);
   assert.deepEqual(r.meldungen, []);
-  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "markdownReserved", "variantTitle", "variants", "examples", "notes"]);
+  assert.deepEqual(Object.keys(r.schema), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "markdownReserved", "variantTitle", "variants", "notes"]);
   assert.equal(r.schema.variantTitle, "Schreibung");
   assert.deepEqual(Object.keys(r.schema.variants[1]), ["key", "label", "map"]);
 });
@@ -419,7 +419,7 @@ test("uk: Schemadatei entspricht der URS (HS-W3, SS-F41, SS-F44)", () => {
   assert.equal(s.scriptGroup, "Kyrillisch");
   assert.equal(s.bufferUnit, "wort");
   assert.ok(!("rtl" in s) && !("vertical" in s));
-  assert.equal(s.examples.length, r.thema.beispiele.length);
+  assert.ok(!("examples" in s) && typeof s.exampleText === "string");
   assert.equal(s.notes.split(" \u00b7 ").length, r.thema.hinweise.length);
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "manifest.json"), "utf8"));
   const e = manifest.schemes.find((x) => x.id === "uk");
@@ -566,4 +566,46 @@ test("Akzentregeln lesen: nur die genannten Schema-Ids werden gelesen (SS-F39)",
   assert.deepEqual(nur.meldungen, []);
   assert.ok(!("bg" in nur.schriften));
   assert.ok(leseAkzentRegeln(mitBg, "akzent.md").meldungen.length > 0);
+});
+
+const bsp = require(path.join(dir, "tools", "schema-erzeugen.js"));
+
+test("Schema erzeugen: exampleText steht vor notes und fehlt ohne Beispieltext (SS-F52)", () => {
+  const mit = erzeugeSchema(thema(), einfach(), [], null, "a\nb\nc").schema;
+  assert.equal(mit.exampleText, "a\nb\nc");
+  assert.deepEqual(Object.keys(mit), ["id", "label", "region", "scriptGroup", "schemaVersion", "bufferUnit", "map", "exampleText", "notes"]);
+  assert.ok(!("exampleText" in erzeugeSchema(thema(), einfach()).schema));
+});
+
+function beispielOrdner(dateien) {
+  const wurzel = fs.mkdtempSync(path.join(require("os").tmpdir(), "bsp-"));
+  for (const [name, inhalt] of Object.entries(dateien)) {
+    fs.mkdirSync(path.dirname(path.join(wurzel, name)), { recursive: true });
+    fs.writeFileSync(path.join(wurzel, name), inhalt, "utf8");
+  }
+  return wurzel;
+}
+
+test("leseBeispieltext: Zeilen durch Zeilenumbruch verbunden, ohne Umbruch am Ende, CRLF wird LF (SS-F52)", () => {
+  const w = beispielOrdner({ "ost/tst.txt": "a\r\nb\r\nc\r\n", "west/aaa.txt": "x\ny\nz\nw\n" });
+  assert.deepEqual(bsp.leseBeispieltext("tst", w), { text: "a\nb\nc", meldungen: [] });
+  assert.equal(bsp.leseBeispieltext("aaa", w).text, "x\ny\nz\nw");
+  assert.deepEqual(bsp.leseBeispieltext("fehlt", w), { text: null, meldungen: [] });
+});
+
+test("leseBeispieltext: zwei Regionen, Leerzeile und falsche Zeilenzahl werden gemeldet (BT2, SS-F52)", () => {
+  const w = beispielOrdner({ "ost/dop.txt": "a\nb\nc\n", "west/dop.txt": "a\nb\nc\n", "ost/leer.txt": "a\n\nc\n", "ost/kurz.txt": "a\nb\n", "ost/lang.txt": "a\nb\nc\nd\ne\n" });
+  for (const id of ["dop", "leer", "kurz", "lang"]) {
+    const r = bsp.leseBeispieltext(id, w);
+    assert.equal(r.text, null, id);
+    assert.equal(r.meldungen.length, 1, id);
+  }
+});
+
+test("ka: exampleText entspricht ka.txt (SS-F52)", () => {
+  const r = erzeugeDatei(path.join(dir, "docs", "urs", "georgisch", "georgisch.md"));
+  assert.deepEqual(r.meldungen, []);
+  const txt = fs.readFileSync(path.join(dir, "docs", "beispieltexte", "kaukasus", "ka.txt"), "utf8").replace(/\r\n/g, "\n").replace(/\n$/, "");
+  assert.equal(r.schema.exampleText, txt);
+  assert.ok(!("examples" in r.schema));
 });
