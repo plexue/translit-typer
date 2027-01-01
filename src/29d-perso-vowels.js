@@ -122,10 +122,10 @@ const convertPersoVowels = (() => {
   };
 })();
 
-/* Arabizi in Persisch, Urdu, Paschto und Sorani (docs/urs/persisch/persisch.md, P1 bis P3): Ziffern im Wort sind Buchstaben */
+/* Arabizi in Persisch, Urdu, Paschto, Sorani, Sindhi und Shahmukhi (docs/urs/persisch/persisch.md, P1 bis P3; docs/urs/sindhi-shahmukhi/sindhi-shahmukhi.md, S1): Ziffern im Wort sind Buchstaben */
 (() => {
   const AZ = { "2": "\u0621", "3": "\u0639", "3'": "\u063A", "5": "\u062E", "6": "\u0637", "6'": "\u0638", "7": "\u062D", "9": "\u0635", "9'": "\u0636" };
-  for (const id of ["fa", "ur", "ps", "ckb"]) {
+  for (const id of ["fa", "ur", "ps", "ckb", "sd", "pnb"]) {
     const D = PERSO[id];
     Object.assign(D.cons, AZ);
     D.keys = Object.keys(Object.assign({}, D.cons, D.vow)).sort(byLen);
