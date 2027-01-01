@@ -2179,7 +2179,7 @@ Object.assign(SCHEMES, {
   "wbl": { group:"", label:"Wachi (Kyrillisch)", map: {"a":"а","b":"б","v":"в","d":"д","e":"е","z":"з","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","f":"ф","g":"г","h":"ҳ","i":"и","j":"ҷ","y":"ы","x":"х","zh":"ж","kh":"х","ts":"ц","ch":"ч","sh":"ш","shch":"щ","sch":"щ","yo":"ё","yu":"ю","ya":"я","jo":"ё","ju":"ю","ja":"я","eh":"э","'":"ь","\"":"ъ","ye":"е","je":"е","c":"ц","w":"в̌","g^":"г̌","d^":"д̌","t^":"т̌","x^":"х̌","d~":"д̣","t~":"т̣","zh~":"ж̣","ch~":"ч̣","j~":"ҷ̣","sh~":"ш̣","gh":"ғ","q":"қ","yj":"й","dz":"ҙ","ə":"ә"} },
 });
 
-/* Bosnisch-Serbisch-Kroatisch und Makedonisch (bsc, mk): Typ und Ergaenzungen (SLAV_QWXY steht in 00-cyrillic-basis.js) nach docs/urs/serbisch/serbisch.md (S6, S9)
+/* Bosnisch-Serbisch-Kroatisch und Makedonisch (bsc, mk): Typ und Ergaenzungen (SLAV_QWXY steht in 00-cyrillic-basis.js) nach docs/urs/bsc/bsc.md (S6, S9)
    und makedonisch.md (K5, K6). Die Datei laeuft nach 33a (dort entsteht bs) und vor dem Aufbau der
    Schluesselliste (43-keysof.js). Die Karte von cnr (32-cyrillic-kartvelian.js) ist eine Kopie und bleibt unveraendert.
    Nur ASCII, Zeichen als Codepoints. */
@@ -5722,7 +5722,7 @@ CONVERTERS.cnr = (t, id) => convertGeneric(CNR_PRE.reduce((s, [re, to]) => s.rep
 POSTPROCESS.cnr = (s) => s
   .replace(/(?<=\p{Lu})\u041A\u0441|\u041A\u0441(?=\p{Lu})/gu, "\u041A\u0421")
   .replace(/(?<=\p{Lu})\u041A\u0432|\u041A\u0432(?=\p{Lu})/gu, "\u041A\u0412");
-/* Bosnisch-Serbisch-Kroatisch und Makedonisch (bsc, mk): Konverter und Nachbearbeitung nach docs/urs/serbisch/serbisch.md (S6)
+/* Bosnisch-Serbisch-Kroatisch und Makedonisch (bsc, mk): Konverter und Nachbearbeitung nach docs/urs/bsc/bsc.md (S6)
    und makedonisch.md (K5, K8). Die Konverter haengen am Typ (siehe 33b-slavic-q.js), die Nachbearbeitung an der Schema-Id.
    lJ, nJ und dZ-caron (nur der zweite Buchstabe gross) werden vor der Umwandlung zu Lj, Nj und Dz-caron;
    bei Makedonisch auch gJ, kJ und dZ zu Gj, Kj und Dz.

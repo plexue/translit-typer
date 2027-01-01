@@ -15,7 +15,7 @@ Quellen, vollständig gelesen: `src/34-regions.js` (Blob af85e445), `src/35-scri
 | SL5 | Welche Schemata ergänzen die Basisliste? | 31 Schemata, die 27 Quelldateien (`src/35a-` bis `src/35z-*`, `src/40f-texts-batak.js`) per `ids.push` ergänzen, dazu die Region "Phonetik" (`src/35a-xsampa.js`, `REGIONS.push`). Sie stehen am Ende ihrer Region, in der Ladereihenfolge der Dateinamen. | Annahme (Ausschnitte einer Codesuche am 2026-12-24) | 2026-12-24 |
 | SL6 | Woher kommt die Bezeichnung der Bestandsschriften? | Aus dem Code (`label` in `SCHEMES`), als Spalte "Bezeichnung" der Tabelle "Schemata". Der Generator schreibt sie als `label` der Manifest-Einträge ohne Schemadatei (SS-F34). Bei Ids mit Schemadatei muss das `label` der Schemadatei der Bezeichnung entsprechen. | Annahme (Nutzer, Option A, 2026-12-24) | 2026-12-24 |
 | SL7 | Was geschieht mit `ar` (Buckwalter) und `arn`? | Arabisch: `ar` (Buckwalter) entfällt, `arn` (DIN 31635) heißt künftig `ar`. Bezug: A9 in `docs/urs/arabisch/arabisch-schema.md`. | Annahme | 2027-01-01 |
-| SL8 | Was geschieht mit `sr` und `bs`? | `sr` und `bs` entfallen als Ids. `bsc` (Bezeichnung „Bosnisch, Serbisch, Kroatisch“, Region „Balkan und Südeuropa“, Schriftgruppe „Kyrillisch“) steht an der Stelle von `sr`. Bezug: D8 in `docs/urs/varianten/varianten.md`, B3 bis B5 in `docs/urs/bosnisch-serbisch-kroatisch/bsc.md`, Issue #479. | Annahme | 2027-01-01 |
+| SL8 | Was geschieht mit `sr` und `bs`? | `sr` und `bs` entfallen als Ids. `bsc` (Bezeichnung „Bosnisch, Serbisch, Kroatisch“, Region „Balkan und Südeuropa“, Schriftgruppe „Kyrillisch“) steht an der Stelle von `sr`. Bezug: D8 in `docs/urs/varianten/varianten.md`, B3 bis B5 in `docs/urs/bsc/bsc.md`, Issue #479. | Annahme | 2027-01-01 |
 
 ## Regionen
 

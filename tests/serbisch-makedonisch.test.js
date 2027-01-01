@@ -1,5 +1,5 @@
 "use strict";
-// Serbisch, Bosnisch und Makedonisch: Regeln aus docs/urs/serbisch/serbisch.md (S6, S9) und makedonisch.md (K5 bis K8).
+// Serbisch, Bosnisch und Makedonisch: Regeln aus docs/urs/bsc/bsc.md (S6, S9) und makedonisch.md (K5 bis K8).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
