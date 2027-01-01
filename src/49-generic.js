@@ -73,20 +73,45 @@ function arabPunctNach(text) {
   return r;
 }
 
+/* Ziffern (docs/urs-allgemein/eingabe-regeln.md, ER-Z1, ER-Z3, ER-Z17): # vor einer Ziffernfolge ergibt westliche Ziffern, das # entfaellt. Ein Schema hat eigene Ziffern, wenn es in OWN_DIGITS steht oder map die Schluessel 0 bis 9 hat. */
+const OWN_DIGITS = new Set(["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as", "new", "th", "lo", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "ar", "arn", "bear", "ota", "otm", "wol", "hau", "jawi", "pegj", "pegs", "my", "km", "ntl", "tth", "jv", "ban", "sun", "bo", "nko", "adlm", "gara", "med", "mni", "thp"]);
+const DIG_KEEP = "\uE020\uE021\uE022\uE023\uE024\uE025\uE026\uE027\uE028\uE029";
+let ziffernTiefe = 0;
+function hatEigeneZiffern(id) {
+  if (OWN_DIGITS.has(id)) return true;
+  const m = SCHEMES[id] && SCHEMES[id].map;
+  return !!m && "0123456789".split("").every((d) => Object.prototype.hasOwnProperty.call(m, d));
+}
+function ziffernVor(text, id) {
+  if (text.indexOf("#") < 0) return text;
+  return text.replace(/#([0-9]+)/g, (m, z, i) => {
+    if (id === "thp" && i > 0 && /[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC]/.test(text[i - 1])) return m;
+    return Array.from(z, (d) => DIG_KEEP[+d]).join("");
+  });
+}
+function ziffernNach(text) {
+  if (ziffernTiefe > 0) return text;
+  return text.replace(/[\uE020-\uE029]/g, (c) => String(c.charCodeAt(0) - 0xE020));
+}
+
 function convertScheme(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
   const arab = SCRIPT_OF[id] === "Arabische Schrift";
   const roh0 = plusToSeparator(String(text == null ? "" : text), id);
-  const roh = arab ? arabPunctVor(roh0) : roh0;
+  const zif = hatEigeneZiffern(id);
+  const roh1 = arab ? arabPunctVor(roh0) : roh0;
+  const roh = zif ? ziffernVor(roh1, id) : roh1;
   const schutz = sc.quotes ? quotesSchuetzen(roh) : { text: roh };
   let r;
   if (arab) arabTiefe++;
-  try { r = fn(schutz.text, id, sc, opts || {}); } finally { if (arab) arabTiefe--; }
+  if (zif) ziffernTiefe++;
+  try { r = fn(schutz.text, id, sc, opts || {}); } finally { if (arab) arabTiefe--; if (zif) ziffernTiefe--; }
   const post = POSTPROCESS[id];
   let out = post ? post(r) : r;
   if (arab) out = arabPunctNach(out);
+  if (zif) out = ziffernNach(out);
   return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz) : out;
 }
 

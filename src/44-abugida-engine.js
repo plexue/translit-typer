@@ -23,6 +23,7 @@ function convertAbugida(text, id) {
 
     let hit = null;
     for (const k of keys) if (text.startsWith(k, i)) { hit = k; break; }
+    if (!hit && s.dig != null && ch >= "0" && ch <= "9") { closeWord(); out += String.fromCodePoint(s.dig + (ch.charCodeAt(0) - 48)); i++; continue; }
     if (!hit) { closeWord(); out += ch; i++; continue; }
     i += hit.length;
 

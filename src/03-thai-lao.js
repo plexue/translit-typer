@@ -24,9 +24,9 @@ const rotaMap = (rota, ng) => {
 };
 Object.assign(SCHEMES, {
   th: { group:"", label:"Thai (Rota, QWERTY Farang)", type:"rota", zwsp:true,
-        rota:ROTA_TH, ng:"ง", map:rotaMap(ROTA_TH, "ง") },
+        rota:ROTA_TH, dig:0x0E50, ng:"ง", map:rotaMap(ROTA_TH, "ง") },
   lo: { group:"", label:"Laotisch (Rota)", type:"rota",
-        rota:ROTA_LO, ng:"ງ", map:rotaMap(ROTA_LO, "ງ") }
+        rota:ROTA_LO, dig:0x0ED0, ng:"ງ", map:rotaMap(ROTA_LO, "ງ") }
 });
 
 function convertRota(text, s) {
@@ -56,6 +56,7 @@ function convertRota(text, s) {
       }
       continue;
     }
+    if (s.dig != null && c >= "0" && c <= "9") { toks.push({ key:null, str:String.fromCodePoint(s.dig + (c.charCodeAt(0) - 48)) }); continue; }
     toks.push({ key:null, str:c });
   }
   return toks.map(t => t.str).join("");

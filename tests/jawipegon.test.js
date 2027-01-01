@@ -29,10 +29,11 @@ test("Jawi: Hamza bei Vokalfolgen (laut, main, buih) und nach ke- und se- (keena
   assert.equal(j("sekali"), "سکالي");
 });
 
-test("Jawi: k ergibt ک, q ergibt ق, Ziffern bleiben, Wiederholung, Satzzeichen", () => {
+test("Jawi: k ergibt ک, q ergibt ق, Ziffern arabisch-indisch, Wiederholung, Satzzeichen", () => {
   assert.equal(j("k"), "ک");
   assert.equal(j("q"), "ق");
-  assert.equal(j("12"), "12");
+  assert.equal(j("12"), "\u0661\u0662");
+  assert.equal(j("#12"), "12");
   assert.equal(j("anak2"), "انک٢");
   assert.equal(j("a, b; c?"), "ا، ب؛ چ؟");
   assert.equal(j("sy kh gh ng ny"), "ش خ غ ڠ ڽ");

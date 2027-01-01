@@ -157,7 +157,7 @@ function buildIndic(o) {
     group:o.group, label:o.label, type:"abugida",
     cons:C, vow:V, signs:S, punct:P, startAlt:ST, conjAlt:CA, virama,
     addak:o.addak || null, tippi:o.tippi || null,
-    range:[lo, lo + 0x7F], finalVirama:!!o.finalVirama,
+    range:[lo, lo + 0x7F], finalVirama:!!o.finalVirama, dig:(o.dig != null ? o.dig : lo + 0x66),
     map: Object.assign({}, C, indep, S, P, { "^": virama })
   };
 }
@@ -233,9 +233,9 @@ const rotaMap = (rota, ng) => {
 };
 Object.assign(SCHEMES, {
   th: { group:"", label:"Thai (Rota, QWERTY Farang)", type:"rota", zwsp:true,
-        rota:ROTA_TH, ng:"ง", map:rotaMap(ROTA_TH, "ง") },
+        rota:ROTA_TH, dig:0x0E50, ng:"ง", map:rotaMap(ROTA_TH, "ง") },
   lo: { group:"", label:"Laotisch (Rota)", type:"rota",
-        rota:ROTA_LO, ng:"ງ", map:rotaMap(ROTA_LO, "ງ") }
+        rota:ROTA_LO, dig:0x0ED0, ng:"ງ", map:rotaMap(ROTA_LO, "ງ") }
 });
 
 function convertRota(text, s) {
@@ -265,6 +265,7 @@ function convertRota(text, s) {
       }
       continue;
     }
+    if (s.dig != null && c >= "0" && c <= "9") { toks.push({ key:null, str:String.fromCodePoint(s.dig + (c.charCodeAt(0) - 48)) }); continue; }
     toks.push({ key:null, str:c });
   }
   return toks.map(t => t.str).join("");
@@ -2358,7 +2359,7 @@ const JP_DEF = {
   jawi: {
     cons: Object.assign({ b: 'ب', p: 'ڤ', t: 'ت', c: 'چ', j: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', k: 'ک', g: 'ݢ',
       l: 'ل', m: 'م', n: 'ن', w: 'و', h: 'ه', y: 'ي', v: 'ۏ', ng: 'ڠ', ny: 'ڽ' }, JP_ARAB),
-    digits: '0123456789', punct: { ',': '\u060C', ';': '\u061B', '?': '\u061F' }
+    digits: '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669', punct: { ',': '\u060C', ';': '\u061B', '?': '\u061F' }
   },
   pegj: {
     cons: Object.assign({ b: 'ب', p: 'ڤ', t: 'ت', c: 'چ', j: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', k: 'ك', g: 'ڮ',
@@ -3219,7 +3220,7 @@ SCHEMES.new = buildIndic({ group:"Südasien", label:"Newa (Nepal Bhasa)", native
   baseCons:NEWA_CONS, vow:NEWA_VOW,
   signs:{ ".N":"𑑃", ".n":"𑑄", M:"𑑄", H:"𑑅" },
   startAlt:{}, punct:{ "|":"𑑋", "||":"𑑌" },
-  virama:"𑑂", lo:0x11400 });
+  virama:"𑑂", lo:0x11400, dig:0x11450 });
 REGIONS.find((r) => r.name === "Südasien").ids.push("new");
 SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("new");
 SCRIPT_OF.new = "Indische Schriften (Brahmi)";
@@ -5346,6 +5347,7 @@ function convertAbugida(text, id) {
 
     let hit = null;
     for (const k of keys) if (text.startsWith(k, i)) { hit = k; break; }
+    if (!hit && s.dig != null && ch >= "0" && ch <= "9") { closeWord(); out += String.fromCodePoint(s.dig + (ch.charCodeAt(0) - 48)); i++; continue; }
     if (!hit) { closeWord(); out += ch; i++; continue; }
     i += hit.length;
 
@@ -5747,20 +5749,45 @@ function arabPunctNach(text) {
   return r;
 }
 
+/* Ziffern (docs/urs-allgemein/eingabe-regeln.md, ER-Z1, ER-Z3, ER-Z17): # vor einer Ziffernfolge ergibt westliche Ziffern, das # entfaellt. Ein Schema hat eigene Ziffern, wenn es in OWN_DIGITS steht oder map die Schluessel 0 bis 9 hat. */
+const OWN_DIGITS = new Set(["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as", "new", "th", "lo", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "ar", "arn", "bear", "ota", "otm", "wol", "hau", "jawi", "pegj", "pegs", "my", "km", "ntl", "tth", "jv", "ban", "sun", "bo", "nko", "adlm", "gara", "med", "mni", "thp"]);
+const DIG_KEEP = "\uE020\uE021\uE022\uE023\uE024\uE025\uE026\uE027\uE028\uE029";
+let ziffernTiefe = 0;
+function hatEigeneZiffern(id) {
+  if (OWN_DIGITS.has(id)) return true;
+  const m = SCHEMES[id] && SCHEMES[id].map;
+  return !!m && "0123456789".split("").every((d) => Object.prototype.hasOwnProperty.call(m, d));
+}
+function ziffernVor(text, id) {
+  if (text.indexOf("#") < 0) return text;
+  return text.replace(/#([0-9]+)/g, (m, z, i) => {
+    if (id === "thp" && i > 0 && /[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC]/.test(text[i - 1])) return m;
+    return Array.from(z, (d) => DIG_KEEP[+d]).join("");
+  });
+}
+function ziffernNach(text) {
+  if (ziffernTiefe > 0) return text;
+  return text.replace(/[\uE020-\uE029]/g, (c) => String(c.charCodeAt(0) - 0xE020));
+}
+
 function convertScheme(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
   const arab = SCRIPT_OF[id] === "Arabische Schrift";
   const roh0 = plusToSeparator(String(text == null ? "" : text), id);
-  const roh = arab ? arabPunctVor(roh0) : roh0;
+  const zif = hatEigeneZiffern(id);
+  const roh1 = arab ? arabPunctVor(roh0) : roh0;
+  const roh = zif ? ziffernVor(roh1, id) : roh1;
   const schutz = sc.quotes ? quotesSchuetzen(roh) : { text: roh };
   let r;
   if (arab) arabTiefe++;
-  try { r = fn(schutz.text, id, sc, opts || {}); } finally { if (arab) arabTiefe--; }
+  if (zif) ziffernTiefe++;
+  try { r = fn(schutz.text, id, sc, opts || {}); } finally { if (arab) arabTiefe--; if (zif) ziffernTiefe--; }
   const post = POSTPROCESS[id];
   let out = post ? post(r) : r;
   if (arab) out = arabPunctNach(out);
+  if (zif) out = ziffernNach(out);
   return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz) : out;
 }
 
