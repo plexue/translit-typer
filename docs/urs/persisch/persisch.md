@@ -22,7 +22,6 @@ Stand: 2027-01-01. Issue #206, Meilenstein 1.8.5. Status je Eintrag: Entwurf, be
 
 - Widersprüche zwischen Arabisch-URS und Code bei Arabizi `8`, `7'` und `x` (`docs/urs/arabisch/arabisch-schema.md`, Abschnitt B); sie betreffen `ar`, nicht `fa`.
 - Code: Arabizi ist in `fa` mit #206 und in `ur`, `ps` und `ckb` mit #1062 umgesetzt. Arabizi `2` als Hamza-Auslöser in `fa`, `ur` und `ps`: noch nicht umgesetzt (siehe `docs/urs/hamza/hamza.md`).
-- P4: `tests/persisch-ezafe.test.js` erwartet für `-ye` nach ه noch هٔ (alte Fassung von P4) und muss bei der Umsetzung angepasst werden (Issue #1071).
 - P5: ZWNJ für `ur`, `ps`, `ckb`, `sd` und `pnb`: nicht entschieden.
 
 ## Quellen (Lesestand 2027-01-01)
