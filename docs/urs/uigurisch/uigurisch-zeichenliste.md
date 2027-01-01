@@ -43,7 +43,7 @@ Eingabe und "heute": Stand der Karte `ugar` in `src/35n-uyghur-arabic.js` (Blob 
 | 31 | ى | [ɪ~ɯ] | `i` | `i` | - | heute `i` → ى; Wikipedia 31 (ئى); r12a [i] [ɪ] | `kitab` → كىتاب; `til` → تىل | Entwurf (2026-12-13) |
 | 32 | ي | [j] | `y` | `y` | - | heute `y` → ي; Wikipedia 32 | `yette` → يەتتە | Entwurf (2026-12-13) |
 | 33 | ئ | [ʔ] | `-` | `'` | Hamza vor Vokal (ugar): Träger ئ; Auslöser Wortanfang vor Vokal, nach Vokal, `'` an jeder Stelle; `\` unterdrückt | heute `a` am Wortanfang → ئا, `'` wird ignoriert; neu: `'` erzeugt ئ (Nutzer, 2026-12-13); Wikipedia (Anmerkung zu ئ), r12a (Hamza auf Zahn) | `irade` → ئىرادە; `saet` → سائەت; `sa'et` → سائەت | Entwurf (2026-12-17) |
-| 34 | ، | - | `-` | `,` | - | heute nicht im Schema, `,` bleibt unverändert; das Schema soll es erzeugen (Nutzer, 2026-12-08); r12a nennt ، ؛ ؟ als Satzzeichen; Ausnahme mit `\` offen | `ot, yol` → ئوت، يول | bestätigt (2026-12-08); Beispiel Annahme (2026-12-17) |
+| 34 | ، | - | `-` | `,` | - | heute nicht im Schema, `,` bleibt unverändert; das Schema soll es erzeugen (Nutzer, 2026-12-08); r12a nennt ، ؛ ؟ als Satzzeichen; Ausnahme mit `\` bestätigt (E5, 2026-12-13; A10, E6, 2027-01-01) | `ot, yol` → ئوت، يول | bestätigt (2026-12-08); Beispiel Annahme (2026-12-17) |
 | 35 | ؛ | - | `-` | `;` | - | wie Nr. 34 | `ot; yol` → ئوت؛ يول; `yaxshi; rehmet` → ياخشى؛ رەھمەت; `kündüz; tün` → كۈندۈز؛ تۈن | bestätigt (2026-12-08); Beispiele Annahme (2026-12-13) |
 | 36 | ؟ | - | `-` | `?` | - | wie Nr. 34 | `nëme?` → نېمە؟ | bestätigt (2026-12-08); Beispiel Annahme (2026-12-13) |
 

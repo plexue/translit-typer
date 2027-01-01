@@ -26,14 +26,15 @@ test("Xiao'erjing: Silben werden selbst getrennt, ZWNJ zwischen den Silben", () 
 });
 
 test("Xiao'erjing: Silben ohne Eintrag und Fremdes bleiben unverändert", () => {
-  for (const s of ["eng", "kei", "Hello World 123", "Mp3", "12, 3?"]) assert.equal(x(s), s);
+  for (const s of ["eng", "kei", "Hello World 123", "Mp3"]) assert.equal(x(s), s);
+  assert.equal(x("12, 3?"), "12\u060C 3\u061F");
   assert.equal(x("ba eng"), x("ba") + " eng");
 });
 
 test("Xiao'erjing: Arabische Wörter in [...] und mit @", () => {
   assert.equal(x("[salAm]"), convert("salAm", "ar"));
   assert.equal(x("ba [salAm] ma"), x("ba") + " " + convert("salAm", "ar") + " " + x("ma"));
-  assert.equal(x("@salAm, ba"), convert("salAm", "ar") + ", " + x("ba"));
+  assert.equal(x("@salAm, ba"), convert("salAm", "ar") + "\u060C " + x("ba"));
 });
 
 test("Xiao'erjing: Variante Linxia ersetzt nur j und q", () => {
