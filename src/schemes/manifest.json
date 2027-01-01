@@ -522,13 +522,6 @@
     },
     {
       "id": "ar",
-      "label": "Arabisch (Buckwalter)",
-      "region": "Naher Osten",
-      "scriptGroup": "Arabische Schrift",
-      "builtin": true
-    },
-    {
-      "id": "arn",
       "label": "Arabisch, Umschrift (DIN 31635)",
       "region": "Naher Osten",
       "scriptGroup": "Arabische Schrift",

@@ -1115,10 +1115,9 @@ function convertTham(text) {
 }
 
 /* ---------- Naher Osten ---------- */
-const ME_DATA = {"cmap": {"he": {"'": "א", "b": "ב", "g": "ג", "d": "ד", "h": "ה", "w": "ו", "v": "ו", "z": "ז", "H": "ח", "T": "ט", "y": "י", "k": "כ", "kh": "כ", "l": "ל", "m": "מ", "n": "נ", "s": "ס", "`": "ע", "p": "פ", "f": "פ", "C": "צ", "ts": "צ", "q": "ק", "r": "ר", "sh": "שׁ", "ś": "שׂ", "S": "ש", "t": "ת", "a": "ַ", "A": "ָ", "e": "ֶ", "E": "ֵ", "i": "ִ", "o": "ֹ", "u": "ֻ", ":": "ְ", "*": "ּ", "-": "־"}, "ar": {"'": "ء", "|": "آ", ">": "أ", "&": "ؤ", "<": "إ", "}": "ئ", "A": "ا", "b": "ب", "p": "ة", "t": "ت", "v": "ث", "j": "ج", "H": "ح", "x": "خ", "d": "د", "*": "ذ", "r": "ر", "z": "ز", "s": "س", "$": "ش", "S": "ص", "D": "ض", "T": "ط", "Z": "ظ", "E": "ع", "g": "غ", "_": "ـ", "f": "ف", "q": "ق", "k": "ك", "l": "ل", "m": "م", "n": "ن", "h": "ه", "w": "و", "Y": "ى", "y": "ي", "F": "ً", "N": "ٌ", "K": "ٍ", "a": "َ", "u": "ُ", "i": "ِ", "~": "ّ", "o": "ْ", "`": "ٰ", "{": "ٱ", "P": "پ", "J": "چ", "V": "ڤ", "G": "گ", "R": "ژ", "#k": "ک", "#y": "ی", "#T": "ٹ", "#D": "ڈ", "#r": "ڑ", "#n": "ں", "#h": "ھ", "#e": "ے", "#H": "ہ", ",": "،", ";": "؛", "?": "؟", "0": "٠", "1": "١", "2": "٢", "3": "٣", "4": "٤", "5": "٥", "6": "٦", "7": "٧", "8": "٨", "9": "٩"}, "syr": {"'": "ܐ", "b": "ܒ", "g": "ܓ", "d": "ܕ", "h": "ܗ", "w": "ܘ", "z": "ܙ", "H": "ܚ", "T": "ܛ", "y": "ܝ", "k": "ܟ", "l": "ܠ", "m": "ܡ", "n": "ܢ", "s": "ܣ", "`": "ܥ", "p": "ܦ", "S": "ܨ", "q": "ܩ", "r": "ܪ", "sh": "ܫ", "t": "ܬ", "a": "ܰ", "o": "ܳ", "e": "ܶ", "i": "ܻ", "u": "ܾ", ".": "܂", ",": "،"}, "sam": {"'": "ࠀ", "b": "ࠁ", "g": "ࠂ", "d": "ࠃ", "h": "ࠄ", "w": "ࠅ", "z": "ࠆ", "H": "ࠇ", "T": "ࠈ", "y": "ࠉ", "k": "ࠊ", "l": "ࠋ", "m": "ࠌ", "n": "ࠍ", "s": "ࠎ", "`": "ࠏ", "p": "ࠐ", "C": "ࠑ", "q": "ࠒ", "r": "ࠓ", "sh": "ࠔ", "t": "ࠕ"}, "man": {"'": "ࡀ", "b": "ࡁ", "g": "ࡂ", "d": "ࡃ", "h": "ࡄ", "w": "ࡅ", "z": "ࡆ", "H": "ࡇ", "T": "ࡈ", "y": "ࡉ", "k": "ࡊ", "l": "ࡋ", "m": "ࡌ", "n": "ࡍ", "s": "ࡎ", "`": "ࡏ", "p": "ࡐ", "C": "ࡑ", "q": "ࡒ", "r": "ࡓ", "sh": "ࡔ", "t": "ࡕ"}, "phn": {"'": "𐤀", "b": "𐤁", "g": "𐤂", "d": "𐤃", "h": "𐤄", "w": "𐤅", "z": "𐤆", "H": "𐤇", "T": "𐤈", "y": "𐤉", "k": "𐤊", "l": "𐤋", "m": "𐤌", "n": "𐤍", "s": "𐤎", "`": "𐤏", "p": "𐤐", "C": "𐤑", "q": "𐤒", "r": "𐤓", "sh": "𐤔", "t": "𐤕"}, "uga": {"'a": "𐎀", "b": "𐎁", "g": "𐎂", "x": "𐎃", "d": "𐎄", "h": "𐎅", "w": "𐎆", "z": "𐎇", "H": "𐎈", "T": "𐎉", "y": "𐎊", "k": "𐎋", "sh": "𐎌", "l": "𐎍", "m": "𐎎", "dh": "𐎏", "n": "𐎐", "Z": "𐎑", "s": "𐎒", "`": "𐎓", "p": "𐎔", "C": "𐎕", "q": "𐎖", "r": "𐎗", "th": "𐎘", "gh": "𐎙", "t": "𐎚", "'i": "𐎛", "'u": "𐎜", "ss": "𐎝", "|": "𐎟"}, "peo": {"a": "𐎠", "i": "𐎡", "u": "𐎢", "ka": "𐎣", "ku": "𐎤", "ga": "𐎥", "gu": "𐎦", "xa": "𐎧", "ca": "𐎨", "ja": "𐎩", "ji": "𐎪", "ta": "𐎫", "tu": "𐎬", "da": "𐎭", "di": "𐎮", "du": "𐎯", "tha": "𐎰", "pa": "𐎱", "ba": "𐎲", "fa": "𐎳", "na": "𐎴", "nu": "𐎵", "ma": "𐎶", "mi": "𐎷", "mu": "𐎸", "ya": "𐎹", "va": "𐎺", "vi": "𐎻", "ra": "𐎼", "ru": "𐎽", "la": "𐎾", "sa": "𐎿", "za": "𐏀", "sha": "𐏁", "ssa": "𐏂", "ha": "𐏃", "auramazdaa": "𐏈", "auramazdaa2": "𐏉", "auramazdaaha": "𐏊", "xshaayathiya": "𐏋", "dahyaaush": "𐏌", "dahyaaush2": "𐏍", "baga": "𐏎", "buumish": "𐏏", "/": "𐏐"}}, "thaana": {"cons": {"h": "ހ", "sh": "ށ", "n": "ނ", "r": "ރ", "b": "ބ", "lh": "ޅ", "k": "ކ", "v": "ވ", "m": "މ", "f": "ފ", "dh": "ދ", "th": "ތ", "l": "ލ", "g": "ގ", "gn": "ޏ", "s": "ސ", "d": "ޑ", "z": "ޒ", "t": "ޓ", "y": "ޔ", "p": "ޕ", "j": "ޖ", "ch": "ޗ", "Th": "ޘ", "H": "ޙ", "kh": "ޚ", "Dh": "ޛ", "Z": "ޜ", "Sh": "ޝ", "S": "ޞ", "D": "ޟ", "T": "ޠ", "Zh": "ޡ", "A": "ޢ", "Gh": "ޣ", "q": "ޤ", "w": "ޥ", "N": "ޱ"}, "vow": {"a": "ަ", "aa": "ާ", "i": "ި", "ee": "ީ", "u": "ު", "oo": "ޫ", "e": "ެ", "ey": "ޭ", "o": "ޮ", "oa": "ޯ"}, "sukun": "ް", "alifu": "އ", "punct": {",": "،", ";": "؛", "?": "؟"}}};
+const ME_DATA = {"cmap": {"he": {"'": "א", "b": "ב", "g": "ג", "d": "ד", "h": "ה", "w": "ו", "v": "ו", "z": "ז", "H": "ח", "T": "ט", "y": "י", "k": "כ", "kh": "כ", "l": "ל", "m": "מ", "n": "נ", "s": "ס", "`": "ע", "p": "פ", "f": "פ", "C": "צ", "ts": "צ", "q": "ק", "r": "ר", "sh": "שׁ", "ś": "שׂ", "S": "ש", "t": "ת", "a": "ַ", "A": "ָ", "e": "ֶ", "E": "ֵ", "i": "ִ", "o": "ֹ", "u": "ֻ", ":": "ְ", "*": "ּ", "-": "־"}, "syr": {"'": "ܐ", "b": "ܒ", "g": "ܓ", "d": "ܕ", "h": "ܗ", "w": "ܘ", "z": "ܙ", "H": "ܚ", "T": "ܛ", "y": "ܝ", "k": "ܟ", "l": "ܠ", "m": "ܡ", "n": "ܢ", "s": "ܣ", "`": "ܥ", "p": "ܦ", "S": "ܨ", "q": "ܩ", "r": "ܪ", "sh": "ܫ", "t": "ܬ", "a": "ܰ", "o": "ܳ", "e": "ܶ", "i": "ܻ", "u": "ܾ", ".": "܂", ",": "،"}, "sam": {"'": "ࠀ", "b": "ࠁ", "g": "ࠂ", "d": "ࠃ", "h": "ࠄ", "w": "ࠅ", "z": "ࠆ", "H": "ࠇ", "T": "ࠈ", "y": "ࠉ", "k": "ࠊ", "l": "ࠋ", "m": "ࠌ", "n": "ࠍ", "s": "ࠎ", "`": "ࠏ", "p": "ࠐ", "C": "ࠑ", "q": "ࠒ", "r": "ࠓ", "sh": "ࠔ", "t": "ࠕ"}, "man": {"'": "ࡀ", "b": "ࡁ", "g": "ࡂ", "d": "ࡃ", "h": "ࡄ", "w": "ࡅ", "z": "ࡆ", "H": "ࡇ", "T": "ࡈ", "y": "ࡉ", "k": "ࡊ", "l": "ࡋ", "m": "ࡌ", "n": "ࡍ", "s": "ࡎ", "`": "ࡏ", "p": "ࡐ", "C": "ࡑ", "q": "ࡒ", "r": "ࡓ", "sh": "ࡔ", "t": "ࡕ"}, "phn": {"'": "𐤀", "b": "𐤁", "g": "𐤂", "d": "𐤃", "h": "𐤄", "w": "𐤅", "z": "𐤆", "H": "𐤇", "T": "𐤈", "y": "𐤉", "k": "𐤊", "l": "𐤋", "m": "𐤌", "n": "𐤍", "s": "𐤎", "`": "𐤏", "p": "𐤐", "C": "𐤑", "q": "𐤒", "r": "𐤓", "sh": "𐤔", "t": "𐤕"}, "uga": {"'a": "𐎀", "b": "𐎁", "g": "𐎂", "x": "𐎃", "d": "𐎄", "h": "𐎅", "w": "𐎆", "z": "𐎇", "H": "𐎈", "T": "𐎉", "y": "𐎊", "k": "𐎋", "sh": "𐎌", "l": "𐎍", "m": "𐎎", "dh": "𐎏", "n": "𐎐", "Z": "𐎑", "s": "𐎒", "`": "𐎓", "p": "𐎔", "C": "𐎕", "q": "𐎖", "r": "𐎗", "th": "𐎘", "gh": "𐎙", "t": "𐎚", "'i": "𐎛", "'u": "𐎜", "ss": "𐎝", "|": "𐎟"}, "peo": {"a": "𐎠", "i": "𐎡", "u": "𐎢", "ka": "𐎣", "ku": "𐎤", "ga": "𐎥", "gu": "𐎦", "xa": "𐎧", "ca": "𐎨", "ja": "𐎩", "ji": "𐎪", "ta": "𐎫", "tu": "𐎬", "da": "𐎭", "di": "𐎮", "du": "𐎯", "tha": "𐎰", "pa": "𐎱", "ba": "𐎲", "fa": "𐎳", "na": "𐎴", "nu": "𐎵", "ma": "𐎶", "mi": "𐎷", "mu": "𐎸", "ya": "𐎹", "va": "𐎺", "vi": "𐎻", "ra": "𐎼", "ru": "𐎽", "la": "𐎾", "sa": "𐎿", "za": "𐏀", "sha": "𐏁", "ssa": "𐏂", "ha": "𐏃", "auramazdaa": "𐏈", "auramazdaa2": "𐏉", "auramazdaaha": "𐏊", "xshaayathiya": "𐏋", "dahyaaush": "𐏌", "dahyaaush2": "𐏍", "baga": "𐏎", "buumish": "𐏏", "/": "𐏐"}}, "thaana": {"cons": {"h": "ހ", "sh": "ށ", "n": "ނ", "r": "ރ", "b": "ބ", "lh": "ޅ", "k": "ކ", "v": "ވ", "m": "މ", "f": "ފ", "dh": "ދ", "th": "ތ", "l": "ލ", "g": "ގ", "gn": "ޏ", "s": "ސ", "d": "ޑ", "z": "ޒ", "t": "ޓ", "y": "ޔ", "p": "ޕ", "j": "ޖ", "ch": "ޗ", "Th": "ޘ", "H": "ޙ", "kh": "ޚ", "Dh": "ޛ", "Z": "ޜ", "Sh": "ޝ", "S": "ޞ", "D": "ޟ", "T": "ޠ", "Zh": "ޡ", "A": "ޢ", "Gh": "ޣ", "q": "ޤ", "w": "ޥ", "N": "ޱ"}, "vow": {"a": "ަ", "aa": "ާ", "i": "ި", "ee": "ީ", "u": "ު", "oo": "ޫ", "e": "ެ", "ey": "ޭ", "o": "ޮ", "oa": "ޯ"}, "sukun": "ް", "alifu": "އ", "punct": {",": "،", ";": "؛", "?": "؟"}}};
 const ME_META = {
   he:  { label:"Hebräisch", rtl:true },
-  ar:  { label:"Arabisch (Buckwalter)", rtl:true },
   syr: { label:"Syrisch", rtl:true },
   sam: { label:"Samaritanisch", rtl:true },
   man: { label:"Mandäisch", rtl:true },
@@ -1867,7 +1866,7 @@ const convertArabicB = (() => {
   fn.map = map;
   return fn;
 })();
-SCHEMES.arn = { group: "", label: "Arabisch, Umschrift (DIN 31635)", type: "arabb", rtl: true, noCase: true, map: convertArabicB.map };
+SCHEMES.ar = { group: "", label: "Arabisch, Umschrift (DIN 31635)", type: "arabb", rtl: true, noCase: true, map: convertArabicB.map };
 /* ---------- Historisches Europa ---------- */
 SCHEMES.run  = { group:"", label:"Runen (Älteres Futhark)", noCase:true, map: {"f": "ᚠ", "u": "ᚢ", "th": "ᚦ", "þ": "ᚦ", "a": "ᚨ", "r": "ᚱ", "k": "ᚲ", "c": "ᚲ", "q": "ᚲ", "g": "ᚷ", "w": "ᚹ", "v": "ᚹ", "h": "ᚺ", "n": "ᚾ", "i": "ᛁ", "j": "ᛃ", "y": "ᛃ", "ï": "ᛇ", "p": "ᛈ", "z": "ᛉ", "s": "ᛊ", "t": "ᛏ", "b": "ᛒ", "e": "ᛖ", "m": "ᛗ", "l": "ᛚ", "ng": "ᛜ", "d": "ᛞ", "o": "ᛟ", ".": "᛫", ":": "᛬", "x": "ᚲᛊ"} };
 SCHEMES.run2 = { group:"", label:"Runen (Jüngeres Futhark)", noCase:true, map: {"f": "ᚠ", "u": "ᚢ", "v": "ᚢ", "w": "ᚢ", "y": "ᚢ", "th": "ᚦ", "þ": "ᚦ", "ð": "ᚦ", "o": "ᚬ", "ǫ": "ᚬ", "ą": "ᚬ", "r": "ᚱ", "ʀ": "ᛦ", "ŕ": "ᛦ", "k": "ᚴ", "g": "ᚴ", "c": "ᚴ", "q": "ᚴ", "h": "ᚼ", "n": "ᚾ", "i": "ᛁ", "e": "ᛁ", "j": "ᛁ", "a": "ᛅ", "æ": "ᛅ", "ä": "ᛅ", "s": "ᛋ", "z": "ᛋ", "t": "ᛏ", "d": "ᛏ", "b": "ᛒ", "p": "ᛒ", "m": "ᛘ", "l": "ᛚ", ".": "᛫", ":": "᛬", "x": "ᚴᛋ", "ng": "ᚾᚴ"} };
@@ -2170,7 +2169,7 @@ const REGIONS = [
   { name:"Balkan und Südeuropa",   ids:["bg","sr","cnr","mk","el","bs"] },
   { name:"Historisches Europa",    ids:["run","run2","fuh","ogam","got","ital","glag","cu","linb","bsar","bear"] },
   { name:"Kaukasus",               ids:["ka","xmf","sva","hy","ab","abq","ady","kbd","ce","inh","av","dar","lbe","lez","agx","rut","tab","nog","os","krc","kum","kmr","az","tkr","ddo","kjj","ani","udi","ttt"] },
-  { name:"Naher Osten",            ids:["ar","arn","fa","ur","ps","ckb","he","syr","thaa","sam","man","phn","uga","peo"] },
+  { name:"Naher Osten",            ids:["ar","fa","ur","ps","ckb","he","syr","thaa","sam","man","phn","uga","peo"] },
   { name:"Sibirien",               ids:["sah","bua","tyv","alt","kjh","cjs","evn","ckt","yrk","kca","mns","sel","eve","gld","itl","dlg","kpy","alr","niv","neg","ude","tof","ess"] },
   { name:"Zentralasien",           ids:["uz","kk","ky","tg","tk","kaa","ug","dng","mn","wbl"] },
   { name:"Ostasien",               ids:["ko","hira","kata","bopo","mnt","mnc","sib","tod","phags","lisu","ii"] },
@@ -2186,7 +2185,7 @@ const SCRIPTGROUPS = [
   { name:"Kyrillisch", ids:["ru", "be", "uk", "bg", "sr", "mk", "tt", "ba", "cv", "xal", "kv", "udm", "mhr", "ab", "ady", "kbd", "ce", "av", "os", "az", "sah", "bua", "tyv", "alt", "kjh", "uz", "kk", "ky", "tg", "tk", "kaa", "ug", "mn", "cnr", "cu", "rue", "rsk", "lez", "dar", "lbe", "agx", "rut", "tab", "nog", "crh", "cjs", "inh", "abq", "krc", "kum", "dng", "evn", "mrj", "myv", "mdf", "ckt", "kmr", "mol", "tkr", "ddo", "kjj", "ani", "udi", "ttt", "yrk", "kca", "mns", "sel", "eve", "gld", "itl", "dlg", "kpy", "alr", "niv", "neg", "ude", "tof", "ess", "krl", "sjd", "gag", "wbl", "bs"] },
   { name:"Griechisch", ids:["el"] },
   { name:"Georgisch und Armenisch", ids:["ka", "xmf", "sva", "hy"] },
-  { name:"Arabische Schrift", ids:["ar", "arn", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "bear"] },
+  { name:"Arabische Schrift", ids:["ar", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "bear"] },
   { name:"Hebräisch, Syrisch und Verwandte", ids:["he", "syr", "sam", "man"] },
   { name:"Altorientalische Schriften", ids:["phn", "uga", "peo"] },
   { name:"Indische Schriften (Brahmi)", ids:["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "si", "bo", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as"] },
@@ -4765,7 +4764,7 @@ Object.assign(NOTES, {
 /* ---------- Hinweis f\u00fcr Arabisch, Umschrift (1.6.0) ---------- */
 /* Fremde Schriftzeichen stehen als \u-Escapes. */
 Object.assign(NOTES, {
-  "arn": "Hocharabisch aus DIN 31635 mit ASCII-Ersatz und Arabizi \u00B7 Gro\u00DF-/Kleinschreibung z\u00E4hlt bei S T D Z H \u00B7 Kurze Vokale nur mit dem Schalter \u201EVokalzeichen setzen\u201C, ein doppelter Konsonant ist ein Buchstabe \u00B7 Vokal am Anfang = Hamza-Tr\u00E4ger (\u0623 \u0625), \u02BE\u0101 = \u0622 \u00B7 al- = \u0627\u0644, ash-shams mit Schadda; wa- bi- li- fa- ka- mit Bindestrich \u00B7 Wortende: \u00E2 \u00E1 \u00FD y_ = \u0649, \u1E97 t_ ah = \u0629 \u00B7 Arabizi nur im Wort (2 3 3' 5 6 6' 7 8 9 9') \u00B7 Tanwin: +an +in +un \u00B7 \\ trennt \u00B7 nicht gepr\u00FCft"
+  "ar": "Hocharabisch aus DIN 31635 mit ASCII-Ersatz und Arabizi \u00B7 Gro\u00DF-/Kleinschreibung z\u00E4hlt bei S T D Z H \u00B7 Kurze Vokale nur mit dem Schalter \u201EVokalzeichen setzen\u201C, ein doppelter Konsonant ist ein Buchstabe \u00B7 Vokal am Anfang = Hamza-Tr\u00E4ger (\u0623 \u0625), \u02BE\u0101 = \u0622 \u00B7 al- = \u0627\u0644, ash-shams mit Schadda; wa- bi- li- fa- ka- mit Bindestrich \u00B7 Wortende: \u00E2 \u00E1 \u00FD y_ = \u0649, \u1E97 t_ ah = \u0629 \u00B7 Arabizi nur im Wort (2 3 3' 5 6 6' 7 8 9 9') \u00B7 Tanwin: +an +in +un \u00B7 \\ trennt \u00B7 nicht gepr\u00FCft"
 });
 /* ---------- Hinweis für Altungarisch (1.7.0) ---------- */
 /* Überschreibt den Eintrag in 39p-notes-short.js. Fremde Schriftzeichen stehen als \u-Escapes. */
@@ -4854,7 +4853,7 @@ Object.assign(EXAMPLES, {
 
 /* ---------- Beispiele für Arabisch, Umschrift (eigene Sätze) ---------- */
 Object.assign(EXAMPLES, {
-  "arn": ["mar\u1E25ab\u0101 bikum", "al-\u02BFarabiyyah lughah jam\u012Blah", "kayfa 7aaluka y\u0101 \u1E63ad\u012Bq\u012B"]
+  "ar": ["mar\u1E25ab\u0101 bikum", "al-\u02BFarabiyyah lughah jam\u012Blah", "kayfa 7aaluka y\u0101 \u1E63ad\u012Bq\u012B"]
 });
 /* ---------- Beispiele und Hinweise 1.8.0 (Gruppe 2: arabische Schriften) ---------- */
 /* Eigene Wörter und Ortsnamen, nicht von Muttersprachlern geprüft. */
@@ -5578,7 +5577,7 @@ CONVERTERS.osage = (t, id, sc) => convertOsage(t, id);
 /* ---------- Arabisch B: Konverter und Option vowels ---------- */
 /* Ohne die Option fehlen Fatha, Kasra, Damma, Sukun und Schadda; Tanwin, Hamza-Tr\u00e4ger und Madda gelten immer. */
 CONVERTERS.arabb = (t, id, sc, opts) => convertArabicB(t, !!(opts && opts.vowels));
-SCHEMES.arn.vocalize = true;
+SCHEMES.ar.vocalize = true;
 /* ---------- Altungarisch: Konverter mit Ligaturen-Schutz und Zahlzeichen ---------- */
 /* Vor der Umwandlung: #-Zahlen in Zahlzeichen, Backslash vor us (vor z), ent (vor y) und enc (vor s), damit sz, ty und cs Digraphen bleiben. */
 CONVERTERS.hungarian = (t, id, sc, opts) => convertGeneric(hungExtra.prepare(t), id);
@@ -5728,7 +5727,7 @@ const PLUS_OWN = new Set(["nko", "my", "si", "bo", "mnt", "mnc", "sib", "tod", "
 const TW_BEFORE = /[\p{L}\p{M}'`\\]/u;
 const TW_END = /^(?:an|in|un)(?![\p{L}\p{M}'`\\])/iu;
 const TW_END_ARN = /^(?:an|in|un)(?![\p{L}\p{M}\p{N}'`\u02BB\u02BC\u02BE\u02BF\\_-])/iu;
-const TANWIN_END = { fa: TW_END, ur: TW_END, ps: TW_END, ckb: TW_END, arn: TW_END_ARN };
+const TANWIN_END = { fa: TW_END, ur: TW_END, ps: TW_END, ckb: TW_END, ar: TW_END_ARN };
 function plusToSeparator(text, id) {
   if (text.indexOf("+") < 0 || PLUS_OWN.has(id)) return text;
   const tw = TANWIN_END[id];
