@@ -66,7 +66,7 @@ test("Swahili Ajami: Aspirierte, Vorgenasale, Trenner und Unver\u00e4ndertes", (
   assert.equal(off("n\\g"), "\u0646\u06A0");
   assert.equal(off("t\\h"), "\u062A\u0647");
   assert.equal(off("'"), "");
-  assert.equal(off("12, 3?"), "12\u060C 3\u061F");
+  assert.equal(off("12, 3?"), "\u0661\u0662\u060C \u0663\u061F");
   assert.equal(off(""), "");
 });
 

@@ -66,7 +66,7 @@ test("Kaschmiri: Palatalisierung mit Apostroph, Nasalierung mit Tilde", () => {
   assert.equal(k("a~"), "\u0627\u064E\u06BA");
   assert.equal(k("ba~b"), "\u0628\u064E\u0646\u0652\u0628");
   assert.equal(k("~"), "~");
-  assert.equal(k("12, 3?"), "12\u060C 3\u061F");
+  assert.equal(k("12, 3?"), "\u06F1\u06F2\u060C \u06F3\u061F");
   assert.equal(k(""), "");
 });
 

@@ -45,3 +45,12 @@ test("ER-Z2, ER-Z9: lep und hung bleiben wie bisher", () => {
   assert.equal(cv("lep", "12"), "12");
   assert.equal(cv("hung", "12"), "12");
 });
+
+test("ER-Z10 bis ER-Z13, ER-Z18, ER-Z19: Schriftziffern von ks, kkar, ugar, shi, sw, xej und si", () => {
+  const Z = { ks: 0x6F0, kkar: 0x6F0, ugar: 0x6F0, shi: 0x660, sw: 0x660, xej: 0x660, si: 0xDE6 };
+  for (const [id, z] of Object.entries(Z)) {
+    assert.equal(cv(id, "2027"), ziffern(z, "2027"), id);
+    assert.equal(cv(id, "#2027"), "2027", id);
+    assert.equal(cv(id, "1#23"), ziffern(z, "1") + "23", id);
+  }
+});

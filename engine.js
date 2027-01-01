@@ -5750,7 +5750,7 @@ function arabPunctNach(text) {
 }
 
 /* Ziffern (docs/urs-allgemein/eingabe-regeln.md, ER-Z1, ER-Z3, ER-Z17): # vor einer Ziffernfolge ergibt westliche Ziffern, das # entfaellt. Ein Schema hat eigene Ziffern, wenn es in OWN_DIGITS steht oder map die Schluessel 0 bis 9 hat. */
-const OWN_DIGITS = new Set(["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as", "new", "th", "lo", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "ar", "arn", "bear", "ota", "otm", "wol", "hau", "jawi", "pegj", "pegs", "my", "km", "ntl", "tth", "jv", "ban", "sun", "bo", "nko", "adlm", "gara", "med", "mni", "thp"]);
+const OWN_DIGITS = new Set(["hi", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "mr", "ne", "sa", "mai", "doi", "hne", "anp", "as", "new", "th", "lo", "fa", "ur", "ps", "ckb", "sd", "pnb", "bsar", "ar", "arn", "bear", "ota", "otm", "wol", "hau", "jawi", "pegj", "pegs", "my", "km", "ntl", "tth", "jv", "ban", "sun", "bo", "nko", "adlm", "gara", "med", "mni", "thp", "si", "ks", "kkar", "shi", "sw", "xej", "ugar", "vai", "osm", "mnd", "mnt", "mnc", "sib", "tod", "olck"]);
 const DIG_KEEP = "\uE020\uE021\uE022\uE023\uE024\uE025\uE026\uE027\uE028\uE029";
 let ziffernTiefe = 0;
 function hatEigeneZiffern(id) {
@@ -5765,9 +5765,12 @@ function ziffernVor(text, id) {
     return Array.from(z, (d) => DIG_KEEP[+d]).join("");
   });
 }
-function ziffernNach(text) {
+const ZIFFERN_NULL = { si: 0x0DE6, ks: 0x06F0, kkar: 0x06F0, ugar: 0x06F0, shi: 0x0660, sw: 0x0660, xej: 0x0660 };
+function ziffernNach(text, id) {
   if (ziffernTiefe > 0) return text;
-  return text.replace(/[\uE020-\uE029]/g, (c) => String(c.charCodeAt(0) - 0xE020));
+  const z = ZIFFERN_NULL[id];
+  const t = z === undefined ? text : text.replace(/[0-9]/g, (d) => String.fromCodePoint(z + Number(d)));
+  return t.replace(/[\uE020-\uE029]/g, (c) => String(c.charCodeAt(0) - 0xE020));
 }
 
 function convertScheme(text, id, opts) {
@@ -5787,7 +5790,7 @@ function convertScheme(text, id, opts) {
   const post = POSTPROCESS[id];
   let out = post ? post(r) : r;
   if (arab) out = arabPunctNach(out);
-  if (zif) out = ziffernNach(out);
+  if (zif) out = ziffernNach(out, id);
   return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz) : out;
 }
 
