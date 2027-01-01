@@ -25,6 +25,7 @@ Schema-Ids: `ugar` (Arabisch, Standard, `src/35n-uyghur-arabic.js`) und `ug` (Ky
 | E10 | Eingabe Kyrillisch | Stand des Schemas, außer E7, E11 und E12. | Entwurf | 2026-12-13 |
 | E11 | E-Eingabe (Kyrillisch) | `e`, `ae` und `ä` ergeben ә; `é`, `ë` und `ee` ergeben е; `ye` entfällt; `yë` ergibt йе. Angeglichen an Arabisch (Schemaänderung). | bestätigt (Nutzer); `ye` entfällt, `yë` ergibt йе: Annahme | 2026-12-13 |
 | E12 | Ъ und Ь (Kyrillisch) | Zwei Backticks ergeben ъ, ein Backtick ergibt ь; `"` und `'` entfallen als Eingabe im Schema `ug` (Ausnahme im Schema, nicht in der Basis `cyr`; Schemaänderung). | bestätigt (Nutzer) | 2026-12-13 |
+| E13 | Ziffern (Arabisch) | ER-Z19 gilt: In `ugar` ergibt eine ASCII-Ziffer die erweiterte arabisch-indische Ziffer (U+06F0 bis U+06F9), `#` davor die westliche. Die Zeile 34 der Zeichenliste `docs/urs/ipa-uigurisch-arabisch/ipa-uigurisch-arabisch-zeichenliste.md` folgt (Schemaänderung, nicht umgesetzt). | bestätigt (Nutzer) | 2027-01-01 |
 
 ## Schemaänderungen (nicht umgesetzt)
 
@@ -51,7 +52,7 @@ Aus E4, E5, E7, E11 und E12. Umsetzung nach der URS, je als Issue (Label `bestan
 
 ## Hinweise
 
-- Ziffern, ASCII-Satzzeichen und « » stehen nicht als Zeilen; das Schema lässt sie unverändert, außer `,` `;` `?` (Zeilen 34 bis 36, E5; in `ugar` gilt A10 aus `docs/urs/arabisch/arabisch-schema.md`).
+- Ziffern, ASCII-Satzzeichen und « » stehen nicht als Zeilen; in `ugar` ergibt eine ASCII-Ziffer die Schriftziffer (E13); ASCII-Satzzeichen und « » bleiben unverändert, außer `,` `;` `?` (Zeilen 34 bis 36, E5; in `ugar` gilt A10 aus `docs/urs/arabisch/arabisch-schema.md`).
 - Wortfinal werden б, д, г stimmlos gesprochen (r12a); die Zeichenliste führt nur den Grundwert.
 - Wikipedia schreibt `seriq` für سېرىق; die Eingabe für ې ist `é`, `ë` oder `ee`, daher steht `sëriq`.
 - Seit E11 gilt in beiden Varianten: `e` ergibt ە (Arabisch) bzw. ә (Kyrillisch). `'` ergibt in Arabisch ئ (E4) und in Kyrillisch nichts (E12).
