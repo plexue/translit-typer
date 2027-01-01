@@ -36,3 +36,30 @@ test("kbd: Trenner \\ loest Kuerzel auf (K10)", () => {
   assert.equal(cv("j\\a"), "\u0439\u044d");
   assert.equal(cv("sh\\`"), "\u0448\u044c");
 });
+
+test("kbd: Palochka nach K15, Standard ohne Dropdown", () => {
+  assert.equal(cv("K'al"), "\u041a\u04cf\u044d\u043b");
+  assert.equal(cv("K'A"), "\u041a\u04c0\u042d");
+  assert.equal(cv("AK'"), "\u042d\u041a\u04c0");
+  assert.equal(cv("k'A"), "\u043a\u04c0\u042d");
+  assert.equal(cv("KK'"), "\u041a\u041a\u04c0");
+  assert.equal(cv("Ch'"), "\u0427\u04cf");
+  assert.equal(cv("CH'"), "\u0427\u04c0");
+  assert.equal(cv("'A"), "\u04c0\u042d");
+  assert.equal(cv("'a"), "\u04cf\u044d");
+  assert.equal(cv("k' A"), "\u043a\u04cf \u042d");
+});
+
+test("kbd: Grossschreibung bei mehrzeichiger Ausgabe (K18)", () => {
+  assert.equal(cv("Ha"), "\u0425\u044c\u044d");
+  assert.equal(cv("HA"), "\u0425\u042c\u042d");
+  assert.equal(cv("Qa"), "\u041a\u044a\u044d");
+  assert.equal(cv("QA"), "\u041a\u042a\u042d");
+  assert.equal(cv("Gh"), "\u0413\u044a");
+  assert.equal(cv("GH"), "\u0413\u042a");
+  assert.equal(cv("Gha"), "\u0413\u044a\u044d");
+  assert.equal(cv("GHA"), "\u0413\u042a\u042d");
+  assert.equal(cv("H"), "\u0425\u042c");
+  assert.equal(cv("Q"), "\u041a\u042a");
+  assert.equal(cv("H A"), "\u0425\u042c \u042d");
+});
