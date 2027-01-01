@@ -27,7 +27,7 @@ const convertPersoVowels = (() => {
   const rank = (k) => (k ? RANK[k] : 0);
   const CARRIER = { a: "\u0623", u: "\u0624", i: "\u0626" };
 
-  function ezafe(c, z, id, marks) {
+  function ezafe(c, z, id, marks, silent) {
     const b = c[0], zer = marks ? KASRA : "";
     if (id === "ur") {
       if (b === "\u06D2") return "\u06D3";
@@ -35,7 +35,8 @@ const convertPersoVowels = (() => {
       if (b === "\u06C1" && z === "\uE001") return "\u06C2" + c.slice(1);
       return c + zer;
     }
-    if (z === "\uE001") return b === "\u0647" ? c + "\u0654" : c + "\u06CC" + zer;
+    if (silent) return z === "\uE001" ? c + "\u200C\u06CC" : c + "\u0654";
+    if (z === "\uE001") return c + "\u06CC" + zer;
     return c + zer;
   }
 
@@ -105,7 +106,10 @@ const convertPersoVowels = (() => {
       out.push(s);
     }
     const res = out.join("");
-    return tan ? addTanwin(res, tan) : res;
+    const lastPiece = pieces[pieces.length - 1];
+    const silent = !!lastPiece && lastPiece.kind === "v" && lastPiece.text === "\u0647";
+    const base = tan ? addTanwin(res, tan) : res;
+    return silent ? base + "\uE002" : base;
   }
 
   return function (text, id, marks = true) {
@@ -118,7 +122,7 @@ const convertPersoVowels = (() => {
     const PUNCT = { ",": "\u060C", ";": "\u061B", "?": "\u061F" };
     return parts.map((p, n) => n % 2 && !(AZ_IDS.has(id) && /^\p{N}+$/u.test(p)) ? word(p, D, id, marks)
       : p.replace(/[0-9]/g, (d) => D.dig[+d]).replace(/[,;?]/g, (c) => PUNCT[c])).join("")
-      .replace(/([^\uE000\uE001][\u064B-\u0652]*)([\uE000\uE001])/gu, (m, c, z) => ezafe(c, z, id, marks)).replace(/[\uE000\uE001]/g, "");
+      .replace(/([^\uE000\uE001\uE002][\u064B-\u0652]*)(\uE002?)([\uE000\uE001])/gu, (m, c, s, z) => ezafe(c, z, id, marks, !!s)).replace(/[\uE000-\uE002]/g, "");
   };
 })();
 
