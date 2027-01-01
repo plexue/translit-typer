@@ -90,7 +90,7 @@ Alle Zeilen außer ى sind Annahmen und übernehmen die Regeln der persischen Sc
 | Schadda, Sukun | automatisch mit Schalter A5 | | Annahme |
 | ة | `at` am Wortende, Arabizi auch `h` | a(t) | Annahme |
 | ى | `á` (ALA-LC), ASCII `Y` (wie bei Buckwalter), z. B. `ʿalaY` = على | aː | bestätigt |
-| أ إ ؤ ئ, آ | Apostroph im Wort, Madda `â` | ʔ | Annahme |
+| أ إ ؤ ئ, آ | siehe `docs/urs/hamza/hamza.md` (HZ-A1 bis HZ-A7) | ʔ | siehe hamza.md |
 | Tanwin | `+an`, `+in`, `+un` am Wortende | an, in, un | Annahme |
 
 ## E. Artikel ال
