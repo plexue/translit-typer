@@ -62,7 +62,7 @@ const MARKED = [
   ["sam\u0101\u02BE+an", "\u0633\u064E\u0645\u064E\u0627\u0621\u064B"],
   ["mar\u1E25ab\u0101 bikum", "\u0645\u064E\u0631\u0652\u062D\u064E\u0628\u064E\u0627 \u0628\u0650\u0643\u064F\u0645"]
 ];
-const arn = (text, vowels) => SCHEMES.arn.convert(text, vowels ? { vowels: true } : {});
+const arn = (text, vowels) => SCHEMES.ar.convert(text, vowels ? { vowels: true } : {});
 
 test("Arabisch (Umschrift): Grundf\u00E4lle ohne Vokalzeichen", () => {
   for (const [input, want] of PLAIN) assert.equal(arn(input, false), want, input);
@@ -92,9 +92,9 @@ test("Arabisch (Umschrift): Arabizi gilt nur im Wort, reine Zahlen werden arabis
 });
 
 test("Arabisch (Umschrift): Registrierung, Beispiele und Hinweis", () => {
-  assert.equal(SCHEMES.arn.rtl, true);
-  assert.equal(SCHEMES.arn.vocalize, true);
-  assert.equal(EXAMPLES.arn.length, 3);
-  for (const e of EXAMPLES.arn) assert.doesNotMatch(arn(e, true), /[A-Za-z]/, e);
-  assert.ok(NOTES.arn.length <= 460, "Hinweis zu lang: " + NOTES.arn.length);
+  assert.equal(SCHEMES.ar.rtl, true);
+  assert.equal(SCHEMES.ar.vocalize, true);
+  assert.equal(EXAMPLES.ar.length, 3);
+  for (const e of EXAMPLES.ar) assert.doesNotMatch(arn(e, true), /[A-Za-z]/, e);
+  assert.ok(NOTES.ar.length <= 460, "Hinweis zu lang: " + NOTES.ar.length);
 });
