@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.8), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -16,13 +16,14 @@ Auftrag des Nutzers (2026-12-04) im Gespräch zur Fula-Zeichenliste (#210): "kol
 | ER-T6 | Schemata, in denen `+` schon eine Aufgabe hat | Siehe Abschnitt "Belegung von `+` im Code". Dort gilt `+` nicht als Trenner, bis eine Lösung entschieden ist; `\` bleibt Trenner. Für die in ER-T8 bis ER-T10 genannten Schemata ist die Lösung entschieden. | Entwurf | 2026-12-04 |
 | ER-T7 | Arabisch (Chat-Alphabet), Persisch mit Vokalen und Meetei Mayek | Entschieden in ER-T8 und ER-T9, siehe Issue #216. | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T8 | Meetei Mayek (`mni`, `35h-meetei-mayek.js`) | `+` bleibt Präfix (`+ii`, `+e` und weitere). Dort trennt nur `\`. | bestätigt (Nutzer) | 2026-12-04 |
-| ER-T9 | Arabisch (`arn`, `29e-arabic-b.js`) und Persisch, Urdu, Paschto, Sorani (`fa`, `ur`, `ps`, `ckb`, `29d-perso-vowels.js`) | Das Tanwin-Suffix `+an`, `+in`, `+un` am Wortende hat Vorrang. An jeder anderen Stelle trennt `+`. | bestätigt (Nutzer) | 2026-12-04 |
+| ER-T9 | Arabisch (`ar`, `29e-arabic-b.js`; bis A9 `arn`) und Persisch, Urdu, Paschto, Sorani (`fa`, `ur`, `ps`, `ckb`, `29d-perso-vowels.js`) | Das Tanwin-Suffix `+an`, `+in`, `+un` am Wortende hat Vorrang. An jeder anderen Stelle trennt `+`. | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T10 | Übrige Schemata mit eigener Belegung von `+` | `nko`, `my`, `si`, `bo`, `mnt`, `mnc`, `sib`, `tod` und `xs` behalten ihre Rolle von `+`; dort trennt nur `\`. Khmer (`km`) ist keine Ausnahme, `+` ist dort frei (`23-myanmar-khmer.js` gelesen). | bestätigt (Nutzer) für die Ausnahmen; Khmer Befund | 2026-12-04 |
 | ER-T11 | Alleinstehendes `+` | `+` trennt nur, wenn davor und danach ein Zeichen ohne Leerraum steht. Sonst bleibt es ein Pluszeichen (zum Beispiel "1 + 2", am Zeilenanfang oder am Zeilenende). | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T12 | Trenner bei Abugida-Schemata | `+` wirkt wie `\`: Es unterbricht auch die Verbindung von Konsonant und Vokal (`k+a` ergibt Konsonant und selbständigen Vokal). | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T13 | Hangul und Kana | Sie werden in die Regel und in die Tests einbezogen. | bestätigt (Nutzer) | 2026-12-04 |
 | ER-T14 | Wörtliches Pluszeichen | `\+` ergibt in allen Schemata außer `xs` ein sichtbares `+`. Das gilt auch in den Schemata mit eigener Belegung von `+` (`ko`, `my`, `bo`, `mnt`, `mnc`, `sib`, `tod`). `++` ist nur dort zugesichert, wo `+` Trenner ist; in `bo` ergibt `ka++ma` einen Stapel ohne Plus. Das ergänzt ER-T5. In `xs` bleibt der Backslash Teil der X-SAMPA-Notation (`h\`), dort gibt es kein `\+`. | Browsertest bestätigt (my, bo, Mongolisch, ko; Nutzer 2026-12-04); xs-Ausnahme Annahme | 2026-12-04 |
 | ER-T16 | Trennt der Apostroph `'` in `ugar`, `shi` und `kkar`? | Nein. In `ugar` (Uigurisch, arabisch), `shi` (Berber, Tashelhit, arabisch) und `kkar` (Kasachisch China, arabisch) trennen nur `+` und der Backslash (ER-T2). Der Apostroph ist dort kein Trenner mehr. Er wird wie ein Satzzeichen behandelt, also unverändert ausgegeben. Code und Tests folgen in einem eigenen Issue (#330). | bestätigt (Nutzer: "Als Trenner sollen nur \ und + agieren, wie ueberall"; alle drei Schemata; "wie Satzzeichen") | 2026-12-08 |
+| ER-T17 | Welche Schemata nimmt der Code vom Trenner `+` aus, und wie verhalten sich `sd`, `pnb` und `bsar`? | `PLUS_OWN` in `src/49-generic.js` nimmt zusätzlich `mni` (siehe ER-T8) und `thp` aus; `thp` steht in keiner Entscheidung. `sd`, `pnb` und `bsar` stehen nicht in `PLUS_OWN`: Dort wird `+` vor `convertPerso` zu `\` und trennt. `\+` ergibt dort ein Pluszeichen. | Annahme (aus dem Code gelesen, in der App nicht geprüft) | 2027-01-01 |
 
 Die Nummer T15 gibt es in der Quelle nicht; die Nummern bleiben unverändert.
 
@@ -114,7 +115,8 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 
 - ER-T3: Zusammenspiel mit der N'Ko-Eingabe; Kollisionen mit der bestehenden Eingabe sind nicht geprüft (#212).
 - Ob der Trenner selbst als Zeichen eingegeben werden kann (zum Beispiel `++`) ist nicht entschieden (ER-T5 ist Annahme).
-- Ob die Regel in allen bestehenden Schriftsystemen gilt, ist nicht geprüft. Nicht gelesen: `convertPerso` (`sd`, `pnb`, `bsar`) und alle Konverter-Typen außer Generic, Abugida, Syllabic, Myanmar, Khmer, Mongolisch, Tibetisch, Meetei, Arabisch B und Persisch mit Vokalen.
+- Ob die Regel in allen bestehenden Schriftsystemen gilt, ist nicht geprüft. Nicht gelesen: alle Konverter-Typen außer Generic, Abugida, Syllabic, Myanmar, Khmer, Mongolisch, Tibetisch, Meetei, Arabisch B, Persisch (`convertPerso`) und Persisch mit Vokalen.
+- ER-T12 bei den `perso`-Schemata (`sd`, `pnb`, `bsar`): `persoWord` zählt die Position eines Vokals ohne den Trenner, ein Vokal nach dem Trenner bekäme also die Mittel- oder Endform statt der Anfangsform. Aus dem Code gelesen, in der App nicht geprüft.
 - ER-T10 und ER-T14 nennen unterschiedliche Listen von Schemata mit eigener Belegung von `+` (T10: `nko`, `si`; T14: `ko`). Abgleich nicht geprüft.
 - ER-T16: Code und Tests in Issue #330.
 - ER-P2: Ergebnis der Erhebung durch den Prototyp (`docs/urs/editor/editor-fragen.md` F4).
