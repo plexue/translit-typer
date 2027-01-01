@@ -43,6 +43,13 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 - Hinweis: Mit ia wird „Maria“ bei ru zu „Маря“; ein Backslash (Mari\a) verhindert das.
 - 370 Tests (Lauf vom 2026-12-07), davon 1 fehlgeschlagen: Hilfeseiten-Test, schon vor #306 (#296). Neu: 5 Tests in tests/akzent-jotiert.test.js. Schriften: unverändert (keine neue Schrift).
 - Quellen: nicht belegt (Entscheidungen in docs/urs-1.8.5/akzent-jotiert.md).
+- Neu (#346; A10 bis A12 in docs/urs/arabisch/arabisch-schema.md): In allen Schemata der Schriftgruppe Arabische Schrift ergeben , ; ? die arabischen Satzzeichen ، ؛ ؟. Ein Backslash davor (\, \; \?) ergibt das lateinische Zeichen ohne Backslash; im Xiao'erjing bleibt ein so geschütztes Komma in [...] ein Komma.
+- Geändert (#346; A12): Jawi und Pegon (jawi, pegj, pegs) erzeugen in allen Varianten ، ؛ ؟ statt ⹁ (U+2E41) und ⁏ (U+204F).
+- Hinweis: Wolofal und Hausa Ajami folgen der Regel nach dem Testlauf ohne eigene Änderung; die Ziffern von Wolofal bleiben unverändert (#350).
+- Hinweis: engine.js, die Hilfeseiten und tests/golden.json wurden neu erzeugt. Die Tests von Berber, Kaschmiri, Kasachisch (China), Swahili Ajami, Uigurisch und Xiao'erjing erwarten für "12, 3?" jetzt "12، 3؟"; die ALTLASTEN-Zahlen für src/35e-jawi-pegon.js und engine.js sind gesenkt.
+- 686 Tests (Lauf vom 2027-01-01 auf version/1.8.5, Commit 9650eb1), davon 0 fehlgeschlagen. Neu: 4 Tests in tests/arabische-satzzeichen.test.js. Schriften: unverändert (keine neue Schrift).
+- Quellen: Entscheidungen in docs/urs/arabisch/arabisch-schema.md (A10 bis A12); Quellen der einzelnen Schriften: nicht belegt.
+- Hinweis: Dieser Eintrag beschreibt nur den Teil zu #346; weitere Teile von 1.8.5: nicht belegt.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
