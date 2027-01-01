@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z7, ER-Z8, ER-Z9, ER-Z10 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z7, ER-Z8, ER-Z9, ER-Z10, ER-Z11 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -61,6 +61,7 @@ Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zu
 | ER-Z8 | Arabisch (`ar`, bis A9 `arn`): Gilt A3 oder ER-Z1 (ER-K2)? | ER-Z1 gilt. Eine ASCII-Ziffer ergibt die arabisch-indische Ziffer, `#` davor die westliche. Die Arabizi-Buchstaben `3 5 6 7 8 9` bleiben innerhalb eines Wortes Buchstaben wie heute im Code. A3 in `docs/urs/arabisch/arabisch-schema.md` entfällt (A13). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | ER-Z9 | Altungarisch (`hung`): Bleibt `#` plus Zahl für Rovás-Zahlzeichen, oder gilt ER-Z1 (ER-K3)? | `hung` ist eine Ausnahme von ER-Z1, wie `lep` in ER-Z2: `#` plus Zahl von 1 bis 999999 ergibt die Rovás-Zahlzeichen (U+10CFA bis U+10CFF); normale Ziffern bleiben unverändert. Bei `#0` oder Zahlen über 999999 bleibt der Text unverändert, wie heute im Code. | bestätigt (Nutzer) | 2027-01-01 |
 | ER-Z10 | Kaschmiri (`ks`): Welche Ziffernform gilt (ER-K4)? | Die erweiterten arabisch-indischen Ziffern (U+06F0 bis U+06F9), wie Urdu. Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Bezug: E9 in `docs/urs/ipa-kaschmiri-arabisch/ipa-kaschmiri-arabisch.md` (Issue #337). | bestätigt (Nutzer) | 2027-01-01 |
+| ER-Z11 | Kasachisch China (`kkar`): Welche Ziffernform gilt (ER-K4)? | Die erweiterten arabisch-indischen Ziffern (U+06F0 bis U+06F9), wie Urdu und Kaschmiri (ER-Z10). Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Die Eingabe der Ziffern als ASCII wie bei `ugar` hat der Nutzer abgelehnt. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
 ### Bestandsaufnahme der Ziffern (Code, Stand 2026-12-08)
 
@@ -126,7 +127,7 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-K1: Die Schemata der zweiten Bestandstabelle (eigene Ziffern vorhanden, heute unverändert) auf eigene Ziffern umstellen, auch wo der Alltag westliche nutzt (Hindi, Telugu, Thai)? Oder nur eine Auswahl?
 - ER-K2: Entschieden am 2027-01-01 (ER-Z8).
 - ER-K3: Entschieden am 2027-01-01 (ER-Z9).
-- ER-K4: `ks` entschieden am 2027-01-01 (ER-Z10). Offen: Ziffernform für `kkar`, `shi` und `sw`; `ugar` bleibt bei ASCII.
+- ER-K4: `ks` und `kkar` entschieden am 2027-01-01 (ER-Z10, ER-Z11). Offen: Ziffernform für `shi` und `sw`; `ugar` bleibt bei ASCII.
 - ER-K5: Entschieden (Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus), siehe `docs/urs/editor/editor.md` E17.
 - ER-Z3 bis ER-Z6 bestätigen oder ändern.
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
