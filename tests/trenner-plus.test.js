@@ -1,5 +1,5 @@
 "use strict";
-// Trenner + und Backslash, Entscheidungen T1 bis T13 (docs/urs-allgemein/trenner-plus.md)
+// Trenner + und Backslash, Entscheidungen ER-T1 bis ER-T14 (docs/urs-allgemein/eingabe-regeln.md)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { latest } = require("./_helpers");
@@ -19,7 +19,7 @@ function insertAfterFirstPair(s, ch) {
   return s.slice(0, p) + ch + s.slice(p);
 }
 
-test("T1: Ein Backslash zwischen zwei Zeichen erscheint nie in der Ausgabe (ausser X-SAMPA)", () => {
+test("ER-T1: Ein Backslash zwischen zwei Zeichen erscheint nie in der Ausgabe (ausser X-SAMPA)", () => {
   const fails = new Set();
   for (const id of IDS) {
     if (BACKSLASH_OWN.has(id)) continue;
@@ -33,7 +33,7 @@ test("T1: Ein Backslash zwischen zwei Zeichen erscheint nie in der Ausgabe (auss
   assert.deepEqual([...fails], []);
 });
 
-test("T2: + zwischen zwei Zeichen wirkt wie der Backslash (ausser bei eigener Belegung von +)", () => {
+test("ER-T2: + zwischen zwei Zeichen wirkt wie der Backslash (ausser bei eigener Belegung von +)", () => {
   const fails = [];
   for (const id of IDS) {
     if (PLUS_OWN.has(id)) continue;
@@ -49,7 +49,7 @@ test("T2: + zwischen zwei Zeichen wirkt wie der Backslash (ausser bei eigener Be
   assert.deepEqual(fails, []);
 });
 
-test("T11: Alleinstehendes + bleibt ein Pluszeichen", () => {
+test("ER-T11: Alleinstehendes + bleibt ein Pluszeichen", () => {
   const fails = [];
   for (const id of IDS) {
     if (PLUS_OWN.has(id)) continue;
@@ -60,7 +60,7 @@ test("T11: Alleinstehendes + bleibt ein Pluszeichen", () => {
   assert.deepEqual(fails, []);
 });
 
-test("T12: Bei Abugida-Schemata unterbricht + die Verbindung von Konsonant und Vokal", () => {
+test("ER-T12: Bei Abugida-Schemata unterbricht + die Verbindung von Konsonant und Vokal", () => {
   for (const id of ["hi", "ta", "bn"]) {
     assert.ok(SCHEMES[id], id + ": Schema fehlt");
     assert.equal(conv(id, "k+a"), conv(id, "k\\a"), id + ": + wie Backslash");
@@ -68,7 +68,7 @@ test("T12: Bei Abugida-Schemata unterbricht + die Verbindung von Konsonant und V
   }
 });
 
-test("T13: Hangul und Kana sind Teil der Regel", () => {
+test("ER-T13: Hangul und Kana sind Teil der Regel", () => {
   for (const id of ["ko", "hira", "kata"]) {
     assert.ok(SCHEMES[id], id + ": Schema fehlt");
     assert.equal(PLUS_OWN.has(id), false, id + ": keine Ausnahme");
@@ -76,7 +76,7 @@ test("T13: Hangul und Kana sind Teil der Regel", () => {
   }
 });
 
-test("T15: \\+ ergibt in jedem Schema ein Pluszeichen (ausser X-SAMPA)", () => {
+test("ER-T14: \\+ ergibt in jedem Schema ein Pluszeichen (ausser X-SAMPA)", () => {
   const fails = [];
   for (const id of IDS) {
     if (BACKSLASH_OWN.has(id)) continue;
