@@ -1702,7 +1702,7 @@ const convertPersoVowels = (() => {
     if (id === "fa") src = src.replace(/(?<=[\p{L}\p{M}'`])-(?=[\p{L}\p{M}'`])/gu, "\u200C");
     const parts = src.split(AZ_IDS.has(id) ? WORD_FA : WORD);
     const PUNCT = { ",": "\u060C", ";": "\u061B", "?": "\u061F" };
-    return parts.map((p, n) => n % 2 && !(AZ_IDS.has(id) && /^\p{N}+$/u.test(p)) ? word(p, D, id, marks)
+    return parts.map((p, n) => n % 2 && !(AZ_IDS.has(id) && /^\p{N}+$/u.test(p)) ? ((id === "fa" || id === "ur") && /^va$/i.test(p) ? "\u0648" : word(p, D, id, marks))
       : p.replace(/[0-9]/g, (d) => D.dig[+d]).replace(/[,;?]/g, (c) => PUNCT[c])).join("")
       .replace(/([^\uE000\uE001\uE002][\u064B-\u0652]*)(\uE002?)([\uE000\uE001])/gu, (m, c, s, z) => ezafe(c, z, id, marks, !!s)).replace(/[\uE000-\uE002]/g, "");
   };

@@ -63,3 +63,16 @@ test("P5: Bindestrich zwischen Ziffern bleibt, ur behaelt den Bindestrich", () =
   assert.ok(off("ur", "mi-tavan").includes("-"));
   assert.ok(!off("ur", "mi-tavan").includes("\u200C"));
 });
+
+test("P6: fa und ur, das ganze Wort va ergibt ein einzelnes Waw", () => {
+  for (const id of ["fa", "ur"]) {
+    assert.equal(off(id, "va"), "\u0648");
+    assert.equal(off(id, "Va"), "\u0648");
+    assert.equal(off(id, "VA"), "\u0648");
+    assert.equal(on(id, "va"), "\u0648");
+  }
+  assert.equal(off("fa", "ketab va qalam"), "\u06A9\u062A\u0628 \u0648 \u0642\u0644\u0645");
+  assert.equal(off("fa", "nava"), "\u0646\u0648\u0647");
+  assert.equal(off("ur", "nava"), "\u0646\u0648\u0627");
+  assert.equal(off("ps", "va"), "\u0648\u0647");
+});
