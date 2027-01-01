@@ -104,6 +104,10 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 - 713 Tests (Lauf vom 2027-01-01 auf quickfix-persisch-va, Stand b803c8f mit lokalem engine.js, vor dessen Commit), davon 0 fehlgeschlagen. Neu: 1 Test in tests/persisch-ezafe.test.js; vorher 712 laut Eintrag zu #1071. Schriften: unverändert (keine neue Schrift).
 - Quellen: docs/urs/persisch/persisch.md (P6). Hilfetext zu Persisch und Urdu: nicht gelesen.
 - Hinweis: Dieser Eintrag beschreibt nur den Teil zu #1080; weitere Teile von 1.8.5: nicht belegt.
+- Geändert (Release): version in package.json und VERSION in sw.js von 1.8.7 auf 1.8.5 gesetzt (Release v1.8.5 auf dem Stand von main nach #1081). engine.js entspricht src/ (Prüfung mit tools/build-engine.js --check).
+- 713 Tests (Lauf vom 2027-01-01 auf version/1.8.5-release, Commit fee03b7), davon 0 fehlgeschlagen. Neu: 0 Tests; vorher 713 laut Eintrag zu #1080. Schriften: unverändert (keine neue Schrift).
+- Quellen: nicht belegt.
+- Hinweis: Dieser Eintrag beschreibt nur den Release-Schritt. Die Abschnitte 1.8.7 und 1.8.8 stehen weiter oben; ihr Code ist in diesem Stand enthalten.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
