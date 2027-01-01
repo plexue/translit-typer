@@ -1,6 +1,6 @@
 # Bosnisch, Serbisch, Kroatisch (bsc): q, w, x, y und Digraph-Großschreibung
 
-Stand: 2027-01-01 (B4 bis B6 ergänzt, 2027-01-01; zuvor 06.12.2026). Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs/montenegrinisch/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
+Stand: 2027-01-01 (B4 bis B7 ergänzt, 2027-01-01; zuvor 06.12.2026). Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs/montenegrinisch/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
 
 Zusammenhänge: `docs/urs/varianten/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), `docs/urs/montenegrinisch/montenegrinisch.md` und `montenegrinisch-zeichenliste.md` (Abschnitte C und E).
 
@@ -33,6 +33,7 @@ Zusammenhänge: `docs/urs/varianten/varianten.md` D8 (`bsc` ersetzt `sr` und `bs
 | B4 | `bsar` (Bosnisch in Arabischer Schrift, Arebica, `src/29b-arebica.js`) bleibt beim Ersatz von `sr` und `bs` durch `bsc` ein eigener Eintrag der Liste. `bsc` bekommt keine Varianten (`variants`). Die Variante nach D8 und D10 in `docs/urs/varianten/varianten.md` folgt mit dem Mechanismus `variantOf` (Issue #246, Meilenstein 1.8.7). Schränkt D8 bis dahin ein. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | B5 | Zeitpunkt: Der Ersatz von `sr` und `bs` durch `bsc` (Issue #479) erfolgt in Version 1.8.5. Überholt die Angabe in D12 (`docs/urs/varianten/varianten.md`), der Zeitpunkt bleibe offen. | Annahme (Meilenstein von #479 ist 1.8.5; Nutzer 2027-01-01: nur Issues für 1.8.5) | 2027-01-01 |
 | B6 | Hinweistext für `bsc` (D5, D8, S10): Der bisherige Hinweis von `sr` bleibt wörtlich unverändert und gilt für `bsc`: „c → ц · Gajica (č ć š ž đ) oder ch, sh, zh, dj · lj, nj, dž/dzh“. `q w x y`, `tj`, `cj` und der Trenner `\` werden im Hinweis nicht genannt. Keine Aussage zur Amtlichkeit der Schrift (D8). | bestätigt (Nutzer, Option B) | 2027-01-01 |
+| B7 | Suchbegriffe für `bsc` (`addAlias` in `script.js`): „bosnisch bosnian bosanski bosnien serbokroatisch serbisch serbian srpski kroatisch croatian hrvatski“. Die ersten fünf stammen von `bs`, die übrigen sechs sind ergänzt (Fundstelle in `docs/urs/varianten/varianten.md`, dort als Annahme). In der Liste der kyrillischen Schriften (`kyrillisch kyrillische cyrillic`) steht `bsc` an der Stelle von `sr`, `bs` entfällt. | bestätigt (Nutzer, Option A) | 2027-01-01 |
 
 ## Zeichentabelle: geänderte Zeilen
 
