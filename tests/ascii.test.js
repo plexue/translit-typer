@@ -14,7 +14,7 @@ const SKIP_DIRS = new Set([".git", "node_modules", "previous-versions", "docs", 
 const ALTLASTEN = {
   "core.js": 6,
   "engine.js": 22301,
-  "index.html": 274,
+  "index.html": 268,
   "script.js": 38,
   "src/00-cyrillic-basis.js": 266,
   "src/00a-greek.js": 75,
