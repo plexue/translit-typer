@@ -18,7 +18,7 @@ Stand: 03.12.2026. Issue #205, Meilenstein 1.8.5. Status je Zeile: Entwurf, best
 |---|---|---|---|
 | A1 | Primäre Eingabe: DMG/DIN 31635 mit ASCII-Kürzeln. Buckwalter nur noch sekundäre Variante (Issue #205). | ersetzt durch A9 (Buckwalter-Teil); Rest bestätigt | 03.12.2026 |
 | A2 | Arabizi ist als Eingabe zulässig. | bestätigt | 03.12.2026 |
-| A3 | Ziffern werden mit dem Präfix `#` eingegeben (`#0` bis `#9`), weil `2`, `3`, `5`, `6`, `7`, `9` Buchstaben sind. | bestätigt | 03.12.2026 |
+| A3 | Ziffern werden mit dem Präfix `#` eingegeben (`#0` bis `#9`), weil `2`, `3`, `5`, `6`, `7`, `9` Buchstaben sind. | ersetzt durch A13 | 03.12.2026 |
 | A4 | Ausgabeform der Ziffern: arabisch-indisch (٠١٢٣٤٥٦٧٨٩). | Annahme | 03.12.2026 |
 | A5 | Kurze Vokale (Harakat) setzt ein Schalter, wie bei Persisch. | bestätigt | 03.12.2026 |
 | A6 | Backslash `\\` trennt, wenn Zeichen sonst zusammengezogen würden (z. B. `s\\h` = س + ه). | Annahme | 03.12.2026 |
@@ -28,6 +28,7 @@ Stand: 03.12.2026. Issue #205, Meilenstein 1.8.5. Status je Zeile: Entwurf, best
 | A10 | Satzzeichen: `,` `;` `?` ergeben ، ؛ ؟. Ein Backslash davor unterdrückt die Umwandlung (`\,` ergibt `,`, `\;` ergibt `;`, `\?` ergibt `?`). Die Regel gilt für alle arabischen Schemata (Issue #346). | bestätigt (Nutzer, Option A) | 01.01.2027 |
 | A11 | Umfang von A10: Alle Schemata mit Ausgabe in arabischer Schrift, also die Gruppe "Arabische Schrift" (`ar`, `fa`, `ur`, `ps`, `ckb`, `sd`, `pnb`, `bsar`, `bear`) und `ugar`, `kkar`, `shi`, `ks`, `sw`, `xej`, Wolofal (`wol`), Hausa-Ajami (`hau`), Osmanisch, Jawi und Pegon, Kitab und Arebica. Der Code setzt A10 noch nicht überall um (Issue #346). | bestätigt (Nutzer, Option A) | 01.01.2027 |
 | A12 | Jawi und Pegon: `,` `;` `?` ergeben wie in A10 ، ؛ ؟, in allen Varianten. Die bisherige Ausgabe ⹁ ⁏ ؟ der Jawi-Variante mit westlichen Ziffern entfällt. Der Backslash davor unterdrückt die Umwandlung wie in A10 (Issue #346). | bestätigt (Nutzer) | 01.01.2027 |
+| A13 | Ziffern: ER-Z1 gilt für `ar` (bis A9 `arn`): Eine ASCII-Ziffer ergibt die arabisch-indische Ziffer, `#` davor die westliche. Die Arabizi-Buchstaben `3 5 6 7 8 9` bleiben innerhalb eines Wortes Buchstaben wie heute im Code. A3 entfällt (Issue #350). | bestätigt (Nutzer, Option A) | 01.01.2027 |
 
 ## B. Konsonanten
 
