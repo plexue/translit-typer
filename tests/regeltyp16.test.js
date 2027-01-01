@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { dir } = require("./_helpers");
 const { SCHEMES, convert, ladeSchema, schemaCacheLeeren } = require(path.join(dir, "engine.js"));
+const { leseThemaDatei } = require(path.join(dir, "tools", "urs-lesen.js"));
 
 const thaaJson = JSON.parse(fs.readFileSync(path.join(dir, "src", "schemes", "thaa.json"), "utf8"));
 const kopie = (id, aenderung) => Object.assign(JSON.parse(JSON.stringify(thaaJson)), { id }, aenderung || {});
@@ -12,7 +13,7 @@ const quelle = (dateien) => (url) => {
   const id = url.replace(/^.*\//, "").replace(/\.json$/, "");
   return dateien[id] ? Promise.resolve(dateien[id]) : Promise.reject(new Error(url + ": HTTP 404"));
 };
-const GLEICH = thaaJson.examples.concat([
+const GLEICH = leseThemaDatei(path.join(dir, "docs", "urs", "dhivehi", "dhivehi.md")).beispiele.map((b) => b.eingabe).concat([
   "Helo", "a e i o u", "kh sh ch ng ny th", "\u00c4pfel \u00f6l \u00fcber \u00df", "123 , ; ?",
   "k\\a", "'a m'", "n'a", "Th Dh Sh S D T Z A N", "Aa", "ey oa ee oo aa", ""
 ]);

@@ -248,25 +248,6 @@
       }
     }
   },
-  "examples": [
-    "yerb",
-    "hayeren",
-    "heto",
-    "e",
-    "vor",
-    "ore'",
-    "mijev",
-    "naev",
-    "yev",
-    "bac'i",
-    "vov?",
-    "ari^",
-    "hima.",
-    "göz",
-    "Göz",
-    "GÖZ",
-    "a\\;b",
-    "ayspisov;"
-  ],
-  "notes": "`hy` und `hyw` ordnen ճ und ջ gegensätzlich zu, weil sie unterschiedliche Aussprachen abbilden (Ost- und Westarmenisch; Omniglot, zuletzt geändert 14.04.2024, nur als Ausschnitt gelesen). Zu `hyw` siehe `docs/urs/westarmenisch/westarmenisch.md`. · Dass `hy` die ostarmenische Aussprache abbildet, folgt aus dem Vergleich der Eingaben mit den Lautwerten (Wikipedia, Armenian alphabet, Ausschnitt). Der Code nennt `hy` nicht ausdrücklich ostarmenisch (Annahme). · Rechtschreibung (A4): Die reformierte Rechtschreibung gilt in Armenien (Wikipedia, Armenian orthography reform; Ausschnitt gelesen). ւ steht dort nur noch in ու. · Kollisionen (A5): `errord` ergibt wegen `rr` → ռ եռորդ (Annahme aus dem Code), `er+rord` ergibt երրորդ. Das Wort stammt aus Wiktionary (2026-01-04). · IPA (A6): Quelle ist Wikipedia, Help:IPA/Armenian (Ausschnitt, abgerufen 2026-12-19). · Satzzeichen (A7): Der Bestand steht in `src/48-punctuation.js` (Blob `42e74fe7`, vollständig gelesen). ՝ steht nach dem Wort (Merkblatt hayoclezugrakanutyun.wordpress.com, 2021-03-03; armenische Wikipedia, Հայերենի կետադրություն). · Großschreibung (A8): Եվ und ԵՎ nach Wikipedia, Yew (letter) und Library of Congress (Romanization Table, Revisionen 2021). Die Unicode-Großform von և ist ԵՒ (Berechnung); der Bestand liefert vermutlich ԵՒ (Annahme aus dem Code, im Browser nicht getestet)."
+  "exampleText": "Barew dzez! Es hayeren em xosum ew sirum em Ararati lerrnere'.\nErewan Hayastani mayraqaghaqn eh. Inchpes eq?\nu ew e' eh oh th ph kh gh zh sh ch tch ts dz rr\nBolor mardik tsnvum en azat u havasar irenc arzhanapatvuthyamb u iravunqnerov։ Nranq unen banakanuthyun u xightch ew mimyanc petq eh eghbayrabar veraberven։",
+  "notes": "`hy` und `hyw` ordnen ճ und ջ gegensätzlich zu, weil sie unterschiedliche Aussprachen abbilden (Ost- und Westarmenisch; Omniglot, zuletzt geändert 14.04.2024, nur als Ausschnitt gelesen). Zu `hyw` siehe `docs/urs/westarmenisch/westarmenisch.md`. · Dass `hy` die ostarmenische Aussprache abbildet, folgt aus dem Vergleich der Eingaben mit den Lautwerten (Wikipedia, Armenian alphabet, Ausschnitt). Der Code nennt `hy` nicht ausdrücklich ostarmenisch (Annahme). · Rechtschreibung (A4): Die reformierte Rechtschreibung gilt in Armenien (Wikipedia, Armenian orthography reform; Ausschnitt gelesen). ւ steht dort nur noch in ու. · Kollisionen (A5): `yerrord` ergibt wegen `rr` → ռ եռորդ (Annahme aus dem Code), `yer+rord` ergibt երրորդ. Das Wort stammt aus Wiktionary (2026-01-04). · IPA (A6): Quelle ist Wikipedia, Help:IPA/Armenian (Ausschnitt, abgerufen 2026-12-19). · Satzzeichen (A7): Der Bestand steht in `src/48-punctuation.js` (Blob `42e74fe7`, vollständig gelesen). ՝ steht nach dem Wort (Merkblatt hayoclezugrakanutyun.wordpress.com, 2021-03-03; armenische Wikipedia, Հայերենի կետադրություն). · Großschreibung (A8): Եվ und ԵՎ nach Wikipedia, Yew (letter) und Library of Congress (Romanization Table, Revisionen 2021). Die Unicode-Großform von և ist ԵՒ (Berechnung); der Bestand liefert vermutlich ԵՒ (Annahme aus dem Code, im Browser nicht getestet)."
 }
