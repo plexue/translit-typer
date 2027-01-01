@@ -105,6 +105,7 @@ Alle Zeilen außer ى sind Annahmen und übernehmen die Regeln der persischen Sc
 | E6 | Nach Präfixen (`wa-`, `bi-`, `li-`, `ka-`, `fa-`) wird der Artikel mit Bindestrich angehängt, z. B. `wa-l-kitab`. Bei `li` entfällt das Alif (لل). | bestätigt | 03.12.2026 |
 | E7 | `a` + Sonnenbuchstabe + `-` wird immer als Artikel gelesen, der Backslash trennt. | Annahme | 03.12.2026 |
 | E8 | Mitten im Satz steht ein normales Alif, kein Wasl-Alif ٱ. | Annahme | 03.12.2026 |
+| E9 | E1 bis E6 gelten auch in `fa`, `ur`, `ps`, `ckb`, `sd` und `pnb`: Der Bindestrich ist der Marker, `al-`, `el-` und `a` + Sonnenbuchstabe + `-` ergeben ال, und Präfixe mit Bindestrich (E6) gelten ebenso. Schadda und Sukun nach E5 stehen nur in den Schemata mit Vokalzeichen (`fa`, `ur`, `ps`, `ckb`); `sd` und `pnb` setzen nur ال. Der Code setzt E9 noch nicht um (Issue #1076). | bestätigt (Nutzer, Option A) | 01.01.2027 |
 
 Sonnenbuchstaben (14): ت ث د ذ ر ز س ش ص ض ط ظ ل ن.
 
@@ -113,3 +114,4 @@ Sonnenbuchstaben (14): ت ث د ذ ر ز س ش ص ض ط ظ ل ن.
 - Meilenstein von Issue #205: 1.8.5 (am 03.12.2026 bestätigt, passt zu A7).
 - Persisch: Arabizi (Issue #206).
 - Annahmen aus A6, D, E7 und E8 sind noch nicht bestätigt.
+- E9: In `fa` und `ur` ist `-e` bzw. `-ye` hinter einem Wort das Ezafe (`docs/urs/persisch/persisch.md` P4, `docs/urs/urdu/urdu.md` U1). Ob `al-` und Ezafe sich bei Wörtern wie `al-e` in die Quere kommen, ist nicht geprüft. Für `ps`, `ckb`, `sd`, `pnb` und die übrigen arabischbasierten Schemata ist der Code nicht gelesen.
