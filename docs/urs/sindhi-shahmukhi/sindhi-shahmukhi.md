@@ -5,7 +5,7 @@ Stand: 2027-01-01. Issue #1065, Meilenstein 1.8.5. Status je Eintrag: Entwurf, b
 ## Ist-Stand
 
 - Schemata `sd` (Sindhi) und `pnb` (Shahmukhi): Tabellen in `src/29a-sindhi-shahmukhi.js`, Konverter `convertPerso` in `src/29-perso-arabic.js` (anders als `fa`, `ur`, `ps` und `ckb` ohne Tanwin, Hamza-Träger und Vokalzeichen). Eine URS zu beiden Schemata gibt es bisher nicht.
-- Arabizi gilt im Code in `ar`, `fa`, `ur`, `ps` und `ckb`, in `sd` und `pnb` bisher nicht (docs/urs/persisch/persisch.md, P1 bis P3).
+- Arabizi ist im Code für `fa`, `ur`, `ps`, `ckb`, `sd` und `pnb` eingetragen (`src/29d-perso-vowels.js`; docs/urs/persisch/persisch.md, P1 bis P3). In `ar` steht es in `src/29e-arabic-b.js`. In `fa`, `ur`, `ps` und `pnb` ist `2` dort ein gewöhnlicher Konsonant ء und löst keine Hamza-Regeln aus (Issue #1077).
 
 ## Entscheidungen
 
@@ -25,6 +25,7 @@ Stand: 2027-01-01. Issue #1065, Meilenstein 1.8.5. Status je Eintrag: Entwurf, b
 | Quelle | Lesestand |
 |---|---|
 | `src/29a-sindhi-shahmukhi.js`, `src/39a-sd-pnb-texts.js`, `src/29-perso-arabic.js`, `src/47h-vowels-register.js` | vollständig |
+| `src/29d-perso-vowels.js`, `src/29e-arabic-b.js` | vollständig |
 | docs/urs/persisch/persisch.md (P1 bis P3) | vollständig |
 | docs/urs/hamza/hamza.md (HZ-D1, HZ-S1) | vollständig |
 | Tests zu `sd` und `pnb`, Hinweistext in `index.html` | nicht gelesen |
