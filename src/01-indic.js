@@ -62,7 +62,7 @@ function buildIndic(o) {
     group:o.group, label:o.label, type:"abugida",
     cons:C, vow:V, signs:S, punct:P, startAlt:ST, conjAlt:CA, virama,
     addak:o.addak || null, tippi:o.tippi || null,
-    range:[lo, lo + 0x7F], finalVirama:!!o.finalVirama,
+    range:[lo, lo + 0x7F], finalVirama:!!o.finalVirama, dig:(o.dig != null ? o.dig : lo + 0x66),
     map: Object.assign({}, C, indep, S, P, { "^": virama })
   };
 }

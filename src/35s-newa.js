@@ -27,7 +27,7 @@ SCHEMES.new = buildIndic({ group:"Südasien", label:"Newa (Nepal Bhasa)", native
   baseCons:NEWA_CONS, vow:NEWA_VOW,
   signs:{ ".N":"𑑃", ".n":"𑑄", M:"𑑄", H:"𑑅" },
   startAlt:{}, punct:{ "|":"𑑋", "||":"𑑌" },
-  virama:"𑑂", lo:0x11400 });
+  virama:"𑑂", lo:0x11400, dig:0x11450 });
 REGIONS.find((r) => r.name === "Südasien").ids.push("new");
 SCRIPTGROUPS.find((g) => g.name === "Indische Schriften (Brahmi)").ids.push("new");
 SCRIPT_OF.new = "Indische Schriften (Brahmi)";

@@ -65,7 +65,7 @@ test("Berber: Trenner, nicht belegte Zeichen, Ziffern und Satzzeichen", () => {
   assert.equal(b("g\\h"), "\u0763\u0647");
   assert.equal(b("s'h"), "\u0633\u0647");
   for (const s of ["e", "o", "p", ""]) assert.equal(b(s), s);
-  assert.equal(b("12, 3?"), "12\u060C 3\u061F");
+  assert.equal(b("12, 3?"), "\u0661\u0662\u060C \u0663\u061F");
 });
 
 test("Berber: Eingabetabelle, Region, Schriftgruppe, Beispiele", () => {

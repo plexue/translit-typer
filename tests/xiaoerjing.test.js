@@ -26,8 +26,10 @@ test("Xiao'erjing: Silben werden selbst getrennt, ZWNJ zwischen den Silben", () 
 });
 
 test("Xiao'erjing: Silben ohne Eintrag und Fremdes bleiben unverändert", () => {
-  for (const s of ["eng", "kei", "Hello World 123", "Mp3"]) assert.equal(x(s), s);
-  assert.equal(x("12, 3?"), "12\u060C 3\u061F");
+  for (const s of ["eng", "kei"]) assert.equal(x(s), s);
+  assert.equal(x("Hello World 123"), "Hello World \u0661\u0662\u0663");
+  assert.equal(x("Mp3"), "Mp\u0663");
+  assert.equal(x("12, 3?"), "\u0661\u0662\u060C \u0663\u061F");
   assert.equal(x("ba eng"), x("ba") + " eng");
 });
 
