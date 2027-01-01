@@ -1,6 +1,6 @@
 # Bosnisch, Serbisch, Kroatisch (bsc): q, w, x, y und Digraph-Großschreibung
 
-Stand: 06.12.2026. Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs/montenegrinisch/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
+Stand: 2027-01-01 (B4 und B5 ergänzt, 2027-01-01; zuvor 06.12.2026). Meilenstein 1.8.5. Die Entscheidungen B1 bis B3 sind am 06.12.2026 bestätigt; B2 und B3 sind am 06.12.2026 neu gefasst und folgen M15 und M16 in `docs/urs/montenegrinisch/montenegrinisch.md` (Fragen F10). Status je Zeile: Entwurf, bestätigt oder Annahme. „Bestätigt“ gilt nur nach ausdrücklicher Bestätigung durch den Nutzer. Issue: #274.
 
 Zusammenhänge: `docs/urs/varianten/varianten.md` D8 (`bsc` ersetzt `sr` und `bs`), `docs/urs/montenegrinisch/montenegrinisch.md` und `montenegrinisch-zeichenliste.md` (Abschnitte C und E).
 
@@ -30,6 +30,8 @@ Zusammenhänge: `docs/urs/varianten/varianten.md` D8 (`bsc` ersetzt `sr` und `bs
 | B1 | `bsc` bildet `q`, `w`, `x`, `y` nach M11 und M12 ab: `qu` → кв (das `u` entfällt), `q` → кв, `w` → в, `x` → кс, `y` → ј direkt vor `a e i o u`, sonst и. | bestätigt | 06.12.2026 |
 | B2 | Für `bsc` gilt dasselbe Verhalten wie für `sr` und `bs` nach M15: Digraphe in jeder Großschreibung, auch `lJ`, `nJ`, `dŽ` (M9, F9), und `Q`, `X` in Wörtern aus Großbuchstaben (M13), umgesetzt über Vorverarbeitung und Nachbearbeitung (kein Schalter in `convertGeneric`). | bestätigt (Wortlaut neu gefasst 06.12.2026, folgt M15); bisheriger Wortlaut („Der Schalter aus M15 ist für `bsc` eingeschaltet …“) in Commit `b75f528` | 06.12.2026 |
 | B3 | Zeitpunkt: `sr` und `bs` bilden `q w x y`, `tj`, `cj` und die Großschreibung schon in 1.8.4 ab (S3 in `docs/urs/serbisch/serbisch.md`, M16). In 1.8.5 ersetzt `bsc` `sr` und `bs` und übernimmt deren Karte und Nachbearbeitung; `cnr` wechselt dann auf `SCHEMES.bsc.map` und lässt die eigene `q w x y`-Ergänzung aus 1.8.4 fallen. | bestätigt (Wortlaut neu gefasst 06.12.2026, folgt M16 und S3); bisheriger Wortlaut in Commit `b75f528` | 06.12.2026 |
+| B4 | `bsar` (Bosnisch in Arabischer Schrift, Arebica, `src/29b-arebica.js`) bleibt beim Ersatz von `sr` und `bs` durch `bsc` ein eigener Eintrag der Liste. `bsc` bekommt keine Varianten (`variants`). Die Variante nach D8 und D10 in `docs/urs/varianten/varianten.md` folgt mit dem Mechanismus `variantOf` (Issue #246, Meilenstein 1.8.7). Schränkt D8 bis dahin ein. | bestätigt (Nutzer, Option A) | 2027-01-01 |
+| B5 | Zeitpunkt: Der Ersatz von `sr` und `bs` durch `bsc` (Issue #479) erfolgt in Version 1.8.5. Überholt die Angabe in D12 (`docs/urs/varianten/varianten.md`), der Zeitpunkt bleibe offen. | Annahme (Meilenstein von #479 ist 1.8.5; Nutzer 2027-01-01: nur Issues für 1.8.5) | 2027-01-01 |
 
 ## Zeichentabelle: geänderte Zeilen
 
