@@ -46,7 +46,7 @@ Eine Variante liegt vor, wenn dieselbe Sprache oder dieselbe Schriftfamilie mit 
 | Belarussisch | Kyrillisch (`be`, Standard), Kitab (`bear`) | `bear` (`src/29c-kitab.js`): Typ `kitab`, Eingabe in der Łacinka, `rtl:true`, Sprach-Attribut `be-Arab`; `be` hat eine eigene Eingabekarte (`src/00-cyrillic-basis.js`) | Variante (bestätigt) |
 | Montenegrinisch | – (`cnr`) | baut auf `SCHEMES.sr.map` (`src/32-cyrillic-kartvelian.js`, Zeile 4) und ergänzt ś und ź als с́ und з́ | getrennt (bestätigt) |
 | Runen | `run`, `run2`, `fuh` | drei Zeichenkarten, kein gemeinsamer Konverter | getrennt (Annahme) |
-| Arabisch | `ar` (DIN 31635; Buckwalter entfällt, siehe A9) | `ar` Typ `cmap` (Buckwalter), `arn` laut `TODO.md` eigene Eingabesystematik (nicht gelesen) | getrennt (Annahme) |
+| Arabisch | `ar` (DIN 31635; Buckwalter entfällt, siehe A9) | einziges Arabisch-Schema; das frühere `arn` heißt seit A9 `ar` | getrennt (Annahme) |
 
 ## Fundstellen von `sr` und `bs` (D2, D8)
 
