@@ -99,6 +99,11 @@ Frühere Versionen (1.0.0 bis 1.8.1): siehe `CHANGES-archiv.md`.
 - 712 Tests (Lauf vom 2027-01-01 auf code-persisch-zwnj-1071, Stand d24e648 mit lokalem engine.js, vor dessen Commit), davon 0 fehlgeschlagen. Neu: 2 Tests in tests/persisch-ezafe.test.js; vorher 710 laut Eintrag zu #1071. Schriften: unverändert (keine neue Schrift).
 - Quellen: docs/urs/persisch/persisch.md (P5). Hilfetext zu Persisch: nicht gelesen.
 - Hinweis: Dieser Eintrag beschreibt nur den Teil P5 von #1071; weitere Teile von 1.8.5: nicht belegt.
+- Geändert (#1080; P6 in docs/urs/persisch/persisch.md): Persisch (fa) und Urdu (ur): Das ganze Wort va (auch Va und VA) ergibt ein einzelnes و (vorher وه in fa und وا in ur). Wörter wie nava und vaqt bleiben unverändert; ps und ckb sind nicht betroffen.
+- Hinweis: engine.js wurde neu erzeugt; tests/golden.json ist unverändert.
+- 713 Tests (Lauf vom 2027-01-01 auf quickfix-persisch-va, Stand b803c8f mit lokalem engine.js, vor dessen Commit), davon 0 fehlgeschlagen. Neu: 1 Test in tests/persisch-ezafe.test.js; vorher 712 laut Eintrag zu #1071. Schriften: unverändert (keine neue Schrift).
+- Quellen: docs/urs/persisch/persisch.md (P6). Hilfetext zu Persisch und Urdu: nicht gelesen.
+- Hinweis: Dieser Eintrag beschreibt nur den Teil zu #1080; weitere Teile von 1.8.5: nicht belegt.
 # 1.8.4 (Basis 1.8.3; Serbisch, Bosnisch, Makedonisch)
 - Neu: Akzente bei slawischen kyrillischen Schriften (#128, #129): Akut (U+0301) bei Russisch (ru), Belarussisch (be) und Ukrainisch (uk), Gravis (U+0300) bei Bulgarisch (bg) und Makedonisch (mk), jeweils als Kombinationszeichen hinter einem Vokal (bei mk auch hinter р und л). Eingabe: ´ (bei bg und mk auch der Backtick) hinter dem Buchstaben; vorkomponierte Zeichen wie á werden zerlegt.
 - Hinweis: rue und rsk sind zurückgestellt (#292); sr, bs und cnr bekommen ein eigenes Akzentsystem (#291).
