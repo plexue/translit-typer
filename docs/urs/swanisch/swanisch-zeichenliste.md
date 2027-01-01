@@ -2,7 +2,7 @@
 
 Stand: 2027-01-01 (Regelspalte auf -, Verweise in der Begründung, 2027-01-01; zuvor 2026-12-19). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8. Thema: `docs/urs/swanisch/swanisch.md`. Schema-Id: `sva`.
 
-Quelle dieser Fassung: das Schema `sva` (`src/32a-kartvelian.js`, Blob `81835fe2`), die `ka`-Tabelle (`docs/urs/georgisch/georgisch-zeichenliste.md`, Blob `5fd0cb19`) und die Entscheidungen S3 bis S14 in `swanisch.md`. Die Spalte IPA folgt S5 (Wikipedia, Svan language; Ausschnitt gelesen), ხ und ღ nach S11. IPA der Längen ist eine Annahme (Tuite, Upper Bal). Die Beispiele (ZL-B11) fehlen noch. Der Code erzeugt viele dieser Eingaben noch nicht (siehe Hinweise in `swanisch.md`).
+Quelle dieser Fassung: das Schema `sva` (`src/32a-kartvelian.js`, Blob `81835fe2`), die `ka`-Tabelle (`docs/urs/georgisch/georgisch-zeichenliste.md`, Blob `5fd0cb19`) und die Entscheidungen S3 bis S14 in `swanisch.md`. Die Spalte IPA folgt S5 (Wikipedia, Svan language; Ausschnitt gelesen), ხ und ღ nach S11. IPA der Längen ist eine Annahme (Tuite, Upper Bal). Die Beispiele (ZL-B11) fehlen noch. Der Code-Eintrag erzeugt viele dieser Eingaben nicht (Rückfall, S16); `src/schemes/sva.json` erzeugt sie.
 
 | Nr. | Zeichen | IPA | Latein | Eingabe | Regel | Begründung | Beispiel | Status |
 |---|---|---|---|---|---|---|---|---|
