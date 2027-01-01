@@ -1,6 +1,6 @@
 # Mingrelisch (Mchedruli): Zeichenliste
 
-Stand: 2026-12-18. Status: Entwurf. Issue: #96. Meilenstein: 1.8.8. Thema: `docs/urs/mingrelisch/mingrelisch.md`. Schema-Id: `xmf`.
+Stand: 2027-01-01 (Zeile 36, Regel und Begründung, 2027-01-01; zuvor 2026-12-18). Status: Entwurf. Issue: #96. Meilenstein: 1.8.8. Thema: `docs/urs/mingrelisch/mingrelisch.md`. Schema-Id: `xmf`.
 
 Quelle dieser Fassung: das Schema `xmf` (`src/32a-kartvelian.js`, Blob `81835fe2`, erbt `ka` aus `src/00b-kartvelian-armenian.js`, Blob `461a9480`) und die Entscheidungen M3 bis M5 in `mingrelisch.md`. Die Spalte IPA folgt M4 (Wikipedia, Mingrelian language, Konsonantentabelle; Ausschnitt gelesen). Die Zeilen 1 bis 33 folgen der Reihenfolge der Georgisch-Liste, die Zeilen 34 bis 36 sind die mingrelischen Zusatzbuchstaben. Eingaben mit `'` gelten auch mit `’` (M3, G6).
 
@@ -43,4 +43,4 @@ Die Beispiele (ZL-B11) sind Wörter aus Ausschnitten dieser Quellen, abgerufen a
 | 33 | ჰ | `[h]` | h | `h` | - | heute: Schema; IPA: M4 | `henrikhts'k'əma` → ჰენრიხწკჷმა | Entwurf (2026-12-18) |
 | 34 | ჲ | `[j]` | y | `y` | - | heute: Schema; IPA: M4 | `buyek'i` → ბუჲეკი; `k'aymakha` → კაჲმახა | Entwurf (2026-12-18) |
 | 35 | ჷ | `[ə]` | ə | `ə` | - | heute: Schema; IPA: M4; nur Dialekt Zugdidi-Samurzaqano | `gəshashkə` → გჷშაშქჷ; `namusət` → ნამუსჷთ; `ibesht'udə` → იბეშტუდჷ | Entwurf (2026-12-18) |
-| 36 | ჸ | `[ʔ]` | ' | `'`, `ʔ` | M5: Trenner nach `t k p q c ts ch`, z. B. `t+'` | M5; heute: Schema kennt `ʔ` und `ɔ`; IPA: M4 | `i'u` → იჸუ; `'ude` → ჸუდე; `ʔunga` → ჸუნგა | Entwurf (2026-12-18) |
+| 36 | ჸ | `[ʔ]` | ' | `'`, `ʔ` | - | M5 (nach `t`, `k`, `p`, `q`, `c`, `ts` und `ch` mit Trenner, zum Beispiel `t+'`); heute: Schema kennt `ʔ` und `ɔ`; IPA: M4 | `i'u` → იჸუ; `'ude` → ჸუდე; `ʔunga` → ჸუნგა | Entwurf (2026-12-18) |
