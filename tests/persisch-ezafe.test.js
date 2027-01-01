@@ -6,9 +6,18 @@ const { SCHEMES } = require(latest("engine"));
 const off = (id, t) => SCHEMES[id].convert(t);
 const on = (id, t) => SCHEMES[id].convert(t, { vowels: true });
 
-test("P4: Persisch, -ye nach stummem He ergibt He mit Hamza, mit und ohne Vokalzeichen", () => {
-  assert.equal(off("fa", "khane-ye"), "\u062E\u0646\u0647\u0654");
-  assert.equal(on("fa", "khane-ye"), "\u062E\u064E\u0646\u0647\u0654");
+test("P4: Persisch, -e nach stummem He ergibt He mit Hamza, mit und ohne Vokalzeichen", () => {
+  assert.equal(off("fa", "khane-e"), "\u062E\u0646\u0647\u0654");
+  assert.equal(on("fa", "khane-e"), "\u062E\u064E\u0646\u0647\u0654");
+  assert.equal(off("fa", "khaale-e"), "\u062E\u0627\u0644\u0647\u0654");
+  assert.equal(on("fa", "khaale-e"), "\u062E\u0627\u0644\u0647\u0654");
+});
+
+test("P4: Persisch, -ye nach stummem He ergibt He, ZWNJ und Ye, mit und ohne Vokalzeichen", () => {
+  assert.equal(off("fa", "khane-ye"), "\u062E\u0646\u0647\u200C\u06CC");
+  assert.equal(on("fa", "khane-ye"), "\u062E\u064E\u0646\u0647\u200C\u06CC");
+  assert.equal(off("fa", "khaale-ye"), "\u062E\u0627\u0644\u0647\u200C\u06CC");
+  assert.equal(on("fa", "khaale-ye"), "\u062E\u0627\u0644\u0647\u200C\u06CC");
 });
 
 test("P4: Persisch, bisherige Ezafe-Regeln bleiben", () => {
