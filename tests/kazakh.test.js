@@ -56,7 +56,7 @@ test("Kasachisch (China): Akzentzeichen wie ihre ASCII-Digraphe, \u0131 bleibt u
   for (const [a, b] of [["\u00E4", "ae"], ["\u00F6", "oe"], ["\u00FC", "ue"], ["\u011F", "gh"], ["\u00F1", "ng"], ["\u015F", "sh"], ["\u00E7", "ch"]]) assert.equal(k(a), k(b), a);
   assert.equal(k("\u0131"), "\u0131");
   assert.equal(k("c"), "c");
-  assert.equal(k("12, 3?"), "12, 3?");
+  assert.equal(k("12, 3?"), "12\u060C 3\u061F");
   assert.equal(k(""), "");
 });
 

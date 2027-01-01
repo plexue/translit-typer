@@ -2358,7 +2358,7 @@ const JP_DEF = {
   jawi: {
     cons: Object.assign({ b: 'ب', p: 'ڤ', t: 'ت', c: 'چ', j: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', k: 'ک', g: 'ݢ',
       l: 'ل', m: 'م', n: 'ن', w: 'و', h: 'ه', y: 'ي', v: 'ۏ', ng: 'ڠ', ny: 'ڽ' }, JP_ARAB),
-    digits: '0123456789', punct: { ',': '⹁', ';': '⁏', '?': '؟' }
+    digits: '0123456789', punct: { ',': '\u060C', ';': '\u061B', '?': '\u061F' }
   },
   pegj: {
     cons: Object.assign({ b: 'ب', p: 'ڤ', t: 'ت', c: 'چ', j: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', k: 'ك', g: 'ڮ',
@@ -5734,15 +5734,33 @@ function plusToSeparator(text, id) {
   });
 }
 
+/* Arabische Satzzeichen (docs/urs/arabisch/arabisch-schema.md, A10 bis A12): , ; ? ergeben U+060C, U+061B, U+061F; \, \; \? ergeben , ; ? */
+const AR_PUNCT = { ",": "\u060C", ";": "\u061B", "?": "\u061F" };
+const AR_KEEP = "\uE010\uE011\uE012";
+let arabTiefe = 0;
+function arabPunctVor(text) {
+  return text.replace(/\\([,;?])/g, (m, c) => AR_KEEP[",;?".indexOf(c)]);
+}
+function arabPunctNach(text) {
+  let r = text.replace(/[,;?]/g, (c) => AR_PUNCT[c]);
+  if (arabTiefe === 0) r = r.replace(/[\uE010-\uE012]/g, (c) => ",;?"[AR_KEEP.indexOf(c)]);
+  return r;
+}
+
 function convertScheme(text, id, opts) {
   const sc = SCHEMES[id];
   if (!sc) throw new Error("Unbekanntes Schema: " + id);
   const fn = CONVERTERS[sc.type] || convertGeneric;
-  const roh = plusToSeparator(String(text == null ? "" : text), id);
+  const arab = SCRIPT_OF[id] === "Arabische Schrift";
+  const roh0 = plusToSeparator(String(text == null ? "" : text), id);
+  const roh = arab ? arabPunctVor(roh0) : roh0;
   const schutz = sc.quotes ? quotesSchuetzen(roh) : { text: roh };
-  const r = fn(schutz.text, id, sc, opts || {});
+  let r;
+  if (arab) arabTiefe++;
+  try { r = fn(schutz.text, id, sc, opts || {}); } finally { if (arab) arabTiefe--; }
   const post = POSTPROCESS[id];
-  const out = post ? post(r) : r;
+  let out = post ? post(r) : r;
+  if (arab) out = arabPunctNach(out);
   return sc.quotes ? quotesAnwenden(out, sc.quotes, schutz) : out;
 }
 

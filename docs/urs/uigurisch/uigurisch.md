@@ -51,7 +51,7 @@ Aus E4, E5, E7, E11 und E12. Umsetzung nach der URS, je als Issue (Label `bestan
 
 ## Hinweise
 
-- Ziffern, ASCII-Satzzeichen und « » stehen nicht als Zeilen; das Schema lässt sie unverändert.
+- Ziffern, ASCII-Satzzeichen und « » stehen nicht als Zeilen; das Schema lässt sie unverändert, außer `,` `;` `?` (Zeilen 34 bis 36, E5; in `ugar` gilt A10 aus `docs/urs/arabisch/arabisch-schema.md`).
 - Wortfinal werden б, д, г stimmlos gesprochen (r12a); die Zeichenliste führt nur den Grundwert.
 - Wikipedia schreibt `seriq` für سېرىق; die Eingabe für ې ist `é`, `ë` oder `ee`, daher steht `sëriq`.
 - Seit E11 gilt in beiden Varianten: `e` ergibt ە (Arabisch) bzw. ә (Kyrillisch). `'` ergibt in Arabisch ئ (E4) und in Kyrillisch nichts (E12).

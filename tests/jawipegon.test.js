@@ -34,7 +34,7 @@ test("Jawi: k ergibt ک, q ergibt ق, Ziffern bleiben, Wiederholung, Satzzeichen
   assert.equal(j("q"), "ق");
   assert.equal(j("12"), "12");
   assert.equal(j("anak2"), "انک٢");
-  assert.equal(j("a, b; c?"), "ا⹁ ب⁏ چ؟");
+  assert.equal(j("a, b; c?"), "ا، ب؛ چ؟");
   assert.equal(j("sy kh gh ng ny"), "ش خ غ ڠ ڽ");
   assert.equal(j("n\\g"), "نݢ");
   assert.equal(j(""), "");
@@ -95,5 +95,5 @@ test("Jawi und Pegon stehen in Südostasien und Arabische Schrift, rtl, drei Bei
     assert.equal(SCHEMES[id].rtl, true);
     assert.equal(EXAMPLES[id].length, 3);
   }
-  assert.equal(j(EXAMPLES.jawi[0]), "اڤي⹁ ڤادي⹁ ايکن⹁ اوبت⹁ انم⹁ ايلوق⹁ ميجا.");
+  assert.equal(j(EXAMPLES.jawi[0]), "اڤي، ڤادي، ايکن، اوبت، انم، ايلوق، ميجا.");
 });

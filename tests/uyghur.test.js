@@ -47,7 +47,7 @@ test("Uigurisch: Hamza am Wortanfang und nach einem Vokal, mit Backslash unterdr
 test("Uigurisch: Nicht-ULY-Zeichen, Ziffern und Satzzeichen bleiben unver\u00E4ndert", () => {
   assert.equal(u("c"), "c");
   assert.equal(u("\u00E4"), "\u00E4");
-  assert.equal(u("12, 3?"), "12, 3?");
+  assert.equal(u("12, 3?"), "12\u060C 3\u061F");
   assert.equal(u(""), "");
 });
 
