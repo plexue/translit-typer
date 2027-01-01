@@ -1,6 +1,6 @@
 # Eingabe: Trenner und Ziffern
 
-Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z3 (Status), ER-Z4, ER-Z7, ER-Z8, ER-Z9, ER-Z10, ER-Z11, ER-Z12, ER-Z13, ER-Z14 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
+Stand: 2026-12-19 (Verweise auf `docs/urs/editor/editor.md` in ER-T2, ER-T4, der Zeile "Markdown-Modus" und ER-K5, Abschnitt Puffer mit ER-P1 und ER-P2, 2026-12-19; übrige Einträge 2026-12-12). ER-T9, ER-T17, ER-Z3 (Status), ER-Z4, ER-Z5, ER-Z7, ER-Z8, ER-Z9, ER-Z10, ER-Z11, ER-Z12, ER-Z13, ER-Z14 und Offene Punkte am 2027-01-01. Status: je Eintrag. Issues: #212, #216, #330, #350 (Meilenstein 1.8.5), #647 (Puffer). Es gilt die Projektanweisung. Ersetzt `trenner-plus.md` (T1 bis T16) und `zahlenbehandlung.md` (Z1 bis Z7). Kennungen: `ER-T` für Trenner, `ER-Z` für Ziffern, `ER-P` für den Puffer; siehe `README.md`.
 
 ## Trenner
 
@@ -55,7 +55,7 @@ Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zu
 | ER-Z2 | Lepcha | `lep` bleibt zunächst wie es ist: Ziffern bleiben westlich, `#` vor den Ziffern ergibt Lepcha-Ziffern. | bestätigt (Nutzer) | 2026-12-08 |
 | ER-Z3 | Wirkung von `#` | `#` wirkt auf die ganze folgende Ziffernfolge (wie bei `lep`: `#2026`). Steht keine Ziffer danach, bleibt `#` unverändert (`#a` ergibt `#` plus a). | bestätigt (Nutzer, 2027-01-01) | 2026-12-08 |
 | ER-Z4 | Schriften ohne eigene Ziffern | Ziffern bleiben unverändert; `#` vor einer Ziffer hat keine Wirkung und bleibt stehen (`#12` bleibt `#12`). | bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
-| ER-Z5 | Schriften mit mehreren Ziffernformen | Die heutige Form gilt weiter (siehe Bestandsaufnahme); Änderungen je Schrift später. | Annahme | 2026-12-08 |
+| ER-Z5 | Schriften mit mehreren Ziffernformen | Die heutige Form gilt weiter, außer bei Jawi: `jawi` bekommt wie `pegj` und `pegs` die arabisch-indischen Ziffern (U+0660 bis U+0669). Es gilt ER-Z1: `#` davor ergibt die westliche Ziffer. Die `2` direkt nach einem Buchstaben ergibt weiterhin ٢ (Wiederholungszeichen). Änderungen bei anderen Schemata je Schrift später. | bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
 | ER-Z6 | Mende | `mnd` hat nur 1 bis 9; `0` bleibt `0`. | Annahme | 2026-12-08 |
 | ER-Z7 | Reihenfolge | Erst diese URS, dann der Code. Der Code kommt mit Meilenstein 1.8.5 (Issue #350) in einem eigenen PR. | bestätigt (Nutzer): Meilenstein 1.8.8; Reihenfolge nach Projektanweisung; Meilenstein 1.8.5: bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
 | ER-Z8 | Arabisch (`ar`, bis A9 `arn`): Gilt A3 oder ER-Z1 (ER-K2)? | ER-Z1 gilt. Eine ASCII-Ziffer ergibt die arabisch-indische Ziffer, `#` davor die westliche. Die Arabizi-Buchstaben `3 5 6 7 8 9` bleiben innerhalb eines Wortes Buchstaben wie heute im Code. A3 in `docs/urs/arabisch/arabisch-schema.md` entfällt (A13). | bestätigt (Nutzer, Option A) | 2027-01-01 |
@@ -134,6 +134,7 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-K5: Entschieden (Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus), siehe `docs/urs/editor/editor.md` E17.
 - ER-Z3: Bestätigt am 2027-01-01.
 - ER-Z4: Bestätigt am 2027-01-01.
-- ER-Z5 und ER-Z6 bestätigen oder ändern.
+- ER-Z5: Bestätigt am 2027-01-01 (Jawi; andere Schemata mit mehreren Ziffernformen nicht geprüft).
+- ER-Z6 bestätigen oder ändern.
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.
