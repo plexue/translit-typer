@@ -1,10 +1,20 @@
 # Swanisch (Mchedruli)
 
-Stand: 2026-12-19. Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
+Stand: 2027-01-01 (Kopf, Beispiele und S15 ergänzt, 2027-01-01; zuvor 2026-12-19). Status: Entwurf. Issue: #198. Meilenstein: 1.8.8.
 
 Schema-Id: `sva` (Datei `src/32a-kartvelian.js`, Blob `81835fe2`).
 Verwandte Themen: `docs/urs/georgisch/georgisch.md` (`ka`), `docs/urs/mingrelisch/mingrelisch.md` (`xmf`).
 Zeichenliste: `docs/urs/swanisch/swanisch-zeichenliste.md`.
+
+## Kopf
+
+- Schema-Id: `sva`
+- Bezeichnung: Swanisch (Mchedruli)
+- Region: Kaukasus
+- Schriftgruppe: Georgisch und Armenisch
+- Richtung: links-nach-rechts
+- Groß- und Kleinschreibung: keine
+- Anführungszeichen: `„` `“`
 
 ## Ist-Stand
 
@@ -33,10 +43,11 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 | S12 | Eingabe von ჱ? | Ausschließlich über `eh`. | bestätigt (Nutzer) | 2026-12-19 |
 | S13 | Direkteingaben für Länge? | `ā`, `ē`, `ī`, `ō`, `ū`, `ǟ`, `ȫ`, `ǖ` bleiben. `ē` ergibt ე̄ (nicht mehr ჱ). | bestätigt (Nutzer) | 2026-12-19 |
 | S14 | ASCII-Ersatz `_` und `~`? | Entfallen. | bestätigt (Nutzer) | 2026-12-19 |
+| S15 | Kopfwerte von `sva`? | Wie bei `ka` (G9, G10) und `xmf` (M6): Region Kaukasus, Schriftgruppe Georgisch und Armenisch, links-nach-rechts, Groß- und Kleinschreibung keine (`noCase: true`), Anführungszeichen „ (U+201E) und “ (U+201C). Gilt, sobald `sva` eine Schemadatei hat (AZ12). | Annahme (Nutzer, 2027-01-01) | 2027-01-01 |
 
 ## Hinweise
 
-- `sva` erbt die `upper`-Tabelle von `ka`. Folgt die URS G3 (keine Großbuchstaben für Ejektive), gilt das auch hier. Das ist eine Annahme und noch nicht entschieden.
+- `sva` erbt im Code die `upper`-Tabelle von `ka`. G3 ist bestätigt und gilt auch hier: Großbuchstaben ergeben dieselben Zeichen wie Kleinbuchstaben. Die Tabelle im Code widerspricht. Die URS gilt; die Abweichung ist ein Befund für den Code.
 - Der Code weicht von S3 bis S14 ab: Er kennt `qh` und `q` für ყ (S4), `ē` → ჱ (S12, S13), `ɔ` → ჸ (S6), `_` und `~` (S14), und er erzeugt `c`, `c'`, `q'`, `'`, `eh`, `we`, `wi`, `ae`, `oe`, `ue` und die Verdopplung nicht. Es gilt die URS; die Abweichungen werden als Issue gemeldet.
 - Eingaben, die sich überschneiden: `ae`, `oe`, `ue` (Umlaut) gegenüber den Folgen აე, ოე, უე; Doppelvokale (Länge) gegenüber Folgen wie `ii`; `eh` gegenüber ე plus ჰ; `we` und `wi` gegenüber ვე und ვი mit `v`. Aufgelöst wird das durch den globalen Trenner. Dessen Regel ist hier nicht gelesen.
 - `w` ergibt უ mit U+0302 (/w/); in `ka` und `xmf` ergibt `w` noch ვ.
@@ -44,9 +55,25 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 - Wikipedia führt ჶ nur als Variante von /w/ im Dialekt Lentekh; die Tabelle führt ჶ als [f]. ყ und ჴ werden oft als Affrikaten [q͡χʼ] und [q͡χ] gesprochen; die Tabelle bleibt bei [qʼ] und [qʰ].
 - Wikipedia führt ხ als /χ/ und ღ als /ʁ/; EURPhon (Upper Bal) ebenfalls, nur fr.wikipedia schreibt [x] und [ɣ]. In `ka` steht ღ als [ɣ].
 
+## Beispiele
+
+| Eingabe | Ausgabe | Quelle | Status |
+|---|---|---|---|
+| `lushnu nin` | ლუშნუ ნინ | Wikipedia (Svan language), Wiktionary | Entwurf |
+| `lic` | ლიც | Wiktionary, Svan lemmas (S6, G8) | Entwurf |
+| `k'almakh` | კალმახ | Wiktionary, Svan lemmas | Entwurf |
+| `baaq` | ბა̄ჴ | Wiktionary, Svan lemmas (S4, S10) | Entwurf |
+| `ləkaertu nin` | ლჷქა̈რთუ ნინ | Wiktionary, Svan lemmas (S9) | Entwurf |
+| `gholyaak` | ღოლჲა̄ქ | Wiktionary, Svan lemmas (S10, S11) | Entwurf |
+| `baerq'en` | ბა̈რყენ | Wiktionary, Svan lemmas (S4, S9) | Entwurf |
+| `c'ərni` | წჷრნი | Wiktionary, Svan adjectives (S3) | Entwurf |
+| `eshkhu` | ეშხუ | Omniglot, Svan numbers (ešxu) | Entwurf |
+| `bikw` | ბიქუ̂ | Wiktionary, Svan lemmas | Entwurf |
+
 ## Offene Punkte
 
-- Beispiele nach ZL-B11 (echte Swanisch-Wörter) fehlen; die Spalte in der Zeichenliste ist leer.
+- Beispiele nach ZL-B11: Die Themendatei hat zehn Beispiele aus Wiktionary-Lemmalisten und Omniglot (Ausschnitt, bei Wiktionary Bedeutungen nicht gelesen). Die Spalte „Beispiel“ der Zeichenliste ist noch offen. Für ჱ, ჸ, ჳი, ჳე und die Längen ა̄̈, ო̄̈, უ̄̈ gibt es kein belegtes Wort.
 - Quellen nach ZL-B12: Wikipedia (Svan language), Omniglot, Fandom, Tuite, EURPhon und fr.wikipedia nur als Ausschnitt gelesen; die Zeichentabelle von Omniglot nicht gelesen; eurphon.info (Vokale) und Erstquellen nicht gelesen.
 - Die Regel des globalen Trenners ist nicht gelesen.
 - Zeichenliste: Status Entwurf, Beispiele und Längen-IPA offen.
+- Kopfwerte (S15): Annahme, Bestätigung offen.
