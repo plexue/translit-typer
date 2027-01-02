@@ -47,7 +47,7 @@ Dazu `cu` (Akzent-Präfix, `docs/urs/altkirchenslawisch/altkirchenslawisch-e11-e
 
 ## Ziffern
 
-Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zukünftig die Behandlung vereinheitlichen (z.b. bei hindi: hindi-ziffern, # erzeugt westliche ziffern." Präzisiert am selben Tag: "Grob soll gelten: normale Ziffern = eigene Ziffern. #-Präfix = westliche Ziffern." und "g lass lepcha erstmal so".
+Bezug zur Vereinheitlichung der Zifferneingabe: Issue #350.
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
@@ -105,15 +105,6 @@ Belegung von `#` im Code:
 | `bo` | `#` allein ist das Anfangszeichen ༅; kollidiert nicht mit `#` vor Ziffern |
 | Markdown-Modus | `#` am Zeilenanfang leitet eine Überschrift ein; im Editor bleibt `#12` am Zeilenanfang Taste, und `# ` mit Leerzeichen ist die Überschrift (`docs/urs/editor/editor.md` E17) |
 
-Abweichungen zwischen URS und Code:
-
-- Arabisch: Die URS `docs/urs/arabisch/arabisch-schema.md` A3 (03.12.2026) verlangt `#0` bis `#9` für die Ziffern. Der Code (`ar`, `arn`) macht jede ASCII-Ziffer zur arabisch-indischen; bei Arabizi bleiben `3 5 6 7 8 9` im Wort Buchstaben. ER-Z1 ersetzt A3, falls ER-K2 entsprechend entschieden wird.
-- Kaschmiri: Die Ziffern sind im Code nicht umgesetzt (URS E9, Issue #337).
-
-Zentraler Hebel (Beobachtung, keine Entscheidung): `convertScheme` in `src/49-generic.js` ruft vor jedem Konverter `plusToSeparator` auf (Trenner `+`). Ein vergleichbarer Schritt für `#` vor Ziffern gälte für alle Schemata; `lep` und `hung` müssten ausgenommen werden. Die Umsetzung ist nicht Teil dieser Datei.
-
-Nicht gelesen für die Bestandsaufnahme: `00*`, `02`, `04`, `05`, `06` bis `08`, `14`, `16`, `19` bis `21`, `30` bis `33b`, `35a`, `35b`, `35d`, `35i` bis `35k`, `35u` bis `35z`, `36a`, `41` bis `46`, `48*`, `engine.js`, die Tests außer den Fragmenten.
-
 ## Puffer
 
 Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/editor/editor.md` E16 und E26). Der Puffer ist das Wort, das beim Tippen noch nicht festgeschrieben ist.
@@ -132,15 +123,7 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-T10 und ER-T14 nennen unterschiedliche Listen von Schemata mit eigener Belegung von `+` (T10: `nko`, `si`; T14: `ko`). Abgleich nicht geprüft.
 - ER-T16: Code und Tests in Issue #330.
 - ER-P2: Ergebnis der Erhebung durch den Prototyp (`docs/urs/editor/editor-fragen.md` F4).
-- ER-K1: Entschieden am 2027-01-01 (ER-Z14).
-- ER-K2: Entschieden am 2027-01-01 (ER-Z8).
-- ER-K3: Entschieden am 2027-01-01 (ER-Z9).
-- ER-K4: Entschieden am 2027-01-01 (ER-Z10 bis ER-Z13). `ugar`: geändert durch ER-Z19.
-- ER-K5: Entschieden (Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus), siehe `docs/urs/editor/editor.md` E17.
-- ER-Z3: Bestätigt am 2027-01-01.
-- ER-Z4: Bestätigt am 2027-01-01.
-- ER-Z5: Bestätigt am 2027-01-01 (Jawi; andere Schemata mit mehreren Ziffernformen nicht geprüft).
-- ER-Z6: Bestätigt am 2027-01-01.
-- ER-Z15, offen: die Kopfzeile von `docs/urs/thai/thai.md` ist an ER-Z16 anzupassen; Ahom-Ziffern sind in `docs/urs/ahom/ahom.md` E13 geregelt (PR #1056); `docs/urs/thai/thai.md` ab E66 nicht gelesen.
+- ER-Z5: Andere Schemata mit mehreren Ziffernformen sind nicht geprüft.
+- ER-Z15 und ER-Z16: Abgleichen, ob die Kopfzeile von `docs/urs/thai/thai.md` der bestätigten Ziffernregel entspricht. Ahom-Ziffern sind in `docs/urs/ahom/ahom.md` E13 geregelt (PR #1056).
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.
