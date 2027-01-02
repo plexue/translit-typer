@@ -1,6 +1,6 @@
 # Mingrelisch (Mchedruli)
 
-Stand: 2027-01-01 (Kopf, Beispiele, M6 und M7 ergänzt, 2027-01-01; zuvor 2026-12-18). Status: Entwurf. Issue: #96. Meilenstein: 1.8.8.
+Stand: 2027-01-02 (Meilenstein und M8, 2027-01-02; zuvor 2027-01-01: Kopf, Beispiele, M6 und M7 ergänzt; zuvor 2026-12-18). Status: Entwurf. Issue: #96. Meilenstein: 1.8.6.
 
 Schema-Id: `xmf` (Datei `src/32a-kartvelian.js`, Blob `81835fe2`).
 Verwandte Themen: `docs/urs/georgisch/georgisch.md` (`ka`), `docs/urs/swanisch/swanisch.md` (`sva`).
@@ -32,6 +32,7 @@ Gelesen am 2026-12-18: `src/32a-kartvelian.js`, `src/00b-kartvelian-armenian.js`
 | M5 | Welche Eingabe ergibt ჸ? | `'` (und `’` wie in G6). `ʔ` bleibt als Zusatzeingabe, `ɔ` entfällt. Nach `t`, `k`, `p`, `q`, `c`, `ts` und `ch` ist `'` das Ejektiv (G4, G5); ჸ steht dort mit Trenner, zum Beispiel `t+'` für თჸ. | bestätigt (Nutzer) | 2026-12-18 |
 | M6 | Kopfwerte von `xmf`? | Wie bei `ka` (G9, G10): Region Kaukasus, Schriftgruppe Georgisch und Armenisch, links-nach-rechts, Groß- und Kleinschreibung keine (`noCase: true`), Anführungszeichen „ (U+201E) und “ (U+201C). Gilt, sobald `xmf` eine Schemadatei hat (AZ12). | Annahme (Nutzer, Option A, 2027-01-01) | 2027-01-01 |
 | M7 | Laden von `xmf` | `xmf` lädt aus `src/schemes/xmf.json` (`SCHEMA_AUS_DATEI` in `src/engines/schema-lader.js`). Der Code-Eintrag in `src/32a-kartvelian.js` bleibt wörtlich unverändert als Rückfall bei einem Ladefehler, wie bei `ka`, `uk`, `thaa`, `lisu`, `hy` und `hyw`. Beim Rückfall gilt die alte Eingabe (G3 und M3 bis M5 nicht erfüllt). Die Regelspalte der Zeichenliste steht in allen Zeilen auf `-`; die Trenner-Bedingung von M5 wird durch die Eingabe mit Trenner erreicht. `sva` bleibt im Code. | Annahme | 2027-01-01 |
+| M8 | In welchem Meilenstein liegt #96? | 1.8.6, nicht 1.8.8. Die Beschreibung von Meilenstein 1.8.6 nennt Mingrelisch mit lasischer Eingabe. | bestätigt (Nutzer, Option B) | 2027-01-02 |
 
 ## Hinweise
 

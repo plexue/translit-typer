@@ -1,6 +1,6 @@
 # Lasisch (lzz), Georgisch/Mchedruli (35 Buchstaben)
 
-Stand: 2026-12-03. Status: Tabelle bestätigt (2026-12-03), Fragen 4 bis 6 offen. Zielversion 1.8.8. Issue #186 (Meilenstein 1.8.8). Verschoben am 2026-12-05 von `docs/urs-1.8.5/`.
+Stand: 2027-01-02 (Zielversion und Meilenstein, 2027-01-02; zuvor 2026-12-03). Status: Tabelle bestätigt (2026-12-03), Fragen 4 bis 6 offen. Zielversion 1.8.6. Issue #186 (Meilenstein 1.8.6; bestätigt, Nutzer, Option B, 2027-01-02). Verschoben am 2026-12-05 von `docs/urs-1.8.5/`.
 
 ## Ist-Stand
 
