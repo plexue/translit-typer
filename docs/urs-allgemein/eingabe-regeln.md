@@ -107,12 +107,12 @@ Belegung von `#` im Code:
 
 ## Puffer
 
-Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/editor/editor.md` E16 und E26). Der Puffer ist das Wort, das beim Tippen noch nicht festgeschrieben ist.
+Gilt für den Editor (Issue #647). Maßgeblich sind die Entscheidungen in `docs/urs/editor/editor.md`: E7 beschreibt den Puffer und das Festschreiben, E16 die Puffereinheit je Schrift und E26 die ergänzenden Pufferregeln. ER-P1 und ER-P2 dienen als Verweisstellen.
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
-| ER-P1 | Wie wird die Einheit des Festschreibens je Schema festgelegt? | Im Kopf der Schrift-URS steht das Feld `Puffereinheit` mit den Werten `wort`, `silbe` und `wort-auswahl`. Ohne Eintrag gilt `wort`. Der Generator übernimmt das Feld in die Schemadaten. | bestätigt (Nutzer, F4 Option B; Feld Option A) | 2026-12-19 |
-| ER-P2 | Welche Schemata brauchen eine andere Einheit als `wort`? | Der Prototyp (F6) prüft Rota, Laotisch, Mongolisch, Hangul, Myanmar, Khmer und Thai; alle anderen Schemata gelten als `wort`. Das Ergebnis geht in die jeweilige Schrift-URS. Als Beispiele nennt `editor.md` E16 Tibetisch (`silbe`) und Thai Paiboon (`wort-auswahl`); Thai gilt im Prototyp zunächst wie `wort` mit dem ersten Treffer (E26). | bestätigt (Nutzer, F4 Frage 2 Option C) | 2026-12-19 |
+| ER-P1 | Wie wird die Einheit des Festschreibens je Schema festgelegt? | Die Festlegung der Puffereinheit im Kopf der Schrift-URS regelt `docs/urs/editor/editor.md` E16. Die Abbildung auf das Schemafeld `bufferUnit` beschreiben SS-F1, SS-F3 und SS-F26 in `schema-struktur.md`. | bestätigt (Nutzer, F4 Option B; Feld Option A) | 2026-12-19 |
+| ER-P2 | Welche Schemata brauchen eine andere Einheit als `wort`? | Den Erhebungsauftrag und die vorläufige Thai-Behandlung regelt `docs/urs/editor/editor.md` E26 (1) und (3). Die dokumentierten Prototypergebnisse stehen in E29; sie gelten nur im dort angegebenen Prüfumfang. Verbleibende Prüfvorbehalte stehen in `docs/urs/editor/editor-fragen.md` F4 und F6. | bestätigt (Nutzer, F4 Frage 2 Option C) | 2026-12-19 |
 
 ## Offene Punkte
 
@@ -122,7 +122,7 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-T12 bei den `perso`-Schemata (`sd`, `pnb`, `bsar`): `persoWord` zählt die Position eines Vokals ohne den Trenner, ein Vokal nach dem Trenner bekäme also die Mittel- oder Endform statt der Anfangsform. Aus dem Code gelesen, in der App nicht geprüft. Ein Test dafür fehlt: `tests/trenner-plus.test.js` prüft ER-T12 nur mit `hi`, `ta` und `bn`.
 - ER-T10 und ER-T14 nennen unterschiedliche Listen von Schemata mit eigener Belegung von `+` (T10: `nko`, `si`; T14: `ko`). Abgleich nicht geprüft.
 - ER-T16: Code und Tests in Issue #330.
-- ER-P2: Ergebnis der Erhebung durch den Prototyp (`docs/urs/editor/editor-fragen.md` F4).
+- ER-P2: Dokumentierte Prototypergebnisse nach `docs/urs/editor/editor.md` E29 berücksichtigen; eine darüber hinausgehende vollständige Erhebung und Übernahme in die jeweiligen Schrift-URS ist nicht belegt. Verbleibende Prüfvorbehalte: `docs/urs/editor/editor-fragen.md` F4 und F6.
 - ER-Z5: Andere Schemata mit mehreren Ziffernformen sind nicht geprüft.
 - ER-Z15 und ER-Z16: Abgleichen, ob die Kopfzeile von `docs/urs/thai/thai.md` der bestätigten Ziffernregel entspricht. Ahom-Ziffern sind in `docs/urs/ahom/ahom.md` E13 geregelt (PR #1056).
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
