@@ -1,6 +1,6 @@
 # Zeichenliste IPA Hausa Ajami (#235)
 
-Stand: 2026-12-05. Status: Entwurf (alle Zeilen). Abschrift aus `docs/help/daten/hau.json` (Blob `f3994a9`); Werte ändern nur dort (E1). Die Spalte „Arabisch“ und die Angaben „heute“ geben den Stand der Karte `hau` in `src/35g-hausa-ajami.js` (Blob `6250f3c1`) wieder, nicht den von `hau.json`. Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Issue #323); die Spalte Latein entfällt (Z8, Entscheidung des Nutzers vom 2026-12-08, Eintrag in der URS folgt).
+Stand: 2026-12-05. Status: Entwurf (alle Zeilen). Maßgeblich sind die gültigen Anforderungen und Entscheidungen dieser URS sowie die allgemeinen Regeln in `docs/urs-allgemein/hilfe-und-schema.md`. Abweichungen bestehender Hilfedaten werden als Umsetzungsaufgabe behandelt; sie ändern die Anforderungen nicht. Die Spalte „Arabisch“ und die Angaben „heute“ geben den Stand der Karte `hau` in `src/35g-hausa-ajami.js` (Blob `6250f3c1`) wieder, nicht den von `hau.json`. Spalten nach `docs/urs-allgemein/urs-zeichentabellen.md` (Issue #323); die Spalte Latein entfällt (Z8, Entscheidung des Nutzers vom 2026-12-08, Eintrag in der URS folgt).
 
 ## Quellen
 

@@ -26,29 +26,14 @@ Die Projektanweisung geht den Regeln in diesem Ordner vor. Wo sie schweigt, gelt
 - Themendateien in `docs/urs/<thema>/` behalten ihre eigenen Kennungen (E1, F2 und so weiter) und verweisen mit Dateiname.
 - Jeder Eintrag trägt Datum und Status: Entwurf, bestätigt oder Annahme. "Bestätigt" gilt erst nach ausdrücklicher Bestätigung des Nutzers.
 
-## Wohin sind die früheren Dateien gegangen?
+## Aktuelle Ablage
 
-Die früheren Dateien stehen in der Git-Historie bis zum Commit `56e65256` (`main` vor dem PR zu #540).
+Allgemeine Anforderungen und Regeln stehen in `docs/urs-allgemein/`. Anforderungen zu einer Funktion oder Schrift stehen im zugehörigen Themenordner unter `docs/urs/`. Die Bereinigung richtet sich nach der Projektanweisung, Abschnitt „URS aktuell halten“.
 
-| Frühere Datei | Heute |
-|---|---|
-| `arbeitsreihenfolge-urs-code.md` | Projektanweisung, Abschnitt "Entscheidungen" |
-| `branch-pro-version.md` | Projektanweisung, Abschnitte "Branches und Pushes" und "Release" |
-| `done-md-aufloesen.md` | Projektanweisung, Abschnitt "Struktur" (`DONE.md` wird nicht mehr gepflegt) |
-| `hilfedateien-neue-schriften.md` | `hilfe-und-schema.md` |
-| `issues-fuer-grosse-punkte.md` | Projektanweisung, Abschnitt "Struktur" |
-| `projektanweisung-neu.md`, `-entwurf-v2.md`, `-kuerzung.md` | Projektanweisung |
-| `push-mehrere-dateien.md`, `urs-pushes.md` | Projektanweisung, Abschnitte "Branches und Pushes" und "Bestätigungen" |
-| `quellenpruefung.md` | Projektanweisung, Abschnitt "Entscheidungen" (Quellen vor jeder Frage lesen) |
-| `release-historie.md` | erledigt (Release 1.8.3), Git-Historie und `CHANGES.md` |
-| `schemata-auftrennen.md` | erledigt (PR #88), Git-Historie |
-| `schluss-sigma.md` | `docs/urs/griechisch/` |
-| `tests-konsolidierung.md`, `tests-konsolidierung-fragen.md` | `docs/urs/tests/` |
-| `todo-struktur.md` | erledigt, Git-Historie; Regeln stehen in der Projektanweisung |
-| `trenner-plus.md`, `zahlenbehandlung.md` | `eingabe-regeln.md` |
-| `urs-ablage.md`, `urs-benennung.md`, `urs-dateien.md`, `urs-ordner.md` | `aufbau.md` |
-| `urs-ascii-test.md` | Projektanweisung, Abschnitt "Zeichenregel"; der Test steht in `tests/ascii.test.js` |
-| `urs-beispiele.md`, `urs-zeichentabellen.md` | `zeichenlisten.md` |
-| `urs-beispieltexte.md` | `docs/urs/beispieltexte/` |
-| `urs-pr-labels.md` | Projektanweisung, Abschnitt "Pull Request" |
-| `weg-ueber-urs.md` | `hilfe-und-schema.md` |
+Die allgemeinen Regeldateien stehen oben im Abschnitt „Dateien“. Weitere Zielverweise:
+
+- Projektanweisung: Entscheidungen, Struktur, Branches und Pushes, Bestätigungen, Zeichenregel und Release.
+- `docs/urs/griechisch/`: Anforderungen zu Griechisch.
+- `docs/urs/tests/`: Anforderungen zu Tests.
+- `docs/urs/beispieltexte/`: Anforderungen zu Beispieltexten.
+- `tests/ascii.test.js`: Prüfung der Zeichenregel.
