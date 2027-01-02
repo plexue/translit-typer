@@ -25,3 +25,123 @@ Die Nummer AU-O8 wird nicht vergeben; die Nummern bleiben unverändert.
 
 - AU-O9: Reihenfolge und Zusammenführung der Mehrfach-Themen je Thema bestätigen.
 - Ob `engine.js` und `src/` Pfade auf `docs/urs-x.y.z/` in Kommentaren tragen: nach dem Umbenennen der Dateien ja; nicht erneut geprüft.
+
+## Entwurf: vollständig abrufbare URS-Dateien
+
+Stand: 2027-01-02.
+Status: Entwurf; vom Nutzer als inhaltliche Grundlage bestätigt.
+
+Dieser Abschnitt dokumentiert die bestätigte Grundlage für eine
+spätere Regeländerung. Er setzt die neuen Regeln noch nicht in Kraft
+und erteilt keine Freigabe für konkrete Dateiaufteilungen oder
+Löschungen.
+
+Die Projekteinstellungen bleiben auf ausdrücklichen Nutzerwunsch
+unverändert. Bis zur gesondert bestätigten Inkraftsetzung gelten
+weiterhin die bisherige Dateibegrenzung und AU-G1.
+
+Stand: 2027-01-02. Status: Entwurf.
+
+## Vollständig abrufbare URS-Dateien
+
+### Ziel und Lesestatus
+
+Jede URS-Datei muss Perplexity selbstständig über den verfügbaren
+GitHub-Zugriff vollständig abrufen und lesen können. Der Nutzer
+muss dafür keine Dateien, Terminalausgaben oder Textkopien liefern.
+
+Eine erfolgreiche Downloadmeldung allein genügt nicht. Enthält
+die Werkzeugausgabe eine Abschneidemarkierung oder fehlt ein Teil
+des Dateiinhalts, gilt die Datei als unvollständig gelesen.
+Aus Ausschnitten darf keine vollständige Prüfung abgeleitet werden.
+
+### Aufbau und Aufteilung
+
+Pro Thema gibt es einen Ordner docs/urs/<thema>/.
+Die Hauptdatei <thema>.md ist der kurze Einstieg und enthält
+den Themenkopf, einen knappen Ist-Stand und eine Übersicht
+mit Links zu sämtlichen zugehörigen Teil-Dateien.
+
+Kleine Themen bleiben in einer Datei. Umfangreiche Themen werden
+nach fachlichen Zusammenhängen aufgeteilt, beispielsweise in
+Eingabe, Darstellung, Speicherung oder einzelne Zeichengruppen.
+Eine feste Höchstzahl von Dateien je Thema gilt nicht.
+
+Dateinamen benennen den Inhalt. Fortlaufende Namen wie teil-1.md
+und teil-2.md sowie versionsgebundene Namen werden vermieden.
+Zusammengehörige Anforderungen werden nicht allein zur Erreichung
+einer bestimmten Dateigröße auseinandergerissen.
+
+Jede Anforderung und Entscheidung hat genau einen maßgeblichen
+Regelort. Andere Dateien verweisen darauf, statt den Inhalt
+zu wiederholen. Entscheidungskennungen, Datum und Status bleiben
+bei einer Aufteilung erhalten.
+
+### Größe und Wachstum
+
+Maßgeblich ist die vollständige Abrufbarkeit der einzelnen Datei,
+nicht ihre Zeilenzahl oder ihre Darstellung im Editor.
+
+Dateien werden mit Reserve zum beobachteten Abschneidebereich
+zugeschnitten. Eine allgemeingültige technische Abrufgrenze wird
+ohne Nachweis nicht behauptet.
+
+Vor umfangreichen Ergänzungen wird geprüft, ob die Datei weiterhin
+geeignet ist oder eine fachliche Aufteilung geplant werden muss.
+Auch Einstiegs- und Übersichtsdateien müssen klein bleiben.
+
+### Inhaltliche Bereinigung
+
+Vor einer Aufteilung werden Wiederholungen und überholte Inhalte
+als Bereinigungskandidaten erfasst. Es gilt „URS aktuell halten“.
+
+Gültige Anforderungen, aktuelle Entscheidungen, aktuelle Entwürfe
+und Annahmen sowie tatsächlich offene Fragen bleiben erhalten.
+Ihr Status wird durch Kürzen oder Verschieben nicht verändert.
+
+Änderungschroniken und erledigte Arbeitsberichte gehören nicht
+in die aktuelle URS. Frühere Fassungen bleiben über die Git-Historie
+nachvollziehbar; zusätzliche Archivdateien werden nicht angelegt.
+
+Widersprüche werden ausgewiesen und nicht redaktionell aufgelöst.
+Vorgesehene Entfernungen werden im Gesamtplan ausdrücklich benannt.
+
+### Sichere Umstellung
+
+Vor Änderungen wird der vollständige Ausgangsinhalt erschlossen.
+Ausschnitte dürfen zur Bestandsaufnahme dienen, reichen aber nicht
+als Grundlage für die Neufassung einer ganzen Datei.
+
+Ist der vollständige Ausgangsinhalt über die verfügbaren Zugriffe
+nicht zugänglich, wird die betroffene Änderung als blockiert
+gemeldet. Fehlender Inhalt wird weder rekonstruiert noch still
+weggelassen; das Nachreichen durch den Nutzer ist keine
+Voraussetzung des vorgesehenen Arbeitsablaufs.
+
+Vor Umbenennungen, Aufteilungen oder Verschiebungen werden Verweise
+in README.md, NOTICE.md, CHANGES.md, Dokumentation, Code und Tests
+geprüft und betroffene Verweise im Gesamtplan genannt.
+Historische Einträge in CHANGES.md bleiben unverändert.
+
+Für Dateien, die Generatoren oder Tests lesen, wird vorab geprüft,
+welche Pfade, Überschriften und Tabellenformate benötigt werden.
+Erforderliche Code- oder Konfigurationsänderungen werden gesondert
+vorgelegt und bestätigt. Eine rein redaktionelle Aufteilung darf
+den Erzeugungsweg nicht unbemerkt verändern.
+
+### Abschlussprüfung
+
+Nach der Aufteilung wird jede entstandene oder geänderte URS-Datei
+einzeln über den GitHub-Zugriff vollständig abgerufen und gelesen.
+
+Zusätzlich wird geprüft:
+- Die Hauptdatei verlinkt alle zugehörigen Teil-Dateien.
+- Gültige Inhalte sind vollständig übernommen.
+- Maßgebliche Regelorte sind eindeutig.
+- Entscheidungskennungen, Datum und Status sind erhalten.
+- Betroffene Verweise sind angepasst.
+- Die Auswirkungen auf Generatoren und Tests sind geklärt.
+
+Bleibt eine Ausgabe abgeschnitten, ist die Aufteilung noch nicht
+abgeschlossen. Nicht ausgeführte Funktionsprüfungen werden als
+nicht belegt ausgewiesen.
