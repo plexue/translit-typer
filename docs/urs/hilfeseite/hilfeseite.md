@@ -4,6 +4,25 @@ Stand: 2026-12-26 (HP-L10 neu). Status: je Eintrag. Bezug: Issue #136 "Hilfeseit
 
 ## Ist-Stand
 
+### Lesehinweis
+
+Datum: 2027-01-02. Status: Entwurf.
+
+Diese Datei enthält Anforderungen und historische Originaltexte.
+Die übernommenen Abschnitte unter „Erzeugung und Ablage“ beschreiben
+frühere Festlegungen und Arbeitsstände. Ihre Ablösungen stehen unter
+„Hinweise“ und in den jeweils verknüpften Nachfolgeregeln; sie sind
+nicht als zusätzliche aktuelle Anforderungen zu lesen.
+
+Anforderung und Umsetzung sind zu unterscheiden: Der bisherige
+Generator `tools/build-help.js` liest die Engine und bestehende
+Hilfedaten. Der URS-Generator `tools/hilfe-erzeugen.js` ist ein
+getrennter Erzeugungsweg. Aus dem Vorhandensein einer Anforderung
+folgt nicht, dass beide Generatoren sie bereits umsetzen.
+
+Historische Angaben zu gelesenen Dateien und Prüfungen sind keine
+Nachweise für den heutigen Implementierungs- oder Teststand.
+
 - H7 (bestätigt): Seitenaufbau Kopf, Eingabetabelle, Erklärung, Hinweise, Links.
 - H19 (Annahme): Raster abgelöst durch HP-L2; Theme und Druckregeln gelten weiter (HP-G1, HP-G2).
 - H18 ist durch HS-W8 abgelöst; die Tabelle entsteht aus der Zeichenliste (HS-W2).
