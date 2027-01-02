@@ -47,7 +47,7 @@ Dazu `cu` (Akzent-Präfix, `docs/urs/altkirchenslawisch/altkirchenslawisch-e11-e
 
 ## Ziffern
 
-Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zukünftig die Behandlung vereinheitlichen (z.b. bei hindi: hindi-ziffern, # erzeugt westliche ziffern." Präzisiert am selben Tag: "Grob soll gelten: normale Ziffern = eigene Ziffern. #-Präfix = westliche Ziffern." und "g lass lepcha erstmal so".
+Bezug zur Vereinheitlichung der Zifferneingabe: Issue #350.
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ Auftrag des Nutzers (2026-12-08, Issue #350): "Für Ziffern z. B. möchte ich zu
 | ER-Z4 | Schriften ohne eigene Ziffern | Ziffern bleiben unverändert; `#` vor einer Ziffer hat keine Wirkung und bleibt stehen (`#12` bleibt `#12`). | bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
 | ER-Z5 | Schriften mit mehreren Ziffernformen | Die heutige Form gilt weiter, außer bei Jawi: `jawi` bekommt wie `pegj` und `pegs` die arabisch-indischen Ziffern (U+0660 bis U+0669). Es gilt ER-Z1: `#` davor ergibt die westliche Ziffer. Die `2` direkt nach einem Buchstaben ergibt weiterhin ٢ (Wiederholungszeichen). Änderungen bei anderen Schemata je Schrift später. | bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
 | ER-Z6 | Mende | `mnd` hat nur 1 bis 9; `0` bleibt `0`. | bestätigt (Nutzer, 2027-01-01) | 2026-12-08 |
-| ER-Z7 | Reihenfolge | Erst diese URS, dann der Code. Der Code kommt mit Meilenstein 1.8.5 (Issue #350) in einem eigenen PR. | bestätigt (Nutzer): Meilenstein 1.8.8; Reihenfolge nach Projektanweisung; Meilenstein 1.8.5: bestätigt (Nutzer, Option A, 2027-01-01) | 2026-12-08 |
+| ER-Z7 | Reihenfolge | Es gilt die Reihenfolge aus der Projektanweisung: zuerst die URS, danach der daraus abgeleitete Code. | bestätigt (Nutzer) | 2027-01-02 |
 | ER-Z8 | Arabisch (`ar`, bis A9 `arn`): Gilt A3 oder ER-Z1 (ER-K2)? | ER-Z1 gilt. Eine ASCII-Ziffer ergibt die arabisch-indische Ziffer, `#` davor die westliche. Die Arabizi-Buchstaben `3 5 6 7 8 9` bleiben innerhalb eines Wortes Buchstaben wie heute im Code. A3 in `docs/urs/arabisch/arabisch-schema.md` entfällt (A13). | bestätigt (Nutzer, Option A) | 2027-01-01 |
 | ER-Z9 | Altungarisch (`hung`): Bleibt `#` plus Zahl für Rovás-Zahlzeichen, oder gilt ER-Z1 (ER-K3)? | `hung` ist eine Ausnahme von ER-Z1, wie `lep` in ER-Z2: `#` plus Zahl von 1 bis 999999 ergibt die Rovás-Zahlzeichen (U+10CFA bis U+10CFF); normale Ziffern bleiben unverändert. Bei `#0` oder Zahlen über 999999 bleibt der Text unverändert, wie heute im Code. | bestätigt (Nutzer) | 2027-01-01 |
 | ER-Z10 | Kaschmiri (`ks`): Welche Ziffernform gilt (ER-K4)? | Die erweiterten arabisch-indischen Ziffern (U+06F0 bis U+06F9), wie Urdu. Es gilt ER-Z1: Eine ASCII-Ziffer ergibt die Schriftziffer, `#` davor die westliche. Bezug: E9 in `docs/urs/ipa-kaschmiri-arabisch/ipa-kaschmiri-arabisch.md` (Issue #337). | bestätigt (Nutzer) | 2027-01-01 |
@@ -105,23 +105,14 @@ Belegung von `#` im Code:
 | `bo` | `#` allein ist das Anfangszeichen ༅; kollidiert nicht mit `#` vor Ziffern |
 | Markdown-Modus | `#` am Zeilenanfang leitet eine Überschrift ein; im Editor bleibt `#12` am Zeilenanfang Taste, und `# ` mit Leerzeichen ist die Überschrift (`docs/urs/editor/editor.md` E17) |
 
-Abweichungen zwischen URS und Code:
-
-- Arabisch: Die URS `docs/urs/arabisch/arabisch-schema.md` A3 (03.12.2026) verlangt `#0` bis `#9` für die Ziffern. Der Code (`ar`, `arn`) macht jede ASCII-Ziffer zur arabisch-indischen; bei Arabizi bleiben `3 5 6 7 8 9` im Wort Buchstaben. ER-Z1 ersetzt A3, falls ER-K2 entsprechend entschieden wird.
-- Kaschmiri: Die Ziffern sind im Code nicht umgesetzt (URS E9, Issue #337).
-
-Zentraler Hebel (Beobachtung, keine Entscheidung): `convertScheme` in `src/49-generic.js` ruft vor jedem Konverter `plusToSeparator` auf (Trenner `+`). Ein vergleichbarer Schritt für `#` vor Ziffern gälte für alle Schemata; `lep` und `hung` müssten ausgenommen werden. Die Umsetzung ist nicht Teil dieser Datei.
-
-Nicht gelesen für die Bestandsaufnahme: `00*`, `02`, `04`, `05`, `06` bis `08`, `14`, `16`, `19` bis `21`, `30` bis `33b`, `35a`, `35b`, `35d`, `35i` bis `35k`, `35u` bis `35z`, `36a`, `41` bis `46`, `48*`, `engine.js`, die Tests außer den Fragmenten.
-
 ## Puffer
 
-Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/editor/editor.md` E16 und E26). Der Puffer ist das Wort, das beim Tippen noch nicht festgeschrieben ist.
+Gilt für den Editor (Issue #647). Maßgeblich sind die Entscheidungen in `docs/urs/editor/editor.md`: E7 beschreibt den Puffer und das Festschreiben, E16 die Puffereinheit je Schrift und E26 die ergänzenden Pufferregeln. ER-P1 und ER-P2 dienen als Verweisstellen.
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |---|---|---|---|---|
-| ER-P1 | Wie wird die Einheit des Festschreibens je Schema festgelegt? | Im Kopf der Schrift-URS steht das Feld `Puffereinheit` mit den Werten `wort`, `silbe` und `wort-auswahl`. Ohne Eintrag gilt `wort`. Der Generator übernimmt das Feld in die Schemadaten. | bestätigt (Nutzer, F4 Option B; Feld Option A) | 2026-12-19 |
-| ER-P2 | Welche Schemata brauchen eine andere Einheit als `wort`? | Der Prototyp (F6) prüft Rota, Laotisch, Mongolisch, Hangul, Myanmar, Khmer und Thai; alle anderen Schemata gelten als `wort`. Das Ergebnis geht in die jeweilige Schrift-URS. Als Beispiele nennt `editor.md` E16 Tibetisch (`silbe`) und Thai Paiboon (`wort-auswahl`); Thai gilt im Prototyp zunächst wie `wort` mit dem ersten Treffer (E26). | bestätigt (Nutzer, F4 Frage 2 Option C) | 2026-12-19 |
+| ER-P1 | Wie wird die Einheit des Festschreibens je Schema festgelegt? | Die Festlegung der Puffereinheit im Kopf der Schrift-URS regelt `docs/urs/editor/editor.md` E16. Die Abbildung auf das Schemafeld `bufferUnit` beschreiben SS-F1, SS-F3 und SS-F26 in `schema-struktur.md`. | bestätigt (Nutzer, F4 Option B; Feld Option A) | 2026-12-19 |
+| ER-P2 | Welche Schemata brauchen eine andere Einheit als `wort`? | Den Erhebungsauftrag und die vorläufige Thai-Behandlung regelt `docs/urs/editor/editor.md` E26 (1) und (3). Die dokumentierten Prototypergebnisse stehen in E29; sie gelten nur im dort angegebenen Prüfumfang. Verbleibende Prüfvorbehalte stehen in `docs/urs/editor/editor-fragen.md` F4 und F6. | bestätigt (Nutzer, F4 Frage 2 Option C) | 2026-12-19 |
 
 ## Offene Punkte
 
@@ -131,16 +122,8 @@ Gilt für den Editor (Issue #647, Wortlaut der Entscheidungen in `docs/urs/edito
 - ER-T12 bei den `perso`-Schemata (`sd`, `pnb`, `bsar`): `persoWord` zählt die Position eines Vokals ohne den Trenner, ein Vokal nach dem Trenner bekäme also die Mittel- oder Endform statt der Anfangsform. Aus dem Code gelesen, in der App nicht geprüft. Ein Test dafür fehlt: `tests/trenner-plus.test.js` prüft ER-T12 nur mit `hi`, `ta` und `bn`.
 - ER-T10 und ER-T14 nennen unterschiedliche Listen von Schemata mit eigener Belegung von `+` (T10: `nko`, `si`; T14: `ko`). Abgleich nicht geprüft.
 - ER-T16: Code und Tests in Issue #330.
-- ER-P2: Ergebnis der Erhebung durch den Prototyp (`docs/urs/editor/editor-fragen.md` F4).
-- ER-K1: Entschieden am 2027-01-01 (ER-Z14).
-- ER-K2: Entschieden am 2027-01-01 (ER-Z8).
-- ER-K3: Entschieden am 2027-01-01 (ER-Z9).
-- ER-K4: Entschieden am 2027-01-01 (ER-Z10 bis ER-Z13). `ugar`: geändert durch ER-Z19.
-- ER-K5: Entschieden (Wirkung von ER-Z1 und ER-Z3 im Markdown-Modus), siehe `docs/urs/editor/editor.md` E17.
-- ER-Z3: Bestätigt am 2027-01-01.
-- ER-Z4: Bestätigt am 2027-01-01.
-- ER-Z5: Bestätigt am 2027-01-01 (Jawi; andere Schemata mit mehreren Ziffernformen nicht geprüft).
-- ER-Z6: Bestätigt am 2027-01-01.
-- ER-Z15, offen: die Kopfzeile von `docs/urs/thai/thai.md` ist an ER-Z16 anzupassen; Ahom-Ziffern sind in `docs/urs/ahom/ahom.md` E13 geregelt (PR #1056); `docs/urs/thai/thai.md` ab E66 nicht gelesen.
+- ER-P2: Dokumentierte Prototypergebnisse nach `docs/urs/editor/editor.md` E29 berücksichtigen; eine darüber hinausgehende vollständige Erhebung und Übernahme in die jeweiligen Schrift-URS ist nicht belegt. Verbleibende Prüfvorbehalte: `docs/urs/editor/editor-fragen.md` F4 und F6.
+- ER-Z5: Andere Schemata mit mehreren Ziffernformen sind nicht geprüft.
+- ER-Z15 und ER-Z16: Abgleichen, ob die Kopfzeile von `docs/urs/thai/thai.md` der bestätigten Ziffernregel entspricht. Ahom-Ziffern sind in `docs/urs/ahom/ahom.md` E13 geregelt (PR #1056).
 - Die Bestandsaufnahme ist nicht vollständig; vor dem Code ist ein vollständiger Durchgang nötig.
 - Tests: `tests/lepcha.test.js` und `tests/golden.json` prüfen Ziffern; welche Zeilen sich ändern, ist nicht geprüft.

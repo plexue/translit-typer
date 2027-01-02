@@ -1,22 +1,21 @@
 # IPA-Werte Kaschmiri arabisch (#235)
 
-Stand: 2026-12-05. Status: Entwurf.
+Stand: 2027-01-02. Status: je Eintrag.
 
-Bezug: Issue #235, Entscheidung H18 in `hilfedateien.md`. Auftrag des Nutzers (2026-12-05): aus `docs/help/daten` die Dateien unter `docs/urs-1.8.4/` für die Sprachen erzeugen, alle vier Sprachen gleichzeitig.
+Bezug: Issue #235.
 
 ## Ist-Stand
 
-- Daten: `docs/help/daten/ks.json` (Blob `5d5de50`), 57 Einträge (von Perplexity gezählt), alle Entwurf vom 2026-12-05. Vollständig gelesen am 2026-12-05.
-- Zeichenliste: `ipa-kaschmiri-arabisch-zeichenliste.md`, aus der JSON-Datei übernommen, Werte unverändert.
-- Quelle in der Datei: r12a (Kashmiri, Nastaliq). Nicht gelesen: die r12a-Seite, Wikipedia, Omniglot, Fandom, Eurphon.
-- Der Generator `tools/build-help.js` liest die JSON-Datei, nicht diese Dateien.
+- Die Zuordnungen, Beispiele und zeilenweisen Statusangaben stehen in `ipa-kaschmiri-arabisch-zeichenliste.md`.
+- Offene fachliche Fragen stehen in `ipa-kaschmiri-arabisch-fragen.md`.
+- Quellenvarianten und Einschränkungen der Quellenprüfung sind in der Zeichenliste dokumentiert. Die Beispiele stammen aus dem dort beschriebenen Nachbau, nicht aus einem ausgeführten Engine-Test.
 
 ## Entscheidungen
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |-----|-------|--------------|--------|-------|
-| E1 | Wo stehen die Werte? | Eingabe des Generators bleibt `ks.json`; die Zeichenliste ist eine Abschrift davon | Annahme | 2026-12-05 |
-| E2 | Status der Werte | Alle Einträge sind Entwurf (H18) | bestätigt | 2026-12-05 |
+| E1 | Maßgebliche Quelle | Die URS ist die Quelle für Zeichenzuordnung, IPA und Hinweise. Hilfeseite und Schema werden daraus abgeleitet. Bei Abweichungen gilt `docs/urs-allgemein/hilfe-und-schema.md`, HS-W1 und HS-W4. | bestätigt (Projektanweisung; HS-W1 und HS-W4) | 2027-01-02 |
+| E2 | Status der Werte | Es gilt der Status der jeweiligen Zeile in der Zeichenliste. | bestätigt (Nutzer) | 2027-01-02 |
 | E3 | Schreibweise | IPA in eckigen Klammern; mehrere getrennte Werte stehen nebeneinander | Annahme | 2026-12-05 |
 | E4 | IPA bei abweichenden Quellen | Hauptwert nach r12a, Wert der Wikipedia dahinter: f [f] [pʰ], q [k] [q], gh [ɡ] [ɣ], t [t] [t̪], d [d] [d̪] und die entsprechenden Aspirierten und Lehnbuchstaben (Nutzer: „2. beides eintragen“ und „Passt alles“) | bestätigt | 2026-12-08 |
 | E5 | Buchstabe für h | ہ U+06C1 nach r12a und Wikipedia (Nutzer: „1. Nutze den Code von r12a und Wikipedia“); der Code setzt heute ه U+0647, Issue #336 | bestätigt | 2026-12-08 |
@@ -28,6 +27,5 @@ Bezug: Issue #235, Entscheidung H18 in `hilfedateien.md`. Auftrag des Nutzers (2
 
 ## Offene Punkte
 
-- Fragen F1 bis F6 in `ipa-kaschmiri-arabisch-fragen.md`.
-- Zeichenliste und JSON-Datei können auseinanderlaufen (E1).
-- Die Quelle ist nicht gelesen; die Werte sind von Perplexity nicht geprüft.
+- Fragen F2 bis F7 in `ipa-kaschmiri-arabisch-fragen.md`.
+- Einschränkungen der Quellenprüfung: Abschnitt „Quellen“ in `ipa-kaschmiri-arabisch-zeichenliste.md`.

@@ -1,26 +1,24 @@
 # IPA-Werte Hausa Ajami (#235)
 
-Stand: 2026-12-05. Status: Entwurf.
+Stand: 2027-01-02. Status: je Eintrag.
 
-Bezug: Issue #235, Entscheidung H18 in `hilfedateien.md`. Auftrag des Nutzers (2026-12-05): aus `docs/help/daten` die Dateien unter `docs/urs-1.8.4/` für die Sprachen erzeugen, alle vier Sprachen gleichzeitig.
+Bezug: Issue #235.
 
 ## Ist-Stand
 
-- Daten: `docs/help/daten/hau.json` (Blob `f3994a9`), 32 Einträge (von Perplexity gezählt), alle Entwurf vom 2026-12-05. Vollständig gelesen am 2026-12-05.
-- Zeichenliste: `ipa-hausa-ajami-zeichenliste.md`, aus der JSON-Datei übernommen, Werte unverändert.
-- Quelle in der Datei: r12a (Hausa). Nicht gelesen: die r12a-Seite, Wikipedia, Omniglot, Fandom, Eurphon.
-- Der Generator `tools/build-help.js` liest die JSON-Datei, nicht diese Dateien.
+- Die Zuordnungen, Beispiele und zeilenweisen Statusangaben stehen in `ipa-hausa-ajami-zeichenliste.md`.
+- Offene fachliche Fragen stehen in `ipa-hausa-ajami-fragen.md`.
+- Quellen und Einschränkungen ihrer Prüfung sind in der Zeichenliste dokumentiert. Die dort genannte Herkunft berechneter Beispiele bleibt maßgeblich; ein Nachbau ist kein ausgeführter Engine-Test.
 
 ## Entscheidungen
 
 | Nr. | Frage | Entscheidung | Status | Datum |
 |-----|-------|--------------|--------|-------|
-| E1 | Wo stehen die Werte? | Eingabe des Generators bleibt `hau.json`; die Zeichenliste ist eine Abschrift davon | Annahme | 2026-12-05 |
-| E2 | Status der Werte | Alle Einträge sind Entwurf (H18) | bestätigt | 2026-12-05 |
+| E1 | Maßgebliche Quelle | Die URS ist die Quelle für Zeichenzuordnung, IPA und Hinweise. Hilfeseite und Schema werden daraus abgeleitet. Bei Abweichungen gilt `docs/urs-allgemein/hilfe-und-schema.md`, HS-W1 und HS-W4. | bestätigt (Projektanweisung; HS-W1 und HS-W4) | 2027-01-02 |
+| E2 | Status der Werte | Es gilt der Status der jeweiligen Zeile in der Zeichenliste. | bestätigt (Nutzer) | 2027-01-02 |
 | E3 | Schreibweise | IPA in eckigen Klammern; `~` trennt Varianten innerhalb eines Werts; mehrere getrennte Werte stehen nebeneinander | Annahme | 2026-12-05 |
 
 ## Offene Punkte
 
 - Fragen F1 bis F6 in `ipa-hausa-ajami-fragen.md`.
-- Zeichenliste und JSON-Datei können auseinanderlaufen (E1).
-- Die Quellen sind nicht gelesen; die Werte sind von Perplexity nicht geprüft.
+- Einschränkungen der Quellenprüfung: Abschnitt „Quellen“ in `ipa-hausa-ajami-zeichenliste.md`.
