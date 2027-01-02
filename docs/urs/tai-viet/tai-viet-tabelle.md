@@ -1,6 +1,6 @@
 # Tai Viet (Tai Dam / Tai Dón) - gemeinsame Tabelle
 
-Version 1.8.5 | Stand 2026-12-06 | Status der Datei: Entwurf
+Version 1.8.6 | Stand 2027-01-02 | Status der Datei: Entwurf
 
 Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tasten je Variante stehen in tai-viet-dam.md (Schema blt) und tai-viet-don.md (Schema twh).
 
@@ -45,6 +45,7 @@ Diese Datei enthält, was für beide Varianten gilt. Zeichen, IPA-Werte und Tast
 | T12 | Der Bau beginnt mit dem Umbau auf `variantOf` (TODO-1.8.5.md) als eigenem Schritt, vor den Tai-Viet-Einträgen. Tai Viet setzt ihn voraus (T5). | bestätigt (Nutzer) | 2026-12-05 |
 | T13 | Tastenleiste: Die Taste `'` und die Tasten `ä` und `ü` erscheinen nicht in der Tastenleiste. Die Eingabe über die normale Tastatur bleibt nach B1 und C6 gültig. | bestätigt (Nutzer) | 2026-12-05 |
 | T14 | Beispiel-Spalten in den Zeichenlisten von Tai Dam und Tai Dón und in den Tabellen Tonzeichen, Auslaute und Sonderzeichen dieser Datei, nach docs/urs-allgemein/urs-beispiele.md (B1 bis B6). Alle Beispiele sind aus den Regeln abgeleitet, außer den als Wikipedia gekennzeichneten. | Annahme | 2026-12-06 |
+| T15 | Version der Doku: 1.8.6. Die Köpfe der drei Dateien in docs/urs/tai-viet/ nennen Version 1.8.6. | bestätigt (Nutzer, #1087) | 2027-01-02 |
 
 ### Aufspaltung
 

@@ -1,6 +1,6 @@
 # Tai Viet - Tai Dón (Schema twh)
 
-Version 1.8.5 | Stand 2026-12-06 | Status der Datei: Entwurf
+Version 1.8.6 | Stand 2027-01-02 | Status der Datei: Entwurf
 
 Gemeinsames (Quellen, Entscheidungen, Aufbau, Töne, Auslaute, Sonderzeichen) steht in tai-viet-tabelle.md. Das Tai Dam steht in tai-viet-dam.md.
 
